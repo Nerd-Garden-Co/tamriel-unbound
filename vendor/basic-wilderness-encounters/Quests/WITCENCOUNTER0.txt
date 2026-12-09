@@ -1,0 +1,120 @@
+Quest: WITCENCOUNTER0
+DisplayName: Basic Wilderness Encounters - Witches
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1020
+<ce> A wounded Witch desperately summons some daedric guardians!
+
+QBN:
+
+Foe _1witch_ is Witch_Defender
+Foe _2witch_ is 2 Witch_Defender
+Foe _3witch_ is 3 Witch_Defender
+Foe _1daedraseducer_ is Daedra_seducer
+Foe _1daedroth_ is Daedroth
+Foe _1firedaedra_ is Fire_daedra
+Foe _1frostdaedra_ is Frost_daedra
+Foe _1hellhound_ is Hell_Hound
+Foe _1dremorachurl_ is Dremora_Churl
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _1witchs_ _2witchs_ _3witchs_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1witch_ infighting true
+    change foe _1witch_ team 17
+    change foe _2witch_ infighting true
+    change foe _2witch_ team 17
+    change foe _3witch_ infighting true
+    change foe _3witch_ team 17
+    change foe _1daedraseducer_ infighting true
+    change foe _1daedraseducer_ team 17
+    change foe _1daedroth_ infighting true
+    change foe _1daedroth_ team 17
+    change foe _1firedaedra_ infighting true
+    change foe _1firedaedra_ team 17
+    change foe _1frostdaedra_ infighting true
+    change foe _1frostdaedra_ team 17
+    change foe _1hellhound_ infighting true
+    change foe _1hellhound_ team 17
+    change foe _1dremorachurl_ infighting true
+    change foe _1dremorachurl_ team 17
+    clear _infighting_
+
+_1witchs_ task:
+    create foe _1witch_ every 0 minutes 1 times with 100% success
+    
+_2witchs_ task:
+    create foe _2witch_ every 0 minutes 1 times with 100% success
+
+_3witchs_ task:
+    create foe _3witch_ every 0 minutes 1 times with 100% success
+
+_injure1witchs_ task:
+    injured _1witch_
+    pick one of _summon_ _dontsummon_
+
+_injure2witchs_ task:
+    injured _2witch_
+    pick one of _summon_ _dontsummon_
+
+_injure3witchs_ task:
+    injured _3witch_
+    pick one of _summon_ _dontsummon_
+
+_summon_ task:
+    say 1020
+	pick one of _1daedraseducers_ _1daedroths_ _1firedaedras_ _1frostdaedras_ _1hellhounds_ _1dremorachurls_
+
+variable _dontsummon_
+
+_1daedraseducers_ task:
+	create foe _1daedraseducer_ every 0 minutes 1 times with 100% success
+
+_1daedroths_ task:
+	create foe _1daedroth_ every 0 minutes 1 times with 100% success
+
+_1firedaedras_ task:
+	create foe _1firedaedra_ every 0 minutes 1 times with 100% success
+
+_1frostdaedras_ task:
+	create foe _1frostdaedra_ every 0 minutes 1 times with 100% success
+
+_1hellhounds_ task:
+	create foe _1hellhound_ every 0 minutes 1 times with 100% success
+
+_1dremorachurls_ task:
+	create foe _1dremorachurl_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

@@ -1,0 +1,24 @@
+{
+    "ModTitle": "Forts Overhauled - Llugwych",
+    "ModVersion": "1.3",
+    "ModAuthor": "Cities Overhauled Team",
+    "ContactInfo": "dotWayton on Nexus ",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Overhauls Castle Llugwych into a small rural fort.",
+    "GUID": "423419ae-5871-4408-b6fa-92df488d21d5",
+    "Files": [
+        "Assets/Game/Mods/Forts Overhauled - Llugwych/WorldData/CUSTAA07.RMB.json"
+    ],
+    "Dependencies": [
+        {
+            "Name": "daggerfall expanded textures",
+            "IsOptional": false,
+            "IsPeer": false
+        },
+        {
+            "Name": "rmb resource pack",
+            "IsOptional": false,
+            "IsPeer": false
+        }
+    ]
+}

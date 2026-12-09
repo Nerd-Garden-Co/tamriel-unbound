@@ -1,0 +1,79 @@
+Quest: AZCULTEXITFARM_CULTORCHUMAN
+    DisplayName: SIGIL New Cults - Human-Orc Cult (Near Homes) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You stumbled upon small coven consisting of 
+<ce> human mages and orc shaman and by traversing 
+<ce> this part of %crn wilderness you interrupted
+<ce> important study.
+<ce> 
+<ce> Still, their level of hostility and intents towards 
+<ce> you are unknown. 
+
+Message:  1021
+<ce> You are perceived as an enemy. Orc shamans and human mages 
+<ce> prepare hazardous spells to deal with your presence.  
+
+Message:  1022
+<ce> You are perceived as a neutral side. Nobody attacks you. 
+
+QBN: 
+Foe _hum11_ is Mage
+Foe _hum12_ is Mage
+Foe _orc12_ is Orc_shaman
+
+Clock _cooldown_ 00:22
+Clock _talking_ 00:00
+Clock _decision_ 00:01
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+
+_cooldown_ task:
+    end quest
+
+_talking_ task:
+    say 1020
+    start timer _decision_
+
+_decision_ task:
+    pick one of _attack_ _noattack_ _noattack_
+
+_attack_ task:
+    say 1021
+    create foe _hum11_ every 0 minutes 1 times with 100% success
+    create foe _hum12_ every 0 minutes 1 times with 100% success
+    create foe _orc12_ every 0 minutes 1 times with 100% success
+    change foe _hum11_ infighting true
+    change foe _hum11_ team 0
+    change foe _hum12_ infighting true
+    change foe _hum12_ team 0
+    change foe _orc12_ infighting true
+    change foe _orc12_ team 0
+
+_noattack_ task:
+    say 1022
+    create foe _hum11_ every 0 minutes 1 times with 100% success
+    restrain foe _hum11_
+    create foe _hum12_ every 0 minutes 1 times with 100% success
+    restrain foe _hum12_
+    create foe _orc12_ every 0 minutes 1 times with 100% success
+    restrain foe _orc12_

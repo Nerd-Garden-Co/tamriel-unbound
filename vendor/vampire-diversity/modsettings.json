@@ -1,0 +1,57 @@
+{
+    "Version": "0.5.0",
+    "Sections": 
+    [
+        {
+            "Name": "Vampire Head Settings",
+            "Description": "Choose which Vampire Heads to use in game.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Options": [
+                        "Vanilla",
+                        "Diverse",
+                        "None"
+                    ],
+                    "Value": 1,
+                    "Name": "Vampire Head Style",
+                    "Description": "Pick between Vanilla or Diverse or None.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "Blood Thirst Settings",
+            "Description": "Lets you modify how much the thirst for blood affects gameplay.",
+            "IsAdvanced": false,
+            "Keys": 
+            [
+                {
+                    "Options": [
+                        "Vanilla - No Resting and No Loitering",
+                        "Modified - No Resting, but You Can Loiter",
+                        "None - You Can Rest and You Can Loiter"
+                    ],
+                    "Value": 0,
+                    "Name": "Blood Thirst Penalties",
+                    "Description": "Lets you decide whether Resting and Loitering is allowed when not sated.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                },
+                {
+                    "Min": 1,
+                    "Max": 7,
+                    "Value": 1,
+                    "Name": "Blood Thirst Delay",
+                    "Description": "Sets how long 'feeding' sates your thirst for blood in days (Vanilla = 1 day).",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                }
+            ],
+
+            "$version": "v1"
+        }
+    ]
+}

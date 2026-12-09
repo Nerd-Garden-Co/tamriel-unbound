@@ -1,0 +1,191 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST014
+DisplayName: Receive Dibella's Embrace
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>              As devotees of the goddess of beauty and love,
+<ce>              we consider it an honor and duty to administer
+<ce>                   the sacred rites of sexual congress.
+<ce>                   Do you wish to receive these rites?
+                                     <--->
+<ce>           We, the followers of Dibella, the goddess of beauty,
+<ce>               consider it an honor to grant any supplicant
+<ce>                access to the sacred acts of love and sex.
+<ce>                   Do you require access to such acts?
+                                     <--->
+<ce>               The joys of physical pleasure are a bounty
+<ce>              given to us by Dibella, the goddess of love.
+<ce>            It is our sacred duty to bestow these pleasures.
+<ce>            on those that ask ... do you wish such a bounty?
+                                     <--->
+<ce>                  Dibella's Embrace is indeed a bounty
+<ce>               given to us by the goddess of love herself.
+<ce>            It is our sacred duty to bestow these pleasures.
+<ce>            So... do you wish to receive Dibella's Embrace?
+
+RefuseQuest:  [1001]
+<ce>                 You should not be so bashful young %lev.
+<ce>                    The pleasures of the flesh are a
+<ce>                     beauteous gift of the goddess.
+<ce>                    Do not turn them down so lightly.
+                                     <--->
+<ce>                 To live without love is no life at all.
+<ce>                   Do not fool yourself into thinking
+<ce>                that sex and sensuality is somehow sinful.
+                                     <--->
+<ce>                To turn down the sacred gift of sex is the
+<ce>                    height of foolishness, young %lev.
+                                     <--->
+<ce>                 You must get over this shyness young %lev
+<ce>               if you want to truly honour Our Lady Dibella.
+
+AcceptQuest:  [1002]
+<ce>                I am but the agent of Dibella, but in this
+<ce>                 moment I act as Our Blessed Lady herself.
+                                     <--->
+<ce>                 Dibella, the Passion Dancer, will possess
+<ce>                     us both in an orgy of ecstasy.
+                                     <--->
+<ce>                    Prepare yourself for a writhing
+<ce>                     in ecstatic joy and pleasure.
+                                     <--->
+<ce>             And so we will begin this most pious celebration
+<ce>                     of ecstatic joy and pleasure.
+
+QuestFail:  [1003]
+<ce>                        You change your mind now?
+<ce>                  Something tells me your intentions were
+<ce>                    less than pious. begone with you!
+                                     <--->
+<ce>                  Teasing me is like teasing the goddess.
+<ce>                    Dibella will not look kindly on you!
+                                     <--->
+<ce>                 My, but you're a fickle one, aren't you?
+<ce>                Your failure to indulge in sensual delights
+<ce>                  may suggest you have chosen the wrong
+<ce>                        divine for your devotion.
+
+QuestComplete:  [1004]
+<ce>                      It was a pleasure tending to
+<ce>                        your sacred needs, %lev. 
+<ce>                     Dibella smiles on us both for
+<ce>                   the fervent service we showed her.
+                                     <--->
+<ce>                    You seemed to enjoy yourself, %lev.
+<ce>                        Please, come again and
+<ce>                    show your devotion to the goddess.
+                                     <--->
+<ce>              Well, %lev. You certainly were enthusiastic.
+<ce>                   Please return to show your love for
+<ce>                     me -- I mean -- for the goddess.
+                                     <--->
+<ce>              We are now closer to Dibella than ever before.
+<ce>                  And, dare I say, closer to each other.
+<ce>                         Now, go in peace, %lev.
+
+RumorsPostsuccess:  [1007]
+_qgiver_ has been distracted lately. Fallen hard for an attractive %lev, apparently.
+<--->
+_qgiver_ is looking for a particular %lev devotee. Brought %g2 closer to Dibella than anyone before.
+
+QuestorPostsuccess:  [1008]
+I hope you're not becoming infatuated with me, %lev?.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+will give me the gift of sacred sex.
+
+Message:  1011
+%qdt:
+I had devotional sacred sex with _qgiver_ in __qgiver_ 
+of ___qgiver_.
+
+Message:  1012
+<ce>                So, %lev. Will you partake in the purest
+<ce>                     pleasures of the flesh with me?
+                                     <--->
+<ce>                      Are you ready to receive the
+<ce>                  the sacred sexual embrace of Dibella?
+                                     <--->
+<ce>                      Do you vouch that you approach
+<ce>                 this sacred rite with the due piousness
+<ce>                           it deserves, %lev?
+                                     <--->
+<ce>                 Are you sure you want to experience this
+<ce>              most sacred reverence of Dibella herself, %lev?
+
+Message:  1013
+<ce>                      Feel Dibella's embrace, %pcf.
+<ce>                        Feel her arms around you.
+<ce>                       Feel her love overwhelm you.
+<ce>                                  ...
+<ce>                     She touches you as I touch you.
+<ce>                        Now you touch me... here.
+<ce>                                  ...
+<ce>                               Yes, there.
+<ce>                            Oh, that's good.
+<ce>                      Caress me. Yes, that's right.
+<ce>                                  ...
+<ce>                           There. Yes, there!
+<ce>                                  ...
+<ce>                               Yes, YES!
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                             Mmmmh! Ooooh!
+<ce>                                Aaaaaah!
+<ce>                                  ...
+<ce>                       By Dibella herself, %pcf.
+<ce>              That was the most ... edifying of experiences!
+                                     <--->
+<ce>                      Feel Dibella's embrace, %pcf.
+<ce>                        Feel her arms around you.
+<ce>                       Feel her love overwhelm you.
+<ce>                                  ...
+<ce>                     She touches you as I touch you.
+<ce>                                  ...
+<ce>                            My, but there's
+<ce>                    something irresistible about you.
+<ce>                      I can barely control myself!
+<ce>                                  ...
+<ce>                      Take me. Oh my! You know how.
+<ce>                       Love me. Yes, that's right.
+<ce>                                  ...
+<ce>                          Caress me! Feel me!
+<ce>                                  ...
+<ce>                        Keep going! Don't stop!
+<ce>                                  ...
+<ce>                          Ooooh goddess, YES!
+<ce>                                  ...
+<ce>                     By the Lady of Beauty herself,
+<ce>                 you certainly have a gift, my friend!
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _lovewindow_ 05:00
+
+-- Quest start-up:
+    start timer _lovewindow_
+    prompt 1012 yes _pcgame_ no _pcprude_ 
+    log 1010 step 0 
+
+_lovewindow_ task:
+    remove log step 0
+    end quest
+
+_pcgame_ task:
+    say 1013
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    end quest
+
+_pcprude_ task:
+    say 1003
+    remove log step 0
+    end quest

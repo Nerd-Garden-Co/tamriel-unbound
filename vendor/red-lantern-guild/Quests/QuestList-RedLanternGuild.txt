@@ -1,0 +1,35 @@
+-- Red Lantern Guild quest list
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar (social: N=any, M=male, F=female)
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+REDLA000, GGroup8, N, 0, X, get serviced paying 300 gold
+REDLA001, GGroup8, M, 0, X, get serviced paying 150 gold
+REDLA002, GGroup8, M, 0, X, service a brave soldier in-house priced at 300 gold for 150 reward
+REDLA003, GGroup8, M, 0, X, service a weary adventurer in-house priced at 400 gold for 200 reward
+REDLA004, GGroup8, M, 1, X, service a rich merchant in a remote jewellery shop priced at 500 gold for 250 reward
+REDLA005, GGroup8, M, 1, X, service a powerful noble in a remote palace priced at 600 gold for 300 reward
+REDLA006, GGroup8, M, 2, X, deal with a rowdy adventurer or two causing trouble in the Red Lantern
+REDLA007, GGroup8, M, 2, X, escort a fellow member to a remote location with one of various possible factions trying to intervene
+REDLA008, GGroup8, M, 3, X, protect the Red Lantern from a paid band of ruffians and find out who sent them and why
+REDLA009, GGroup8, M, 3, X, deliver an item of questionable provenance to a Thief ally in a remote tavern while others try to take it for themselves
+REDLA010, GGroup8, M, 4, X, rescue a fellow member from a remote dungeon after they were kidnapped by House Sanguine
+REDLA011, GGroup8, M, 4, X, deliver a compromising letter to a Blades ally in a remote house while dodging opposing agents
+REDLA012, GGroup8, M, 5, X, blackmail a merchant client in a remote store into paying whats owed to the Red Lantern plus interest
+REDLA013, GGroup8, M, 5, X, steal evidence of a conspiracy from a remote noble client on behalf of the Blades
+REDLA014, GGroup8, M, 6, X, compromise a turbulent cleric agitating for the closure of Red Lantern bawdy houses
+REDLA015, GGroup8, M, 6, X, steal a valuable painting from a banker client's remote bank on behalf of your Thieves Guild allies
+REDLA016, GGroup8, M, 7, X, discover infiltrate and destroy a particularly pernicious House Sanguine cell in a remote dungeon
+REDLA017, GGroup8, M, 8, X, help the Blades eliminate a daedric cult trying to become the dominant force for evil in the area
+REDLA018, GGroup8, M, 9, X, help the Blades eliminate an undead army risen by a rogue mage agent turned Lich
+REDLA019, GGroup8, M, 1, X, service an Orcish emissary in-house priced at 500 gold for 250 reward
+REDLA020, GGroup8, M, 2, X, an unusual request to service a Barbarian warlord in his stronghold priced at 600 gold for 300 reward
+REDLA021, GGroup8, M, 3, X, an unusual request to service an Orc Warlord in his stronghold priced at 700 gold for 350 reward
+REDLA022, GGroup8, M, 0, X, service a client at a local tavern who may or may not be an assassin hired by a mysterious enemy
+

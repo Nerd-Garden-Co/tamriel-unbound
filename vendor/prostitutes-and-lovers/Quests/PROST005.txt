@@ -1,0 +1,405 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST005
+DisplayName: Visit a Recommended Freelance Prostitute
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                      The prostitutes here in %reg
+<ce>                        are the best in Tamriel!
+<ce>                   Perhaps I can recommend one to you?
+                                     <--->
+<ce>                      The prostitutes here in %reg
+<ce>                     are the best in the Iliac Bay!
+<ce>                    I have a particular one in mind,
+<ce>                         if you're interested?
+                                     <--->
+<ce>                The prostitutes here are worth every penny.
+<ce>                 I could recommend a special one for you?
+                                     <--->
+<ce>                  You haven't lived till you try out the
+<ce>                      prostitutes in these parts!
+<ce>                    I know one in particular you'll
+<ce>                find great company, if you know what I mean?
+                                     <--->
+<ce>              Have you ever been with a prostitute, young %ra?
+<ce>                     You really should give it a try!
+<ce>               I have one in mind that could change your life.
+<ce>                   Worth every penny, if you're interested?
+
+RefuseQuest:  [1001]
+<ce>                            You're loss, %ra.
+                                     <--->
+<ce>                  Oh well, more fun for the rest of us.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+                                     <--->
+<ce>                         Don't look down on me!
+<ce>                There's nothing wrong with prostitutes.
+                                     <--->
+<ce>               That's a very blinkered viewpoint my friend.
+<ce>                   You don't know what you're missing!
+
+AcceptQuest:  [1002]
+<ce>                    Go see _prostitute_ of _house_
+<ce>                        in __house_ and they'll
+<ce>                      give you the time of your life.
+<ce>                They'll only be there for =traveltime_ days, 
+<ce>                     be sure to have some gold though.
+                                     <--->
+<ce>                    Give _prostitute_ of of _house_
+<ce>                          in __house_ a try.
+<ce>               They'll only be there for =traveltime_ days.
+<ce>                     You won't regret it my friend. 
+<ce>                       It'll be money well spent.
+                                     <--->
+<ce>                    Try _prostitute_ of _house_
+<ce>                        in __house_ and see if
+<ce>                   you don't have the time of your life. 
+<ce>                They'll only be there for =traveltime_ days. 
+<ce>                    Be sure to take gold with you mind.
+                                     <--->
+<ce>                        _prostitute_ of _house_
+<ce>                    in __house_ is the best there is.
+<ce>                They'll only be there for =traveltime_ days. 
+<ce>                     You'll get your money's worth,
+<ce>                      there's not doubt about that.
+                                     <--->
+<ce>                 _prostitute_ of _house_ in __house_
+<ce>               will put things into perspective for you.
+<ce>                They'll only be there for =traveltime_ days. 
+<ce>                     You'll get your money's worth,
+<ce>             and you'll learn a little something along the way.
+
+QuestFail:  [1003]
+<ce>               I didn't have you pegged as a prude, %pcf.
+<ce>                  Hope you change your mind sometime.
+                                    <--->
+<ce>                You didn't strike me as the shy type, %pcf.
+<ce>           Oh well, if you change your mind, come find me again.
+                                    <--->
+<ce>                       What? You don't fancy me?
+<ce>                         then forget I asked.
+                                    <--->
+<ce>                       Well, ain't that a shame?
+<ce>                 I was looking forward to having a go on
+<ce>                       that sweet body of yours.
+
+QuestComplete:  [1004]
+<ce>             It was a pleasure doing business with you, %pcf. 
+<ce>                 I enjoyed it just as much as you did.
+                                     <--->
+<ce>                    You seemed to enjoy yourself, %pcf.
+<ce>              But then, the business of pleasure is my game.
+                                     <--->
+<ce>            Well, that seemed to get a load off both our minds.
+<ce>                      Thank you for your time, %pcf.
+<ce>                          It was wonderful.
+                                     <--->
+<ce>                  By the Nines, that really got me going.
+<ce>                 And believe me, %pcf, in my line of work,
+<ce>              I don't get to say that often... you're amazing!
+
+RumorsDuringQuest:  [1005]
+At least the prostitutes seem to be doing a roaring trade.
+<--->
+The prostitutes are being kept busy at the moment.
+<--->
+There must be something in the air, the prostitutes are busier than ever.
+
+RumorsPostsuccess:  [1007]
+Some swashbuckling %ra has been breaking all the prostitutes hearts. _prostitute_'s in a swoon over it.
+<--->
+A client has left _prostitute_ in a tizzy of love and lust. Apparently %g1's not even charging the lucky devil.
+<--->
+_prostitute_ is giving it away free to some hot young %ra. Some people have all the luck.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard you enjoyed your little assignations with _prostitute_.
+<--->
+_prostitute_ won't stop singing your praises, %pcf. I think %g1 enjoyed you almost as much as you did %g2.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit an exceptional prostitute called
+_prostitute_ in _house_ of __house_.
+I have =traveltime_ days to meet up with them, 
+
+Message:  1011
+%qdt:
+I met with prostitute _prostitute_ in _house_ of __house_
+and had a real good time.  It didn't cost me a single gold piece.
+Unfortunately, I now have a rash that itches something awful.
+
+Message:  1012
+<ce>                  Interested in some good, filthy fun?
+<ce>                   For you, it'll only cost 300 gold.
+                                     <--->
+<ce>             Want to do something we can both be ashamed of?
+<ce>                   Special price, just 300 gold pieces.
+                                     <--->
+<ce>                 Fancy a bit of slap and tickle, my love?
+<ce>                       I'll only charge you 300?
+                                     <--->
+<ce>                  I'm yours for the taking sweet-cheeks?
+<ce>                I'll let you do absolutely anything to me
+<ce>                        for only 300 gold pieces.
+
+Message:  1013
+<ce>                     I knew it the moment I saw you.
+<ce>                 That %pct is something special, I thought.
+<ce>                So special, I'm not even going to charge you.
+<ce>                                  ...
+<ce>                    Oh this is going to be good, %pcf. 
+<ce>                        I'm ready when you are.
+                                     <--->
+<ce>                How fantastic, I knew you'd be up for it.
+<ce>                You have made quite the name for yourself.
+<ce>                   So for you, %pcf, this one is free.
+<ce>                                  ...
+<ce>                   I'm all a tingle with anticipation.
+                                     <--->
+<ce>                       I'm so glad you said yes?
+<ce>                 I've been hoping you would come find me,
+<ce>                      so I won't take your money.
+<ce>                                  ...
+<ce>                       It's on the house, %pcf!
+<ce>                    Now, don't delay your advances!
+
+Message:  1014
+<ce>             You didn't strike me as the penny pinching kind.
+<ce>         I would have let you have me for nothing, too, but not now!
+<ce>                Oh well, stop wasting my time and leave.
+                                     <--->
+<ce>               I wouldn't have pegged you as cheap, %pcf.
+<ce>            To think I was going to give it to you for free!
+<ce>                 Well move along now, time is money.
+                                     <--->
+<ce>                     So you don't think I'm worth it?
+<ce>         You've blown it, %pcf. I was considering giving you a freebie!
+<ce>                But you offended me, so it's time you left.
+
+Message:  1015
+<ce>                               Splendid!
+<ce>                          Now, lets get down to
+<ce>                   it and tickle each other's fancies.
+<ce>                                  ...
+<ce>                      Do me good. Oh, that IS good.
+<ce>                       Take me. Yes, that's right.
+<ce>                                  ...
+<ce>                           There. Yes, there!
+<ce>                            Faster! Harder!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                    Use me like there's no tomorrow!
+<ce>                                  ...
+<ce>                             Oh, Oh, Aaaah!
+<ce>                                  ...
+<ce>                               %oth, YES!
+<ce>                         Now, that was amazing!
+                                     <--->
+<ce>                               Excelient!
+<ce>                                  ...
+<ce>                        Don't hold back, %pcf.
+<ce>                   It's time to get all hot and heavy.
+<ce>                                  ...
+<ce>                       Oh, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Your mine! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Mmmm-aaaah!
+<ce>                                  ...
+<ce>                     By all the gods and daedra,
+<ce>                      that was incredible, %pcf.
+<ce>                  My legs will be shaking for days!
+
+Message:  1016
+%qdt:
+I met with prostitute _prostitute_ in _house_ of __house_
+and had a real good time. It didn't cost me a single gold piece.
+
+Message: 1017
+<ce>                  My, but you're a tasty looking morsal!
+<ce>       I know you were expecting _prostitute_, but she couldn't make it.
+<ce>              Let's just say she was feeling a little anaemic.
+<ce>              Now, will you succumb to my seduction willingly?
+<ce>         It will be so much easier and enjoyable for you if you do.
+
+Message: 1018
+<ce>                         "That's the spirit, %ra!
+<ce>          Let me seduce you into a world of pleasure and ecstasy.
+<ce>             My seduction will awaken you to a world of night.
+<ce>           Feel my embrace and feel the darkness overwhelm you."
+<ce>                                 ----
+<ce>            The vampire takes you in their arms and bites your neck.
+<ce>             They drain your blood and bring you to the very brink
+<ce>                           of an ecstatic death.
+<ce>                                 ----
+<ce>                    "I've taken a liking to you, %pcn,
+<ce>              so have let you keep the briefest burden of life.
+<ce>                          But remember this...
+<ce>                      Death is not always eternal.
+<ce>               For some it is merely a time of waiting."
+
+Message: 1019
+<ce>                            How disappointing!
+<ce>         Oh well, it matters not. I'll drain your blood either way.
+
+Message: 1020
+<ce>                 I'll feast on YOU like I did _prostitute_!
+
+Message:  1021
+%qdt:
+I went to meet with prostitute _prostitute_ in _house_ of __house_,
+but encountered a vampire instead. They drained me of blood, but seemed to
+take a liking to me and did not kill me.
+
+Message:  1022
+%qdt:
+I went to meet with prostitute _prostitute_ in _house_ of __house_,
+but encountered a vampire instead. They had killed the prostitute so I destroyed them.
+
+QBN:
+
+Person _qgiver_ group Questor
+Person _prostitute_ faction The_Prostitutes
+
+Place _house_ local house1
+
+Clock _traveltime_ 24:00
+
+Foe _vampire_ is Vampire
+
+-- Quest start-up:
+	start timer _traveltime_
+	log 1010 step 0
+	pick one of _placeprostitute_ _placeprostitute_ _placeprostitute_ _placeprostitute_ _placevampire_
+
+_placeprostitute_ task:
+	place npc _prostitute_ at _house_
+
+_placevampire_ task:
+	place foe _vampire_ at _house_
+    change foe _vampire_ team 1
+
+variable _traveltime_ 
+
+_outoftime_ task:
+    when _traveltime_ and not _prostituteclicked_ or _vampireclicked_
+	remove log step 0
+	end quest
+
+_prostituteclicked_ task:
+	clicked npc _prostitute_
+
+_vampireclicked_ task:
+    clicked foe _vampire_
+
+_vampiretalk_ task:
+    when _vampireclicked_
+    prompt 1017 yes _seduction_ no _fight_
+
+_seduction_ task:
+    say 1018
+    train pc Etiquette
+    reduce player health by 90
+    infect player as vampire
+    remove foe _vampire_
+    remove log step 0
+    log 1021 step 1
+    end quest
+
+_vampireinjured_ task:
+    injured _vampire_
+
+_fight_ task:
+    say 1019
+    change foe _vampire_ team 0
+
+_attackvampire_ task:
+    when _vampireinjured_ and not _fight_
+    say 1020
+    change foe _vampire_ team 0
+
+_killvampire_ task:
+    killed _vampire_
+
+_killedvampire_ task:
+    when _killvampire_
+    remove log step 0
+    log 1022 step 1
+    end quest
+
+_successorfailure_ task:
+	when _prostituteclicked_
+	prompt 1012 yes _pcgame_ no _pctight_
+
+_pcgame_ task:
+	prompt 1013 yes _letsdothis_ no _pcprude_
+
+_pctight_ task:
+    say 1014
+    change repute with _prostitute_ by -2
+    remove log step 0
+    end quest
+
+_letsdothis_ task:
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1015
+    train pc Streetwise
+    give pc nothing
+    change repute with _prostitute_ by +2
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1015
+    train pc Streetwise
+    give pc nothing
+    change repute with _prostitute_ by +2
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1015
+    train pc Streetwise
+    give pc nothing
+    change repute with _prostitute_ by +2
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1015
+    train pc Streetwise
+    give pc nothing
+    change repute with _prostitute_ by +2
+    remove log step 0
+    log 1016 step 1
+    end quest
+
+_pcprude_ task:
+    say 1003
+    change repute with _prostitute_ by -2
+    remove log step 0
+    end quest

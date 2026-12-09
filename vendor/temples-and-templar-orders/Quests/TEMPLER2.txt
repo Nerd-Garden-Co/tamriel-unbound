@@ -1,0 +1,358 @@
+Quest: TEMPLER2
+DisplayName: Protector of Benevolence
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>               Your history of service to __questgiver_
+<ce>              is impressive for a relatively new member,
+<ce>                 so I hope that bodyguard duty to our
+<ce>                 priestess is important to you, %pcn.
+<ce>                The templar who previously volunteered
+<ce>                was injured, so we need a replacement.
+<ce>
+<ce>                         Do you want to be a
+<ce>                    Protector of Benevolence, %ra?
+
+RefuseQuest:  [1001]
+<ce>                  Seems like my words about injured
+<ce>             templar scared you off, %pcn. This is fine.
+
+AcceptQuest:  [1002]
+<ce>                   Now you must meet with _priest_
+<ce>                    in _house1_ and proceed to the
+<ce>                  location she chooses. When both of
+<ce>                 you arrive and she starts to preach,
+<ce>                 watch closely for anything weird or
+<ce>                out-of-place. We do not know what will
+<ce>             happen, but members of the Dark Brotherhood
+<ce>                       are likely to interfere.
+<ce>
+<ce>                   Good luck with your duties, %ra
+
+QuestComplete:  [1004]
+<ce>                _priest_ reported back shortly before
+<ce>             you and she is more than satisfied with your
+<ce>             performance. I can only hope for more %ra's
+<ce>                      like you in __questgiver_!
+
+RumorsPostFailure:  [1006]
+<ce>             __questgiver_ laments the death of _priest_
+<ce>             at the hands of Dark Brotherhood assassins.
+
+QuestorPostSuccess:  [1008]
+<ce>                     Nice to see you, Protector!
+
+QuestorPostFailure:  [1009]
+<ce>           Your incompetence is difficult to forget, %pcn.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ requires me to pick up _priest_
+ in _house1_, then go to the direction
+ required by the priestess. 
+ Presumably, it will be a relatively big 
+ and open place to preach holy sermons 
+ such as a palace, tavern, even general store.
+ I have =timer_ days to go.
+
+Message:  1011
+<ce>                  A visibly intoxicated thug barely
+<ce>                walks towards you and starts boasting
+<ce>                  that the Dark Brotherhood is after
+<ce>                        both you and _priest_.
+<ce>
+<ce>                 After you walk away, the drunk pulls
+<ce>               a short sword and takes a sluggish swing
+<ce>               in the general direction of your throat.
+<ce>
+<ce>                      Time to dispose of trash.
+
+Message:  1012
+<ce>                   The burglar that you just killed
+<ce>                  was apparently a Dark Brotherhood
+<ce>                    agent, albeit an amateur one.
+<ce>
+<ce>              It's likely that more sober and competent
+<ce>               examples will try to stop the priestess
+<ce>            sooner or later. You also wonder who targeted
+<ce>              _priest_ and how much the client paid for
+<ce>                 an important __questgiver_ person...
+
+Message:  1013
+<ce>                    I've been expecting you, %ra.
+<ce>                We need to go to _dest1_ in __dest1_.
+<ce>            This is a local gathering place for the noble
+<ce>           and rich who want to strengthen political bonds
+<ce>                 with __questgiver_ and Mara herself.
+<ce>
+<ce>                          Let's go already!
+
+Message:  1014
+%qdt:
+ I need to escort _priest_ to _dest1_, 
+ located in __dest1_ area.
+
+Message:  1015
+<ce>              Hired killers were expecting your arrival
+<ce>                   in the place marked by _priest_.
+<ce>                 Two tall and well-equipped assassins
+<ce>                           want your blood.
+
+Message:  1016
+<ce>                    I've been expecting you, %ra.
+<ce>                We need to go to _dest2_ in __dest2_.
+<ce>               This is a gathering place for commoners
+<ce>               and a local elder who want to strengthen
+<ce>                spiritual bonds with __questgiver_ and
+<ce>                            Mara herself.
+<ce>
+<ce>                          Let's go already!
+
+Message:  1017
+%qdt:
+ I need to escort _priest_ to _dest2_,
+ located in __dest2_ area.
+
+Message:  1018
+<ce>                    I've been expecting you, %ra.
+<ce>                We need to go to _dest3_ in __dest3_.
+<ce>             This is a local gathering place for couriers
+<ce>                  and merchants who want to provide
+<ce>                   the best goods for __questgiver_
+<ce>                         and help our clergy.
+<ce>
+<ce>                          Let's go already!
+
+Message:  1019
+%qdt:
+ I need to escort _priest_ to _dest3_,
+ located in __dest3_ area.
+
+Message:  1020
+<ce>                   You've come to the right place.
+<ce>                    The priestess begins preaching
+<ce>                  while entrusting you to watch over
+<ce>                surroundings and prevent any possible
+<ce>                        assassination attempt.
+
+Message:  1021
+<ce>              Servants of the building owners give cups
+<ce>             of wine to everybody in the hall. Suddenly,
+<ce>                _priest_ feels unwell and struggles to
+<ce>              breathe. One of the servants walks away in
+<ce>              the shadows, never to be seen again. This
+<ce>                  is Dark Brotherhood work for sure.
+<ce>
+<ce>                Do you believe that you can treat the
+<ce>                 priestess with your medical skills?
+<ce>              If not, you could try searching the crowd
+<ce>               for other agents of the Dark Brotherhood
+<ce>                      who may carry an antidote.
+
+Message:  1022
+<ce>                  Your medical skills helped you to
+<ce>                   decrease the poison's toxicity.
+<ce>                   _priest_ will live another day.
+
+Message:  1023
+<ce>                 By using your knowledge of disguise,
+<ce>                  you noticed some distinct marks on
+<ce>                   the back of another servant, who
+<ce>                        cracks under pressure.
+<ce>
+<ce>                        The antidote is yours!
+
+Message:  1024
+<ce>                  Your weak efforts to save _priest_
+<ce>                      have ended with her death.
+<ce>                       Your task is a failure.
+
+Message:  1025
+<ce>            Luckily for you, the assassins underestimated
+<ce>            the endurance of _priest_. She slowly recovers
+<ce>                     from the poison on her own.
+
+Message:  1026
+<ce>                   You've been a great help, %pcn.
+<ce>             From now on, I will return to __questgiver_
+<ce>                with temple guards. Mara will protect
+<ce>                           your path back.
+
+Message:  1027
+%qdt:
+ I need to report back to __questgiver_ in ___questgiver_
+ as fast as I can. 
+
+QBN:
+Item _reward_ gold
+
+Person _questgiver_ group Questor
+Person _dummy_ faction The_Dark_Brotherhood
+Person _priest_ faction The_Benevolence_of_Mara female
+Place _house1_ local house
+Place _dest1_ remote palace
+Place _dest2_ remote tavern
+Place _dest3_ remote generalstore
+
+Foe _amb1_ is 2 Acrobat
+Foe _amb2_ is 1 Assassin
+Foe _amb3_ is 2 Spellsword
+Foe _amb0_ is 1 Burglar
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+Clock _timer2_ 00:07
+Clock _amb1t_ 1.00:00
+Clock _amb2t_ 1.00:00
+Clock _amb3t_ 1.00:00
+Clock _ev1_ 01:00
+Clock _ev2_ 02:02
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _priest_ at _house1_
+    pick one of _A1_ _A2_ _A3_
+    pick one of _B1_ _B2_ _B2_
+    pc at _dest1_ set _inside1_
+    pc at _dest2_ set _inside2_
+    pc at _dest3_ set _inside3_
+    start timer _timer2_
+
+variable _A1_
+variable _A2_
+variable _A3_
+variable _B1_
+variable _B2_
+
+_skill1_ task:
+    when skill Medical is at least 30
+
+_skill2_ task:
+    when skill Stealth is at least 30
+
+_timer2_ task:
+    say 1011
+    create foe _amb0_ every 0 minutes 1 times with 100% success
+
+_injury1_ task:
+    injured _amb0_
+    cast Heal spell on _amb0_
+
+_slay1_ task:
+    killed _amb0_
+    say 1012
+
+_click1_ task:
+    clicked npc _priest_
+
+_A11_ task:
+    when _click1_ and _A1_
+    say 1013
+    log 1014 step 1
+    start timer _amb1t_
+    hide npc _priest_
+    add _priest_ face
+
+_amb1t_ task:
+    say 1015
+    change repute with _dummy_ by -3
+    create foe _amb1_ every 0 minutes 1 times with 100% success
+
+_A21_ task:
+    when _click1_ and _A2_
+    say 1016
+    log 1017 step 2
+    start timer _amb2t_
+    hide npc _priest_
+    add _priest_ face
+
+_amb2t_ task:
+    say 1015
+    change repute with _dummy_ by -2
+    create foe _amb2_ every 0 minutes 1 times with 100% success
+
+_A31_ task:
+    when _click1_ and _A3_
+    say 1018
+    log 1019 step 3
+    start timer _amb3t_
+    hide npc _priest_
+    add _priest_ face
+
+_amb3t_ task:
+    say 1015
+    change repute with _dummy_ by -2
+    create foe _amb3_ every 0 minutes 1 times with 100% success
+
+_inside1_ task:
+    say 1020
+    start timer _ev1_
+    start timer _ev2_
+
+_inside2_ task:
+    say 1020
+    start timer _ev1_
+    start timer _ev2_
+
+_inside3_ task:
+    say 1020
+    start timer _ev1_
+    start timer _ev2_
+
+_ev1_ task:
+    prompt 1021 yes _out1_ no _out2_
+
+_ev2_ task:
+    say 1026
+    log 1027 step 3
+    drop _priest_ face
+
+variable _out1_
+variable _out2_
+
+_outcome1_ task:
+    when _out1_ and _skill1_
+    say 1022
+    change repute with _questgiver_ by +1
+
+_ouctome2_ task:
+    when _out2_ and _skill2_
+    say 1023
+    change repute with _questgiver_ by +1
+
+_failure1_ task:
+    when _out1_ and not _skill1_ and _B1_
+    say 1024
+    drop _priest_ face
+    end quest
+
+_luck1_ task:
+    when _out1_ and not _skill1_ and _B2_
+    say 1025
+
+_failure2_ task:
+    when _out2_ and not _skill2_ and _B1_
+    say 1024
+    drop _priest_ face
+    end quest
+
+_luck2_ task:
+    when _out2_ and not _skill2_ and _B2_
+    say 1025
+
+_victory_ task:
+    when _qgclicked_ and _ev2_
+    give pc _reward_
+    change repute with _questgiver_ by +1
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _ev2_
+    clear _qgclicked_ _clearclick_

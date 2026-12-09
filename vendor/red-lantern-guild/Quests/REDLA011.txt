@@ -1,0 +1,292 @@
+-- Quest: Red Lantern Guild Quest REDLA011
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA011
+DisplayName: Deliver a Compromising Letter
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                   %pcf, I've got a delivery job for you
+<ce>                 if you're interested. It's a bit hush-hush,
+<ce>            and very cloak and dagger, but you should be up to it.
+<ce>                       It'll take you to __house_.
+<ce>                           What do you think?
+                                     <--->
+<ce>                 We need someone to deliver a letter to
+<ce>                   an agent of the Empire in __house_.
+<ce>               It needs to be done quietly and without fuss.
+<ce>                          Can you manage that?
+
+RefuseQuest:  [1001]
+<ce>                          I'm disappointed %pcn,
+<ce>                   but I'm sure I'll find someone else.
+
+AcceptQuest:  [1002]
+<ce>                Great. Here's the letter, an incriminating
+<ce>                 testament that drops a certain noble of
+<ce>                  %reg right in it. The Blades are very
+<ce>                    interested in this letter and we
+<ce>                    had promised to get it for them.
+<ce>                  Now that we have it, it is your task
+<ce>                    to pass it to an agent of theirs.
+<ce>                       It needs to be in __house_
+<ce>                  as soon as possible. _contact_ will
+<ce>                 meet you there in _house_ and %g1 will
+<ce>                          pay you for the letter.
+<ce> 
+<ce>                     Take the payment as your reward.
+<ce>                There are, of course, various other agents
+<ce>                out to get their hands on this letter too,
+<ce>                            so watch yourself.
+
+QuestFail:  [1003]
+<ce>                   You have failed to get the letter to the
+<ce>                              Blades in time.
+
+QuestComplete:  [1004]
+<ce>                 I won't ask how the Red Lantern acquired
+<ce>              this letter, but our two organizations certainly
+<ce>                 do work well together. Here's _gold_ gold,
+<ce>                 that should suffice as payment. Well done.
+
+RumorsDuringQuest:  [1005]
+ I hear a certain noble has been named in a letter as a traitor. Is paying a bunch of cutthroats to it find before the authorities do.
+ <--->
+ The Knights of %reg are desperately trying to find a missing letter that incriminates a certain noble as a traitor.
+ <--->
+ Apparently, _noble_ has been named as a traitor in a letter, which has gone missing. Everyone is after it. Bet %g1's praying it never gets found.
+ <--->
+ _noble_ has offered a reward to the finders of some letter. 1000 gold... can you believe it? Like anyone would trust %g2 to pay.
+
+RumorsPostfailure:  [1006]
+ _noble_'s influence seems to be growing in %reg.
+
+RumorsPostsuccess:  [1007]
+ _noble_ has suddenly become a loyal supporter of the Emperor and his puppet regent here in %reg, %rn.
+
+QuestorPostsuccess:  [1008]
+ Oh its you, %pcn. My reliable courier who can deliver anything against the odds.
+
+QuestorPostfailure:  [1009]
+ So, the courier who can't deliver the goods returns. What do you want?
+
+Message:  1020
+%qdt:
+ I am on my way to __house_
+ with an illicit letter
+ for _contact_, who will
+ meet me in _house_.
+ I was warned to watch out
+ for other interested parties
+ who would also desire to
+ possess the letter.
+
+Message:  1021
+%qdt:
+ I met with _contact_ but %g1
+ was unable to take the letter.
+ I must meet with a Burglar in
+ __tavern_ instead, and give them
+ the letter in _tavern_.
+ I will recognise the Burglar by using
+ the phrase "Monsters don't just live in
+ caves and dungeons." The Burglar I am
+ to give the letter to will reply,
+ "Yes, they live in palaces and castles too."
+
+Message:  1022
+%qdt:
+ I managed to get the incriminating letter
+ to a Blades agent for _questgiver_ 
+ of __questgiver_ in ___questgiver_
+ and was rewarded _gold_ gold.
+
+Message:  1023
+<ce>                           Are you still here?
+<ce>                     That letter won't deliver itself.
+
+Message:  1024
+<ce>                      Don't give me the letter, %pcf!
+<ce>                  I'm being watched too closely by agents
+<ce>                                 of %reg.
+<ce>                   You must go to __tavern_ and meet with
+<ce>                a Burglar in _tavern_. Give them the letter.
+<ce>                            They will pay you.
+<ce> 
+<ce>                   You will recognise the Burglar by using
+<ce>                               the phrase...
+<ce>               "Monsters don't just live in caves and dungeons." 
+<ce>              The Burglar you must give the letter to will reply,
+<ce>                 "Yes, they live in palaces and castles too."
+<ce>                                 Got it?
+<ce>                     Good. Now, you ain't seen me. Right!
+
+Message:  1025
+<ce>                                   What?
+<ce>               "Monsters don't just live in caves and dungeons?"
+<ce>                       What are you talking about?
+<ce>                      Get away from me, you freak!
+
+Message:  1026
+<ce>                                   What?
+<ce>                  "Monsters don't just what in the what now?"
+<ce>                    Are you trying to pick a fight with me?
+<ce>                   I've been rumbling for a bust up all day!
+<ce>                               Let's do this!
+
+Message:  1027
+<ce>               "Monsters don't just live in caves and dungeons."
+<ce>                    Yes, they live in palaces and castles too.
+<ce>                            Well it's about time!
+<ce>                     There are enemy agents every where!
+<ce>                     Quick, lets get this exchange done!
+
+Message:  1028
+ Did you hear that _noble_ was executed as an enemy of %reg.
+ <--->
+ Some knights took it upon themselves to rid %rn and %reg of the traitor _noble_.
+
+Message:  1030
+%rn, rightful ruler of %reg --
+ 
+ I must worn you that _noble_
+ is plotting against you. Various schemers,
+ the aforementioned chief among them, are
+ agitating for the usurpation of your benign
+ and lawful rule. Their actions must be
+ curtailed at once, for I fear an
+ assassination attempt is forthcoming.
+  
+ Forever your loyal and faithful servant,
+<ce> _lacky_
+
+Message:  1035
+<ce>                      _noble_ wants that letter, you
+<ce>                          conniving Imperial lacky!
+
+Message:  1036
+<ce>                     We claim that letter in the name of
+<ce>                            %rn, ruler of %reg!
+<ce>                    Hand it over to the lawful agents of
+<ce>                          it's rightful recipient?
+
+Message:  1037
+<ce>                     You have made the right choice, %ra.
+<ce>                     The knights of %reg do you the honor
+<ce>                            of letting you live.
+
+Message:  1038
+<ce>                    Then you will die in the name of %reg.
+
+QBN:
+Item _letter_ letter used 1030
+Item _gold_ gold
+
+Person _questgiver_ group Questor
+Person _contact_ faction The_Blades
+Person _noble_ group Noble remote
+Person _lacky_ factiontype Knightly_Guard remote
+
+Place _house_ remote house1
+Place _tavern_ remote tavern
+
+Clock _deadline_ 00:00 0 flag 1 range 3 5
+
+Foe _enemy1_ is Assassin
+Foe _enemy2_ is 2 Knight
+Foe _burglar1_ is Burglar
+Foe _burglar2_ is Burglar
+Foe _burglar3_ is Burglar
+
+--	Quest start-up:
+	start timer _deadline_ 
+	place npc _contact_ at _house_ 
+	place foe _burglar1_ at _tavern_
+	restrain foe _burglar1_
+	log 1020 step 0 
+	get item _letter_ 
+	create foe _enemy1_ every 60 minutes 100 times with 15% success 
+	pc at _tavern_ set _inside_ 
+
+_contactclicked_ task:
+	clicked npc _contact_
+
+_contacttalk_ task:
+	when _contactclicked_
+	say 1024
+	create foe _enemy2_ every 60 minutes 100 times with 15% success 
+	hide npc _contact_ 
+	remove log step 0
+	log 1021 step 1
+
+variable _deadline_
+
+_qgclicked_ task:
+	clicked npc _questgiver_
+	say 1023
+
+variable _inside_
+
+_setup_ task:
+	when _inside_
+	create foe _burglar2_ every 0 minutes 1 times with 100% success
+	restrain foe _burglar2_
+	create foe _burglar3_ every 0 minutes 1 times with 100% success
+	change foe _burglar3_ team 1
+
+_clickedburglar2_ task:
+	clicked foe _burglar2_ 
+
+_mistakenidentity1_ task:
+	when _clickedburglar2_
+	say 1025
+
+_clickedburglar3_ task:
+	clicked foe _burglar3_ 
+	
+_mistakenidentity2_ task:
+	when _clickedburglar3_
+	say 1026
+	change foe _burglar3_ team 0
+
+_clickedburglar1_ task:
+	clicked foe _burglar1_
+
+_success_ task:
+	when _clickedburglar1_
+	say 1027
+	give pc _gold_ 
+	change repute with _contact_ by +5
+	remove log step 0
+	remove log step 1
+	log 1022 step 2
+	end quest 
+
+_injuredenemy1_ task:
+	injured _enemy1_ 
+	say 1035 
+
+_injuredenemy2_ task:
+	injured _enemy2_
+	prompt 1036 yes _yes_ no _no_
+
+_yes_ task:
+	say 1037
+	legal repute +5
+	change repute with _lacky_ by +5
+	change repute with _contact_ by -2
+	rumor mill 1028
+	remove log step 0
+	remove log step 1
+	end quest 
+
+_no_ task:
+	say 1038
+
+_failure_ task:
+	when _deadline_ and not _success_
+	say 1003
+	change repute with _contact_ by -2
+	remove log step 0
+	remove log step 1
+	end quest 

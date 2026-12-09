@@ -1,0 +1,501 @@
+{
+	"Loaded": true,
+	"Name": "Dunkarn Haven",
+	"RegionName": "Gavaudon",
+	"HasDungeon": false,
+	"MapTableData": {
+		"MapId": 225983,
+		"Latitude": 35072,
+		"Longitude": 125824,
+		"LocationType": "TownVillage",
+		"DungeonType": "NoDungeon",
+		"Discovered": true,
+		"Key": 0
+	},
+	"Exterior": {
+		"RecordElement": {
+			"Header": {
+				"X": 32210944,
+				"Y": 8978432,
+				"IsExterior": 32768,
+				"Unknown2": 0,
+				"LocationId": 50110,
+				"IsInterior": 0,
+				"ExteriorLocationId": 0,
+				"LocationName": "Dunkarn Haven"
+			}
+		},
+		"BuildingCount": 53,
+		"Buildings": [
+			{
+				"NameSeed": 23689,
+				"FactionId": 510,
+				"BuildingType": "GeneralStore",
+				"Quality": 0,
+				"Sector": 100,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 16130,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 14,
+				"Sector": 101,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 64003,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 102,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 28310,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 0,
+				"Sector": 103,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 9909,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 9,
+				"Sector": 104,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 40319,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 15,
+				"Sector": 105,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 32655,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 17,
+				"Sector": 106,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 58430,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 11,
+				"Sector": 107,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 19436,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 17,
+				"Sector": 108,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 40585,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 109,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 30008,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 110,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 46440,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 11,
+				"Sector": 111,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 37160,
+				"FactionId": 510,
+				"BuildingType": "WeaponSmith",
+				"Quality": 19,
+				"Sector": 110,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 42693,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 111,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 21047,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 112,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 64192,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 113,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 20552,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 114,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 58891,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 115,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 5355,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 15,
+				"Sector": 116,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 38591,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 11,
+				"Sector": 117,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 20195,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 8,
+				"Sector": 0,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 57617,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 6,
+				"Sector": 1,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 41401,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 5,
+				"Sector": 2,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 17188,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 14,
+				"Sector": 3,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 9996,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 8,
+				"Sector": 4,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 18937,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 5,
+				"Sector": 5,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 26811,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 8,
+				"Sector": 6,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 4619,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 8,
+				"Sector": 7,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 9951,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 16,
+				"Sector": 8,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 59504,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 5,
+				"Sector": 9,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 10201,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 10,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 64122,
+				"FactionId": 510,
+				"BuildingType": "Alchemist",
+				"Quality": 20,
+				"Sector": 11,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 56888,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 12,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 42618,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 10,
+				"Sector": 13,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 42919,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 14,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 8109,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 14,
+				"Sector": 15,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 52995,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 14,
+				"Sector": 16,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 59383,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 5,
+				"Sector": 17,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 38522,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 18,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 21729,
+				"FactionId": 0,
+				"BuildingType": "HouseForSale",
+				"Quality": 19,
+				"Sector": 19,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 19550,
+				"FactionId": 510,
+				"BuildingType": "Alchemist",
+				"Quality": 13,
+				"Sector": 20,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 54936,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 10,
+				"Sector": 10,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 65375,
+				"FactionId": 510,
+				"BuildingType": "Alchemist",
+				"Quality": 5,
+				"Sector": 11,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 63935,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 9,
+				"Sector": 12,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 23232,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 5,
+				"Sector": 13,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 13237,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 16,
+				"Sector": 14,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 53946,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 11,
+				"Sector": 15,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 8050,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 16,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 37309,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 16,
+				"Sector": 17,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 6103,
+				"FactionId": 510,
+				"BuildingType": "Armorer",
+				"Quality": 7,
+				"Sector": 18,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 2149,
+				"FactionId": 510,
+				"BuildingType": "Alchemist",
+				"Quality": 12,
+				"Sector": 19,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 31589,
+				"FactionId": 510,
+				"BuildingType": "ClothingStore",
+				"Quality": 19,
+				"Sector": 20,
+				"LocationId": 50110
+			},
+			{
+				"NameSeed": 15097,
+				"FactionId": 510,
+				"BuildingType": "ClothingStore",
+				"Quality": 12,
+				"Sector": 21,
+				"LocationId": 50110
+			}
+		],
+		"ExteriorData": {
+			"AnotherName": "Dunkarn Haven",
+			"MapId": 225983,
+			"LocationId": 50110,
+			"Width": 2,
+			"Height": 2,
+			"PortTownAndUnknown": 0,
+			"BlockNames": [
+				"GENRAM01.RMB",
+				"WEAPAS02.RMB",
+				"ALCHAL01.RMB",
+				"CLOTAS02.RMB"
+			]
+		}
+	},
+	"Dungeon": {
+		"RecordElement": {
+			"Header": {
+				"X": 32210944,
+				"Y": 8978432,
+				"IsExterior": 0,
+				"Unknown2": 0,
+				"LocationId": 50110,
+				"IsInterior": 0,
+				"ExteriorLocationId": 50110,
+				"LocationName": "Dunkarn Haven"
+			}
+		},
+		"Header": {
+			"BlockCount": 0
+		},
+		"Blocks": null
+	},
+	"Climate": {
+		"WorldClimate": 226,
+		"ClimateType": "Mountain",
+		"NatureSet": "Nature_Mountains",
+		"GroundArchive": 102,
+		"NatureArchive": 510,
+		"SkyBase": 0,
+		"People": "Nord",
+		"Names": null
+	},
+	"Politic": 185,
+	"RegionIndex": 57,
+	"LocationIndex": 0
+}

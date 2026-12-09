@@ -1,0 +1,329 @@
+Quest: BANDENCOUNTER
+DisplayName: Basic Wilderness Encounters - Friendly Bandits
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is watching you!
+<--->
+<ce> You can't help but think this might be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1019
+<ce> Well met, stranger! Say, don't I know ya from somewhere?
+<ce> %pcn? No, never 'eard o' ya!
+<ce> Oh well, won't cause ya any trouble %pcf.
+<ce> ---
+<ce> Say, I'm expecting a trio o' rich merchants coming through
+<ce> 'ere shortly, gonna rob 'em. Perhaps ya'd like t' give us an
+<ce> 'and for a cut o' the take?
+<--->
+<ce> Wait, ya haven't seen a couple of rich types round 'ere
+<ce> 'ave ya? No? Good, we haven't missed 'em then.
+<ce> We won't delay your travels long, %pcf.
+<ce> ---
+<ce> We're getting ready t' bush-whack some rich merchants due
+<ce> by 'ere any moment. Fancy lending an 'and, we'll split 
+<ce> the take, if you're interested?
+<--->
+<ce> Hey, I'm sure I know ya ... aren't you %pcn?
+<ce> That's it, I never forget a name or a face.
+<ce> You 'ave quite the reputation as a freebooter, so you'll
+<ce> get no bother from us.
+<ce> ---
+<ce> We independent types should stick together. Wanna join us
+<ce> in a spot o' high-way robbery? There's a trio o' rich
+<ce> merchants about t' come by 'ere, if ya wanna lend an 'and?
+
+Message:  1020
+<ce> Killin' is easy out 'ere, fool.
+<ce> Give us 200 gold an' ya get to live a while longer!
+<--->
+<ce> Stand an' deliver. Ya money or your life!
+<ce> Fork over 200 gold or ya get sliced an' diced!
+<--->
+<ce> It's dangerous out 'ere all by yourself.
+<ce> Hand over 200 gold an' ya won't get cut up!
+<--->
+<ce> Only a fool or an 'ero would be out 'ere alone.
+<ce> Which ever ya are, give us 200 gold an' you're free t' go!
+
+Message:  1021
+<ce> That's great, %pcf. They'll be 'ere any minute.
+<ce> Stay quiet. We'll jump 'em when they get 'ere.
+<--->
+<ce> Good for you, %pcf. They should pass 'ere any
+<ce> minute. Stay low an' we'll ambush 'em as soon
+<ce> as they appear.
+
+Message:  1022
+<ce> No worries. You better make yourself scarce then,
+<ce> But remmber, what happens in the wilderness, stays in 
+<ce> the wilderness!
+<--->
+<ce> If you're not going to help, you're gonna be a
+<ce> hinderence, cause those merchants could be here any
+<ce> minute and I can't risk you ruining everything, so
+<ce> scarper!
+
+Message:  1023
+<ce> You're as stupid as you look, %ra!
+<ce> If ya won't 'and over the gold, I'll just take it
+<ce> from your cold dead corpse!
+
+Message:  1024
+<ce> Glad ya turned out to be someone who can be
+<ce> reasoned with, %pcf. It's good to know that there
+<ce> are still some civilised people out here in the wilds.
+<ce> ---
+<ce> Now you've 'anded over the 200 gold I'll leave
+<ce> ya to continue your journey. Happy travels, friend.
+
+Message:  1025
+<ce> What! Ya don't even 'ave 200 gold!
+<ce> You've annoyed me now, so I'll just take
+<ce> everything ya own from your corpse!
+
+Message:  1026
+<ce> Well done, %pcf. We certainly showed 'em merchants!
+<ce> Unfortunately, we're taking these big bags o' gold!
+<ce> You can help yourself to their equipment, but if ya
+<ce> want more, well ya can whistle my friend.
+<ce> Unless ya fancy trying t' fight us for it.
+
+QBN:
+
+Foe _2barbarian_ is 2 Barbarian
+Foe _3barbarian_ is 3 Barbarian
+Foe _4barbarian_ is 4 Barbarian
+Foe _2rogue_ is 2 Rogue
+Foe _3rogue_ is 3 Rogue
+Foe _4rogue_ is 4 Rogue
+Foe _merchants_ is 3 Sorcerer
+
+Item _gold_ gold range 3000 to 6000 
+
+Clock _waiting_ 00:03
+Clock _leave1_ 00:03
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+	say 1017
+    restrain foe _2barbarian_
+    restrain foe _3barbarian_
+    restrain foe _4barbarian_
+    restrain foe _2rogue_
+    restrain foe _3rogue_
+    restrain foe _4rogue_
+    start timer _timeout_
+	pick one of _2barbarians_ _3barbarians_ _4barbarians_ _2rogues_ _3rogues_ _4rogues_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+variable _timeout_
+
+_2barbarians_ task:
+	create foe _2barbarian_ every 0 minutes 1 times with 100% success
+
+_3barbarians_ task:
+	create foe _3barbarian_ every 0 minutes 1 times with 100% success
+
+_4barbarians_ task:
+	create foe _4barbarian_ every 0 minutes 1 times with 100% success
+
+_2rogues_ task:
+	create foe _2rogue_ every 0 minutes 1 times with 100% success
+
+_3rogues_ task:
+	create foe _3rogue_ every 0 minutes 1 times with 100% success
+
+_4rogues_ task:
+	create foe _4rogue_ every 0 minutes 1 times with 100% success
+
+_click2barbarian_ task:
+    clicked foe _2barbarian_
+
+_click2rogue_ task:
+    clicked foe _2rogue_
+
+_click3barbarian_ task:
+    clicked foe _3barbarian_
+
+_click3rogue_ task:
+    clicked foe _3rogue_
+
+_click4barbarian_ task:
+    clicked foe _4barbarian_
+
+_click4rogue_ task:
+    clicked foe _4rogue_
+
+_talk2barbarian_ task:
+    when _click2barbarian_ and not _injure2barbarian_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk2rogue_ task:
+    when _click2rogue_ and not _injure2rogue_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3barbarian_ task:
+    when _click3barbarian_ and not _injure3barbarian_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3rogue_ task:
+    when _click3rogue_ and not _injure3rogue_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4barbarian_ task:
+    when _click4barbarian_ and not _injure4barbarian_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4rogue_ task:
+    when _click4rogue_ and not _injure4rogue_
+    prompt 1019 yes _help_ no _donthelp_
+
+_injure2barbarian_ task:
+    injured _2barbarian_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure3barbarian_ task:
+    injured _3barbarian_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure4barbarian_ task:
+    injured _4barbarian_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure2rogue_ task:
+    injured _2rogue_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure3rogue_ task:
+    injured _3rogue_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure4rogue_ task:
+    injured _4rogue_
+    prompt 1020 yes _rob_ no _attack_
+
+_help_ task:
+    say 1021
+	start timer _waiting_
+
+_donthelp_ task:
+	say 1022
+	start timer _leave1_
+
+_waiting_ task:
+	create foe _merchants_ every 0 minutes 1 times with 100% success
+
+_rob_ task:
+	pay 200 money do _leave_ otherwise do _pcpoor_
+
+_attack_ task:
+	say 1023
+
+_leave_ task:
+    say 1024
+	remove foe _2barbarian_
+	remove foe _2rogue_
+	remove foe _3barbarian_
+	remove foe _4barbarian_
+	remove foe _3rogue_
+	remove foe _4rogue_
+    end quest
+
+_leave1_ task:
+	remove foe _2barbarian_
+	remove foe _2rogue_
+	remove foe _3barbarian_
+	remove foe _4barbarian_
+	remove foe _3rogue_
+	remove foe _4rogue_
+    end quest
+
+_pcpoor_ task:
+	say 1025
+	change foe _2barbarian_ team 0
+	change foe _3barbarian_ team 0
+	change foe _4barbarian_ team 0
+ 	change foe _2rogue_ team 0
+ 	change foe _3rogue_ team 0
+ 	change foe _4rogue_ team 0
+
+_killmerchants_ task:
+	killed 3 _merchants_
+
+_kill2barbarians_ task:
+	killed 2 _2barbarian_
+
+_kill3barbarians_ task:
+	killed 3 _3barbarian_
+
+_kill4barbarians_ task:
+	killed 4 _4barbarian_
+
+_kill2rogues_ task:
+	killed 2 _2rogue_
+
+_kill3rogues_ task:
+	killed 3 _3rogue_
+
+_kill4rogues_ task:
+	killed 4 _4rogue_
+
+_killbandits_ task:
+	when _kill2barbarians_ or _kill2rogues_ or _kill3barbarians_ or _kill3rogues_ or _kill4barbarians_ or _kill4rogues_
+
+_killedmerchants_ task:
+	when _killmerchants_ and not _killbandits_
+	say 1026
+	start timer _leave1_
+
+_gold2barbarians_ task:
+	when _killedmerchants_ and _2barbarians_
+	give item _gold_ to _2barbarian_
+
+_gold2rogues_ task:
+	when _killedmerchants_ and _2rogues_
+	give item _gold_ to _2rogue_
+
+_gold3barbarians_ task:
+	when _killedmerchants_ and _3barbarians_
+	give item _gold_ to _3barbarian_
+
+_gold3rogues_ task:
+	when _killedmerchants_ and _3rogues_
+	give item _gold_ to _3rogue_
+
+_gold4barbarians_ task:
+	when _killedmerchants_ and _4barbarians_
+	give item _gold_ to _4barbarian_
+
+_gold4rogues_ task:
+	when _killedmerchants_ and _4rogues_
+	give item _gold_ to _4rogue_
+
+_killedbandits_ task:
+	when _killbandits_ and not _killmerchants_
+	give item _gold_ to _merchants_
+
+_failsafe_ task:
+    when _timeout_
+    end quest

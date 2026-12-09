@@ -1,0 +1,65 @@
+-- QV4 (2026-11-27): the storyline fixture's first step - a letter in hand from the start, a conjurer met at a Mages
+-- Guild hall, a purse. The port's own test content (vendor/rw-test-line/README.md).
+Quest: RWTL01
+DisplayName: A Word Carried
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>          Aldis Venn has left _hall_ without you.
+
+QuestComplete:  [1004]
+<ce>          Aldis Venn presses a purse of _gold_ gold into your hand.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I took a letter from Aldis Venn, a conjurer of the
+ Mages Guild, who is waiting for me at _hall_ in
+ __hall_.
+
+Message:  1011
+%pcn,
+
+     I have a word that needs carrying and no one I
+ trust to carry it. Come to _hall_ in __hall_.
+
+<ce>                              Aldis Venn
+
+Message:  1013
+<ce>        "You came. Good. The word is this: the Guild's
+<ce>         rival is buying secrets. Carry it, and come
+<ce>                   back when you have."
+
+Message:  1014
+Aldis Venn? A conjurer with more secrets than sense.
+<--->
+Venn has taken rooms at _hall_. Hardly sleeps, they say.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 100 to 200
+
+Person _venn_ faction The_Mages_Guild male anyInfo 1014
+Place _hall_ remote magery
+
+Clock _wait_ 30.00:00 0 flag 1 range 0 1
+
+--	Quest start-up:
+	ql name _venn_ Aldis_Venn
+	place npc _venn_ at _hall_
+	start task _courier_
+
+_courier_ task:
+	get item _letter_
+	log 1010 step 0
+	start timer _wait_
+
+_met_ task:
+	clicked npc _venn_
+	say 1013
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

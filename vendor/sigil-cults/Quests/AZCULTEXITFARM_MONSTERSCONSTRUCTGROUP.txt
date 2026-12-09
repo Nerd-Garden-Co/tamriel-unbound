@@ -1,0 +1,72 @@
+Quest: AZCULTEXITFARM_MONSTERSCONSTRUCTGROUP
+    DisplayName: SIGIL Constructs Related Monster Group (Near Homes)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN: 
+
+Clock _cooldown_ 00:18
+
+Foe _monster_ is Iron_atronach
+Foe _monster2_ is Ice_Golem	
+Foe _monster3_ is Stone_Golem	
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _monster_ infighting true
+    change foe _monster2_ infighting true
+    change foe _monster3_ infighting true
+    change foe _monster_ team 0
+    change foe _monster2_ team 0
+    change foe _monster3_ team 0
+    clear _teamfight_
+
+---- Quest startup
+
+setvar _chancecheck_
+
+_cooldown_ task:
+	end quest
+
+_chancecheck_ task:
+    pick one of _spawn1_ _spawn2_ _spawn3_ 
+
+_spawn1_ task:
+	create foe _monster_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_spawn2_ task:
+	create foe _monster2_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_spawn3_ task:
+    create foe _monster3_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_injury1_ task:
+    injured _monster_
+    cast Medusa's_Gaze spell on _monster_
+
+_injury2_ task:
+    injured _monster2_
+    cast Medusa's_Gaze spell on _monster2_
+
+_injury3_ task:
+    injured _monster3_
+    cast Medusa's_Gaze spell on _monster3_
+

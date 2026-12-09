@@ -1,0 +1,6954 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "housing",
+ "version": "1",
+ "law": "src/systems/housing/construction/ (M2-13): hotspot sets per building type (hotspots.json), the furniture catalogue, the build loop; one law two placers",
+ "record": {
+  "placed_by": "rw",
+  "hotspot": "<id> (a kit)",
+  "pieceId": "<id> (a fixture)",
+  "at": "[x, y, z] (room frame)",
+  "settings": "{ per the entry }"
+ },
+ "note": "The house editor lays hotspot kits over a shell's rooms (hotspots.json names the set a building type opens: 4277 Residences layouts reduced) and stands catalogue pieces on them; a player's builder runs the same law. Pieces whose assets live under vendor/decor-index name their fixture model (ARENA2's); Rosy's pieces list their mesh and pictures.",
+ "kits": [
+  {
+   "id": "housing.hotspot-bed",
+   "kind": "kit",
+   "title": "Hotspot: bed",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "bed"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "bed",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-storage",
+   "kind": "kit",
+   "title": "Hotspot: storage",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "storage"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "storage",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-shelf",
+   "kind": "kit",
+   "title": "Hotspot: shelf",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "shelf"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "shelf",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-furniture",
+   "kind": "kit",
+   "title": "Hotspot: furniture",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "furniture"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "furniture",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-light",
+   "kind": "kit",
+   "title": "Hotspot: light",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "light"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "light",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-boxes",
+   "kind": "kit",
+   "title": "Hotspot: boxes",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "boxes"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "boxes",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-books",
+   "kind": "kit",
+   "title": "Hotspot: books",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "books"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "books",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-clothing",
+   "kind": "kit",
+   "title": "Hotspot: clothing",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "clothing"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "clothing",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-misc",
+   "kind": "kit",
+   "title": "Hotspot: misc",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "misc"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "misc",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-arms",
+   "kind": "kit",
+   "title": "Hotspot: arms",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "arms"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "arms",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-treasure",
+   "kind": "kit",
+   "title": "Hotspot: treasure",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "treasure"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "treasure",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-decor",
+   "kind": "kit",
+   "title": "Hotspot: decor",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "decor"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "decor",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-display",
+   "kind": "kit",
+   "title": "Hotspot: display",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "display"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "display",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-rosy-small",
+   "kind": "kit",
+   "title": "Hotspot: rosy-small",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "rosy-small"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "rosy-small",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-rosy-medium",
+   "kind": "kit",
+   "title": "Hotspot: rosy-medium",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "rosy-medium"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "rosy-medium",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-rosy-large",
+   "kind": "kit",
+   "title": "Hotspot: rosy-large",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "rosy-large"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "rosy-large",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.hotspot-rosy-flat",
+   "kind": "kit",
+   "title": "Hotspot: rosy-flat",
+   "law": "src/systems/housing/construction/rooms.js layHotspots / build.js houseBuild (placed_by: player | rw)",
+   "assets": [],
+   "target": "a free cell of a room; the family's pieces build on it",
+   "attach": [
+    "floor",
+    "room"
+   ],
+   "settings": {
+    "family": {
+     "type": "enum",
+     "choices": [
+      "bed",
+      "storage",
+      "shelf",
+      "furniture",
+      "light",
+      "boxes",
+      "books",
+      "clothing",
+      "misc",
+      "arms",
+      "treasure",
+      "decor",
+      "display",
+      "rosy-small",
+      "rosy-medium",
+      "rosy-large",
+      "rosy-flat"
+     ],
+     "default": "rosy-flat"
+    }
+   },
+   "record": {
+    "hotspot": "<room>:<family>:<n>",
+    "family": "rosy-flat",
+    "anchor": "[x, y, z] (room frame)",
+    "placed_by": "rw"
+   }
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "housing.bed-41000",
+   "kind": "fixture",
+   "title": "Bed 41000",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41000"
+   ],
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:bed-41000",
+    "model": 41000,
+    "flat": null,
+    "family": "bed",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 240,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.bed-41001",
+   "kind": "fixture",
+   "title": "Bed 41001",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41001"
+   ],
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:bed-41001",
+    "model": 41001,
+    "flat": null,
+    "family": "bed",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 240,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.bed-41002",
+   "kind": "fixture",
+   "title": "Bed 41002",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41002"
+   ],
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:bed-41002",
+    "model": 41002,
+    "flat": null,
+    "family": "bed",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 240,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42069",
+   "kind": "fixture",
+   "title": "Bed 41000 in blue cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1B.png",
+    "vendor/rosys-resources/Textures/7-1B.png",
+    "vendor/rosys-resources/Textures/5-1B.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1B.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42069",
+    "model": 42069,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 832,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42070",
+   "kind": "fixture",
+   "title": "Bed 41001 in blue cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1B.png",
+    "vendor/rosys-resources/Textures/7-1B.png",
+    "vendor/rosys-resources/Textures/6-1B.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1B.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42070",
+    "model": 42070,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 720,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42071",
+   "kind": "fixture",
+   "title": "Bed 41002 in blue cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1B.png",
+    "vendor/rosys-resources/Textures/5-1B.png",
+    "vendor/rosys-resources/Textures/7-1B.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1B.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42071",
+    "model": 42071,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 1044,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42072",
+   "kind": "fixture",
+   "title": "Bed 41000 in brown cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1Br.png",
+    "vendor/rosys-resources/Textures/7-1Br.png",
+    "vendor/rosys-resources/Textures/5-1Br.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Br.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42072",
+    "model": 42072,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 832,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42073",
+   "kind": "fixture",
+   "title": "Bed 41001 in brown cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1Br.png",
+    "vendor/rosys-resources/Textures/7-1Br.png",
+    "vendor/rosys-resources/Textures/6-1Br.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1Br.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42073",
+    "model": 42073,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 720,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42074",
+   "kind": "fixture",
+   "title": "Bed 41002 in brown cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1Br.png",
+    "vendor/rosys-resources/Textures/5-1Br.png",
+    "vendor/rosys-resources/Textures/7-1Br.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Br.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42074",
+    "model": 42074,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 1044,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42075",
+   "kind": "fixture",
+   "title": "Bed 41000 in green cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1G.png",
+    "vendor/rosys-resources/Textures/7-1G.png",
+    "vendor/rosys-resources/Textures/5-1G.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1G.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42075",
+    "model": 42075,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 832,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42076",
+   "kind": "fixture",
+   "title": "Bed 41001 in green cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1G.png",
+    "vendor/rosys-resources/Textures/7-1G.png",
+    "vendor/rosys-resources/Textures/6-1G.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1G.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42076",
+    "model": 42076,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 720,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42077",
+   "kind": "fixture",
+   "title": "Bed 41002 in green cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1G.png",
+    "vendor/rosys-resources/Textures/5-1G.png",
+    "vendor/rosys-resources/Textures/7-1G.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1G.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42077",
+    "model": 42077,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 1044,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42078",
+   "kind": "fixture",
+   "title": "Bed 41000 in orange cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1O.png",
+    "vendor/rosys-resources/Textures/7-1O.png",
+    "vendor/rosys-resources/Textures/5-1O.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1O.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42078",
+    "model": 42078,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 832,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42079",
+   "kind": "fixture",
+   "title": "Bed 41001 in orange cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1O.png",
+    "vendor/rosys-resources/Textures/7-1O.png",
+    "vendor/rosys-resources/Textures/6-1O.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1O.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42079",
+    "model": 42079,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 720,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42080",
+   "kind": "fixture",
+   "title": "Bed 41002 in orange cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1O.png",
+    "vendor/rosys-resources/Textures/5-1O.png",
+    "vendor/rosys-resources/Textures/7-1O.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1O.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42080",
+    "model": 42080,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 1044,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42081",
+   "kind": "fixture",
+   "title": "Bed 41000 in purple cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1P.png",
+    "vendor/rosys-resources/Textures/7-1P.png",
+    "vendor/rosys-resources/Textures/5-1P.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1P.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42081",
+    "model": 42081,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 832,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42082",
+   "kind": "fixture",
+   "title": "Bed 41001 in purple cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1P.png",
+    "vendor/rosys-resources/Textures/7-1P.png",
+    "vendor/rosys-resources/Textures/6-1P.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1P.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42082",
+    "model": 42082,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 720,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42083",
+   "kind": "fixture",
+   "title": "Bed 41002 in purple cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1P.png",
+    "vendor/rosys-resources/Textures/5-1P.png",
+    "vendor/rosys-resources/Textures/7-1P.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1P.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42083",
+    "model": 42083,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 1044,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42084",
+   "kind": "fixture",
+   "title": "Bed 41000 in yellow cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1Y.png",
+    "vendor/rosys-resources/Textures/7-1Y.png",
+    "vendor/rosys-resources/Textures/5-1Y.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Y.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42084",
+    "model": 42084,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 832,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42085",
+   "kind": "fixture",
+   "title": "Bed 41001 in yellow cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1Y.png",
+    "vendor/rosys-resources/Textures/7-1Y.png",
+    "vendor/rosys-resources/Textures/6-1Y.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1Y.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42085",
+    "model": 42085,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 720,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-42086",
+   "kind": "fixture",
+   "title": "Bed 41002 in yellow cloth",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1Y.png",
+    "vendor/rosys-resources/Textures/5-1Y.png",
+    "vendor/rosys-resources/Textures/7-1Y.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Y.png",
+   "target": "a hotspot of family bed",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-42086",
+    "model": 42086,
+    "flat": null,
+    "family": "bed",
+    "tier": 3,
+    "rank": 75,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:teak",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ],
+      [
+       "cloth:bolt",
+       2
+      ]
+     ]
+    },
+    "gold": 1044,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69420",
+   "kind": "fixture",
+   "title": "Piece 69420",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+    "vendor/rosys-resources/Textures/69420.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69420.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69420",
+    "model": 69420,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69421",
+   "kind": "fixture",
+   "title": "Piece 69421",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+    "vendor/rosys-resources/Textures/69421.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69421.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69421",
+    "model": 69421,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69422",
+   "kind": "fixture",
+   "title": "Piece 69422",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/39a17fc2405447a5.bin",
+    "vendor/rosys-resources/Textures/69422.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69422.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69422",
+    "model": 69422,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 99,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69423",
+   "kind": "fixture",
+   "title": "Piece 69423",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f084d66bbef2df8c.bin",
+    "vendor/rosys-resources/Textures/69423.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69423.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69423",
+    "model": 69423,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 97,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69424",
+   "kind": "fixture",
+   "title": "Piece 69424",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/9e90624d06d46259.bin",
+    "vendor/rosys-resources/Textures/69424.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69424.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69424",
+    "model": 69424,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 97,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69425",
+   "kind": "fixture",
+   "title": "Piece 69425",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/cfdaf6e6a22f0d5b.bin",
+    "vendor/rosys-resources/Textures/69425.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69425.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69425",
+    "model": 69425,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 94,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69426",
+   "kind": "fixture",
+   "title": "Piece 69426",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/40e6960078e56fd7.bin",
+    "vendor/rosys-resources/Textures/69426.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69426.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69426",
+    "model": 69426,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 124,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69427",
+   "kind": "fixture",
+   "title": "Piece 69427",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/3400f16bfb3a74a2.bin",
+    "vendor/rosys-resources/Textures/69427.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69427.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69427",
+    "model": 69427,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 120,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69428",
+   "kind": "fixture",
+   "title": "Piece 69428",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/31ab19d11cc12992.bin",
+    "vendor/rosys-resources/Textures/69428.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69428.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69428",
+    "model": 69428,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 119,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69429",
+   "kind": "fixture",
+   "title": "Piece 69429",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69429.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69429.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69429",
+    "model": 69429,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 127,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69430",
+   "kind": "fixture",
+   "title": "Piece 69430",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/68564f82121231aa.bin",
+    "vendor/rosys-resources/Textures/69430.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69430.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69430",
+    "model": 69430,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69431",
+   "kind": "fixture",
+   "title": "Piece 69431",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69431.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69431.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69431",
+    "model": 69431,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69432",
+   "kind": "fixture",
+   "title": "Piece 69432",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+    "vendor/rosys-resources/Textures/69432.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69432.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69432",
+    "model": 69432,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69433",
+   "kind": "fixture",
+   "title": "Piece 69433",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+    "vendor/rosys-resources/Textures/69433.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69433.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69433",
+    "model": 69433,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69434",
+   "kind": "fixture",
+   "title": "Piece 69434",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+    "vendor/rosys-resources/Textures/69434.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69434.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69434",
+    "model": 69434,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69435",
+   "kind": "fixture",
+   "title": "Piece 69435",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69435.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69435.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69435",
+    "model": 69435,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69436",
+   "kind": "fixture",
+   "title": "Piece 69436",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69436.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69436.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69436",
+    "model": 69436,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69437",
+   "kind": "fixture",
+   "title": "Piece 69437",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69437.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69437.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69437",
+    "model": 69437,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69438",
+   "kind": "fixture",
+   "title": "Piece 69438",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69438.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69438.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69438",
+    "model": 69438,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69439",
+   "kind": "fixture",
+   "title": "Piece 69439",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69439.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69439.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69439",
+    "model": 69439,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69440",
+   "kind": "fixture",
+   "title": "Piece 69440",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69440.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69440.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69440",
+    "model": 69440,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69441",
+   "kind": "fixture",
+   "title": "Piece 69441",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69441.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69441.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69441",
+    "model": 69441,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69442",
+   "kind": "fixture",
+   "title": "Piece 69442",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69442.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69442.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69442",
+    "model": 69442,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69443",
+   "kind": "fixture",
+   "title": "Piece 69443",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+    "vendor/rosys-resources/Textures/69443.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69443.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69443",
+    "model": 69443,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69444",
+   "kind": "fixture",
+   "title": "Piece 69444",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69444.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69444.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69444",
+    "model": 69444,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69445",
+   "kind": "fixture",
+   "title": "Piece 69445",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69445.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69445.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69445",
+    "model": 69445,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69446",
+   "kind": "fixture",
+   "title": "Piece 69446",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69446.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69446.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69446",
+    "model": 69446,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69447",
+   "kind": "fixture",
+   "title": "Piece 69447",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69447.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69447.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69447",
+    "model": 69447,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69448",
+   "kind": "fixture",
+   "title": "Piece 69448",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69448.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69448.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69448",
+    "model": 69448,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 127,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69449",
+   "kind": "fixture",
+   "title": "Piece 69449",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69449.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69449.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69449",
+    "model": 69449,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 127,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69450",
+   "kind": "fixture",
+   "title": "Piece 69450",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69450.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69450.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69450",
+    "model": 69450,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69451",
+   "kind": "fixture",
+   "title": "Piece 69451",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69451.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69451.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69451",
+    "model": 69451,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69452",
+   "kind": "fixture",
+   "title": "Piece 69452",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69452.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69452.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69452",
+    "model": 69452,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69453",
+   "kind": "fixture",
+   "title": "Piece 69453",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69453.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69453.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69453",
+    "model": 69453,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69454",
+   "kind": "fixture",
+   "title": "Piece 69454",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69454.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69454.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69454",
+    "model": 69454,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69455",
+   "kind": "fixture",
+   "title": "Piece 69455",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69455.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69455.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69455",
+    "model": 69455,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69456",
+   "kind": "fixture",
+   "title": "Piece 69456",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69456.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69456.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69456",
+    "model": 69456,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69457",
+   "kind": "fixture",
+   "title": "Piece 69457",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69457.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69457.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69457",
+    "model": 69457,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69458",
+   "kind": "fixture",
+   "title": "Piece 69458",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69458.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69458.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69458",
+    "model": 69458,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69459",
+   "kind": "fixture",
+   "title": "Piece 69459",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69459.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69459.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69459",
+    "model": 69459,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69460",
+   "kind": "fixture",
+   "title": "Piece 69460",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69460.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69460.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69460",
+    "model": 69460,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69461",
+   "kind": "fixture",
+   "title": "Piece 69461",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69461.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69461.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69461",
+    "model": 69461,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 127,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69462",
+   "kind": "fixture",
+   "title": "Piece 69462",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/68564f82121231aa.bin",
+    "vendor/rosys-resources/Textures/69462.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69462.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69462",
+    "model": 69462,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69463",
+   "kind": "fixture",
+   "title": "Piece 69463",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69463.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69463.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69463",
+    "model": 69463,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 95,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69464",
+   "kind": "fixture",
+   "title": "Piece 69464",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69464.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69464.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69464",
+    "model": 69464,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 122,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69465",
+   "kind": "fixture",
+   "title": "Piece 69465",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2ef803264320c172.bin",
+    "vendor/rosys-resources/Textures/69465.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69465.png",
+   "target": "a hotspot of family rosy-large",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69465",
+    "model": 69465,
+    "flat": null,
+    "family": "rosy-large",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 722,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69466",
+   "kind": "fixture",
+   "title": "Piece 69466",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/3ff399be833542ed.bin",
+    "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png",
+    "vendor/rosys-resources/Textures/1-handpainted plain wood texture.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69466",
+    "model": 69466,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 125,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69467",
+   "kind": "fixture",
+   "title": "Piece 69467",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69467.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69467.png",
+   "target": "a hotspot of family rosy-large",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69467",
+    "model": 69467,
+    "flat": null,
+    "family": "rosy-large",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 772,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69468",
+   "kind": "fixture",
+   "title": "Piece 69468",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69468.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69468.png",
+   "target": "a hotspot of family rosy-large",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69468",
+    "model": 69468,
+    "flat": null,
+    "family": "rosy-large",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 772,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69469",
+   "kind": "fixture",
+   "title": "Piece 69469",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69469.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69469.png",
+   "target": "a hotspot of family rosy-large",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69469",
+    "model": 69469,
+    "flat": null,
+    "family": "rosy-large",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 772,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69471",
+   "kind": "fixture",
+   "title": "Cell way in (69471)",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/7bc9429e87656b1c.bin",
+    "vendor/rosys-resources/Textures/69471.png",
+    "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69471.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69471",
+    "model": 69471,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 136,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69472",
+   "kind": "fixture",
+   "title": "Cell way out (69472)",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/7bc9429e87656b1c.bin",
+    "vendor/rosys-resources/Textures/69472.png",
+    "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69472.png",
+   "target": "a hotspot of family rosy-medium",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69472",
+    "model": 69472,
+    "flat": null,
+    "family": "rosy-medium",
+    "tier": 1,
+    "rank": 25,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:oak",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 136,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.rosys-resources.model-69473",
+   "kind": "fixture",
+   "title": "Piece 69473",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69473.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69473.png",
+   "target": "a hotspot of family rosy-large",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:rosys-resources.model-69473",
+    "model": 69473,
+    "flat": null,
+    "family": "rosy-large",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "carpentry",
+     "inputs": [
+      [
+       "plank:cherry",
+       8
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 772,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41003",
+   "kind": "fixture",
+   "title": "Wardrobe 41003",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41003"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41003",
+    "model": 41003,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 522,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41004",
+   "kind": "fixture",
+   "title": "Wardrobe 41004",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41004"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41004",
+    "model": 41004,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 666,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41005",
+   "kind": "fixture",
+   "title": "Shop shelf 41005",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41005"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41005",
+    "model": 41005,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 348,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41006",
+   "kind": "fixture",
+   "title": "Shop shelf 41006",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41006"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41006",
+    "model": 41006,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 430,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41007",
+   "kind": "fixture",
+   "title": "Cabinets 41007",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41007"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41007",
+    "model": 41007,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 178,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41008",
+   "kind": "fixture",
+   "title": "Cabinets 41008",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41008"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41008",
+    "model": 41008,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 178,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41011",
+   "kind": "fixture",
+   "title": "Shop shelf 41011",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41011"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41011",
+    "model": 41011,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 436,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41012",
+   "kind": "fixture",
+   "title": "Shop shelf 41012",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41012"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41012",
+    "model": 41012,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 348,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41013",
+   "kind": "fixture",
+   "title": "Shop shelf 41013",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41013"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41013",
+    "model": 41013,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 430,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41014",
+   "kind": "fixture",
+   "title": "Shop shelf 41014",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41014"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41014",
+    "model": 41014,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 354,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41015",
+   "kind": "fixture",
+   "title": "Shop shelf 41015",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41015"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41015",
+    "model": 41015,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 454,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41016",
+   "kind": "fixture",
+   "title": "Shop shelf 41016",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41016"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41016",
+    "model": 41016,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 330,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41017",
+   "kind": "fixture",
+   "title": "Shop shelf 41017",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41017"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41017",
+    "model": 41017,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 460,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41018",
+   "kind": "fixture",
+   "title": "Shop shelf 41018",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41018"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41018",
+    "model": 41018,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 348,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41019",
+   "kind": "fixture",
+   "title": "Shop shelf 41019",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41019"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41019",
+    "model": 41019,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 444,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41026",
+   "kind": "fixture",
+   "title": "Shop shelf 41026",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41026"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41026",
+    "model": 41026,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 454,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41027",
+   "kind": "fixture",
+   "title": "Shelf 41027",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41027"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41027",
+    "model": 41027,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 330,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41028",
+   "kind": "fixture",
+   "title": "Shop shelf 41028",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41028"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41028",
+    "model": 41028,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 304,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41029",
+   "kind": "fixture",
+   "title": "Shop shelf 41029",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41029"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41029",
+    "model": 41029,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 460,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41031",
+   "kind": "fixture",
+   "title": "Shop shelf 41031",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41031"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41031",
+    "model": 41031,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 454,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41032",
+   "kind": "fixture",
+   "title": "Cupboard 41032",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41032"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41032",
+    "model": 41032,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41033",
+   "kind": "fixture",
+   "title": "Cabinets 41033",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41033"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41033",
+    "model": 41033,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 192,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41034",
+   "kind": "fixture",
+   "title": "Dresser 41034",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41034"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41034",
+    "model": 41034,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 192,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41035",
+   "kind": "fixture",
+   "title": "Shop shelf 41035",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41035"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41035",
+    "model": 41035,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41036",
+   "kind": "fixture",
+   "title": "Shop shelf 41036",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41036"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41036",
+    "model": 41036,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41037",
+   "kind": "fixture",
+   "title": "Shop shelf 41037",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41037"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41037",
+    "model": 41037,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41038",
+   "kind": "fixture",
+   "title": "Cabinets 41038",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41038"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41038",
+    "model": 41038,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 192,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41040",
+   "kind": "fixture",
+   "title": "Shop shelf 41040",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41040"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41040",
+    "model": 41040,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 454,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41041",
+   "kind": "fixture",
+   "title": "Shop shelf 41041",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41041"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41041",
+    "model": 41041,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 354,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41042",
+   "kind": "fixture",
+   "title": "Shop shelf 41042",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41042"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41042",
+    "model": 41042,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 436,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41044",
+   "kind": "fixture",
+   "title": "Shop shelf 41044",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41044"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41044",
+    "model": 41044,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 430,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41046",
+   "kind": "fixture",
+   "title": "Shop shelf 41046",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41046"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41046",
+    "model": 41046,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 436,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41047",
+   "kind": "fixture",
+   "title": "Shop shelf 41047",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41047"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41047",
+    "model": 41047,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 330,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41048",
+   "kind": "fixture",
+   "title": "Shop shelf 41048",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41048"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41048",
+    "model": 41048,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 460,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41049",
+   "kind": "fixture",
+   "title": "Shop shelf 41049",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41049"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41049",
+    "model": 41049,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 328,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41050",
+   "kind": "fixture",
+   "title": "Dresser 41050",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41050"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41050",
+    "model": 41050,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 178,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41051",
+   "kind": "fixture",
+   "title": "Cupboard 41051",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41051"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41051",
+    "model": 41051,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 328,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41800",
+   "kind": "fixture",
+   "title": "Wardrobe 41800",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41800"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41800",
+    "model": 41800,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 522,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41801",
+   "kind": "fixture",
+   "title": "Wardrobe 41801",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41801"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41801",
+    "model": 41801,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 666,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41802",
+   "kind": "fixture",
+   "title": "Cabinets 41802",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41802"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41802",
+    "model": 41802,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 178,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41803",
+   "kind": "fixture",
+   "title": "Dresser 41803",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41803"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41803",
+    "model": 41803,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 178,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41804",
+   "kind": "fixture",
+   "title": "Cupboard 41804",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41804"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41804",
+    "model": 41804,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41805",
+   "kind": "fixture",
+   "title": "Cabinets 41805",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41805"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41805",
+    "model": 41805,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 192,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41806",
+   "kind": "fixture",
+   "title": "Dresser 41806",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41806"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41806",
+    "model": 41806,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 192,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41807",
+   "kind": "fixture",
+   "title": "Cupboard 41807",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41807"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41807",
+    "model": 41807,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41808",
+   "kind": "fixture",
+   "title": "Shop shelf 41808",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41808"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41808",
+    "model": 41808,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41809",
+   "kind": "fixture",
+   "title": "Cupboard 41809",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41809"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41809",
+    "model": 41809,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 318,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41810",
+   "kind": "fixture",
+   "title": "Cabinets 41810",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41810"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41810",
+    "model": 41810,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 192,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-41814",
+   "kind": "fixture",
+   "title": "Cupboard 41814",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 41814"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-41814",
+    "model": 41814,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 328,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74082",
+   "kind": "fixture",
+   "title": "Pedestal, wood and marble",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74082"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74082",
+    "model": 74082,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 742,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74086",
+   "kind": "fixture",
+   "title": "Pedestal, marble",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74086"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74086",
+    "model": 74086,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 516,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74091",
+   "kind": "fixture",
+   "title": "Pedestal, stone",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74091"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74091",
+    "model": 74091,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 402,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74226",
+   "kind": "fixture",
+   "title": "Armour stand (the knight's armour)",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74226"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74226",
+    "model": 74226,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 468,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74237",
+   "kind": "fixture",
+   "title": "Pedestal, wooden",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74237"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74237",
+    "model": 74237,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       4
+      ]
+     ]
+    },
+    "gold": 352,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74800",
+   "kind": "fixture",
+   "title": "Hanging, large",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74800"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74800",
+    "model": 74800,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 724,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74804",
+   "kind": "fixture",
+   "title": "Hanging, large",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74804"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74804",
+    "model": 74804,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 724,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-74806",
+   "kind": "fixture",
+   "title": "Hanging, large",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 74806"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-74806",
+    "model": 74806,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 724,
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "housing.display-75800",
+   "kind": "fixture",
+   "title": "Hanging, small",
+   "law": "src/systems/housing/construction/build.js houseBuild - a built piece is a decor record on its hotspot with `tier`",
+   "assets": [
+    "ARENA2 ARCH3D.BSA model 75800"
+   ],
+   "target": "a hotspot of family display",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    }
+   },
+   "record": {
+    "pieceId": "house:display-75800",
+    "model": 75800,
+    "flat": null,
+    "family": "display",
+    "tier": 2,
+    "rank": 50,
+    "recipe": {
+     "discipline": "masonry",
+     "inputs": [
+      [
+       "stone:block",
+       4
+      ],
+      [
+       "nails:iron",
+       8
+      ]
+     ]
+    },
+    "gold": 384,
+    "placed_by": "rw"
+   }
+  }
+ ]
+}

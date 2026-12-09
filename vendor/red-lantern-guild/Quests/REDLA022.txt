@@ -1,0 +1,824 @@
+-- Quest: Red Lantern Guild Quest REDLA004
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA022
+DisplayName: Service a Client in a Local Tavern
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 We have a client that's payed for a tavern
+<ce>                     servicing, if your interested?
+                                     <--->
+<ce>                  There's a very shady client that has
+<ce>                 requested a servicing in a local tavern.
+<ce>                   Perhaps you could see to their needs?
+                                     <--->
+<ce>              There's a client at a local tavern who doesn't
+<ce>               want to be seen coming here for some reason.
+<ce>                  Could you go and tend to their needs?
+                                     <--->
+<ce>             This is your chance to prove your worth and talent.
+<ce>               There's a client willing to pay a little extra
+<ce>             for a good servicing at a local tavern. Interested?
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+                                     <--->
+<ce>                  Oh well, more fees for the rest of us.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+<ce>             You get paid you know! Or are you just work shy!
+                                     <--->
+<ce>               That's a very blinkered viewpoint my friend.
+<ce>           You clearly don't want to get far in this profession!
+
+AcceptQuest:  [1002]
+<ce>                 The client, an adventurer flush with booty, 
+<ce>                   is =adventurer_ and %g1's waiting at
+<ce>                       _tavern1_ here in __tavern1_.
+<ce>                   Give them the time of their life.
+<ce>            You have =waitingtime_ days to tend to their needs.
+<ce>                  Be sure to get paid 450 gold upfront,
+<ce>                 then come see me after the deed is done.
+                                     <--->
+<ce>                The client, =adventurer_, is waiting at
+<ce>                      _tavern1_ here in __tavern1_.
+<ce>               A mysterious adventurer flush with booty, so
+<ce>                 give them a session they'll never forget.
+<ce>               Try get it done in the next =waitingtime_ days.
+<ce>                Be sure to get the payment of 450 gold, then
+<ce>                      after you've earned it, see me.
+                                     <--->
+<ce>                The client is an adventurer, apparently
+<ce>                    overloaded with ill-gotten gains.
+<ce>                    %g1's called =adventurer_ and is
+<ce>                     waiting at _tavern1_ in __tavern1_.
+<ce>           You've got =waitingtime_ days in which to service %g2.
+<ce>               Be sure to get the payment of 450 gold, then
+<ce>                  make sure they get their money's worth.
+<ce>                   Once you're done, speak to me again.
+
+QuestFail:  [1003]
+<ce>                   What?! You let that adventurer get away?
+<ce>                          Very poor show, %pcn.
+<ce>                You can't let your personal problems get in the
+<ce>                       way of making money. Not here!
+                                     <--->
+<ce>                         You had one job, %pcn!
+<ce>                        What were you thinking?
+<ce>                Never mind, I don't care about your excuses!
+                                     <--->
+<ce>                     That's a very poor show, %pcn.
+<ce>               Letting a flush adventurer get away like that!
+<ce>                  You do know we are here to make money?
+                                     <--->
+<ce>                   I'm very disappointed in you. %pcn!
+<ce>                    I hope you'll do better next time!
+<ce>                       If there is a next time!
+
+QuestComplete:  [1004]
+<ce> Fantastic job, %pcf!
+<--->
+<ce> Good work, %pcf!
+<--->
+<ce> Well done, %pcf!
+<--->
+<ce> That couldn't have gone better, %pcf!
+<--->
+<ce> Good show, %pcf!
+<--->
+<ce> You certainly got the goods, %pcf... 
+<ce> and you know how to use 'em!
+<--->
+<ce> You're full of surprises, ain't ya %pcf!
+<--->
+<ce> Damn, but you're good %pcf!
+<--->
+<ce> You're the greatest, %pcf.
+<ce> I think I could fall for you.
+<--->
+<ce> You're quite the catch, %pcf.
+<ce> I wish I could make you mine!
+
+RumorsPostfailure:  [1006]
+At least the Red Lantern bawdy houses seem to be doing a roaring trade... more than they can handle apparently.
+<--->
+The Red Lantern are being kept busy at the moment. They're even turning people down it seems.
+<--->
+Have you heard about the Red Lantern bawdy houses? They're supposed to cater to anyone who has the gold.
+
+RumorsPostsuccess:  [1007]
+Some adventurer has been singing your praises. Says they had a real good time with you, %pcf.
+<--->
+Have you heard about the Red Lantern bawdy houses? They cater to anyone who has the gold.
+<--->
+An adventurer is looking for a particular Red Lantern prostitute. Rocked their world it seems.
+<--->
+At least the Red Lantern bawdy houses seem to be doing a roaring trade.
+<--->
+The Red Lantern are being kept busy at the moment. They're raking in the money apparently.
+<--->
+There must be something in the air, the Red Lantern is busier than ever.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. That adventurer you serviced has been telling anyone and everyone about how good you were.
+<--->
+That adventurer you serviced is all love sick apparently. I think they may be smitten.
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. I hope you realise what a mistake you made last time.
+<--->
+That adventurer you turned down, their associates have been bad-mouthing the Red Lantern all round town. We expect better of you, %pcn!
+
+QuestLogEntry:  [1010]
+%qdt
+ _qgiver_ in __qgiver_ of ___qgiver_
+ asked me to service an adventurer named
+ =adventurer_ whose staying at
+ _tavern1_ of __tavern1_. 
+ I have =waitingtime_ days to do the deed
+ and then report back for my reward.
+
+Message:  1011
+%qdt:
+I serviced an adventurer named =adventurer_
+in _tavern1_ of __tavern1_
+and showed them a real good time. I must now
+return to _qgiver_ in
+__qgiver_ at ___qgiver_ for my
+reward of 225 gold pieces.
+Unfortunately, I now have an ich that you cannot scratch in polite society.
+
+Message:  1012
+<ce>                    Well hello there, sweet-cheeks.
+<ce>             You look like your worth way more than 450 gold.
+<ce>                 Here's the fee, if you still want it?
+                                     <--->
+<ce>                We can do it like a pair of wolves in heat?
+<ce>               I'm gonna make you earn that 450 gold pieces.
+<ce>                           Do we have a deal?
+                                     <--->
+<ce>                   You'll let me use you as a plaything?
+<ce>                And it'll only cost me 450? I'm in heaven!
+<ce>                            Let's do this?
+                                     <--->
+<ce>                  450 gold pieces and you're all mine?
+<ce>                   I can do whatever I want with you?
+<ce>                Say the word babe and the money is yours?
+
+Message:  1013
+<ce>                         Enough of the talking.
+<ce>                     Now get down and dirty with me.
+                                     <--->
+<ce>                        Now take me, I'm yours.
+                                     <--->
+<ce>             Now, let's do something we can both be ashamed of.
+                                     <--->
+<ce>          Now service me like you've never serviced anyone before.
+                                     <--->
+<ce>              Now, let's get down to the business of pleasure.
+
+Message:  1014
+<ce>                       What?! Your refusing me?
+<ce>                   What kind of a prostitute are you?
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+                                     <--->
+<ce>                       You're turning me away?
+<ce>           The Red Lantern seems to have the wrong priorities.
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+                                     <--->
+<ce>                 You too good for my money, is that it?
+<ce>                    I'm going to lodge a complaint!
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+                                     <--->
+<ce>                  My money not good enough for you, eh?
+<ce>                  Then I shall take my money elsewhere!
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+
+Message:  1015
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                        I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                       Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Sanguine that was amazing, %pcf.
+<ce>                       I can barely stop blushing!
+                                     <--->
+<ce>                          Let's get down to it!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                  By Sanguine that was incredible, %pcf.
+                                     <--->
+<ce>                               Splendid!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                        I want my money's worth.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                        That was SO good, %pcf.
+                                     <--->
+<ce>                        Right then, lets do the do.
+<ce>                         Time is money, afterall.
+<ce>                                  ...
+<ce>                           Quick, Touch me.
+<ce>                           Oh, that's good.
+<ce>                                  ...
+<ce>                      Caress me. Yeah, that's right.
+<ce>                                  ...
+<ce>                          There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                               Oooh! Aaah!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                         That was the best ever!
+
+Message:  1016
+<ce>                   No prostitute turns me down without
+<ce>                          getting a beating!
+
+Message:  1017
+<ce>                   Thank you for the happy ending, %pcf.
+<ce>                       It was worth every penny.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                I usually last a lot longer than that, %pcf.
+<ce>                      But you were such a good lover,
+<ce>                         I couldn't contain myself.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                 Well, it's certainly true that you get
+<ce>                           what you pay for.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                 Good job, %pcf. You earned every penny!
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                    %oth, that was money well spent!
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+
+
+Message:  1018
+%qdt:
+I serviced an adventurer named =adventurer_
+in _tavern1_ of __tavern1_
+and showed them a real good time. I must now
+return to _qgiver_ in
+__qgiver_ at ___qgiver_ for my
+reward of 225 gold pieces.
+
+Message:  1019
+<ce>                   What happened to that client's fee?
+<ce>                          You've spent it?!
+<ce>             Well, this is a very sorry state of affairs!
+<ce>          I'm not sure we'll ever be able to trust you again!
+
+Message:  1020
+<ce>                The client got sick of waiting and has
+<ce>                     left the rendezvous location.
+<ce>               You should report your failure to _qgiver_.
+
+Message:  1021
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                               %oth! NO!
+<ce>                       This isn't doing it for me!
+<ce>                                  ...
+<ce>                       You're doing it all wrong!
+<ce>                         I WANT MY MONEY BACK!
+<ce>                                  ...
+<ce>                       WHAT DO YOU MEAN YOU WON'T
+<ce>                         GIVE ME MY MONEY BACK!
+<ce>                                  ...
+<ce>                      Then I'll teach you a lesson
+<ce>                         AND TAKE MY MONEY BACK!
+
+Message:  1022
+<ce>                 I'm afraid rude and violent clients are a
+<ce>                     common risk we have to deal with.
+<ce>                  Well done for dealing with it decisively.
+<ce>                    You've proved you can handle yourself
+<ce>                     and still come away with the gold.
+<ce>                            Well done, %pcf.
+<ce>              I'll take 225 gold for the Red Lantern's coffers,
+<ce>                and you keep the other 225. You've earned it.
+
+Message:  1023
+%qdt:
+I tried to service an adventurer 
+named =adventurer_ in
+_tavern1_ of __tavern1_,
+but they weren't happy and by force tried
+to take my fee back. I fought them off and was
+still rewarded 225 gold pieces by the Red Lantern.
+
+Message:  1024
+I serviced an adventurer named =adventurer_
+in _tavern1_ of __tavern1_
+and showed them a real good time. I was rewarded
+225 gold pieces by the Red Lantern Guild.
+
+Message:  1025
+<ce> Your doom is upon you, %pcn!
+<ce> Your actions have consequences, and I have
+<ce> been hired to avenge the death of
+<ce> _victim_! PREPARE TO DIE!
+
+Message:  1026
+_victim_? Never heard of %g2.
+<--->
+I'm pretty sure I've heard that name before ... no, it's no good. I can't remember.
+<--->
+Oh yes, I've heard of _victim_. Some sort of treasure hunter, I think.
+<--->
+There's a story there. _victim_ was a well liked adventurer, made quite the name for %g2self. Was murdered I believe.
+<--->
+_victim_ was one of those adventurer types, allways crawling through dungeons looking for treasure and some such. Dead now, of course.
+<--->
+Bit of a local hero that one. Rumor has it that they were murdered by some %ra freebooter while exploring a dungeon trying to find a treasure hoard.
+<--->
+_victim_ came to a tragic end by all accounts, %g1 had potential to be a great hero one day. Their uncle, _uncle_, seems to be convinced some %ra scoundrel did 'em in.
+
+Message:  1027
+Did you hear about poor _victim_. Murdered by some %ra scum. No offence.
+<--->
+There's a rumor going round that _victim_ was murdered by a crazed %ra in some dungeon ... wasn't you was it?
+<--->
+They say that _victim_ was hunting down a great treasure hoard in a dungeon when he died. Dangerous occupation, treasure hunting.
+<--->
+_victim_'s uncle is claiming %g1 was mudered by a %ra deep in a dungeon ... but how could they possibly know that?
+<--->
+_uncle_ claims to know who killed _victim_, but what do they know, they weren't there after all ... or were they?
+<--->
+_uncle_ is claiming their niece or nephew, I can't remember which, was killed by a %ra in some dungeon. It's a bold claim for someone who wasn't there.
+<--->
+_uncle_ has been shouting out to everyone who'll listen about how some random %ra killed _victim_. Trying to deflect blame me thinks?
+
+Message:  1028
+%qdt:
+I went to service an adventurer named =adventurer_
+in _tavern1_ of __tavern1_, but
+they turned out to be an assassin who tried to
+kill me. Apparently I've been blamed for the death
+of someone called _victim_.
+I must find out all I can about this person, who knows
+how many more assassins may come after me.
+
+Message:  1029
+<ce> Life for a life, %pcn!
+<ce> There's a price on your head for
+<ce> the murder of _victim_!
+<ce> VENGENCE IS UPON YOU THIS DAY!
+
+Message:  1030
+Don't know. Don't care.
+<--->
+_uncle_? Sorry, never heard of %g2.
+<--->
+I believe they can be found in __shop_. Go there and ask around.
+<--->
+_uncle_? The uncle of that adventurer that was killed? Comes from __shop_ I believe.
+<--->
+Some say that _uncle_ might have more to do with _victim_'s death than the %ra that's getting the blame.
+<--->
+Apparently, _uncle_ has some hired killers tracking down the supposed murderer of _victim_. Has no proof though, not enough for the law anyways.
+<--->
+Oh yes. _uncle_ is a pawnbroker. Try _shop_ in __shop_.
+
+Message:  1031
+<ce> Yes, I am the uncle of _victim_.
+<ce> Yes, I hired some assassins to track down %g3 killer.
+<ce> Wait! Your %pcn! Please don't kill me ... please don't ...
+<ce> 
+<ce> What! You didn't kill _victim_?
+<ce> But I have it on good authority that it was you that
+<ce> did the deed! There was a witness! Told me you did it!
+<ce> 
+<ce> I hired a warrior to follow _victim_
+<ce> on one of %g3 foolish escapades, to keep %g2 safe
+<ce> while %g1 goes treasure hunting and what not.
+<ce> 
+<ce> The warrior was named =murderer_ ... haven't
+<ce> seen %g2 since %g1 told me what happened ...
+<ce> oh my, what a fool I am. It was %g2 wasn't it?
+<ce> 
+<ce> I don't know where %g1 can be found ... no, wait.
+<ce> Always said %g1 had a favorite watering-hole where %g1
+<ce> hangs out most evenings with a bunch of %g3 lackies.
+<ce> Try _tavern2_ in __tavern2_, but watch yourself.
+<ce> Kill %g2 for me, if you can, and here's 500 gold for
+<ce> the trouble I've caused you. I'm so sorry.
+<ce> 
+<ce> I'll try and stop the assassins hunting you,
+<ce> but it may take some time. Please forgive me.
+
+Message:  1032
+%qdt:
+I found the person who put a price on my head for
+a murder I didn't commit. _uncle_
+told me it was =murderer_ that said I
+killed _victim_, when in fact
+it was probably them.
+I can most likely find =murderer_ in
+_tavern2_ of __tavern2_ most evenings.
+I must confront %g2 there and put a stop to this.
+
+Message:  1033
+<ce> Your looking for =murderer_?
+<ce> I don't know nothing about no one!
+<ce> Now clear off!
+
+Message:  1034
+<ce> Where's =murderer_?
+<ce> Who's asking!
+<ce> We don't like strangers asking questions round here!
+<ce> Get lost!
+
+Message:  1035
+<ce> Yeh, I'm =murderer_, what's it to ya?
+<ce> Oh, wait! You're %pcn aren't ya?
+<ce> Ha! What's it like with a price on your head?
+<ce> 
+<ce> You're making it easy for me! I kill you and I get
+<ce> paid twice! I got that idiot _victim_'s
+<ce> big bag of treasure and now I get to collect the
+<ce> bounty on your head!
+<ce> 
+<ce> What?! _uncle_ knows it was me! DAMN!
+<ce> Well, no matter. I'm gonna kill you anyway, fool!
+
+Message:  1036
+<ce> (You have killed the warrior who was spreading lies
+<ce> about you being the murderer of _victim_.
+<ce> Congratulations, you have successfully defended your honor!)
+
+Message:  1037
+%qdt:
+I found the person who had been spreading rumors
+that said I killed _victim_,
+when in fact it was them.
+I tracked =murderer_, the actual killer,
+to _tavern2_ of __tavern2_ in ___tavern2_.
+I confronted %g2 there and %g1 paid the ultimate price
+for besmirching my honor. Good riddance.
+
+Message:  1038
+<ce> The client was an assassin?
+<ce> They tried to kill you!
+<ce> Well! That's a bit of a pickle you're in!
+<ce> You better get to the bottom of it, %pcf.
+<ce> We can't have assassins coming after you round here.
+<ce> It's not good for business!
+
+Message:  1039
+<ce>                    Another satisfied customer, %pcf?
+<ce>                   Well done. I'll take the client's fee
+<ce>                   and give you half back for yourself.
+<ce>                           Spend it wisely.
+                                     <--->
+<ce>              Well, I hear the client was very satisfied, %pcf.
+<ce>           That's another 225 gold for the Red Lantern's coffers,
+<ce>                  and 225 gold for you. You've earned it.
+                                     <--->
+<ce>                 From what I hear =adventurer_ was very happy,
+<ce>             so I'd say that went well, %pcf. I'll take the fee
+<ce>                       and here's your half back.
+                                     <--->
+<ce>           By the gods, %pcf, from what I hear, you really gave that
+<ce>           client a good seeing to. They could barely walk straight!
+<ce>                       Here's your half of the fee.
+
+QBN:
+
+Person _qgiver_ group Questor
+Person _victim_ faction The_Fighters_Guild remote anyInfo 1026
+Person _uncle_ group Pawnbroker anyInfo 1030
+
+Place _tavern1_ local tavern
+Place _shop_ remote pawnshop
+Place _tavern2_ remote tavern
+
+Clock _waitingtime_ 4.00:00 6.00:00
+Clock _hunted1_ 1.00:00
+Clock _hunted2_ 3.00:00
+
+Foe _adventurer_ is Assassin
+Foe _assassin1_ is Assassin
+Foe _assassin2_ is Assassin
+Foe _murderer_ is Warrior
+Foe _lacky1_ is Spellsword
+Foe _lacky2_ is Archer
+
+Item _reward_ gold range 225 to 225
+Item _fee_ gold range 450 to 450
+Item _money_ gold range 500 to 500
+Item _booty_ gold range 1000 to 3000
+
+-- Quest start-up:
+	start timer _waitingtime_
+	log 1010 step 0
+	place foe _adventurer_ at _tavern1_
+    change foe _adventurer_ team 1
+	pc at _tavern2_ set _inside_ 
+    pick one of _client_ _client_ _client_ _assassin_
+
+variable _client_
+variable _assassin_
+variable _inside_
+
+_adventurerclicked_ task:
+	clicked foe _adventurer_
+
+_clickadventurer_ task:
+	when _adventurerclicked_ and _client_
+	prompt 1012 yes _acceptclient_ no _turndownclient_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 40
+
+_strong_ task:
+	when attribute Personality is at least 60
+
+_verystrong_ task:
+	when attribute Personality is at least 80
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_acceptclient_ task:
+	say 1013
+	get item _fee_
+
+_chance1_ task:
+	when _acceptclient_ and _worstchance_
+	pick one of _sex1_ _sex1_ _sex2_
+
+_chance2_ task:
+	when _acceptclient_ and _evenchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance3_ task:
+	when _acceptclient_ and _goodchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance4_ task:
+	when _acceptclient_ and _bestchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_sex1_ task:
+	say 1015
+	pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+	pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+	pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+	pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+	say 1017
+    train pc Streetwise
+	make pc ill with Witches'_Pox
+	remove log step 0
+	log 1011 step 1
+
+_leprosy_ task:
+	say 1017
+    train pc Streetwise
+	make pc ill with Leprosy
+	remove log step 0
+	log 1011 step 1
+
+_plague_ task:
+	say 1017
+    train pc Streetwise
+	make pc ill with Plague
+	remove log step 0
+	log 1011 step 1
+
+_pcclear_ task:
+	say 1017
+    train pc Streetwise
+	remove log step 0
+	log 1018 step 1
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_success_ task:
+	when _qgiverclicked_ and _acceptclient_
+	pay 450 money do _feepaid_ otherwise do _pcpoor_
+
+_feepaid_ task:
+	say 1039
+	give pc _reward_
+	remove log step 1
+	log 1024 step 2
+	end quest
+
+_pcpoor_ task:
+	say 1019
+	change repute with _qgiver_ by -10
+	remove log step 0
+	remove log step 1
+	end quest
+
+_turndownclient_ task:
+	say 1014
+	pick one of _stropoff_ _turnviolent_
+
+_stropoff_ task:
+	remove foe _adventurer_
+
+_turnviolent_ task:
+	say 1016
+	change foe _adventurer_ team 0
+
+_failure1_ task:
+	when _qgiverclicked_ and _turndownclient_
+	say 1003
+	remove log step 0
+	end quest
+
+_waitingtime_ task:
+	remove foe _adventurer_
+
+_timeout_ task:
+	when _waitingtime_ and not _adventurerclicked_
+	say 1020
+
+_failure2_ task:
+	when _qgiverclicked_ and _timeout_
+	say 1003
+	remove log step 0
+	end quest
+
+_sex2_ task:
+	say 1021
+	change foe _adventurer_ team 0
+
+_fightclient_ task:
+	when _qgiverclicked_ and _sex2_
+	say 1022
+	pay 450 money do _fightfeepaid_ otherwise do _pcpoor_
+
+_fightfeepaid_ task:
+	change repute with _qgiver_ by +5
+	get item _reward_
+	remove log step 0
+	log 1023 step 1
+	end quest
+
+_trouble_ task:
+    when _adventurerclicked_ and _assassin_
+    say 1025
+	dialog link for person _victim_
+	hide npc _victim_
+	rumor mill 1027
+	remove log step 0
+	log 1028 step 1
+    unrestrain foe _adventurer_
+	start timer _hunted1_
+	place npc _uncle_ at _shop_
+
+_troublereport_ task:
+	when _qgiverclicked_ and _trouble_
+	say 1038
+
+_hunted1_ task:
+	create foe _assassin1_ every 720 minutes 6 times with 50% success
+	start timer _hunted2_
+
+_assassin1hurt_ task:
+	injured _assassin1_ saying 1025
+
+_hunted2_ task:
+	create foe _assassin2_ every 720 minutes 6 times with 50% success
+
+_assassin2hurt_ task:
+	injured _assassin2_ saying 1029
+
+_uncleclicked_ task:
+	clicked npc _uncle_ say 1031
+	get item _money_
+	remove log step 1
+	log 1032 step 2
+
+_evening_ task:
+	daily from 18:00 to 23:59
+
+_setup_ task:
+	when _inside_ and _evening_
+	create foe _murderer_ every 0 minutes 1 times with 100% success
+	change foe _murderer_ team 1
+	give item _booty_ to _murderer_
+	create foe _lacky1_ every 0 minutes 1 times with 100% success
+	change foe _lacky1_ team 1
+	create foe _lacky2_ every 0 minutes 1 times with 100% success
+	change foe _lacky2_ team 1
+
+_clicklacky1_ task:
+	clicked foe _lacky1_
+
+_talklacky1_ task:
+	when _clicklacky1_
+	say 1033
+
+_clicklacky2_ task:
+	clicked foe _lacky2_
+
+_talklacky2_ task:
+	when _clicklacky2_
+	say 1034
+
+_clickmurderer_ task:
+	clicked foe _murderer_
+
+_talkmurderer_ task:
+	when _clickmurderer_
+	say 1035
+	change foe _murderer_ team 0
+	change foe _lacky1_ team 0
+	change foe _lacky2_ team 0
+
+_woundedlacky1_ task:
+	injured _lacky1_
+
+_woundedlacky2_ task:
+	injured _lacky2_
+
+_woundedmurderer_ task:
+	injured _murderer_
+
+_attack_ task:
+	when _woundedlacky1_ or _woundedlacky2_ or _woundedmurderer_
+	change foe _murderer_ team 0
+	change foe _lacky1_ team 0
+	change foe _lacky2_ team 0
+
+_killmurderer_ task:
+	killed _murderer_
+
+_endtask_ task:
+	when _killmurderer_
+	say 1036
+	change repute with _victim_ by +5
+	change repute with _uncle_ by +5
+	change repute with _qgiver_ by +5
+	remove log step 2
+	log 1037 step 3
+	end quest

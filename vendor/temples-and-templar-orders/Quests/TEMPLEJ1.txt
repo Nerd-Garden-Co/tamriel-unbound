@@ -1,0 +1,149 @@
+Quest: TEMPLEJ1
+DisplayName: Defective Arcane Construct
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>              May Julianos inspire you to prevail, %pcn.
+<ce>              The quiet life of our respected School has
+<ce>            been rudely interrupted by a failed experiment
+<ce>           that broke out into the community. Our relations
+<ce>            with %crn court have become a little bit more
+<ce>                    complicated, to say the least.
+<ce>        Our temple smith was trying to construct an elemental
+<ce>         night watch to prevent intrusion and theft, but the
+<ce>        creature couldn't tell the difference between a thief
+<ce>         and a treasurer. We already lost a few people trying
+<ce>                    to contain it, because it can
+<ce>                   summon wild animals to its aid.
+<ce>
+<ce>       Do you want to help __questgiver_ and the people of %crn
+<ce>         with the destruction of a malfunctioning construct?
+
+RefuseQuest:  [1001]
+<ce>           The Knights Mentor will get more work then, but
+<ce>           they're already so busy with other tasks, sadly.
+
+AcceptQuest:  [1002]
+<ce>                Your willingness to help __questgiver_
+<ce>         is always welcome, my child, but you need to be well
+<ce>           prepared for the upcoming task. The construct is
+<ce>          in the form of an enchanted Iron Atronach with the
+<ce>          power to fortify itself and teleport wild animals
+<ce>          to its location, so you need to destroy it quickly
+<ce>                before superior numbers overwhelm you.
+<ce>
+<ce>         Fortunately, it is currently recharging in _house1_,
+<ce>          away from the needless eyes of commoners. At least
+<ce>           moderately strong magical attacks will make your
+<ce>             life easier, but poison and shock are better
+<ce>                suited for other opponents. Good luck!
+
+QuestComplete:  [1004]
+<ce>     Your accomplishment saved us from many legal troubles, %pcn.
+<ce>                 Take these items as a gift from the
+<ce>          temple smith himself as a sign of our recognition.
+
+RumorsDuringQuest:  [1005]
+<ce>        _house1_ in __house1_ seems to be trapped or captured
+<ce>                       by something unnatural.
+
+RumorsPostFailure:  [1006]
+<ce>        __questgiver_ has been wreaking havoc around _house1_
+<ce>                            in __house1_.
+
+QuestorPostSuccess:  [1008]
+<ce>                       Welcome back, brave %ra!
+
+QuestorPostFailure:  [1009]
+<ce>  So much wasted time due to your inability to follow orders, %pcn.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ required me to destroy a malfunctioning
+ construct at _house1_ located in __house1_
+ area. My time is limited to =timer_ days in total.
+
+Message:  1011
+<ce>             Guards loyal to Julianos briefed you outside
+<ce>             on the current situation. The construct was
+<ce>                motionless, judging by recent activity
+<ce>              in _house1_. Suddenly, after you enter the
+<ce>             building and close the door, loud noises and
+<ce>              bright lights start to fill the residence.
+<ce>                 You need to be done with the task as
+<ce>                         quickly as possible.
+
+Message:  1012
+<ce>             Everything gradually returns to normal after
+<ce>                     the construct is torn apart.
+<ce>             The remaining animals become confused about
+<ce>            their new surroundings and flee from _house1_.
+<ce>                        Your job here is done.
+
+Message:  1013
+%qdt:
+ __questgiver_ in ___questgiver_ is my last stop for
+ completing a current temple mission. 
+
+Message:  1014
+<ce>             The magical construct reacts to your strike
+<ce>            by fortifying its defenses. You need to finish
+<ce>           tearing it apart as quickly as you possibly can
+
+QBN:
+Item _reward_ magic_item
+Item _reward2_ item class 7 subclass 2
+
+Person _questgiver_ group Questor
+Place _house1_ remote house1
+
+Foe _golem_ is 1 Iron_atronach
+Foe _an1_ is 1 Grizzley_bear
+Foe _an2_ is 1 Sabretooth_tiger
+Foe _an3_ is 1 Giant_scorpion
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place foe _golem_ at _house1_
+    restrain foe _golem_
+    pc at _house1_ set _inside_
+
+_inside_ task:
+    say 1011
+    create foe _an1_ every 3 minutes indefinitely with 100% success
+    create foe _an2_ every 3 minutes indefinitely with 100% success
+    create foe _an3_ every 4 minutes indefinitely with 100% success
+
+_injured_ task:
+    injured _golem_
+    say 1014
+    cast Heal spell on _golem_
+    cast Spell_Reflection spell on _golem_
+    clear _injured_
+
+_slay_ task:
+    killed _golem_
+    say 1012
+    log 1013 step 1
+    enemies clear
+
+_victory_ task:
+    when _qgclicked_ and _slay_
+    give pc _reward_
+    give pc _reward2_
+    legal repute +1
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _slay_
+    clear _qgclicked_ _clearclick_

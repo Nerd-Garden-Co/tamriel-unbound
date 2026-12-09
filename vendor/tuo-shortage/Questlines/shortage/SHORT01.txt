@@ -1,0 +1,61 @@
+-- GUILD-SEA-B2 (2026-11-29): THE SHORTAGE TEMPLATE's one step - a factor met in a tavern names a place short of
+-- supplies; the step closes on the sale at the place's buyer (the `cargo-delivered` act npcBuyers.js says); the purse
+-- the sheet's standard pay. Placeholder prose: one message a panel (the owner's variants come in the content handoff).
+Quest: SHORT01
+DisplayName: A Short Larder
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        The place found its supplies elsewhere.
+
+QuestComplete:  [1004]
+<ce>      The factor counts out _gold_ gold: the stores are
+<ce>                         filled.
+
+QuestLogEntry:  [1010]
+%qdt:
+ A factor at _tavern_ in __tavern_ has work for a
+ captain: a place is short of supplies and pays well
+ for them.
+
+Message:  1013
+<ce>      "A larder somewhere is near empty, and the
+<ce>       steward pays a fortune this week. Bring what
+<ce>        they are short of to their door and sell it.
+<ce>            The purse is yours when the stores fill."
+
+Message:  1014
+A factor with a ledger and a hurry. Supplies, they say.
+<--->
+Someone at _tavern_ is paying captains to carry stores.
+
+QBN:
+Item _gold_ gold range 60 to 120
+
+Person _factor_ faction The_Merchants male anyInfo 1014
+Place _tavern_ remote tavern
+
+Clock _wait_ 14.00:00 0 flag 1 range 0 1
+
+--	Quest start-up:
+	ql name _factor_ Merchants_Factor
+	place npc _factor_ at _tavern_
+	start task _asked_
+
+_asked_ task:
+	log 1010 step 0
+	start timer _wait_
+
+_told_ task:
+	clicked npc _factor_
+	say 1013
+
+_sold_ task:
+	ql act cargo-delivered 1
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

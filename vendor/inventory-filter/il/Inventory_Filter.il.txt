@@ -1,0 +1,1380 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .RegisterInventoryWindow (fields: ['mod'])
+
+---- RegisterInventoryWindow::Awake rva=2050
+  maxstack=8 locals_sig=None size=22
+  IL_0251: ldsfld         RegisterInventoryWindow::mod
+  IL_0256: ldc.i4.1       
+  IL_0257: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_025c: ldstr          "Inventory Finished Init"
+  IL_0261: call           UnityEngine.Debug::Log
+  IL_0266: ret            
+
+---- RegisterInventoryWindow::Start rva=2067
+  maxstack=8 locals_sig=None size=45
+  IL_0268: ldc.i4.s       11
+  IL_026a: ldtoken        typedef:DaggerfallWorkshop.Game.UserInterfaceWindows.AsesinoInventoryWindow
+  IL_026f: call           System.Type::GetTypeFromHandle
+  IL_0274: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::RegisterCustomUIWindow
+  IL_0279: ldc.i4.s       30
+  IL_027b: ldtoken        typedef:DaggerfallWorkshop.Game.UserInterfaceWindows.AsesinoTradeWindow
+  IL_0280: call           System.Type::GetTypeFromHandle
+  IL_0285: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::RegisterCustomUIWindow
+  IL_028a: ldstr          "Inventory registered windows"
+  IL_028f: call           UnityEngine.Debug::Log
+  IL_0294: ret            
+
+---- RegisterInventoryWindow::Init rva=2095
+  maxstack=8 locals_sig=None size=53
+  IL_0296: ldarg.0        
+  IL_0297: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_029c: stsfld         RegisterInventoryWindow::mod
+  IL_02a1: ldstr          "Inventory about to register"
+  IL_02a6: call           UnityEngine.Debug::Log
+  IL_02ab: ldsfld         RegisterInventoryWindow::mod
+  IL_02b0: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_02b5: newobj         UnityEngine.GameObject::.ctor
+  IL_02ba: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_02bf: pop            
+  IL_02c0: ldstr          "Inventory Registered"
+  IL_02c5: call           UnityEngine.Debug::Log
+  IL_02ca: ret            
+
+---- RegisterInventoryWindow::.ctor rva=20cb
+  maxstack=8 locals_sig=None size=7
+  IL_02cc: ldarg.0        
+  IL_02cd: call           UnityEngine.MonoBehaviour::.ctor
+  IL_02d2: ret            
+==== TYPE DaggerfallWorkshop.Game.UserInterfaceWindows.AsesinoTradeWindow (fields: ['localCloseFilterButton', 'filterButtonNeedUpdate', 'localFilterButton', 'localFilterTextBox', 'filterString', 'itemGroupNames'])
+
+---- AsesinoTradeWindow::.ctor rva=20d3
+  maxstack=8 locals_sig=None size=12
+  IL_02d4: ldarg.0        
+  IL_02d5: ldarg.1        
+  IL_02d6: ldarg.2        
+  IL_02d7: ldarg.3        
+  IL_02d8: ldarg.s        argument(0x0004)
+  IL_02da: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::.ctor
+  IL_02df: ret            
+
+---- AsesinoTradeWindow::.ctor rva=20e0
+  maxstack=8 locals_sig=None size=11
+  IL_02e1: ldarg.0        
+  IL_02e2: ldarg.1        
+  IL_02e3: ldarg.2        
+  IL_02e4: ldc.i4.1       
+  IL_02e5: ldnull         
+  IL_02e6: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::.ctor
+  IL_02eb: ret            
+
+---- AsesinoTradeWindow::Setup rva=20ec
+  maxstack=8 locals_sig=None size=13
+  IL_02ed: ldarg.0        
+  IL_02ee: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::Setup
+  IL_02f3: ldarg.0        
+  IL_02f4: call           AsesinoTradeWindow::SetupTargetIconPanelFilterBox
+  IL_02f9: ret            
+
+---- AsesinoTradeWindow::SetupTargetIconPanelFilterBox rva=20fc
+  maxstack=5 locals_sig=token(0x11000001) size=517
+  IL_0308: ldsfld         System.String::Empty
+  IL_030d: stloc.0        
+  IL_030e: ldstr          "Press Filter Button to Open Filter Text Box.Anything typed into text box will autofilter.For negative filter, type '-' in front.For example, -steel weapon will find all weapons not made of steel."
+  IL_0313: stloc.0        
+  IL_0314: ldc.r4         1.0
+  IL_0319: ldc.r4         24.0
+  IL_031e: newobj         UnityEngine.Vector2::.ctor
+  IL_0323: ldc.r4         47.0
+  IL_0328: ldc.r4         8.0
+  IL_032d: newobj         UnityEngine.Vector2::.ctor
+  IL_0332: newobj         UnityEngine.Rect::.ctor
+  IL_0337: ldstr          "filter pattern"
+  IL_033c: ldarg.0        
+  IL_033d: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localTargetIconPanel
+  IL_0342: ldc.i4.m1      
+  IL_0343: ldnull         
+  IL_0344: call           DaggerfallWorkshop.Game.DaggerfallUI::AddTextBoxWithFocus
+  IL_0349: stsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_034e: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_0353: ldc.i4.3       
+  IL_0354: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_0359: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_035e: ldarg.0        
+  IL_035f: ldftn          AsesinoTradeWindow::LocalFilterTextBox_OnType
+  IL_0365: newobj         OnTypeHandler::.ctor
+  IL_036a: callvirt       DaggerfallWorkshop.Game.UserInterface.TextBox::add_OnType
+  IL_036f: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_0374: ldc.i4.1       
+  IL_0375: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_OverridesHotkeySequences
+  IL_037a: ldc.r4         40.0
+  IL_037f: ldc.r4         25.0
+  IL_0384: ldc.r4         15.0
+  IL_0389: ldc.r4         8.0
+  IL_038e: newobj         UnityEngine.Rect::.ctor
+  IL_0393: ldarg.0        
+  IL_0394: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localTargetIconPanel
+  IL_0399: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_039e: stsfld         AsesinoTradeWindow::localFilterButton
+  IL_03a3: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_03a8: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_03ad: ldstr          "Filter"
+  IL_03b2: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_03b7: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_03bc: ldarg.0        
+  IL_03bd: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::defaultToolTip
+  IL_03c2: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_ToolTip
+  IL_03c7: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_03cc: ldloc.0        
+  IL_03cd: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_ToolTipText
+  IL_03d2: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_03d7: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_03dc: ldc.r4         0.75
+  IL_03e1: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextScale
+  IL_03e6: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_03eb: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_03f0: call           UnityEngine.Color::get_black
+  IL_03f5: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowColor
+  IL_03fa: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_03ff: ldc.i4.3       
+  IL_0400: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_0405: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_040a: ldc.i4.1       
+  IL_040b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_0410: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_0415: ldc.r4         0.5
+  IL_041a: ldc.r4         0.5
+  IL_041f: ldc.r4         0.5
+  IL_0424: ldc.r4         0.75
+  IL_0429: newobj         UnityEngine.Color::.ctor
+  IL_042e: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0433: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_0438: ldarg.0        
+  IL_0439: ldftn          AsesinoTradeWindow::LocalFilterButton_OnMouseClick
+  IL_043f: newobj         OnMouseClickHandler::.ctor
+  IL_0444: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0449: ldarg.0        
+  IL_044a: ldc.r4         47.0
+  IL_044f: ldc.r4         25.0
+  IL_0454: ldc.r4         8.0
+  IL_0459: ldc.r4         8.0
+  IL_045e: newobj         UnityEngine.Rect::.ctor
+  IL_0463: ldarg.0        
+  IL_0464: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localTargetIconPanel
+  IL_0469: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_046e: stfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_0473: ldarg.0        
+  IL_0474: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_0479: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_047e: ldstr          "x"
+  IL_0483: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_0488: ldarg.0        
+  IL_0489: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_048e: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0493: ldc.r4         0.75
+  IL_0498: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextScale
+  IL_049d: ldarg.0        
+  IL_049e: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_04a3: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_04a8: call           UnityEngine.Color::get_black
+  IL_04ad: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowColor
+  IL_04b2: ldarg.0        
+  IL_04b3: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_04b8: ldc.i4.3       
+  IL_04b9: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_04be: ldarg.0        
+  IL_04bf: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_04c4: ldc.i4.3       
+  IL_04c5: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_04ca: ldarg.0        
+  IL_04cb: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_04d0: ldc.r4         0.5
+  IL_04d5: ldc.r4         0.5
+  IL_04da: ldc.r4         0.5
+  IL_04df: ldc.r4         0.75
+  IL_04e4: newobj         UnityEngine.Color::.ctor
+  IL_04e9: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_04ee: ldarg.0        
+  IL_04ef: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_04f4: ldarg.0        
+  IL_04f5: ldftn          AsesinoTradeWindow::LocalCloseFilterButton_OnMouseClick
+  IL_04fb: newobj         OnMouseClickHandler::.ctor
+  IL_0500: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0505: ldarg.0        
+  IL_0506: ldc.i4.1       
+  IL_0507: stfld          AsesinoTradeWindow::filterButtonNeedUpdate
+  IL_050c: ret            
+
+---- AsesinoTradeWindow::OnPop rva=230d
+  maxstack=8 locals_sig=None size=13
+  IL_050e: ldarg.0        
+  IL_050f: call           AsesinoTradeWindow::ClearFilterFields
+  IL_0514: ldarg.0        
+  IL_0515: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::OnPop
+  IL_051a: ret            
+
+---- AsesinoTradeWindow::Update rva=231b
+  maxstack=8 locals_sig=None size=56
+  IL_051c: ldarg.0        
+  IL_051d: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::Update
+  IL_0522: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_0527: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::HasFocus
+  IL_052c: brfalse.s      1342
+  IL_052e: ldc.i4.s       13
+  IL_0530: call           UnityEngine.Input::GetKeyDown
+  IL_0535: brfalse.s      1342
+  IL_0537: ldarg.0        
+  IL_0538: ldnull         
+  IL_0539: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::SetFocus
+  IL_053e: ldarg.0        
+  IL_053f: ldfld          AsesinoTradeWindow::filterButtonNeedUpdate
+  IL_0544: brfalse.s      1363
+  IL_0546: ldarg.0        
+  IL_0547: ldc.i4.0       
+  IL_0548: stfld          AsesinoTradeWindow::filterButtonNeedUpdate
+  IL_054d: ldarg.0        
+  IL_054e: call           AsesinoTradeWindow::UpdateFilterButton
+  IL_0553: ret            
+
+---- AsesinoTradeWindow::SelectTabPage rva=2354
+  maxstack=8 locals_sig=None size=31
+  IL_0555: ldarg.0        
+  IL_0556: ldarg.1        
+  IL_0557: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::SelectTabPage
+  IL_055c: ldarg.0        
+  IL_055d: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::FilterRemoteItems
+  IL_0562: ldarg.0        
+  IL_0563: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemListScroller
+  IL_0568: ldarg.0        
+  IL_0569: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_056e: callvirt       DaggerfallWorkshop.Game.UserInterface.ItemListScroller::set_Items
+  IL_0573: ret            
+
+---- AsesinoTradeWindow::FilterLocalItems rva=2374
+  maxstack=2 locals_sig=token(0x11000002) size=284
+  IL_0580: ldarg.0        
+  IL_0581: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItemsFiltered
+  IL_0586: callvirt       ::Clear
+  IL_058b: ldarg.0        
+  IL_058c: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_WindowMode
+  IL_0591: ldc.i4.2       
+  IL_0592: bne.un.s       1494
+  IL_0594: ldarg.0        
+  IL_0595: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_UsingWagon
+  IL_059a: brtrue.s       1494
+  IL_059c: ldarg.0        
+  IL_059d: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_BasketItems
+  IL_05a2: brfalse.s      1494
+  IL_05a4: ldc.i4.0       
+  IL_05a5: stloc.0        
+  IL_05a6: br.s           1480
+  IL_05a8: ldarg.0        
+  IL_05a9: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_BasketItems
+  IL_05ae: ldloc.0        
+  IL_05af: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_05b4: stloc.1        
+  IL_05b5: ldloc.1        
+  IL_05b6: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_05bb: brtrue.s       1476
+  IL_05bd: ldarg.0        
+  IL_05be: ldloc.1        
+  IL_05bf: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::AddLocalItem
+  IL_05c4: ldloc.0        
+  IL_05c5: ldc.i4.1       
+  IL_05c6: add            
+  IL_05c7: stloc.0        
+  IL_05c8: ldloc.0        
+  IL_05c9: ldarg.0        
+  IL_05ca: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_BasketItems
+  IL_05cf: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_05d4: blt.s          1448
+  IL_05d6: ldarg.0        
+  IL_05d7: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItems
+  IL_05dc: brfalse        1691
+  IL_05e1: ldc.i4.0       
+  IL_05e2: stloc.2        
+  IL_05e3: br             1674
+  IL_05e8: ldarg.0        
+  IL_05e9: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItems
+  IL_05ee: ldloc.2        
+  IL_05ef: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_05f4: stloc.3        
+  IL_05f5: ldloc.3        
+  IL_05f6: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_05fb: brtrue.s       1614
+  IL_05fd: ldarg.0        
+  IL_05fe: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_WindowMode
+  IL_0603: ldc.i4.1       
+  IL_0604: beq.s          1551
+  IL_0606: ldarg.0        
+  IL_0607: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_WindowMode
+  IL_060c: ldc.i4.5       
+  IL_060d: bne.un.s       1596
+  IL_060f: ldarg.0        
+  IL_0610: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_WindowMode
+  IL_0615: ldc.i4.1       
+  IL_0616: bne.un.s       1579
+  IL_0618: ldarg.0        
+  IL_0619: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_ItemTypesAccepted
+  IL_061e: ldloc.3        
+  IL_061f: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_0624: callvirt       ::Contains
+  IL_0629: brtrue.s       1596
+  IL_062b: ldarg.0        
+  IL_062c: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_WindowMode
+  IL_0631: ldc.i4.5       
+  IL_0632: bne.un.s       1614
+  IL_0634: ldloc.3        
+  IL_0635: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEnchanted
+  IL_063a: brfalse.s      1614
+  IL_063c: ldarg.0        
+  IL_063d: ldloc.3        
+  IL_063e: call           AsesinoTradeWindow::ItemPassesFilter
+  IL_0643: brfalse.s      1670
+  IL_0645: ldarg.0        
+  IL_0646: ldloc.3        
+  IL_0647: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::AddLocalItem
+  IL_064c: br.s           1670
+  IL_064e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0653: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0658: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingType
+  IL_065d: brtrue.s       1670
+  IL_065f: ldloc.3        
+  IL_0660: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0665: callvirt       System.String::ToLower
+  IL_066a: ldstr          "potion"
+  IL_066f: callvirt       System.String::Contains
+  IL_0674: brfalse.s      1670
+  IL_0676: ldarg.0        
+  IL_0677: ldloc.3        
+  IL_0678: call           AsesinoTradeWindow::ItemPassesFilter
+  IL_067d: brfalse.s      1670
+  IL_067f: ldarg.0        
+  IL_0680: ldloc.3        
+  IL_0681: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::AddLocalItem
+  IL_0686: ldloc.2        
+  IL_0687: ldc.i4.1       
+  IL_0688: add            
+  IL_0689: stloc.2        
+  IL_068a: ldloc.2        
+  IL_068b: ldarg.0        
+  IL_068c: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItems
+  IL_0691: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0696: blt            1512
+  IL_069b: ret            
+
+---- AsesinoTradeWindow::FilterRemoteItems rva=249c
+  maxstack=2 locals_sig=token(0x11000003) size=141
+  IL_06a8: ldarg.0        
+  IL_06a9: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::get_WindowMode
+  IL_06ae: ldc.i4.3       
+  IL_06af: bne.un.s       1838
+  IL_06b1: ldarg.0        
+  IL_06b2: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_06b7: callvirt       ::Clear
+  IL_06bc: ldarg.0        
+  IL_06bd: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_06c2: brfalse.s      1830
+  IL_06c4: ldc.i4.0       
+  IL_06c5: stloc.0        
+  IL_06c6: br.s           1816
+  IL_06c8: ldarg.0        
+  IL_06c9: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_06ce: ldloc.0        
+  IL_06cf: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_06d4: stloc.1        
+  IL_06d5: ldloc.1        
+  IL_06d6: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_RepairData
+  IL_06db: callvirt       DaggerfallWorkshop.Game.Items.ItemRepairData::IsBeingRepaired
+  IL_06e0: brfalse.s      1775
+  IL_06e2: ldloc.1        
+  IL_06e3: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_RepairData
+  IL_06e8: callvirt       DaggerfallWorkshop.Game.Items.ItemRepairData::IsBeingRepairedHere
+  IL_06ed: brfalse.s      1787
+  IL_06ef: ldarg.0        
+  IL_06f0: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_06f5: ldloc.1        
+  IL_06f6: callvirt       ::Add
+  IL_06fb: ldloc.1        
+  IL_06fc: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_RepairData
+  IL_0701: callvirt       DaggerfallWorkshop.Game.Items.ItemRepairData::IsRepairFinished
+  IL_0706: brfalse.s      1812
+  IL_0708: ldloc.1        
+  IL_0709: ldloc.1        
+  IL_070a: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_070f: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0714: ldloc.0        
+  IL_0715: ldc.i4.1       
+  IL_0716: add            
+  IL_0717: stloc.0        
+  IL_0718: ldloc.0        
+  IL_0719: ldarg.0        
+  IL_071a: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_071f: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0724: blt.s          1736
+  IL_0726: ldarg.0        
+  IL_0727: ldc.i4.0       
+  IL_0728: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::UpdateRepairTimes
+  IL_072d: ret            
+  IL_072e: ldarg.0        
+  IL_072f: call           AsesinoTradeWindow::FilterRemoteItemsWithoutExtraFilter
+  IL_0734: ret            
+
+---- AsesinoTradeWindow::FilterRemoteItemsWithoutExtraFilter rva=2538
+  maxstack=3 locals_sig=token(0x11000004) size=65
+  IL_0744: ldarg.0        
+  IL_0745: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_074a: callvirt       ::Clear
+  IL_074f: ldarg.0        
+  IL_0750: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_0755: brfalse.s      1924
+  IL_0757: ldc.i4.0       
+  IL_0758: stloc.0        
+  IL_0759: br.s           1910
+  IL_075b: ldarg.0        
+  IL_075c: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_0761: ldarg.0        
+  IL_0762: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_0767: ldloc.0        
+  IL_0768: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_076d: callvirt       ::Add
+  IL_0772: ldloc.0        
+  IL_0773: ldc.i4.1       
+  IL_0774: add            
+  IL_0775: stloc.0        
+  IL_0776: ldloc.0        
+  IL_0777: ldarg.0        
+  IL_0778: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_077d: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0782: blt.s          1883
+  IL_0784: ret            
+
+---- AsesinoTradeWindow::ItemPassesFilter rva=2588
+  maxstack=5 locals_sig=token(0x11000005) size=200
+  IL_0794: ldc.i4.0       
+  IL_0795: stloc.0        
+  IL_0796: ldsfld         AsesinoTradeWindow::filterString
+  IL_079b: call           System.String::IsNullOrEmpty
+  IL_07a0: brfalse.s      1956
+  IL_07a2: ldc.i4.1       
+  IL_07a3: ret            
+  IL_07a4: ldsfld         AsesinoTradeWindow::filterString
+  IL_07a9: ldc.i4.1       
+  IL_07aa: newarr         typeref:System.Char
+  IL_07af: dup            
+  IL_07b0: ldc.i4.0       
+  IL_07b1: ldc.i4.s       32
+  IL_07b3: stelem.i2      
+  IL_07b4: callvirt       System.String::Split
+  IL_07b9: stloc.1        
+  IL_07ba: ldc.i4.0       
+  IL_07bb: stloc.2        
+  IL_07bc: br             2129
+  IL_07c1: ldloc.1        
+  IL_07c2: ldloc.2        
+  IL_07c3: ldelem.ref     
+  IL_07c4: stloc.3        
+  IL_07c5: ldloc.3        
+  IL_07c6: callvirt       System.String::Trim
+  IL_07cb: callvirt       System.String::get_Length
+  IL_07d0: ldc.i4.0       
+  IL_07d1: ble.s          2125
+  IL_07d3: ldloc.3        
+  IL_07d4: ldc.i4.0       
+  IL_07d5: callvirt       System.String::get_Chars
+  IL_07da: ldc.i4.s       45
+  IL_07dc: bne.un.s       2074
+  IL_07de: ldloc.3        
+  IL_07df: ldc.i4.0       
+  IL_07e0: ldc.i4.1       
+  IL_07e1: callvirt       System.String::Remove
+  IL_07e6: stloc.s        local(0x0004)
+  IL_07e8: ldc.i4.1       
+  IL_07e9: stloc.0        
+  IL_07ea: ldarg.1        
+  IL_07eb: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_07f0: ldloc.s        local(0x0004)
+  IL_07f2: ldc.i4.5       
+  IL_07f3: callvirt       System.String::IndexOf
+  IL_07f8: ldc.i4.m1      
+  IL_07f9: beq.s          2047
+  IL_07fb: ldc.i4.0       
+  IL_07fc: stloc.0        
+  IL_07fd: br.s           2120
+  IL_07ff: ldsfld         AsesinoTradeWindow::itemGroupNames
+  IL_0804: ldarg.1        
+  IL_0805: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_080a: ldelem.ref     
+  IL_080b: ldloc.s        local(0x0004)
+  IL_080d: ldc.i4.5       
+  IL_080e: callvirt       System.String::IndexOf
+  IL_0813: ldc.i4.m1      
+  IL_0814: beq.s          2120
+  IL_0816: ldc.i4.0       
+  IL_0817: stloc.0        
+  IL_0818: br.s           2120
+  IL_081a: ldc.i4.0       
+  IL_081b: stloc.0        
+  IL_081c: ldarg.1        
+  IL_081d: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0822: ldloc.3        
+  IL_0823: ldc.i4.5       
+  IL_0824: callvirt       System.String::IndexOf
+  IL_0829: ldc.i4.m1      
+  IL_082a: beq.s          2096
+  IL_082c: ldc.i4.1       
+  IL_082d: stloc.0        
+  IL_082e: br.s           2120
+  IL_0830: ldsfld         AsesinoTradeWindow::itemGroupNames
+  IL_0835: ldarg.1        
+  IL_0836: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_083b: ldelem.ref     
+  IL_083c: ldloc.3        
+  IL_083d: ldc.i4.5       
+  IL_083e: callvirt       System.String::IndexOf
+  IL_0843: ldc.i4.m1      
+  IL_0844: beq.s          2120
+  IL_0846: ldc.i4.1       
+  IL_0847: stloc.0        
+  IL_0848: ldloc.0        
+  IL_0849: brtrue.s       2125
+  IL_084b: ldc.i4.0       
+  IL_084c: ret            
+  IL_084d: ldloc.2        
+  IL_084e: ldc.i4.1       
+  IL_084f: add            
+  IL_0850: stloc.2        
+  IL_0851: ldloc.2        
+  IL_0852: ldloc.1        
+  IL_0853: ldlen          
+  IL_0854: conv.i4        
+  IL_0855: blt            1985
+  IL_085a: ldc.i4.1       
+  IL_085b: ret            
+
+---- AsesinoTradeWindow::UpdateFilterButton rva=265c
+  maxstack=2 locals_sig=None size=89
+  IL_0868: ldsfld         AsesinoTradeWindow::filterString
+  IL_086d: brfalse.s      2206
+  IL_086f: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_0874: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Enabled
+  IL_0879: brfalse.s      2206
+  IL_087b: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_0880: ldc.i4.0       
+  IL_0881: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0886: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_088b: ldc.i4.1       
+  IL_088c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0891: ldarg.0        
+  IL_0892: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_0897: ldc.i4.1       
+  IL_0898: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_089d: ret            
+  IL_089e: ldsfld         AsesinoTradeWindow::localFilterButton
+  IL_08a3: ldc.i4.1       
+  IL_08a4: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_08a9: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_08ae: ldc.i4.0       
+  IL_08af: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_08b4: ldarg.0        
+  IL_08b5: ldfld          AsesinoTradeWindow::localCloseFilterButton
+  IL_08ba: ldc.i4.0       
+  IL_08bb: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_08c0: ret            
+
+---- AsesinoTradeWindow::ClearFilterFields rva=26c1
+  maxstack=8 locals_sig=None size=28
+  IL_08c2: ldnull         
+  IL_08c3: stsfld         AsesinoTradeWindow::filterString
+  IL_08c8: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_08cd: ldsfld         System.String::Empty
+  IL_08d2: callvirt       DaggerfallWorkshop.Game.UserInterface.TextBox::set_Text
+  IL_08d7: ldarg.0        
+  IL_08d8: call           AsesinoTradeWindow::UpdateFilterButton
+  IL_08dd: ret            
+
+---- AsesinoTradeWindow::LocalFilterButton_OnMouseClick rva=26de
+  maxstack=8 locals_sig=None size=28
+  IL_08df: ldstr          ""
+  IL_08e4: stsfld         AsesinoTradeWindow::filterString
+  IL_08e9: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_08ee: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::SetFocus
+  IL_08f3: ldarg.0        
+  IL_08f4: ldc.i4.1       
+  IL_08f5: stfld          AsesinoTradeWindow::filterButtonNeedUpdate
+  IL_08fa: ret            
+
+---- AsesinoTradeWindow::LocalCloseFilterButton_OnMouseClick rva=26fb
+  maxstack=8 locals_sig=None size=21
+  IL_08fc: ldarg.0        
+  IL_08fd: call           AsesinoTradeWindow::ClearFilterFields
+  IL_0902: ldarg.0        
+  IL_0903: ldc.i4.0       
+  IL_0904: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_0909: ldarg.0        
+  IL_090a: ldc.i4.1       
+  IL_090b: stfld          AsesinoTradeWindow::filterButtonNeedUpdate
+  IL_0910: ret            
+
+---- AsesinoTradeWindow::LocalFilterTextBox_OnType rva=2711
+  maxstack=8 locals_sig=None size=28
+  IL_0912: ldsfld         AsesinoTradeWindow::localFilterTextBox
+  IL_0917: callvirt       DaggerfallWorkshop.Game.UserInterface.TextBox::get_Text
+  IL_091c: callvirt       System.String::ToLower
+  IL_0921: stsfld         AsesinoTradeWindow::filterString
+  IL_0926: ldarg.0        
+  IL_0927: ldc.i4.0       
+  IL_0928: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_092d: ret            
+
+---- AsesinoTradeWindow::.cctor rva=2730
+  maxstack=4 locals_sig=None size=271
+  IL_093c: ldnull         
+  IL_093d: stsfld         AsesinoTradeWindow::filterString
+  IL_0942: ldc.i4.s       29
+  IL_0944: newarr         typeref:System.String
+  IL_0949: dup            
+  IL_094a: ldc.i4.0       
+  IL_094b: ldstr          "drugs"
+  IL_0950: stelem.ref     
+  IL_0951: dup            
+  IL_0952: ldc.i4.1       
+  IL_0953: ldstr          "uselessitems1"
+  IL_0958: stelem.ref     
+  IL_0959: dup            
+  IL_095a: ldc.i4.2       
+  IL_095b: ldstr          "armor"
+  IL_0960: stelem.ref     
+  IL_0961: dup            
+  IL_0962: ldc.i4.3       
+  IL_0963: ldstr          "weapons"
+  IL_0968: stelem.ref     
+  IL_0969: dup            
+  IL_096a: ldc.i4.4       
+  IL_096b: ldstr          "magicitems"
+  IL_0970: stelem.ref     
+  IL_0971: dup            
+  IL_0972: ldc.i4.5       
+  IL_0973: ldstr          "artifacts"
+  IL_0978: stelem.ref     
+  IL_0979: dup            
+  IL_097a: ldc.i4.6       
+  IL_097b: ldstr          "mensclothing"
+  IL_0980: stelem.ref     
+  IL_0981: dup            
+  IL_0982: ldc.i4.7       
+  IL_0983: ldstr          "books"
+  IL_0988: stelem.ref     
+  IL_0989: dup            
+  IL_098a: ldc.i4.8       
+  IL_098b: ldstr          "furniture"
+  IL_0990: stelem.ref     
+  IL_0991: dup            
+  IL_0992: ldc.i4.s       9
+  IL_0994: ldstr          "uselessitems2"
+  IL_0999: stelem.ref     
+  IL_099a: dup            
+  IL_099b: ldc.i4.s       10
+  IL_099d: ldstr          "religiousitems"
+  IL_09a2: stelem.ref     
+  IL_09a3: dup            
+  IL_09a4: ldc.i4.s       11
+  IL_09a6: ldstr          "maps"
+  IL_09ab: stelem.ref     
+  IL_09ac: dup            
+  IL_09ad: ldc.i4.s       12
+  IL_09af: ldstr          "womensclothing"
+  IL_09b4: stelem.ref     
+  IL_09b5: dup            
+  IL_09b6: ldc.i4.s       13
+  IL_09b8: ldstr          "paintings"
+  IL_09bd: stelem.ref     
+  IL_09be: dup            
+  IL_09bf: ldc.i4.s       14
+  IL_09c1: ldstr          "gems"
+  IL_09c6: stelem.ref     
+  IL_09c7: dup            
+  IL_09c8: ldc.i4.s       15
+  IL_09ca: ldstr          "plantingredients1"
+  IL_09cf: stelem.ref     
+  IL_09d0: dup            
+  IL_09d1: ldc.i4.s       16
+  IL_09d3: ldstr          "plantingredients2"
+  IL_09d8: stelem.ref     
+  IL_09d9: dup            
+  IL_09da: ldc.i4.s       17
+  IL_09dc: ldstr          "creatureingredients1"
+  IL_09e1: stelem.ref     
+  IL_09e2: dup            
+  IL_09e3: ldc.i4.s       18
+  IL_09e5: ldstr          "creatureingredients2"
+  IL_09ea: stelem.ref     
+  IL_09eb: dup            
+  IL_09ec: ldc.i4.s       19
+  IL_09ee: ldstr          "creatureingredients3"
+  IL_09f3: stelem.ref     
+  IL_09f4: dup            
+  IL_09f5: ldc.i4.s       20
+  IL_09f7: ldstr          "miscellaneousingredients1"
+  IL_09fc: stelem.ref     
+  IL_09fd: dup            
+  IL_09fe: ldc.i4.s       21
+  IL_0a00: ldstr          "metalingredients"
+  IL_0a05: stelem.ref     
+  IL_0a06: dup            
+  IL_0a07: ldc.i4.s       22
+  IL_0a09: ldstr          "miscellaneousingredients2"
+  IL_0a0e: stelem.ref     
+  IL_0a0f: dup            
+  IL_0a10: ldc.i4.s       23
+  IL_0a12: ldstr          "transportation"
+  IL_0a17: stelem.ref     
+  IL_0a18: dup            
+  IL_0a19: ldc.i4.s       24
+  IL_0a1b: ldstr          "deeds"
+  IL_0a20: stelem.ref     
+  IL_0a21: dup            
+  IL_0a22: ldc.i4.s       25
+  IL_0a24: ldstr          "jewellery"
+  IL_0a29: stelem.ref     
+  IL_0a2a: dup            
+  IL_0a2b: ldc.i4.s       26
+  IL_0a2d: ldstr          "questitems"
+  IL_0a32: stelem.ref     
+  IL_0a33: dup            
+  IL_0a34: ldc.i4.s       27
+  IL_0a36: ldstr          "miscitems"
+  IL_0a3b: stelem.ref     
+  IL_0a3c: dup            
+  IL_0a3d: ldc.i4.s       28
+  IL_0a3f: ldstr          "currency"
+  IL_0a44: stelem.ref     
+  IL_0a45: stsfld         AsesinoTradeWindow::itemGroupNames
+  IL_0a4a: ret            
+==== TYPE DaggerfallWorkshop.Game.UserInterfaceWindows.AsesinoInventoryWindow (fields: ['localCloseFilterButton', 'filterButtonNeedUpdate', 'localFilterButton', 'localFilterTextBox', 'filterString', 'itemGroupNames'])
+
+---- AsesinoInventoryWindow::.ctor rva=284b
+  maxstack=8 locals_sig=None size=9
+  IL_0a4c: ldarg.0        
+  IL_0a4d: ldarg.1        
+  IL_0a4e: ldarg.2        
+  IL_0a4f: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::.ctor
+  IL_0a54: ret            
+
+---- AsesinoInventoryWindow::Setup rva=2855
+  maxstack=8 locals_sig=None size=13
+  IL_0a56: ldarg.0        
+  IL_0a57: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Setup
+  IL_0a5c: ldarg.0        
+  IL_0a5d: call           AsesinoInventoryWindow::SetupTargetIconPanelFilterBox
+  IL_0a62: ret            
+
+---- AsesinoInventoryWindow::Update rva=2863
+  maxstack=8 locals_sig=None size=56
+  IL_0a64: ldarg.0        
+  IL_0a65: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Update
+  IL_0a6a: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0a6f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::HasFocus
+  IL_0a74: brfalse.s      2694
+  IL_0a76: ldc.i4.s       13
+  IL_0a78: call           UnityEngine.Input::GetKeyDown
+  IL_0a7d: brfalse.s      2694
+  IL_0a7f: ldarg.0        
+  IL_0a80: ldnull         
+  IL_0a81: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::SetFocus
+  IL_0a86: ldarg.0        
+  IL_0a87: ldfld          AsesinoInventoryWindow::filterButtonNeedUpdate
+  IL_0a8c: brfalse.s      2715
+  IL_0a8e: ldarg.0        
+  IL_0a8f: ldc.i4.0       
+  IL_0a90: stfld          AsesinoInventoryWindow::filterButtonNeedUpdate
+  IL_0a95: ldarg.0        
+  IL_0a96: call           AsesinoInventoryWindow::UpdateFilterButton
+  IL_0a9b: ret            
+
+---- AsesinoInventoryWindow::SetupTargetIconPanelFilterBox rva=289c
+  maxstack=5 locals_sig=token(0x11000001) size=517
+  IL_0aa8: ldsfld         System.String::Empty
+  IL_0aad: stloc.0        
+  IL_0aae: ldstr          "Press Filter Button to Open Filter Text Box.Anything typed into text box will autofilter.For negative filter, type '-' in front.For example, -steel weapon will find all weapons not made of steel."
+  IL_0ab3: stloc.0        
+  IL_0ab4: ldc.r4         1.0
+  IL_0ab9: ldc.r4         24.0
+  IL_0abe: newobj         UnityEngine.Vector2::.ctor
+  IL_0ac3: ldc.r4         47.0
+  IL_0ac8: ldc.r4         8.0
+  IL_0acd: newobj         UnityEngine.Vector2::.ctor
+  IL_0ad2: newobj         UnityEngine.Rect::.ctor
+  IL_0ad7: ldstr          "filter pattern"
+  IL_0adc: ldarg.0        
+  IL_0add: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localTargetIconPanel
+  IL_0ae2: ldc.i4.m1      
+  IL_0ae3: ldnull         
+  IL_0ae4: call           DaggerfallWorkshop.Game.DaggerfallUI::AddTextBoxWithFocus
+  IL_0ae9: stsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0aee: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0af3: ldc.i4.3       
+  IL_0af4: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_0af9: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0afe: ldarg.0        
+  IL_0aff: ldftn          AsesinoInventoryWindow::LocalFilterTextBox_OnType
+  IL_0b05: newobj         OnTypeHandler::.ctor
+  IL_0b0a: callvirt       DaggerfallWorkshop.Game.UserInterface.TextBox::add_OnType
+  IL_0b0f: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0b14: ldc.i4.1       
+  IL_0b15: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_OverridesHotkeySequences
+  IL_0b1a: ldc.r4         40.0
+  IL_0b1f: ldc.r4         25.0
+  IL_0b24: ldc.r4         15.0
+  IL_0b29: ldc.r4         8.0
+  IL_0b2e: newobj         UnityEngine.Rect::.ctor
+  IL_0b33: ldarg.0        
+  IL_0b34: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localTargetIconPanel
+  IL_0b39: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_0b3e: stsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b43: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b48: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0b4d: ldstr          "Filter"
+  IL_0b52: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_0b57: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b5c: ldarg.0        
+  IL_0b5d: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::defaultToolTip
+  IL_0b62: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_ToolTip
+  IL_0b67: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b6c: ldloc.0        
+  IL_0b6d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_ToolTipText
+  IL_0b72: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b77: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0b7c: ldc.r4         0.75
+  IL_0b81: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextScale
+  IL_0b86: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b8b: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0b90: call           UnityEngine.Color::get_black
+  IL_0b95: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowColor
+  IL_0b9a: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0b9f: ldc.i4.3       
+  IL_0ba0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_0ba5: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0baa: ldc.i4.1       
+  IL_0bab: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_0bb0: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0bb5: ldc.r4         0.5
+  IL_0bba: ldc.r4         0.5
+  IL_0bbf: ldc.r4         0.5
+  IL_0bc4: ldc.r4         0.75
+  IL_0bc9: newobj         UnityEngine.Color::.ctor
+  IL_0bce: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0bd3: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0bd8: ldarg.0        
+  IL_0bd9: ldftn          AsesinoInventoryWindow::LocalFilterButton_OnMouseClick
+  IL_0bdf: newobj         OnMouseClickHandler::.ctor
+  IL_0be4: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0be9: ldarg.0        
+  IL_0bea: ldc.r4         47.0
+  IL_0bef: ldc.r4         25.0
+  IL_0bf4: ldc.r4         8.0
+  IL_0bf9: ldc.r4         8.0
+  IL_0bfe: newobj         UnityEngine.Rect::.ctor
+  IL_0c03: ldarg.0        
+  IL_0c04: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localTargetIconPanel
+  IL_0c09: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_0c0e: stfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c13: ldarg.0        
+  IL_0c14: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c19: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0c1e: ldstr          "x"
+  IL_0c23: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_0c28: ldarg.0        
+  IL_0c29: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c2e: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0c33: ldc.r4         0.75
+  IL_0c38: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextScale
+  IL_0c3d: ldarg.0        
+  IL_0c3e: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c43: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_0c48: call           UnityEngine.Color::get_black
+  IL_0c4d: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowColor
+  IL_0c52: ldarg.0        
+  IL_0c53: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c58: ldc.i4.3       
+  IL_0c59: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_0c5e: ldarg.0        
+  IL_0c5f: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c64: ldc.i4.3       
+  IL_0c65: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_0c6a: ldarg.0        
+  IL_0c6b: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c70: ldc.r4         0.5
+  IL_0c75: ldc.r4         0.5
+  IL_0c7a: ldc.r4         0.5
+  IL_0c7f: ldc.r4         0.75
+  IL_0c84: newobj         UnityEngine.Color::.ctor
+  IL_0c89: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0c8e: ldarg.0        
+  IL_0c8f: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0c94: ldarg.0        
+  IL_0c95: ldftn          AsesinoInventoryWindow::LocalCloseFilterButton_OnMouseClick
+  IL_0c9b: newobj         OnMouseClickHandler::.ctor
+  IL_0ca0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0ca5: ldarg.0        
+  IL_0ca6: ldc.i4.1       
+  IL_0ca7: stfld          AsesinoInventoryWindow::filterButtonNeedUpdate
+  IL_0cac: ret            
+
+---- AsesinoInventoryWindow::OnPop rva=2aad
+  maxstack=8 locals_sig=None size=13
+  IL_0cae: ldarg.0        
+  IL_0caf: call           AsesinoInventoryWindow::ClearFilterFields
+  IL_0cb4: ldarg.0        
+  IL_0cb5: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::OnPop
+  IL_0cba: ret            
+
+---- AsesinoInventoryWindow::SelectTabPage rva=2abb
+  maxstack=8 locals_sig=None size=37
+  IL_0cbc: ldarg.0        
+  IL_0cbd: ldarg.1        
+  IL_0cbe: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::SelectTabPage
+  IL_0cc3: ldarg.0        
+  IL_0cc4: call           AsesinoInventoryWindow::ClearFilterFields
+  IL_0cc9: ldarg.0        
+  IL_0cca: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::FilterRemoteItems
+  IL_0ccf: ldarg.0        
+  IL_0cd0: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemListScroller
+  IL_0cd5: ldarg.0        
+  IL_0cd6: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_0cdb: callvirt       DaggerfallWorkshop.Game.UserInterface.ItemListScroller::set_Items
+  IL_0ce0: ret            
+
+---- AsesinoInventoryWindow::UpdateFilterButton rva=2ae4
+  maxstack=2 locals_sig=None size=111
+  IL_0cf0: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0cf5: brfalse.s      3422
+  IL_0cf7: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0cfc: brfalse.s      3422
+  IL_0cfe: ldarg.0        
+  IL_0cff: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0d04: brfalse.s      3422
+  IL_0d06: ldsfld         AsesinoInventoryWindow::filterString
+  IL_0d0b: brfalse.s      3388
+  IL_0d0d: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0d12: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Enabled
+  IL_0d17: brfalse.s      3388
+  IL_0d19: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0d1e: ldc.i4.0       
+  IL_0d1f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0d24: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0d29: ldc.i4.1       
+  IL_0d2a: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0d2f: ldarg.0        
+  IL_0d30: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0d35: ldc.i4.1       
+  IL_0d36: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0d3b: ret            
+  IL_0d3c: ldsfld         AsesinoInventoryWindow::localFilterButton
+  IL_0d41: ldc.i4.1       
+  IL_0d42: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0d47: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0d4c: ldc.i4.0       
+  IL_0d4d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0d52: ldarg.0        
+  IL_0d53: ldfld          AsesinoInventoryWindow::localCloseFilterButton
+  IL_0d58: ldc.i4.0       
+  IL_0d59: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0d5e: ret            
+
+---- AsesinoInventoryWindow::FilterLocalItems rva=2b60
+  maxstack=2 locals_sig=token(0x11000003) size=79
+  IL_0d6c: ldarg.0        
+  IL_0d6d: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItemsFiltered
+  IL_0d72: callvirt       ::Clear
+  IL_0d77: ldarg.0        
+  IL_0d78: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItems
+  IL_0d7d: brfalse.s      3514
+  IL_0d7f: ldc.i4.0       
+  IL_0d80: stloc.0        
+  IL_0d81: br.s           3500
+  IL_0d83: ldarg.0        
+  IL_0d84: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItems
+  IL_0d89: ldloc.0        
+  IL_0d8a: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_0d8f: stloc.1        
+  IL_0d90: ldloc.1        
+  IL_0d91: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_0d96: brtrue.s       3496
+  IL_0d98: ldarg.0        
+  IL_0d99: ldloc.1        
+  IL_0d9a: call           AsesinoInventoryWindow::ItemPassesFilter
+  IL_0d9f: brfalse.s      3496
+  IL_0da1: ldarg.0        
+  IL_0da2: ldloc.1        
+  IL_0da3: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::AddLocalItem
+  IL_0da8: ldloc.0        
+  IL_0da9: ldc.i4.1       
+  IL_0daa: add            
+  IL_0dab: stloc.0        
+  IL_0dac: ldloc.0        
+  IL_0dad: ldarg.0        
+  IL_0dae: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::localItems
+  IL_0db3: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0db8: blt.s          3459
+  IL_0dba: ret            
+
+---- AsesinoInventoryWindow::FilterRemoteItems rva=2bbc
+  maxstack=2 locals_sig=token(0x11000006) size=76
+  IL_0dc8: ldarg.0        
+  IL_0dc9: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_0dce: callvirt       ::Clear
+  IL_0dd3: ldarg.0        
+  IL_0dd4: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_0dd9: brfalse.s      3603
+  IL_0ddb: ldc.i4.0       
+  IL_0ddc: stloc.1        
+  IL_0ddd: br.s           3589
+  IL_0ddf: ldarg.0        
+  IL_0de0: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_0de5: ldloc.1        
+  IL_0de6: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_0deb: stloc.0        
+  IL_0dec: ldarg.0        
+  IL_0ded: ldloc.0        
+  IL_0dee: call           AsesinoInventoryWindow::ItemPassesFilter
+  IL_0df3: brfalse.s      3585
+  IL_0df5: ldarg.0        
+  IL_0df6: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItemsFiltered
+  IL_0dfb: ldloc.0        
+  IL_0dfc: callvirt       ::Add
+  IL_0e01: ldloc.1        
+  IL_0e02: ldc.i4.1       
+  IL_0e03: add            
+  IL_0e04: stloc.1        
+  IL_0e05: ldloc.1        
+  IL_0e06: ldarg.0        
+  IL_0e07: ldfld          DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::remoteItems
+  IL_0e0c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0e11: blt.s          3551
+  IL_0e13: ret            
+
+---- AsesinoInventoryWindow::ItemPassesFilter rva=2c14
+  maxstack=5 locals_sig=token(0x11000007) size=327
+  IL_0e20: ldc.i4.0       
+  IL_0e21: stloc.0        
+  IL_0e22: ldc.i4.0       
+  IL_0e23: stloc.1        
+  IL_0e24: ldsfld         System.String::Empty
+  IL_0e29: stloc.2        
+  IL_0e2a: ldsfld         AsesinoInventoryWindow::filterString
+  IL_0e2f: call           System.String::IsNullOrEmpty
+  IL_0e34: brfalse.s      3640
+  IL_0e36: ldc.i4.1       
+  IL_0e37: ret            
+  IL_0e38: ldarg.1        
+  IL_0e39: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0e3e: callvirt       System.String::ToLower
+  IL_0e43: ldstr          "recipe"
+  IL_0e48: callvirt       System.String::Contains
+  IL_0e4d: brfalse.s      3704
+  IL_0e4f: ldarg.1        
+  IL_0e50: ldarg.0        
+  IL_0e51: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::get_DaggerfallUnity
+  IL_0e56: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0e5b: call           DaggerfallWorkshop.Game.Items.ItemHelper::GetItemInfo
+  IL_0e60: stloc.3        
+  IL_0e61: ldloca.s       local(0x0003)
+  IL_0e63: ldarg.1        
+  IL_0e64: call           DaggerfallWorkshop.Utility.MacroHelper::ExpandMacros
+  IL_0e69: ldloc.3        
+  IL_0e6a: ldc.i4.0       
+  IL_0e6b: ldelema        typeref:Token
+  IL_0e70: ldfld          Token::text
+  IL_0e75: stloc.2        
+  IL_0e76: ldc.i4.1       
+  IL_0e77: stloc.1        
+  IL_0e78: ldsfld         AsesinoInventoryWindow::filterString
+  IL_0e7d: ldc.i4.1       
+  IL_0e7e: newarr         typeref:System.Char
+  IL_0e83: dup            
+  IL_0e84: ldc.i4.0       
+  IL_0e85: ldc.i4.s       32
+  IL_0e87: stelem.i2      
+  IL_0e88: callvirt       System.String::Split
+  IL_0e8d: stloc.s        local(0x0004)
+  IL_0e8f: ldc.i4.0       
+  IL_0e90: stloc.s        local(0x0005)
+  IL_0e92: br             3930
+  IL_0e97: ldloc.s        local(0x0004)
+  IL_0e99: ldloc.s        local(0x0005)
+  IL_0e9b: ldelem.ref     
+  IL_0e9c: stloc.s        local(0x0006)
+  IL_0e9e: ldloc.s        local(0x0006)
+  IL_0ea0: callvirt       System.String::Trim
+  IL_0ea5: callvirt       System.String::get_Length
+  IL_0eaa: ldc.i4.0       
+  IL_0eab: ble            3924
+  IL_0eb0: ldloc.s        local(0x0006)
+  IL_0eb2: ldc.i4.0       
+  IL_0eb3: callvirt       System.String::get_Chars
+  IL_0eb8: ldc.i4.s       45
+  IL_0eba: bne.un.s       3852
+  IL_0ebc: ldloc.s        local(0x0006)
+  IL_0ebe: ldc.i4.0       
+  IL_0ebf: ldc.i4.1       
+  IL_0ec0: callvirt       System.String::Remove
+  IL_0ec5: stloc.s        local(0x0007)
+  IL_0ec7: ldc.i4.1       
+  IL_0ec8: stloc.0        
+  IL_0ec9: ldarg.1        
+  IL_0eca: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0ecf: ldloc.s        local(0x0007)
+  IL_0ed1: ldc.i4.5       
+  IL_0ed2: callvirt       System.String::IndexOf
+  IL_0ed7: ldc.i4.m1      
+  IL_0ed8: beq.s          3806
+  IL_0eda: ldc.i4.0       
+  IL_0edb: stloc.0        
+  IL_0edc: br.s           3919
+  IL_0ede: ldloc.1        
+  IL_0edf: brfalse.s      3825
+  IL_0ee1: ldloc.2        
+  IL_0ee2: ldloc.s        local(0x0007)
+  IL_0ee4: ldc.i4.5       
+  IL_0ee5: callvirt       System.String::IndexOf
+  IL_0eea: ldc.i4.m1      
+  IL_0eeb: beq.s          3825
+  IL_0eed: ldc.i4.0       
+  IL_0eee: stloc.0        
+  IL_0eef: br.s           3919
+  IL_0ef1: ldsfld         AsesinoInventoryWindow::itemGroupNames
+  IL_0ef6: ldarg.1        
+  IL_0ef7: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_0efc: ldelem.ref     
+  IL_0efd: ldloc.s        local(0x0007)
+  IL_0eff: ldc.i4.5       
+  IL_0f00: callvirt       System.String::IndexOf
+  IL_0f05: ldc.i4.m1      
+  IL_0f06: beq.s          3919
+  IL_0f08: ldc.i4.0       
+  IL_0f09: stloc.0        
+  IL_0f0a: br.s           3919
+  IL_0f0c: ldc.i4.0       
+  IL_0f0d: stloc.0        
+  IL_0f0e: ldarg.1        
+  IL_0f0f: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0f14: ldloc.s        local(0x0006)
+  IL_0f16: ldc.i4.5       
+  IL_0f17: callvirt       System.String::IndexOf
+  IL_0f1c: ldc.i4.m1      
+  IL_0f1d: beq.s          3875
+  IL_0f1f: ldc.i4.1       
+  IL_0f20: stloc.0        
+  IL_0f21: br.s           3919
+  IL_0f23: ldloc.1        
+  IL_0f24: brfalse.s      3894
+  IL_0f26: ldloc.2        
+  IL_0f27: ldloc.s        local(0x0006)
+  IL_0f29: ldc.i4.5       
+  IL_0f2a: callvirt       System.String::IndexOf
+  IL_0f2f: ldc.i4.m1      
+  IL_0f30: beq.s          3894
+  IL_0f32: ldc.i4.1       
+  IL_0f33: stloc.0        
+  IL_0f34: br.s           3919
+  IL_0f36: ldsfld         AsesinoInventoryWindow::itemGroupNames
+  IL_0f3b: ldarg.1        
+  IL_0f3c: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_0f41: ldelem.ref     
+  IL_0f42: ldloc.s        local(0x0006)
+  IL_0f44: ldc.i4.5       
+  IL_0f45: callvirt       System.String::IndexOf
+  IL_0f4a: ldc.i4.m1      
+  IL_0f4b: beq.s          3919
+  IL_0f4d: ldc.i4.1       
+  IL_0f4e: stloc.0        
+  IL_0f4f: ldloc.0        
+  IL_0f50: brtrue.s       3924
+  IL_0f52: ldc.i4.0       
+  IL_0f53: ret            
+  IL_0f54: ldloc.s        local(0x0005)
+  IL_0f56: ldc.i4.1       
+  IL_0f57: add            
+  IL_0f58: stloc.s        local(0x0005)
+  IL_0f5a: ldloc.s        local(0x0005)
+  IL_0f5c: ldloc.s        local(0x0004)
+  IL_0f5e: ldlen          
+  IL_0f5f: conv.i4        
+  IL_0f60: blt            3735
+  IL_0f65: ldc.i4.1       
+  IL_0f66: ret            
+
+---- AsesinoInventoryWindow::ClearFilterFields rva=2d67
+  maxstack=8 locals_sig=None size=35
+  IL_0f68: ldnull         
+  IL_0f69: stsfld         AsesinoInventoryWindow::filterString
+  IL_0f6e: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0f73: brfalse.s      3972
+  IL_0f75: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0f7a: ldsfld         System.String::Empty
+  IL_0f7f: callvirt       DaggerfallWorkshop.Game.UserInterface.TextBox::set_Text
+  IL_0f84: ldarg.0        
+  IL_0f85: call           AsesinoInventoryWindow::UpdateFilterButton
+  IL_0f8a: ret            
+
+---- AsesinoInventoryWindow::LocalFilterButton_OnMouseClick rva=2d8b
+  maxstack=8 locals_sig=None size=28
+  IL_0f8c: ldstr          ""
+  IL_0f91: stsfld         AsesinoInventoryWindow::filterString
+  IL_0f96: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0f9b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::SetFocus
+  IL_0fa0: ldarg.0        
+  IL_0fa1: ldc.i4.1       
+  IL_0fa2: stfld          AsesinoInventoryWindow::filterButtonNeedUpdate
+  IL_0fa7: ret            
+
+---- AsesinoInventoryWindow::LocalCloseFilterButton_OnMouseClick rva=2da8
+  maxstack=8 locals_sig=None size=28
+  IL_0fa9: ldarg.0        
+  IL_0faa: call           AsesinoInventoryWindow::ClearFilterFields
+  IL_0faf: ldarg.0        
+  IL_0fb0: ldc.i4.0       
+  IL_0fb1: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_0fb6: ldarg.0        
+  IL_0fb7: ldnull         
+  IL_0fb8: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::SetFocus
+  IL_0fbd: ldarg.0        
+  IL_0fbe: ldc.i4.1       
+  IL_0fbf: stfld          AsesinoInventoryWindow::filterButtonNeedUpdate
+  IL_0fc4: ret            
+
+---- AsesinoInventoryWindow::LocalFilterTextBox_OnType rva=2dc5
+  maxstack=8 locals_sig=None size=28
+  IL_0fc6: ldsfld         AsesinoInventoryWindow::localFilterTextBox
+  IL_0fcb: callvirt       DaggerfallWorkshop.Game.UserInterface.TextBox::get_Text
+  IL_0fd0: callvirt       System.String::ToLower
+  IL_0fd5: stsfld         AsesinoInventoryWindow::filterString
+  IL_0fda: ldarg.0        
+  IL_0fdb: ldc.i4.0       
+  IL_0fdc: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_0fe1: ret            
+
+---- AsesinoInventoryWindow::.cctor rva=2de4
+  maxstack=4 locals_sig=None size=271
+  IL_0ff0: ldnull         
+  IL_0ff1: stsfld         AsesinoInventoryWindow::filterString
+  IL_0ff6: ldc.i4.s       29
+  IL_0ff8: newarr         typeref:System.String
+  IL_0ffd: dup            
+  IL_0ffe: ldc.i4.0       
+  IL_0fff: ldstr          "drugs"
+  IL_1004: stelem.ref     
+  IL_1005: dup            
+  IL_1006: ldc.i4.1       
+  IL_1007: ldstr          "uselessitems1"
+  IL_100c: stelem.ref     
+  IL_100d: dup            
+  IL_100e: ldc.i4.2       
+  IL_100f: ldstr          "armor"
+  IL_1014: stelem.ref     
+  IL_1015: dup            
+  IL_1016: ldc.i4.3       
+  IL_1017: ldstr          "weapons"
+  IL_101c: stelem.ref     
+  IL_101d: dup            
+  IL_101e: ldc.i4.4       
+  IL_101f: ldstr          "magicitems"
+  IL_1024: stelem.ref     
+  IL_1025: dup            
+  IL_1026: ldc.i4.5       
+  IL_1027: ldstr          "artifacts"
+  IL_102c: stelem.ref     
+  IL_102d: dup            
+  IL_102e: ldc.i4.6       
+  IL_102f: ldstr          "mensclothing"
+  IL_1034: stelem.ref     
+  IL_1035: dup            
+  IL_1036: ldc.i4.7       
+  IL_1037: ldstr          "books"
+  IL_103c: stelem.ref     
+  IL_103d: dup            
+  IL_103e: ldc.i4.8       
+  IL_103f: ldstr          "furniture"
+  IL_1044: stelem.ref     
+  IL_1045: dup            
+  IL_1046: ldc.i4.s       9
+  IL_1048: ldstr          "uselessitems2"
+  IL_104d: stelem.ref     
+  IL_104e: dup            
+  IL_104f: ldc.i4.s       10
+  IL_1051: ldstr          "religiousitems"
+  IL_1056: stelem.ref     
+  IL_1057: dup            
+  IL_1058: ldc.i4.s       11
+  IL_105a: ldstr          "maps"
+  IL_105f: stelem.ref     
+  IL_1060: dup            
+  IL_1061: ldc.i4.s       12
+  IL_1063: ldstr          "womensclothing"
+  IL_1068: stelem.ref     
+  IL_1069: dup            
+  IL_106a: ldc.i4.s       13
+  IL_106c: ldstr          "paintings"
+  IL_1071: stelem.ref     
+  IL_1072: dup            
+  IL_1073: ldc.i4.s       14
+  IL_1075: ldstr          "gems"
+  IL_107a: stelem.ref     
+  IL_107b: dup            
+  IL_107c: ldc.i4.s       15
+  IL_107e: ldstr          "plantingredients1"
+  IL_1083: stelem.ref     
+  IL_1084: dup            
+  IL_1085: ldc.i4.s       16
+  IL_1087: ldstr          "plantingredients2"
+  IL_108c: stelem.ref     
+  IL_108d: dup            
+  IL_108e: ldc.i4.s       17
+  IL_1090: ldstr          "creatureingredients1"
+  IL_1095: stelem.ref     
+  IL_1096: dup            
+  IL_1097: ldc.i4.s       18
+  IL_1099: ldstr          "creatureingredients2"
+  IL_109e: stelem.ref     
+  IL_109f: dup            
+  IL_10a0: ldc.i4.s       19
+  IL_10a2: ldstr          "creatureingredients3"
+  IL_10a7: stelem.ref     
+  IL_10a8: dup            
+  IL_10a9: ldc.i4.s       20
+  IL_10ab: ldstr          "miscellaneousingredients1"
+  IL_10b0: stelem.ref     
+  IL_10b1: dup            
+  IL_10b2: ldc.i4.s       21
+  IL_10b4: ldstr          "metalingredients"
+  IL_10b9: stelem.ref     
+  IL_10ba: dup            
+  IL_10bb: ldc.i4.s       22
+  IL_10bd: ldstr          "miscellaneousingredients2"
+  IL_10c2: stelem.ref     
+  IL_10c3: dup            
+  IL_10c4: ldc.i4.s       23
+  IL_10c6: ldstr          "transportation"
+  IL_10cb: stelem.ref     
+  IL_10cc: dup            
+  IL_10cd: ldc.i4.s       24
+  IL_10cf: ldstr          "deeds"
+  IL_10d4: stelem.ref     
+  IL_10d5: dup            
+  IL_10d6: ldc.i4.s       25
+  IL_10d8: ldstr          "jewellery"
+  IL_10dd: stelem.ref     
+  IL_10de: dup            
+  IL_10df: ldc.i4.s       26
+  IL_10e1: ldstr          "questitems"
+  IL_10e6: stelem.ref     
+  IL_10e7: dup            
+  IL_10e8: ldc.i4.s       27
+  IL_10ea: ldstr          "miscitems"
+  IL_10ef: stelem.ref     
+  IL_10f0: dup            
+  IL_10f1: ldc.i4.s       28
+  IL_10f3: ldstr          "currency"
+  IL_10f8: stelem.ref     
+  IL_10f9: stsfld         AsesinoInventoryWindow::itemGroupNames
+  IL_10fe: ret            

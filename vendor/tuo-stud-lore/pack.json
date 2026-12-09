@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "tuo-stud-lore",
+  "title": "The Stud Lore (endurance breeding breadcrumbs)",
+  "version": "1.0",
+  "author": "Tamriel Unbound (Nerd-Garden-Co)",
+  "licence": "MIT (the project's LICENSE)",
+  "kind": "data",
+  "switch": { "default": false, "description": "Twelve short books - stud masters' notes, songs, carved stones - each giving one clue to a secret horse spec of the endurance racing mode (ER-3). Off until the owner lifts the `endurance-racing` hold; its switch is the ruleset's (DIRECTIVE 47)." },
+  "online": "player",
+  "credits": {
+    "what": "Twelve breadcrumb books (Books/STUDLORE-*.TXT, BOK files written by tools/studLoreBooks.mjs from src/systems/endurance/loreBooks.js) and their mapping (Books/Mapping/StudLore.json, ids 798761001-798761012).",
+    "terms": "The project's own writing (lane ER-3, 2026-11-29) under the project's MIT licence; the books are text in the game's own book format - no new art, sound or voice.",
+    "contact": null,
+    "link": null
+  },
+  "registry": {
+    "takes": "`Books/STUDLORE-*.TXT` (12 BOK files) + `Books/Mapping/StudLore.json` - one book per launch spec, the design's first clue in riddle form; the formulas themselves are server rows",
+    "upstream": "the project's own (ER-3)",
+    "readFrom": "written by src/systems/endurance/loreBooks.js, encoded by tools/studLoreBooks.mjs (portBooks.js encoder); through the pack books door (src/systems/packBooks.js)",
+    "permission": "own work - no permission needed",
+    "slice": "ER-3 (DIRECTIVE 43; ENDURANCE-PLAN row ER-3)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,235 @@
+1.	At an early age, your family considered
+	it important that you learn how to ___.
+a.	Mend Simple Wounds
+	#4500
+	0 +6
+b.	Ingratiate Yourself
+	#4501
+	1 +6
+c.	Boss People Around
+	#4502
+	2 +6
+d.	Haggle with Merchants
+	#4503
+	14 +6
+e.	Fight with a Knife
+	#4504
+	28 +6
+
+2.	You were an active child, ___ than anyone
+	else your age.
+a.	Faster
+	#4505
+	21 +6
+b.	Sneakier
+	#4506
+	16 +6
+c.	a better Climber
+	#4507
+	18 +6
+d.	a better Swimmer
+	#4508
+	17 +6
+e.	a better Brawler
+	#4509
+	30 +6
+
+3.	You can get most of the things you want by
+	stealing from ___.
+a.	Rich Nobles
+	#4510
+	!4511
+	?4512
+	IT 25 3 0
+b.	Mages and Sages
+	#4513
+	!4514
+	?4515
+	IT 7 0 0
+c.	Established Temples
+	#4516
+	!4517
+	?4518
+	IT 10 4 0
+d.	Diversified Merchants
+	#4519
+	!4520
+	?4521
+	IT 25 5 0
+
+4.	The one skill you could not work
+	without must be ___.
+a.	Lockpicking
+	#4522
+	13 +6
+b.	Pickpocketing
+	#4523
+	15 +6
+c.	Stealthy Movement
+	#4524
+	16 +6
+d.	Dodging
+	#4525
+	20 +6
+e.	Climbing
+	#4526
+	18 +6
+f.	Backstabbing
+	#4527
+	19 +6
+
+5.	Though certainly not due to hard work,
+	you happen to legitimately own ___.
+a.	over 200 Gold Pieces
+	#4528
+	GP +250
+b.	an Ebony Dagger
+	#4529
+	IT 3 0 7
+c.	a Book
+	#4530
+	IT 7 0 0
+d.	a Ruby
+	#4531
+	IT 14 0 0
+e.	a Silver Staff
+	#4532
+	IT 3 2 2 
+f.	some Holy Water
+	#4533
+	IT 10 4 0
+g.	a Suit of Armor
+	#4196
+	IT 2 0 1
+	IT 2 2 1
+	IT 2 3 1
+	IT 2 4 1
+
+6.	What skill have you been
+	practicing the longest?
+a.	Dodging
+	20 +6
+b.	Stealth
+	16 +6
+c.	Backstabbing
+	19 +6
+d.	Lockpicking
+	13 +6
+e.	Pickpocketing
+	15 +6
+f.	Climbing
+	18 +6
+g.	Critical-Striking
+	34 +6
+h.	Running
+	21 +6
+i.	Jumping
+	3 +6
+
+7.	Where is your expertise in combat?
+a.	Short Blade Weapons
+	28 +6
+	IT 3 3 1
+b.	Hand-to-Hand Combat
+	30 +6
+	IT 2 1 1
+c.	Axe Fighting
+	31 +6
+	IT 3 14 1
+d.	Blunt Weapons
+	32 +6
+	IT 3 11 1
+e.	Archery
+	33 +6
+	IT 3 16 1
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+f.	Long Blade Weapons
+	29 +6
+	IT 3 7 1
+
+8.	As a child, your nickname was ___.
+a.	Rabbit
+	3 +6
+b.	Guppy
+	17 +6
+c.	Quicksilver
+	21 +6
+d.	Scrapper
+	30 +6
+e.	Monkey
+	18 +6
+
+9.	What motivates you into a life of
+	adventure?
+a.	Riches
+	GP +500
+b.	Fame
+	r4 +10
+	r2 +10
+c.	Knowledge
+	IT 7 0 0
+d.	Fun
+	1 +3
+	2 +3
+e.	Helping Others
+	r0 +10
+
+10.	What god, if any, do you worship?
+a.	None
+	r2 +5
+b.	Arkay, Birth and Death God
+	rf82 +5
+c.	Zenithar, God of Commerce
+	rf84 +5
+d.	Mara, the Mother Goddess
+	rf88 +5
+e.	Dibella, Goddess of Beauty
+	rf98 +5
+f.	Julianos, God of Logic
+	rf94 +5
+g.	Akatosh, God of Time
+	rf92 +5
+h.	Stendarr, God of Mercy
+	rf106 +5
+i.	Kynareth, Goddess of Air
+	rf36 +5
+
+11.	Your frail health as a child has made
+	you ___.
+a.	less Resistant to Poisons
+	RP -5
+b.	less Resistant to Disease
+	RD -5
+c.	Easily Tired
+	FT -5
+d.	less Resistant to Magic
+	MR -5
+
+12.	Your preferred criminal method is ___.
+a.	Catburglary
+	#4534
+	18 +3
+	13 +3
+b.	Mugging
+	#4535
+	30 +6
+c.	Pickpocketing
+	#4536
+	15 +6
+d.	Swindling
+	#4537
+	14 +6
+e.	Smuggling
+	#4538
+	14 +3
+	20 +3
+f.	Bankrobbing
+	#4539
+	13 +3
+	16 +3
+

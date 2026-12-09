@@ -1,0 +1,344 @@
+Quest: TEMPLEA1
+DisplayName: Blood Sect Infiltration
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>              Arkay be with you, %pcn! We have an urgent
+<ce>                   situation in %crn with a sect of
+<ce>                   vampire worshippers. Glorifying
+<ce>                the undead is reason enough to condemn
+<ce>              these heretics, but their activities also
+<ce>                indicate an invisible war against us.
+<ce>
+<ce>                    Will you avenge the desecrated
+<ce>                    circle and save innocent lives
+<ce>                        at the same time, %ra?
+
+RefuseQuest:  [1001]
+<ce>        Not everyone is made for infiltrating dangerous sects,
+<ce>                  and you are a living example, %ra!
+
+AcceptQuest:  [1002]
+<ce>                 May Arkay smile upon you! Your first
+<ce>            wretched target in this hazy task is _house1_,
+<ce>            here in __house1_. Our informant has reported
+<ce>                   constant activity at night time.
+<ce>            He also saw a pale figure with red eyes moving
+<ce>            inside last night. Be cautious in your efforts
+<ce>                 to infiltrate the sect. The cultists
+<ce>           may question your intentions and there's a high
+<ce>              chance of encountering an actual vampire.
+<ce>                    I hope you emerge victorious.
+
+QuestComplete:  [1004]
+<ce>               The blood sect is on the run, thanks to
+<ce>               your efforts. We will hunt them down to
+<ce>                   ensure the safety of the people.
+<ce>       __questgiver_ priesthood has something for you, as well!
+
+RumorsDuringQuest:  [1005]
+<ce> Some people have gone missing in %crn. Seems like a vampire's work, as usual.
+
+RumorsPostSuccess:  [1007]
+<ce> A weird cult in %crn that kidnaps and drains people of their blood has gone into hiding.
+
+QuestorPostSuccess:  [1008]
+<ce>            Life and the living are indebted to you, %ra!
+
+QuestorPostFailure:  [1009]
+<ce>               Even more people have gone missing, %ra.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ requires me to investigate _house1_ in
+ __house1_ for signs of a blood sect. Vampires
+ of some sort can be expected if things get ugly.
+ =timer_ days to go until mission will be marked as a
+ failure.
+
+Message:  1011
+<ce>     [Your lies sound very believable to the ears of the patron]
+<ce>
+<ce>            Ohh, you're a new member of our growing lodge.
+<ce>           You have come to receive a task from the Ancient
+<ce>               One? Do not fear his age and appearance.
+<ce>            You must come to _house2_ in __house2_ for an
+<ce>               audience. Our small building is merely a
+<ce>                       meeting club. Good luck!
+
+Message:  1012
+<ce>        [You look inside _house1_ and notice different icons,
+<ce>         symbols and insignias depicting vampires and blood.
+<ce>                      Someone also notices you.]
+<ce>
+<ce>                Who are you and what are you doing in
+<ce>                         _house1_ this night?
+<ce>            Either you will answer my questions or we will
+<ce>                          throw you outside!
+<ce>
+<ce>             [Do you want to try intimidating the cultist
+<ce>               instead of lying about your intentions?]
+
+Message:  1013
+<ce>           [You roar at the cultist and your mighty stature
+<ce>         really helps with getting much-needed information.]
+<ce>
+<ce>       Hey, easy on me, tough %ra! You need to go to _house3_,
+<ce>               in __house3_. Our coordinator will help
+<ce>     you with joining our lodge. I hope he accepts your position!
+
+Message:  1014
+%qdt:
+ _house3_ in __house3_ location seems like a place where
+ I need to go for needed clues in regards to blood sect.  
+
+Message:  1015
+<ce>          [Your attempt to force the cultist to speak up is
+<ce>         a failure. Now, the cultist is hostile and the whole
+<ce>                residence is alarmed. A single vampire
+<ce>                  rushes to the aid of the patron.]
+
+Message:  1016
+%qdt:
+ _house2_ in __house2_ area seems like a place where
+ I need to go for needed clues in regards to blood sect.
+
+Message:  1017
+<ce>                [Your attempt to deceive the patron is
+<ce>          an utter failure. Now, the cultist is hostile and
+<ce>               the whole residence is alarmed. A single
+<ce>              vampire rushes to the aid of the patron.]
+
+Message:  1018
+<ce>          After slaying a bloodsucker and searching a body,
+<ce>           you notice a small parchment with coordinates of
+<ce>           _house4_ in __house4_. It's marked as a meeting
+<ce>                      place for the "embraced".
+
+Message:  1019
+%qdt:
+ By searching a dead body my only clue is _house4_ at __house4_ 
+ in regards to blood sect. 
+
+Message:  1020
+<ce>             A group of suspicious looking robed figures
+<ce>             emerge from the shadows. They bear the same
+<ce>            insignias that you noticed in _house1_ before.
+
+Message:  1021
+<ce>              Someone was waiting for you here alone to
+<ce>              avoid attracting attention from outsiders.
+
+Message:  1022
+<ce>             As you enter the luxurious building, a tall
+<ce>           figure in robes approaches the entrance, walking
+<ce>       straight to you. It seems that this is the Ancient One.
+<ce>          You talk with him and use all of your charisma to
+<ce>        impress the old vampire. This seems to work perfectly.
+<ce>      In the next minute, the Ancient One assigns you an errand
+<ce>        to deliver sect documents to other important vampires.
+
+Message:  1023
+%qdt:
+ I got all I need to both prove blood sect existence to %crn court and
+ clues to sect important safehouses.
+ Time to report back in __questgiver_ in ___questgiver_. 
+ Still =timer_ days until all traces will be irrelevant. 
+
+Message:  1024
+<ce>     Just after you enter luxurious building tall figure in robes
+<ce>             approach entrance, walking straight to you.
+<ce>    Seems like this is Ancient One. You talk with him and use all
+<ce>             of your charisma to impress the old vampire.
+<ce>  In response, old vampire become hostile to you almost immediately.
+<ce>                       He can see through lies.
+ 
+
+Message:  1025
+<ce>               You have put a vampire to eternal rest.
+<ce>            Searching the body revealed orders from other
+<ce>             higherranking members of the sect with names
+<ce>                        and precise locations.
+
+Message:  1026
+<ce>          By just entering the building you attract a lot of
+<ce>                    attention from sect initiates.
+
+Message:  1027
+<ce>         You have put the embraced vampires to eternal rest.
+<ce>             Searching a body revealed orders to recruit
+<ce>             humans in the most populated %crn towns with
+<ce>                clear coordinates of sect safehouses.
+
+Message:  1028
+<ce>            After putting the Ancient One to eternal rest,
+<ce>             you grab a pile of documents meant for other
+<ce>                         important vampires.
+
+QBN:
+Item _reward_ gold
+Item _reward2_ gem
+
+Person _questgiver_ group Questor
+Person _cultist_ group Cleric
+Place _house1_ local house
+Place _house2_ remote bank
+Place _house3_ remote house2
+Place _house4_ remote house4
+
+Foe _vam1_ is 2 Vampire
+Foe _vam2_ is 1 Ancient_vampire
+Foe _hum1_ is 3 Rogue
+Foe _cult1_ is 1 Monk
+Foe _vam3_ is 1 Vampire
+Foe _vam4_ is 1 Vampire
+Foe _vam5_ is 1 Ancient_vampire
+Foe _hum2_ is 1 Assassin
+Foe _hum3_ is 1 Nightblade
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+Clock _ambush_ 01:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _cultist_ at _house1_
+    pc at _house3_ set _inside1_
+    pc at _house2_ set _inside2_
+    pc at _house4_ set _inside3_
+    pick one of _A1_ _A2_
+
+_skill1_ task:
+    when attribute Personality is at least 65
+
+_skill2_ task:
+    when attribute Strength is at least 75
+
+_skill3_ task:
+    when attribute Personality is at least 80
+
+_talk1_ task:
+    clicked npc _cultist_
+    prompt 1012 yes _intimid_ no _lies_
+
+variable _intimid_
+variable _lies_
+
+_intimid1_ task:
+    when _intimid_ and _skill2_
+    say 1013
+    log 1014 step 1
+    hide npc _cultist_
+    start timer _ambush_
+
+_intimid2_ task:
+    when _intimid_ and not _skill2_
+    say 1015
+    hide npc _cultist_
+    place foe _cult1_ at _house1_
+    create foe _vam3_ every 0 minutes 1 times with 100% success
+    start timer _ambush_
+
+_lies1_ task:
+    when _lies_ and _skill1_
+    say 1011
+    log 1016 step 2
+    hide npc _cultist_
+
+_lies2_ task:
+    when _lies_ and not _skill1_
+    say 1017
+    hide npc _cultist_
+    place foe _cult1_ at _house1_
+    create foe _vam3_ every 0 minutes 1 times with 100% success
+    start timer _ambush_
+
+_clue1_ task:
+    killed _vam3_
+    say 1018
+    log 1019 step 3
+
+_ambush_ task:
+    say 1020
+    create foe _hum1_ every 0 minutes 1 times with 100% success
+
+variable _inside1_
+variable _A1_
+variable _A2_
+
+_houseamb1_ task:
+    when _inside1_ and _A1_
+    say 1021
+    create foe _vam4_ every 0 minutes 1 times with 100% success
+
+_houseamb2_ task:
+    when _inside1_ and _A2_
+    say 1021
+    create foe _vam2_ every 0 minutes 1 times with 100% success
+
+variable _inside2_
+
+_palacetalk_ task:
+    when _inside2_ and _skill3_
+    say 1022
+    log 1023 step 4
+
+_palacefight_ task:
+    when _inside2_ and not _skill3_
+    say 1024
+    create foe _vam5_ every 0 minutes 1 times with 100% success
+
+_slay1_ task:
+    killed _vam2_
+    say 1025
+    log 1023 step 5
+
+_slay2_ task:
+    killed _vam4_
+    say 1025
+    log 1023 step 6
+
+variable _inside3_
+
+_fight1_ task:
+    when _inside3_ and _A1_
+    say 1026
+    create foe _vam1_ every 0 minutes 1 times with 100% success
+    create foe _hum2_ every 0 minutes 1 times with 100% success
+
+_fight2_ task:
+    when _inside3_ and _A2_
+    say 1026
+    create foe _vam1_ every 0 minutes 1 times with 100% success
+    create foe _hum3_ every 0 minutes 1 times with 100% success
+
+_slay3_ task:
+    killed 2 _vam1_
+    say 1027
+    log 1023 step 7
+
+_slay4_ task:
+    killed _vam5_
+    say 1028
+    log 1023 step 8
+
+_victory_ task:
+    when _qgclicked_ and _slay1_
+    when _qgclicked_ and _slay2_
+    when _qgclicked_ and _slay3_
+    when _qgclicked_ and _slay4_
+    give pc _reward_
+    give pc _reward2_
+    legal repute +5
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _talk1_
+    clear _qgclicked_ _clearclick_

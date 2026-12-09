@@ -1,0 +1,17 @@
+{
+  "ModTitle": "Daggerfall Arena",
+  "ModVersion": "1.1",
+  "ModAuthor": "Kamer",
+  "Bundle": "daggerfall arena.dfmod",
+  "BundleSha256": "24631ecaf446ab0590afdb954cb72faa9ebd1b90a4ed2c33c32891997b736a77",
+  "Note": "Every file tools/daggerfallArenaExtract.mjs writes - generated, not written by hand. No texture is among them: the bundle's two are Daggerfall's own (see README.md).",
+  "Files": [
+    "Arena/ARENADAG.RMB.json",
+    "Arena/ARENADAGENTRANCE.RMB.json",
+    "Arena/undercroft.json",
+    "Models/864102.bin",
+    "Models/864102.json",
+    "Models/864103.json",
+    "daggerfallarena.dfmod.json"
+  ]
+}

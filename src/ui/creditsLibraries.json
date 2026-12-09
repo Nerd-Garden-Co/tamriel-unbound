@@ -1,0 +1,92 @@
+{
+  "generatedBy": "tools/creditsLibraries.mjs",
+  "libraries": [
+    {
+      "name": "@types/node",
+      "version": "26.6.6",
+      "license": "MIT",
+      "scope": "game"
+    },
+    {
+      "name": "acorn",
+      "version": "8.18.0",
+      "license": "MIT",
+      "scope": "game"
+    },
+    {
+      "name": "electron",
+      "version": "45.6.0",
+      "license": "MIT",
+      "scope": "desktop"
+    },
+    {
+      "name": "electron-builder",
+      "version": "26.18.1",
+      "license": "MIT",
+      "scope": "desktop"
+    },
+    {
+      "name": "electron-updater",
+      "version": "6.8.9",
+      "license": "MIT",
+      "scope": "desktop"
+    },
+    {
+      "name": "esbuild",
+      "version": "0.28.1",
+      "license": "MIT",
+      "scope": "game"
+    },
+    {
+      "name": "eslint",
+      "version": "10.10.0",
+      "license": "MIT",
+      "scope": "game"
+    },
+    {
+      "name": "livekit-client",
+      "version": "2.23.0",
+      "license": "Apache-2.0",
+      "scope": "game"
+    },
+    {
+      "name": "playwright",
+      "version": "1.56.0",
+      "license": "Apache-2.0",
+      "scope": "game"
+    },
+    {
+      "name": "pngjs",
+      "version": "7.0.0",
+      "license": "MIT",
+      "scope": "game"
+    },
+    {
+      "name": "rollup",
+      "version": "4.62.2",
+      "license": "MIT",
+      "scope": "game"
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "license": "Apache-2.0",
+      "scope": "game"
+    },
+    {
+      "name": "vite",
+      "version": "8.3.4",
+      "license": "MIT",
+      "scope": "game"
+    }
+  ],
+  "notices": {
+    "team": [
+      "Nerd-Garden-Co"
+    ],
+    "trademark": "The Elder Scrolls, The Elder Scrolls II: Daggerfall, The Elder Scrolls III: Morrowind, Bethesda, ZeniMax, and other associated names and marks belong to their respective owners.\n\nUse of those names by Tamriel Unbound is intended to identify compatibility, required software, or the subject of this unofficial fan project and does not imply sponsorship, authorization, or endorsement.",
+    "bethesda": "The Elder Scrolls II: Daggerfall and The Elder Scrolls III: Morrowind are the\nproperty of Bethesda Softworks. The MIT License does not cover any of their\ncontent.\n\nThe game reads Daggerfall's files from the player's own copy at runtime, and\nthose files never enter this repository. One exception: vendor/dfu-quests\ncarries Daggerfall Unity's text form of the original game's quests, as\nDaggerfall Unity distributes it. The quests themselves are Bethesda's work.\n\nFor the optional 3D layer, the game reads Morrowind's files from the player's\nown copy at runtime. Those files never enter this repository.",
+    "daggerfallUnity": "The game logic, data-layer readers and formulas in this port are translated\nfrom Daggerfall Unity (https://github.com/Interkarma/daggerfall-unity), and\nvendor/dfu-quests and vendor/dfu-books carry its quest scripts and book\ntable verbatim. Daggerfall Unity is licensed as follows:\n\nMIT License\n\nCopyright (c) 2009-2023 Daggerfall Workshop\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "frenchGrammar": "src/systems/grammar/frenchGrammar.js is translated from FrenchGrammarRules.cs,\nthe grammar processor the \"DFU en francais\" translation ships for Daggerfall\nUnity. The translation's own text is not part of this port. The processor is\nlicensed as follows:\n\nMIT License\n\nCopyright (C) 2025 Daneel53\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+  }
+}

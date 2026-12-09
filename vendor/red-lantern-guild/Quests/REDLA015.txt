@@ -1,0 +1,554 @@
+-- Quest: Red Lantern Guild Quest REDLA015
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA015
+DisplayName: Steal a Valuable Painting
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 There's a banker client that is expecting
+<ce>                a visit from one of our members. We'd like
+<ce>               to send you, for there's a more serruptitious
+<ce>            part to this assignment involving the Thieves Guild.
+<ce>                         Does that interest you?
+                                     <--->
+<ce>                 I've got a tricky little assignment that
+<ce>             involves servicing a banker client while carrying
+<ce>           out a bit of thievery for the Thieves Guild, if you're
+<ce>                       interested in such things?
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+<ce>             You get paid you know! Or are you just work shy!
+
+AcceptQuest:  [1002]
+<ce>                  The client is a wealthy banker named 
+<ce>                  _banker_ and %g1's currently staying
+<ce>                         at _bank_ in __bank_.
+<ce>                   Give them the time of their life.
+<ce>              While there you need to locate and steal
+<ce>              a very valuable painting. It's this banker's 
+<ce>             prized possession, and goes everywhere with %g2,
+<ce>             along with %g3 bodyguards, a group of boistrous
+<ce>                Barbarians that are always up for a fight.
+<ce>          There's a good chance one of them carries the painting
+<ce>                            on their person.
+<ce> 
+<ce>              The banker is always heavily guarded by these
+<ce>                      merceneries, so this might be
+<ce>                  our only chance to get someone close
+<ce>                      enough to steal the painting.
+<ce> 
+<ce>                     When you have it, bring it
+<ce>                  back here within =deadline_ days.
+<ce>                   You will be rewarded generously.
+
+QuestFail:  [1003]
+<ce>                  You have run out of time to bring
+<ce>                        _banker_'s painting
+<ce>                      to _qgiver_ in __qgiver_
+<ce>                             of ___qgiver_.
+
+QuestComplete:  [1004]
+<ce> Fantastic job, %pcf!
+<--->
+<ce> Good work, %pcf!
+<--->
+<ce> Well done, %pcf!
+<--->
+<ce> That couldn't have gone better, %pcf!
+<--->
+<ce> Good show, %pcf!
+<--->
+<ce> You certainly got the goods, %pcf... 
+<ce> and you know how to use 'em!
+<--->
+<ce> You're full of surprises, ain't ya %pcf!
+<--->
+<ce> Damn, but you're good %pcf!
+<--->
+<ce> You're the greatest, %pcf.
+<ce> I think I could fall for you.
+<--->
+<ce> You're quite the catch, %pcf.
+<ce> I wish I could make you mine!
+
+RumorsDuringQuest:  [1005]
+I hear _banker_ is terrified that the Thieves Guild will steal %g3 precious painting.
+<--->
+That banker _banker_ is a strange one. Totally paranoid that the Thieves Guild wants a painting he owns. But its just a painting.
+<--->
+That _banker_ thinks %g1's something special. Has an entourage with %g3 wherever %g1 goes, a band of big brutish Barbarians.
+
+RumorsPostsuccess:  [1007]
+_banker_ is distrought over the theft of %g3 percious painting. Blames the Thieves Guild but they deny all knowledge of it.
+<--->
+Rumor has it that _banker_'s painting was stolen by a prostitute. But %g1's denying it, says %g1 doesn't consort with prostitutes.
+<--->
+A wealthy banker is looking for a particular Red Lantern prostitute. Rocked their world it seems.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. The Thieves Guild are singing your praises over that painting heist.
+
+QuestorPostfailure:  [1009]
+Oh look, it's %pcf. I hope you've pulled yourself together after your failure to get that painting.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to service a wealthy banker named
+_banker_ at _bank_ of __bank_.
+While there I have to steal  a painting and
+return with it before =deadline_ days is out.
+
+Message:  1011
+%qdt:
+I serviced _banker_ in 
+_bank_ of __bank_ and
+showed %g2 a real good time. 
+Unfortunately, it has left me with a pox of some kind. 
+Now I have to locate and steal the painting for the
+Thieves Guild and return to the Red Lantern in =deadline_ days.
+
+
+Message:  1012
+<ce>                    Well hello there, sweet-cheeks.
+<ce>                   You're from the Red Lantern, yes?
+<ce>              You certainly took your time getting here, but
+<ce>             you look like your worth way more than 500 gold
+<ce>                        so I'll forgive you.
+<ce>                   Here's the fee, if you still want it?
+                                     <--->
+<ce>             So, the Red Lantern have finally sent me what
+<ce>                   I asked. You took your sweet time!
+<ce>               500 gold pieces and you're all mine, right?
+<ce>                   I can do whatever I want with you?
+<ce>                     Say the word then cupcake and
+<ce>                        the money is all yours?
+
+Message:  1013
+<ce>                      That's what I like to hear!
+<ce>                Now I'm going use you and use you hard.
+                                     <--->
+<ce>                      Then service me like you've
+<ce>                     never serviced anyone before.
+
+Message:  1014
+<ce>                       What?! Your refusing me?
+<ce>                  What kind of a prostitute are you?
+<ce>                   You'll pay for this at the hands
+<ce>                of my lackies. Guards! Thrash this fool!
+                                     <--->
+<ce>                   No prostitute turns me down without
+<ce>                  getting a beating from my bodyguards!
+<ce>                   Oh Guards! Teach this scum a lesson!
+
+Message:  1015
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                        I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                       Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Sanguine that was amazing, %pcf.
+<ce>                       I can barely stop blushing!
+                                     <--->
+<ce>                          Let's get down to it!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                  By Sanguine that was incredible, %pcf.
+                                     <--->
+<ce>                               Splendid!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                        I want my money's worth.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                        That was SO good, %pcf.
+                                     <--->
+<ce>                        Right then, lets do the do.
+<ce>                         Time is money, afterall.
+<ce>                                  ...
+<ce>                           Quick, Touch me.
+<ce>                           Oh, that's good.
+<ce>                                  ...
+<ce>                      Caress me. Yeah, that's right.
+<ce>                                  ...
+<ce>                          There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                               Oooh! Aaah!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                         That was the best ever!
+
+Message:  1017
+<ce>                        You were amazing, %pcf.
+<ce>                       It was worth every penny.
+<ce>                                %oth!
+<ce>                     I need a lie down after that!
+<ce>                                   
+<ce>                  (exhausted, _banker_ excuses %g2self
+<ce>                 and tiredly throws a compliment your way)
+                                     <--->
+<ce>                I usually last a lot longer than that, %pcf.
+<ce>                   But you still managed to tire me out!
+<ce>                      I'm going to sleep for a week.
+<ce>                                   
+<ce>                  (exhausted, _banker_ excuses %g2self
+<ce>                 and tiredly throws a compliment your way)
+
+Message:  1018
+%qdt:
+%qdt:
+I serviced _banker_ in 
+_bank_ of __bank_ and
+showed %g2 a real good time.
+Now I have to locate and steal the 
+painting for the Thieves Guild and
+return to the Red Lantern in =deadline_ days.
+
+Message:  1021
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                               %oth! NO!
+<ce>                       This isn't doing it for me!
+<ce>                                  ...
+<ce>                       You're doing it all wrong!
+<ce>                         I WANT MY MONEY BACK!
+<ce>                                  ...
+<ce>                       WHAT DO YOU MEAN YOU WON'T
+<ce>                         GIVE ME MY MONEY BACK!
+<ce>                                  ...
+<ce>                           Then I'll get my
+<ce>                    bodyguards to teach you a lesson
+<ce>                         AND TAKE MY MONEY BACK!
+<ce>                            Guards! GUARDS!
+<ce> 
+<ce>                         (_banker_ slips away)
+
+Message:  1022
+<ce>             So you're the little morsel from the Red Lantern?
+<ce>                     Oh yes, _banker_ will enjoy you.
+<ce>               Been waiting long enough for you to get here!
+<ce>               You better get to servicing %g2 straight away,
+<ce>                  or I'll teach you a thing or two about
+<ce>                     keeping important people waiting!
+
+Message:  1023
+%qdt:
+Under the guise of servicing _banker_ in 
+_bank_ of __bank_, 
+I managed to get my hands on the valuable painting
+for the Thieves Guild.
+The Red Lantern rewarded me with _reward_ gold.
+
+Message:  1024
+<ce> (Do you try to pickpocket this Barbarian?)
+
+Message:  1025
+<ce> (You manage to steal the painting from the Barbarian
+<ce> without the fool even noticing!)
+
+Message:  1026
+<ce> HEY! This %lev is trying to steal our employer's painting!
+<ce> Let's teach this duplicitous TRAMP a lesson!
+
+Message:  1027
+<ce> You've done your work %lev, stop bothering me and get out!
+<ce> What? What business is it of yours if I have
+<ce> the employer's painting? I'll give you five seconds to
+<ce> to leave and then we'll throw you out!
+<ce> Five. Four, Three. Two. One!
+<ce> Right, that's it! Now you're for it!
+
+Message:  1028
+<ce>                       You got the painting, %pcf!
+<ce>                              Well done!
+<ce>                   The Thieves Guild will be pleased.
+<ce>                  Here's your reward. Spend it wisely.
+                                     <--->
+<ce>                 By the gods, %pcf, you got the painting!
+<ce>                This will please the Thieves Guild no end!
+<ce>                         You've done a great job!
+<ce>                            Here's your reward.
+
+QBN:
+
+Item _painting_ painting
+Item _reward_ gold
+Item _fee_ gold range 500 to 500
+
+
+Person _qgiver_ group Questor
+Person _banker_ group Banker
+Person _thief_ faction The_Thieves_Guild remote
+
+Place _bank_ remote bank
+
+Clock _deadline_ 00:00 0 flag 17 range 0 2
+
+Foe _foe1_ is Barbarian
+Foe _foe2_ is 3 Barbarian
+
+-- Quest start-up:
+	start timer _deadline_
+	log 1010 step 0
+	place npc _banker_ at _bank_
+	pc at _bank_ set _inside_ 
+	have _painting_ set _havepainting_
+
+variable _inside_
+
+variable _havepainting_
+
+_setup_ task:
+	when _inside_
+	create foe _foe1_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 1
+	give item _painting_ to _foe1_
+	clear _qgiverclicked_
+
+_ppweak_ task:
+	when skill Pickpocket is at least 0
+
+_ppaverage_ task:
+	when skill Pickpocket is at least 50
+
+_ppstrong_ task:
+	when skill Pickpocket is at least 65
+
+_ppverystrong_ task:
+	when skill Pickpocket is at least 80
+
+_ppworstchance_ task:
+	when _ppweak_ and not _ppeven_
+
+_ppevenchance_ task:
+	when _ppeven_ and not _ppstrong_
+
+_ppgoodchance_ task:
+	when _ppstrong_ and not _ppverystrong_
+
+_ppbestchance_ task:
+	when _ppverystrong_
+
+_foe1clicked_ task:
+    clicked foe _foe1_
+
+_onfoe1click_ task:
+    when _foe1clicked_ 
+	prompt 1024 yes _ppyes_ no _ppno_
+
+variable _ppyes_
+variable _ppno_
+
+_ppworst_ task:
+	when _ppyes_ and _ppworstchance_
+	pick one of _pickpocket_ _failpickpocket_
+
+_ppeven_ task:
+	when _ppyes_ and _ppworstchance_
+	pick one of _pickpocket_ _pickpocket_ _failpickpocket_
+
+_ppgood_ task:
+	when _ppyes_ and _ppworstchance_
+	pick one of _pickpocket_ _pickpocket_ _pickpocket_ _failpickpocket_
+
+_ppbest_ task:
+	when _ppyes_ and _ppworstchance_
+	pick one of _pickpocket_ _pickpocket_ _pickpocket_ _pickpocket_ _failpickpocket_
+
+variable _pickpocket_
+variable _failpickpocket_
+
+_pickpocket1_ task:
+	when _pickpocket_ and not _clickbanker_
+	say 1025
+	get item _painting_
+    say 1022
+
+_pickpocket2_ task:
+	when _pickpocket_ and _clickbanker_
+	say 1025
+	get item _painting_
+
+_pickpocket3_ task:
+	when _failpickpocket_
+	say 1026
+    hide npc _banker_
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_dontpickpocket1_ task:
+	when _ppno_ and not _clickbanker_
+    say 1022
+
+_dontpickpocket2_ task:
+	when _ppno_ and _clickbanker_
+    say 1027
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_bankerclicked_ task:
+	clicked npc _banker_
+
+_clickbanker_ task:
+	when _bankerclicked_
+	prompt 1012 yes _acceptclient_ no _turndownclient_
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 75
+
+_strong_ task:
+	when attribute Personality is at least 85
+
+_verystrong_ task:
+	when attribute Personality is at least 95
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_acceptclient_ task:
+	say 1013
+	get item _fee_
+
+_chance1_ task:
+	when _acceptclient_ and _worstchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance2_ task:
+	when _acceptclient_ and _evenchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance3_ task:
+	when _acceptclient_ and _goodchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance4_ task:
+	when _acceptclient_ and _bestchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_sex1_ task:
+	say 1015
+	pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+	pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+	pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+	pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _banker_
+	make pc ill with Witches'_Pox
+	remove log step 0
+	log 1011 step 1
+
+_leprosy_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _banker_
+	make pc ill with Leprosy
+	remove log step 0
+	log 1011 step 1
+
+_plague_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _banker_
+	make pc ill with Plague
+	remove log step 0
+	log 1011 step 1
+
+_pcclear_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _banker_
+	remove log step 0
+	log 1018 step 1
+
+_success_ task:
+	when _qgiverclicked_ and _havepainting_
+	say 1028
+    give pc _reward_
+	take _painting_ from pc
+	change repute with _thief_ by +5
+    remove log step 0
+    remove log step 1
+    log 1023 step 2
+    end quest
+
+_turndownclient_ task:
+	say 1014
+	hide npc _banker_
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_deadline_ task:
+    say 1003
+	change repute with _thief_ by -5
+    make _painting_ permanent
+    remove log step 0
+    remove log step 1
+    end quest
+
+_sex2_ task:
+	say 1021
+    hide npc _banker_
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_clickfoe1_ task:
+	clicked foe _foe1_

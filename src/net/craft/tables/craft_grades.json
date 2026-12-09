@@ -1,0 +1,16 @@
+{
+  "CRAFT_GRADES": {
+    "names": ["Rough", "Plain", "Choice", "Prime", "Flawless"],
+    "step": [-0.5, 0, 0.25, 0.5, 1.0],
+    "worth": [0.6, 1, 1.5, 2.5, 4],
+    "harvest": {
+      "base_by_band": [0, 1, 1, 2],
+      "node": { "sapling": -1, "mature": 0, "old_growth": 1, "deep": 1, "dungeon": 1, "motherlode": 1 },
+      "clean": 1,
+      "tool": { "fine": [0, 0.25], "superior": [1, 0], "masterwork": [1, 0.25], "exquisite": [1, 0.25] }
+    },
+    "refine": { "clean": 1, "cap": "max_input" },
+    "default": 1,
+    "key_suffix": "#"
+  }
+}

@@ -1,0 +1,202 @@
+Quest: URBANANIMENCOUNTER
+DisplayName: Basic Urban Encounters - Wild Animals
+
+QRC:
+
+Message:  1017
+<ce> One or two wild animals have found their way
+<ce> into the quiet %ct of %cn!
+<--->
+<ce> Some fool has been keeping exotic animals
+<ce> as pets, and at least one has escaped!
+<--->
+<ce> The untamed wilds of %reg have intruded
+<ce> into the calm and civil %ct 
+<ce> of %cn!
+<--->
+<ce> The sounds of panic can be heard in the
+<ce> %ct of %cn! And some of the
+<ce> uproar is most definitely not human.
+
+QBN:
+
+Foe _1grizzleybear_ is Grizzley_bear
+Foe _2grizzleybear_ is 2 Grizzley_bear
+Foe _1sabretooth_ is Sabretooth_tiger
+Foe _2sabretooth_ is 2 Sabretooth_tiger
+Foe _2giantrat_ is 2 Giant_rat
+Foe _3giantrat_ is 3 Giant_rat
+Foe _1spider_ is Spider
+Foe _1giantscorpian_ is Giant_scorpion
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+    setvar _active_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+variable _active_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1grizzleybear_ infighting true
+    change foe _1grizzleybear_ team 4
+    change foe _2grizzleybear_ infighting true
+    change foe _2grizzleybear_ team 4
+    change foe _1sabretooth_ infighting true
+    change foe _1sabretooth_ team 5
+    change foe _2sabretooth_ infighting true
+    change foe _2sabretooth_ team 5
+    change foe _2giantrat_ infighting true
+    change foe _2giantrat_ team 2
+    change foe _3giantrat_ infighting true
+    change foe _3giantrat_ team 2
+    change foe _1spider_ infighting true
+    change foe _1spider_ team 6
+    change foe _1giantscorpian_ infighting true
+    change foe _1giantscorpian_ team 15
+    clear _infighting_
+
+_desert_ task:
+    climate base desert
+
+_desertencounter_ task:
+    when _desert_ and _active_
+	pick one of _1sabretooths_ _4giantrats_ _3giantrats_ _2giantrats_ _1spiders_ _2spiders_ _1giantscorpians_ _2giantscorpians_ _3giantscorpians_
+
+_mountain_ task:
+    climate base mountain
+
+_mountainencounter_ task:
+    when _mountain_ and _active_
+	pick one of _1grizzleybears_ _2grizzleybears_ _3grizzleybears_ _1sabretooths_ _2sabretooths_ _3giantrats_ _2giantrats_ _1spiders_ _1giantscorpians_
+
+_temperate_ task:
+    climate base temperate
+
+_temperateencounter_ task:
+    when _temperate_ and _active_
+	pick one of _1grizzleybears_ _2grizzleybears_ _1sabretooths_ _2sabretooths_ _4giantrats_ _3giantrats_ _2giantrats_ _1spiders_ _2spiders_ _1giantscorpians_
+
+_swamp_ task:
+    climate base swamp
+
+_swampencounter_ task:
+    when _swamp_ and _active_
+	pick one of _1sabretooths_ _2sabretooths_ _3sabretooths_ _4giantrats_ _3giantrats_ _2giantrats_ _1spiders_ _2spiders_ _3spiders_ _1giantscorpians_ _2giantscorpians_
+
+_1grizzleybears_ task:
+	create foe _1grizzleybear_ every 0 minutes 1 times with 100% success
+
+_2grizzleybears_ task:
+	create foe _2grizzleybear_ every 0 minutes 1 times with 100% success
+
+_3grizzleybears_ task:
+	create foe _2grizzleybear_ every 0 minutes 1 times with 100% success
+	create foe _1grizzleybear_ every 0 minutes 1 times with 100% success
+
+_1sabretooths_ task:
+	create foe _1sabretooth_ every 0 minutes 1 times with 100% success
+
+_2sabretooths_ task:
+	create foe _2sabretooth_ every 0 minutes 1 times with 100% success
+
+_3sabretooths_ task:
+	create foe _1sabretooth_ every 0 minutes 1 times with 100% success
+	create foe _2sabretooth_ every 0 minutes 1 times with 100% success
+
+_4giantrats_ task:
+	create foe _2giantrat_ every 0 minutes 1 times with 100% success
+	create foe _2giantrat_ every 0 minutes 1 times with 100% success
+
+_3giantrats_ task:
+	create foe _3giantrat_ every 0 minutes 1 times with 100% success
+
+_2giantrats_ task:
+	create foe _2giantrat_ every 0 minutes 1 times with 100% success
+
+_1spiders_ task:
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+
+_2spiders_ task:
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+
+_3spiders_ task:
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+
+_1giantscorpians_ task:
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+
+_2giantscorpians_ task:
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+
+_3giantscorpians_ task:
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

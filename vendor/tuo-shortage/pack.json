@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "tuo-shortage",
+  "title": "A Short Larder",
+  "version": "1.0",
+  "author": "Tamriel Unbound (Nerd-Garden-Co)",
+  "licence": "MIT (the project's LICENSE)",
+  "kind": "questlines",
+  "switch": { "default": true, "description": "The shortage storyline: a place short of supplies asks a captain to bring them - the advertisement of settlement demand; the sale at the buyer's door is the act that finishes it." },
+  "online": "player",
+  "credits": {
+    "what": "One storyline in the drop-in format (Questlines/shortage/): the manifest and one step script, the shortage template GUILD-SEA-PLAN 2b.2 names.",
+    "terms": "The project's own writing (lane GUILD-SEA-B2, 2026-11-29) under the project's MIT licence; existing DFU places and items only - no new art, sound or voice.",
+    "contact": null,
+    "link": null
+  },
+  "registry": {
+    "takes": "`Questlines/shortage/` (line.json + SHORT01) - the \"bring N of X to Y\" template; the owner writes the message variants (OWNER-HANDOFF-CONTENT 8.1)",
+    "upstream": "the project's own (GUILD-SEA-B2)",
+    "readFrom": "written by hand in the storyline format; pack.json per RW20's contract",
+    "permission": "own work - no permission needed",
+    "slice": "GUILD-SEA-B2 (DIRECTIVE 39 addition 3; GUILD-SEA-PLAN 2b.2)",
+    "sourceRecord": "-"
+  }
+}

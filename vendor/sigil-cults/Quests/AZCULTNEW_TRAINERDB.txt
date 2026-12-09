@@ -1,0 +1,150 @@
+Quest: AZCULTNEW_TRAINERDB
+DisplayName: SIGIL New Encounter - DB Trainer 
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>       Not bad! But when you put this knowledge into practice,
+<ce>         try to do it quickly and safely. Always think before
+<ce>        you act or you may not have any time left afterwards.
+<ce>
+<ce>                          Have a good trip.
+
+Message:  1005
+<ce>      You notice a figure in dark robes. The shadowy figure also
+<ce>    notices you, unexpectedly turning out to be a dark brotherhood
+<ce>          agent resting in a campsite after a long journey.
+<ce>
+<ce>      This member of the dark brotherhood is unusually friendly
+<ce>       and can train you in an art of assassin for a small fee.
+
+Message:  1006
+<ce>       Greetings, %ra. I don't think you want to know who I am
+<ce>  or what I do for a living.  Perhaps under different circumstances
+<ce>  we might be at each other's throats. Now I wouldn't mind training
+<ce>    you in the art of dodging for a small fee of a 100 gold pieces
+<ce>     so I won't get bored myself while I rest after the journey.
+<ce>
+<ce>                   So... Are you interested or not?
+
+Message:  1007
+<ce>                            As you please.
+<ce>                      I wish you a safe journey.
+
+Message:  1008
+<ce>      It's sad that you are so eager to die and so unwilling to
+<ce>        train yourself. But I don't have a problem with that.
+
+Message:  1009
+<ce>                 I don't want to teach you for free.
+<ce>
+<ce>                         Have a safe journey.
+
+Message:  1010
+<ce>       Greetings, %ra. I don't think you want to know who I am
+<ce>  or what I do for a living.  Perhaps under different circumstances
+<ce>  we might be at each other's throats. Now I wouldn't mind training
+<ce>   you in the art of critical strike for a small fee of a 100 gold
+<ce>  pieces so I won't get bored myself while I rest after the journey.
+<ce>
+<ce>                   So... Are you interested or not?
+
+Message:  1011
+<ce>       Greetings, %ra. I don't think you want to know who I am
+<ce>  or what I do for a living.  Perhaps under different circumstances
+<ce>  we might be at each other's throats. Now I wouldn't mind training
+<ce>     you in the art of backstabbing for a small fee of a 100 gold
+<ce>  pieces so I won't get bored myself while I rest after the journey.
+<ce>
+<ce>                   So... Are you interested or not?
+
+QBN:
+
+---- Quest startup
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+
+Foe _trainer_ is 1 Dark_Slayer
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    pick one of _A1_ _A2_ _A3_
+    create foe _trainer_ every 0 minutes 1 times with 100% success
+    restrain foe _trainer_
+
+variable _A1_
+variable _A2_
+variable _A3_
+
+_talking_ task:
+    say 1005
+
+_clicknpc_ task:
+    clicked foe _trainer_
+
+_trainerclicked1_ task:
+    when _clicknpc_ and _A1_
+    prompt 1006 yes _train1_ no _no_
+    clear _trainerclicked1_
+
+_trainerclicked2_ task:
+    when _clicknpc_ and _A2_
+    prompt 1010 yes _train2_ no _no_
+    clear _trainerclicked2_
+
+_trainerclicked3_ task:
+    when _clicknpc_ and _A3_
+    prompt 1011 yes _train3_ no _no_
+    clear _trainerclicked3_
+
+_train1_ task:
+    pay 100 money do _skilltr1_ otherwise do _poor_
+
+_train2_ task:
+    pay 100 money do _skilltr2_ otherwise do _poor_
+
+_train3_ task:
+    pay 100 money do _skilltr3_ otherwise do _poor_
+
+_cooldown_ task:
+    end quest
+
+_poor_ task:
+    say 1009
+
+_no_ task:
+    say 1007
+
+_skilltr1_ task:
+    train pc Dodging
+    remove foe _trainer_
+
+_skilltr2_ task:
+    train pc CriticalStrike
+    remove foe _trainer_
+
+_skilltr3_ task:
+    train pc Backstabbing
+    remove foe _trainer_
+
+_injury1_ task:
+    injured _trainer_
+    say 1008
+    cast Heal spell on _trainer_
+    cast Shield spell on _trainer_
+    cast Spell_Resistance spell on _trainer_
+    cast Orc_Strength spell on _trainer_

@@ -1,0 +1,175 @@
+Quest: AZCULTEXITFARM_HOMEPOORGOOD1
+    DisplayName: SIGIL Good Generic Event for Poor Homes 1
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Group of bounty hunters from __town_ Fighter's Guild lured a group
+<ce> of brigands that made life harder for %crn travelers into 
+<ce> the deadly trap with your indirect help.
+
+Message:  1021
+<ce> The ambush was a success!
+<--->
+<ce> You helped us a lot.
+<--->
+<ce> Glad you're on our side, %ra.
+
+QBN:
+ 
+Place _town_ remote fighters
+Foe _ally11_ is Bounty_Hunter	
+Foe _ally12_ is Bounty_Hunter	
+Foe _ally13_ is Knight_Rider	
+Foe _ene11_ is Thief
+Foe _ene12_ is Burglar
+Foe _ene13_ is Rogue
+Foe _ene14_ is Burglar
+Foe _ene15_ is Thief
+
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:02
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+    create foe _ene11_ every 0 minutes 1 times with 100% success
+    create foe _ene12_ every 0 minutes 1 times with 100% success
+    create foe _ene13_ every 0 minutes 1 times with 100% success
+    create foe _ene14_ every 0 minutes 1 times with 100% success
+    create foe _ene15_ every 0 minutes 1 times with 100% success
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _ene11_ infighting true
+    change foe _ene12_ infighting true
+    change foe _ene13_ infighting true
+    change foe _ene14_ infighting true
+    change foe _ene15_ infighting true
+    change foe _ene11_ team 0
+    change foe _ene12_ team 0
+    change foe _ene13_ team 0
+    change foe _ene14_ team 0
+    change foe _ene15_ team 0
+    clear _teamfight1_
+
+_talking_ task:
+    say 1020
+    start task _teamfight2_
+    create foe _ally11_ every 0 minutes 1 times with 100% success
+    create foe _ally12_ every 0 minutes 1 times with 100% success
+    create foe _ally13_ every 0 minutes 1 times with 100% success
+    cast Shield spell on _ally11_
+    cast Shield spell on _ally12_
+    cast Shield spell on _ally13_
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _ally11_ infighting true
+    change foe _ally12_ infighting true
+    change foe _ally13_ infighting true
+    change foe _ally11_ team 1
+    change foe _ally12_ team 1
+    change foe _ally13_ team 1
+    clear _teamfight2_
+
+_click1_ task:
+    clicked foe _ally11_
+
+_click2_ task:
+    clicked foe _ally12_
+
+_click3_ task:
+    clicked foe _ally13_
+
+_killen1_ task:
+    killed 1 _ene11_ 
+
+_killen2_ task:
+    killed 1 _ene12_
+
+_killen3_ task:
+    killed 1 _ene13_
+
+_killen4_ task:
+    killed 1 _ene14_
+
+_killen5_ task:
+    killed 1 _ene15_
+
+_pac_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_
+    restrain foe _ally11_
+    restrain foe _ally12_
+    restrain foe _ally13_
+
+_talk1_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click1_
+    say 1021
+    clear _talk1_
+
+_talk2_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click2_
+    say 1021
+    clear _talk2_
+
+_talk3_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click3_
+    say 1021
+    clear _talk3_
+
+_injury11_ task:
+    injured _ally11_
+    cast Heal spell on _ally11_
+    cast Shield spell on _ally11_
+    cast Nimbleness spell on _ally11_
+    cast Feet_of_Notorgo spell on _ally11_
+    clear _injury11_
+
+_injury12_ task:
+    injured _ally12_
+    cast Heal spell on _ally12_
+    cast Shield spell on _ally12_
+    cast Nimbleness spell on _ally12_
+    cast Feet_of_Notorgo spell on _ally12_
+    clear _injury12_
+
+_injury13_ task:
+    injured _ally13_
+    cast Heal spell on _ally13_
+    cast Shield spell on _ally13_
+    cast Nimbleness spell on _ally13_
+    cast Feet_of_Notorgo spell on _ally13_
+    cast Orc_Strength spell on _ally13_
+    clear _injury13_
+
+_injury22_ task:
+    injured _ene12_
+    cast Heal spell on _ene12_
+
+_injury23_ task:
+    injured _ene13_
+    cast Nimbleness spell on _ene13_
+
+_injury24_ task:
+    injured _ene14_
+    cast Heal spell on _ene14_
+
+_cooldown_ task:
+    end quest

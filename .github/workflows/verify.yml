@@ -1,0 +1,120 @@
+# FLOW1 (2026-09-26, Nerd-Garden-Co: "is there a way to really ensure we have a faster workflow with the same standards?"):
+# THE ONE VERIFICATION, IN PARALLEL.
+#
+# `npm run check` ran lint, the types, the whole suite and the build one
+# after another in one job - ~7 minutes - and it ran twice for every
+# change: the PR's check, then again on main before the site deployed.
+# This is the same check, split into jobs that run at once: lint and the
+# types, and the build. The test suite is not a job here: it is private
+# and runs where it lives, so the public workflow never needs it. Every
+# part must pass. The PR's check (check.yml) and the deploy (deploy.yml)
+# both call it, so they cannot drift apart.
+#
+# REL-FAST (2026-10-15): the desktop release's gate calls it too
+# (release-desktop.yml), so the release waits on the same parallel check
+# rather than `npm run check` in series - and no checkout here keeps a
+# token in .git/config (AUDIT INSTALL L1-1's law for that workflow).
+name: verify
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to verify (empty - the caller's own).
+        type: string
+        default: ""
+      build:
+        description: Run the build as a part (the deploy builds its own site).
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: lint and types
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false   # REL-FAST: nothing here pushes - the release's gate too (AUDIT INSTALL L1-1)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        # --ignore-scripts: an install script of any package in the tree, direct or transitive, otherwise runs
+        # arbitrary code on the runner before a single test does. Nothing here needs one - the build is vite and
+        # esbuild's own platform package, both plain files - so the scripts buy nothing and cost that.
+        run: npm ci --ignore-scripts
+      # The advisory check belongs beside the install, not in a weekly report nobody opens. --omit=dev because a
+      # dev-chain advisory cannot reach a player through a static build, and a red there would stop every merge.
+      - name: Audit the shipped dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Lint
+        run: npm run lint
+      - name: Type-check
+        run: npm run types
+
+  build:
+    if: ${{ inputs.build }}
+    runs-on: ubuntu-latest
+    # one build per channel; the three VITE_TUO_* bake the channel and its endpoints in
+    # (src/net/builtServices.js) from repo variables TUO_GATEWAY_URL_<CHANNEL> / TUO_ACCOUNT_URL_<CHANNEL>.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: qa
+            gateway_var: TUO_GATEWAY_URL_QA
+            account_var: TUO_ACCOUNT_URL_QA
+          - channel: ptr
+            gateway_var: TUO_GATEWAY_URL_PTR
+            account_var: TUO_ACCOUNT_URL_PTR
+          - channel: prod
+            gateway_var: TUO_GATEWAY_URL_PROD
+            account_var: TUO_ACCOUNT_URL_PROD
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false   # REL-FAST: nothing here pushes - the release's gate too (AUDIT INSTALL L1-1)
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      # The build plays on the Go box alone: without the channel's gateway and account service it would bake the
+      # placeholder host (src/net/online.js DEFAULT_GATEWAY), so it stops here. The Cloudflare backup's names
+      # (VITE_TUO_RELAY / VITE_TUO_ACCOUNT / VITE_TUO_VOICE) are never baked by CI.
+      # A Cloudflare platform host is the failover's, never a channel's endpoint: a desktop build bakes the pair and dials it.
+      - name: The channel's Go endpoints
+        shell: bash
+        env:
+          GO_GATEWAY: ${{ vars[matrix.gateway_var] }}
+          GO_ACCOUNT: ${{ vars[matrix.account_var] }}
+        run: |
+          [[ "$GO_GATEWAY" =~ ^wss://[^/[:space:]]+(/[^[:space:]]*)?$ ]] || { echo "::error::the channel's gateway variable is not a wss:// URL"; exit 1; }
+          [[ "$GO_ACCOUNT" =~ ^https://[^/[:space:]]+(/[^[:space:]]*)?$ ]] || { echo "::error::the channel's account variable is not an https:// URL"; exit 1; }
+          for v in "$GO_GATEWAY" "$GO_ACCOUNT"; do
+            h=$(printf '%s' "${v#*://}" | tr '[:upper:]' '[:lower:]'); h=${h%%/*}; h=${h##*@}; h=${h%%:*}
+            if [[ "$h" =~ (^|\.)(workers\.dev|pages\.dev|r2\.dev|r2\.cloudflarestorage\.com)\.?$ ]]; then echo "::error::the channel's endpoints must not name a Cloudflare platform host"; exit 1; fi
+          done
+      - name: Build
+        env:
+          VITE_TUO_CHANNEL: ${{ matrix.channel }}
+          VITE_TUO_GATEWAY_URL: ${{ vars[matrix.gateway_var] }}
+          VITE_TUO_ACCOUNT_URL: ${{ vars[matrix.account_var] }}
+        run: npm run build
+      - name: Build id
+        id: build
+        run: echo "id=$(date -u +%Y%m%d).${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-${{ matrix.channel }}-${{ steps.build.outputs.id }}
+          path: dist
+          if-no-files-found: error
+          retention-days: 14

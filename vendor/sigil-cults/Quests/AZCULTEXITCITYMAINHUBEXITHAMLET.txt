@@ -1,0 +1,146 @@
+Quest: AZCULTEXITCITYMAINHUBEXITHAMLET
+DisplayName: SIGIL Main Exit Hamlet Quests Hub
+-- Message panels
+QRC:
+ 
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+QBN:
+ 
+Clock _cooldown1_ 00:50
+Clock _cooldown2_ 00:35
+Clock _cooldown3_ 00:45
+Clock _cooldown4_ 00:40
+Clock _eventtimecheck_ 00:40
+
+---- Quest startup
+	cast Teleport-Effect effect do _magiccheck_
+	start timer _eventtimecheck_
+
+_eventtimecheck_ task:
+	pick one of _questaddon_ _questaddon2_ _questaddon2_ _questaddon3_ _questaddon4_
+
+variable _eventtrue_
+variable _eventtimepass_
+variable _eventfalse_
+variable _eventbad_
+variable _eventgood_
+
+_questaddon_ task:
+	start timer _cooldown1_
+
+_questaddon2_ task:
+	start timer _cooldown2_
+
+_questaddon3_ task:
+	start timer _cooldown3_
+
+_questaddon4_ task:
+	start timer _cooldown4_
+
+_cooldown1_ task:
+	setvar _eventtimepass_
+
+_cooldown2_ task:
+	setvar _eventtimepass_
+
+_cooldown3_ task:
+	setvar _eventtimepass_
+
+_cooldown4_ task:
+	setvar _eventtimepass_
+
+_magiccheck_ task:
+    start quest AZCULTRECALLCHECK
+    end quest
+
+_reset_ task:
+	start quest AZCULTRES
+	end quest
+
+
+---------**Time Detection**---
+_daytime_ task:
+	daily from 5:00 to 20:00
+
+-----------**Entering/Exiting Area**---
+_entersanywhere_ task:
+    when pc enters anywhere
+    start quest AZCULTSTART
+	end quest
+
+_chanceday_ task:
+	when _eventtimepass_ and _daytime_
+	pick one of _eventtrue_ _eventfalse_ _eventfalse_ 
+	pick one of _eventbad_ _eventgood_ _eventbad_ _eventgood_ _eventgood_ _eventbad_ _eventgood_
+	start task _reset_
+
+_chancenight_ task:
+	when _eventtimepass_ and not _daytime_
+	pick one of _eventtrue_ _eventfalse_ 
+	pick one of _eventbad_ _eventgood_ _eventbad_ _eventbad_ _eventgood_ _eventbad_
+	start task _reset_
+	
+_eventselection1_ task:
+	when _eventtrue_ and _eventgood_
+	pick one of _potionseller_ _nearhamletcultgood_ _nearcityordinarygood_ _newgeneric1_ _nearhamletmythicgood_ _nearcityordinarygood_ _nearhamletgeneric_ _junkseller_ _nearcityordinarygood_ _nearhamletcultgood_ _nearhamletgeneric_ _messengers_ _trainerherm_
+
+_eventselection2_ task:
+	when _eventtrue_ and _eventbad_
+	pick one of _nearcitymonsters_ _nearcitycultbad_ _nearhamletcultgood_ _potionseller_ _newgeneric1_ _nearcitycultbad_ _nearcitymonsters_ _nearcityambush_ _nearhamletgeneric_ _nearcitymonsters_ _nearhamletcultgood_ _nearcityambush_ _ambushedmerchant_ _magevsnecr_
+    
+	
+_potionseller_ task:
+	start quest AZCULTEXITCITY_POTIONSELLERMAIN
+
+_nearhamletcultgood_ task:
+	start quest AZCULTEXITCITY_CULTGOODMAIN
+
+_nearcityordinarygood_ task:
+	start quest AZCULTEXITCITY_ORDINARYGOODMAIN
+
+_nearhamletmythicgood_ task:
+	start quest AZCULTEXITHAMLET_MYTHICGOODMAIN
+
+_nearcitymonsters_ task:
+	start quest AZCULTEXITCITY_MONSTERSMAIN
+
+_nearcityambush_ task:
+	start quest AZCULTEXITCITY_AMBUSHMAIN
+
+_nearcitycultbad_ task:
+	start quest AZCULTEXITCITY_CULTBADMAIN
+
+_junkseller_ task:
+    start quest AZCULTEXITHAMLET_JUNKSELLER
+
+_nearhamletgeneric_ task:
+    start quest AZCULTEXITHAMLET_GENERICMAIN
+
+_ambushedmerchant_ task:
+	start quest AZCULTNEW_AMBUSH1
+
+_magevsnecr_ task:
+	start quest AZCULTNEW_MAGEVSNECR
+
+_messengers_ task:
+	start quest AZCULTNEW_MESSENGERS
+
+_trainerherm_ task:
+	start quest AZCULTNEW_TRAINERHERMIT
+
+_newgeneric1_ task:
+	start quest AZCULTNEW_GENERICMAIN

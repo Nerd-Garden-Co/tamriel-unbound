@@ -1,0 +1,134 @@
+Quest: DRUIENCOUNTER0
+DisplayName: Basic Wilderness Encounters - Druids
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1020
+<ce> A wounded Druid desperately summons some animal guardians!
+
+QBN:
+
+Foe _1druid_ is Druid
+Foe _2druid_ is 2 Druid
+Foe _3druid_ is 3 Druid
+Foe _1roguedruid_ is Rogue_Druid
+Foe _2roguedruid_ is 2 Rogue_Druid
+Foe _3roguedruid_ is 3 Rogue_Druid
+Foe _2wolf_ is 2 Wolf
+Foe _2bear_ is 2 Grizzley_bear
+Foe _2boar_ is 2 Boar
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _1druids_ _2druids_ _3druids_ _1roguedruids_ _2roguedruids_ _3roguedruids_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1druid_ infighting true
+    change foe _1druid_ team 4
+    change foe _2druid_ infighting true
+    change foe _2druid_ team 4
+    change foe _3druid_ infighting true
+    change foe _3druid_ team 4
+    change foe _1roguedruid_ infighting true
+    change foe _1roguedruid_ team 4
+    change foe _2roguedruid_ infighting true
+    change foe _2roguedruid_ team 4
+    change foe _3roguedruid_ infighting true
+    change foe _3roguedruid_ team 4
+    change foe _2wolf_ infighting true
+    change foe _2wolf_ team 4
+    change foe _2bear_ infighting true
+    change foe _2bear_ team 4
+    change foe _2boar_ infighting true
+    change foe _2boar_ team 4
+    clear _infighting_
+
+_1druids_ task:
+    create foe _1druid_ every 0 minutes 1 times with 100% success
+    
+_2druids_ task:
+    create foe _2druid_ every 0 minutes 1 times with 100% success
+
+_3druids_ task:
+    create foe _3druid_ every 0 minutes 1 times with 100% success
+
+_1roguedruids_ task:
+    create foe _1roguedruid_ every 0 minutes 1 times with 100% success
+    
+_2roguedruids_ task:
+    create foe _2roguedruid_ every 0 minutes 1 times with 100% success
+
+_3roguedruids_ task:
+    create foe _3roguedruid_ every 0 minutes 1 times with 100% success
+
+_injure1druids_ task:
+    injured _1druid_
+    pick one of _summon_ _dontsummon_
+
+_injure2druids_ task:
+    injured _2druid_
+    pick one of _summon_ _dontsummon_
+
+_injure3druids_ task:
+    injured _3druid_
+    pick one of _summon_ _dontsummon_
+
+_injure1roguedruids_ task:
+    injured _1roguedruid_
+    pick one of _summon_ _dontsummon_
+
+_injure2roguedruids_ task:
+    injured _2roguedruid_
+    pick one of _summon_ _dontsummon_
+
+_injure3roguedruids_ task:
+    injured _3roguedruid_
+    pick one of _summon_ _dontsummon_
+
+_summon_ task:
+    say 1020
+    pick one of _2wolfs_ _2bears_ _2boars_
+
+variable _dontsummon_
+variable _timeout_
+
+_2wolfs_ task:
+	create foe _2wolf_ every 0 minutes 1 times with 100% success
+
+_2bears_ task:
+	create foe _2bear_ every 0 minutes 1 times with 100% success
+
+_2boars_ task:
+	create foe _2boar_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

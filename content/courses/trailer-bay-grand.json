@@ -1,0 +1,2616 @@
+{
+  "format": "tuo-course",
+  "version": 1,
+  "id": "trailer-bay-grand",
+  "name": "The Iliac Bay Grand",
+  "placed_by": "rw",
+  "frame": "daggerfall",
+  "tier": "grand",
+  "format_kind": "ride-and-sail",
+  "permadeath": false,
+  "points": [
+    {
+      "x": 207,
+      "y": 213,
+      "kind": "start",
+      "name": "Daggerfall"
+    },
+    {
+      "x": 397,
+      "y": 343,
+      "kind": "gate",
+      "name": "Sentinel",
+      "hold_min": 40
+    },
+    {
+      "x": 395,
+      "y": 343,
+      "kind": "through"
+    },
+    {
+      "x": 391,
+      "y": 347,
+      "kind": "through"
+    },
+    {
+      "x": 391,
+      "y": 350,
+      "kind": "through"
+    },
+    {
+      "x": 390,
+      "y": 351,
+      "kind": "through"
+    },
+    {
+      "x": 388,
+      "y": 351,
+      "kind": "through"
+    },
+    {
+      "x": 386,
+      "y": 353,
+      "kind": "through"
+    },
+    {
+      "x": 386,
+      "y": 356,
+      "kind": "through"
+    },
+    {
+      "x": 381,
+      "y": 361,
+      "kind": "through"
+    },
+    {
+      "x": 381,
+      "y": 362,
+      "kind": "through"
+    },
+    {
+      "x": 378,
+      "y": 365,
+      "kind": "through"
+    },
+    {
+      "x": 378,
+      "y": 366,
+      "kind": "through"
+    },
+    {
+      "x": 377,
+      "y": 367,
+      "kind": "through"
+    },
+    {
+      "x": 379,
+      "y": 369,
+      "kind": "through"
+    },
+    {
+      "x": 379,
+      "y": 370,
+      "kind": "through"
+    },
+    {
+      "x": 380,
+      "y": 371,
+      "kind": "through"
+    },
+    {
+      "x": 380,
+      "y": 376,
+      "kind": "through"
+    },
+    {
+      "x": 383,
+      "y": 379,
+      "kind": "through"
+    },
+    {
+      "x": 385,
+      "y": 379,
+      "kind": "through"
+    },
+    {
+      "x": 388,
+      "y": 382,
+      "kind": "through"
+    },
+    {
+      "x": 390,
+      "y": 382,
+      "kind": "through"
+    },
+    {
+      "x": 391,
+      "y": 383,
+      "kind": "through"
+    },
+    {
+      "x": 391,
+      "y": 384,
+      "kind": "through"
+    },
+    {
+      "x": 393,
+      "y": 386,
+      "kind": "through"
+    },
+    {
+      "x": 397,
+      "y": 386,
+      "kind": "through"
+    },
+    {
+      "x": 398,
+      "y": 387,
+      "kind": "through"
+    },
+    {
+      "x": 404,
+      "y": 387,
+      "kind": "through"
+    },
+    {
+      "x": 405,
+      "y": 386,
+      "kind": "through"
+    },
+    {
+      "x": 408,
+      "y": 386,
+      "kind": "through"
+    },
+    {
+      "x": 413,
+      "y": 381,
+      "kind": "through"
+    },
+    {
+      "x": 423,
+      "y": 381,
+      "kind": "through"
+    },
+    {
+      "x": 426,
+      "y": 378,
+      "kind": "through"
+    },
+    {
+      "x": 427,
+      "y": 378,
+      "kind": "through"
+    },
+    {
+      "x": 432,
+      "y": 383,
+      "kind": "through"
+    },
+    {
+      "x": 439,
+      "y": 383,
+      "kind": "through"
+    },
+    {
+      "x": 441,
+      "y": 381,
+      "kind": "through"
+    },
+    {
+      "x": 444,
+      "y": 381,
+      "kind": "through"
+    },
+    {
+      "x": 448,
+      "y": 377,
+      "kind": "through"
+    },
+    {
+      "x": 453,
+      "y": 377,
+      "kind": "through"
+    },
+    {
+      "x": 454,
+      "y": 376,
+      "kind": "through"
+    },
+    {
+      "x": 460,
+      "y": 376,
+      "kind": "through"
+    },
+    {
+      "x": 461,
+      "y": 375,
+      "kind": "through"
+    },
+    {
+      "x": 461,
+      "y": 372,
+      "kind": "through"
+    },
+    {
+      "x": 463,
+      "y": 370,
+      "kind": "through"
+    },
+    {
+      "x": 466,
+      "y": 370,
+      "kind": "through"
+    },
+    {
+      "x": 467,
+      "y": 369,
+      "kind": "through"
+    },
+    {
+      "x": 467,
+      "y": 367,
+      "kind": "through"
+    },
+    {
+      "x": 471,
+      "y": 363,
+      "kind": "through"
+    },
+    {
+      "x": 483,
+      "y": 363,
+      "kind": "through"
+    },
+    {
+      "x": 483,
+      "y": 361,
+      "kind": "through"
+    },
+    {
+      "x": 487,
+      "y": 361,
+      "kind": "through"
+    },
+    {
+      "x": 488,
+      "y": 360,
+      "kind": "through"
+    },
+    {
+      "x": 503,
+      "y": 360,
+      "kind": "through"
+    },
+    {
+      "x": 506,
+      "y": 357,
+      "kind": "through"
+    },
+    {
+      "x": 506,
+      "y": 356,
+      "kind": "through"
+    },
+    {
+      "x": 510,
+      "y": 352,
+      "kind": "through"
+    },
+    {
+      "x": 517,
+      "y": 352,
+      "kind": "through"
+    },
+    {
+      "x": 517,
+      "y": 349,
+      "kind": "through"
+    },
+    {
+      "x": 521,
+      "y": 345,
+      "kind": "through"
+    },
+    {
+      "x": 518,
+      "y": 342,
+      "kind": "through"
+    },
+    {
+      "x": 518,
+      "y": 340,
+      "kind": "through"
+    },
+    {
+      "x": 523,
+      "y": 340,
+      "kind": "through"
+    },
+    {
+      "x": 525,
+      "y": 338,
+      "kind": "through"
+    },
+    {
+      "x": 526,
+      "y": 338,
+      "kind": "through"
+    },
+    {
+      "x": 527,
+      "y": 339,
+      "kind": "through"
+    },
+    {
+      "x": 528,
+      "y": 339,
+      "kind": "through"
+    },
+    {
+      "x": 534,
+      "y": 333,
+      "kind": "through"
+    },
+    {
+      "x": 537,
+      "y": 333,
+      "kind": "through"
+    },
+    {
+      "x": 537,
+      "y": 332,
+      "kind": "through"
+    },
+    {
+      "x": 538,
+      "y": 331,
+      "kind": "through"
+    },
+    {
+      "x": 538,
+      "y": 330,
+      "kind": "through"
+    },
+    {
+      "x": 539,
+      "y": 329,
+      "kind": "through"
+    },
+    {
+      "x": 542,
+      "y": 329,
+      "kind": "through"
+    },
+    {
+      "x": 545,
+      "y": 326,
+      "kind": "through"
+    },
+    {
+      "x": 548,
+      "y": 326,
+      "kind": "through"
+    },
+    {
+      "x": 550,
+      "y": 324,
+      "kind": "through"
+    },
+    {
+      "x": 550,
+      "y": 316,
+      "kind": "through",
+      "name": "Tigonus"
+    },
+    {
+      "x": 551,
+      "y": 315,
+      "kind": "through"
+    },
+    {
+      "x": 557,
+      "y": 315,
+      "kind": "through"
+    },
+    {
+      "x": 557,
+      "y": 310,
+      "kind": "through"
+    },
+    {
+      "x": 558,
+      "y": 309,
+      "kind": "through"
+    },
+    {
+      "x": 558,
+      "y": 306,
+      "kind": "through"
+    },
+    {
+      "x": 561,
+      "y": 306,
+      "kind": "through"
+    },
+    {
+      "x": 565,
+      "y": 302,
+      "kind": "through"
+    },
+    {
+      "x": 565,
+      "y": 299,
+      "kind": "through"
+    },
+    {
+      "x": 568,
+      "y": 299,
+      "kind": "through"
+    },
+    {
+      "x": 572,
+      "y": 303,
+      "kind": "through"
+    },
+    {
+      "x": 577,
+      "y": 298,
+      "kind": "through"
+    },
+    {
+      "x": 578,
+      "y": 298,
+      "kind": "through"
+    },
+    {
+      "x": 579,
+      "y": 297,
+      "kind": "through"
+    },
+    {
+      "x": 579,
+      "y": 292,
+      "kind": "through"
+    },
+    {
+      "x": 581,
+      "y": 290,
+      "kind": "through"
+    },
+    {
+      "x": 585,
+      "y": 290,
+      "kind": "through"
+    },
+    {
+      "x": 586,
+      "y": 289,
+      "kind": "through"
+    },
+    {
+      "x": 589,
+      "y": 289,
+      "kind": "through"
+    },
+    {
+      "x": 590,
+      "y": 288,
+      "kind": "through"
+    },
+    {
+      "x": 592,
+      "y": 288,
+      "kind": "through"
+    },
+    {
+      "x": 595,
+      "y": 285,
+      "kind": "through"
+    },
+    {
+      "x": 597,
+      "y": 285,
+      "kind": "gate",
+      "name": "Madla",
+      "hold_min": 40
+    },
+    {
+      "x": 599,
+      "y": 285,
+      "kind": "through"
+    },
+    {
+      "x": 600,
+      "y": 286,
+      "kind": "through"
+    },
+    {
+      "x": 601,
+      "y": 286,
+      "kind": "through"
+    },
+    {
+      "x": 602,
+      "y": 287,
+      "kind": "through"
+    },
+    {
+      "x": 604,
+      "y": 287,
+      "kind": "through"
+    },
+    {
+      "x": 606,
+      "y": 285,
+      "kind": "through"
+    },
+    {
+      "x": 607,
+      "y": 285,
+      "kind": "through"
+    },
+    {
+      "x": 619,
+      "y": 297,
+      "kind": "through"
+    },
+    {
+      "x": 619,
+      "y": 298,
+      "kind": "through"
+    },
+    {
+      "x": 622,
+      "y": 298,
+      "kind": "through"
+    },
+    {
+      "x": 623,
+      "y": 299,
+      "kind": "through"
+    },
+    {
+      "x": 625,
+      "y": 299,
+      "kind": "through",
+      "name": "Bubilliga"
+    },
+    {
+      "x": 623,
+      "y": 299,
+      "kind": "through"
+    },
+    {
+      "x": 622,
+      "y": 298,
+      "kind": "through"
+    },
+    {
+      "x": 619,
+      "y": 298,
+      "kind": "through"
+    },
+    {
+      "x": 619,
+      "y": 301,
+      "kind": "through"
+    },
+    {
+      "x": 617,
+      "y": 303,
+      "kind": "through"
+    },
+    {
+      "x": 617,
+      "y": 307,
+      "kind": "through"
+    },
+    {
+      "x": 610,
+      "y": 314,
+      "kind": "through"
+    },
+    {
+      "x": 610,
+      "y": 315,
+      "kind": "through"
+    },
+    {
+      "x": 612,
+      "y": 315,
+      "kind": "through"
+    },
+    {
+      "x": 613,
+      "y": 316,
+      "kind": "through"
+    },
+    {
+      "x": 622,
+      "y": 316,
+      "kind": "through"
+    },
+    {
+      "x": 626,
+      "y": 320,
+      "kind": "through"
+    },
+    {
+      "x": 642,
+      "y": 320,
+      "kind": "through"
+    },
+    {
+      "x": 651,
+      "y": 329,
+      "kind": "through"
+    },
+    {
+      "x": 651,
+      "y": 330,
+      "kind": "through"
+    },
+    {
+      "x": 655,
+      "y": 334,
+      "kind": "through"
+    },
+    {
+      "x": 655,
+      "y": 335,
+      "kind": "through"
+    },
+    {
+      "x": 663,
+      "y": 343,
+      "kind": "through"
+    },
+    {
+      "x": 684,
+      "y": 343,
+      "kind": "through"
+    },
+    {
+      "x": 688,
+      "y": 347,
+      "kind": "through"
+    },
+    {
+      "x": 689,
+      "y": 346,
+      "kind": "through"
+    },
+    {
+      "x": 693,
+      "y": 346,
+      "kind": "through"
+    },
+    {
+      "x": 695,
+      "y": 344,
+      "kind": "through"
+    },
+    {
+      "x": 695,
+      "y": 343,
+      "kind": "through"
+    },
+    {
+      "x": 698,
+      "y": 340,
+      "kind": "through"
+    },
+    {
+      "x": 699,
+      "y": 340,
+      "kind": "through"
+    },
+    {
+      "x": 702,
+      "y": 337,
+      "kind": "through"
+    },
+    {
+      "x": 704,
+      "y": 337,
+      "kind": "through",
+      "name": "Kozanset"
+    },
+    {
+      "x": 707,
+      "y": 337,
+      "kind": "through"
+    },
+    {
+      "x": 708,
+      "y": 338,
+      "kind": "through"
+    },
+    {
+      "x": 716,
+      "y": 338,
+      "kind": "through"
+    },
+    {
+      "x": 716,
+      "y": 335,
+      "kind": "through"
+    },
+    {
+      "x": 715,
+      "y": 334,
+      "kind": "through"
+    },
+    {
+      "x": 715,
+      "y": 333,
+      "kind": "through"
+    },
+    {
+      "x": 712,
+      "y": 330,
+      "kind": "through"
+    },
+    {
+      "x": 712,
+      "y": 328,
+      "kind": "through"
+    },
+    {
+      "x": 713,
+      "y": 327,
+      "kind": "through"
+    },
+    {
+      "x": 713,
+      "y": 322,
+      "kind": "through"
+    },
+    {
+      "x": 714,
+      "y": 321,
+      "kind": "through"
+    },
+    {
+      "x": 717,
+      "y": 321,
+      "kind": "through"
+    },
+    {
+      "x": 718,
+      "y": 320,
+      "kind": "through"
+    },
+    {
+      "x": 720,
+      "y": 320,
+      "kind": "through"
+    },
+    {
+      "x": 721,
+      "y": 319,
+      "kind": "through"
+    },
+    {
+      "x": 721,
+      "y": 310,
+      "kind": "through"
+    },
+    {
+      "x": 723,
+      "y": 308,
+      "kind": "through"
+    },
+    {
+      "x": 724,
+      "y": 308,
+      "kind": "through"
+    },
+    {
+      "x": 725,
+      "y": 307,
+      "kind": "through"
+    },
+    {
+      "x": 731,
+      "y": 307,
+      "kind": "through"
+    },
+    {
+      "x": 732,
+      "y": 308,
+      "kind": "through"
+    },
+    {
+      "x": 733,
+      "y": 308,
+      "kind": "through"
+    },
+    {
+      "x": 733,
+      "y": 306,
+      "kind": "through"
+    },
+    {
+      "x": 732,
+      "y": 305,
+      "kind": "through"
+    },
+    {
+      "x": 732,
+      "y": 300,
+      "kind": "through"
+    },
+    {
+      "x": 731,
+      "y": 299,
+      "kind": "through"
+    },
+    {
+      "x": 731,
+      "y": 295,
+      "kind": "through"
+    },
+    {
+      "x": 730,
+      "y": 294,
+      "kind": "through"
+    },
+    {
+      "x": 730,
+      "y": 292,
+      "kind": "through"
+    },
+    {
+      "x": 733,
+      "y": 292,
+      "kind": "through"
+    },
+    {
+      "x": 736,
+      "y": 289,
+      "kind": "through"
+    },
+    {
+      "x": 737,
+      "y": 289,
+      "kind": "gate",
+      "name": "Lainlyn",
+      "hold_min": 50
+    },
+    {
+      "x": 836,
+      "y": 171,
+      "kind": "gate",
+      "name": "Uptower",
+      "hold_min": 40
+    },
+    {
+      "x": 834,
+      "y": 173,
+      "kind": "through"
+    },
+    {
+      "x": 833,
+      "y": 173,
+      "kind": "through"
+    },
+    {
+      "x": 831,
+      "y": 175,
+      "kind": "through"
+    },
+    {
+      "x": 828,
+      "y": 175,
+      "kind": "through"
+    },
+    {
+      "x": 827,
+      "y": 176,
+      "kind": "through"
+    },
+    {
+      "x": 827,
+      "y": 185,
+      "kind": "through"
+    },
+    {
+      "x": 826,
+      "y": 186,
+      "kind": "through"
+    },
+    {
+      "x": 826,
+      "y": 187,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 188,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 191,
+      "kind": "through"
+    },
+    {
+      "x": 824,
+      "y": 192,
+      "kind": "through"
+    },
+    {
+      "x": 824,
+      "y": 194,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 196,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 197,
+      "kind": "through"
+    },
+    {
+      "x": 821,
+      "y": 198,
+      "kind": "through"
+    },
+    {
+      "x": 820,
+      "y": 198,
+      "kind": "through"
+    },
+    {
+      "x": 819,
+      "y": 199,
+      "kind": "through"
+    },
+    {
+      "x": 819,
+      "y": 202,
+      "kind": "through"
+    },
+    {
+      "x": 818,
+      "y": 203,
+      "kind": "through"
+    },
+    {
+      "x": 818,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 208,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 209,
+      "kind": "through"
+    },
+    {
+      "x": 827,
+      "y": 211,
+      "kind": "through"
+    },
+    {
+      "x": 829,
+      "y": 211,
+      "kind": "through"
+    },
+    {
+      "x": 836,
+      "y": 218,
+      "kind": "through"
+    },
+    {
+      "x": 838,
+      "y": 218,
+      "kind": "through"
+    },
+    {
+      "x": 840,
+      "y": 220,
+      "kind": "through"
+    },
+    {
+      "x": 841,
+      "y": 220,
+      "kind": "through"
+    },
+    {
+      "x": 841,
+      "y": 221,
+      "kind": "through"
+    },
+    {
+      "x": 840,
+      "y": 222,
+      "kind": "through"
+    },
+    {
+      "x": 840,
+      "y": 223,
+      "kind": "through"
+    },
+    {
+      "x": 841,
+      "y": 224,
+      "kind": "through"
+    },
+    {
+      "x": 842,
+      "y": 224,
+      "kind": "through"
+    },
+    {
+      "x": 843,
+      "y": 225,
+      "kind": "through"
+    },
+    {
+      "x": 845,
+      "y": 225,
+      "kind": "through"
+    },
+    {
+      "x": 847,
+      "y": 223,
+      "kind": "through"
+    },
+    {
+      "x": 849,
+      "y": 223,
+      "kind": "through"
+    },
+    {
+      "x": 850,
+      "y": 222,
+      "kind": "through"
+    },
+    {
+      "x": 851,
+      "y": 222,
+      "kind": "through"
+    },
+    {
+      "x": 853,
+      "y": 224,
+      "kind": "through"
+    },
+    {
+      "x": 853,
+      "y": 232,
+      "kind": "through"
+    },
+    {
+      "x": 854,
+      "y": 233,
+      "kind": "through"
+    },
+    {
+      "x": 854,
+      "y": 236,
+      "kind": "through"
+    },
+    {
+      "x": 855,
+      "y": 236,
+      "kind": "through"
+    },
+    {
+      "x": 856,
+      "y": 237,
+      "kind": "through"
+    },
+    {
+      "x": 856,
+      "y": 243,
+      "kind": "through"
+    },
+    {
+      "x": 857,
+      "y": 244,
+      "kind": "through"
+    },
+    {
+      "x": 859,
+      "y": 244,
+      "kind": "gate",
+      "name": "Wayrest",
+      "hold_min": 50
+    },
+    {
+      "x": 857,
+      "y": 244,
+      "kind": "through"
+    },
+    {
+      "x": 856,
+      "y": 243,
+      "kind": "through"
+    },
+    {
+      "x": 856,
+      "y": 237,
+      "kind": "through"
+    },
+    {
+      "x": 855,
+      "y": 236,
+      "kind": "through"
+    },
+    {
+      "x": 854,
+      "y": 236,
+      "kind": "through"
+    },
+    {
+      "x": 854,
+      "y": 233,
+      "kind": "through"
+    },
+    {
+      "x": 853,
+      "y": 232,
+      "kind": "through"
+    },
+    {
+      "x": 853,
+      "y": 224,
+      "kind": "through"
+    },
+    {
+      "x": 851,
+      "y": 222,
+      "kind": "through"
+    },
+    {
+      "x": 850,
+      "y": 222,
+      "kind": "through"
+    },
+    {
+      "x": 849,
+      "y": 223,
+      "kind": "through"
+    },
+    {
+      "x": 847,
+      "y": 223,
+      "kind": "through"
+    },
+    {
+      "x": 845,
+      "y": 225,
+      "kind": "through"
+    },
+    {
+      "x": 843,
+      "y": 225,
+      "kind": "through"
+    },
+    {
+      "x": 842,
+      "y": 224,
+      "kind": "through"
+    },
+    {
+      "x": 841,
+      "y": 224,
+      "kind": "through"
+    },
+    {
+      "x": 840,
+      "y": 223,
+      "kind": "through"
+    },
+    {
+      "x": 840,
+      "y": 222,
+      "kind": "through"
+    },
+    {
+      "x": 841,
+      "y": 221,
+      "kind": "through"
+    },
+    {
+      "x": 841,
+      "y": 220,
+      "kind": "through"
+    },
+    {
+      "x": 840,
+      "y": 220,
+      "kind": "through"
+    },
+    {
+      "x": 838,
+      "y": 218,
+      "kind": "through"
+    },
+    {
+      "x": 836,
+      "y": 218,
+      "kind": "through"
+    },
+    {
+      "x": 829,
+      "y": 211,
+      "kind": "through"
+    },
+    {
+      "x": 827,
+      "y": 211,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 209,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 208,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 818,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 818,
+      "y": 203,
+      "kind": "through"
+    },
+    {
+      "x": 819,
+      "y": 202,
+      "kind": "through"
+    },
+    {
+      "x": 819,
+      "y": 199,
+      "kind": "through"
+    },
+    {
+      "x": 820,
+      "y": 198,
+      "kind": "through"
+    },
+    {
+      "x": 821,
+      "y": 198,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 197,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 196,
+      "kind": "through"
+    },
+    {
+      "x": 824,
+      "y": 194,
+      "kind": "through"
+    },
+    {
+      "x": 824,
+      "y": 192,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 191,
+      "kind": "through"
+    },
+    {
+      "x": 825,
+      "y": 188,
+      "kind": "through"
+    },
+    {
+      "x": 826,
+      "y": 187,
+      "kind": "through"
+    },
+    {
+      "x": 826,
+      "y": 186,
+      "kind": "through"
+    },
+    {
+      "x": 827,
+      "y": 185,
+      "kind": "through"
+    },
+    {
+      "x": 827,
+      "y": 176,
+      "kind": "through"
+    },
+    {
+      "x": 828,
+      "y": 175,
+      "kind": "through"
+    },
+    {
+      "x": 831,
+      "y": 175,
+      "kind": "through"
+    },
+    {
+      "x": 833,
+      "y": 173,
+      "kind": "through"
+    },
+    {
+      "x": 834,
+      "y": 173,
+      "kind": "through"
+    },
+    {
+      "x": 836,
+      "y": 171,
+      "kind": "through"
+    },
+    {
+      "x": 836,
+      "y": 167,
+      "kind": "through"
+    },
+    {
+      "x": 835,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 834,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 833,
+      "y": 165,
+      "kind": "through"
+    },
+    {
+      "x": 831,
+      "y": 165,
+      "kind": "through"
+    },
+    {
+      "x": 830,
+      "y": 164,
+      "kind": "through"
+    },
+    {
+      "x": 824,
+      "y": 164,
+      "kind": "through"
+    },
+    {
+      "x": 821,
+      "y": 161,
+      "kind": "through"
+    },
+    {
+      "x": 821,
+      "y": 152,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 151,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 149,
+      "kind": "through"
+    },
+    {
+      "x": 823,
+      "y": 148,
+      "kind": "through"
+    },
+    {
+      "x": 823,
+      "y": 145,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 144,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 142,
+      "kind": "through"
+    },
+    {
+      "x": 823,
+      "y": 141,
+      "kind": "through"
+    },
+    {
+      "x": 823,
+      "y": 139,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 138,
+      "kind": "through"
+    },
+    {
+      "x": 822,
+      "y": 130,
+      "kind": "through"
+    },
+    {
+      "x": 820,
+      "y": 128,
+      "kind": "through"
+    },
+    {
+      "x": 820,
+      "y": 124,
+      "kind": "through"
+    },
+    {
+      "x": 819,
+      "y": 123,
+      "kind": "through"
+    },
+    {
+      "x": 819,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 818,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 818,
+      "y": 109,
+      "kind": "through"
+    },
+    {
+      "x": 816,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 813,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 812,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 811,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 809,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 808,
+      "y": 106,
+      "kind": "gate",
+      "name": "Kirkwall",
+      "hold_min": 40
+    },
+    {
+      "x": 807,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 807,
+      "y": 109,
+      "kind": "through"
+    },
+    {
+      "x": 805,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 804,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 802,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 799,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 797,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 794,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 791,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 790,
+      "y": 109,
+      "kind": "through"
+    },
+    {
+      "x": 790,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 788,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 788,
+      "y": 115,
+      "kind": "through"
+    },
+    {
+      "x": 786,
+      "y": 117,
+      "kind": "through"
+    },
+    {
+      "x": 786,
+      "y": 118,
+      "kind": "through"
+    },
+    {
+      "x": 781,
+      "y": 123,
+      "kind": "through"
+    },
+    {
+      "x": 778,
+      "y": 123,
+      "kind": "through"
+    },
+    {
+      "x": 776,
+      "y": 121,
+      "kind": "through"
+    },
+    {
+      "x": 771,
+      "y": 121,
+      "kind": "through"
+    },
+    {
+      "x": 770,
+      "y": 120,
+      "kind": "through"
+    },
+    {
+      "x": 767,
+      "y": 120,
+      "kind": "through"
+    },
+    {
+      "x": 765,
+      "y": 118,
+      "kind": "through"
+    },
+    {
+      "x": 765,
+      "y": 116,
+      "kind": "through"
+    },
+    {
+      "x": 764,
+      "y": 115,
+      "kind": "through"
+    },
+    {
+      "x": 755,
+      "y": 115,
+      "kind": "through"
+    },
+    {
+      "x": 754,
+      "y": 114,
+      "kind": "through"
+    },
+    {
+      "x": 752,
+      "y": 114,
+      "kind": "through"
+    },
+    {
+      "x": 751,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 748,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 747,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 742,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 741,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 740,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 739,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 728,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 727,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 722,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 719,
+      "y": 110,
+      "kind": "through"
+    },
+    {
+      "x": 718,
+      "y": 110,
+      "kind": "through"
+    },
+    {
+      "x": 717,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 713,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 712,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 700,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 699,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 693,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 691,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 678,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 677,
+      "y": 114,
+      "kind": "through"
+    },
+    {
+      "x": 674,
+      "y": 114,
+      "kind": "through"
+    },
+    {
+      "x": 673,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 664,
+      "y": 113,
+      "kind": "through"
+    },
+    {
+      "x": 663,
+      "y": 112,
+      "kind": "through"
+    },
+    {
+      "x": 663,
+      "y": 111,
+      "kind": "through"
+    },
+    {
+      "x": 662,
+      "y": 110,
+      "kind": "through"
+    },
+    {
+      "x": 661,
+      "y": 110,
+      "kind": "through"
+    },
+    {
+      "x": 659,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 652,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 650,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 648,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 646,
+      "y": 104,
+      "kind": "through"
+    },
+    {
+      "x": 636,
+      "y": 104,
+      "kind": "through"
+    },
+    {
+      "x": 635,
+      "y": 105,
+      "kind": "through"
+    },
+    {
+      "x": 634,
+      "y": 105,
+      "kind": "through"
+    },
+    {
+      "x": 633,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 632,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 630,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 623,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 623,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 622,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 621,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 621,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 620,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 612,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 611,
+      "y": 109,
+      "kind": "through"
+    },
+    {
+      "x": 597,
+      "y": 109,
+      "kind": "through"
+    },
+    {
+      "x": 596,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 593,
+      "y": 108,
+      "kind": "through"
+    },
+    {
+      "x": 592,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 591,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 591,
+      "y": 104,
+      "kind": "through"
+    },
+    {
+      "x": 587,
+      "y": 100,
+      "kind": "through"
+    },
+    {
+      "x": 583,
+      "y": 100,
+      "kind": "through"
+    },
+    {
+      "x": 582,
+      "y": 99,
+      "kind": "through"
+    },
+    {
+      "x": 574,
+      "y": 99,
+      "kind": "through"
+    },
+    {
+      "x": 573,
+      "y": 98,
+      "kind": "through"
+    },
+    {
+      "x": 569,
+      "y": 98,
+      "kind": "through"
+    },
+    {
+      "x": 568,
+      "y": 97,
+      "kind": "through"
+    },
+    {
+      "x": 568,
+      "y": 96,
+      "kind": "through"
+    },
+    {
+      "x": 567,
+      "y": 96,
+      "kind": "through"
+    },
+    {
+      "x": 566,
+      "y": 97,
+      "kind": "through"
+    },
+    {
+      "x": 560,
+      "y": 97,
+      "kind": "through"
+    },
+    {
+      "x": 559,
+      "y": 98,
+      "kind": "through"
+    },
+    {
+      "x": 558,
+      "y": 98,
+      "kind": "through"
+    },
+    {
+      "x": 557,
+      "y": 99,
+      "kind": "through"
+    },
+    {
+      "x": 551,
+      "y": 99,
+      "kind": "through"
+    },
+    {
+      "x": 549,
+      "y": 97,
+      "kind": "through"
+    },
+    {
+      "x": 549,
+      "y": 94,
+      "kind": "through"
+    },
+    {
+      "x": 548,
+      "y": 93,
+      "kind": "through"
+    },
+    {
+      "x": 528,
+      "y": 93,
+      "kind": "through"
+    },
+    {
+      "x": 527,
+      "y": 94,
+      "kind": "through"
+    },
+    {
+      "x": 517,
+      "y": 94,
+      "kind": "through"
+    },
+    {
+      "x": 514,
+      "y": 97,
+      "kind": "through"
+    },
+    {
+      "x": 501,
+      "y": 97,
+      "kind": "through"
+    },
+    {
+      "x": 501,
+      "y": 94,
+      "kind": "through"
+    },
+    {
+      "x": 500,
+      "y": 94,
+      "kind": "through"
+    },
+    {
+      "x": 499,
+      "y": 93,
+      "kind": "through"
+    },
+    {
+      "x": 499,
+      "y": 92,
+      "kind": "through"
+    },
+    {
+      "x": 496,
+      "y": 89,
+      "kind": "through"
+    },
+    {
+      "x": 496,
+      "y": 86,
+      "kind": "through",
+      "name": "Dwynnen"
+    },
+    {
+      "x": 492,
+      "y": 82,
+      "kind": "through"
+    },
+    {
+      "x": 488,
+      "y": 82,
+      "kind": "through"
+    },
+    {
+      "x": 476,
+      "y": 94,
+      "kind": "through"
+    },
+    {
+      "x": 476,
+      "y": 95,
+      "kind": "through"
+    },
+    {
+      "x": 467,
+      "y": 104,
+      "kind": "through"
+    },
+    {
+      "x": 467,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 464,
+      "y": 106,
+      "kind": "through"
+    },
+    {
+      "x": 462,
+      "y": 104,
+      "kind": "through"
+    },
+    {
+      "x": 460,
+      "y": 104,
+      "kind": "through"
+    },
+    {
+      "x": 460,
+      "y": 107,
+      "kind": "through"
+    },
+    {
+      "x": 449,
+      "y": 118,
+      "kind": "through"
+    },
+    {
+      "x": 447,
+      "y": 116,
+      "kind": "through"
+    },
+    {
+      "x": 434,
+      "y": 116,
+      "kind": "through"
+    },
+    {
+      "x": 432,
+      "y": 118,
+      "kind": "through"
+    },
+    {
+      "x": 432,
+      "y": 119,
+      "kind": "through"
+    },
+    {
+      "x": 430,
+      "y": 121,
+      "kind": "through"
+    },
+    {
+      "x": 430,
+      "y": 125,
+      "kind": "through"
+    },
+    {
+      "x": 428,
+      "y": 127,
+      "kind": "through"
+    },
+    {
+      "x": 426,
+      "y": 127,
+      "kind": "through"
+    },
+    {
+      "x": 424,
+      "y": 129,
+      "kind": "through"
+    },
+    {
+      "x": 424,
+      "y": 130,
+      "kind": "through"
+    },
+    {
+      "x": 419,
+      "y": 135,
+      "kind": "through"
+    },
+    {
+      "x": 418,
+      "y": 135,
+      "kind": "through"
+    },
+    {
+      "x": 416,
+      "y": 137,
+      "kind": "through"
+    },
+    {
+      "x": 413,
+      "y": 134,
+      "kind": "through"
+    },
+    {
+      "x": 411,
+      "y": 136,
+      "kind": "through"
+    },
+    {
+      "x": 409,
+      "y": 136,
+      "kind": "through"
+    },
+    {
+      "x": 407,
+      "y": 138,
+      "kind": "through"
+    },
+    {
+      "x": 407,
+      "y": 140,
+      "kind": "through"
+    },
+    {
+      "x": 404,
+      "y": 143,
+      "kind": "through"
+    },
+    {
+      "x": 398,
+      "y": 143,
+      "kind": "through"
+    },
+    {
+      "x": 397,
+      "y": 142,
+      "kind": "through"
+    },
+    {
+      "x": 391,
+      "y": 142,
+      "kind": "through"
+    },
+    {
+      "x": 391,
+      "y": 144,
+      "kind": "through"
+    },
+    {
+      "x": 389,
+      "y": 146,
+      "kind": "through"
+    },
+    {
+      "x": 388,
+      "y": 146,
+      "kind": "through"
+    },
+    {
+      "x": 387,
+      "y": 147,
+      "kind": "through"
+    },
+    {
+      "x": 384,
+      "y": 147,
+      "kind": "through"
+    },
+    {
+      "x": 381,
+      "y": 150,
+      "kind": "through"
+    },
+    {
+      "x": 381,
+      "y": 152,
+      "kind": "through"
+    },
+    {
+      "x": 379,
+      "y": 154,
+      "kind": "through"
+    },
+    {
+      "x": 376,
+      "y": 154,
+      "kind": "through"
+    },
+    {
+      "x": 375,
+      "y": 155,
+      "kind": "through"
+    },
+    {
+      "x": 373,
+      "y": 155,
+      "kind": "through"
+    },
+    {
+      "x": 370,
+      "y": 158,
+      "kind": "through"
+    },
+    {
+      "x": 369,
+      "y": 158,
+      "kind": "through"
+    },
+    {
+      "x": 367,
+      "y": 160,
+      "kind": "through"
+    },
+    {
+      "x": 367,
+      "y": 163,
+      "kind": "through"
+    },
+    {
+      "x": 365,
+      "y": 165,
+      "kind": "through"
+    },
+    {
+      "x": 360,
+      "y": 165,
+      "kind": "through"
+    },
+    {
+      "x": 357,
+      "y": 168,
+      "kind": "through"
+    },
+    {
+      "x": 356,
+      "y": 168,
+      "kind": "through"
+    },
+    {
+      "x": 354,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 352,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 350,
+      "y": 168,
+      "kind": "through"
+    },
+    {
+      "x": 341,
+      "y": 168,
+      "kind": "through"
+    },
+    {
+      "x": 339,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 335,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 333,
+      "y": 168,
+      "kind": "through"
+    },
+    {
+      "x": 330,
+      "y": 168,
+      "kind": "through"
+    },
+    {
+      "x": 328,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 322,
+      "y": 166,
+      "kind": "through"
+    },
+    {
+      "x": 317,
+      "y": 171,
+      "kind": "through"
+    },
+    {
+      "x": 304,
+      "y": 171,
+      "kind": "through"
+    },
+    {
+      "x": 304,
+      "y": 175,
+      "kind": "through"
+    },
+    {
+      "x": 298,
+      "y": 181,
+      "kind": "through"
+    },
+    {
+      "x": 297,
+      "y": 181,
+      "kind": "through"
+    },
+    {
+      "x": 293,
+      "y": 177,
+      "kind": "through"
+    },
+    {
+      "x": 287,
+      "y": 183,
+      "kind": "through"
+    },
+    {
+      "x": 287,
+      "y": 188,
+      "kind": "through"
+    },
+    {
+      "x": 283,
+      "y": 188,
+      "kind": "through"
+    },
+    {
+      "x": 282,
+      "y": 187,
+      "kind": "through"
+    },
+    {
+      "x": 273,
+      "y": 187,
+      "kind": "through"
+    },
+    {
+      "x": 272,
+      "y": 188,
+      "kind": "through"
+    },
+    {
+      "x": 270,
+      "y": 188,
+      "kind": "through"
+    },
+    {
+      "x": 269,
+      "y": 189,
+      "kind": "through"
+    },
+    {
+      "x": 268,
+      "y": 189,
+      "kind": "through"
+    },
+    {
+      "x": 267,
+      "y": 190,
+      "kind": "through"
+    },
+    {
+      "x": 265,
+      "y": 190,
+      "kind": "through"
+    },
+    {
+      "x": 265,
+      "y": 198,
+      "kind": "through"
+    },
+    {
+      "x": 263,
+      "y": 200,
+      "kind": "through"
+    },
+    {
+      "x": 263,
+      "y": 201,
+      "kind": "through"
+    },
+    {
+      "x": 259,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 259,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 258,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 255,
+      "y": 203,
+      "kind": "through"
+    },
+    {
+      "x": 252,
+      "y": 203,
+      "kind": "through"
+    },
+    {
+      "x": 251,
+      "y": 204,
+      "kind": "through"
+    },
+    {
+      "x": 250,
+      "y": 204,
+      "kind": "through"
+    },
+    {
+      "x": 248,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 241,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 240,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 238,
+      "y": 207,
+      "kind": "through"
+    },
+    {
+      "x": 226,
+      "y": 207,
+      "kind": "through"
+    },
+    {
+      "x": 225,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 224,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 223,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 220,
+      "y": 205,
+      "kind": "through"
+    },
+    {
+      "x": 219,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 213,
+      "y": 206,
+      "kind": "through"
+    },
+    {
+      "x": 212,
+      "y": 207,
+      "kind": "through"
+    },
+    {
+      "x": 212,
+      "y": 209,
+      "kind": "through"
+    },
+    {
+      "x": 211,
+      "y": 210,
+      "kind": "through"
+    },
+    {
+      "x": 208,
+      "y": 210,
+      "kind": "through"
+    },
+    {
+      "x": 207,
+      "y": 211,
+      "kind": "through"
+    },
+    {
+      "x": 207,
+      "y": 213,
+      "kind": "finish",
+      "name": "Daggerfall"
+    }
+  ]
+}

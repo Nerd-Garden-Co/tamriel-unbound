@@ -1,0 +1,632 @@
+-- Quest: Red Lantern Guild Quest REDLA013
+-- Written for Daggerfall Unity by Harbinger451
+Quest: REDLA013
+DisplayName: Steal Evidence of a Conspiracy
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 There's a noble client that is expecting
+<ce>                a visit from one of our members. We'd like
+<ce>               to send you, for there's a more surreptitious
+<ce>                part to this assignment involving the Blades.
+<ce>                         Does that interest you?
+                                     <--->
+<ce>                 I've got a tricky little assignment that
+<ce>             involves servicing a noble client while carrying
+<ce>             out a bit of espionage for the Blades, if you're
+<ce>                       interested in such things?
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+<ce>             You get paid you know! Or are you just work shy!
+
+AcceptQuest:  [1002]
+<ce>                  The client, a hot-headed noble of %reg, 
+<ce>                  is _noble_ and %g1's currently staying
+<ce>                         at the _home_ in __home_.
+<ce>                    Give %g2 the time of %g3 life.
+<ce>              While there you need to find some evidence of
+<ce>              a conspiracy between this noble and a certain 
+<ce>             Battlemage called =foe1_. The palace is heavily
+<ce>            guarded by knights loyal to their cause, so this
+<ce>             might be our only chance to get someone inside.
+<ce>             These knights are notoriously fractious though,
+<ce>                try to not get involved with any internal
+<ce>                           fights or squabbles.
+<ce> 
+<ce>                Find all the evidence you can and then get
+<ce>                 back here with it in =deadline_ days.
+<ce>                    You will be rewarded generously.
+<ce> 
+<ce>            I'm not going to lie, it's going to be dangerous,
+<ce>                but shouldn't be anything you can't handle.
+
+QuestFail:  [1003]
+<ce>                      You have run out of time to bring any
+<ce>                        evidence of a conspiracy between
+<ce>                              _noble_ and =foe1_
+<ce>                           to _qgiver_ in __qgiver_
+<ce>                                  of ___qgiver_.
+
+QuestComplete:  [1004]
+<ce> Fantastic job, %pcf!
+<--->
+<ce> Good work, %pcf!
+<--->
+<ce> Well done, %pcf!
+<--->
+<ce> That couldn't have gone better, %pcf!
+<--->
+<ce> Good show, %pcf!
+<--->
+<ce> You certainly got the goods, %pcf... 
+<ce> and you know how to use 'em!
+<--->
+<ce> You're full of surprises, ain't ya %pcf!
+<--->
+<ce> Damn, but you're good %pcf!
+<--->
+<ce> You're the greatest, %pcf.
+<ce> I think I could fall for you.
+<--->
+<ce> You're quite the catch, %pcf.
+<ce> I wish I could make you mine!
+
+RumorsDuringQuest:  [1005]
+I hear _noble_ is a wicked tyrant in the making. Someone needs to put a stop to %g2.
+<--->
+That despicable _noble_ and his odious lacky, the Battlemage =foe1_, need to be brought down a peg or two.
+<--->
+I'm telling you, that _noble_ is a danger to %reg. Someone needs to take %g2 out.
+
+RumorsPostfailure:  [1006]
+That despicable _noble_ is growing in influence. More's the pity.
+<--->
+_noble_ is such a toad. How anyone can be taken in by %g3 is beyond me.
+<--->
+I'm telling you, that _noble_ is a danger to %reg. Someone needs to take %g2 out.
+
+RumorsPostsuccess:  [1007]
+_noble_ seems to have retired from public life. Can't say I'm sorry.
+<--->
+That despicable _noble_ and his odious lacky, the Battlemage =foe1_, seem to have disappeared. There's a story there I'm sure.
+<--->
+_noble_ has been keeping a low profile lately. Someone must have something on %g2.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. The Blades are singing your praises over that business with _noble_.
+
+QuestorPostfailure:  [1009]
+Oh look, it's %pcf. I hope you've pulled yourself together after that fiasco with _noble_.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to service a powerful noble named
+_noble_ at the _home_ of __home_.
+While there I have to find some evidence of
+a conspiracy between %g2 and a Battlemage
+called =foe1_. I need to steal what I find
+and return before =deadline_ days is out.
+
+Message:  1011
+%qdt:
+I serviced _noble_ in the
+_home_ of __home_ and
+showed %g2 a real good time. 
+Unfortunately, it has left me with
+a pox of some kind.
+Now I have to find evidence of a conspiracy
+between %g2 and =foe1_ for the Blades.
+Then return to the Red Lantern in =deadline_ days.
+
+
+Message:  1012
+<ce>                    Well hello there, sweet-cheeks.
+<ce>                   You're from the Red Lantern, yes?
+<ce>              You certainly took your time getting here, but
+<ce>             you look like your worth way more than 600 gold
+<ce>                         so I'll let that slide.
+<ce>                 Here's the fee, if you still want it?
+                                     <--->
+<ce>             So, the Red Lantern have finally sent me what
+<ce>                   I asked. You took your sweet time!
+<ce>               600 gold pieces and you're all mine, right?
+<ce>                   I can do whatever I want with you?
+<ce>                     Say the word then cupcake and
+<ce>                        the money is all yours?
+
+Message:  1013
+<ce>                      That's what I like to hear!
+<ce>                Now I'm going use you and use you hard.
+                                     <--->
+<ce>                      Then service me like you've
+<ce>                     never serviced anyone before.
+
+Message:  1014
+<ce>                       What?! Your refusing me?
+<ce>                  What kind of a prostitute are you?
+<ce>                   You'll pay for this at the hands
+<ce>                of my guards. Guards! Thrash this fool!
+                                     <--->
+<ce>                   No prostitute turns me down without
+<ce>                    getting a beating from my guards!
+<ce>                   Oh Guards! Teach this worm a lesson!
+
+Message:  1015
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                        I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                       Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Sanguine that was amazing, %pcf.
+<ce>                       I can barely stop blushing!
+                                     <--->
+<ce>                          Let's get down to it!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                  By Sanguine that was incredible, %pcf.
+                                     <--->
+<ce>                               Splendid!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                        I want my money's worth.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                        That was SO good, %pcf.
+                                     <--->
+<ce>                        Right then, lets do the do.
+<ce>                         Time is money, afterall.
+<ce>                                  ...
+<ce>                           Quick, Touch me.
+<ce>                           Oh, that's good.
+<ce>                                  ...
+<ce>                      Caress me. Yeah, that's right.
+<ce>                                  ...
+<ce>                          There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                               Oooh! Aaah!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                         That was the best ever!
+
+Message:  1017
+<ce>                        You were amazing, %pcf.
+<ce>                       It was worth every penny.
+<ce>                                %oth!
+<ce>                     I need a lie down after that!
+<ce>                                   
+<ce>                  (exhausted, _noble_ excuses %g2self and
+<ce>                   you see a slip of paper fall unnoticed
+<ce>                 from %g3 thoroughly dishevelled clothing as
+<ce>                  %g1 tiredly throws a compliment your way)
+                                     <--->
+<ce>                I usually last a lot longer than that, %pcf.
+<ce>                   But you still managed to tire me out!
+<ce>                      I'm going to sleep for a week.
+<ce>                                   
+<ce>                  (exhausted, _noble_ excuses %g2self and
+<ce>                   you see a slip of paper fall unnoticed
+<ce>                  from their thoroughly dishevelled clothing
+<ce>                  %g1 tiredly throws a compliment your way)
+
+Message:  1018
+%qdt:
+I serviced _noble_ in the
+_home_ of __home_ and
+showed %g2 a real good time.
+Now I have to find evidence of a conspiracy
+between %g2 and =foe1_ for the Blades.
+Then return to the Red Lantern in =deadline_ days.
+
+Message:  1019
+_noble_ --
+ 
+ I swear allegiance to you and offer 
+ my unswerving loyalty and support in
+ the usurpation of the throne of %reg.
+ This letter can be taken as my oath
+ to serve you always, to death and
+ beyond if need be.
+ 
+ Forever your loyal and faithful servant,
+<ce>                            =foe1_
+
+Message:  1020
+ =foe1_ --
+ 
+ I accept your offer of allegiance with
+ your unswerving loyalty and support in
+ my intention to usurp the throne
+ of %reg.
+ I will see to it that your oath
+ to serve me always, to death and
+ beyond if need be, will benefit
+ your coin-purse as much as your
+ position of influence in said region
+ and, in time, beyond.
+ 
+ Forever your august and noble master,
+<ce>                            _noble_
+
+Message:  1021
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                               %oth! NO!
+<ce>                       This isn't doing it for me!
+<ce>                                  ...
+<ce>                       You're doing it all wrong!
+<ce>                         I WANT MY MONEY BACK!
+<ce>                                  ...
+<ce>                       WHAT DO YOU MEAN YOU WON'T
+<ce>                         GIVE ME MY MONEY BACK!
+<ce>                                  ...
+<ce>                           Then I'll get my
+<ce>                     guards to teach you a lesson
+<ce>                         AND TAKE MY MONEY BACK!
+<ce>                             Guards! GUARDS!
+<ce> 
+<ce>                   (_noble_ slips away but not before a
+<ce>                    piece of paper falls unnoticed from
+<ce>                     %g3 somewhat dishevelled clothing)
+
+Message:  1022
+<ce>             So you're the little morsel from the Red Lantern?
+<ce>                     Oh yes, _noble_ will enjoy you.
+<ce>               Been waiting long enough for you to get here!
+<ce>               You better get to servicing %g2 straight away,
+<ce>             or I'll teach you a thing or two about punctuality
+<ce>                       and you'll never be late again!
+
+Message:  1023
+%qdt:
+Under the guise of servicing _noble_ in
+the _home_ of __home_, 
+I managed to find enough evidence of a conspiracy
+between %g2 and =foe1_ for the Blades.
+The Red Lantern rewarded me with _reward_ gold.
+
+Message:  1024
+<ce> (Do you try to pickpocket this Battlemage?)
+
+Message:  1025
+<ce> (You manage to steal an incriminating letter from the
+<ce> Battlemage without the fool even noticing!)
+
+Message:  1026
+<ce> HEY! This %lev is trying to pick my pocket!
+<ce> Let's teach this duplicitous TRAMP a lesson!
+
+Message:  1027
+<ce> You've done your work %lev, stop bothering me and get out!
+<ce> What? What business is it of yours what kind of relationship
+<ce> I have with _noble_? I'll give you five seconds to
+<ce> to leave and then we'll throw you out!
+<ce> Five. Four, Three. Two. One!
+<ce> Right, that's it! Now you're going to get it!
+
+Message:  1028
+<ce>                        (You now have enough evidence
+<ce>                       to compromise _noble_ and _foe1_.
+<ce>                        Take both letters to _qgiver_
+<ce>                          of __qgiver_ in ___qgiver_.)
+
+Message:  1029
+<ce>                       (Although this is good evidence
+<ce>                      to compromise _noble_ and _foe1_.
+<ce>                        You need more before you can
+<ce>                            take it to _qgiver_.)
+
+Message:  1030
+<ce>                       Oh, this is perfect, %pcf?
+<ce>                   Well done. More than enough evidence
+<ce>                     to hang both _noble_ and =foe1_.
+<ce>              This gives the Blades plenty to hold over them.
+<ce>                   Here's your reward. Spend it wisely.
+                                     <--->
+<ce>              By the gods, %pcf, this gives the Blades a tight
+<ce>                       hold over _noble_ and =foe2_!
+<ce>                         You've done a great job!
+<ce>                            Here's your reward.
+
+QBN:
+
+Item _letter1_ letter used 1019
+Item _letter2_ letter used 1020
+Item _reward_ gold
+Item _fee_ gold range 600 to 600
+
+
+Person _qgiver_ group Questor
+Person _noble_ group Noble
+Person _agent_ faction The_Blades remote
+
+Place _home_ remote palace
+
+Clock _deadline_ 00:00 0 flag 17 range 0 2
+
+Foe _foe1_ is Battle_mage
+Foe _foe2_ is 3 Knight
+
+-- Quest start-up:
+	start timer _deadline_
+	log 1010 step 0
+	place npc _noble_ at _home_
+	pc at _home_ set _inside_ 
+	have _letter1_ set _haveletter1_
+	have _letter2_ set _haveletter2_
+
+variable _inside_
+
+variable _haveletter1_
+
+variable _haveletter2_
+
+_setup2_ task:
+	when _inside_
+	create foe _foe1_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 1
+	give item _letter2_ to _foe1_
+ 	clear _qgiverclicked_
+
+_ppweak_ task:
+	when skill Pickpocket is at least 0
+
+_ppaverage_ task:
+	when skill Pickpocket is at least 50
+
+_ppstrong_ task:
+	when skill Pickpocket is at least 65
+
+_ppverystrong_ task:
+	when skill Pickpocket is at least 80
+
+_ppworstchance_ task:
+	when _ppweak_ and not _ppaverage_
+
+_ppevenchance_ task:
+	when _ppaverage_ and not _ppstrong_
+
+_ppgoodchance_ task:
+	when _ppstrong_ and not _ppverystrong_
+
+_ppbestchance_ task:
+	when _ppverystrong_
+
+_foe1clicked_ task:
+    clicked foe _foe1_
+
+_onfoe1click_ task:
+    when _foe1clicked_ 
+	prompt 1024 yes _ppyes_ no _ppno_
+
+variable _ppyes_
+variable _ppno_
+
+_ppworst_ task:
+	when _ppyes_ and _ppworstchance_
+	pick one of _pickpocket_ _failpickpocket_
+
+_ppeven_ task:
+	when _ppyes_ and _ppevenchance_
+	pick one of _pickpocket_ _pickpocket_ _failpickpocket_
+
+_ppgood_ task:
+	when _ppyes_ and _ppgoodchance_
+	pick one of _pickpocket_ _pickpocket_ _pickpocket_ _failpickpocket_
+
+_ppbest_ task:
+	when _ppyes_ and _ppbestchance_
+	pick one of _pickpocket_ _pickpocket_ _pickpocket_ _pickpocket_ _failpickpocket_
+
+variable _pickpocket_
+variable _failpickpocket_
+
+_pickpocket1_ task:
+	when _pickpocket_ and not _clicknoble_
+	say 1025
+	get item _letter2_
+    say 1022
+
+_pickpocket2_ task:
+	when _pickpocket_ and _clicknoble_
+	say 1025
+	get item _letter2_
+
+_pickpocket3_ task:
+	when _failpickpocket_
+	say 1026
+    hide npc _noble_
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_dontpickpocket1_ task:
+	when _ppno_ and not _clicknoble_
+    say 1022
+
+_dontpickpocket2_ task:
+	when _ppno_ and _clicknoble_
+    say 1027
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_nobleclicked_ task:
+	clicked npc _noble_
+
+_clicknoble_ task:
+	when _nobleclicked_
+	prompt 1012 yes _acceptclient_ no _turndownclient_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 70
+
+_strong_ task:
+	when attribute Personality is at least 80
+
+_verystrong_ task:
+	when attribute Personality is at least 90
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_acceptclient_ task:
+	say 1013
+	get item _fee_
+
+_chance1_ task:
+	when _acceptclient_ and _worstchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance2_ task:
+	when _acceptclient_ and _evenchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance3_ task:
+	when _acceptclient_ and _goodchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance4_ task:
+	when _acceptclient_ and _bestchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_sex1_ task:
+	say 1015
+	pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+	pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+	pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+	pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _noble_
+    place item _letter1_ at _home_
+	make pc ill with Witches'_Pox
+	remove log step 0
+	log 1011 step 1
+
+_leprosy_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _noble_
+    place item _letter1_ at _home_
+	make pc ill with Leprosy
+	remove log step 0
+	log 1011 step 1
+
+_plague_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _noble_
+    place item _letter1_ at _home_
+	make pc ill with Plague
+	remove log step 0
+	log 1011 step 1
+
+_pcclear_ task:
+	say 1017
+    train pc Etiquette
+    hide npc _noble_
+    place item _letter1_ at _home_
+	remove log step 0
+	log 1018 step 1
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_nearlygotthegoods1_ task:
+	when _haveletter1_ and not _haveletter2_
+
+_nearlygotthegoods2_ task:
+	when _haveletter2_ and not _haveletter1_
+
+_nearlygotthegoods3_ task:
+	when _nearlygotthegoods1_ or _nearlygotthegoods2_
+	say 1029
+	clear _qgiverclicked_
+
+_gotthegoods_ task:
+	when _haveletter2_ and _haveletter1_
+	say 1028
+
+_getreward_ task:
+    when _qgiverclicked_ and _gotthegoods_
+	say 1030
+    give pc _reward_
+	change repute with _agent_ by +5
+    remove log step 0
+    remove log step 1
+    log 1023 step 2
+    end quest
+
+_turndownclient_ task:
+	say 1014
+	hide npc _noble_
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0
+
+_deadline_ task:
+    say 1003
+	change repute with _agent_ by -5
+    remove log step 0
+    remove log step 1
+    end quest
+
+_sex2_ task:
+	say 1021
+    hide npc _noble_
+    place item _letter1_ at _home_
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 0

@@ -1,0 +1,195 @@
+Quest: TEMPLEA2
+DisplayName: Renegade Necromancer
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 Arkay be with you, %pcn! We received
+<ce>               a very interesting letter from _necro1_,
+<ce>               a renegade necromancer who is willing to
+<ce>              join __questgiver_ for protection from %g3
+<ce>           former allies. Currently, %g1 waits at _house1_
+<ce>                        in the __house1_ area.
+<ce>           Do you want to partake in escorting a defector?
+
+RefuseQuest:  [1001]
+<ce>            This is a dangerous mission against masters of
+<ce>              the undead, so your choice is reasonable.
+
+AcceptQuest:  [1002]
+<ce>           Very good, %pcn. Do not waste any precious time,
+<ce>            because _necro1_ will only wait for a week and
+<ce>              a half at most before fleeing on %g3 own!
+<ce>         Go to _house1_ in __house1_ and escort the defector
+<ce>             back here, where we will embrace %g2 as part
+<ce>             of __questgiver_. Expect undead servants to
+<ce>                     intercept you at any point.
+<ce>                      Arkay will guide you, %ra!
+
+QuestComplete:  [1004]
+<ce>                Impressive work on guarding _necro1_!
+<ce>           I can only hope that %g1 will remain in Arkay's
+<ce>                light and does not turn to darkness in
+<ce>                          the future, %pcn.
+
+RumorsPostFailure:  [1006]
+<ce>       It seems that the Necromancers are relentless in hunting
+<ce>            renegades. The poor souls don't have a chance.
+
+RumorsPostSuccess:  [1007]
+<ce>        __questgiver_ embraced a redeemed necromancer in their
+<ce>                   ranks, which is rather unusual.
+
+QuestorPostSuccess:  [1008]
+<ce>                Nice to see you, proselyte protector!
+
+QuestorPostFailure:  [1009]
+<ce>                    Be quick with your words, %ra.
+
+QuestLogEntry:  [1010]
+%qdt: 
+ _questgiver_ needs my help in escorting _necro1_,
+ a renegade necromancer, from _house1_ in
+ __house1_ to temple in ___questgiver_.
+ I have only =timer_ days to go.
+
+Message:  1011
+<ce>                If the Necromancers sent you, then go
+<ce>                      away while you still can.
+<ce>
+<ce>            [You introduce yourself to _necro1_ and state
+<ce>                  your allegiance to __questgiver_]
+<ce>               Whew! It is refreshing to see you, %pcn.
+<ce>                 We need to leave as fast as we can.
+<ce>
+<ce>           [The smell of rotten meat precedes the infernal
+<ce>                 roar of undead servants approaching]
+<ce>
+<ce>            Damn! Prepare to defend yourself. I will help.
+
+Message:  1012
+<ce>           __house1_ is under assault of undead creatures.
+<ce>                 _necro1_ must survive at all costs.
+
+Message:  1013
+<ce>          [After the living dead almost killed both of you,
+<ce>           something unusual happened. The creatures turned
+<ce>         around and wandered aimlessly in random directions.]
+<ce>
+<ce>           It seems that the Necromancers have lost control
+<ce>            over their servants. This can happen when they
+<ce>             send out too many at once. It will take some
+<ce>              time to regain control. I hope that we're
+<ce>                      in ___questgiver_ by then.
+
+Message:  1014
+%qdt:
+ Assault over __house1_ is over. We need to move back into
+  ___questgiver_.
+  =timer_ days are left. 
+
+Message:  1015
+<ce>               In a last-ditch effort to cover up their
+<ce>              dirty secrets, the Necromancers have hired
+<ce>            living thugs to chase both of you after a day.
+
+Message:  1016
+<ce>          With the death of _necro1_ you have no choice, but
+<ce>                          to accept defeat.
+
+QBN:
+Item _reward_ gold
+
+Person _questgiver_ group Questor
+Person _necro1_ faction The_Mages_Guild
+Place _house1_ remote house6
+Person _dummy_ faction The_Necromancers
+
+Foe _und1_ is 2 Zombie
+Foe _und2_ is 2 Skeletal_warrior
+Foe _und3_ is 1 Wraith
+Foe _necro_ is 1 Battle_mage
+Foe _hired_ is 3 Warrior
+
+Clock _timer_ 10.23:00
+Clock _timer2_ 00:02
+Clock _enough_ 00:14
+Clock _ambush_ 1.00:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place foe _necro_ at _house1_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _und1_ infighting true
+    change foe _und2_ infighting true
+    change foe _und3_ infighting true
+    change foe _necro_ infighting true
+    change foe _und1_ team 0
+    change foe _und2_ team 0
+    change foe _und3_ team 0
+    change foe _necro_ team 1
+    clear _teamfight_
+
+_talk_ task:
+    clicked foe _necro_
+    say 1011
+    start timer _timer2_
+
+_timer2_ task:
+    say 1012
+    start task _assault_
+
+_injury_ task:
+    injured _necro_
+    cast Shield spell on _necro_
+    cast Heal spell on _necro_
+    cast Holy_Touch spell on _necro_
+    clear _injury_
+
+_failure_ task:
+    killed _necro_
+    say 1016
+    change repute with _questgiver_ by -1
+    end quest
+
+_assault_ task:
+    start timer _enough_
+    create foe _und1_ every 2 minutes 7 times with 95% success
+    create foe _und2_ every 2 minutes 7 times with 95% success
+    create foe _und3_ every 2 minutes 6 times with 95% success
+
+_enough_ task:
+    say 1013
+    log 1014 step 1
+    remove foe _necro_
+    remove foe _und1_
+    remove foe _und2_
+    remove foe _und3_
+    add _necro1_ face
+    start timer _ambush_
+
+_ambush_ task:
+    say 1015
+    create foe _hired_ every 0 minutes 1 times with 100% success
+
+_victory_ task:
+    when _qgclicked_ and _enough_
+    give pc _reward_
+    change repute with _dummy_ by -4
+    change repute with _questgiver_ by +2
+    legal repute +1
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    change repute with _questgiver_ by -1
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _enough_
+    clear _qgclicked_ _clearclick_

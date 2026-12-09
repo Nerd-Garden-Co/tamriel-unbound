@@ -1,0 +1,53 @@
+name: intro quality
+
+on:
+  push:
+    branches: [program/cinematic-intro-overhaul]
+  pull_request:
+    paths:
+      - 'src/ui/intro/**'
+      - 'src/systems/introTheme.js'
+      - 'src/assets/intro/**'
+      - 'src/assets/branding/**'
+      - 'tools/intro*.mjs'
+      - '.github/workflows/intro-quality.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intro-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cinematic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Source, types, tests, build
+        env: { VITE_TUO_CHANNEL: dev }
+        run: npm run check
+      - name: Independent decoded music landmarks
+        if: ${{ !cancelled() }}
+        run: mkdir -p test-harness/intro && node tools/introAudioCheck.mjs test-harness/intro/audio-landmarks.json
+      - name: Live clock, transitions, ownership and responsive presentation
+        if: ${{ !cancelled() }}
+        run: node tools/introProbe.mjs
+      - name: Rendered review video (zero audio shift)
+        if: ${{ !cancelled() }}
+        run: node tools/introCapture.mjs
+      - name: Preserve review evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: daggerfall-intro-review
+          path: test-harness/intro/
+          retention-days: 30

@@ -1,0 +1,193 @@
+Quest: AZCULTEXITCITY_CULTPROPHET
+    DisplayName: SIGIL New Cults - Prophet's Wish (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Strange-looking man, likely a hermit of sorts, approaches
+<ce> you and says that he is a prophet of an Old One, spirit 
+<ce> that represents Powers beyond the Gods and even creation itself.
+<ce> He grants you a single wish as a gift for meeting with him in 
+<ce> %crn this exact time of the year.
+<ce> Strangely, you feel a strong urge to obey the prophet and you try
+<ce> to wish for something miraculous.
+<ce> Luckily, a wish is immediately fulfilled. Afterward, a prophet
+<ce> disappeared with the blink of an eye to never be seen again.
+
+Message:  1021
+<ce> As your mind loses its focus you have no coherent wish to offer.
+<ce> Instead, the single arrow materializes in your backpack. Seems 
+<ce> like this is a sign, and probably not the good one. 
+<ce> Still, no harm done to you.
+
+Message:  1022 
+<ce> You wish upon gaining superior equipment.
+<ce> Soul gem, an item allowing anybody to enchant a desired piece of equipment,
+<ce> immediately materializes in your backpack.
+
+Message:  1023
+<ce> You have a dark wish to obliterate life from the face of Illiac Bay.
+<ce> Magic item with the power of Oblivion immediately materializes in your backpack.
+
+Message:  1024
+<ce> You wish to possess something beautiful and tasteful.
+<ce> One stylish painting along with diamond immediately materialize in your backpack.
+
+Message:  1025
+<ce> You wish to possess more knowledge and know more about people of %crn. 
+<ce> Two rather rare books immediately materialize in your backpack.
+
+Message:  1026
+<ce> You wish to gain an advantage over your enemies by denying others of time itself.
+<ce> Magic item with the power to Paralyze immediately materializes in your backpack.
+
+Message:  1027
+<ce> You wish to possess more friends and allies in %crn and outside of %crn. 
+<ce> Two magic items granting both Luck and Charisma immediately materializes in your backpack.
+
+Message:  1028 
+<ce> You have a spiritual wish to understand the will of Divine Deities of Illiac Bay.
+<ce> Collection of religious items immediately materializes in your backpack.
+
+Message:  1029
+<ce> You have the curiosity to master the art of alchemy and natural philosophy.
+<ce> Magical potion, along with random ingredients immediately materializes in your backpack.
+
+
+QBN: 
+Item _wish1_ item class 27 subclass 1
+Item _wish2_ item class 4 subclass 33
+Item _wish31_ painting
+Item _wish32_ diamond
+Item _wish41_ book1
+Item _wish42_ book3
+Item _wish5_ item class 4 subclass 35
+Item _wish61_ item class 4 subclass 31
+Item _wish62_ item class 4 subclass 32
+Item _wish71_ religious
+Item _wish72_ religious
+Item _wish73_ religious 
+Item _wish81_ organs
+Item _wish82_ large_plant
+Item _wish83_ skin
+Item _wish84_ potion
+Item _nowishitem_ item class 3 subclass 18 
+
+---- Quest startup
+say 1020 
+pick one of _1_ _2_ _3_ _4_ _5_ _6_ _7_ _8_ 
+pick one of _true_ _true_ _true_ _nowish_
+
+variable _1_ 
+variable _2_ 
+variable _3_ 
+variable _4_ 
+variable _5_ 
+variable _6_ 
+variable _7_
+variable _8_  
+variable _true_ 
+variable _nowish_ 
+
+_nowishoutcome_ task:
+    when _1_ and _nowish_ 
+    when _2_ and _nowish_ 
+    when _3_ and _nowish_ 
+    when _4_ and _nowish_ 
+    when _5_ and _nowish_ 
+    when _6_ and _nowish_ 
+    when _7_ and _nowish_ 
+    when _8_ and _nowish_ 
+    say 1021
+    get item _nowishitem_
+    make _nowishitem_ permanent
+    end quest
+
+_outcome1_ task:
+    when _1_ and _true_ 
+    say 1022
+    get item _wish1_ 
+    make _wish1_ permanent
+    end quest 
+
+_outcome2_ task:
+    when _2_ and _true_ 
+    say 1023
+    get item _wish2_ 
+    make _wish2_ permanent
+    end quest 
+
+_outcome3_ task:
+    when _3_ and _true_ 
+    say 1024
+    get item _wish31_ 
+    make _wish31_ permanent
+    get item _wish32_ 
+    make _wish32_ permanent
+    end quest 
+
+_outcome4_ task:
+    when _4_ and _true_ 
+    say 1025
+    get item _wish41_ 
+    make _wish41_ permanent
+    get item _wish42_ 
+    make _wish42_ permanent
+    end quest 
+
+_outcome5_ task:
+    when _5_ and _true_ 
+    say 1026 
+    get item _wish5_ 
+    make _wish5_ permanent
+    end quest
+
+_outcome6_ task:
+    when _6_ and _true_ 
+    say 1027
+    get item _wish61_ 
+    make _wish61_ permanent
+    get item _wish62_ 
+    make _wish62_ permanent
+    end quest 
+
+_outcome7_ task:
+    when _7_ and _true_ 
+    say 1028
+    get item _wish71_
+    make _wish71_ permanent
+    get item _wish72_
+    make _wish72_ permanent
+    get item _wish73_
+    make _wish73_ permanent
+    end quest
+
+_outcome8_ task:
+    when _8_ and _true_ 
+    say 1029 
+    get item _wish81_
+    make _wish81_ permanent
+    get item _wish82_
+    make _wish82_ permanent
+    get item _wish83_
+    make _wish83_ permanent
+    get item _wish84_
+    make _wish84_ permanent
+    end quest
+
+

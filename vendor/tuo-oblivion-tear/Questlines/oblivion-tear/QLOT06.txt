@@ -1,0 +1,140 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 6 of 8 - the Covenant of Red Ash. Started by the line's runner:
+-- Idrenn's letter, then her table, where the shard's inscription and the Order's oldest book are read side by side.
+-- One `ask`, two outcomes, both the player's word on Malric Thane to the Order (the sheet's standing). The Covenant
+-- is the Order's own story - a mortal bargain the warlords believed in - and Idrenn says so; nothing here makes a
+-- Prince keep it, breaks the Dragonfires or reaches past the Bay (the bundle's lore the design notes, sections 1 and 3).
+Quest: QLOT06
+DisplayName: The Covenant of Red Ash
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        Idrenn Saule has left _temple_ with the shard and
+<ce>                  her question unanswered.
+
+QuestComplete:  [1004]
+<ce>       "For a night's reading," Idrenn says, and pays
+<ce>                      _gold_ gold.
+
+QuestLogEntry:  [1010]
+%qdt:
+ Idrenn Saule has read the shard against the
+ Order's oldest book, and has something to tell
+ me of the Covenant of Red Ash - and a question
+ about Malric Thane. She is at _temple_ in
+ __temple_.
+
+Message:  1011
+%pcn,
+
+     I have read it. I wish I had not. Come to
+ _temple_ in __temple_ and I will tell you what
+ the warlords promised, and what the Scions think
+ the shard is for. Bring an honest answer about
+ the old Keeper with you. The Order is asking.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>        The temple runner, grey-faced, with a letter that
+<ce>                 has been folded many times.
+
+Message:  1013
+<ce>       "Red Ash." Idrenn lays the shard beside an open
+<ce>        book whose pages are mostly burn. "The warlords
+<ce>        who found the thin place bled at it until
+<ce>        something answered. They wrote that they made a
+<ce>        bargain - four Princes, four prices, a door kept
+<ce>        shut in return. They called it the Covenant of
+<ce>        Red Ash, and they founded my Order to keep the
+<ce>        mortal half of it."
+<ce>
+<ce>       "I do not know if any Prince ever heard them. The
+<ce>        shard says the Scions think Dagon did - and that
+<ce>        his price was never paid. They mean to pay it,
+<ce>        and take the door open as their change."
+
+Message:  1014
+Idrenn Saule? She has not left the temple in two days. Reading, they say.
+<--->
+The Covenant of Red Ash? An old Wardkeeper story. Blood and promises.
+<--->
+They say the Order is asking questions about its old Keeper, and nobody likes the questions.
+
+Message:  1030
+<ce>       "The Order asks what you saw of Malric Thane. What
+<ce>                     do I write, %pcf?"
+
+Message:  1031
+That he kept the Seal alone for forty years, and the Order forgot him.
+
+Message:  1032
+That the candles went out on his watch, and he told no one who would hear.
+
+Message:  1040
+<ce>       Idrenn writes for a long moment. "Forgotten, not
+<ce>        failed. The Order will keep his stipend and his
+<ce>        name. He will not thank you; he does not thank
+<ce>                        anyone. I do."
+
+Message:  1041
+<ce>       "True," Idrenn says, and writes it. "And the Order
+<ce>        needed to hear a true thing. It will find him a
+<ce>        warm room and take his candle. That is a kindness
+<ce>        too, of a sort." She pays, and does not look up.
+
+-- Symbols used in the QRC file:
+--
+--               %pcf occurs 1 time.
+--               %pcn occurs 1 time.
+--               %qdt occurs 1 time.
+--             _gold_ occurs 1 time.
+--           _temple_ occurs 3 times.
+--          __temple_ occurs 2 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+
+Place _temple_ remote temple
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	place npc _idrenn_ at _temple_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	start timer _wait_
+
+_met_ task:
+	clicked npc _idrenn_
+	say 1013
+	ask 1030 choices 1031 _tospare_ 1032 _toname_
+
+variable _tospare_
+variable _toname_
+
+_spareway_ task:
+	when _tospare_
+	say 1040
+	outcome _spared_
+	give pc _gold_
+	end quest
+
+_nameway_ task:
+	when _toname_
+	say 1041
+	outcome _named_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

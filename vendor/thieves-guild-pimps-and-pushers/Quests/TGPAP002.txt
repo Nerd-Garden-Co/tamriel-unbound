@@ -1,0 +1,239 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP002
+-- Written for Daggerfall Unity by Harbinger451
+Quest: TGPAP002
+DisplayName: Get Some Sursum
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> I really need to score some Sursum!
+<ce> Do you think you can help me?
+<--->
+<ce> I'm in desperate need of some Sursum!
+<ce> Do you think you can sort me out?
+
+RefuseQuest:  [1001]
+<ce> Then why am I wasting time talking to you?
+<ce> Shove off!
+<--->
+<ce> Pffft! You're no good to me!
+<ce> Get lost!
+
+AcceptQuest:  [1002]
+<ce> Oh, that's great!
+<ce> You can get some from the Thieves Guild.
+<ce> I'd go myself, but they scare me.
+<ce> Go see _pusher_ in _tavern_,
+<ce> %g1'll sell you some for 250 gold.
+<ce> I'll pay you _reward_ gold, when you bring
+<ce> it to me, so it's easy money for you.
+<ce> Just bring me some Sursum before =deadline_ days.
+
+QuestFail:   [1003]
+<ce> You have failed to get the Sursum for
+<ce> _questgiver_ at __questgiver_ in
+<ce> ___questgiver_ in time!
+
+QuestComplete:  [1004] 
+<ce> You've got the Sursum?
+<ce> Well done, %pcn.
+<ce> I'll take my Sursum and you take
+<ce> your _reward_ gold as promised. 
+<ce> Simple as that.
+
+RumorsDuringQuest:  [1005]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Sursum makes you stronger than a bear ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+The Wharf Rats are raking it in with their Skooma racket ... the Thieves Guild refuse to touch the stuff, but they're missing a trick!
+
+RumorsPostFailure:   [1006]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Sursum makes you stronger than a bear ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+The Wharf Rats are raking it in with their Skooma racket ... the Thieves Guild refuse to touch the stuff, but they're missing a trick!
+
+RumorsPostSuccess:   [1007]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Sursum makes you stronger than a bear ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+The Wharf Rats are raking it in with their Skooma racket ... the Thieves Guild refuse to touch the stuff, but they're missing a trick!
+
+QuestLogEntry:  [1010]
+%qdt
+_questgiver_ in __questgiver_ 
+at ___questgiver_
+has asked me to aquire some Sursum
+for them from the Thieves Guild.
+I should talk to _pusher_
+in _tavern_ and buy some for
+250 gold before =deadline_ days have passed.
+I will be paid _reward_ gold for it.
+
+Message:  1011
+%qdt
+_questgiver_ in __questgiver_ 
+at ___questgiver_
+paid me _reward_ gold for some Sursum
+that I bought for them from the Thieves
+Guild for 250 gold.
+
+Message:  1012
+<ce> You don't have any Sursum?
+<ce> Come back when you have it,
+<ce> not before!
+
+Message:  1017
+<ce> Wanna buy some Sursum?
+<ce>
+<ce> 250 Gold ... 
+<ce> no more, no less, no ifs, no buts.
+<ce> Do we have a deal?
+
+Message:  1018
+<ce> Then step away sharpish, %ra!
+<ce> Don't want a queue forming now do we!
+
+Message:  1019
+<ce> A deal it is.
+<ce> I've got your gold and here's your Sursum.
+<ce> Deal done, now move along %ra.
+
+Message:  1020
+<ce> What are you trying to pull?
+<ce> You don't have enough gold!
+<ce> I ain't interested in excuses, %ra!
+<ce> You can take it up with my colleague.
+
+Message:  1022
+<ce> (Some busy-body snitch witnessed your drug
+<ce> deal and has reported you to the authorities!)
+
+
+QBN:
+
+Person _questgiver_ group Questor
+Person _pusher_ factiontype Thieves_Den
+
+Place _tavern_ local tavern
+
+Clock _deadline_ 3.00:00
+
+Item _reward_ gold range 350 to 450
+Item _sursum_ item class 0 subclass 561
+
+Foe _thief_ is Thief
+
+
+--	Quest start-up:
+	log 1010 step 0
+	start timer _deadline_
+	place npc _pusher_ at _tavern_
+	have _sursum_ set _hasitem_
+
+variable _deadline_
+variable _hasitem_
+variable _stealthy_
+
+_questgiverclicked_ task:
+	clicked npc _questgiver_
+
+_pusherclicked_ task:
+	clicked npc _pusher_ 
+
+_clickpusher_ task:
+	when _pusherclicked_
+	prompt 1017 yes _buy_ no _no_ 
+
+_buy_ task:
+    pay 250 money do _pcpaid_ otherwise do _pcpoor_
+
+_no_ task:
+	say 1018
+
+_pcpaid_ task:
+	say 1019
+	get item _sursum_
+
+_pcpoor_ task:
+    say 1020
+	hide npc _pusher_
+	create foe _thief_ every 0 minutes 1 times with 100% success
+	give item _sursum_ to _thief_
+
+_success_ task:
+	toting _sursum_ and _questgiver_ clicked
+	give pc _reward_
+    remove log step 0
+	log 1011 step 1
+	end quest
+
+_noSursum_ task:
+	when _questgiverclicked_ and not _hasitem_
+	say 1012
+
+_stweak_ task:
+	when skill Stealth is at least 0
+
+_staverage_ task:
+	when skill Stealth is at least 40
+
+_ststrong_ task:
+	when skill Stealth is at least 60
+
+_stverystrong_ task:
+	when skill Stealth is at least 80
+
+_stworstchance_ task:
+	when _stweak_ and not _staverage_
+
+_stevenchance_ task:
+	when _staverage_ and not _ststrong_
+
+_stgoodchance_ task:
+	when _ststrong_ and not _stverystrong_
+
+_stbestchance_ task:
+	when _stverystrong_
+
+_stealthcheck1.1_ task:
+	when _success_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.2_ task:
+	when _success_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.3_ task:
+	when _success_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.4_ task:
+	when _success_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_unstealthy_ task:
+	say 1022
+	legal repute -4
+
+_timeout1_ task:
+	when _deadline_ and not _success_
+	say 1003
+	make _sursum_ permanent
+    remove log step 0
+	end quest

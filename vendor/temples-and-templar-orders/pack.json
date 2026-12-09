@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "temples-and-templar-orders",
+  "title": "Temples and Templar Orders",
+  "version": "1.5",
+  "author": "AzimovHaas",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "AzimovHaas's temple and templar-order quests (cultist apprehension, promotions) for every holy order, and an elemental miscellany line (Nexus 137)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "36 quests and two quest-list tables (Temples, Misc), verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "AzimovHaas (named in the pack's own list headers; Nexus 137)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/137"
+  },
+  "registry": {
+    "takes": "the 31 TEMPLE* and 5 MISCEL* quests with QuestList-Temples.txt and QuestList-Misc.txt, verbatim; the archive's Temples/ and Misc/ folders flattened to Quests/",
+    "upstream": "AzimovHaas",
+    "readFrom": "shipped .zip Temples and Templar Orders 1.5-137-1-5-1707064204 (sha256 7305ece3370111ae...), Temples & Templar Orders/{Temples,Misc}/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,4640 @@
+{
+ "CRAFT_RECIPES": {
+  "v": 1,
+  "legacy": 830,
+  "recipes": [
+   {
+    "id": "dagger",
+    "pattern": "Dagger",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 113,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 1,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "dagger:iron",
+     "dagger:steel",
+     "dagger:silver",
+     "dagger:moonstone",
+     "dagger:dwarven",
+     "dagger:mithril",
+     "dagger:adamantium",
+     "dagger:ebony",
+     "dagger:orichalcum",
+     "dagger:daedric",
+     "dagger:warforged"
+    ]
+   },
+   {
+    "id": "tanto",
+    "pattern": "Tanto",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 114,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 1,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "tanto:iron",
+     "tanto:steel",
+     "tanto:silver",
+     "tanto:moonstone",
+     "tanto:dwarven",
+     "tanto:mithril",
+     "tanto:adamantium",
+     "tanto:ebony",
+     "tanto:orichalcum",
+     "tanto:daedric",
+     "tanto:warforged"
+    ]
+   },
+   {
+    "id": "shortsword",
+    "pattern": "Shortsword",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 116,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 2,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "shortsword:iron",
+     "shortsword:steel",
+     "shortsword:silver",
+     "shortsword:moonstone",
+     "shortsword:dwarven",
+     "shortsword:mithril",
+     "shortsword:adamantium",
+     "shortsword:ebony",
+     "shortsword:orichalcum",
+     "shortsword:daedric",
+     "shortsword:warforged"
+    ]
+   },
+   {
+    "id": "wakizashi",
+    "pattern": "Wakizashi",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 117,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 2,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "wakizashi:iron",
+     "wakizashi:steel",
+     "wakizashi:silver",
+     "wakizashi:moonstone",
+     "wakizashi:dwarven",
+     "wakizashi:mithril",
+     "wakizashi:adamantium",
+     "wakizashi:ebony",
+     "wakizashi:orichalcum",
+     "wakizashi:daedric",
+     "wakizashi:warforged"
+    ]
+   },
+   {
+    "id": "broadsword",
+    "pattern": "Broadsword",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 118,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 3,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "broadsword:iron",
+     "broadsword:steel",
+     "broadsword:silver",
+     "broadsword:moonstone",
+     "broadsword:dwarven",
+     "broadsword:mithril",
+     "broadsword:adamantium",
+     "broadsword:ebony",
+     "broadsword:orichalcum",
+     "broadsword:daedric",
+     "broadsword:warforged"
+    ]
+   },
+   {
+    "id": "saber",
+    "pattern": "Saber",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 119,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 3,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "saber:iron",
+     "saber:steel",
+     "saber:silver",
+     "saber:moonstone",
+     "saber:dwarven",
+     "saber:mithril",
+     "saber:adamantium",
+     "saber:ebony",
+     "saber:orichalcum",
+     "saber:daedric",
+     "saber:warforged"
+    ]
+   },
+   {
+    "id": "longsword",
+    "pattern": "Longsword",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 120,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 3,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "longsword:iron",
+     "longsword:steel",
+     "longsword:silver",
+     "longsword:moonstone",
+     "longsword:dwarven",
+     "longsword:mithril",
+     "longsword:adamantium",
+     "longsword:ebony",
+     "longsword:orichalcum",
+     "longsword:daedric",
+     "longsword:warforged"
+    ]
+   },
+   {
+    "id": "katana",
+    "pattern": "Katana",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 121,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 3,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "katana:iron",
+     "katana:steel",
+     "katana:silver",
+     "katana:moonstone",
+     "katana:dwarven",
+     "katana:mithril",
+     "katana:adamantium",
+     "katana:ebony",
+     "katana:orichalcum",
+     "katana:daedric",
+     "katana:warforged"
+    ]
+   },
+   {
+    "id": "mace",
+    "pattern": "Mace",
+    "family": "hammer",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 124,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 3,
+     "haft": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "metal:copper",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "mace:iron",
+     "mace:steel",
+     "mace:silver",
+     "mace:moonstone",
+     "mace:dwarven",
+     "mace:mithril",
+     "mace:adamantium",
+     "mace:ebony",
+     "mace:orichalcum",
+     "mace:daedric",
+     "mace:warforged"
+    ]
+   },
+   {
+    "id": "flail",
+    "pattern": "Flail",
+    "family": "hammer",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 125,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 3,
+     "haft": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "metal:copper",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "flail:iron",
+     "flail:steel",
+     "flail:silver",
+     "flail:moonstone",
+     "flail:dwarven",
+     "flail:mithril",
+     "flail:adamantium",
+     "flail:ebony",
+     "flail:orichalcum",
+     "flail:daedric",
+     "flail:warforged"
+    ]
+   },
+   {
+    "id": "warhammer",
+    "pattern": "Warhammer",
+    "family": "hammer",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 126,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 4,
+     "haft": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "metal:copper",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "warhammer:iron",
+     "warhammer:steel",
+     "warhammer:silver",
+     "warhammer:moonstone",
+     "warhammer:dwarven",
+     "warhammer:mithril",
+     "warhammer:adamantium",
+     "warhammer:ebony",
+     "warhammer:orichalcum",
+     "warhammer:daedric",
+     "warhammer:warforged"
+    ]
+   },
+   {
+    "id": "battleaxe",
+    "pattern": "Battle Axe",
+    "family": "axe",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 127,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 4,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "metal:copper",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "battleaxe:iron",
+     "battleaxe:steel",
+     "battleaxe:silver",
+     "battleaxe:moonstone",
+     "battleaxe:dwarven",
+     "battleaxe:mithril",
+     "battleaxe:adamantium",
+     "battleaxe:ebony",
+     "battleaxe:orichalcum",
+     "battleaxe:daedric",
+     "battleaxe:warforged"
+    ]
+   },
+   {
+    "id": "waraxe",
+    "pattern": "War Axe",
+    "family": "axe",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 128,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 4,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "metal:copper",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "waraxe:iron",
+     "waraxe:steel",
+     "waraxe:silver",
+     "waraxe:moonstone",
+     "waraxe:dwarven",
+     "waraxe:mithril",
+     "waraxe:adamantium",
+     "waraxe:ebony",
+     "waraxe:orichalcum",
+     "waraxe:daedric",
+     "waraxe:warforged"
+    ]
+   },
+   {
+    "id": "claymore",
+    "pattern": "Claymore",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 122,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 5,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "claymore:iron",
+     "claymore:steel",
+     "claymore:silver",
+     "claymore:moonstone",
+     "claymore:dwarven",
+     "claymore:mithril",
+     "claymore:adamantium",
+     "claymore:ebony",
+     "claymore:orichalcum",
+     "claymore:daedric",
+     "claymore:warforged"
+    ]
+   },
+   {
+    "id": "daikatana",
+    "pattern": "Dai-katana",
+    "family": "blade",
+    "profession": "smithing",
+    "kind": "weapon",
+    "templateIndex": 123,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "blade": 5,
+     "guard": 1,
+     "hilt": 1,
+     "wrap": 1,
+     "pommel": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "daikatana:iron",
+     "daikatana:steel",
+     "daikatana:silver",
+     "daikatana:moonstone",
+     "daikatana:dwarven",
+     "daikatana:mithril",
+     "daikatana:adamantium",
+     "daikatana:ebony",
+     "daikatana:orichalcum",
+     "daikatana:daedric",
+     "daikatana:warforged"
+    ]
+   },
+   {
+    "id": "cuirass",
+    "pattern": "Cuirass",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 102,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 6,
+     "liner": 1,
+     "fittings": 2
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "cuirass:iron",
+     "cuirass:steel",
+     "cuirass:silver",
+     "cuirass:moonstone",
+     "cuirass:dwarven",
+     "cuirass:mithril",
+     "cuirass:adamantium",
+     "cuirass:ebony",
+     "cuirass:orichalcum",
+     "cuirass:daedric",
+     "cuirass:warforged"
+    ]
+   },
+   {
+    "id": "greaves",
+    "pattern": "Greaves",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 104,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 4,
+     "liner": 1,
+     "fittings": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "greaves:iron",
+     "greaves:steel",
+     "greaves:silver",
+     "greaves:moonstone",
+     "greaves:dwarven",
+     "greaves:mithril",
+     "greaves:adamantium",
+     "greaves:ebony",
+     "greaves:orichalcum",
+     "greaves:daedric",
+     "greaves:warforged"
+    ]
+   },
+   {
+    "id": "helm",
+    "pattern": "Helm",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 107,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 2,
+     "liner": 1,
+     "fittings": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "helm:iron",
+     "helm:steel",
+     "helm:silver",
+     "helm:moonstone",
+     "helm:dwarven",
+     "helm:mithril",
+     "helm:adamantium",
+     "helm:ebony",
+     "helm:orichalcum",
+     "helm:daedric",
+     "helm:warforged"
+    ]
+   },
+   {
+    "id": "lpauldron",
+    "pattern": "Left Pauldron",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 105,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 2,
+     "liner": 1,
+     "fittings": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "lpauldron:iron",
+     "lpauldron:steel",
+     "lpauldron:silver",
+     "lpauldron:moonstone",
+     "lpauldron:dwarven",
+     "lpauldron:mithril",
+     "lpauldron:adamantium",
+     "lpauldron:ebony",
+     "lpauldron:orichalcum",
+     "lpauldron:daedric",
+     "lpauldron:warforged"
+    ]
+   },
+   {
+    "id": "rpauldron",
+    "pattern": "Right Pauldron",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 106,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 2,
+     "liner": 1,
+     "fittings": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "rpauldron:iron",
+     "rpauldron:steel",
+     "rpauldron:silver",
+     "rpauldron:moonstone",
+     "rpauldron:dwarven",
+     "rpauldron:mithril",
+     "rpauldron:adamantium",
+     "rpauldron:ebony",
+     "rpauldron:orichalcum",
+     "rpauldron:daedric",
+     "rpauldron:warforged"
+    ]
+   },
+   {
+    "id": "gauntlets",
+    "pattern": "Gauntlets",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 103,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 2,
+     "liner": 1,
+     "fittings": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "gauntlets:iron",
+     "gauntlets:steel",
+     "gauntlets:silver",
+     "gauntlets:moonstone",
+     "gauntlets:dwarven",
+     "gauntlets:mithril",
+     "gauntlets:adamantium",
+     "gauntlets:ebony",
+     "gauntlets:orichalcum",
+     "gauntlets:daedric",
+     "gauntlets:warforged"
+    ]
+   },
+   {
+    "id": "boots",
+    "pattern": "Boots",
+    "family": "plate",
+    "profession": "smithing",
+    "kind": "plate",
+    "templateIndex": 108,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "plate": 2,
+     "liner": 1,
+     "fittings": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "boots:iron",
+     "boots:steel",
+     "boots:silver",
+     "boots:moonstone",
+     "boots:dwarven",
+     "boots:mithril",
+     "boots:adamantium",
+     "boots:ebony",
+     "boots:orichalcum",
+     "boots:daedric",
+     "boots:warforged"
+    ]
+   },
+   {
+    "id": "buckler",
+    "pattern": "Buckler",
+    "family": "shield",
+    "profession": "smithing",
+    "kind": "shield",
+    "templateIndex": 109,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "face": 3,
+     "core": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "buckler:iron",
+     "buckler:steel",
+     "buckler:silver",
+     "buckler:moonstone",
+     "buckler:dwarven",
+     "buckler:mithril",
+     "buckler:adamantium",
+     "buckler:ebony",
+     "buckler:orichalcum",
+     "buckler:daedric",
+     "buckler:warforged"
+    ]
+   },
+   {
+    "id": "roundshield",
+    "pattern": "Round Shield",
+    "family": "shield",
+    "profession": "smithing",
+    "kind": "shield",
+    "templateIndex": 110,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "face": 3,
+     "core": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "roundshield:iron",
+     "roundshield:steel",
+     "roundshield:silver",
+     "roundshield:moonstone",
+     "roundshield:dwarven",
+     "roundshield:mithril",
+     "roundshield:adamantium",
+     "roundshield:ebony",
+     "roundshield:orichalcum",
+     "roundshield:daedric",
+     "roundshield:warforged"
+    ]
+   },
+   {
+    "id": "kiteshield",
+    "pattern": "Kite Shield",
+    "family": "shield",
+    "profession": "smithing",
+    "kind": "shield",
+    "templateIndex": 111,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "face": 4,
+     "core": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "kiteshield:iron",
+     "kiteshield:steel",
+     "kiteshield:silver",
+     "kiteshield:moonstone",
+     "kiteshield:dwarven",
+     "kiteshield:mithril",
+     "kiteshield:adamantium",
+     "kiteshield:ebony",
+     "kiteshield:orichalcum",
+     "kiteshield:daedric",
+     "kiteshield:warforged"
+    ]
+   },
+   {
+    "id": "towershield",
+    "pattern": "Tower Shield",
+    "family": "shield",
+    "profession": "smithing",
+    "kind": "shield",
+    "templateIndex": 112,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "face": 5,
+     "core": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "towershield:iron",
+     "towershield:steel",
+     "towershield:silver",
+     "towershield:moonstone",
+     "towershield:dwarven",
+     "towershield:mithril",
+     "towershield:adamantium",
+     "towershield:ebony",
+     "towershield:orichalcum",
+     "towershield:daedric",
+     "towershield:warforged"
+    ]
+   },
+   {
+    "id": "chain-cuirass",
+    "pattern": "Chain Cuirass",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 102,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 5,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-cuirass:steel"
+    ]
+   },
+   {
+    "id": "chain-greaves",
+    "pattern": "Chain Greaves",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 104,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 3,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-greaves:steel"
+    ]
+   },
+   {
+    "id": "chain-helm",
+    "pattern": "Chain Helm",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 107,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 2,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-helm:steel"
+    ]
+   },
+   {
+    "id": "chain-lpauldron",
+    "pattern": "Chain Left Pauldron",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 105,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 2,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-lpauldron:steel"
+    ]
+   },
+   {
+    "id": "chain-rpauldron",
+    "pattern": "Chain Right Pauldron",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 106,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 2,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-rpauldron:steel"
+    ]
+   },
+   {
+    "id": "chain-gauntlets",
+    "pattern": "Chain Gauntlets",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 103,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 2,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-gauntlets:steel"
+    ]
+   },
+   {
+    "id": "chain-boots",
+    "pattern": "Chain Boots",
+    "family": "chain",
+    "profession": "smithing",
+    "kind": "chain",
+    "templateIndex": 108,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "mesh": 2,
+     "backing": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chain-boots:steel"
+    ]
+   },
+   {
+    "id": "woodaxe",
+    "pattern": "Wood-Axe",
+    "family": "tool",
+    "profession": "smithing",
+    "kind": "tool",
+    "templateIndex": 1600,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 2,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "woodaxe:iron"
+    ]
+   },
+   {
+    "id": "pickaxe",
+    "pattern": "Pick-Axe",
+    "family": "tool",
+    "profession": "smithing",
+    "kind": "tool",
+    "templateIndex": 1601,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 2,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "pickaxe:iron"
+    ]
+   },
+   {
+    "id": "sickle",
+    "pattern": "Sickle",
+    "family": "tool",
+    "profession": "smithing",
+    "kind": "tool",
+    "templateIndex": 1602,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 1,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "sickle:iron"
+    ]
+   },
+   {
+    "id": "spade",
+    "pattern": "Spade",
+    "family": "tool",
+    "profession": "smithing",
+    "kind": "tool",
+    "templateIndex": 1606,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "head": 2,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "spade:iron"
+    ]
+   },
+   {
+    "id": "knife",
+    "pattern": "Skinning Knife",
+    "family": "tool",
+    "profession": "smithing",
+    "kind": "tool",
+    "templateIndex": 603,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 1,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "knife:iron"
+    ]
+   },
+   {
+    "id": "kit",
+    "pattern": "Repair Kit",
+    "family": "tool",
+    "profession": "smithing",
+    "kind": "kit",
+    "templateIndex": 692,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 1,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "kit:iron",
+     "kit:steel",
+     "kit:silver",
+     "kit:moonstone",
+     "kit:dwarven",
+     "kit:mithril",
+     "kit:adamantium",
+     "kit:ebony",
+     "kit:orichalcum",
+     "kit:daedric"
+    ]
+   },
+   {
+    "id": "staff",
+    "pattern": "Staff",
+    "family": "pole",
+    "profession": "carpentry",
+    "kind": "staff",
+    "templateIndex": 115,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "tip": 1,
+     "shaft": 3,
+     "binding": 1,
+     "butt": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "staff:pine",
+     "staff:oak",
+     "staff:cherry",
+     "staff:teak",
+     "staff:mahogany",
+     "staff:ironwood",
+     "staff:ghostwood"
+    ]
+   },
+   {
+    "id": "shortbow",
+    "pattern": "Short Bow",
+    "family": "bow",
+    "profession": "carpentry",
+    "kind": "bow",
+    "templateIndex": 129,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "stave": 3,
+     "string": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "wood:resin",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "shortbow:pine",
+     "shortbow:oak",
+     "shortbow:cherry",
+     "shortbow:teak",
+     "shortbow:mahogany",
+     "shortbow:ironwood",
+     "shortbow:ghostwood"
+    ]
+   },
+   {
+    "id": "longbow",
+    "pattern": "Long Bow",
+    "family": "bow",
+    "profession": "carpentry",
+    "kind": "bow",
+    "templateIndex": 130,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "stave": 4,
+     "string": 1,
+     "grip": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "wood:resin",
+      1
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "longbow:pine",
+     "longbow:oak",
+     "longbow:cherry",
+     "longbow:teak",
+     "longbow:mahogany",
+     "longbow:ironwood",
+     "longbow:ghostwood"
+    ]
+   },
+   {
+    "id": "arrows",
+    "pattern": "Arrows",
+    "family": null,
+    "profession": "carpentry",
+    "kind": "arrows",
+    "templateIndex": 131,
+    "tier": 1,
+    "rank": 0,
+    "slots": {},
+    "optional": [],
+    "extra": [
+     [
+      "plank:pine",
+      1
+     ],
+     [
+      "ingot:iron",
+      1
+     ],
+     [
+      "p1:8",
+      4
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "arrows:north",
+     "arrows:south",
+     "arrows:harpy"
+    ]
+   },
+   {
+    "id": "table-large",
+    "pattern": "Large Table",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 221,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 6,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "table-large:oak",
+     "table-large:cherry",
+     "table-large:mahogany",
+     "table-large:teak"
+    ]
+   },
+   {
+    "id": "table-small",
+    "pattern": "Small Table",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 225,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 3,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "table-small:oak",
+     "table-small:cherry",
+     "table-small:mahogany",
+     "table-small:teak"
+    ]
+   },
+   {
+    "id": "chair",
+    "pattern": "Chair",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 229,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 2,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "chair:oak",
+     "chair:cherry",
+     "chair:mahogany",
+     "chair:teak"
+    ]
+   },
+   {
+    "id": "bed-plain-single",
+    "pattern": "Plain Single Bed",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 217,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "frame": 8,
+     "surface": 2,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bed-plain-single:pine"
+    ]
+   },
+   {
+    "id": "bed-plain-double",
+    "pattern": "Plain Double Bed",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 219,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 8,
+     "surface": 2,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bed-plain-double:oak"
+    ]
+   },
+   {
+    "id": "bed-fancy-single",
+    "pattern": "Fancy Single Bed",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 218,
+    "tier": 3,
+    "rank": 25,
+    "slots": {
+     "frame": 8,
+     "surface": 2,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bed-fancy-single:cherry"
+    ]
+   },
+   {
+    "id": "bed-fancy-double",
+    "pattern": "Fancy Double Bed",
+    "family": "furniture",
+    "profession": "carpentry",
+    "kind": "furniture",
+    "templateIndex": 220,
+    "tier": 4,
+    "rank": 40,
+    "slots": {
+     "frame": 8,
+     "surface": 2,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bed-fancy-double:teak"
+    ]
+   },
+   {
+    "id": "basket",
+    "pattern": "Basket",
+    "family": "tool",
+    "profession": "carpentry",
+    "kind": "tool",
+    "templateIndex": 1607,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 1,
+     "haft": 2,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "basket:pine"
+    ]
+   },
+   {
+    "id": "ramkit",
+    "pattern": "Ram Kit",
+    "family": null,
+    "profession": "carpentry",
+    "kind": "siege",
+    "templateIndex": 690,
+    "tier": 5,
+    "rank": 60,
+    "slots": {},
+    "optional": [],
+    "extra": [
+     [
+      "plank:oak",
+      40
+     ],
+     [
+      "ingot:iron",
+      20
+     ],
+     [
+      "hide:bear",
+      4
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "ramkit:oak"
+    ]
+   },
+   {
+    "id": "leather-cuirass",
+    "pattern": "Cuirass",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 102,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 6,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-cuirass:cured",
+     "leather-cuirass:hardened"
+    ]
+   },
+   {
+    "id": "leather-greaves",
+    "pattern": "Greaves",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 104,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 4,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-greaves:cured",
+     "leather-greaves:hardened"
+    ]
+   },
+   {
+    "id": "leather-helm",
+    "pattern": "Helm",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 107,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 2,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-helm:cured",
+     "leather-helm:hardened"
+    ]
+   },
+   {
+    "id": "leather-lpauldron",
+    "pattern": "Left Pauldron",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 105,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 2,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-lpauldron:cured",
+     "leather-lpauldron:hardened"
+    ]
+   },
+   {
+    "id": "leather-rpauldron",
+    "pattern": "Right Pauldron",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 106,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 2,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-rpauldron:cured",
+     "leather-rpauldron:hardened"
+    ]
+   },
+   {
+    "id": "leather-gauntlets",
+    "pattern": "Gauntlets",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 103,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 2,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-gauntlets:cured",
+     "leather-gauntlets:hardened"
+    ]
+   },
+   {
+    "id": "leather-boots",
+    "pattern": "Boots",
+    "family": "leather",
+    "profession": "outfitting",
+    "kind": "leather",
+    "templateIndex": 108,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "hide": 2,
+     "straps": 1,
+     "lining": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "leather-boots:cured",
+     "leather-boots:hardened"
+    ]
+   },
+   {
+    "id": "garment-141",
+    "pattern": "Straps",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 141,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-141:linen",
+     "garment-141:wool",
+     "garment-141:silk",
+     "garment-141:standard"
+    ]
+   },
+   {
+    "id": "garment-142",
+    "pattern": "Armbands",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 142,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-142:linen",
+     "garment-142:wool",
+     "garment-142:silk",
+     "garment-142:standard"
+    ]
+   },
+   {
+    "id": "garment-143",
+    "pattern": "Kimono",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 143,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-143:linen",
+     "garment-143:wool",
+     "garment-143:silk",
+     "garment-143:standard"
+    ]
+   },
+   {
+    "id": "garment-144",
+    "pattern": "Fancy Armbands",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 144,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-144:linen",
+     "garment-144:wool",
+     "garment-144:silk",
+     "garment-144:standard"
+    ]
+   },
+   {
+    "id": "garment-145",
+    "pattern": "Sash",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 145,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-145:linen",
+     "garment-145:wool",
+     "garment-145:silk",
+     "garment-145:standard"
+    ]
+   },
+   {
+    "id": "garment-146",
+    "pattern": "Eodoric",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 146,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-146:linen",
+     "garment-146:wool",
+     "garment-146:silk",
+     "garment-146:standard"
+    ]
+   },
+   {
+    "id": "garment-147",
+    "pattern": "Shoes",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 147,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-147:linen",
+     "garment-147:wool",
+     "garment-147:silk",
+     "garment-147:standard"
+    ]
+   },
+   {
+    "id": "garment-148",
+    "pattern": "Tall Boots",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 148,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-148:linen",
+     "garment-148:wool",
+     "garment-148:silk",
+     "garment-148:standard"
+    ]
+   },
+   {
+    "id": "garment-149",
+    "pattern": "Boots",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 149,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-149:linen",
+     "garment-149:wool",
+     "garment-149:silk",
+     "garment-149:standard"
+    ]
+   },
+   {
+    "id": "garment-150",
+    "pattern": "Sandals",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 150,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-150:linen",
+     "garment-150:wool",
+     "garment-150:silk",
+     "garment-150:standard"
+    ]
+   },
+   {
+    "id": "garment-151",
+    "pattern": "Casual Pants",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 151,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-151:linen",
+     "garment-151:wool",
+     "garment-151:silk",
+     "garment-151:standard"
+    ]
+   },
+   {
+    "id": "garment-152",
+    "pattern": "Breeches",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 152,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-152:linen",
+     "garment-152:wool",
+     "garment-152:silk",
+     "garment-152:standard"
+    ]
+   },
+   {
+    "id": "garment-153",
+    "pattern": "Short Skirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 153,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-153:linen",
+     "garment-153:wool",
+     "garment-153:silk",
+     "garment-153:standard"
+    ]
+   },
+   {
+    "id": "garment-154",
+    "pattern": "Casual Cloak",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 154,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-154:linen",
+     "garment-154:wool",
+     "garment-154:silk",
+     "garment-154:standard"
+    ]
+   },
+   {
+    "id": "garment-155",
+    "pattern": "Formal Cloak",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 155,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-155:linen",
+     "garment-155:wool",
+     "garment-155:silk",
+     "garment-155:standard"
+    ]
+   },
+   {
+    "id": "garment-156",
+    "pattern": "Khajiit Suit",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 156,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-156:linen",
+     "garment-156:wool",
+     "garment-156:silk",
+     "garment-156:standard"
+    ]
+   },
+   {
+    "id": "garment-157",
+    "pattern": "Dwynnen Surcoat",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 157,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-157:linen",
+     "garment-157:wool",
+     "garment-157:silk",
+     "garment-157:standard"
+    ]
+   },
+   {
+    "id": "garment-158",
+    "pattern": "Short Tunic",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 158,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-158:linen",
+     "garment-158:wool",
+     "garment-158:silk",
+     "garment-158:standard"
+    ]
+   },
+   {
+    "id": "garment-159",
+    "pattern": "Formal Tunic",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 159,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-159:linen",
+     "garment-159:wool",
+     "garment-159:silk",
+     "garment-159:standard"
+    ]
+   },
+   {
+    "id": "garment-160",
+    "pattern": "Toga",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 160,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-160:linen",
+     "garment-160:wool",
+     "garment-160:silk",
+     "garment-160:standard"
+    ]
+   },
+   {
+    "id": "garment-161",
+    "pattern": "Reversible Tunic",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 161,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-161:linen",
+     "garment-161:wool",
+     "garment-161:silk",
+     "garment-161:standard"
+    ]
+   },
+   {
+    "id": "garment-162",
+    "pattern": "Loincloth",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 162,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-162:linen",
+     "garment-162:wool",
+     "garment-162:silk",
+     "garment-162:standard"
+    ]
+   },
+   {
+    "id": "garment-163",
+    "pattern": "Plain Robes",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 163,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-163:linen",
+     "garment-163:wool",
+     "garment-163:silk",
+     "garment-163:standard"
+    ]
+   },
+   {
+    "id": "garment-164",
+    "pattern": "Priest Robes",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 164,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-164:linen",
+     "garment-164:wool",
+     "garment-164:silk",
+     "garment-164:standard"
+    ]
+   },
+   {
+    "id": "garment-165",
+    "pattern": "Short Shirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 165,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-165:linen",
+     "garment-165:wool",
+     "garment-165:silk",
+     "garment-165:standard"
+    ]
+   },
+   {
+    "id": "garment-166",
+    "pattern": "Short Shirt, belted",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 166,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-166:linen",
+     "garment-166:wool",
+     "garment-166:silk",
+     "garment-166:standard"
+    ]
+   },
+   {
+    "id": "garment-167",
+    "pattern": "Long Shirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 167,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-167:linen",
+     "garment-167:wool",
+     "garment-167:silk",
+     "garment-167:standard"
+    ]
+   },
+   {
+    "id": "garment-168",
+    "pattern": "Long Shirt, belted",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 168,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-168:linen",
+     "garment-168:wool",
+     "garment-168:silk",
+     "garment-168:standard"
+    ]
+   },
+   {
+    "id": "garment-169",
+    "pattern": "Short Shirt, closed",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 169,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-169:linen",
+     "garment-169:wool",
+     "garment-169:silk",
+     "garment-169:standard"
+    ]
+   },
+   {
+    "id": "garment-170",
+    "pattern": "Short Shirt, closed (second cut)",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 170,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-170:linen",
+     "garment-170:wool",
+     "garment-170:silk",
+     "garment-170:standard"
+    ]
+   },
+   {
+    "id": "garment-171",
+    "pattern": "Long Shirt, closed",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 171,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-171:linen",
+     "garment-171:wool",
+     "garment-171:silk",
+     "garment-171:standard"
+    ]
+   },
+   {
+    "id": "garment-172",
+    "pattern": "Long Shirt, closed (second cut)",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 172,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-172:linen",
+     "garment-172:wool",
+     "garment-172:silk",
+     "garment-172:standard"
+    ]
+   },
+   {
+    "id": "garment-173",
+    "pattern": "Open Tunic",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 173,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-173:linen",
+     "garment-173:wool",
+     "garment-173:silk",
+     "garment-173:standard"
+    ]
+   },
+   {
+    "id": "garment-174",
+    "pattern": "Wrap",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 174,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-174:linen",
+     "garment-174:wool",
+     "garment-174:silk",
+     "garment-174:standard"
+    ]
+   },
+   {
+    "id": "garment-175",
+    "pattern": "Long Skirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 175,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-175:linen",
+     "garment-175:wool",
+     "garment-175:silk",
+     "garment-175:standard"
+    ]
+   },
+   {
+    "id": "garment-176",
+    "pattern": "Anticlere Surcoat",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 176,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-176:linen",
+     "garment-176:wool",
+     "garment-176:silk",
+     "garment-176:standard"
+    ]
+   },
+   {
+    "id": "garment-177",
+    "pattern": "Challenger Straps",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 177,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-177:linen",
+     "garment-177:wool",
+     "garment-177:silk",
+     "garment-177:standard"
+    ]
+   },
+   {
+    "id": "garment-178",
+    "pattern": "Short Shirt, unchangeable",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 178,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-178:linen",
+     "garment-178:wool",
+     "garment-178:silk",
+     "garment-178:standard"
+    ]
+   },
+   {
+    "id": "garment-179",
+    "pattern": "Long Shirt, unchangeable",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 179,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-179:linen",
+     "garment-179:wool",
+     "garment-179:silk",
+     "garment-179:standard"
+    ]
+   },
+   {
+    "id": "garment-180",
+    "pattern": "Vest",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 180,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-180:linen",
+     "garment-180:wool",
+     "garment-180:silk",
+     "garment-180:standard"
+    ]
+   },
+   {
+    "id": "garment-181",
+    "pattern": "Champion Straps",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 181,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-181:linen",
+     "garment-181:wool",
+     "garment-181:silk",
+     "garment-181:standard"
+    ]
+   },
+   {
+    "id": "garment-182",
+    "pattern": "Brassiere",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 182,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-182:linen",
+     "garment-182:wool",
+     "garment-182:silk",
+     "garment-182:standard"
+    ]
+   },
+   {
+    "id": "garment-183",
+    "pattern": "Formal Brassiere",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 183,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-183:linen",
+     "garment-183:wool",
+     "garment-183:silk",
+     "garment-183:standard"
+    ]
+   },
+   {
+    "id": "garment-184",
+    "pattern": "Peasant Blouse",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 184,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-184:linen",
+     "garment-184:wool",
+     "garment-184:silk",
+     "garment-184:standard"
+    ]
+   },
+   {
+    "id": "garment-185",
+    "pattern": "Eodoric",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 185,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-185:linen",
+     "garment-185:wool",
+     "garment-185:silk",
+     "garment-185:standard"
+    ]
+   },
+   {
+    "id": "garment-186",
+    "pattern": "Shoes",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 186,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-186:linen",
+     "garment-186:wool",
+     "garment-186:silk",
+     "garment-186:standard"
+    ]
+   },
+   {
+    "id": "garment-187",
+    "pattern": "Tall Boots",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 187,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-187:linen",
+     "garment-187:wool",
+     "garment-187:silk",
+     "garment-187:standard"
+    ]
+   },
+   {
+    "id": "garment-188",
+    "pattern": "Boots",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 188,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-188:linen",
+     "garment-188:wool",
+     "garment-188:silk",
+     "garment-188:standard"
+    ]
+   },
+   {
+    "id": "garment-189",
+    "pattern": "Sandals",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 189,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-189:linen",
+     "garment-189:wool",
+     "garment-189:silk",
+     "garment-189:standard"
+    ]
+   },
+   {
+    "id": "garment-190",
+    "pattern": "Casual Pants",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 190,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-190:linen",
+     "garment-190:wool",
+     "garment-190:silk",
+     "garment-190:standard"
+    ]
+   },
+   {
+    "id": "garment-191",
+    "pattern": "Casual Cloak",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 191,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-191:linen",
+     "garment-191:wool",
+     "garment-191:silk",
+     "garment-191:standard"
+    ]
+   },
+   {
+    "id": "garment-192",
+    "pattern": "Formal Cloak",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 192,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-192:linen",
+     "garment-192:wool",
+     "garment-192:silk",
+     "garment-192:standard"
+    ]
+   },
+   {
+    "id": "garment-193",
+    "pattern": "Khajiit Suit",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 193,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-193:linen",
+     "garment-193:wool",
+     "garment-193:silk",
+     "garment-193:standard"
+    ]
+   },
+   {
+    "id": "garment-194",
+    "pattern": "Formal Eodoric",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 194,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-194:linen",
+     "garment-194:wool",
+     "garment-194:silk",
+     "garment-194:standard"
+    ]
+   },
+   {
+    "id": "garment-195",
+    "pattern": "Evening Gown",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 195,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-195:linen",
+     "garment-195:wool",
+     "garment-195:silk",
+     "garment-195:standard"
+    ]
+   },
+   {
+    "id": "garment-196",
+    "pattern": "Day Gown",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 196,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-196:linen",
+     "garment-196:wool",
+     "garment-196:silk",
+     "garment-196:standard"
+    ]
+   },
+   {
+    "id": "garment-197",
+    "pattern": "Casual Dress",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 197,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-197:linen",
+     "garment-197:wool",
+     "garment-197:silk",
+     "garment-197:standard"
+    ]
+   },
+   {
+    "id": "garment-198",
+    "pattern": "Strapless Dress",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 198,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-198:linen",
+     "garment-198:wool",
+     "garment-198:silk",
+     "garment-198:standard"
+    ]
+   },
+   {
+    "id": "garment-199",
+    "pattern": "Loincloth",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 199,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-199:linen",
+     "garment-199:wool",
+     "garment-199:silk",
+     "garment-199:standard"
+    ]
+   },
+   {
+    "id": "garment-200",
+    "pattern": "Plain Robes",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 200,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-200:linen",
+     "garment-200:wool",
+     "garment-200:silk",
+     "garment-200:standard"
+    ]
+   },
+   {
+    "id": "garment-201",
+    "pattern": "Priestess Robes",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 201,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 3,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-201:linen",
+     "garment-201:wool",
+     "garment-201:silk",
+     "garment-201:standard"
+    ]
+   },
+   {
+    "id": "garment-202",
+    "pattern": "Short Shirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 202,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-202:linen",
+     "garment-202:wool",
+     "garment-202:silk",
+     "garment-202:standard"
+    ]
+   },
+   {
+    "id": "garment-203",
+    "pattern": "Short Shirt, belted",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 203,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-203:linen",
+     "garment-203:wool",
+     "garment-203:silk",
+     "garment-203:standard"
+    ]
+   },
+   {
+    "id": "garment-204",
+    "pattern": "Long Shirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 204,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-204:linen",
+     "garment-204:wool",
+     "garment-204:silk",
+     "garment-204:standard"
+    ]
+   },
+   {
+    "id": "garment-205",
+    "pattern": "Long Shirt, belted",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 205,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-205:linen",
+     "garment-205:wool",
+     "garment-205:silk",
+     "garment-205:standard"
+    ]
+   },
+   {
+    "id": "garment-206",
+    "pattern": "Short Shirt, closed",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 206,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-206:linen",
+     "garment-206:wool",
+     "garment-206:silk",
+     "garment-206:standard"
+    ]
+   },
+   {
+    "id": "garment-207",
+    "pattern": "Short Shirt, closed and belted",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 207,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-207:linen",
+     "garment-207:wool",
+     "garment-207:silk",
+     "garment-207:standard"
+    ]
+   },
+   {
+    "id": "garment-208",
+    "pattern": "Long Shirt, closed",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 208,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-208:linen",
+     "garment-208:wool",
+     "garment-208:silk",
+     "garment-208:standard"
+    ]
+   },
+   {
+    "id": "garment-209",
+    "pattern": "Long Shirt, closed and belted",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 209,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-209:linen",
+     "garment-209:wool",
+     "garment-209:silk",
+     "garment-209:standard"
+    ]
+   },
+   {
+    "id": "garment-210",
+    "pattern": "Open Tunic",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 210,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-210:linen",
+     "garment-210:wool",
+     "garment-210:silk",
+     "garment-210:standard"
+    ]
+   },
+   {
+    "id": "garment-211",
+    "pattern": "Wrap",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 211,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-211:linen",
+     "garment-211:wool",
+     "garment-211:silk",
+     "garment-211:standard"
+    ]
+   },
+   {
+    "id": "garment-212",
+    "pattern": "Long Skirt",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 212,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-212:linen",
+     "garment-212:wool",
+     "garment-212:silk",
+     "garment-212:standard"
+    ]
+   },
+   {
+    "id": "garment-213",
+    "pattern": "Tights",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 213,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 1,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-213:linen",
+     "garment-213:wool",
+     "garment-213:silk",
+     "garment-213:standard"
+    ]
+   },
+   {
+    "id": "garment-214",
+    "pattern": "Short Shirt, unchangeable",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 214,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-214:linen",
+     "garment-214:wool",
+     "garment-214:silk",
+     "garment-214:standard"
+    ]
+   },
+   {
+    "id": "garment-215",
+    "pattern": "Long Shirt, unchangeable",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 215,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-215:linen",
+     "garment-215:wool",
+     "garment-215:silk",
+     "garment-215:standard"
+    ]
+   },
+   {
+    "id": "garment-216",
+    "pattern": "Vest",
+    "family": "cloth",
+    "profession": "outfitting",
+    "kind": "garment",
+    "templateIndex": 216,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "body": 2,
+     "trim": 1,
+     "fasteners": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "garment-216:linen",
+     "garment-216:wool",
+     "garment-216:silk",
+     "garment-216:standard"
+    ]
+   },
+   {
+    "id": "rug-237",
+    "pattern": "Small Plain Rug",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 237,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 3,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "rug-237:wool"
+    ]
+   },
+   {
+    "id": "rug-238",
+    "pattern": "Large Plain Rug",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 238,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 3,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "rug-238:wool"
+    ]
+   },
+   {
+    "id": "rug-239",
+    "pattern": "Small Fine Rug",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 239,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 3,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "rug-239:wool"
+    ]
+   },
+   {
+    "id": "rug-240",
+    "pattern": "Large Fine Rug",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 240,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 3,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "rug-240:wool"
+    ]
+   },
+   {
+    "id": "tapestry-241",
+    "pattern": "Large Tapestry",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 241,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 4,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "tapestry-241:wool"
+    ]
+   },
+   {
+    "id": "tapestry-242",
+    "pattern": "Medium Tapestry",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 242,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 4,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "tapestry-242:wool"
+    ]
+   },
+   {
+    "id": "tapestry-243",
+    "pattern": "Small Tapestry",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 243,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 4,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "tapestry-243:wool"
+    ]
+   },
+   {
+    "id": "skins-244",
+    "pattern": "Large Skins",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 244,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "frame": 2,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "skins-244:rat",
+     "skins-244:bat",
+     "skins-244:bear",
+     "skins-244:tiger"
+    ]
+   },
+   {
+    "id": "skins-245",
+    "pattern": "Small Skins",
+    "family": "furniture",
+    "profession": "outfitting",
+    "kind": "furniture",
+    "templateIndex": 245,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "frame": 1,
+     "surface": 1,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "skins-245:rat",
+     "skins-245:bat",
+     "skins-245:bear",
+     "skins-245:tiger"
+    ]
+   },
+   {
+    "id": "fishingnet",
+    "pattern": "Fishing-Net",
+    "family": "tool",
+    "profession": "outfitting",
+    "kind": "tool",
+    "templateIndex": 1603,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "head": 1,
+     "haft": 1,
+     "binding": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "cloth:linen",
+      2
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "fishingnet:linen"
+    ]
+   },
+   {
+    "id": "column",
+    "pattern": "Stone Column",
+    "family": "furniture",
+    "profession": "masonry",
+    "kind": "furniture",
+    "templateIndex": 696,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 12,
+     "surface": 3,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "column:stone"
+    ]
+   },
+   {
+    "id": "bench",
+    "pattern": "Stone Bench",
+    "family": "furniture",
+    "profession": "masonry",
+    "kind": "furniture",
+    "templateIndex": 697,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 8,
+     "surface": 2,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bench:stone"
+    ]
+   },
+   {
+    "id": "font",
+    "pattern": "Stone Font",
+    "family": "furniture",
+    "profession": "masonry",
+    "kind": "furniture",
+    "templateIndex": 698,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 10,
+     "surface": 3,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "font:stone"
+    ]
+   },
+   {
+    "id": "plinth",
+    "pattern": "Statue Plinth",
+    "family": "furniture",
+    "profession": "masonry",
+    "kind": "furniture",
+    "templateIndex": 699,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "frame": 6,
+     "surface": 2,
+     "finish": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "plinth:stone"
+    ]
+   },
+   {
+    "id": "stew",
+    "pattern": "Hunter's Stew",
+    "family": "dish",
+    "profession": "cooking",
+    "kind": "dish",
+    "templateIndex": 685,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "main": 2,
+     "side": 1,
+     "prep": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "stew:north",
+     "stew:south"
+    ]
+   },
+   {
+    "id": "supper",
+    "pattern": "Fisherman's Supper",
+    "family": "dish",
+    "profession": "cooking",
+    "kind": "dish",
+    "templateIndex": 686,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "main": 2,
+     "side": 1,
+     "prep": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "supper:north",
+     "supper:south"
+    ]
+   },
+   {
+    "id": "tart",
+    "pattern": "Orchard Tart",
+    "family": "dish",
+    "profession": "cooking",
+    "kind": "dish",
+    "templateIndex": 687,
+    "tier": 2,
+    "rank": 10,
+    "slots": {
+     "main": 2,
+     "side": 1,
+     "prep": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "tart:north",
+     "tart:south"
+    ]
+   },
+   {
+    "id": "feast",
+    "pattern": "Feast of the Hearth",
+    "family": "dish",
+    "profession": "cooking",
+    "kind": "dish",
+    "templateIndex": 688,
+    "tier": 6,
+    "rank": 70,
+    "slots": {
+     "main": 4,
+     "side": 4,
+     "prep": 2
+    },
+    "optional": [],
+    "extra": [
+     [
+      "food:orange",
+      2
+     ],
+     [
+      "food:mushroom",
+      2
+     ],
+     [
+      "food:egg",
+      2
+     ]
+    ],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "feast:hearth"
+    ]
+   },
+   {
+    "id": "ring",
+    "pattern": "Ring",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 135,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 1,
+     "stone": 1,
+     "band": 1
+    },
+    "optional": [
+     "stone"
+    ],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "ring:silver",
+     "ring:silver:ruby",
+     "ring:silver:emerald",
+     "ring:silver:sapphire",
+     "ring:silver:diamond",
+     "ring:silver:jade",
+     "ring:silver:turquoise",
+     "ring:silver:malachite",
+     "ring:silver:amber",
+     "ring:silver:pearl",
+     "ring:gold",
+     "ring:gold:ruby",
+     "ring:gold:emerald",
+     "ring:gold:sapphire",
+     "ring:gold:diamond",
+     "ring:gold:jade",
+     "ring:gold:turquoise",
+     "ring:gold:malachite",
+     "ring:gold:amber",
+     "ring:gold:pearl",
+     "ring:platinum",
+     "ring:platinum:ruby",
+     "ring:platinum:emerald",
+     "ring:platinum:sapphire",
+     "ring:platinum:diamond",
+     "ring:platinum:jade",
+     "ring:platinum:turquoise",
+     "ring:platinum:malachite",
+     "ring:platinum:amber",
+     "ring:platinum:pearl"
+    ]
+   },
+   {
+    "id": "mark",
+    "pattern": "Mark",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 137,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 1,
+     "stone": 1,
+     "band": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "mark:silver:ruby",
+     "mark:silver:emerald",
+     "mark:silver:sapphire",
+     "mark:silver:diamond",
+     "mark:silver:jade",
+     "mark:silver:turquoise",
+     "mark:silver:malachite",
+     "mark:silver:amber",
+     "mark:silver:pearl",
+     "mark:gold:ruby",
+     "mark:gold:emerald",
+     "mark:gold:sapphire",
+     "mark:gold:diamond",
+     "mark:gold:jade",
+     "mark:gold:turquoise",
+     "mark:gold:malachite",
+     "mark:gold:amber",
+     "mark:gold:pearl",
+     "mark:platinum:ruby",
+     "mark:platinum:emerald",
+     "mark:platinum:sapphire",
+     "mark:platinum:diamond",
+     "mark:platinum:jade",
+     "mark:platinum:turquoise",
+     "mark:platinum:malachite",
+     "mark:platinum:amber",
+     "mark:platinum:pearl"
+    ]
+   },
+   {
+    "id": "bracelet",
+    "pattern": "Bracelet",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 136,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 2,
+     "stone": 0,
+     "band": 1
+    },
+    "optional": [
+     "stone"
+    ],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bracelet:silver",
+     "bracelet:gold",
+     "bracelet:platinum"
+    ]
+   },
+   {
+    "id": "bracer",
+    "pattern": "Bracer",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 134,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 2,
+     "stone": 0,
+     "band": 1
+    },
+    "optional": [
+     "stone"
+    ],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "bracer:silver",
+     "bracer:gold",
+     "bracer:platinum"
+    ]
+   },
+   {
+    "id": "amulet",
+    "pattern": "Amulet",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 133,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 2,
+     "stone": 1,
+     "band": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "amulet:silver:ruby",
+     "amulet:silver:emerald",
+     "amulet:silver:sapphire",
+     "amulet:silver:diamond",
+     "amulet:silver:jade",
+     "amulet:silver:turquoise",
+     "amulet:silver:malachite",
+     "amulet:silver:amber",
+     "amulet:silver:pearl",
+     "amulet:gold:ruby",
+     "amulet:gold:emerald",
+     "amulet:gold:sapphire",
+     "amulet:gold:diamond",
+     "amulet:gold:jade",
+     "amulet:gold:turquoise",
+     "amulet:gold:malachite",
+     "amulet:gold:amber",
+     "amulet:gold:pearl",
+     "amulet:platinum:ruby",
+     "amulet:platinum:emerald",
+     "amulet:platinum:sapphire",
+     "amulet:platinum:diamond",
+     "amulet:platinum:jade",
+     "amulet:platinum:turquoise",
+     "amulet:platinum:malachite",
+     "amulet:platinum:amber",
+     "amulet:platinum:pearl"
+    ]
+   },
+   {
+    "id": "torc",
+    "pattern": "Torc",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 138,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 3,
+     "stone": 0,
+     "band": 1
+    },
+    "optional": [
+     "stone"
+    ],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "torc:silver",
+     "torc:gold",
+     "torc:platinum"
+    ]
+   },
+   {
+    "id": "clothamulet",
+    "pattern": "Cloth Amulet",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 139,
+    "tier": 1,
+    "rank": 0,
+    "slots": {
+     "setting": 1,
+     "stone": 1,
+     "band": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "clothamulet:linen:ruby",
+     "clothamulet:linen:emerald",
+     "clothamulet:linen:sapphire",
+     "clothamulet:linen:diamond",
+     "clothamulet:linen:jade",
+     "clothamulet:linen:turquoise",
+     "clothamulet:linen:malachite",
+     "clothamulet:linen:amber",
+     "clothamulet:linen:pearl"
+    ]
+   },
+   {
+    "id": "wand",
+    "pattern": "Wand",
+    "family": "jewel",
+    "profession": "jewelcrafting",
+    "kind": "jewel",
+    "templateIndex": 140,
+    "tier": 6,
+    "rank": 70,
+    "slots": {
+     "setting": 2,
+     "stone": 1,
+     "band": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "wand:ironwood:ruby",
+     "wand:ironwood:emerald",
+     "wand:ironwood:sapphire",
+     "wand:ironwood:diamond",
+     "wand:ironwood:jade",
+     "wand:ironwood:turquoise",
+     "wand:ironwood:malachite",
+     "wand:ironwood:amber",
+     "wand:ironwood:pearl",
+     "wand:ghostwood:ruby",
+     "wand:ghostwood:emerald",
+     "wand:ghostwood:sapphire",
+     "wand:ghostwood:diamond",
+     "wand:ghostwood:jade",
+     "wand:ghostwood:turquoise",
+     "wand:ghostwood:malachite",
+     "wand:ghostwood:amber",
+     "wand:ghostwood:pearl"
+    ]
+   },
+   {
+    "id": "bandage-field",
+    "pattern": "Field Bandage",
+    "family": "bandage",
+    "profession": "medical",
+    "kind": "medical",
+    "templateIndex": 760,
+    "tier": 1,
+    "rank": 1,
+    "slots": {
+     "wrap": 1,
+     "herb": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hand",
+    "discovered": true,
+    "recipes": [
+     "bandage-field"
+    ]
+   },
+   {
+    "id": "bandage-clean",
+    "pattern": "Clean Bandage",
+    "family": "bandage",
+    "profession": "medical",
+    "kind": "medical",
+    "templateIndex": 761,
+    "tier": 2,
+    "rank": 3,
+    "slots": {
+     "wrap": 2,
+     "herb": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hand",
+    "discovered": true,
+    "recipes": [
+     "bandage-clean"
+    ]
+   },
+   {
+    "id": "splint",
+    "pattern": "Splint",
+    "family": "bandage",
+    "profession": "medical",
+    "kind": "medical",
+    "templateIndex": 762,
+    "tier": 2,
+    "rank": 5,
+    "slots": {
+     "wrap": 1,
+     "herb": 0
+    },
+    "optional": [
+     "herb"
+    ],
+    "extra": [
+     [
+      "cloth:linen",
+      1
+     ]
+    ],
+    "station": "hand",
+    "discovered": true,
+    "recipes": [
+     "splint"
+    ]
+   },
+   {
+    "id": "salve-heal",
+    "pattern": "Healing Salve",
+    "family": "bandage",
+    "profession": "medical",
+    "kind": "medical",
+    "templateIndex": 763,
+    "tier": 2,
+    "rank": 5,
+    "slots": {
+     "wrap": 1,
+     "herb": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hand",
+    "discovered": true,
+    "recipes": [
+     "salve-heal"
+    ]
+   },
+   {
+    "id": "stimulant",
+    "pattern": "Stimulant",
+    "family": "bandage",
+    "profession": "medical",
+    "kind": "medical",
+    "templateIndex": 764,
+    "tier": 3,
+    "rank": 7,
+    "slots": {
+     "wrap": 1,
+     "herb": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hand",
+    "discovered": true,
+    "recipes": [
+     "stimulant"
+    ]
+   },
+   {
+    "id": "poison-antidote",
+    "pattern": "Antidote",
+    "family": "bandage",
+    "profession": "medical",
+    "kind": "medical",
+    "templateIndex": 765,
+    "tier": 3,
+    "rank": 9,
+    "slots": {
+     "wrap": 1,
+     "herb": 1
+    },
+    "optional": [],
+    "extra": [
+     [
+      "p1:9",
+      1
+     ]
+    ],
+    "station": "hand",
+    "discovered": true,
+    "recipes": [
+     "poison-antidote"
+    ]
+   },
+   {
+    "id": "potion-heal-lesser",
+    "pattern": "Lesser Heal Potion",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 770,
+    "tier": 1,
+    "rank": 1,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-heal-lesser"
+    ]
+   },
+   {
+    "id": "potion-heal",
+    "pattern": "Heal Potion",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 771,
+    "tier": 2,
+    "rank": 4,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-heal"
+    ]
+   },
+   {
+    "id": "potion-heal-greater",
+    "pattern": "Greater Heal Potion",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 772,
+    "tier": 4,
+    "rank": 8,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-heal-greater"
+    ]
+   },
+   {
+    "id": "potion-stamina",
+    "pattern": "Stamina Draught",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 773,
+    "tier": 2,
+    "rank": 3,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-stamina"
+    ]
+   },
+   {
+    "id": "potion-poison",
+    "pattern": "Poison",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 774,
+    "tier": 3,
+    "rank": 6,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-poison"
+    ]
+   },
+   {
+    "id": "potion-poison-greater",
+    "pattern": "Greater Poison",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 775,
+    "tier": 5,
+    "rank": 9,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-poison-greater"
+    ]
+   },
+   {
+    "id": "potion-calm",
+    "pattern": "Calm Balm",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 776,
+    "tier": 2,
+    "rank": 5,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": true,
+    "recipes": [
+     "potion-calm"
+    ]
+   },
+   {
+    "id": "potion-frenzy",
+    "pattern": "Frenzy Draught",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 777,
+    "tier": 6,
+    "rank": 10,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": false,
+    "recipes": [
+     "potion-frenzy"
+    ]
+   },
+   {
+    "id": "poison-paralytic",
+    "pattern": "Paralytic",
+    "family": "potion",
+    "profession": "alchemy",
+    "kind": "potion",
+    "templateIndex": 778,
+    "tier": 6,
+    "rank": 10,
+    "slots": {
+     "base": 1,
+     "agent": 1,
+     "flux": 1
+    },
+    "optional": [],
+    "extra": [],
+    "station": "hearth",
+    "discovered": false,
+    "recipes": [
+     "poison-paralytic"
+    ]
+   }
+  ]
+ }
+}

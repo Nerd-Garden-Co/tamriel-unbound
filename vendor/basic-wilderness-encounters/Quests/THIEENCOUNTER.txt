@@ -1,0 +1,426 @@
+Quest: THIEENCOUNTER
+DisplayName: Basic Wilderness Encounters - Friendly Thieves
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1018
+%qdt
+Learned from some Thieves in the wilderness that a
+contact named _contact_ at _tavern1_
+in __tavern1_ knows the where-abouts of a stash of gems
+ripe for the stealing.
+They'll only be there for =traveltime_ days, though.
+
+Message:  1019
+<ce> Hello there! Don't I know ya from somewhere?
+<ce> %pcn? No, never 'eard o' ya!
+<ce> Oh well, won't cause ya any trouble %pcf.
+<ce> ---
+<ce> Tryin' t' get t' _tavern1_ in __tavern1_ t' meet up with a
+<ce> contact there. They say _contact_ is %g3 name.
+<ce> Knows about a 'uge stash o' gems apparently.
+<ce> Will only be there =traveltime_ days. Might not
+<ce> get there in time, the going is tough out 'ere.
+<ce> ---
+<ce> Best be off soon. Places t' go, people t' meet.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Wait, I don't suppose you could give us some directions?
+<ce> Won't cause you any trouble, friend.
+<ce> ---
+<ce> Been tryin' t' get t' _tavern1_ in __tavern1_.
+<ce> Supposed t' meet a contact there.
+<ce> _contact_ is %g3 name.
+<ce> Has word on a stash o' gems ripe for the taking.
+<ce> Will be gone in =traveltime_ days. Might miss %g2, traveling
+<ce> through the wilderness is tougher than we thought.
+<ce> ---
+<ce> Gotta be going soon.
+<ce> May your adventures prove profitable, %pcf.
+
+Message:  1020
+<ce> Hello there! Don't I know ya from somewhere?
+<ce> %pcn? No, never 'eard o' ya!
+<ce> Oh well, won't cause ya any trouble %pcf.
+<ce> ---
+<ce> Best be off soon. Places t' go, people t' meet.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Wait, I don't suppose you could give us some directions?
+<ce> Won't cause you any trouble, friend.
+<ce> Thanks for the help. __tavern1_ is %di you say?
+<ce> ---
+<ce> Gotta be going soon. Maybe we'll meet again.
+<ce> May your adventures prove profitable, %pcf.
+
+Message:  1021
+<ce> Killin' is easy out 'ere, fool.
+<ce> Give us 200 gold an' ya get to live a while longer!
+<--->
+<ce> Stand an' deliver. Ya money or your life!
+<ce> Fork over 200 gold or ya get sliced an' diced!
+<--->
+<ce> It's dangerous out 'ere all by yourself.
+<ce> Hand over 200 gold an' ya won't get cut up!
+<--->
+<ce> Only a fool or an 'ero would be out 'ere alone.
+<ce> Which ever ya are, give us 200 gold an' you're free t' go!
+
+Message:  1022
+<ce> Wise move, stranger.
+<ce> Much rather leave ya in peace than leave ya in pieces.
+<--->
+<ce> That's what I like t' hear!
+<ce> Someone who knows the true value o' gold compared to their life.
+<--->
+<ce> You're brighter than ya look, %ra!
+<ce> Now get along an' forget you ever saw us.
+<--->
+<ce> Ya get t' live a while longer, %ra!
+<ce> Now make yourself scarce.
+
+Message:  1023
+<ce> What! Ya don't 'ave 200 gold!
+<ce> Then ya forfeit everythin' ya own an' must die!
+<--->
+<ce> %oth! Ya don't even 'ave 200 gold!
+<ce> Ya don't make much o' a livin' do ya, %ra?
+<ce> No matter, dying ain't much o' a livin' either.
+
+Message:  1024
+<ce> You're not the thief I was expecting.
+<ce> No matter though, so long as you pay my fee,
+<ce> I care not who I give the information too.
+<ce> That'll be 200 coins you must contribute to my purse?
+
+Message:  1025
+<ce> There's a certain adventurer who keeps a large stash of gemstones
+<ce> on their person. Collects them. Is obsessed with them!
+<ce> Of course, most people store such valubles in a bank, 
+<ce> but this fool doesn't you see.
+<ce> Doesn't trust them apparently. Bit touched, I think.
+<ce> They're ripe for the taking by anyone bold enough to
+<ce> go against this adventurous loon and... well, take them.
+<ce> The adventurer will be at _tavern2_
+<ce> in __tavern2_ for =traveltime_ days.
+<ce> The rest is up to you.
+<ce> Now, you ain't seen me, right!
+
+Message:  1026
+%qdt
+Learned from the thief's contact that an adventurer
+staying at _tavern2_ in __tavern2_ has a stash
+of gems ripe for the stealing.
+They'll only be there for another =traveltime_ days.
+
+Message:  1027
+<ce> Stop wasting my time!
+<ce> You ain't seen me, right!
+
+Message:  1028
+<ce> You don't have the gold, fool.
+<ce> Stop wasting my time!
+
+Message:  1029
+<ce> Keep away from me and my precious jewels
+<ce> you good for nothing scumbag!
+
+Message:  1030
+<ce> My jewels! My jewels!
+<ce> You'll not get your grubby little
+<ce> hands on my precious jewels!
+
+Message:  1031
+<ce> Then your fate is set. Prepare t' die!
+<--->
+<ce> You're a bigger fool than ya look, %ra!
+<--->
+<ce> Then I'll just 'ave t' kill ya, %ra!
+<--->
+<ce> Prepare t' meet whatever divine ya follow, fool!
+
+Message:  1032
+%qdt
+Killed a crazy adventurer, a spellsword,
+staying at _tavern2_ in __tavern2_ and claimed
+a stash of gems ripe for the taking.
+
+QBN:
+
+Person _contact_ faction The_Thieves_Guild
+
+Place _tavern1_ remote tavern
+Place _tavern2_ remote tavern
+
+Foe _2thief_ is 2 Thief
+Foe _3thief_ is 3 Thief
+Foe _4thief_ is 4 Thief
+Foe _2burglar_ is 2 Burglar
+Foe _3burglar_ is 3 Burglar
+Foe _4burglar_ is 4 Burglar
+Foe _spellsword_ is Spellsword
+
+Item _gem01_ gem
+Item _gem02_ gem
+Item _gem03_ gem
+Item _gem04_ gem
+Item _gem05_ gem
+Item _gem06_ gem
+Item _gem07_ gem
+Item _gem08_ gem
+Item _gem09_ gem
+Item _gem10_ gem
+Item _gem11_ gem
+Item _gem12_ gem
+Item _gem13_ gem
+Item _gem14_ gem
+Item _gem15_ gem
+
+Clock _leave1_ 00:03
+Clock _leave2_ 00:03
+Clock _traveltime_ 16:00 32:00
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+   	place npc _contact_ at _tavern1_
+    restrain foe _2thief_
+    restrain foe _3thief_
+    restrain foe _4thief_
+    restrain foe _2burglar_
+    restrain foe _3burglar_
+    restrain foe _4burglar_
+    start timer _timeout_
+	pick one of _2thieves_ _3thieves_ _4thieves_ _2burglars_ _3burglars_ _4burglars_
+
+variable _timeout_
+
+_2thieves_ task:
+	create foe _2thief_ every 0 minutes 1 times with 100% success
+
+_3thieves_ task:
+	create foe _3thief_ every 0 minutes 1 times with 100% success
+
+_4thieves_ task:
+	create foe _4thief_ every 0 minutes 1 times with 100% success
+
+_2burglars_ task:
+	create foe _2burglar_ every 0 minutes 1 times with 100% success
+
+_3burglars_ task:
+	create foe _3burglar_ every 0 minutes 1 times with 100% success
+
+_4burglars_ task:
+	create foe _4burglar_ every 0 minutes 1 times with 100% success
+
+_injure2thief_ task:
+    injured _2thief_
+    prompt 1021 yes _pcpay_ no _attack_
+
+_injure3thief_ task:
+    injured _3thief_
+    prompt 1021 yes _pcpay_ no _attack_
+
+_injure4thief_ task:
+    injured _4thief_
+    prompt 1021 yes _pcpay_ no _attack_
+
+_injure2burglar_ task:
+    injured _2burglar_
+    prompt 1021 yes _pcpay_ no _attack_
+
+_injure3burglar_ task:
+    injured _3burglar_
+    prompt 1021 yes _pcpay_ no _attack_
+
+_injure4burglar_ task:
+    injured _4burglar_
+    prompt 1021 yes _pcpay_ no _attack_
+
+_click2thief_ task:
+    clicked foe _2thief_
+
+_click2burglar_ task:
+    clicked foe _2burglar_
+
+_click3thief_ task:
+    clicked foe _3thief_
+
+_click3burglar_ task:
+    clicked foe _3burglar_
+
+_click4thief_ task:
+    clicked foe _4thief_
+
+_click4burglar_ task:
+    clicked foe _4burglar_
+
+_talk2thief_ task:
+    when _click2thief_ and not _injure2thief_
+    say 1019
+    log 1018 step 0
+    start timer _leave1_
+    start timer _traveltime_
+
+_talk2burglar_ task:
+    when _click2burglar_ and not _injure2burglar_
+    say 1019
+    log 1018 step 0
+    start timer _leave1_
+    start timer _traveltime_
+
+_talk3thief_ task:
+    when _click3thief_ and not _injure3thief_
+    say 1019
+    log 1018 step 0
+    start timer _leave1_
+    start timer _traveltime_
+
+_talk3burglar_ task:
+    when _click3burglar_ and not _injure3burglar_
+    say 1020
+    start timer _leave2_
+
+_talk4thief_ task:
+    when _click4thief_ and not _injure4thief_
+    say 1020
+    start timer _leave2_
+
+_talk4burglar_ task:
+    when _click4burglar_ and not _injure4burglar_
+    say 1020
+    start timer _leave2_
+
+_leave1_ task:
+	remove foe _2thief_
+	remove foe _2burglar_
+
+_leave2_ task:
+	remove foe _3thief_
+	remove foe _4thief_
+	remove foe _3burglar_
+	remove foe _4burglar_
+	end quest
+
+_clickcontact_ task:
+	clicked npc _contact_
+
+_contactinfo_ task:
+	when _clickcontact_
+	prompt 1024 yes _paycontact_ no _end_
+
+_paycontact_ task:
+	pay 200 money do _info_ otherwise do _pcpoor1_
+
+_info_ task:
+	say 1025
+	clear _paycontact_
+	place foe _spellsword_ at _tavern2_
+	change foe _spellsword_ team 1
+    give item _gem01_ to _spellsword_
+    give item _gem02_ to _spellsword_
+    give item _gem03_ to _spellsword_
+    give item _gem04_ to _spellsword_
+    give item _gem05_ to _spellsword_
+    give item _gem06_ to _spellsword_
+    give item _gem07_ to _spellsword_
+    give item _gem08_ to _spellsword_
+    give item _gem09_ to _spellsword_
+    give item _gem10_ to _spellsword_
+    give item _gem11_ to _spellsword_
+    give item _gem12_ to _spellsword_
+    give item _gem13_ to _spellsword_
+    give item _gem14_ to _spellsword_
+    give item _gem15_ to _spellsword_
+    make _gem01_ permanent
+    make _gem02_ permanent
+    make _gem03_ permanent
+    make _gem04_ permanent
+    make _gem05_ permanent
+    make _gem06_ permanent
+    make _gem07_ permanent
+    make _gem08_ permanent
+    make _gem09_ permanent
+    make _gem10_ permanent
+    make _gem11_ permanent
+    make _gem12_ permanent
+    make _gem13_ permanent
+    make _gem14_ permanent
+    make _gem15_ permanent
+    remove log step 0
+    log 1026 step 1
+
+_end_ task:
+    say 1027
+    remove log step 0
+    end quest
+
+_pcpoor1_ task:
+    say 1028
+    end quest
+
+_clickspellsword_ task:
+    clicked foe _spellsword_
+
+_talkspellsword_ task:
+    when _clickspellsword_
+    say 1029
+    change foe _spellsword_ team 0
+
+_injurespellsword_ task:
+    injured _spellsword_ saying 1030
+    change foe _spellsword_ team 0
+
+_killspellsword_ task:
+    killed _spellsword_
+    remove log step 1
+    log 1032 step 2
+    end quest
+
+_traveltime_ task:
+    hide npc _contact_
+    remove foe _spellsword_
+    remove log step 0
+    remove log step 1
+    end quest
+
+_pcpay_ task:
+    pay 200 money do _pcpaid_ otherwise do _pcpoor2_
+
+_pcpaid_ task:
+    say 1022
+    remove foe _2thief_
+    remove foe _2burglar_
+    remove foe _3thief_
+    remove foe _3burglar_
+    remove foe _4thief_
+    remove foe _4burglar_
+    end quest
+
+_pcpoor2_ task:
+	say 1023
+	end quest
+
+_attack_ task:
+	say 1031
+	end quest
+
+_failsafe_ task:
+    when _timeout_ and not _info_
+    end quest

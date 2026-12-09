@@ -1,0 +1,147 @@
+{
+  "format": "tuo-storyline",
+  "version": 1,
+  "id": "oblivionTear",
+  "group": "cycle",
+  "tier": 2,
+  "title": "The Oblivion Tear",
+  "lead": "A sealed door in the wilds of the Bay has begun to warm. The Wardkeepers of the Liminal Seal mean to keep it shut; the Scions of the Razor mean to open it for their Prince.",
+  "giver": "Idrenn Saule, a Wardkeeper of the Liminal Seal, a guest of the temple",
+  "opens": { "level": 6 },
+  "steps": [
+    { "quest": "QLOT01", "title": "A Candle at the Temple" },
+    { "quest": "QLOT02", "title": "What the Tavern Knows" },
+    { "quest": "QLOT03", "title": "The Ember Hall" },
+    { "quest": "QLOT04", "title": "The Keeper of the Seal" },
+    { "quest": "QLOT05", "title": "The Herald of Ruin" },
+    { "quest": "QLOT06", "title": "The Covenant of Red Ash" },
+    { "quest": "QLOT07", "title": "The Sealing" },
+    { "quest": "QLOT08", "title": "The Door Reopens", "needs": ["breach"] }
+  ],
+  "sheets": {
+    "QLOT01": {
+      "quest": "QLOT01", "tier": 2,
+      "objectives": [
+        { "id": "meet", "text": "Meet Idrenn Saule at _temple_ in __temple_", "open": { "task": "_courier_" }, "done": { "task": "_met_" }, "mark": "_temple_" }
+      ],
+      "success": "met",
+      "outcomes": [
+        { "id": "met", "text": "Idrenn Saule told you of the Seal her Order keeps, and of the Scions who want it open.", "on": { "task": "_met_" }, "pay": "standard" },
+        { "id": "failed", "text": "Idrenn Saule left _temple_ without you.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT02": {
+      "quest": "QLOT02", "tier": 2,
+      "objectives": [
+        { "id": "ask", "text": "Find Vessa Dunmoor at _tavern_ in __tavern_ and learn where the Scions carry their sigils", "open": { "task": "_courier_" }, "done": { "any": [ { "task": "_coinway_" }, { "task": "_pressway_" } ] }, "mark": "_tavern_" },
+        { "id": "tell", "text": "Bring the name to Idrenn Saule at _temple_ in __temple_", "open": { "task": "_told_" }, "done": { "any": [ { "task": "_paidcoin_" }, { "task": "_paidpress_" } ] }, "mark": "_temple_" }
+      ],
+      "branches": [
+        { "id": "tapster", "text": "Vessa Dunmoor wants to know what the name is worth to you. Coin, or the blade?", "choices": [
+          { "id": "coin", "text": "Buy her a drink, and the next one, and wait", "sets": "_tocoin_" },
+          { "id": "press", "text": "Lean on the counter and let her see the blade", "sets": "_topress_" }
+        ] }
+      ],
+      "outcomes": [
+        { "id": "kindly", "text": "You bought the tapster's word with patience, and the Wardkeepers heard how.", "on": { "task": "_paidcoin_" }, "pay": "standard", "standing": { "The_Temple_of_Stendarr": 3 } },
+        { "id": "pressed", "text": "You frightened the name out of the tapster. Idrenn paid, and did not approve.", "on": { "task": "_paidpress_" }, "pay": "greater", "standing": { "The_Temple_of_Stendarr": -2 } },
+        { "id": "failed", "text": "Idrenn Saule stopped waiting for word from the taverns.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT03": {
+      "quest": "QLOT03", "tier": 2,
+      "objectives": [
+        { "id": "find", "text": "Find the Ember Hall, the Scions' circle in __hall_", "open": { "task": "_courier_" }, "done": { "any": [ { "task": "_athall_" }, { "task": "_slain_" } ] }, "mark": "_hall_" },
+        { "id": "slay", "text": "Slay the Razor-Bearer, =bearer_", "open": { "task": "_courier_" }, "done": { "task": "_slain_" } },
+        { "id": "sigil", "text": "Take the ash-sigil from the Bearer's body", "open": { "task": "_slain_" }, "done": { "task": "_hassigil_" } },
+        { "id": "bring", "text": "Carry the sigil to Idrenn Saule at _temple_ in __temple_, or sell it to the Guild's courier", "open": { "task": "_hassigil_" }, "done": { "any": [ { "task": "_handed_" }, { "task": "_soldway_" } ] }, "mark": "_temple_" }
+      ],
+      "branches": [
+        { "id": "sigil", "text": "A Mages Guild courier names a price for the Scions' sigil. The Wardkeepers have named none.", "choices": [
+          { "id": "keepers", "text": "Carry it to Idrenn Saule and the Wardkeepers", "sets": "_tokeepers_" },
+          { "id": "guild", "text": "Sell it to the Mages Guild's conjurer", "sets": "_toguild_" }
+        ] }
+      ],
+      "outcomes": [
+        { "id": "kept", "text": "You brought the Scions' own sigil to the Wardkeepers, and the Order said it owed you.", "on": { "task": "_paidkeep_" }, "pay": "standard", "standing": { "The_Temple_of_Stendarr": 5 } },
+        { "id": "sold", "text": "You sold the sigil to the Mages Guild. The Guild paid well; the Wardkeepers paid, and remembered.", "on": { "task": "_soldway_" }, "pay": "greater", "standing": { "The_Mages_Guild": 3, "The_Temple_of_Stendarr": -3 } },
+        { "id": "failed", "text": "The Scions moved their circle, and Idrenn Saule stopped waiting.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT04": {
+      "quest": "QLOT04", "tier": 2,
+      "objectives": [
+        { "id": "keeper", "text": "Find Malric Thane, the Keeper of the Seal, at _tavern_ in __tavern_", "open": { "task": "_courier_" }, "done": { "task": "_met_" }, "mark": "_tavern_" },
+        { "id": "candle", "text": "Set Malric's ward-candle down at the Seal in __seal_", "open": { "task": "_met_" }, "done": { "task": "_lit_" }, "mark": "_seal_" },
+        { "id": "tell", "text": "Tell Idrenn Saule at _temple_ in __temple_ what you found", "open": { "task": "_lit_" }, "done": { "task": "_paid_" }, "mark": "_temple_" }
+      ],
+      "success": "relit",
+      "outcomes": [
+        { "id": "relit", "text": "Malric Thane's candle took at the Seal, and Idrenn learned the Scions had found the door before her.", "on": { "task": "_paid_" }, "pay": "standard" },
+        { "id": "failed", "text": "The candle went out in your pack, and Idrenn Saule stopped waiting.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT05": {
+      "quest": "QLOT05", "tier": 2,
+      "objectives": [
+        { "id": "find", "text": "Find the Furnace, the Herald's place in __furnace_", "open": { "task": "_courier_" }, "done": { "any": [ { "task": "_atfurnace_" }, { "task": "_slain_" } ] }, "mark": "_furnace_" },
+        { "id": "slay", "text": "Fell the Herald of Ruin, =herald_", "open": { "task": "_courier_" }, "done": { "task": "_slain_" } },
+        { "id": "shard", "text": "Take what the Herald carried", "open": { "task": "_slain_" }, "done": { "task": "_hasshard_" } },
+        { "id": "bring", "text": "Bring the shard to Idrenn Saule at _temple_ in __temple_", "open": { "task": "_hasshard_" }, "done": { "task": "_handed_" }, "mark": "_temple_" }
+      ],
+      "success": "felled",
+      "outcomes": [
+        { "id": "felled", "text": "You felled the Scions' Herald of Ruin and carried his shard to the Wardkeepers.", "on": { "task": "_handed_" }, "pay": "standard" },
+        { "id": "failed", "text": "The Herald went to ground, and Idrenn Saule stopped waiting.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT06": {
+      "quest": "QLOT06", "tier": 2,
+      "objectives": [
+        { "id": "meet", "text": "Hear Idrenn Saule's reading at _temple_ in __temple_", "open": { "task": "_courier_" }, "done": { "task": "_met_" }, "mark": "_temple_" },
+        { "id": "word", "text": "Give the Order your word on Malric Thane", "open": { "task": "_met_" }, "done": { "any": [ { "task": "_spareway_" }, { "task": "_nameway_" } ] } }
+      ],
+      "branches": [
+        { "id": "keeper", "text": "The Order asks what you saw of Malric Thane. What does Idrenn write?", "choices": [
+          { "id": "spare", "text": "That he kept the Seal alone for forty years, and the Order forgot him", "sets": "_tospare_" },
+          { "id": "name", "text": "That the candles went out on his watch, and he told no one who would hear", "sets": "_toname_" }
+        ] }
+      ],
+      "outcomes": [
+        { "id": "spared", "text": "You spoke for the old Keeper. The Order kept his name and his stipend, and Idrenn thanked you for him.", "on": { "task": "_spareway_" }, "pay": "standard", "standing": { "The_Temple_of_Stendarr": 3 } },
+        { "id": "named", "text": "You told the Order the true thing about its Keeper. It paid for the truth, and took his candle.", "on": { "task": "_nameway_" }, "pay": "greater" },
+        { "id": "failed", "text": "Idrenn Saule left with the shard and her question unanswered.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT07": {
+      "quest": "QLOT07", "tier": 2,
+      "objectives": [
+        { "id": "clear", "text": "Clear the Scions from the Seal in __seal_: slay their last Razor-Bearer, =bearer_", "open": { "task": "_courier_" }, "done": { "task": "_slain_" }, "mark": "_seal_" },
+        { "id": "rite", "text": "Stand with Idrenn Saule while the Order's rite is read", "open": { "task": "_slain_" }, "done": { "task": "_sealed_" } }
+      ],
+      "success": "sealed",
+      "outcomes": [
+        { "id": "sealed", "text": "The Wardkeepers sealed the door with you beside them. Sealed, Idrenn said - not closed.", "on": { "task": "_sealed_" }, "pay": "standard", "standing": { "The_Temple_of_Stendarr": 5 }, "named": { "name": "The Wardkeeper's Ring", "kind": "jewel", "base": "Ring" } },
+        { "id": "failed", "text": "The Order sealed the door without you, or tried.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "QLOT08": {
+      "quest": "QLOT08", "tier": 2,
+      "objectives": [
+        { "id": "see", "text": "Go to the Seal in __seal_ and slay what came through the door first", "open": { "task": "_courier_" }, "done": { "task": "_slain_" }, "mark": "_seal_" },
+        { "id": "tell", "text": "Find Idrenn Saule at _temple_ in __temple_", "open": { "task": "_slain_" }, "done": { "task": "_paid_" }, "mark": "_temple_" }
+      ],
+      "success": "opened",
+      "outcomes": [
+        { "id": "opened", "text": "The Oblivion Tear stands open: the first of Dagon's burning doors. Someone will have to close them.", "on": { "task": "_paid_" }, "pay": "standard", "named": { "name": "Ember of the Tear", "kind": "weapon", "base": "Dagger" } },
+        { "id": "failed", "text": "Idrenn Saule went to the Seal without you, and did not write again.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    }
+  },
+  "offers": [ { "kind": "giver", "at": "temple" }, { "kind": "board" } ],
+  "rewards": {
+    "QLOT07": { "*": { "marks": 20 } },
+    "QLOT08": { "*": { "marks": 30 } }
+  },
+  "service": { "witness": {}, "title": "wardkeeper", "titleAt": 6 }
+}

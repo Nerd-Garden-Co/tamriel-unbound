@@ -1,0 +1,181 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 4 of 8 - the Keeper of the Seal. Started by the line's runner:
+-- Idrenn's letter, then an old Wardkeeper who drinks in a remote tavern because the Order forgot to pay him, and
+-- a confession: the Seal's three ward-candles went out years ago. He gives the player his own candle to set at the
+-- Seal (`dropped _candle_ at _seal_`, DroppedItemAtPlace - as DFU's witch quests set a thing down at a place); the
+-- Scions have found the Seal first. The Covenant of Red Ash is told here as the Order's own tale, and doubted in the
+-- same breath (the bundle's lore the design notes: "whether the Princes honour the bargain must remain debatable").
+Quest: QLOT04
+DisplayName: The Keeper of the Seal
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        Malric Thane's candle has gone out in your pack,
+<ce>          and Idrenn Saule has stopped waiting.
+
+QuestComplete:  [1004]
+<ce>       "For a candle lit," Idrenn says, and pays _gold_
+<ce>                          gold.
+
+QuestLogEntry:  [1010]
+%qdt:
+ The Keeper of the Seal, Malric Thane, has not
+ answered the Order's letters in a year. Idrenn
+ Saule thinks he drinks at _tavern_ in __tavern_.
+ I am to find him and learn what he knows of the
+ Seal.
+
+Message:  1011
+%pcn,
+
+     The Seal has a Keeper. Had. Malric Thane
+ kept it thirty years and then stopped writing,
+ and the Order, to its shame, stopped asking. If
+ anyone knows why the door is warming, it is he.
+ Try _tavern_ in __tavern_. Try the back table.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>          The temple runner, out of breath. "She says
+<ce>                     find the old man."
+
+Message:  1013
+<ce>       Malric Thane does not get up. "Saule sent you.
+<ce>       Good. Then I will say it once. There were three
+<ce>       ward-candles at the Seal, lit from the first
+<ce>       fire the warlords sealed it with. The Order
+<ce>       tells it that a bargain was struck that night -
+<ce>       the Covenant of Red Ash, they call it, mortals
+<ce>       and Princes, blood for peace. I kept the candles
+<ce>       forty years and never saw a Prince keep anything."
+<ce>
+<ce>       "They went out. One, then the next. I wrote. No
+<ce>       one came. Take mine." He pushes a candle across
+<ce>       the table. "Set it at the Seal. It will not be
+<ce>              enough, but it will be something."
+
+Message:  1014
+Idrenn Saule? The Wardkeeper. She is looking for an old man who stopped writing.
+<--->
+Malric Thane? Sits at the back table and talks to his candle.
+<--->
+They say the old Keeper let the Seal go cold. They say it kindly, mostly.
+
+Message:  1015
+%qdt:
+ Malric Thane gave me his own ward-candle. The
+ Seal is in __seal_. I am to set the candle there,
+ and tell Idrenn Saule at _temple_ in __temple_
+ what I find.
+
+Message:  1016
+<ce>        A Wardkeeper's candle: tallow, a silver band,
+<ce>         a wick that smells faintly of old smoke.
+
+Message:  1017
+<ce>        The air is wrong here - warm, and moving, with
+<ce>        no wind to move it. Ash-sigils are stamped on
+<ce>        the stones. The Scions found the Seal before you.
+
+Message:  1020
+<ce>        You set the candle down and it lights of itself,
+<ce>        as if it had been waiting. For a breath the warm
+<ce>        air goes still. Somewhere below, something that
+<ce>                was listening stops listening.
+
+Message:  1021
+%qdt:
+ I set Malric Thane's candle at the Seal, and it
+ took. The Scions had been there before me. Idrenn
+ Saule is waiting at _temple_ in __temple_.
+
+Message:  1023
+<ce>       "The Scions were AT the Seal?" Idrenn is on her
+<ce>        feet. "Then they are not looking for the door.
+<ce>        They have found it. And Malric's candle took -
+<ce>        so the Seal still knows a Wardkeeper when it
+<ce>        sees one. That is the first good news in a year."
+<ce>
+<ce>       "Go and rest. I am going to write some very hard
+<ce>                    letters to my Order."
+
+Message:  1024
+<ce>         "Not yet, %pcf. Set the candle at the Seal
+<ce>                     and come back."
+
+-- Symbols used in the QRC file:
+--
+--               %pcf occurs 1 time.
+--               %pcn occurs 1 time.
+--               %qdt occurs 3 times.
+--             _gold_ occurs 1 time.
+--           _tavern_ occurs 2 times.
+--          __tavern_ occurs 2 times.
+--           _temple_ occurs 2 times.
+--          __temple_ occurs 2 times.
+--            __seal_ occurs 1 time.
+
+QBN:
+Item _letter_ letter used 1011
+Item _candle_ item class 10 subclass 10
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+Person _malric_ faction The_Temple_of_Stendarr male anyInfo 1014
+
+Place _temple_ remote temple
+Place _tavern_ remote tavern
+Place _seal_ remote dungeon
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+Foe _scion_ is Mage
+Foe _scion2_ is Mage
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	ql name _malric_ Malric_Thane
+	place npc _idrenn_ at _temple_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	place npc _malric_ at _tavern_
+	start timer _wait_
+
+_met_ task:
+	clicked npc _malric_
+	say 1013
+	give pc _candle_ notify 1016
+	log 1015 step 1
+	reveal _seal_
+	place foe _scion_ at _seal_
+	place foe _scion2_ at _seal_
+	pc at _seal_ set _atseal_ saying 1017
+
+variable _atseal_
+
+_lit_ task:
+	dropped _candle_ at _seal_ saying 1020
+	log 1021 step 2
+
+_spoke_ task:
+	clicked npc _idrenn_
+
+_notyet_ task:
+	when _spoke_ and not _lit_
+	say 1024
+	clear _spoke_ _notyet_
+
+_paid_ task:
+	when _spoke_ and _lit_
+	say 1023
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

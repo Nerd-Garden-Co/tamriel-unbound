@@ -1,0 +1,345 @@
+-- Quest: Red Lantern Guild Quest REDLA012
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA012
+DisplayName: Persuade a Merchant Client
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                We have a client that owes the Red Lantern
+<ce>                      a considerable sum in fees.
+<ce>            Would you be interested in collecting what's owed?
+                                     <--->
+<ce>                  There's a client that's obstinately
+<ce>                 refusing to pay the fees that are owed
+<ce>                          to the Red Lantern.
+<ce>              Perhaps you could give them some encouragement
+<ce>                          to pay what's due.
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+
+AcceptQuest:  [1002]
+<ce>                  The client, a merchant of __home_, 
+<ce>                       is _merchant_ in _home_.
+<ce>                 They owe the Red Lantern _fee_ gold
+<ce>                 for services rendered plus interest.
+<ce>                    Go to them and get them to pay.
+<ce>             Persuade them first, then threaton to disclose
+<ce>                   to their associates exactly what
+<ce>                       services they have used.
+<ce>                   If that fails, turn to violence.
+<ce>             Sometimes we have to set an example, you see.
+<ce>                     I'll give you =deadline_ days
+<ce>                    to get back here with the gold.
+                                     <--->
+<ce>                     The client, _merchant_, is at
+<ce>                           _home_ in __home_.
+<ce>                  We've sent repeated reminders, but they
+<ce>                        have so far been ignored.
+<ce>                  So now we are sending you to collect the
+<ce>              _fee_ gold coins owed, that's including interest.
+<ce>                Try persausion, blackmail, and then violence,
+<ce>                    or any other method you wish, just get
+<ce>                    the gold back here in =deadline_ days.
+
+QuestFail:  [1003]
+<ce>                   What happened to _merchant_'s debt?
+<ce>                          You've spent it?!
+<ce>             Well, this is a very sorry state of affairs!
+<ce>          I'm not sure we'll ever be able to trust you again!
+
+QuestComplete:  [1004]
+<ce>                So _merchant_ was persauded to pay, %pcf?
+<ce>                  Well done. I'll take the client's fees
+<ce>                 and give you _reward_ back for yourself.
+<ce>                           Spend it wisely.
+                                     <--->
+<ce>                  Well, I hear the client paid up, %pcf.
+<ce>          That's another _fee_ gold for the Red Lantern's coffers,
+<ce>             and here's _reward_ gold for you. You've earned it.
+
+RumorsDuringQuest:  [1005]
+I hear the merchant _merchant_ has racked up a huge bill at the Red Lantern. The dirty beggar.
+<--->
+The Red Lantern are spreading rumors that _merchant_ hasn't paid %g3 bill.
+<--->
+Apparently, _merchant_ is refusing to pay a debt to the Red Lantern. It's always the wealthy that think they don't have to pay for anything.
+
+RumorsPostsuccess:  [1007]
+_merchant_ thought %g1'd get away with not paying the Red Lantern. Soon learned otherwise.
+<--->
+A rich merchant tried to stiff the Red Lantern, thinking they'd do nothing about it. How wrong they were.
+
+QuestorPostsuccess:  [1008]
+Greetings, %pcf. That merchant who refused to pay, _merchant_, soon learned %g3 mistake, eh?
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. I hope you realise what a mistake you made last time.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to collect a debt from _merchant_ at
+_home_ of __home_. I have =deadline_ days to
+get _fee_ gold from %g2 and return with it.
+
+Message:  1011
+%qdt:
+I successfully collected a debt of _fee_ gold from
+_merchant_ in _home_ of __home_.
+I returned it to _qgiver_ of __qgiver_
+in ___qgiver_ and was rewarded _reward_ gold.
+
+Message:  1012
+<ce>                      You're from the Red Lantern?
+<ce>               Here to collect the _fee_ gold I owe them?
+<ce>             That's with interest?! An extortionate addition!
+<ce>              This is outragous! I'm an upstanding citizen!
+<ce>                  I'll pay it when I'm good and ready!
+<ce>                                 What?!
+<ce>                 You think you can persuade me to pay?
+
+Message:  1013
+<ce>                       You are very persuasive, %pcn.
+<ce>              I can think of no argument against your case.
+<ce>                        Here's the _fee_ gold I owe.
+<ce>                     I hope this will at least stop the
+<ce>                   the awful rumors being spread about me.
+
+Message:  1014
+<ce>                          Oh come now, %pcn.
+<ce>                  You'll have to do better than that.
+<ce>              I don't hear a good argument for me paying.
+
+Message:  1015
+<ce>                  Ah, so now we get to the nitty gritty.
+<ce>                     You resort to blackamil do you?
+<ce>               The rumors the Red Lantern have already spread
+<ce>                  are nothing compared to what might come
+<ce>                regarding my particular predilictions, eh?
+<ce>                    Do you honestly think I'll cave
+<ce>                   with this new threat of blackmail?
+
+Message:  1016
+<ce>                        You're right. I do cave.
+<ce>                       Here's the _fee_ gold I owe.
+<ce>                  My business has already been impacted,
+<ce>                        and I can't take any more!
+<ce>                     Please! Take your gold and leave!
+                                     <--->
+<ce>                          How right you are!
+<ce>                       Here's the _fee_ gold I owe.
+<ce>                  My business can't take any more scandal,
+<ce>                 I'll do whatever it takes to make it stop!
+<ce>                     Please! Take your gold and leave!
+
+Message:  1017
+<ce>                   Tell them everything! See if I care!
+<ce>                   I'm not ashamed of my predilictions.
+<ce>                      I still won't pay what I owe!
+
+Message:  1018
+<ce>                     So... now you threaten violence!
+<ce>                I had a feeling it would come down to this.
+<ce>               Luckily, I was prepared for this eventuality.
+<ce>                  I hired a couple of henchmen, you see.
+<ce>                     just in case things got physical.
+<ce> 
+<ce>                   I'd like to introduce you to a couple
+<ce>                             of my friends...
+
+Message:  1019
+<ce>                       Wait! Wait! Don't hurt me!
+<ce>                   I really didn't think the Red Lantern
+<ce>                           would go this far!
+<ce>                      Please! Take the money I owe!
+<ce>                  I'll never be late paying my dues again.
+
+Message:  1020
+<ce>                     You are to late to collect the debt
+<ce>                              that _merchant_
+<ce>                          owed to the Red lantern.
+<ce> 
+<ce>                 (you have lost some rep with the Red Lantern)
+
+Message:  1021
+<ce>                      You are to late to return the debt
+<ce>                              that _merchant_
+<ce>                          owed to the Red lantern.
+<ce> 
+<ce>                 (you have lost some rep with the Red Lantern,
+<ce>                     but at least you get to keep %g3 fee)
+
+QBN:
+
+Person _qgiver_ group Questor
+Person _merchant_ group Pawnbroker
+
+Place _home_ remote pawnshop
+
+Clock _deadline_ 00:00 0 flag 17 range 0 2
+
+Foe _foe1_ is 2 Warrior
+Foe _foe2_ is 2 Rogue
+
+Item _reward_ gold
+Item _fee_ gold range 4251 to 4251
+
+-- Quest start-up:
+	start timer _deadline_
+	log 1010 step 0
+	place npc _merchant_ at _home_
+
+variable _persuade_
+
+variable _blackmail_
+
+variable _blackmailyes_
+
+variable _blackmailno_
+
+variable _deadline_
+
+_merchantclicked_ task:
+	clicked npc _merchant_
+
+_clickmerchant_ task:
+	when _merchantclicked_
+	prompt 1012 yes _persuade_ no _blackmail_
+	clear _merchantclicked_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 70
+
+_strong_ task:
+	when attribute Personality is at least 80
+
+_verystrong_ task:
+	when attribute Personality is at least 90
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_perschance1_ task:
+	when _persuade_ and _worstchance_
+	pick one of _persuaded_ _notpersuaded_ _notpersuaded_ _notpersuaded_
+
+_perschance2_ task:
+	when _persuade_ and _evenchance_
+	pick one of _persuaded_ _notpersuaded_ _notpersuaded_
+
+_perschance3_ task:
+	when _persuade_ and _goodchance_
+	pick one of _persuaded_ _notpersuaded_
+
+_perschance4_ task:
+	when _persuade_ and _bestchance_
+	pick one of _persuaded_ _persuaded_ _notpersuaded_
+
+_blackmailing_ task:
+	when _notpersuaded_ or _blackmail_
+	prompt 1015 yes _blackmailyes_ no _blackmailno_
+
+_blackchance1_ task:
+	when _blackmailyes_ and _worstchance_
+	pick one of _blackmailed_ _notblackmailed_ _notblackmailed_ _notblackmailed_
+
+_blackchance2_ task:
+	when _blackmailyes_ and _evenchance_
+	pick one of _blackmailed_ _notblackmailed_ _notblackmailed_
+
+_blackchance3_ task:
+	when _blackmailyes_ and _goodchance_
+	pick one of _blackmailed_ _notblackmailed_
+
+_blackchance4_ task:
+	when _blackmailyes_ and _bestchance_
+	pick one of _blackmailed_ _blackmailed_ _notblackmailed_
+
+_done_ task:
+	when _persuaded_ or _blackmailed_ or _threatened_
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_success_ task:
+	when _qgiverclicked_ and _done_
+	pay 4251 money do _feepaid_ otherwise do _pcpoor_
+
+_feepaid_ task:
+	give pc _reward_
+	remove log step 0
+	log 1011 step 1
+	end quest
+
+_pcpoor_ task:
+	say 1003
+	change repute with _qgiver_ by -10
+	remove log step 0
+	end quest
+
+_tolate1_ task:
+	when _deadline_ and not _done_
+	say 1020
+	change repute with _qgiver_ by -5
+	remove log step 0
+	end quest
+
+_tolate2_ task:
+	when _deadline_ and _done_
+	say 1021
+	change repute with _qgiver_ by -10
+	remove log step 0
+	end quest
+
+_persuaded_ task:
+	say 1013
+	get item _fee_
+
+_blackmailed_ task:
+	say 1016
+	get item _fee_
+
+_threatenviolence_ task:
+	when _notblackmailed_ or _blackmailno_ and not _done_
+	say 1018
+	pick one of _warriors_ _rogues_
+
+_warriors_ task: 
+	create foe _foe1_ every 0 minutes 1 times with 100% success
+
+_rogues_ task:
+	create foe _foe2_ every 0 minutes 1 times with 100% success
+
+_warriorskilled_ task:
+	killed 2 _foe1_
+
+_rogueskilled_ task:
+	killed 2 _foe2_
+
+_threatened_ task:
+	when _merchantclicked_ and _warriorskilled_ or _rogueskilled_
+	say 1019
+	get item _fee_
+
+_notpersuaded_ task:
+	when _persuade_ and not _persuaded_
+	say 1014
+
+_notblackmailed_ task:
+	when _blackmail_ and not _blackmailed_ or _persuaded_
+	say 1017

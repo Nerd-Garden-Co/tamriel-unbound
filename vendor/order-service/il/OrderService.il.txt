@@ -1,0 +1,3719 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE OrderService.OrderServiceSaveData (fields: ['SavedOrderedItems', 'rprWpnsMod', 'rprArmrMod', 'crossbwsMod'])
+
+---- OrderServiceSaveData::.ctor rva=2050
+  maxstack=8 locals_sig=None size=7
+  IL_0251: ldarg.0        
+  IL_0252: call           System.Object::.ctor
+  IL_0257: ret            
+==== TYPE OrderService.OrderService (fields: ['mod', 'instance', 'orderWindow', 'npc', 'playerEnterExit', 'buildingType', 'OrderedItems', 'RpriArmrs', 'RpriWpns', 'CrossbowsMod'])
+
+---- OrderService::get_SaveDataType rva=2058
+  maxstack=8 locals_sig=None size=11
+  IL_0259: ldtoken        typedef:OrderService.OrderServiceSaveData
+  IL_025e: call           System.Type::GetTypeFromHandle
+  IL_0263: ret            
+
+---- OrderService::NewSaveData rva=2064
+  maxstack=8 locals_sig=None size=17
+  IL_0265: newobj         OrderServiceSaveData::.ctor
+  IL_026a: dup            
+  IL_026b: newobj         ::.ctor
+  IL_0270: stfld          OrderServiceSaveData::SavedOrderedItems
+  IL_0275: ret            
+
+---- OrderService::GetSaveData rva=2076
+  maxstack=8 locals_sig=None size=50
+  IL_0277: newobj         OrderServiceSaveData::.ctor
+  IL_027c: dup            
+  IL_027d: ldsfld         OrderService::OrderedItems
+  IL_0282: stfld          OrderServiceSaveData::SavedOrderedItems
+  IL_0287: dup            
+  IL_0288: ldsfld         OrderService::RpriWpns
+  IL_028d: stfld          OrderServiceSaveData::rprWpnsMod
+  IL_0292: dup            
+  IL_0293: ldsfld         OrderService::RpriArmrs
+  IL_0298: stfld          OrderServiceSaveData::rprArmrMod
+  IL_029d: dup            
+  IL_029e: ldsfld         OrderService::CrossbowsMod
+  IL_02a3: stfld          OrderServiceSaveData::crossbwsMod
+  IL_02a8: ret            
+
+---- OrderService::RestoreSaveData rva=20ac
+  maxstack=1 locals_sig=token(0x11000001) size=75
+  IL_02b8: ldarg.1        
+  IL_02b9: castclass      typedef:OrderService.OrderServiceSaveData
+  IL_02be: stloc.0        
+  IL_02bf: ldloc.0        
+  IL_02c0: ldfld          OrderServiceSaveData::rprWpnsMod
+  IL_02c5: brfalse.s      718
+  IL_02c7: ldsfld         OrderService::RpriWpns
+  IL_02cc: brfalse.s      748
+  IL_02ce: ldloc.0        
+  IL_02cf: ldfld          OrderServiceSaveData::rprArmrMod
+  IL_02d4: brfalse.s      733
+  IL_02d6: ldsfld         OrderService::RpriArmrs
+  IL_02db: brfalse.s      748
+  IL_02dd: ldloc.0        
+  IL_02de: ldfld          OrderServiceSaveData::crossbwsMod
+  IL_02e3: brfalse.s      759
+  IL_02e5: ldsfld         OrderService::CrossbowsMod
+  IL_02ea: brtrue.s       759
+  IL_02ec: newobj         ::.ctor
+  IL_02f1: stsfld         OrderService::OrderedItems
+  IL_02f6: ret            
+  IL_02f7: ldloc.0        
+  IL_02f8: ldfld          OrderServiceSaveData::SavedOrderedItems
+  IL_02fd: stsfld         OrderService::OrderedItems
+  IL_0302: ret            
+
+---- OrderService::GetOrderWindow rva=2103
+  maxstack=8 locals_sig=None size=7
+  IL_0304: ldarg.0        
+  IL_0305: ldfld          OrderService::orderWindow
+  IL_030a: ret            
+
+---- OrderService::Init rva=210c
+  maxstack=4 locals_sig=token(0x11000002) size=152
+  IL_0318: ldarg.0        
+  IL_0319: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_031e: stsfld         OrderService::mod
+  IL_0323: ldsfld         OrderService::mod
+  IL_0328: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_032d: newobj         UnityEngine.GameObject::.ctor
+  IL_0332: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0337: stsfld         OrderService::instance
+  IL_033c: ldsfld         OrderService::mod
+  IL_0341: ldsfld         OrderService::instance
+  IL_0346: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_SaveDataInterface
+  IL_034b: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0350: ldstr          "RoleplayRealism-Items"
+  IL_0355: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetMod
+  IL_035a: stloc.0        
+  IL_035b: ldloc.0        
+  IL_035c: brfalse.s      909
+  IL_035e: ldloc.0        
+  IL_035f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0364: dup            
+  IL_0365: ldstr          "Modules"
+  IL_036a: ldstr          "newArmor"
+  IL_036f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0374: stsfld         OrderService::RpriArmrs
+  IL_0379: ldstr          "Modules"
+  IL_037e: ldstr          "newWeapons"
+  IL_0383: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0388: stsfld         OrderService::RpriWpns
+  IL_038d: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0392: ldstr          "Crossbows"
+  IL_0397: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetMod
+  IL_039c: brfalse.s      932
+  IL_039e: ldc.i4.1       
+  IL_039f: stsfld         OrderService::CrossbowsMod
+  IL_03a4: ldsfld         OrderService::mod
+  IL_03a9: ldc.i4.1       
+  IL_03aa: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_03af: ret            
+
+---- OrderService::Start rva=21b0
+  maxstack=8 locals_sig=None size=23
+  IL_03b1: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_03b6: ldarg.0        
+  IL_03b7: ldftn          OrderService::UIManager_OnWindowChange
+  IL_03bd: newobj         System.EventHandler::.ctor
+  IL_03c2: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::add_OnWindowChange
+  IL_03c7: ret            
+
+---- OrderService::UIManager_OnWindowChange rva=21c8
+  maxstack=1 locals_sig=None size=75
+  IL_03d4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03d9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_03de: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_03e3: ldfld          DiscoveredBuilding::buildingType
+  IL_03e8: stsfld         OrderService::buildingType
+  IL_03ed: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_03f2: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_03f7: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_03fc: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMerchantRepairPopupWindow
+  IL_0401: brtrue.s       1049
+  IL_0403: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0408: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_040d: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_0412: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMerchantServicePopupWindow
+  IL_0417: brfalse.s      1054
+  IL_0419: call           OrderService::ReplaceMenu
+  IL_041e: ret            
+
+---- OrderService::ReplaceMenu rva=2220
+  maxstack=3 locals_sig=token(0x11000003) size=384
+  IL_042c: ldstr          "[Order Service] Replacing Shop Menu"
+  IL_0431: call           UnityEngine.Debug::Log
+  IL_0436: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_043b: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_0440: pop            
+  IL_0441: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_0446: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::get_LastNPCClicked
+  IL_044b: stsfld         OrderService::npc
+  IL_0450: ldsfld         OrderService::npc
+  IL_0455: callvirt       UnityEngine.Component::get_gameObject
+  IL_045a: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_045f: stloc.1        
+  IL_0460: ldsfld         OrderService::playerEnterExit
+  IL_0465: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideOpenShop
+  IL_046a: brfalse        1451
+  IL_046f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0474: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0479: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_047e: ldsfld         OrderService::npc
+  IL_0483: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_0488: ldfld          NPCData::factionID
+  IL_048d: ldloca.s       local(0x0000)
+  IL_048f: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetFactionData
+  IL_0494: brfalse        1451
+  IL_0499: ldsfld         OrderService::npc
+  IL_049e: call           UnityEngine.Object::op_Implicit
+  IL_04a3: brfalse.s      1241
+  IL_04a5: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_04aa: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_04af: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::get_FadeInProgress
+  IL_04b4: brtrue.s       1241
+  IL_04b6: ldloc.1        
+  IL_04b7: call           UnityEngine.Object::op_Implicit
+  IL_04bc: brtrue.s       1241
+  IL_04be: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_04c3: ldsfld         OrderService::npc
+  IL_04c8: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_04cd: ldfld          NPCData::factionID
+  IL_04d2: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::HasFactionListener
+  IL_04d7: brfalse.s      1242
+  IL_04d9: ret            
+  IL_04da: ldloc.0        
+  IL_04db: ldfld          FactionData::sgroup
+  IL_04e0: ldc.i4.1       
+  IL_04e1: bne.un         1451
+  IL_04e6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04eb: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_04f0: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_04f5: ldsfld         OrderService::npc
+  IL_04fa: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_04ff: ldfld          NPCData::factionID
+  IL_0504: ldloca.s       local(0x0000)
+  IL_0506: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetFactionData
+  IL_050b: brfalse        1451
+  IL_0510: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0515: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_051a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_051f: ldfld          DiscoveredBuilding::buildingType
+  IL_0524: stsfld         OrderService::buildingType
+  IL_0529: ldsfld         OrderService::buildingType
+  IL_052e: ldc.i4.2       
+  IL_052f: beq.s          1338
+  IL_0531: ldsfld         OrderService::buildingType
+  IL_0536: ldc.i4.s       13
+  IL_0538: bne.un.s       1391
+  IL_053a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_053f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_0544: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_0549: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMerchantRepairPopupWindow
+  IL_054e: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0553: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0558: ldsfld         OrderService::npc
+  IL_055d: newobj         RepairOrderWindow::.ctor
+  IL_0562: stloc.2        
+  IL_0563: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0568: ldloc.2        
+  IL_0569: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_056e: ret            
+  IL_056f: ldsfld         OrderService::buildingType
+  IL_0574: ldc.i4.6       
+  IL_0575: bne.un.s       1451
+  IL_0577: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_057c: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_0581: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_0586: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMerchantServicePopupWindow
+  IL_058b: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0590: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0595: ldsfld         OrderService::npc
+  IL_059a: newobj         TailorOrderWindow::.ctor
+  IL_059f: stloc.3        
+  IL_05a0: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_05a5: ldloc.3        
+  IL_05a6: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_05ab: ret            
+
+---- OrderService::.ctor rva=23ac
+  maxstack=8 locals_sig=None size=7
+  IL_05ad: ldarg.0        
+  IL_05ae: call           UnityEngine.MonoBehaviour::.ctor
+  IL_05b3: ret            
+
+---- OrderService::.cctor rva=23b4
+  maxstack=8 locals_sig=None size=59
+  IL_05b5: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_05ba: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::get_LastNPCClicked
+  IL_05bf: stsfld         OrderService::npc
+  IL_05c4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_05c9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_05ce: stsfld         OrderService::playerEnterExit
+  IL_05d3: newobj         ::.ctor
+  IL_05d8: stsfld         OrderService::OrderedItems
+  IL_05dd: ldc.i4.0       
+  IL_05de: stsfld         OrderService::RpriArmrs
+  IL_05e3: ldc.i4.0       
+  IL_05e4: stsfld         OrderService::RpriWpns
+  IL_05e9: ldc.i4.0       
+  IL_05ea: stsfld         OrderService::CrossbowsMod
+  IL_05ef: ret            
+==== TYPE OrderService.RepairOrderWindow (fields: ['orderCost', 'currentScene', 'orderData', 'orderingHelmet', 'orderingShield', 'repairButtonRect', 'talkButtonRect', 'orderButtonRect', 'sellButtonRect', 'exitButtonRect', 'mainPanel', 'repairButton', 'talkButton', 'orderButton', 'sellButton', 'exitButton', 'repairLabel', 'talkLabel', 'orderLabel', 'sellLabel', 'baseTexture', 'baseTextureName', 'merchantNPC'])
+
+---- RepairOrderWindow::.ctor rva=23f0
+  maxstack=5 locals_sig=None size=256
+  IL_05fc: ldarg.0        
+  IL_05fd: ldc.r4         5.0
+  IL_0602: ldc.r4         5.0
+  IL_0607: ldc.r4         120.0
+  IL_060c: ldc.r4         7.0
+  IL_0611: newobj         UnityEngine.Rect::.ctor
+  IL_0616: stfld          RepairOrderWindow::repairButtonRect
+  IL_061b: ldarg.0        
+  IL_061c: ldc.r4         5.0
+  IL_0621: ldc.r4         14.0
+  IL_0626: ldc.r4         120.0
+  IL_062b: ldc.r4         7.0
+  IL_0630: newobj         UnityEngine.Rect::.ctor
+  IL_0635: stfld          RepairOrderWindow::talkButtonRect
+  IL_063a: ldarg.0        
+  IL_063b: ldc.r4         5.0
+  IL_0640: ldc.r4         23.0
+  IL_0645: ldc.r4         120.0
+  IL_064a: ldc.r4         7.0
+  IL_064f: newobj         UnityEngine.Rect::.ctor
+  IL_0654: stfld          RepairOrderWindow::orderButtonRect
+  IL_0659: ldarg.0        
+  IL_065a: ldc.r4         5.0
+  IL_065f: ldc.r4         32.0
+  IL_0664: ldc.r4         120.0
+  IL_0669: ldc.r4         7.0
+  IL_066e: newobj         UnityEngine.Rect::.ctor
+  IL_0673: stfld          RepairOrderWindow::sellButtonRect
+  IL_0678: ldarg.0        
+  IL_0679: ldc.r4         44.0
+  IL_067e: ldc.r4         42.0
+  IL_0683: ldc.r4         43.0
+  IL_0688: ldc.r4         15.0
+  IL_068d: newobj         UnityEngine.Rect::.ctor
+  IL_0692: stfld          RepairOrderWindow::exitButtonRect
+  IL_0697: ldarg.0        
+  IL_0698: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_069d: stfld          RepairOrderWindow::mainPanel
+  IL_06a2: ldarg.0        
+  IL_06a3: ldnull         
+  IL_06a4: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_06a9: stfld          RepairOrderWindow::repairLabel
+  IL_06ae: ldarg.0        
+  IL_06af: ldnull         
+  IL_06b0: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_06b5: stfld          RepairOrderWindow::talkLabel
+  IL_06ba: ldarg.0        
+  IL_06bb: ldnull         
+  IL_06bc: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_06c1: stfld          RepairOrderWindow::orderLabel
+  IL_06c6: ldarg.0        
+  IL_06c7: ldnull         
+  IL_06c8: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_06cd: stfld          RepairOrderWindow::sellLabel
+  IL_06d2: ldarg.0        
+  IL_06d3: ldarg.1        
+  IL_06d4: ldnull         
+  IL_06d5: ldc.i4         320
+  IL_06da: ldc.i4         200
+  IL_06df: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::.ctor
+  IL_06e4: ldarg.0        
+  IL_06e5: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_06ea: call           UnityEngine.Color::get_clear
+  IL_06ef: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_06f4: ldarg.0        
+  IL_06f5: ldarg.2        
+  IL_06f6: stfld          RepairOrderWindow::merchantNPC
+  IL_06fb: ret            
+
+---- RepairOrderWindow::Setup rva=24fc
+  maxstack=3 locals_sig=token(0x11000004) size=793
+  IL_0708: ldarg.0        
+  IL_0709: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::Setup
+  IL_070e: ldstr          "BLANKMENU_4"
+  IL_0713: ldc.i4.1       
+  IL_0714: ldloca.s       local(0x0000)
+  IL_0716: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::TryImportTexture
+  IL_071b: pop            
+  IL_071c: ldarg.0        
+  IL_071d: ldloc.0        
+  IL_071e: stfld          RepairOrderWindow::baseTexture
+  IL_0723: call           RepairOrderWindow::SetOrderReady
+  IL_0728: ldarg.0        
+  IL_0729: ldfld          RepairOrderWindow::mainPanel
+  IL_072e: ldc.i4.2       
+  IL_072f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_0734: ldarg.0        
+  IL_0735: ldfld          RepairOrderWindow::mainPanel
+  IL_073a: ldc.i4.2       
+  IL_073b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_0740: ldarg.0        
+  IL_0741: ldfld          RepairOrderWindow::mainPanel
+  IL_0746: ldarg.0        
+  IL_0747: ldfld          RepairOrderWindow::baseTexture
+  IL_074c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTexture
+  IL_0751: ldarg.0        
+  IL_0752: ldfld          RepairOrderWindow::mainPanel
+  IL_0757: ldc.r4         0.0
+  IL_075c: ldc.r4         50.0
+  IL_0761: newobj         UnityEngine.Vector2::.ctor
+  IL_0766: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_076b: ldarg.0        
+  IL_076c: ldfld          RepairOrderWindow::mainPanel
+  IL_0771: ldc.r4         130.0
+  IL_0776: ldc.r4         60.0
+  IL_077b: newobj         UnityEngine.Vector2::.ctor
+  IL_0780: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_0785: ldarg.0        
+  IL_0786: ldfld          RepairOrderWindow::repairLabel
+  IL_078b: ldc.r4         0.0
+  IL_0790: ldc.r4         1.0
+  IL_0795: newobj         UnityEngine.Vector2::.ctor
+  IL_079a: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_079f: ldarg.0        
+  IL_07a0: ldfld          RepairOrderWindow::repairLabel
+  IL_07a5: call           UnityEngine.Vector2::get_one
+  IL_07aa: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_07af: ldarg.0        
+  IL_07b0: ldfld          RepairOrderWindow::repairLabel
+  IL_07b5: ldc.i4.2       
+  IL_07b6: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_07bb: ldarg.0        
+  IL_07bc: ldfld          RepairOrderWindow::repairLabel
+  IL_07c1: ldstr          "REPAIR"
+  IL_07c6: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_07cb: ldarg.0        
+  IL_07cc: ldarg.0        
+  IL_07cd: ldfld          RepairOrderWindow::repairButtonRect
+  IL_07d2: ldarg.0        
+  IL_07d3: ldfld          RepairOrderWindow::mainPanel
+  IL_07d8: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_07dd: stfld          RepairOrderWindow::repairButton
+  IL_07e2: ldarg.0        
+  IL_07e3: ldfld          RepairOrderWindow::repairButton
+  IL_07e8: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_07ed: ldarg.0        
+  IL_07ee: ldfld          RepairOrderWindow::repairLabel
+  IL_07f3: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_07f8: ldarg.0        
+  IL_07f9: ldfld          RepairOrderWindow::repairButton
+  IL_07fe: ldarg.0        
+  IL_07ff: dup            
+  IL_0800: ldvirtftn      RepairOrderWindow::RepairButton_OnMouseClick
+  IL_0806: newobj         OnMouseClickHandler::.ctor
+  IL_080b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0810: ldarg.0        
+  IL_0811: ldfld          RepairOrderWindow::talkLabel
+  IL_0816: ldc.r4         0.0
+  IL_081b: ldc.r4         1.0
+  IL_0820: newobj         UnityEngine.Vector2::.ctor
+  IL_0825: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_082a: ldarg.0        
+  IL_082b: ldfld          RepairOrderWindow::talkLabel
+  IL_0830: call           UnityEngine.Vector2::get_one
+  IL_0835: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_083a: ldarg.0        
+  IL_083b: ldfld          RepairOrderWindow::talkLabel
+  IL_0840: ldc.i4.2       
+  IL_0841: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_0846: ldarg.0        
+  IL_0847: ldfld          RepairOrderWindow::talkLabel
+  IL_084c: ldstr          "TALK"
+  IL_0851: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_0856: ldarg.0        
+  IL_0857: ldarg.0        
+  IL_0858: ldfld          RepairOrderWindow::talkButtonRect
+  IL_085d: ldarg.0        
+  IL_085e: ldfld          RepairOrderWindow::mainPanel
+  IL_0863: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_0868: stfld          RepairOrderWindow::talkButton
+  IL_086d: ldarg.0        
+  IL_086e: ldfld          RepairOrderWindow::talkButton
+  IL_0873: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_0878: ldarg.0        
+  IL_0879: ldfld          RepairOrderWindow::talkLabel
+  IL_087e: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_0883: ldarg.0        
+  IL_0884: ldfld          RepairOrderWindow::talkButton
+  IL_0889: ldarg.0        
+  IL_088a: ldftn          RepairOrderWindow::TalkButton_OnMouseClick
+  IL_0890: newobj         OnMouseClickHandler::.ctor
+  IL_0895: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_089a: ldarg.0        
+  IL_089b: ldfld          RepairOrderWindow::orderLabel
+  IL_08a0: ldc.r4         0.0
+  IL_08a5: ldc.r4         1.0
+  IL_08aa: newobj         UnityEngine.Vector2::.ctor
+  IL_08af: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_08b4: ldarg.0        
+  IL_08b5: ldfld          RepairOrderWindow::orderLabel
+  IL_08ba: call           UnityEngine.Vector2::get_one
+  IL_08bf: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_08c4: ldarg.0        
+  IL_08c5: ldfld          RepairOrderWindow::orderLabel
+  IL_08ca: ldc.i4.2       
+  IL_08cb: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_08d0: ldsfld         RepairOrderWindow::orderData
+  IL_08d5: ldsfld         RepairOrderWindow::currentScene
+  IL_08da: callvirt       ItemOrderData::OrderedHere
+  IL_08df: brfalse.s      2301
+  IL_08e1: ldsfld         RepairOrderWindow::orderData
+  IL_08e6: callvirt       ItemOrderData::OrderReady
+  IL_08eb: brtrue.s       2301
+  IL_08ed: ldarg.0        
+  IL_08ee: ldfld          RepairOrderWindow::orderLabel
+  IL_08f3: call           UnityEngine.Color::get_gray
+  IL_08f8: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextColor
+  IL_08fd: ldarg.0        
+  IL_08fe: ldfld          RepairOrderWindow::orderLabel
+  IL_0903: call           RepairOrderWindow::GetButtonLabel
+  IL_0908: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_090d: ldarg.0        
+  IL_090e: ldarg.0        
+  IL_090f: ldfld          RepairOrderWindow::orderButtonRect
+  IL_0914: ldarg.0        
+  IL_0915: ldfld          RepairOrderWindow::mainPanel
+  IL_091a: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_091f: stfld          RepairOrderWindow::orderButton
+  IL_0924: ldarg.0        
+  IL_0925: ldfld          RepairOrderWindow::orderButton
+  IL_092a: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_092f: ldarg.0        
+  IL_0930: ldfld          RepairOrderWindow::orderLabel
+  IL_0935: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_093a: ldarg.0        
+  IL_093b: ldfld          RepairOrderWindow::orderButton
+  IL_0940: ldarg.0        
+  IL_0941: ldftn          RepairOrderWindow::OrderButton_OnMouseClick
+  IL_0947: newobj         OnMouseClickHandler::.ctor
+  IL_094c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0951: ldarg.0        
+  IL_0952: ldfld          RepairOrderWindow::sellLabel
+  IL_0957: ldc.r4         0.0
+  IL_095c: ldc.r4         1.0
+  IL_0961: newobj         UnityEngine.Vector2::.ctor
+  IL_0966: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_096b: ldarg.0        
+  IL_096c: ldfld          RepairOrderWindow::sellLabel
+  IL_0971: call           UnityEngine.Vector2::get_one
+  IL_0976: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_097b: ldarg.0        
+  IL_097c: ldfld          RepairOrderWindow::sellLabel
+  IL_0981: ldc.i4.2       
+  IL_0982: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_0987: ldarg.0        
+  IL_0988: ldfld          RepairOrderWindow::sellLabel
+  IL_098d: ldstr          "SELL ITEMS"
+  IL_0992: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_0997: ldarg.0        
+  IL_0998: ldarg.0        
+  IL_0999: ldfld          RepairOrderWindow::sellButtonRect
+  IL_099e: ldarg.0        
+  IL_099f: ldfld          RepairOrderWindow::mainPanel
+  IL_09a4: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_09a9: stfld          RepairOrderWindow::sellButton
+  IL_09ae: ldarg.0        
+  IL_09af: ldfld          RepairOrderWindow::sellButton
+  IL_09b4: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_09b9: ldarg.0        
+  IL_09ba: ldfld          RepairOrderWindow::sellLabel
+  IL_09bf: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_09c4: ldarg.0        
+  IL_09c5: ldfld          RepairOrderWindow::sellButton
+  IL_09ca: ldarg.0        
+  IL_09cb: dup            
+  IL_09cc: ldvirtftn      RepairOrderWindow::SellButton_OnMouseClick
+  IL_09d2: newobj         OnMouseClickHandler::.ctor
+  IL_09d7: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_09dc: ldarg.0        
+  IL_09dd: ldarg.0        
+  IL_09de: ldfld          RepairOrderWindow::exitButtonRect
+  IL_09e3: ldarg.0        
+  IL_09e4: ldfld          RepairOrderWindow::mainPanel
+  IL_09e9: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_09ee: stfld          RepairOrderWindow::exitButton
+  IL_09f3: ldarg.0        
+  IL_09f4: ldfld          RepairOrderWindow::exitButton
+  IL_09f9: ldarg.0        
+  IL_09fa: ldftn          RepairOrderWindow::ExitButton_OnMouseClick
+  IL_0a00: newobj         OnMouseClickHandler::.ctor
+  IL_0a05: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_0a0a: ldarg.0        
+  IL_0a0b: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::get_NativePanel
+  IL_0a10: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_0a15: ldarg.0        
+  IL_0a16: ldfld          RepairOrderWindow::mainPanel
+  IL_0a1b: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_0a20: ret            
+
+---- RepairOrderWindow::RepairButton_OnMouseClick rva=2824
+  maxstack=6 locals_sig=None size=68
+  IL_0a30: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0a35: ldc.i4         360
+  IL_0a3a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0a3f: ldarg.0        
+  IL_0a40: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0a45: ldarg.0        
+  IL_0a46: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0a4b: ldc.i4.s       30
+  IL_0a4d: ldc.i4.4       
+  IL_0a4e: newarr         typeref:System.Object
+  IL_0a53: dup            
+  IL_0a54: ldc.i4.0       
+  IL_0a55: ldarg.0        
+  IL_0a56: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0a5b: stelem.ref     
+  IL_0a5c: dup            
+  IL_0a5d: ldc.i4.1       
+  IL_0a5e: ldarg.0        
+  IL_0a5f: stelem.ref     
+  IL_0a60: dup            
+  IL_0a61: ldc.i4.2       
+  IL_0a62: ldc.i4.3       
+  IL_0a63: box            typeref:WindowModes
+  IL_0a68: stelem.ref     
+  IL_0a69: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::GetInstanceWithArgs
+  IL_0a6e: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0a73: ret            
+
+---- RepairOrderWindow::TalkButton_OnMouseClick rva=2874
+  maxstack=8 locals_sig=None size=39
+  IL_0a75: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0a7a: ldc.i4         360
+  IL_0a7f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0a84: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a89: callvirt       DaggerfallWorkshop.Game.GameManager::get_TalkManager
+  IL_0a8e: ldarg.0        
+  IL_0a8f: ldfld          RepairOrderWindow::merchantNPC
+  IL_0a94: ldc.i4.1       
+  IL_0a95: ldc.i4.0       
+  IL_0a96: callvirt       DaggerfallWorkshop.Game.TalkManager::TalkToStaticNPC
+  IL_0a9b: ret            
+
+---- RepairOrderWindow::OrderButton_OnMouseClick rva=289c
+  maxstack=4 locals_sig=token(0x11000005) size=239
+  IL_0aa8: ldsfld         RepairOrderWindow::orderData
+  IL_0aad: callvirt       ItemOrderData::OrderReady
+  IL_0ab2: stloc.0        
+  IL_0ab3: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0ab8: ldc.i4         360
+  IL_0abd: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0ac2: ldloc.0        
+  IL_0ac3: brfalse.s      2764
+  IL_0ac5: ldarg.0        
+  IL_0ac6: callvirt       RepairOrderWindow::ReceiveOrderedItem
+  IL_0acb: ret            
+  IL_0acc: ldsfld         RepairOrderWindow::orderData
+  IL_0ad1: callvirt       ItemOrderData::IsCompleteOrder
+  IL_0ad6: brfalse        2954
+  IL_0adb: ldloc.0        
+  IL_0adc: brtrue         2954
+  IL_0ae1: ldsfld         RepairOrderWindow::orderData
+  IL_0ae6: callvirt       ItemOrderData::DaysLeft
+  IL_0aeb: ldc.i4.0       
+  IL_0aec: bgt.s          2832
+  IL_0aee: ldstr          "Your "
+  IL_0af3: ldsfld         RepairOrderWindow::orderData
+  IL_0af8: ldfld          ItemOrderData::orderName
+  IL_0afd: ldstr          " should be ready later today."
+  IL_0b02: call           System.String::Concat
+  IL_0b07: ldc.i4.0       
+  IL_0b08: ldnull         
+  IL_0b09: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0b0e: pop            
+  IL_0b0f: ret            
+  IL_0b10: ldsfld         RepairOrderWindow::orderData
+  IL_0b15: callvirt       ItemOrderData::DaysLeft
+  IL_0b1a: ldc.i4.1       
+  IL_0b1b: bne.un.s       2879
+  IL_0b1d: ldstr          "Your "
+  IL_0b22: ldsfld         RepairOrderWindow::orderData
+  IL_0b27: ldfld          ItemOrderData::orderName
+  IL_0b2c: ldstr          " should be ready tomorrow."
+  IL_0b31: call           System.String::Concat
+  IL_0b36: ldc.i4.0       
+  IL_0b37: ldnull         
+  IL_0b38: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0b3d: pop            
+  IL_0b3e: ret            
+  IL_0b3f: ldc.i4.5       
+  IL_0b40: newarr         typeref:System.Object
+  IL_0b45: dup            
+  IL_0b46: ldc.i4.0       
+  IL_0b47: ldstr          "Your "
+  IL_0b4c: stelem.ref     
+  IL_0b4d: dup            
+  IL_0b4e: ldc.i4.1       
+  IL_0b4f: ldsfld         RepairOrderWindow::orderData
+  IL_0b54: ldfld          ItemOrderData::orderName
+  IL_0b59: stelem.ref     
+  IL_0b5a: dup            
+  IL_0b5b: ldc.i4.2       
+  IL_0b5c: ldstr          " should be ready in "
+  IL_0b61: stelem.ref     
+  IL_0b62: dup            
+  IL_0b63: ldc.i4.3       
+  IL_0b64: ldsfld         RepairOrderWindow::orderData
+  IL_0b69: callvirt       ItemOrderData::DaysLeft
+  IL_0b6e: box            typeref:System.Int32
+  IL_0b73: stelem.ref     
+  IL_0b74: dup            
+  IL_0b75: ldc.i4.4       
+  IL_0b76: ldstr          " days."
+  IL_0b7b: stelem.ref     
+  IL_0b7c: call           System.String::Concat
+  IL_0b81: ldc.i4.0       
+  IL_0b82: ldnull         
+  IL_0b83: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0b88: pop            
+  IL_0b89: ret            
+  IL_0b8a: ldarg.0        
+  IL_0b8b: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0b90: ldarg.0        
+  IL_0b91: callvirt       RepairOrderWindow::OfferTypes
+  IL_0b96: ret            
+
+---- RepairOrderWindow::SellButton_OnMouseClick rva=2998
+  maxstack=6 locals_sig=None size=68
+  IL_0ba4: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0ba9: ldc.i4         360
+  IL_0bae: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0bb3: ldarg.0        
+  IL_0bb4: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0bb9: ldarg.0        
+  IL_0bba: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0bbf: ldc.i4.s       30
+  IL_0bc1: ldc.i4.4       
+  IL_0bc2: newarr         typeref:System.Object
+  IL_0bc7: dup            
+  IL_0bc8: ldc.i4.0       
+  IL_0bc9: ldarg.0        
+  IL_0bca: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0bcf: stelem.ref     
+  IL_0bd0: dup            
+  IL_0bd1: ldc.i4.1       
+  IL_0bd2: ldarg.0        
+  IL_0bd3: stelem.ref     
+  IL_0bd4: dup            
+  IL_0bd5: ldc.i4.2       
+  IL_0bd6: ldc.i4.1       
+  IL_0bd7: box            typeref:WindowModes
+  IL_0bdc: stelem.ref     
+  IL_0bdd: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::GetInstanceWithArgs
+  IL_0be2: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0be7: ret            
+
+---- RepairOrderWindow::ExitButton_OnMouseClick rva=29e8
+  maxstack=8 locals_sig=None size=22
+  IL_0be9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0bee: ldc.i4         360
+  IL_0bf3: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0bf8: ldarg.0        
+  IL_0bf9: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0bfe: ret            
+
+---- RepairOrderWindow::OfferTypes rva=2a00
+  maxstack=4 locals_sig=token(0x11000006) size=407
+  IL_0c0c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0c11: ldc.i4         360
+  IL_0c16: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0c1b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0c20: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_0c25: ldsfld         OrderService::buildingType
+  IL_0c2a: ldc.i4.s       13
+  IL_0c2c: bne.un         3285
+  IL_0c31: ldarg.0        
+  IL_0c32: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0c37: ldarg.0        
+  IL_0c38: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0c3d: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_0c42: ldnull         
+  IL_0c43: ldc.i4.0       
+  IL_0c44: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_0c49: stloc.0        
+  IL_0c4a: ldloc.0        
+  IL_0c4b: ldarg.0        
+  IL_0c4c: dup            
+  IL_0c4d: ldvirtftn      RepairOrderWindow::OfferWeaponType_OnWpnSkillPicked
+  IL_0c53: newobj         OnItemPickedEventHandler::.ctor
+  IL_0c58: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_0c5d: ldloc.0        
+  IL_0c5e: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0c63: ldstr          "Short Blades"
+  IL_0c68: ldc.i4.m1      
+  IL_0c69: ldnull         
+  IL_0c6a: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0c6f: ldloc.0        
+  IL_0c70: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0c75: ldstr          "Long Blades"
+  IL_0c7a: ldc.i4.m1      
+  IL_0c7b: ldnull         
+  IL_0c7c: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0c81: ldloc.0        
+  IL_0c82: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0c87: ldstr          "Axes"
+  IL_0c8c: ldc.i4.m1      
+  IL_0c8d: ldnull         
+  IL_0c8e: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0c93: ldloc.0        
+  IL_0c94: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0c99: ldstr          "Blunt Weapons"
+  IL_0c9e: ldc.i4.m1      
+  IL_0c9f: ldnull         
+  IL_0ca0: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0ca5: ldloc.0        
+  IL_0ca6: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0cab: ldstr          "Missile Weapons"
+  IL_0cb0: ldc.i4.m1      
+  IL_0cb1: ldnull         
+  IL_0cb2: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0cb7: ldloc.0        
+  IL_0cb8: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0cbd: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_0cc2: ldc.i4.0       
+  IL_0cc3: ble            3490
+  IL_0cc8: ldarg.0        
+  IL_0cc9: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0cce: ldloc.0        
+  IL_0ccf: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0cd4: ret            
+  IL_0cd5: ldsfld         OrderService::buildingType
+  IL_0cda: ldc.i4.2       
+  IL_0cdb: bne.un         3490
+  IL_0ce0: ldarg.0        
+  IL_0ce1: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0ce6: ldarg.0        
+  IL_0ce7: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0cec: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_0cf1: ldnull         
+  IL_0cf2: ldc.i4.0       
+  IL_0cf3: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_0cf8: stloc.2        
+  IL_0cf9: ldloc.2        
+  IL_0cfa: ldarg.0        
+  IL_0cfb: dup            
+  IL_0cfc: ldvirtftn      RepairOrderWindow::OfferArmrTier_OnArmrTypePicked
+  IL_0d02: newobj         OnItemPickedEventHandler::.ctor
+  IL_0d07: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_0d0c: ldtoken        typeref:DaggerfallWorkshop.Game.Items.Armor
+  IL_0d11: call           System.Type::GetTypeFromHandle
+  IL_0d16: call           System.Enum::GetValues
+  IL_0d1b: call           methodspec:System.Linq.Enumerable::Cast
+  IL_0d20: call           methodspec:System.Linq.Enumerable::ToList
+  IL_0d25: callvirt       ::GetEnumerator
+  IL_0d2a: stloc.3        
+  IL_0d2b: br.s           3425
+  IL_0d2d: ldloca.s       local(0x0003)
+  IL_0d2f: call           ::get_Current
+  IL_0d34: stloc.s        local(0x0004)
+  IL_0d36: ldloca.s       local(0x0004)
+  IL_0d38: constrained.   typeref:DaggerfallWorkshop.Game.Items.Armor
+  IL_0d3e: callvirt       System.Object::ToString
+  IL_0d43: ldstr          "_"
+  IL_0d48: ldstr          " "
+  IL_0d4d: callvirt       System.String::Replace
+  IL_0d52: stloc.1        
+  IL_0d53: ldloc.2        
+  IL_0d54: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0d59: ldloc.1        
+  IL_0d5a: ldc.i4.m1      
+  IL_0d5b: ldnull         
+  IL_0d5c: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0d61: ldloca.s       local(0x0003)
+  IL_0d63: call           ::MoveNext
+  IL_0d68: brtrue.s       3373
+  IL_0d6a: leave.s        3450
+  IL_0d6c: ldloca.s       local(0x0003)
+  IL_0d6e: constrained.   typespec:1b000003
+  IL_0d74: callvirt       System.IDisposable::Dispose
+  IL_0d79: endfinally     
+  IL_0d7a: ldloc.2        
+  IL_0d7b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0d80: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_0d85: ldc.i4.0       
+  IL_0d86: ble.s          3477
+  IL_0d88: ldarg.0        
+  IL_0d89: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0d8e: ldloc.2        
+  IL_0d8f: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0d94: ret            
+  IL_0d95: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_0d9a: ldc.i4.0       
+  IL_0d9b: ldnull         
+  IL_0d9c: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0da1: pop            
+  IL_0da2: ret            
+
+---- RepairOrderWindow::OfferWeaponType_OnWpnSkillPicked rva=2bb4
+  maxstack=4 locals_sig=token(0x11000007) size=337
+  IL_0dc0: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0dc5: ldc.i4         360
+  IL_0dca: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0dcf: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0dd4: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_0dd9: ldarg.0        
+  IL_0dda: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0ddf: ldarg.0        
+  IL_0de0: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0de5: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_0dea: ldnull         
+  IL_0deb: ldc.i4.0       
+  IL_0dec: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_0df1: stloc.1        
+  IL_0df2: ldloc.1        
+  IL_0df3: ldarg.0        
+  IL_0df4: dup            
+  IL_0df5: ldvirtftn      RepairOrderWindow::OfferMat_OnTypePicked
+  IL_0dfb: newobj         OnItemPickedEventHandler::.ctor
+  IL_0e00: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_0e05: ldtoken        typeref:DaggerfallWorkshop.Game.Items.Weapons
+  IL_0e0a: call           System.Type::GetTypeFromHandle
+  IL_0e0f: call           System.Enum::GetValues
+  IL_0e14: call           methodspec:System.Linq.Enumerable::Cast
+  IL_0e19: call           methodspec:System.Linq.Enumerable::ToList
+  IL_0e1e: callvirt       ::GetEnumerator
+  IL_0e23: stloc.2        
+  IL_0e24: br.s           3687
+  IL_0e26: ldloca.s       local(0x0002)
+  IL_0e28: call           ::get_Current
+  IL_0e2d: stloc.3        
+  IL_0e2e: ldloc.3        
+  IL_0e2f: call           RepairOrderWindow::GetSkillFromWeapon
+  IL_0e34: ldarg.2        
+  IL_0e35: call           System.String::op_Equality
+  IL_0e3a: brfalse.s      3687
+  IL_0e3c: ldloca.s       local(0x0003)
+  IL_0e3e: constrained.   typeref:DaggerfallWorkshop.Game.Items.Weapons
+  IL_0e44: callvirt       System.Object::ToString
+  IL_0e49: ldstr          "_"
+  IL_0e4e: ldstr          " "
+  IL_0e53: callvirt       System.String::Replace
+  IL_0e58: stloc.0        
+  IL_0e59: ldloc.1        
+  IL_0e5a: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0e5f: ldloc.0        
+  IL_0e60: ldc.i4.m1      
+  IL_0e61: ldnull         
+  IL_0e62: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0e67: ldloca.s       local(0x0002)
+  IL_0e69: call           ::MoveNext
+  IL_0e6e: brtrue.s       3622
+  IL_0e70: leave.s        3712
+  IL_0e72: ldloca.s       local(0x0002)
+  IL_0e74: constrained.   typespec:1b000005
+  IL_0e7a: callvirt       System.IDisposable::Dispose
+  IL_0e7f: endfinally     
+  IL_0e80: ldsfld         OrderService::RpriWpns
+  IL_0e85: brfalse.s      3816
+  IL_0e87: ldarg.2        
+  IL_0e88: ldstr          "Axes"
+  IL_0e8d: call           System.String::op_Equality
+  IL_0e92: brfalse.s      3752
+  IL_0e94: ldloc.1        
+  IL_0e95: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0e9a: ldstr          "Archers Axe"
+  IL_0e9f: ldc.i4.m1      
+  IL_0ea0: ldnull         
+  IL_0ea1: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0ea6: br.s           3816
+  IL_0ea8: ldarg.2        
+  IL_0ea9: ldstr          "Blunt Weapons"
+  IL_0eae: call           System.String::op_Equality
+  IL_0eb3: brfalse.s      3785
+  IL_0eb5: ldloc.1        
+  IL_0eb6: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0ebb: ldstr          "Light Flail"
+  IL_0ec0: ldc.i4.m1      
+  IL_0ec1: ldnull         
+  IL_0ec2: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0ec7: br.s           3816
+  IL_0ec9: ldarg.2        
+  IL_0eca: ldstr          "Missile Weapons"
+  IL_0ecf: call           System.String::op_Equality
+  IL_0ed4: brfalse.s      3816
+  IL_0ed6: ldloc.1        
+  IL_0ed7: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0edc: ldstr          "Crossbow"
+  IL_0ee1: ldc.i4.m1      
+  IL_0ee2: ldnull         
+  IL_0ee3: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0ee8: ldloc.1        
+  IL_0ee9: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0eee: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_0ef3: ldc.i4.0       
+  IL_0ef4: ble.s          3843
+  IL_0ef6: ldarg.0        
+  IL_0ef7: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0efc: ldloc.1        
+  IL_0efd: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0f02: ret            
+  IL_0f03: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_0f08: ldc.i4.0       
+  IL_0f09: ldnull         
+  IL_0f0a: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0f0f: pop            
+  IL_0f10: ret            
+
+---- RepairOrderWindow::OfferArmrTier_OnArmrTypePicked rva=2d24
+  maxstack=4 locals_sig=token(0x11000008) size=206
+  IL_0f30: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0f35: ldc.i4         360
+  IL_0f3a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0f3f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0f44: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_0f49: ldsfld         RepairOrderWindow::orderData
+  IL_0f4e: ldarg.2        
+  IL_0f4f: call           RepairOrderWindow::GetArmrTemplate
+  IL_0f54: callvirt       ItemOrderData::SetTemplate
+  IL_0f59: ldarg.0        
+  IL_0f5a: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0f5f: ldarg.0        
+  IL_0f60: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0f65: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_0f6a: ldnull         
+  IL_0f6b: ldc.i4.0       
+  IL_0f6c: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_0f71: stloc.0        
+  IL_0f72: ldloc.0        
+  IL_0f73: ldarg.0        
+  IL_0f74: dup            
+  IL_0f75: ldvirtftn      RepairOrderWindow::OfferMat_OnTypePicked
+  IL_0f7b: newobj         OnItemPickedEventHandler::.ctor
+  IL_0f80: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_0f85: ldloc.0        
+  IL_0f86: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0f8b: ldstr          "Leather"
+  IL_0f90: ldc.i4.m1      
+  IL_0f91: ldnull         
+  IL_0f92: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0f97: ldloc.0        
+  IL_0f98: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0f9d: ldstr          "Chain"
+  IL_0fa2: ldc.i4.m1      
+  IL_0fa3: ldnull         
+  IL_0fa4: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0fa9: ldloc.0        
+  IL_0faa: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0faf: ldstr          "Plate"
+  IL_0fb4: ldc.i4.m1      
+  IL_0fb5: ldnull         
+  IL_0fb6: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_0fbb: ldarg.2        
+  IL_0fbc: call           RepairOrderWindow::GetArmrTemplate
+  IL_0fc1: call           RepairOrderWindow::ShieldCheck
+  IL_0fc6: brfalse.s      4053
+  IL_0fc8: ldarg.0        
+  IL_0fc9: ldc.i4.3       
+  IL_0fca: ldstr          "Plate"
+  IL_0fcf: callvirt       RepairOrderWindow::OfferMat_OnTypePicked
+  IL_0fd4: ret            
+  IL_0fd5: ldloc.0        
+  IL_0fd6: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0fdb: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_0fe0: ldc.i4.0       
+  IL_0fe1: ble.s          4080
+  IL_0fe3: ldarg.0        
+  IL_0fe4: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_0fe9: ldloc.0        
+  IL_0fea: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0fef: ret            
+  IL_0ff0: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_0ff5: ldc.i4.0       
+  IL_0ff6: ldnull         
+  IL_0ff7: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0ffc: pop            
+  IL_0ffd: ret            
+
+---- RepairOrderWindow::OfferMat_OnTypePicked rva=2e00
+  maxstack=4 locals_sig=token(0x11000009) size=994
+  IL_100c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1011: ldc.i4         360
+  IL_1016: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_101b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1020: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_1025: ldarg.0        
+  IL_1026: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_102b: ldarg.0        
+  IL_102c: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_1031: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_1036: ldnull         
+  IL_1037: ldc.i4.0       
+  IL_1038: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_103d: stloc.0        
+  IL_103e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1043: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_1048: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_104d: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_1052: ldfld          BuildingData::Quality
+  IL_1057: stloc.1        
+  IL_1058: ldstr          "[Order Service] buildingQuality = "
+  IL_105d: ldloca.s       local(0x0001)
+  IL_105f: call           System.Int32::ToString
+  IL_1064: call           System.String::Concat
+  IL_1069: call           UnityEngine.Debug::Log
+  IL_106e: ldc.i4.1       
+  IL_106f: stloc.2        
+  IL_1070: ldloc.1        
+  IL_1071: ldc.i4.3       
+  IL_1072: bgt.s          4216
+  IL_1074: ldc.i4.2       
+  IL_1075: stloc.2        
+  IL_1076: br.s           4244
+  IL_1078: ldloc.1        
+  IL_1079: ldc.i4.7       
+  IL_107a: bgt.s          4224
+  IL_107c: ldc.i4.4       
+  IL_107d: stloc.2        
+  IL_107e: br.s           4244
+  IL_1080: ldloc.1        
+  IL_1081: ldc.i4.s       13
+  IL_1083: bgt.s          4233
+  IL_1085: ldc.i4.6       
+  IL_1086: stloc.2        
+  IL_1087: br.s           4244
+  IL_1089: ldloc.1        
+  IL_108a: ldc.i4.s       17
+  IL_108c: bgt.s          4242
+  IL_108e: ldc.i4.7       
+  IL_108f: stloc.2        
+  IL_1090: br.s           4244
+  IL_1092: ldc.i4.8       
+  IL_1093: stloc.2        
+  IL_1094: ldstr          "[Order Service] maxMaterial = "
+  IL_1099: ldloca.s       local(0x0002)
+  IL_109b: call           System.Int32::ToString
+  IL_10a0: call           System.String::Concat
+  IL_10a5: call           UnityEngine.Debug::Log
+  IL_10aa: ldsfld         OrderService::buildingType
+  IL_10af: ldc.i4.s       13
+  IL_10b1: bne.un         4455
+  IL_10b6: ldsfld         RepairOrderWindow::orderData
+  IL_10bb: ldarg.2        
+  IL_10bc: call           RepairOrderWindow::GetWpnTemplate
+  IL_10c1: callvirt       ItemOrderData::SetTemplate
+  IL_10c6: ldtoken        typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_10cb: call           System.Type::GetTypeFromHandle
+  IL_10d0: call           System.Enum::GetValues
+  IL_10d5: call           methodspec:System.Linq.Enumerable::Cast
+  IL_10da: call           methodspec:System.Linq.Enumerable::ToList
+  IL_10df: ldloc.0        
+  IL_10e0: ldarg.0        
+  IL_10e1: dup            
+  IL_10e2: ldvirtftn      RepairOrderWindow::WpnOrder_OnMatPicked
+  IL_10e8: newobj         OnItemPickedEventHandler::.ctor
+  IL_10ed: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_10f2: callvirt       ::GetEnumerator
+  IL_10f7: stloc.3        
+  IL_10f8: br.s           4389
+  IL_10fa: ldloca.s       local(0x0003)
+  IL_10fc: call           ::get_Current
+  IL_1101: stloc.s        local(0x0004)
+  IL_1103: ldloc.2        
+  IL_1104: ldc.i4.1       
+  IL_1105: blt.s          4389
+  IL_1107: ldloc.0        
+  IL_1108: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_110d: ldloca.s       local(0x0004)
+  IL_110f: constrained.   typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_1115: callvirt       System.Object::ToString
+  IL_111a: ldc.i4.m1      
+  IL_111b: ldnull         
+  IL_111c: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_1121: ldloc.2        
+  IL_1122: ldc.i4.1       
+  IL_1123: sub            
+  IL_1124: stloc.2        
+  IL_1125: ldloca.s       local(0x0003)
+  IL_1127: call           ::MoveNext
+  IL_112c: brtrue.s       4346
+  IL_112e: leave.s        4414
+  IL_1130: ldloca.s       local(0x0003)
+  IL_1132: constrained.   typespec:1b000007
+  IL_1138: callvirt       System.IDisposable::Dispose
+  IL_113d: endfinally     
+  IL_113e: ldloc.0        
+  IL_113f: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_1144: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_1149: ldc.i4.0       
+  IL_114a: ble.s          4441
+  IL_114c: ldarg.0        
+  IL_114d: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_1152: ldloc.0        
+  IL_1153: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_1158: ret            
+  IL_1159: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_115e: ldc.i4.0       
+  IL_115f: ldnull         
+  IL_1160: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1165: pop            
+  IL_1166: ret            
+  IL_1167: ldsfld         OrderService::buildingType
+  IL_116c: ldc.i4.2       
+  IL_116d: bne.un         5101
+  IL_1172: ldsfld         RepairOrderWindow::orderData
+  IL_1177: ldarg.1        
+  IL_1178: ldc.i4.2       
+  IL_1179: beq.s          4478
+  IL_117b: ldc.i4.0       
+  IL_117c: br.s           4479
+  IL_117e: ldc.i4.1       
+  IL_117f: ldarg.1        
+  IL_1180: ldc.i4.1       
+  IL_1181: beq.s          4486
+  IL_1183: ldc.i4.0       
+  IL_1184: br.s           4487
+  IL_1186: ldc.i4.1       
+  IL_1187: ldarg.1        
+  IL_1188: brfalse.s      4493
+  IL_118a: ldc.i4.0       
+  IL_118b: br.s           4494
+  IL_118d: ldc.i4.1       
+  IL_118e: callvirt       ItemOrderData::SetArmorBools
+  IL_1193: ldloc.2        
+  IL_1194: ldc.i4.3       
+  IL_1195: add            
+  IL_1196: stloc.2        
+  IL_1197: ldtoken        typeref:DaggerfallWorkshop.Game.Items.ArmorMaterialTypes
+  IL_119c: call           System.Type::GetTypeFromHandle
+  IL_11a1: call           System.Enum::GetValues
+  IL_11a6: call           methodspec:System.Linq.Enumerable::Cast
+  IL_11ab: call           methodspec:System.Linq.Enumerable::ToList
+  IL_11b0: stloc.s        local(0x0005)
+  IL_11b2: ldarg.1        
+  IL_11b3: brtrue         4746
+  IL_11b8: ldsfld         OrderService::RpriArmrs
+  IL_11bd: brfalse        4733
+  IL_11c2: ldstr          "[Order Service] listing leather materials"
+  IL_11c7: call           UnityEngine.Debug::Log
+  IL_11cc: ldloc.0        
+  IL_11cd: ldarg.0        
+  IL_11ce: dup            
+  IL_11cf: ldvirtftn      RepairOrderWindow::ArmrOrder_OnMatPicked
+  IL_11d5: newobj         OnItemPickedEventHandler::.ctor
+  IL_11da: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_11df: ldloc.s        local(0x0005)
+  IL_11e1: callvirt       ::GetEnumerator
+  IL_11e6: stloc.s        local(0x0006)
+  IL_11e8: br.s           4667
+  IL_11ea: ldloca.s       local(0x0006)
+  IL_11ec: call           ::get_Current
+  IL_11f1: stloc.s        local(0x0007)
+  IL_11f3: ldloc.2        
+  IL_11f4: ldc.i4.1       
+  IL_11f5: blt.s          4667
+  IL_11f7: ldloc.s        local(0x0007)
+  IL_11f9: ldc.i4         256
+  IL_11fe: bne.un.s       4628
+  IL_1200: ldloc.0        
+  IL_1201: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_1206: ldstr          "Fur"
+  IL_120b: ldc.i4.m1      
+  IL_120c: ldnull         
+  IL_120d: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_1212: br.s           4663
+  IL_1214: ldloc.s        local(0x0007)
+  IL_1216: ldc.i4         259
+  IL_121b: beq.s          4663
+  IL_121d: ldloc.0        
+  IL_121e: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_1223: ldloca.s       local(0x0007)
+  IL_1225: constrained.   typeref:DaggerfallWorkshop.Game.Items.ArmorMaterialTypes
+  IL_122b: callvirt       System.Object::ToString
+  IL_1230: ldc.i4.m1      
+  IL_1231: ldnull         
+  IL_1232: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_1237: ldloc.2        
+  IL_1238: ldc.i4.1       
+  IL_1239: sub            
+  IL_123a: stloc.2        
+  IL_123b: ldloca.s       local(0x0006)
+  IL_123d: call           ::MoveNext
+  IL_1242: brtrue.s       4586
+  IL_1244: leave.s        4692
+  IL_1246: ldloca.s       local(0x0006)
+  IL_1248: constrained.   typespec:1b000009
+  IL_124e: callvirt       System.IDisposable::Dispose
+  IL_1253: endfinally     
+  IL_1254: ldloc.0        
+  IL_1255: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_125a: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_125f: ldc.i4.0       
+  IL_1260: ble.s          4719
+  IL_1262: ldarg.0        
+  IL_1263: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_1268: ldloc.0        
+  IL_1269: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_126e: ret            
+  IL_126f: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_1274: ldc.i4.0       
+  IL_1275: ldnull         
+  IL_1276: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_127b: pop            
+  IL_127c: ret            
+  IL_127d: ldarg.0        
+  IL_127e: ldc.i4.0       
+  IL_127f: ldstr          "Leather"
+  IL_1284: callvirt       RepairOrderWindow::ArmrOrder_OnMatPicked
+  IL_1289: ret            
+  IL_128a: ldarg.1        
+  IL_128b: ldc.i4.1       
+  IL_128c: bne.un         4954
+  IL_1291: ldsfld         OrderService::RpriArmrs
+  IL_1296: brfalse        4941
+  IL_129b: ldsfld         RepairOrderWindow::orderingHelmet
+  IL_12a0: brtrue         4941
+  IL_12a5: ldsfld         RepairOrderWindow::orderingShield
+  IL_12aa: brtrue         4941
+  IL_12af: ldstr          "[Order Service] listing chain materials"
+  IL_12b4: call           UnityEngine.Debug::Log
+  IL_12b9: ldloc.0        
+  IL_12ba: ldarg.0        
+  IL_12bb: dup            
+  IL_12bc: ldvirtftn      RepairOrderWindow::ArmrOrder_OnMatPicked
+  IL_12c2: newobj         OnItemPickedEventHandler::.ctor
+  IL_12c7: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_12cc: ldloc.s        local(0x0005)
+  IL_12ce: callvirt       ::GetEnumerator
+  IL_12d3: stloc.s        local(0x0006)
+  IL_12d5: br.s           4875
+  IL_12d7: ldloca.s       local(0x0006)
+  IL_12d9: call           ::get_Current
+  IL_12de: stloc.s        local(0x0008)
+  IL_12e0: ldloc.2        
+  IL_12e1: ldc.i4.1       
+  IL_12e2: blt.s          4875
+  IL_12e4: ldloc.s        local(0x0008)
+  IL_12e6: ldc.i4         512
+  IL_12eb: blt.s          4871
+  IL_12ed: ldloc.0        
+  IL_12ee: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_12f3: ldloca.s       local(0x0008)
+  IL_12f5: constrained.   typeref:DaggerfallWorkshop.Game.Items.ArmorMaterialTypes
+  IL_12fb: callvirt       System.Object::ToString
+  IL_1300: ldc.i4.m1      
+  IL_1301: ldnull         
+  IL_1302: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_1307: ldloc.2        
+  IL_1308: ldc.i4.1       
+  IL_1309: sub            
+  IL_130a: stloc.2        
+  IL_130b: ldloca.s       local(0x0006)
+  IL_130d: call           ::MoveNext
+  IL_1312: brtrue.s       4823
+  IL_1314: leave.s        4900
+  IL_1316: ldloca.s       local(0x0006)
+  IL_1318: constrained.   typespec:1b000009
+  IL_131e: callvirt       System.IDisposable::Dispose
+  IL_1323: endfinally     
+  IL_1324: ldloc.0        
+  IL_1325: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_132a: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_132f: ldc.i4.0       
+  IL_1330: ble.s          4927
+  IL_1332: ldarg.0        
+  IL_1333: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_1338: ldloc.0        
+  IL_1339: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_133e: ret            
+  IL_133f: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_1344: ldc.i4.0       
+  IL_1345: ldnull         
+  IL_1346: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_134b: pop            
+  IL_134c: ret            
+  IL_134d: ldarg.0        
+  IL_134e: ldc.i4.0       
+  IL_134f: ldstr          "Chain"
+  IL_1354: callvirt       RepairOrderWindow::ArmrOrder_OnMatPicked
+  IL_1359: ret            
+  IL_135a: ldloc.0        
+  IL_135b: ldarg.0        
+  IL_135c: dup            
+  IL_135d: ldvirtftn      RepairOrderWindow::ArmrOrder_OnMatPicked
+  IL_1363: newobj         OnItemPickedEventHandler::.ctor
+  IL_1368: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_136d: ldloc.s        local(0x0005)
+  IL_136f: callvirt       ::GetEnumerator
+  IL_1374: stloc.s        local(0x0006)
+  IL_1376: br.s           5036
+  IL_1378: ldloca.s       local(0x0006)
+  IL_137a: call           ::get_Current
+  IL_137f: stloc.s        local(0x0009)
+  IL_1381: ldloc.2        
+  IL_1382: ldc.i4.1       
+  IL_1383: blt.s          5036
+  IL_1385: ldloc.s        local(0x0009)
+  IL_1387: ldc.i4         512
+  IL_138c: blt.s          5032
+  IL_138e: ldloc.0        
+  IL_138f: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_1394: ldloca.s       local(0x0009)
+  IL_1396: constrained.   typeref:DaggerfallWorkshop.Game.Items.ArmorMaterialTypes
+  IL_139c: callvirt       System.Object::ToString
+  IL_13a1: ldc.i4.m1      
+  IL_13a2: ldnull         
+  IL_13a3: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_13a8: ldloc.2        
+  IL_13a9: ldc.i4.1       
+  IL_13aa: sub            
+  IL_13ab: stloc.2        
+  IL_13ac: ldloca.s       local(0x0006)
+  IL_13ae: call           ::MoveNext
+  IL_13b3: brtrue.s       4984
+  IL_13b5: leave.s        5061
+  IL_13b7: ldloca.s       local(0x0006)
+  IL_13b9: constrained.   typespec:1b000009
+  IL_13bf: callvirt       System.IDisposable::Dispose
+  IL_13c4: endfinally     
+  IL_13c5: ldloc.0        
+  IL_13c6: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_13cb: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_13d0: ldc.i4.0       
+  IL_13d1: ble.s          5088
+  IL_13d3: ldarg.0        
+  IL_13d4: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_13d9: ldloc.0        
+  IL_13da: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_13df: ret            
+  IL_13e0: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_13e5: ldc.i4.0       
+  IL_13e6: ldnull         
+  IL_13e7: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_13ec: pop            
+  IL_13ed: ret            
+
+---- RepairOrderWindow::WpnOrder_OnMatPicked rva=3224
+  maxstack=2 locals_sig=token(0x1100000A) size=86
+  IL_1430: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1435: ldc.i4         360
+  IL_143a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_143f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1444: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_1449: ldsfld         RepairOrderWindow::orderData
+  IL_144e: ldarg.2        
+  IL_144f: call           RepairOrderWindow::GetWpnMaterial
+  IL_1454: callvirt       ItemOrderData::SetWeaponMat
+  IL_1459: ldsfld         RepairOrderWindow::orderData
+  IL_145e: ldfld          ItemOrderData::pickedItemTemplate
+  IL_1463: ldsfld         RepairOrderWindow::orderData
+  IL_1468: ldfld          ItemOrderData::pickedWpnMat
+  IL_146d: call           RepairOrderWindow::GetDaysWpn
+  IL_1472: stloc.0        
+  IL_1473: ldsfld         RepairOrderWindow::orderData
+  IL_1478: ldloc.0        
+  IL_1479: callvirt       ItemOrderData::OrderNewItem
+  IL_147e: ldarg.0        
+  IL_147f: ldloc.0        
+  IL_1480: callvirt       RepairOrderWindow::OfferOrderPopupBox
+  IL_1485: ret            
+
+---- RepairOrderWindow::ArmrOrder_OnMatPicked rva=3288
+  maxstack=2 locals_sig=token(0x1100000A) size=86
+  IL_1494: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1499: ldc.i4         360
+  IL_149e: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_14a3: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_14a8: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_14ad: ldsfld         RepairOrderWindow::orderData
+  IL_14b2: ldarg.2        
+  IL_14b3: call           RepairOrderWindow::GetArmrMaterial
+  IL_14b8: callvirt       ItemOrderData::SetArmorMat
+  IL_14bd: ldsfld         RepairOrderWindow::orderData
+  IL_14c2: ldfld          ItemOrderData::pickedItemTemplate
+  IL_14c7: ldsfld         RepairOrderWindow::orderData
+  IL_14cc: ldfld          ItemOrderData::pickedArmrMat
+  IL_14d1: call           RepairOrderWindow::GetDaysArmr
+  IL_14d6: stloc.0        
+  IL_14d7: ldsfld         RepairOrderWindow::orderData
+  IL_14dc: ldloc.0        
+  IL_14dd: callvirt       ItemOrderData::OrderNewItem
+  IL_14e2: ldarg.0        
+  IL_14e3: ldloc.0        
+  IL_14e4: callvirt       RepairOrderWindow::OfferOrderPopupBox
+  IL_14e9: ret            
+
+---- RepairOrderWindow::OfferOrderPopupBox rva=32ec
+  maxstack=6 locals_sig=token(0x1100000B) size=264
+  IL_14f8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_14fd: ldc.i4         360
+  IL_1502: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_1507: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_150c: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_1511: ldsfld         RepairOrderWindow::orderData
+  IL_1516: ldfld          ItemOrderData::value
+  IL_151b: conv.r4        
+  IL_151c: ldc.r4         1.600000023841858
+  IL_1521: mul            
+  IL_1522: conv.i4        
+  IL_1523: stloc.0        
+  IL_1524: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1529: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_152e: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_1533: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_1538: ldfld          BuildingData::Quality
+  IL_153d: stloc.1        
+  IL_153e: ldarg.0        
+  IL_153f: ldloc.0        
+  IL_1540: ldloc.1        
+  IL_1541: ldc.i4.0       
+  IL_1542: call           DaggerfallWorkshop.Game.Formulas.FormulaHelper::CalculateTradePrice
+  IL_1547: stfld          RepairOrderWindow::orderCost
+  IL_154c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1551: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1556: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_155b: ldc.i4.0       
+  IL_155c: ldc.i4.m1      
+  IL_155d: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_1562: stloc.2        
+  IL_1563: ldc.i4.5       
+  IL_1564: newarr         typeref:System.String
+  IL_1569: dup            
+  IL_156a: ldc.i4.0       
+  IL_156b: ldstr          "You want me to make you a "
+  IL_1570: ldsfld         RepairOrderWindow::orderData
+  IL_1575: ldfld          ItemOrderData::orderName
+  IL_157a: ldstr          " eh?"
+  IL_157f: call           System.String::Concat
+  IL_1584: stelem.ref     
+  IL_1585: dup            
+  IL_1586: ldc.i4.1       
+  IL_1587: ldstr          "That will take me about "
+  IL_158c: ldarga.s       argument(0x0001)
+  IL_158e: call           System.Int32::ToString
+  IL_1593: ldstr          " days to complete"
+  IL_1598: call           System.String::Concat
+  IL_159d: stelem.ref     
+  IL_159e: dup            
+  IL_159f: ldc.i4.2       
+  IL_15a0: ldstr          "and cost you "
+  IL_15a5: ldarg.0        
+  IL_15a6: ldflda         RepairOrderWindow::orderCost
+  IL_15ab: call           System.Int32::ToString
+  IL_15b0: ldstr          " gold. Payment in advance of course."
+  IL_15b5: call           System.String::Concat
+  IL_15ba: stelem.ref     
+  IL_15bb: dup            
+  IL_15bc: ldc.i4.3       
+  IL_15bd: ldstr          ""
+  IL_15c2: stelem.ref     
+  IL_15c3: dup            
+  IL_15c4: ldc.i4.4       
+  IL_15c5: ldstr          "Sound good?"
+  IL_15ca: stelem.ref     
+  IL_15cb: stloc.3        
+  IL_15cc: ldloc.2        
+  IL_15cd: ldloc.3        
+  IL_15ce: ldnull         
+  IL_15cf: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_15d4: ldloc.2        
+  IL_15d5: ldarg.0        
+  IL_15d6: dup            
+  IL_15d7: ldvirtftn      RepairOrderWindow::StartOrder_OnButtonClick
+  IL_15dd: newobj         OnButtonClickHandler::.ctor
+  IL_15e2: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_15e7: ldloc.2        
+  IL_15e8: ldc.i4.3       
+  IL_15e9: ldc.i4.0       
+  IL_15ea: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_15ef: pop            
+  IL_15f0: ldloc.2        
+  IL_15f1: ldc.i4.4       
+  IL_15f2: ldc.i4.0       
+  IL_15f3: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_15f8: pop            
+  IL_15f9: ldloc.2        
+  IL_15fa: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_15ff: ret            
+
+---- RepairOrderWindow::StartOrder_OnButtonClick rva=3400
+  maxstack=3 locals_sig=token(0x1100000C) size=192
+  IL_160c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1611: ldc.i4         360
+  IL_1616: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_161b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1620: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_1625: ldarg.2        
+  IL_1626: ldc.i4.3       
+  IL_1627: bne.un         5819
+  IL_162c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1631: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1636: stloc.0        
+  IL_1637: ldarg.1        
+  IL_1638: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_163d: ldloc.0        
+  IL_163e: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::GetGoldAmount
+  IL_1643: ldarg.0        
+  IL_1644: ldfld          RepairOrderWindow::orderCost
+  IL_1649: bge.s          5721
+  IL_164b: ldstr          "Come back when you can afford my services."
+  IL_1650: ldc.i4.0       
+  IL_1651: ldnull         
+  IL_1652: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1657: pop            
+  IL_1658: ret            
+  IL_1659: ldsfld         RepairOrderWindow::orderData
+  IL_165e: callvirt       ItemOrderData::DaysLeft
+  IL_1663: ldc.i4.1       
+  IL_1664: bgt.s          5749
+  IL_1666: ldstr          "Thank you. Come back tomorrow."
+  IL_166b: ldc.i4.0       
+  IL_166c: ldnull         
+  IL_166d: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1672: pop            
+  IL_1673: br.s           5790
+  IL_1675: ldstr          "Thank you. Come back in "
+  IL_167a: ldsfld         RepairOrderWindow::orderData
+  IL_167f: callvirt       ItemOrderData::DaysLeft
+  IL_1684: stloc.1        
+  IL_1685: ldloca.s       local(0x0001)
+  IL_1687: call           System.Int32::ToString
+  IL_168c: ldstr          " days."
+  IL_1691: call           System.String::Concat
+  IL_1696: ldc.i4.0       
+  IL_1697: ldnull         
+  IL_1698: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_169d: pop            
+  IL_169e: ldloc.0        
+  IL_169f: ldarg.0        
+  IL_16a0: ldfld          RepairOrderWindow::orderCost
+  IL_16a5: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::DeductGoldAmount
+  IL_16aa: pop            
+  IL_16ab: ldsfld         OrderService::OrderedItems
+  IL_16b0: ldsfld         RepairOrderWindow::orderData
+  IL_16b5: callvirt       ::Add
+  IL_16ba: ret            
+  IL_16bb: ldarg.1        
+  IL_16bc: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_16c1: newobj         ItemOrderData::.ctor
+  IL_16c6: stsfld         RepairOrderWindow::orderData
+  IL_16cb: ret            
+
+---- RepairOrderWindow::ReceiveOrderedItem rva=34cc
+  maxstack=5 locals_sig=token(0x1100000D) size=613
+  IL_16d8: newobj         <>c__DisplayClass38_0::.ctor
+  IL_16dd: stloc.0        
+  IL_16de: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_16e3: ldc.i4         360
+  IL_16e8: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_16ed: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_16f2: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_16f7: ldloc.0        
+  IL_16f8: ldc.i4.0       
+  IL_16f9: stfld          <>c__DisplayClass38_0::flags
+  IL_16fe: ldc.i4.s       9
+  IL_1700: ldc.i4         279
+  IL_1705: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_170a: stloc.1        
+  IL_170b: ldsfld         RepairOrderWindow::orderData
+  IL_1710: callvirt       ItemOrderData::GetVariants
+  IL_1715: pop            
+  IL_1716: ldsfld         RepairOrderWindow::orderData
+  IL_171b: callvirt       ItemOrderData::IsArmor
+  IL_1720: brtrue.s       5937
+  IL_1722: ldsfld         RepairOrderWindow::orderData
+  IL_1727: callvirt       ItemOrderData::IsWeapon
+  IL_172c: brfalse        6421
+  IL_1731: newobj         DaggerfallWorkshop.Game.Items.ItemCollection::.ctor
+  IL_1736: stloc.2        
+  IL_1737: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_173c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1741: stloc.3        
+  IL_1742: newobj         ::.ctor
+  IL_1747: stloc.s        local(0x0004)
+  IL_1749: ldsfld         RepairOrderWindow::orderData
+  IL_174e: callvirt       ItemOrderData::GetVariants
+  IL_1753: stloc.s        local(0x0005)
+  IL_1755: br             6260
+  IL_175a: ldsfld         RepairOrderWindow::orderData
+  IL_175f: callvirt       ItemOrderData::IsArmor
+  IL_1764: brfalse        6128
+  IL_1769: ldc.i4.2       
+  IL_176a: ldsfld         RepairOrderWindow::orderData
+  IL_176f: ldfld          ItemOrderData::pickedItemTemplate
+  IL_1774: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_1779: stloc.1        
+  IL_177a: ldloc.1        
+  IL_177b: ldloc.3        
+  IL_177c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_1781: ldloc.3        
+  IL_1782: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1787: ldsfld         RepairOrderWindow::orderData
+  IL_178c: ldfld          ItemOrderData::pickedArmrMat
+  IL_1791: ldc.i4.0       
+  IL_1792: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyArmorSettings
+  IL_1797: ldsfld         RepairOrderWindow::orderData
+  IL_179c: callvirt       ItemOrderData::GetVariants
+  IL_17a1: ldc.i4.2       
+  IL_17a2: blt.s          6060
+  IL_17a4: ldloc.1        
+  IL_17a5: ldloc.s        local(0x0005)
+  IL_17a7: call           DaggerfallWorkshop.Game.Items.ItemBuilder::SetVariant
+  IL_17ac: ldloc.1        
+  IL_17ad: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_17b2: ldsfld         RepairOrderWindow::orderData
+  IL_17b7: ldfld          ItemOrderData::orderName
+  IL_17bc: call           System.String::op_Equality
+  IL_17c1: brfalse        6254
+  IL_17c6: ldloc.s        local(0x0004)
+  IL_17c8: ldloc.1        
+  IL_17c9: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_17ce: callvirt       ::Contains
+  IL_17d3: brtrue         6254
+  IL_17d8: ldloc.s        local(0x0004)
+  IL_17da: ldloc.1        
+  IL_17db: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_17e0: callvirt       ::Add
+  IL_17e5: ldloc.2        
+  IL_17e6: ldloc.1        
+  IL_17e7: ldc.i4.2       
+  IL_17e8: ldc.i4.0       
+  IL_17e9: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_17ee: br.s           6254
+  IL_17f0: ldsfld         RepairOrderWindow::orderData
+  IL_17f5: callvirt       ItemOrderData::IsWeapon
+  IL_17fa: brfalse.s      6254
+  IL_17fc: ldc.i4.3       
+  IL_17fd: ldsfld         RepairOrderWindow::orderData
+  IL_1802: ldfld          ItemOrderData::pickedItemTemplate
+  IL_1807: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_180c: stloc.1        
+  IL_180d: ldloc.1        
+  IL_180e: ldsfld         RepairOrderWindow::orderData
+  IL_1813: ldfld          ItemOrderData::pickedWpnMat
+  IL_1818: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyWeaponMaterial
+  IL_181d: ldsfld         RepairOrderWindow::orderData
+  IL_1822: callvirt       ItemOrderData::GetVariants
+  IL_1827: ldc.i4.2       
+  IL_1828: blt.s          6194
+  IL_182a: ldloc.1        
+  IL_182b: ldloc.s        local(0x0005)
+  IL_182d: call           DaggerfallWorkshop.Game.Items.ItemBuilder::SetVariant
+  IL_1832: ldloc.1        
+  IL_1833: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_1838: ldsfld         RepairOrderWindow::orderData
+  IL_183d: ldfld          ItemOrderData::orderName
+  IL_1842: call           System.String::op_Equality
+  IL_1847: brfalse.s      6254
+  IL_1849: ldloc.s        local(0x0004)
+  IL_184b: ldloc.1        
+  IL_184c: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_1851: callvirt       ::Contains
+  IL_1856: brtrue.s       6254
+  IL_1858: ldloc.s        local(0x0004)
+  IL_185a: ldloc.1        
+  IL_185b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_1860: callvirt       ::Add
+  IL_1865: ldloc.2        
+  IL_1866: ldloc.1        
+  IL_1867: ldc.i4.2       
+  IL_1868: ldc.i4.0       
+  IL_1869: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_186e: ldloc.s        local(0x0005)
+  IL_1870: ldc.i4.1       
+  IL_1871: sub            
+  IL_1872: stloc.s        local(0x0005)
+  IL_1874: ldloc.s        local(0x0005)
+  IL_1876: ldc.i4.0       
+  IL_1877: bge            5978
+  IL_187c: ldloc.2        
+  IL_187d: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_1882: ldc.i4.2       
+  IL_1883: blt.s          6317
+  IL_1885: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_188a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_188f: ldloc.2        
+  IL_1890: ldloc.0        
+  IL_1891: ldftn          <>c__DisplayClass38_0::<ReceiveOrderedItem>b__0
+  IL_1897: newobj         ::.ctor
+  IL_189c: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::SetChooseOne
+  IL_18a1: ldstr          "dfuiOpenInventoryWindow"
+  IL_18a6: call           DaggerfallWorkshop.Game.DaggerfallUI::PostMessage
+  IL_18ab: br.s           6434
+  IL_18ad: ldloc.2        
+  IL_18ae: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_18b3: ldc.i4.1       
+  IL_18b4: bne.un.s       6406
+  IL_18b6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_18bb: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_18c0: call           DaggerfallWorkshop.DaggerfallUnity::get_NextUID
+  IL_18c5: ldc.i4         216
+  IL_18ca: ldc.i4.m1      
+  IL_18cb: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateDroppedLootContainer
+  IL_18d0: stloc.s        local(0x0006)
+  IL_18d2: ldloc.s        local(0x0006)
+  IL_18d4: ldc.i4.7       
+  IL_18d5: stfld          DaggerfallWorkshop.DaggerfallLoot::ContainerImage
+  IL_18da: ldloc.s        local(0x0006)
+  IL_18dc: callvirt       DaggerfallWorkshop.DaggerfallLoot::get_Items
+  IL_18e1: ldloc.1        
+  IL_18e2: ldc.i4.2       
+  IL_18e3: ldc.i4.0       
+  IL_18e4: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_18e9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_18ee: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_18f3: ldloc.s        local(0x0006)
+  IL_18f5: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::set_LootTarget
+  IL_18fa: ldstr          "dfuiOpenInventoryWindow"
+  IL_18ff: call           DaggerfallWorkshop.Game.DaggerfallUI::PostMessage
+  IL_1904: br.s           6434
+  IL_1906: ldstr          "Hm, I can not seem to find your order."
+  IL_190b: ldc.i4.0       
+  IL_190c: ldnull         
+  IL_190d: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1912: pop            
+  IL_1913: br.s           6434
+  IL_1915: ldstr          "What are you talking about?."
+  IL_191a: ldc.i4.0       
+  IL_191b: ldnull         
+  IL_191c: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1921: pop            
+  IL_1922: ldsfld         OrderService::OrderedItems
+  IL_1927: ldsfld         RepairOrderWindow::orderData
+  IL_192c: callvirt       ::Remove
+  IL_1931: pop            
+  IL_1932: newobj         ItemOrderData::.ctor
+  IL_1937: stsfld         RepairOrderWindow::orderData
+  IL_193c: ret            
+
+---- RepairOrderWindow::GetSkillFromWeapon rva=3740
+  maxstack=2 locals_sig=None size=119
+  IL_194c: ldarg.0        
+  IL_194d: ldc.i4.s       113
+  IL_194f: sub            
+  IL_1950: switch         [6571, 6571, 6577, 6571, 6571, 6565, 6565, 6565, 6565, 6565, 6565, 6577, 6577, 6577, 6559, 6559, 6583, 6583]
+  IL_199d: br.s           6589
+  IL_199f: ldstr          "Axes"
+  IL_19a4: ret            
+  IL_19a5: ldstr          "Long Blades"
+  IL_19aa: ret            
+  IL_19ab: ldstr          "Short Blades"
+  IL_19b0: ret            
+  IL_19b1: ldstr          "Blunt Weapons"
+  IL_19b6: ret            
+  IL_19b7: ldstr          "Missile Weapons"
+  IL_19bc: ret            
+  IL_19bd: ldstr          "none"
+  IL_19c2: ret            
+
+---- RepairOrderWindow::GetWpnMaterial rva=37c4
+  maxstack=2 locals_sig=token(0x1100000E) size=139
+  IL_19d0: ldstr          "GetWpnMaterial materialString = "
+  IL_19d5: ldarg.0        
+  IL_19d6: call           System.String::Concat
+  IL_19db: call           UnityEngine.Debug::Log
+  IL_19e0: ldtoken        typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_19e5: call           System.Type::GetTypeFromHandle
+  IL_19ea: call           System.Enum::GetValues
+  IL_19ef: call           methodspec:System.Linq.Enumerable::Cast
+  IL_19f4: call           methodspec:System.Linq.Enumerable::ToList
+  IL_19f9: callvirt       ::GetEnumerator
+  IL_19fe: stloc.0        
+  IL_19ff: br.s           6718
+  IL_1a01: ldloca.s       local(0x0000)
+  IL_1a03: call           ::get_Current
+  IL_1a08: stloc.1        
+  IL_1a09: ldstr          "material = "
+  IL_1a0e: ldloca.s       local(0x0001)
+  IL_1a10: constrained.   typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_1a16: callvirt       System.Object::ToString
+  IL_1a1b: call           System.String::Concat
+  IL_1a20: call           UnityEngine.Debug::Log
+  IL_1a25: ldloca.s       local(0x0001)
+  IL_1a27: constrained.   typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_1a2d: callvirt       System.Object::ToString
+  IL_1a32: ldarg.0        
+  IL_1a33: call           System.String::op_Equality
+  IL_1a38: brfalse.s      6718
+  IL_1a3a: ldloc.1        
+  IL_1a3b: stloc.2        
+  IL_1a3c: leave.s        6745
+  IL_1a3e: ldloca.s       local(0x0000)
+  IL_1a40: call           ::MoveNext
+  IL_1a45: brtrue.s       6657
+  IL_1a47: leave.s        6743
+  IL_1a49: ldloca.s       local(0x0000)
+  IL_1a4b: constrained.   typespec:1b000007
+  IL_1a51: callvirt       System.IDisposable::Dispose
+  IL_1a56: endfinally     
+  IL_1a57: ldc.i4.0       
+  IL_1a58: ret            
+  IL_1a59: ldloc.2        
+  IL_1a5a: ret            
+
+---- RepairOrderWindow::GetArmrMaterial rva=386c
+  maxstack=2 locals_sig=token(0x1100000F) size=124
+  IL_1a78: ldtoken        typeref:DaggerfallWorkshop.Game.Items.ArmorMaterialTypes
+  IL_1a7d: call           System.Type::GetTypeFromHandle
+  IL_1a82: call           System.Enum::GetValues
+  IL_1a87: call           methodspec:System.Linq.Enumerable::Cast
+  IL_1a8c: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1a91: callvirt       ::GetEnumerator
+  IL_1a96: stloc.0        
+  IL_1a97: br.s           6867
+  IL_1a99: ldloca.s       local(0x0000)
+  IL_1a9b: call           ::get_Current
+  IL_1aa0: stloc.1        
+  IL_1aa1: ldloc.1        
+  IL_1aa2: ldc.i4         256
+  IL_1aa7: bne.un.s       6842
+  IL_1aa9: ldarg.0        
+  IL_1aaa: ldstr          "Fur"
+  IL_1aaf: call           System.String::op_Equality
+  IL_1ab4: brfalse.s      6842
+  IL_1ab6: ldloc.1        
+  IL_1ab7: stloc.2        
+  IL_1ab8: leave.s        6898
+  IL_1aba: ldloca.s       local(0x0001)
+  IL_1abc: constrained.   typeref:DaggerfallWorkshop.Game.Items.ArmorMaterialTypes
+  IL_1ac2: callvirt       System.Object::ToString
+  IL_1ac7: ldarg.0        
+  IL_1ac8: call           System.String::op_Equality
+  IL_1acd: brfalse.s      6867
+  IL_1acf: ldloc.1        
+  IL_1ad0: stloc.2        
+  IL_1ad1: leave.s        6898
+  IL_1ad3: ldloca.s       local(0x0000)
+  IL_1ad5: call           ::MoveNext
+  IL_1ada: brtrue.s       6809
+  IL_1adc: leave.s        6892
+  IL_1ade: ldloca.s       local(0x0000)
+  IL_1ae0: constrained.   typespec:1b000009
+  IL_1ae6: callvirt       System.IDisposable::Dispose
+  IL_1aeb: endfinally     
+  IL_1aec: ldc.i4         512
+  IL_1af1: ret            
+  IL_1af2: ldloc.2        
+  IL_1af3: ret            
+
+---- RepairOrderWindow::GetWpnTemplate rva=3904
+  maxstack=3 locals_sig=token(0x11000010) size=185
+  IL_1b10: ldarg.0        
+  IL_1b11: ldstr          " "
+  IL_1b16: ldstr          "_"
+  IL_1b1b: callvirt       System.String::Replace
+  IL_1b20: starg.s        argument(0x0000)
+  IL_1b22: ldtoken        typeref:DaggerfallWorkshop.Game.Items.Weapons
+  IL_1b27: call           System.Type::GetTypeFromHandle
+  IL_1b2c: call           System.Enum::GetValues
+  IL_1b31: call           methodspec:System.Linq.Enumerable::Cast
+  IL_1b36: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1b3b: callvirt       ::GetEnumerator
+  IL_1b40: stloc.0        
+  IL_1b41: br.s           7012
+  IL_1b43: ldloca.s       local(0x0000)
+  IL_1b45: call           ::get_Current
+  IL_1b4a: stloc.1        
+  IL_1b4b: ldloca.s       local(0x0001)
+  IL_1b4d: constrained.   typeref:DaggerfallWorkshop.Game.Items.Weapons
+  IL_1b53: callvirt       System.Object::ToString
+  IL_1b58: ldarg.0        
+  IL_1b59: call           System.String::op_Equality
+  IL_1b5e: brfalse.s      7012
+  IL_1b60: ldloc.1        
+  IL_1b61: stloc.2        
+  IL_1b62: leave.s        7111
+  IL_1b64: ldloca.s       local(0x0000)
+  IL_1b66: call           ::MoveNext
+  IL_1b6b: brtrue.s       6979
+  IL_1b6d: leave.s        7037
+  IL_1b6f: ldloca.s       local(0x0000)
+  IL_1b71: constrained.   typespec:1b000005
+  IL_1b77: callvirt       System.IDisposable::Dispose
+  IL_1b7c: endfinally     
+  IL_1b7d: ldsfld         OrderService::RpriWpns
+  IL_1b82: brfalse.s      7082
+  IL_1b84: ldarg.0        
+  IL_1b85: ldstr          "Archers_Axe"
+  IL_1b8a: call           System.String::op_Equality
+  IL_1b8f: brfalse.s      7063
+  IL_1b91: ldc.i4         513
+  IL_1b96: ret            
+  IL_1b97: ldarg.0        
+  IL_1b98: ldstr          "Light_Flail"
+  IL_1b9d: call           System.String::op_Equality
+  IL_1ba2: brfalse.s      7082
+  IL_1ba4: ldc.i4         514
+  IL_1ba9: ret            
+  IL_1baa: ldsfld         OrderService::CrossbowsMod
+  IL_1baf: brfalse.s      7108
+  IL_1bb1: ldarg.0        
+  IL_1bb2: ldstr          "Crossbow"
+  IL_1bb7: call           System.String::op_Equality
+  IL_1bbc: brfalse.s      7108
+  IL_1bbe: ldc.i4         289
+  IL_1bc3: ret            
+  IL_1bc4: ldc.i4.s       113
+  IL_1bc6: ret            
+  IL_1bc7: ldloc.2        
+  IL_1bc8: ret            
+
+---- RepairOrderWindow::GetArmrTemplate rva=39dc
+  maxstack=3 locals_sig=token(0x11000011) size=155
+  IL_1be8: ldarg.0        
+  IL_1be9: ldstr          " "
+  IL_1bee: ldstr          "_"
+  IL_1bf3: callvirt       System.String::Replace
+  IL_1bf8: starg.s        argument(0x0000)
+  IL_1bfa: ldtoken        typeref:DaggerfallWorkshop.Game.Items.Armor
+  IL_1bff: call           System.Type::GetTypeFromHandle
+  IL_1c04: call           System.Enum::GetValues
+  IL_1c09: call           methodspec:System.Linq.Enumerable::Cast
+  IL_1c0e: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1c13: ldc.i4.s       108
+  IL_1c15: stloc.0        
+  IL_1c16: callvirt       ::GetEnumerator
+  IL_1c1b: stloc.1        
+  IL_1c1c: br.s           7229
+  IL_1c1e: ldloca.s       local(0x0001)
+  IL_1c20: call           ::get_Current
+  IL_1c25: stloc.2        
+  IL_1c26: ldloca.s       local(0x0002)
+  IL_1c28: constrained.   typeref:DaggerfallWorkshop.Game.Items.Armor
+  IL_1c2e: callvirt       System.Object::ToString
+  IL_1c33: ldarg.0        
+  IL_1c34: call           System.String::op_Equality
+  IL_1c39: brfalse.s      7229
+  IL_1c3b: ldloc.2        
+  IL_1c3c: stloc.0        
+  IL_1c3d: ldloca.s       local(0x0001)
+  IL_1c3f: call           ::MoveNext
+  IL_1c44: brtrue.s       7198
+  IL_1c46: leave.s        7254
+  IL_1c48: ldloca.s       local(0x0001)
+  IL_1c4a: constrained.   typespec:1b000003
+  IL_1c50: callvirt       System.IDisposable::Dispose
+  IL_1c55: endfinally     
+  IL_1c56: ldloc.0        
+  IL_1c57: ldc.i4.s       107
+  IL_1c59: beq.s          7262
+  IL_1c5b: ldc.i4.0       
+  IL_1c5c: br.s           7263
+  IL_1c5e: ldc.i4.1       
+  IL_1c5f: stsfld         RepairOrderWindow::orderingHelmet
+  IL_1c64: ldloc.0        
+  IL_1c65: ldc.i4.s       109
+  IL_1c67: beq.s          7291
+  IL_1c69: ldloc.0        
+  IL_1c6a: ldc.i4.s       110
+  IL_1c6c: beq.s          7291
+  IL_1c6e: ldloc.0        
+  IL_1c6f: ldc.i4.s       111
+  IL_1c71: beq.s          7291
+  IL_1c73: ldloc.0        
+  IL_1c74: ldc.i4.s       112
+  IL_1c76: beq.s          7291
+  IL_1c78: ldc.i4.0       
+  IL_1c79: br.s           7292
+  IL_1c7b: ldc.i4.1       
+  IL_1c7c: stsfld         RepairOrderWindow::orderingShield
+  IL_1c81: ldloc.0        
+  IL_1c82: ret            
+
+---- RepairOrderWindow::ShieldCheck rva=3a94
+  maxstack=8 locals_sig=None size=24
+  IL_1c95: ldarg.0        
+  IL_1c96: ldc.i4.s       109
+  IL_1c98: beq.s          7337
+  IL_1c9a: ldarg.0        
+  IL_1c9b: ldc.i4.s       110
+  IL_1c9d: beq.s          7337
+  IL_1c9f: ldarg.0        
+  IL_1ca0: ldc.i4.s       111
+  IL_1ca2: beq.s          7337
+  IL_1ca4: ldarg.0        
+  IL_1ca5: ldc.i4.s       112
+  IL_1ca7: bne.un.s       7339
+  IL_1ca9: ldc.i4.1       
+  IL_1caa: ret            
+  IL_1cab: ldc.i4.0       
+  IL_1cac: ret            
+
+---- RepairOrderWindow::GetDaysWpn rva=3ab0
+  maxstack=2 locals_sig=token(0x11000012) size=187
+  IL_1cbc: ldc.i4         131
+  IL_1cc1: stloc.0        
+  IL_1cc2: ldarg.0        
+  IL_1cc3: ldc.i4         131
+  IL_1cc8: bgt.s          7372
+  IL_1cca: ldarg.0        
+  IL_1ccb: stloc.0        
+  IL_1ccc: ldc.i4.0       
+  IL_1ccd: stloc.1        
+  IL_1cce: ldloc.0        
+  IL_1ccf: ldc.i4.s       116
+  IL_1cd1: sub            
+  IL_1cd2: switch         [7461, 7461, 7455, 7455, 7455, 7455, 7449, 7449, 7461, 7455, 7455, 7465, 7449, 7461, 7455, 7461]
+  IL_1d17: br.s           7465
+  IL_1d19: ldloc.1        
+  IL_1d1a: ldc.i4.3       
+  IL_1d1b: add            
+  IL_1d1c: stloc.1        
+  IL_1d1d: br.s           7465
+  IL_1d1f: ldloc.1        
+  IL_1d20: ldc.i4.2       
+  IL_1d21: add            
+  IL_1d22: stloc.1        
+  IL_1d23: br.s           7465
+  IL_1d25: ldloc.1        
+  IL_1d26: ldc.i4.1       
+  IL_1d27: add            
+  IL_1d28: stloc.1        
+  IL_1d29: ldarg.1        
+  IL_1d2a: ldc.i4.2       
+  IL_1d2b: sub            
+  IL_1d2c: switch         [7507, 7507, 7513, 7513, 7519, 7525, 7531, 7531]
+  IL_1d51: br.s           7535
+  IL_1d53: ldloc.1        
+  IL_1d54: ldc.i4.1       
+  IL_1d55: add            
+  IL_1d56: stloc.1        
+  IL_1d57: br.s           7535
+  IL_1d59: ldloc.1        
+  IL_1d5a: ldc.i4.2       
+  IL_1d5b: add            
+  IL_1d5c: stloc.1        
+  IL_1d5d: br.s           7535
+  IL_1d5f: ldloc.1        
+  IL_1d60: ldc.i4.3       
+  IL_1d61: add            
+  IL_1d62: stloc.1        
+  IL_1d63: br.s           7535
+  IL_1d65: ldloc.1        
+  IL_1d66: ldc.i4.4       
+  IL_1d67: add            
+  IL_1d68: stloc.1        
+  IL_1d69: br.s           7535
+  IL_1d6b: ldloc.1        
+  IL_1d6c: ldc.i4.5       
+  IL_1d6d: add            
+  IL_1d6e: stloc.1        
+  IL_1d6f: ldloc.1        
+  IL_1d70: ldc.i4.0       
+  IL_1d71: bgt.s          7541
+  IL_1d73: ldc.i4.1       
+  IL_1d74: stloc.1        
+  IL_1d75: ldloc.1        
+  IL_1d76: ret            
+
+---- RepairOrderWindow::GetDaysArmr rva=3b78
+  maxstack=2 locals_sig=token(0x11000013) size=151
+  IL_1d84: ldc.i4.0       
+  IL_1d85: stloc.0        
+  IL_1d86: ldarg.0        
+  IL_1d87: stloc.1        
+  IL_1d88: ldloc.1        
+  IL_1d89: ldc.i4.s       102
+  IL_1d8b: sub            
+  IL_1d8c: switch         [7615, 7625, 7621, 7621, 7621, 7625, 7625, 7625, 7625, 7621, 7615]
+  IL_1dbd: br.s           7625
+  IL_1dbf: ldloc.0        
+  IL_1dc0: ldc.i4.2       
+  IL_1dc1: add            
+  IL_1dc2: stloc.0        
+  IL_1dc3: br.s           7625
+  IL_1dc5: ldloc.0        
+  IL_1dc6: ldc.i4.1       
+  IL_1dc7: add            
+  IL_1dc8: stloc.0        
+  IL_1dc9: ldarg.1        
+  IL_1dca: ldc.i4         514
+  IL_1dcf: sub            
+  IL_1dd0: switch         [7671, 7671, 7677, 7677, 7683, 7689, 7695, 7695]
+  IL_1df5: br.s           7699
+  IL_1df7: ldloc.0        
+  IL_1df8: ldc.i4.1       
+  IL_1df9: add            
+  IL_1dfa: stloc.0        
+  IL_1dfb: br.s           7699
+  IL_1dfd: ldloc.0        
+  IL_1dfe: ldc.i4.2       
+  IL_1dff: add            
+  IL_1e00: stloc.0        
+  IL_1e01: br.s           7699
+  IL_1e03: ldloc.0        
+  IL_1e04: ldc.i4.3       
+  IL_1e05: add            
+  IL_1e06: stloc.0        
+  IL_1e07: br.s           7699
+  IL_1e09: ldloc.0        
+  IL_1e0a: ldc.i4.4       
+  IL_1e0b: add            
+  IL_1e0c: stloc.0        
+  IL_1e0d: br.s           7699
+  IL_1e0f: ldloc.0        
+  IL_1e10: ldc.i4.5       
+  IL_1e11: add            
+  IL_1e12: stloc.0        
+  IL_1e13: ldloc.0        
+  IL_1e14: ldc.i4.0       
+  IL_1e15: bgt.s          7705
+  IL_1e17: ldc.i4.1       
+  IL_1e18: stloc.0        
+  IL_1e19: ldloc.0        
+  IL_1e1a: ret            
+
+---- RepairOrderWindow::SetOrderReady rva=3c1c
+  maxstack=2 locals_sig=token(0x11000014) size=204
+  IL_1e28: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1e2d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_1e32: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_1e37: callvirt       UnityEngine.Object::get_name
+  IL_1e3c: stsfld         RepairOrderWindow::currentScene
+  IL_1e41: newobj         ItemOrderData::.ctor
+  IL_1e46: stsfld         RepairOrderWindow::orderData
+  IL_1e4b: ldc.i4.0       
+  IL_1e4c: stsfld         RepairOrderWindow::orderingHelmet
+  IL_1e51: ldc.i4.0       
+  IL_1e52: stsfld         RepairOrderWindow::orderingShield
+  IL_1e57: ldstr          "currentScene = "
+  IL_1e5c: ldsfld         RepairOrderWindow::currentScene
+  IL_1e61: callvirt       System.Object::ToString
+  IL_1e66: call           System.String::Concat
+  IL_1e6b: call           UnityEngine.Debug::Log
+  IL_1e70: ldsfld         OrderService::OrderedItems
+  IL_1e75: callvirt       ::GetEnumerator
+  IL_1e7a: stloc.0        
+  IL_1e7b: br.s           7832
+  IL_1e7d: ldloca.s       local(0x0000)
+  IL_1e7f: call           ::get_Current
+  IL_1e84: stloc.1        
+  IL_1e85: ldloc.1        
+  IL_1e86: ldsfld         RepairOrderWindow::currentScene
+  IL_1e8b: callvirt       ItemOrderData::OrderedHere
+  IL_1e90: brfalse.s      7832
+  IL_1e92: ldloc.1        
+  IL_1e93: stsfld         RepairOrderWindow::orderData
+  IL_1e98: ldloca.s       local(0x0000)
+  IL_1e9a: call           ::MoveNext
+  IL_1e9f: brtrue.s       7805
+  IL_1ea1: leave.s        7857
+  IL_1ea3: ldloca.s       local(0x0000)
+  IL_1ea5: constrained.   typespec:1b00000c
+  IL_1eab: callvirt       System.IDisposable::Dispose
+  IL_1eb0: endfinally     
+  IL_1eb1: ldstr          "[Order Service] OrderReady = "
+  IL_1eb6: ldsfld         RepairOrderWindow::orderData
+  IL_1ebb: callvirt       ItemOrderData::OrderReady
+  IL_1ec0: stloc.2        
+  IL_1ec1: ldloca.s       local(0x0002)
+  IL_1ec3: call           System.Boolean::ToString
+  IL_1ec8: call           System.String::Concat
+  IL_1ecd: call           UnityEngine.Debug::Log
+  IL_1ed2: ldstr          "[Order Service] IsCompleteOrder = "
+  IL_1ed7: ldsfld         RepairOrderWindow::orderData
+  IL_1edc: callvirt       ItemOrderData::IsCompleteOrder
+  IL_1ee1: stloc.2        
+  IL_1ee2: ldloca.s       local(0x0002)
+  IL_1ee4: call           System.Boolean::ToString
+  IL_1ee9: call           System.String::Concat
+  IL_1eee: call           UnityEngine.Debug::Log
+  IL_1ef3: ret            
+
+---- RepairOrderWindow::GetButtonLabel rva=3d04
+  maxstack=2 locals_sig=None size=88
+  IL_1f10: ldsfld         RepairOrderWindow::orderData
+  IL_1f15: ldsfld         RepairOrderWindow::currentScene
+  IL_1f1a: callvirt       ItemOrderData::OrderedHere
+  IL_1f1f: brfalse.s      7987
+  IL_1f21: ldsfld         RepairOrderWindow::orderData
+  IL_1f26: callvirt       ItemOrderData::OrderReady
+  IL_1f2b: brtrue.s       7987
+  IL_1f2d: ldstr          "PICK UP ORDER"
+  IL_1f32: ret            
+  IL_1f33: ldsfld         RepairOrderWindow::orderData
+  IL_1f38: callvirt       ItemOrderData::OrderReady
+  IL_1f3d: brtrue.s       8034
+  IL_1f3f: ldsfld         OrderService::buildingType
+  IL_1f44: ldc.i4.2       
+  IL_1f45: bne.un.s       8013
+  IL_1f47: ldstr          "ORDER ARMOR"
+  IL_1f4c: ret            
+  IL_1f4d: ldsfld         OrderService::buildingType
+  IL_1f52: ldc.i4.s       13
+  IL_1f54: bne.un.s       8028
+  IL_1f56: ldstr          "ORDER WEAPON"
+  IL_1f5b: ret            
+  IL_1f5c: ldstr          "ORDER ITEM"
+  IL_1f61: ret            
+  IL_1f62: ldstr          "PICK UP ORDER"
+  IL_1f67: ret            
+==== TYPE OrderService.TailorOrderWindow (fields: ['orderCost', 'currentScene', 'orderData', 'orderingHelmet', 'orderingShield', 'talkButtonRect', 'sellButtonRect', 'orderButtonRect', 'exitButtonRect', 'mainPanel', 'talkButton', 'orderButton', 'sellButton', 'exitButton', 'talkLabel', 'orderLabel', 'sellLabel', 'baseTexture', 'baseTextureName', 'merchantNPC'])
+
+---- TailorOrderWindow::.ctor rva=3d68
+  maxstack=5 locals_sig=None size=213
+  IL_1f74: ldarg.0        
+  IL_1f75: ldc.r4         5.0
+  IL_1f7a: ldc.r4         5.0
+  IL_1f7f: ldc.r4         120.0
+  IL_1f84: ldc.r4         7.0
+  IL_1f89: newobj         UnityEngine.Rect::.ctor
+  IL_1f8e: stfld          TailorOrderWindow::talkButtonRect
+  IL_1f93: ldarg.0        
+  IL_1f94: ldc.r4         5.0
+  IL_1f99: ldc.r4         14.0
+  IL_1f9e: ldc.r4         120.0
+  IL_1fa3: ldc.r4         7.0
+  IL_1fa8: newobj         UnityEngine.Rect::.ctor
+  IL_1fad: stfld          TailorOrderWindow::sellButtonRect
+  IL_1fb2: ldarg.0        
+  IL_1fb3: ldc.r4         5.0
+  IL_1fb8: ldc.r4         23.0
+  IL_1fbd: ldc.r4         120.0
+  IL_1fc2: ldc.r4         7.0
+  IL_1fc7: newobj         UnityEngine.Rect::.ctor
+  IL_1fcc: stfld          TailorOrderWindow::orderButtonRect
+  IL_1fd1: ldarg.0        
+  IL_1fd2: ldc.r4         44.0
+  IL_1fd7: ldc.r4         32.0
+  IL_1fdc: ldc.r4         43.0
+  IL_1fe1: ldc.r4         15.0
+  IL_1fe6: newobj         UnityEngine.Rect::.ctor
+  IL_1feb: stfld          TailorOrderWindow::exitButtonRect
+  IL_1ff0: ldarg.0        
+  IL_1ff1: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_1ff6: stfld          TailorOrderWindow::mainPanel
+  IL_1ffb: ldarg.0        
+  IL_1ffc: ldnull         
+  IL_1ffd: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_2002: stfld          TailorOrderWindow::talkLabel
+  IL_2007: ldarg.0        
+  IL_2008: ldnull         
+  IL_2009: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_200e: stfld          TailorOrderWindow::orderLabel
+  IL_2013: ldarg.0        
+  IL_2014: ldnull         
+  IL_2015: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_201a: stfld          TailorOrderWindow::sellLabel
+  IL_201f: ldarg.0        
+  IL_2020: ldarg.1        
+  IL_2021: ldnull         
+  IL_2022: ldc.i4         320
+  IL_2027: ldc.i4         200
+  IL_202c: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::.ctor
+  IL_2031: ldarg.0        
+  IL_2032: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_2037: call           UnityEngine.Color::get_clear
+  IL_203c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_2041: ldarg.0        
+  IL_2042: ldarg.2        
+  IL_2043: stfld          TailorOrderWindow::merchantNPC
+  IL_2048: ret            
+
+---- TailorOrderWindow::Setup rva=3e4c
+  maxstack=3 locals_sig=token(0x11000004) size=654
+  IL_2058: ldarg.0        
+  IL_2059: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::Setup
+  IL_205e: ldstr          "BLANKMENU_3"
+  IL_2063: ldc.i4.1       
+  IL_2064: ldloca.s       local(0x0000)
+  IL_2066: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::TryImportTexture
+  IL_206b: pop            
+  IL_206c: ldarg.0        
+  IL_206d: ldloc.0        
+  IL_206e: stfld          TailorOrderWindow::baseTexture
+  IL_2073: call           TailorOrderWindow::SetOrderReady
+  IL_2078: ldarg.0        
+  IL_2079: ldfld          TailorOrderWindow::mainPanel
+  IL_207e: ldc.i4.2       
+  IL_207f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_2084: ldarg.0        
+  IL_2085: ldfld          TailorOrderWindow::mainPanel
+  IL_208a: ldc.i4.2       
+  IL_208b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_2090: ldarg.0        
+  IL_2091: ldfld          TailorOrderWindow::mainPanel
+  IL_2096: ldarg.0        
+  IL_2097: ldfld          TailorOrderWindow::baseTexture
+  IL_209c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTexture
+  IL_20a1: ldarg.0        
+  IL_20a2: ldfld          TailorOrderWindow::mainPanel
+  IL_20a7: ldc.r4         0.0
+  IL_20ac: ldc.r4         50.0
+  IL_20b1: newobj         UnityEngine.Vector2::.ctor
+  IL_20b6: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_20bb: ldarg.0        
+  IL_20bc: ldfld          TailorOrderWindow::mainPanel
+  IL_20c1: ldc.r4         130.0
+  IL_20c6: ldc.r4         51.0
+  IL_20cb: newobj         UnityEngine.Vector2::.ctor
+  IL_20d0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_20d5: ldarg.0        
+  IL_20d6: ldfld          TailorOrderWindow::talkLabel
+  IL_20db: ldc.r4         0.0
+  IL_20e0: ldc.r4         1.0
+  IL_20e5: newobj         UnityEngine.Vector2::.ctor
+  IL_20ea: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_20ef: ldarg.0        
+  IL_20f0: ldfld          TailorOrderWindow::talkLabel
+  IL_20f5: call           UnityEngine.Vector2::get_one
+  IL_20fa: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_20ff: ldarg.0        
+  IL_2100: ldfld          TailorOrderWindow::talkLabel
+  IL_2105: ldc.i4.2       
+  IL_2106: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_210b: ldarg.0        
+  IL_210c: ldfld          TailorOrderWindow::talkLabel
+  IL_2111: ldstr          "TALK"
+  IL_2116: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_211b: ldarg.0        
+  IL_211c: ldarg.0        
+  IL_211d: ldfld          TailorOrderWindow::talkButtonRect
+  IL_2122: ldarg.0        
+  IL_2123: ldfld          TailorOrderWindow::mainPanel
+  IL_2128: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_212d: stfld          TailorOrderWindow::talkButton
+  IL_2132: ldarg.0        
+  IL_2133: ldfld          TailorOrderWindow::talkButton
+  IL_2138: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_213d: ldarg.0        
+  IL_213e: ldfld          TailorOrderWindow::talkLabel
+  IL_2143: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_2148: ldarg.0        
+  IL_2149: ldfld          TailorOrderWindow::talkButton
+  IL_214e: ldarg.0        
+  IL_214f: ldftn          TailorOrderWindow::TalkButton_OnMouseClick
+  IL_2155: newobj         OnMouseClickHandler::.ctor
+  IL_215a: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_215f: ldarg.0        
+  IL_2160: ldfld          TailorOrderWindow::orderLabel
+  IL_2165: ldc.r4         0.0
+  IL_216a: ldc.r4         1.0
+  IL_216f: newobj         UnityEngine.Vector2::.ctor
+  IL_2174: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2179: ldarg.0        
+  IL_217a: ldfld          TailorOrderWindow::orderLabel
+  IL_217f: call           UnityEngine.Vector2::get_one
+  IL_2184: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_2189: ldarg.0        
+  IL_218a: ldfld          TailorOrderWindow::orderLabel
+  IL_218f: ldc.i4.2       
+  IL_2190: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_2195: ldsfld         TailorOrderWindow::orderData
+  IL_219a: ldsfld         TailorOrderWindow::currentScene
+  IL_219f: callvirt       ItemOrderData::OrderedHere
+  IL_21a4: brfalse.s      8642
+  IL_21a6: ldsfld         TailorOrderWindow::orderData
+  IL_21ab: callvirt       ItemOrderData::OrderReady
+  IL_21b0: brtrue.s       8642
+  IL_21b2: ldarg.0        
+  IL_21b3: ldfld          TailorOrderWindow::orderLabel
+  IL_21b8: call           UnityEngine.Color::get_gray
+  IL_21bd: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextColor
+  IL_21c2: ldarg.0        
+  IL_21c3: ldfld          TailorOrderWindow::orderLabel
+  IL_21c8: call           TailorOrderWindow::GetButtonLabel
+  IL_21cd: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_21d2: ldarg.0        
+  IL_21d3: ldarg.0        
+  IL_21d4: ldfld          TailorOrderWindow::orderButtonRect
+  IL_21d9: ldarg.0        
+  IL_21da: ldfld          TailorOrderWindow::mainPanel
+  IL_21df: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_21e4: stfld          TailorOrderWindow::orderButton
+  IL_21e9: ldarg.0        
+  IL_21ea: ldfld          TailorOrderWindow::orderButton
+  IL_21ef: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_21f4: ldarg.0        
+  IL_21f5: ldfld          TailorOrderWindow::orderLabel
+  IL_21fa: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_21ff: ldarg.0        
+  IL_2200: ldfld          TailorOrderWindow::orderButton
+  IL_2205: ldarg.0        
+  IL_2206: ldftn          TailorOrderWindow::OrderButton_OnMouseClick
+  IL_220c: newobj         OnMouseClickHandler::.ctor
+  IL_2211: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_2216: ldarg.0        
+  IL_2217: ldfld          TailorOrderWindow::sellLabel
+  IL_221c: ldc.r4         0.0
+  IL_2221: ldc.r4         1.0
+  IL_2226: newobj         UnityEngine.Vector2::.ctor
+  IL_222b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2230: ldarg.0        
+  IL_2231: ldfld          TailorOrderWindow::sellLabel
+  IL_2236: call           UnityEngine.Vector2::get_one
+  IL_223b: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_2240: ldarg.0        
+  IL_2241: ldfld          TailorOrderWindow::sellLabel
+  IL_2246: ldc.i4.2       
+  IL_2247: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_224c: ldarg.0        
+  IL_224d: ldfld          TailorOrderWindow::sellLabel
+  IL_2252: ldstr          "SELL ITEMS"
+  IL_2257: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_225c: ldarg.0        
+  IL_225d: ldarg.0        
+  IL_225e: ldfld          TailorOrderWindow::sellButtonRect
+  IL_2263: ldarg.0        
+  IL_2264: ldfld          TailorOrderWindow::mainPanel
+  IL_2269: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_226e: stfld          TailorOrderWindow::sellButton
+  IL_2273: ldarg.0        
+  IL_2274: ldfld          TailorOrderWindow::sellButton
+  IL_2279: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_227e: ldarg.0        
+  IL_227f: ldfld          TailorOrderWindow::sellLabel
+  IL_2284: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_2289: ldarg.0        
+  IL_228a: ldfld          TailorOrderWindow::sellButton
+  IL_228f: ldarg.0        
+  IL_2290: dup            
+  IL_2291: ldvirtftn      TailorOrderWindow::SellButton_OnMouseClick
+  IL_2297: newobj         OnMouseClickHandler::.ctor
+  IL_229c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_22a1: ldarg.0        
+  IL_22a2: ldarg.0        
+  IL_22a3: ldfld          TailorOrderWindow::exitButtonRect
+  IL_22a8: ldarg.0        
+  IL_22a9: ldfld          TailorOrderWindow::mainPanel
+  IL_22ae: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_22b3: stfld          TailorOrderWindow::exitButton
+  IL_22b8: ldarg.0        
+  IL_22b9: ldfld          TailorOrderWindow::exitButton
+  IL_22be: ldarg.0        
+  IL_22bf: ldftn          TailorOrderWindow::ExitButton_OnMouseClick
+  IL_22c5: newobj         OnMouseClickHandler::.ctor
+  IL_22ca: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_22cf: ldarg.0        
+  IL_22d0: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::get_NativePanel
+  IL_22d5: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_22da: ldarg.0        
+  IL_22db: ldfld          TailorOrderWindow::mainPanel
+  IL_22e0: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_22e5: ret            
+
+---- TailorOrderWindow::TalkButton_OnMouseClick rva=40e6
+  maxstack=8 locals_sig=None size=39
+  IL_22e7: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_22ec: ldc.i4         360
+  IL_22f1: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_22f6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_22fb: callvirt       DaggerfallWorkshop.Game.GameManager::get_TalkManager
+  IL_2300: ldarg.0        
+  IL_2301: ldfld          TailorOrderWindow::merchantNPC
+  IL_2306: ldc.i4.1       
+  IL_2307: ldc.i4.0       
+  IL_2308: callvirt       DaggerfallWorkshop.Game.TalkManager::TalkToStaticNPC
+  IL_230d: ret            
+
+---- TailorOrderWindow::OrderButton_OnMouseClick rva=4110
+  maxstack=4 locals_sig=token(0x11000005) size=239
+  IL_231c: ldsfld         TailorOrderWindow::orderData
+  IL_2321: callvirt       ItemOrderData::OrderReady
+  IL_2326: stloc.0        
+  IL_2327: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_232c: ldc.i4         360
+  IL_2331: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_2336: ldloc.0        
+  IL_2337: brfalse.s      9024
+  IL_2339: ldarg.0        
+  IL_233a: callvirt       TailorOrderWindow::ReceiveOrderedItem
+  IL_233f: ret            
+  IL_2340: ldsfld         TailorOrderWindow::orderData
+  IL_2345: callvirt       ItemOrderData::IsCompleteOrder
+  IL_234a: brfalse        9214
+  IL_234f: ldloc.0        
+  IL_2350: brtrue         9214
+  IL_2355: ldsfld         TailorOrderWindow::orderData
+  IL_235a: callvirt       ItemOrderData::DaysLeft
+  IL_235f: ldc.i4.0       
+  IL_2360: bgt.s          9092
+  IL_2362: ldstr          "Your "
+  IL_2367: ldsfld         TailorOrderWindow::orderData
+  IL_236c: ldfld          ItemOrderData::orderName
+  IL_2371: ldstr          " should be ready later today."
+  IL_2376: call           System.String::Concat
+  IL_237b: ldc.i4.0       
+  IL_237c: ldnull         
+  IL_237d: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_2382: pop            
+  IL_2383: ret            
+  IL_2384: ldsfld         TailorOrderWindow::orderData
+  IL_2389: callvirt       ItemOrderData::DaysLeft
+  IL_238e: ldc.i4.1       
+  IL_238f: bne.un.s       9139
+  IL_2391: ldstr          "Your "
+  IL_2396: ldsfld         TailorOrderWindow::orderData
+  IL_239b: ldfld          ItemOrderData::orderName
+  IL_23a0: ldstr          " should be ready tomorrow."
+  IL_23a5: call           System.String::Concat
+  IL_23aa: ldc.i4.0       
+  IL_23ab: ldnull         
+  IL_23ac: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_23b1: pop            
+  IL_23b2: ret            
+  IL_23b3: ldc.i4.5       
+  IL_23b4: newarr         typeref:System.Object
+  IL_23b9: dup            
+  IL_23ba: ldc.i4.0       
+  IL_23bb: ldstr          "Your "
+  IL_23c0: stelem.ref     
+  IL_23c1: dup            
+  IL_23c2: ldc.i4.1       
+  IL_23c3: ldsfld         TailorOrderWindow::orderData
+  IL_23c8: ldfld          ItemOrderData::orderName
+  IL_23cd: stelem.ref     
+  IL_23ce: dup            
+  IL_23cf: ldc.i4.2       
+  IL_23d0: ldstr          " should be ready in "
+  IL_23d5: stelem.ref     
+  IL_23d6: dup            
+  IL_23d7: ldc.i4.3       
+  IL_23d8: ldsfld         TailorOrderWindow::orderData
+  IL_23dd: callvirt       ItemOrderData::DaysLeft
+  IL_23e2: box            typeref:System.Int32
+  IL_23e7: stelem.ref     
+  IL_23e8: dup            
+  IL_23e9: ldc.i4.4       
+  IL_23ea: ldstr          " days."
+  IL_23ef: stelem.ref     
+  IL_23f0: call           System.String::Concat
+  IL_23f5: ldc.i4.0       
+  IL_23f6: ldnull         
+  IL_23f7: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_23fc: pop            
+  IL_23fd: ret            
+  IL_23fe: ldarg.0        
+  IL_23ff: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_2404: ldarg.0        
+  IL_2405: callvirt       TailorOrderWindow::OfferSlots
+  IL_240a: ret            
+
+---- TailorOrderWindow::SellButton_OnMouseClick rva=420c
+  maxstack=6 locals_sig=None size=68
+  IL_2418: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_241d: ldc.i4         360
+  IL_2422: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_2427: ldarg.0        
+  IL_2428: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_242d: ldarg.0        
+  IL_242e: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2433: ldc.i4.s       30
+  IL_2435: ldc.i4.4       
+  IL_2436: newarr         typeref:System.Object
+  IL_243b: dup            
+  IL_243c: ldc.i4.0       
+  IL_243d: ldarg.0        
+  IL_243e: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2443: stelem.ref     
+  IL_2444: dup            
+  IL_2445: ldc.i4.1       
+  IL_2446: ldarg.0        
+  IL_2447: stelem.ref     
+  IL_2448: dup            
+  IL_2449: ldc.i4.2       
+  IL_244a: ldc.i4.1       
+  IL_244b: box            typeref:WindowModes
+  IL_2450: stelem.ref     
+  IL_2451: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::GetInstanceWithArgs
+  IL_2456: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_245b: ret            
+
+---- TailorOrderWindow::ExitButton_OnMouseClick rva=29e8
+  maxstack=8 locals_sig=None size=22
+  IL_0be9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0bee: ldc.i4         360
+  IL_0bf3: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0bf8: ldarg.0        
+  IL_0bf9: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0bfe: ret            
+
+---- TailorOrderWindow::OfferSlots rva=425c
+  maxstack=4 locals_sig=token(0x11000008) size=182
+  IL_2468: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_246d: ldc.i4         360
+  IL_2472: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_2477: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_247c: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_2481: ldarg.0        
+  IL_2482: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2487: ldarg.0        
+  IL_2488: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_248d: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_2492: ldnull         
+  IL_2493: ldc.i4.0       
+  IL_2494: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_2499: stloc.0        
+  IL_249a: ldloc.0        
+  IL_249b: ldarg.0        
+  IL_249c: dup            
+  IL_249d: ldvirtftn      TailorOrderWindow::OfferTypes_OnSlotPicked
+  IL_24a3: newobj         OnItemPickedEventHandler::.ctor
+  IL_24a8: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_24ad: ldloc.0        
+  IL_24ae: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_24b3: ldstr          "Chest"
+  IL_24b8: ldc.i4.m1      
+  IL_24b9: ldnull         
+  IL_24ba: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_24bf: ldloc.0        
+  IL_24c0: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_24c5: ldstr          "Legs"
+  IL_24ca: ldc.i4.m1      
+  IL_24cb: ldnull         
+  IL_24cc: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_24d1: ldloc.0        
+  IL_24d2: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_24d7: ldstr          "Feet"
+  IL_24dc: ldc.i4.m1      
+  IL_24dd: ldnull         
+  IL_24de: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_24e3: ldloc.0        
+  IL_24e4: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_24e9: ldstr          "Cloaks"
+  IL_24ee: ldc.i4.m1      
+  IL_24ef: ldnull         
+  IL_24f0: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_24f5: ldloc.0        
+  IL_24f6: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_24fb: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_2500: ldc.i4.0       
+  IL_2501: ble.s          9488
+  IL_2503: ldarg.0        
+  IL_2504: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2509: ldloc.0        
+  IL_250a: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_250f: ret            
+  IL_2510: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_2515: ldc.i4.0       
+  IL_2516: ldnull         
+  IL_2517: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_251c: pop            
+  IL_251d: ret            
+
+---- TailorOrderWindow::OfferTypes_OnSlotPicked rva=4320
+  maxstack=5 locals_sig=token(0x11000015) size=599
+  IL_252c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2531: ldc.i4         360
+  IL_2536: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_253b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_2540: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_2545: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_254a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_254f: ldarg.1        
+  IL_2550: call           TailorOrderWindow::GetSlotFromIndex
+  IL_2555: pop            
+  IL_2556: ldarg.0        
+  IL_2557: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_255c: ldarg.0        
+  IL_255d: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2562: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_2567: ldnull         
+  IL_2568: ldc.i4.0       
+  IL_2569: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_256e: stloc.1        
+  IL_256f: ldloc.1        
+  IL_2570: ldarg.0        
+  IL_2571: dup            
+  IL_2572: ldvirtftn      TailorOrderWindow::ClothOrder_OnClothPicked
+  IL_2578: newobj         OnItemPickedEventHandler::.ctor
+  IL_257d: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_2582: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_2587: brtrue         9841
+  IL_258c: newobj         ::.ctor
+  IL_2591: stloc.2        
+  IL_2592: ldarg.1        
+  IL_2593: switch         [9642, 9670, 9698, 9726]
+  IL_25a8: br.s           9752
+  IL_25aa: ldtoken        typedef:MensChest
+  IL_25af: call           System.Type::GetTypeFromHandle
+  IL_25b4: call           System.Enum::GetValues
+  IL_25b9: call           methodspec:System.Linq.Enumerable::Cast
+  IL_25be: call           methodspec:System.Linq.Enumerable::ToList
+  IL_25c3: stloc.2        
+  IL_25c4: br.s           9752
+  IL_25c6: ldtoken        typedef:MensLegs
+  IL_25cb: call           System.Type::GetTypeFromHandle
+  IL_25d0: call           System.Enum::GetValues
+  IL_25d5: call           methodspec:System.Linq.Enumerable::Cast
+  IL_25da: call           methodspec:System.Linq.Enumerable::ToList
+  IL_25df: stloc.2        
+  IL_25e0: br.s           9752
+  IL_25e2: ldtoken        typedef:MensFeet
+  IL_25e7: call           System.Type::GetTypeFromHandle
+  IL_25ec: call           System.Enum::GetValues
+  IL_25f1: call           methodspec:System.Linq.Enumerable::Cast
+  IL_25f6: call           methodspec:System.Linq.Enumerable::ToList
+  IL_25fb: stloc.2        
+  IL_25fc: br.s           9752
+  IL_25fe: ldtoken        typedef:MensCloaks
+  IL_2603: call           System.Type::GetTypeFromHandle
+  IL_2608: call           System.Enum::GetValues
+  IL_260d: call           methodspec:System.Linq.Enumerable::Cast
+  IL_2612: call           methodspec:System.Linq.Enumerable::ToList
+  IL_2617: stloc.2        
+  IL_2618: ldloc.2        
+  IL_2619: callvirt       ::GetEnumerator
+  IL_261e: stloc.3        
+  IL_261f: br.s           9813
+  IL_2621: ldloca.s       local(0x0003)
+  IL_2623: call           ::get_Current
+  IL_2628: stloc.s        local(0x0004)
+  IL_262a: ldloca.s       local(0x0004)
+  IL_262c: constrained.   typeref:DaggerfallWorkshop.Game.Items.MensClothing
+  IL_2632: callvirt       System.Object::ToString
+  IL_2637: ldstr          "_"
+  IL_263c: ldstr          " "
+  IL_2641: callvirt       System.String::Replace
+  IL_2646: stloc.0        
+  IL_2647: ldloc.1        
+  IL_2648: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_264d: ldloc.0        
+  IL_264e: ldc.i4.m1      
+  IL_264f: ldnull         
+  IL_2650: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_2655: ldloca.s       local(0x0003)
+  IL_2657: call           ::MoveNext
+  IL_265c: brtrue.s       9761
+  IL_265e: leave          10074
+  IL_2663: ldloca.s       local(0x0003)
+  IL_2665: constrained.   typespec:1b00000e
+  IL_266b: callvirt       System.IDisposable::Dispose
+  IL_2670: endfinally     
+  IL_2671: newobj         ::.ctor
+  IL_2676: stloc.s        local(0x0005)
+  IL_2678: ldarg.1        
+  IL_2679: switch         [9872, 9901, 9930, 9959]
+  IL_268e: br.s           9986
+  IL_2690: ldtoken        typedef:WomensChest
+  IL_2695: call           System.Type::GetTypeFromHandle
+  IL_269a: call           System.Enum::GetValues
+  IL_269f: call           methodspec:System.Linq.Enumerable::Cast
+  IL_26a4: call           methodspec:System.Linq.Enumerable::ToList
+  IL_26a9: stloc.s        local(0x0005)
+  IL_26ab: br.s           9986
+  IL_26ad: ldtoken        typedef:WomensLegs
+  IL_26b2: call           System.Type::GetTypeFromHandle
+  IL_26b7: call           System.Enum::GetValues
+  IL_26bc: call           methodspec:System.Linq.Enumerable::Cast
+  IL_26c1: call           methodspec:System.Linq.Enumerable::ToList
+  IL_26c6: stloc.s        local(0x0005)
+  IL_26c8: br.s           9986
+  IL_26ca: ldtoken        typedef:WomensFeet
+  IL_26cf: call           System.Type::GetTypeFromHandle
+  IL_26d4: call           System.Enum::GetValues
+  IL_26d9: call           methodspec:System.Linq.Enumerable::Cast
+  IL_26de: call           methodspec:System.Linq.Enumerable::ToList
+  IL_26e3: stloc.s        local(0x0005)
+  IL_26e5: br.s           9986
+  IL_26e7: ldtoken        typedef:WomensCloaks
+  IL_26ec: call           System.Type::GetTypeFromHandle
+  IL_26f1: call           System.Enum::GetValues
+  IL_26f6: call           methodspec:System.Linq.Enumerable::Cast
+  IL_26fb: call           methodspec:System.Linq.Enumerable::ToList
+  IL_2700: stloc.s        local(0x0005)
+  IL_2702: ldloc.s        local(0x0005)
+  IL_2704: callvirt       ::GetEnumerator
+  IL_2709: stloc.s        local(0x0006)
+  IL_270b: br.s           10049
+  IL_270d: ldloca.s       local(0x0006)
+  IL_270f: call           ::get_Current
+  IL_2714: stloc.s        local(0x0007)
+  IL_2716: ldloca.s       local(0x0007)
+  IL_2718: constrained.   typeref:DaggerfallWorkshop.Game.Items.WomensClothing
+  IL_271e: callvirt       System.Object::ToString
+  IL_2723: ldstr          "_"
+  IL_2728: ldstr          " "
+  IL_272d: callvirt       System.String::Replace
+  IL_2732: stloc.0        
+  IL_2733: ldloc.1        
+  IL_2734: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_2739: ldloc.0        
+  IL_273a: ldc.i4.m1      
+  IL_273b: ldnull         
+  IL_273c: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_2741: ldloca.s       local(0x0006)
+  IL_2743: call           ::MoveNext
+  IL_2748: brtrue.s       9997
+  IL_274a: leave.s        10074
+  IL_274c: ldloca.s       local(0x0006)
+  IL_274e: constrained.   typespec:1b000010
+  IL_2754: callvirt       System.IDisposable::Dispose
+  IL_2759: endfinally     
+  IL_275a: ldloc.1        
+  IL_275b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_2760: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_2765: ldc.i4.0       
+  IL_2766: ble.s          10101
+  IL_2768: ldarg.0        
+  IL_2769: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_276e: ldloc.1        
+  IL_276f: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_2774: ret            
+  IL_2775: ldstr          "Sorry, I don't have the capacity to take new orders."
+  IL_277a: ldc.i4.0       
+  IL_277b: ldnull         
+  IL_277c: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_2781: pop            
+  IL_2782: ret            
+
+---- TailorOrderWindow::ClothOrder_OnClothPicked rva=45a0
+  maxstack=4 locals_sig=None size=84
+  IL_27ac: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_27b1: ldc.i4         360
+  IL_27b6: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_27bb: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_27c0: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_27c5: ldsfld         TailorOrderWindow::orderData
+  IL_27ca: ldarg.2        
+  IL_27cb: call           TailorOrderWindow::GetClothTemplate
+  IL_27d0: callvirt       ItemOrderData::SetTemplate
+  IL_27d5: ldsfld         TailorOrderWindow::orderData
+  IL_27da: ldc.i4.0       
+  IL_27db: ldc.i4.0       
+  IL_27dc: ldc.i4.0       
+  IL_27dd: callvirt       ItemOrderData::SetArmorBools
+  IL_27e2: ldsfld         TailorOrderWindow::orderData
+  IL_27e7: ldc.i4.m1      
+  IL_27e8: callvirt       ItemOrderData::SetArmorMat
+  IL_27ed: ldsfld         TailorOrderWindow::orderData
+  IL_27f2: ldc.i4.1       
+  IL_27f3: callvirt       ItemOrderData::OrderNewItem
+  IL_27f8: ldarg.0        
+  IL_27f9: ldc.i4.1       
+  IL_27fa: callvirt       TailorOrderWindow::OfferOrderPopupBox
+  IL_27ff: ret            
+
+---- TailorOrderWindow::OfferOrderPopupBox rva=4600
+  maxstack=6 locals_sig=token(0x1100000B) size=239
+  IL_280c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2811: ldc.i4         360
+  IL_2816: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_281b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_2820: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_2825: ldsfld         TailorOrderWindow::orderData
+  IL_282a: ldfld          ItemOrderData::value
+  IL_282f: conv.r4        
+  IL_2830: ldc.r4         1.600000023841858
+  IL_2835: mul            
+  IL_2836: conv.i4        
+  IL_2837: stloc.0        
+  IL_2838: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_283d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_2842: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_2847: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_284c: ldfld          BuildingData::Quality
+  IL_2851: stloc.1        
+  IL_2852: ldarg.0        
+  IL_2853: ldloc.0        
+  IL_2854: ldloc.1        
+  IL_2855: ldc.i4.0       
+  IL_2856: call           DaggerfallWorkshop.Game.Formulas.FormulaHelper::CalculateTradePrice
+  IL_285b: stfld          TailorOrderWindow::orderCost
+  IL_2860: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_2865: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_286a: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_286f: ldc.i4.0       
+  IL_2870: ldc.i4.m1      
+  IL_2871: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_2876: stloc.2        
+  IL_2877: ldc.i4.4       
+  IL_2878: newarr         typeref:System.String
+  IL_287d: dup            
+  IL_287e: ldc.i4.0       
+  IL_287f: ldstr          "You want me to make you a "
+  IL_2884: ldsfld         TailorOrderWindow::orderData
+  IL_2889: ldfld          ItemOrderData::orderName
+  IL_288e: ldstr          " eh?"
+  IL_2893: call           System.String::Concat
+  IL_2898: stelem.ref     
+  IL_2899: dup            
+  IL_289a: ldc.i4.1       
+  IL_289b: ldstr          "That will cost you "
+  IL_28a0: ldarg.0        
+  IL_28a1: ldflda         TailorOrderWindow::orderCost
+  IL_28a6: call           System.Int32::ToString
+  IL_28ab: ldstr          " gold. Payment in advance of course."
+  IL_28b0: call           System.String::Concat
+  IL_28b5: stelem.ref     
+  IL_28b6: dup            
+  IL_28b7: ldc.i4.2       
+  IL_28b8: ldstr          ""
+  IL_28bd: stelem.ref     
+  IL_28be: dup            
+  IL_28bf: ldc.i4.3       
+  IL_28c0: ldstr          "Sound good?"
+  IL_28c5: stelem.ref     
+  IL_28c6: stloc.3        
+  IL_28c7: ldloc.2        
+  IL_28c8: ldloc.3        
+  IL_28c9: ldnull         
+  IL_28ca: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_28cf: ldloc.2        
+  IL_28d0: ldarg.0        
+  IL_28d1: dup            
+  IL_28d2: ldvirtftn      TailorOrderWindow::StartOrder_OnButtonClick
+  IL_28d8: newobj         OnButtonClickHandler::.ctor
+  IL_28dd: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_28e2: ldloc.2        
+  IL_28e3: ldc.i4.3       
+  IL_28e4: ldc.i4.0       
+  IL_28e5: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_28ea: pop            
+  IL_28eb: ldloc.2        
+  IL_28ec: ldc.i4.4       
+  IL_28ed: ldc.i4.0       
+  IL_28ee: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_28f3: pop            
+  IL_28f4: ldloc.2        
+  IL_28f5: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_28fa: ret            
+
+---- TailorOrderWindow::StartOrder_OnButtonClick rva=46fc
+  maxstack=3 locals_sig=token(0x1100000C) size=192
+  IL_2908: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_290d: ldc.i4         360
+  IL_2912: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_2917: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_291c: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_2921: ldarg.2        
+  IL_2922: ldc.i4.3       
+  IL_2923: bne.un         10679
+  IL_2928: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_292d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2932: stloc.0        
+  IL_2933: ldarg.1        
+  IL_2934: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_2939: ldloc.0        
+  IL_293a: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::GetGoldAmount
+  IL_293f: ldarg.0        
+  IL_2940: ldfld          TailorOrderWindow::orderCost
+  IL_2945: bge.s          10581
+  IL_2947: ldstr          "Come back when you can afford my services."
+  IL_294c: ldc.i4.0       
+  IL_294d: ldnull         
+  IL_294e: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_2953: pop            
+  IL_2954: ret            
+  IL_2955: ldsfld         TailorOrderWindow::orderData
+  IL_295a: callvirt       ItemOrderData::DaysLeft
+  IL_295f: ldc.i4.1       
+  IL_2960: bgt.s          10609
+  IL_2962: ldstr          "Thank you. Come back tomorrow."
+  IL_2967: ldc.i4.0       
+  IL_2968: ldnull         
+  IL_2969: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_296e: pop            
+  IL_296f: br.s           10650
+  IL_2971: ldstr          "Thank you. Come back in "
+  IL_2976: ldsfld         TailorOrderWindow::orderData
+  IL_297b: callvirt       ItemOrderData::DaysLeft
+  IL_2980: stloc.1        
+  IL_2981: ldloca.s       local(0x0001)
+  IL_2983: call           System.Int32::ToString
+  IL_2988: ldstr          " days."
+  IL_298d: call           System.String::Concat
+  IL_2992: ldc.i4.0       
+  IL_2993: ldnull         
+  IL_2994: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_2999: pop            
+  IL_299a: ldloc.0        
+  IL_299b: ldarg.0        
+  IL_299c: ldfld          TailorOrderWindow::orderCost
+  IL_29a1: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::DeductGoldAmount
+  IL_29a6: pop            
+  IL_29a7: ldsfld         OrderService::OrderedItems
+  IL_29ac: ldsfld         TailorOrderWindow::orderData
+  IL_29b1: callvirt       ::Add
+  IL_29b6: ret            
+  IL_29b7: ldarg.1        
+  IL_29b8: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_29bd: newobj         ItemOrderData::.ctor
+  IL_29c2: stsfld         TailorOrderWindow::orderData
+  IL_29c7: ret            
+
+---- TailorOrderWindow::ReceiveOrderedItem rva=47c8
+  maxstack=4 locals_sig=token(0x11000016) size=235
+  IL_29d4: newobj         <>c__DisplayClass31_0::.ctor
+  IL_29d9: stloc.0        
+  IL_29da: ldstr          "[Order Service] ReceiveOrderedItem()"
+  IL_29df: call           UnityEngine.Debug::Log
+  IL_29e4: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_29e9: ldc.i4         360
+  IL_29ee: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_29f3: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_29f8: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_29fd: ldloc.0        
+  IL_29fe: ldc.i4.0       
+  IL_29ff: stfld          <>c__DisplayClass31_0::flags
+  IL_2a04: ldsfld         TailorOrderWindow::orderData
+  IL_2a09: brfalse        10903
+  IL_2a0e: ldstr          "[Order Service] Clothes"
+  IL_2a13: call           UnityEngine.Debug::Log
+  IL_2a18: newobj         DaggerfallWorkshop.Game.Items.ItemCollection::.ctor
+  IL_2a1d: stloc.1        
+  IL_2a1e: ldc.i4.s       9
+  IL_2a20: stloc.2        
+  IL_2a21: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2a26: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2a2b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_2a30: brfalse.s      10806
+  IL_2a32: ldc.i4.s       12
+  IL_2a34: br.s           10807
+  IL_2a36: ldc.i4.6       
+  IL_2a37: stloc.3        
+  IL_2a38: br.s           10850
+  IL_2a3a: ldloc.3        
+  IL_2a3b: ldsfld         TailorOrderWindow::orderData
+  IL_2a40: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2a45: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2a4a: stloc.s        local(0x0004)
+  IL_2a4c: ldloc.s        local(0x0004)
+  IL_2a4e: ldloc.2        
+  IL_2a4f: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_2a54: ldloc.1        
+  IL_2a55: ldloc.s        local(0x0004)
+  IL_2a57: ldc.i4.2       
+  IL_2a58: ldc.i4.0       
+  IL_2a59: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2a5e: ldloc.2        
+  IL_2a5f: ldc.i4.1       
+  IL_2a60: sub            
+  IL_2a61: stloc.2        
+  IL_2a62: ldloc.2        
+  IL_2a63: ldc.i4.0       
+  IL_2a64: bge.s          10810
+  IL_2a66: ldloc.1        
+  IL_2a67: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_2a6c: ldc.i4.1       
+  IL_2a6d: blt.s          10916
+  IL_2a6f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2a74: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_2a79: ldloc.1        
+  IL_2a7a: ldloc.0        
+  IL_2a7b: ldftn          <>c__DisplayClass31_0::<ReceiveOrderedItem>b__0
+  IL_2a81: newobj         ::.ctor
+  IL_2a86: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::SetChooseOne
+  IL_2a8b: ldstr          "dfuiOpenInventoryWindow"
+  IL_2a90: call           DaggerfallWorkshop.Game.DaggerfallUI::PostMessage
+  IL_2a95: br.s           10916
+  IL_2a97: ldstr          "What are you talking about?."
+  IL_2a9c: ldc.i4.0       
+  IL_2a9d: ldnull         
+  IL_2a9e: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_2aa3: pop            
+  IL_2aa4: ldsfld         OrderService::OrderedItems
+  IL_2aa9: ldsfld         TailorOrderWindow::orderData
+  IL_2aae: callvirt       ::Remove
+  IL_2ab3: pop            
+  IL_2ab4: newobj         ItemOrderData::.ctor
+  IL_2ab9: stsfld         TailorOrderWindow::orderData
+  IL_2abe: ret            
+
+---- TailorOrderWindow::GetSlotFromIndex rva=48bf
+  maxstack=8 locals_sig=None size=38
+  IL_2ac0: ldarg.0        
+  IL_2ac1: switch         [10968, 10971, 10974, 10977]
+  IL_2ad6: br.s           10980
+  IL_2ad8: ldc.i4.s       17
+  IL_2ada: ret            
+  IL_2adb: ldc.i4.s       24
+  IL_2add: ret            
+  IL_2ade: ldc.i4.s       26
+  IL_2ae0: ret            
+  IL_2ae1: ldc.i4.s       14
+  IL_2ae3: ret            
+  IL_2ae4: ldc.i4.m1      
+  IL_2ae5: ret            
+
+---- TailorOrderWindow::GetClothTemplate rva=48e8
+  maxstack=3 locals_sig=token(0x11000017) size=257
+  IL_2af4: ldarg.0        
+  IL_2af5: ldstr          " "
+  IL_2afa: ldstr          "_"
+  IL_2aff: callvirt       System.String::Replace
+  IL_2b04: starg.s        argument(0x0000)
+  IL_2b06: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2b0b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2b10: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_2b15: pop            
+  IL_2b16: ldc.i4.0       
+  IL_2b17: stloc.0        
+  IL_2b18: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2b1d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2b22: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_2b27: brtrue.s       11148
+  IL_2b29: ldtoken        typeref:DaggerfallWorkshop.Game.Items.MensClothing
+  IL_2b2e: call           System.Type::GetTypeFromHandle
+  IL_2b33: call           System.Enum::GetValues
+  IL_2b38: call           methodspec:System.Linq.Enumerable::Cast
+  IL_2b3d: call           methodspec:System.Linq.Enumerable::ToList
+  IL_2b42: ldc.i4         176
+  IL_2b47: stloc.1        
+  IL_2b48: callvirt       ::GetEnumerator
+  IL_2b4d: stloc.2        
+  IL_2b4e: br.s           11119
+  IL_2b50: ldloca.s       local(0x0002)
+  IL_2b52: call           ::get_Current
+  IL_2b57: stloc.3        
+  IL_2b58: ldloca.s       local(0x0003)
+  IL_2b5a: constrained.   typeref:DaggerfallWorkshop.Game.Items.MensClothing
+  IL_2b60: callvirt       System.Object::ToString
+  IL_2b65: ldarg.0        
+  IL_2b66: call           System.String::op_Equality
+  IL_2b6b: brfalse.s      11119
+  IL_2b6d: ldloc.3        
+  IL_2b6e: stloc.1        
+  IL_2b6f: ldloca.s       local(0x0002)
+  IL_2b71: call           ::MoveNext
+  IL_2b76: brtrue.s       11088
+  IL_2b78: leave.s        11144
+  IL_2b7a: ldloca.s       local(0x0002)
+  IL_2b7c: constrained.   typespec:1b00000e
+  IL_2b82: callvirt       System.IDisposable::Dispose
+  IL_2b87: endfinally     
+  IL_2b88: ldloc.1        
+  IL_2b89: stloc.0        
+  IL_2b8a: br.s           11251
+  IL_2b8c: ldtoken        typeref:DaggerfallWorkshop.Game.Items.WomensClothing
+  IL_2b91: call           System.Type::GetTypeFromHandle
+  IL_2b96: call           System.Enum::GetValues
+  IL_2b9b: call           methodspec:System.Linq.Enumerable::Cast
+  IL_2ba0: call           methodspec:System.Linq.Enumerable::ToList
+  IL_2ba5: ldc.i4         188
+  IL_2baa: stloc.s        local(0x0004)
+  IL_2bac: callvirt       ::GetEnumerator
+  IL_2bb1: stloc.s        local(0x0005)
+  IL_2bb3: br.s           11223
+  IL_2bb5: ldloca.s       local(0x0005)
+  IL_2bb7: call           ::get_Current
+  IL_2bbc: stloc.s        local(0x0006)
+  IL_2bbe: ldloca.s       local(0x0006)
+  IL_2bc0: constrained.   typeref:DaggerfallWorkshop.Game.Items.WomensClothing
+  IL_2bc6: callvirt       System.Object::ToString
+  IL_2bcb: ldarg.0        
+  IL_2bcc: call           System.String::op_Equality
+  IL_2bd1: brfalse.s      11223
+  IL_2bd3: ldloc.s        local(0x0006)
+  IL_2bd5: stloc.s        local(0x0004)
+  IL_2bd7: ldloca.s       local(0x0005)
+  IL_2bd9: call           ::MoveNext
+  IL_2bde: brtrue.s       11189
+  IL_2be0: leave.s        11248
+  IL_2be2: ldloca.s       local(0x0005)
+  IL_2be4: constrained.   typespec:1b000010
+  IL_2bea: callvirt       System.IDisposable::Dispose
+  IL_2bef: endfinally     
+  IL_2bf0: ldloc.s        local(0x0004)
+  IL_2bf2: stloc.0        
+  IL_2bf3: ldloc.0        
+  IL_2bf4: ret            
+
+---- TailorOrderWindow::SetOrderReady rva=4a14
+  maxstack=2 locals_sig=token(0x11000014) size=204
+  IL_2c20: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2c25: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_2c2a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_2c2f: callvirt       UnityEngine.Object::get_name
+  IL_2c34: stsfld         TailorOrderWindow::currentScene
+  IL_2c39: newobj         ItemOrderData::.ctor
+  IL_2c3e: stsfld         TailorOrderWindow::orderData
+  IL_2c43: ldc.i4.0       
+  IL_2c44: stsfld         TailorOrderWindow::orderingHelmet
+  IL_2c49: ldc.i4.0       
+  IL_2c4a: stsfld         TailorOrderWindow::orderingShield
+  IL_2c4f: ldstr          "currentScene = "
+  IL_2c54: ldsfld         TailorOrderWindow::currentScene
+  IL_2c59: callvirt       System.Object::ToString
+  IL_2c5e: call           System.String::Concat
+  IL_2c63: call           UnityEngine.Debug::Log
+  IL_2c68: ldsfld         OrderService::OrderedItems
+  IL_2c6d: callvirt       ::GetEnumerator
+  IL_2c72: stloc.0        
+  IL_2c73: br.s           11408
+  IL_2c75: ldloca.s       local(0x0000)
+  IL_2c77: call           ::get_Current
+  IL_2c7c: stloc.1        
+  IL_2c7d: ldloc.1        
+  IL_2c7e: ldsfld         TailorOrderWindow::currentScene
+  IL_2c83: callvirt       ItemOrderData::OrderedHere
+  IL_2c88: brfalse.s      11408
+  IL_2c8a: ldloc.1        
+  IL_2c8b: stsfld         TailorOrderWindow::orderData
+  IL_2c90: ldloca.s       local(0x0000)
+  IL_2c92: call           ::MoveNext
+  IL_2c97: brtrue.s       11381
+  IL_2c99: leave.s        11433
+  IL_2c9b: ldloca.s       local(0x0000)
+  IL_2c9d: constrained.   typespec:1b00000c
+  IL_2ca3: callvirt       System.IDisposable::Dispose
+  IL_2ca8: endfinally     
+  IL_2ca9: ldstr          "[Order Service] OrderReady = "
+  IL_2cae: ldsfld         TailorOrderWindow::orderData
+  IL_2cb3: callvirt       ItemOrderData::OrderReady
+  IL_2cb8: stloc.2        
+  IL_2cb9: ldloca.s       local(0x0002)
+  IL_2cbb: call           System.Boolean::ToString
+  IL_2cc0: call           System.String::Concat
+  IL_2cc5: call           UnityEngine.Debug::Log
+  IL_2cca: ldstr          "[Order Service] IsCompleteOrder = "
+  IL_2ccf: ldsfld         TailorOrderWindow::orderData
+  IL_2cd4: callvirt       ItemOrderData::IsCompleteOrder
+  IL_2cd9: stloc.2        
+  IL_2cda: ldloca.s       local(0x0002)
+  IL_2cdc: call           System.Boolean::ToString
+  IL_2ce1: call           System.String::Concat
+  IL_2ce6: call           UnityEngine.Debug::Log
+  IL_2ceb: ret            
+
+---- TailorOrderWindow::GetButtonLabel rva=4afc
+  maxstack=2 locals_sig=None size=88
+  IL_2d08: ldsfld         TailorOrderWindow::orderData
+  IL_2d0d: ldsfld         TailorOrderWindow::currentScene
+  IL_2d12: callvirt       ItemOrderData::OrderedHere
+  IL_2d17: brfalse.s      11563
+  IL_2d19: ldsfld         TailorOrderWindow::orderData
+  IL_2d1e: callvirt       ItemOrderData::OrderReady
+  IL_2d23: brtrue.s       11563
+  IL_2d25: ldstr          "PICK UP ORDER"
+  IL_2d2a: ret            
+  IL_2d2b: ldsfld         TailorOrderWindow::orderData
+  IL_2d30: callvirt       ItemOrderData::OrderReady
+  IL_2d35: brtrue.s       11610
+  IL_2d37: ldsfld         OrderService::buildingType
+  IL_2d3c: ldc.i4.2       
+  IL_2d3d: bne.un.s       11589
+  IL_2d3f: ldstr          "ORDER ARMOR"
+  IL_2d44: ret            
+  IL_2d45: ldsfld         OrderService::buildingType
+  IL_2d4a: ldc.i4.s       13
+  IL_2d4c: bne.un.s       11604
+  IL_2d4e: ldstr          "ORDER WEAPON"
+  IL_2d53: ret            
+  IL_2d54: ldstr          "ORDER ITEM"
+  IL_2d59: ret            
+  IL_2d5a: ldstr          "PICK UP ORDER"
+  IL_2d5f: ret            
+==== TYPE OrderService.ItemOrderData (fields: ['sceneName', 'timeStarted', 'timeFinished', 'pickedWpnMat', 'pickedArmrMat', 'pickedItemTemplate', 'isPlate', 'isChain', 'isLeather', 'isHelmet', 'isShield', 'orderName', 'value'])
+
+---- ItemOrderData::OrderNewItem rva=4b60
+  maxstack=5 locals_sig=token(0x11000018) size=558
+  IL_2d6c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2d71: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2d76: stloc.1        
+  IL_2d77: ldarg.0        
+  IL_2d78: call           ItemOrderData::IsWeapon
+  IL_2d7d: brfalse.s      11701
+  IL_2d7f: ldc.i4.3       
+  IL_2d80: ldarg.0        
+  IL_2d81: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2d86: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2d8b: stloc.0        
+  IL_2d8c: ldloc.0        
+  IL_2d8d: ldarg.0        
+  IL_2d8e: ldfld          ItemOrderData::pickedWpnMat
+  IL_2d93: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyWeaponMaterial
+  IL_2d98: ldarg.0        
+  IL_2d99: ldloc.0        
+  IL_2d9a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_2d9f: stfld          ItemOrderData::orderName
+  IL_2da4: ldarg.0        
+  IL_2da5: ldloc.0        
+  IL_2da6: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::value
+  IL_2dab: stfld          ItemOrderData::value
+  IL_2db0: br             12112
+  IL_2db5: ldarg.0        
+  IL_2db6: call           ItemOrderData::IsArmor
+  IL_2dbb: brfalse        12054
+  IL_2dc0: ldarg.0        
+  IL_2dc1: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2dc6: stloc.2        
+  IL_2dc7: ldsfld         OrderService::RpriArmrs
+  IL_2dcc: brfalse        11955
+  IL_2dd1: ldarg.0        
+  IL_2dd2: ldfld          ItemOrderData::isLeather
+  IL_2dd7: brtrue.s       11748
+  IL_2dd9: ldarg.0        
+  IL_2dda: ldfld          ItemOrderData::isChain
+  IL_2ddf: brfalse        11955
+  IL_2de4: ldarg.0        
+  IL_2de5: ldfld          ItemOrderData::isLeather
+  IL_2dea: brfalse.s      11864
+  IL_2dec: ldarg.0        
+  IL_2ded: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2df2: stloc.3        
+  IL_2df3: ldloc.3        
+  IL_2df4: ldc.i4.s       102
+  IL_2df6: sub            
+  IL_2df7: switch         [11805, 11840, 11816, 11848, 11856, 11824, 11832]
+  IL_2e18: br             11948
+  IL_2e1d: ldc.i4         520
+  IL_2e22: stloc.2        
+  IL_2e23: br             11948
+  IL_2e28: ldc.i4         521
+  IL_2e2d: stloc.2        
+  IL_2e2e: br.s           11948
+  IL_2e30: ldc.i4         522
+  IL_2e35: stloc.2        
+  IL_2e36: br.s           11948
+  IL_2e38: ldc.i4         523
+  IL_2e3d: stloc.2        
+  IL_2e3e: br.s           11948
+  IL_2e40: ldc.i4         524
+  IL_2e45: stloc.2        
+  IL_2e46: br.s           11948
+  IL_2e48: ldc.i4         525
+  IL_2e4d: stloc.2        
+  IL_2e4e: br.s           11948
+  IL_2e50: ldc.i4         526
+  IL_2e55: stloc.2        
+  IL_2e56: br.s           11948
+  IL_2e58: ldarg.0        
+  IL_2e59: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2e5e: stloc.3        
+  IL_2e5f: ldloc.3        
+  IL_2e60: ldc.i4.s       102
+  IL_2e62: sub            
+  IL_2e63: switch         [11910, 11948, 11918, 11934, 11942, 11948, 11926]
+  IL_2e84: br.s           11948
+  IL_2e86: ldc.i4         515
+  IL_2e8b: stloc.2        
+  IL_2e8c: br.s           11948
+  IL_2e8e: ldc.i4         516
+  IL_2e93: stloc.2        
+  IL_2e94: br.s           11948
+  IL_2e96: ldc.i4         519
+  IL_2e9b: stloc.2        
+  IL_2e9c: br.s           11948
+  IL_2e9e: ldc.i4         517
+  IL_2ea3: stloc.2        
+  IL_2ea4: br.s           11948
+  IL_2ea6: ldc.i4         518
+  IL_2eab: stloc.2        
+  IL_2eac: ldarg.0        
+  IL_2ead: ldloc.2        
+  IL_2eae: stfld          ItemOrderData::pickedItemTemplate
+  IL_2eb3: ldc.i4.2       
+  IL_2eb4: ldarg.0        
+  IL_2eb5: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2eba: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2ebf: stloc.0        
+  IL_2ec0: ldloc.0        
+  IL_2ec1: ldloc.1        
+  IL_2ec2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_2ec7: ldloc.1        
+  IL_2ec8: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_2ecd: ldarg.0        
+  IL_2ece: ldfld          ItemOrderData::pickedArmrMat
+  IL_2ed3: ldc.i4.0       
+  IL_2ed4: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyArmorSettings
+  IL_2ed9: ldarg.0        
+  IL_2eda: ldloc.0        
+  IL_2edb: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_EquipSlot
+  IL_2ee0: ldc.i4.s       12
+  IL_2ee2: beq.s          12007
+  IL_2ee4: ldc.i4.0       
+  IL_2ee5: br.s           12008
+  IL_2ee7: ldc.i4.1       
+  IL_2ee8: stfld          ItemOrderData::isHelmet
+  IL_2eed: ldarg.0        
+  IL_2eee: ldloc.0        
+  IL_2eef: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsShield
+  IL_2ef4: stfld          ItemOrderData::isShield
+  IL_2ef9: ldarg.0        
+  IL_2efa: ldloc.0        
+  IL_2efb: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_2f00: stfld          ItemOrderData::orderName
+  IL_2f05: ldarg.0        
+  IL_2f06: ldloc.0        
+  IL_2f07: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::value
+  IL_2f0c: ldc.i4.s       50
+  IL_2f0e: add            
+  IL_2f0f: stfld          ItemOrderData::value
+  IL_2f14: br.s           12112
+  IL_2f16: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2f1b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2f20: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_2f25: brfalse.s      12075
+  IL_2f27: ldc.i4.s       12
+  IL_2f29: br.s           12076
+  IL_2f2b: ldc.i4.6       
+  IL_2f2c: ldarg.0        
+  IL_2f2d: ldfld          ItemOrderData::pickedItemTemplate
+  IL_2f32: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2f37: stloc.0        
+  IL_2f38: ldarg.0        
+  IL_2f39: ldloc.0        
+  IL_2f3a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_2f3f: stfld          ItemOrderData::orderName
+  IL_2f44: ldarg.0        
+  IL_2f45: ldloc.0        
+  IL_2f46: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::value
+  IL_2f4b: stfld          ItemOrderData::value
+  IL_2f50: ldarg.0        
+  IL_2f51: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2f56: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_2f5b: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_2f60: callvirt       UnityEngine.Object::get_name
+  IL_2f65: stfld          ItemOrderData::sceneName
+  IL_2f6a: ldarg.0        
+  IL_2f6b: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2f70: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_2f75: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_2f7a: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToSeconds
+  IL_2f7f: stfld          ItemOrderData::timeStarted
+  IL_2f84: ldarg.0        
+  IL_2f85: ldarg.0        
+  IL_2f86: ldfld          ItemOrderData::timeStarted
+  IL_2f8b: ldarg.1        
+  IL_2f8c: ldc.i4         86400
+  IL_2f91: mul            
+  IL_2f92: conv.i8        
+  IL_2f93: add            
+  IL_2f94: stfld          ItemOrderData::timeFinished
+  IL_2f99: ret            
+
+---- ItemOrderData::OrderedHere rva=4d9a
+  maxstack=8 locals_sig=None size=18
+  IL_2f9b: ldarg.1        
+  IL_2f9c: ldarg.0        
+  IL_2f9d: ldfld          ItemOrderData::sceneName
+  IL_2fa2: call           System.String::op_Equality
+  IL_2fa7: brfalse.s      12203
+  IL_2fa9: ldc.i4.1       
+  IL_2faa: ret            
+  IL_2fab: ldc.i4.0       
+  IL_2fac: ret            
+
+---- ItemOrderData::DaysLeft rva=4db0
+  maxstack=2 locals_sig=token(0x11000019) size=91
+  IL_2fbc: ldarg.0        
+  IL_2fbd: ldfld          ItemOrderData::timeFinished
+  IL_2fc2: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2fc7: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_2fcc: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_2fd1: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToSeconds
+  IL_2fd6: sub            
+  IL_2fd7: ldc.i4         86400
+  IL_2fdc: conv.i8        
+  IL_2fdd: div.un         
+  IL_2fde: stloc.0        
+  IL_2fdf: ldarg.0        
+  IL_2fe0: ldfld          ItemOrderData::timeFinished
+  IL_2fe5: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2fea: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_2fef: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_2ff4: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToSeconds
+  IL_2ff9: sub            
+  IL_2ffa: ldc.i4         3600
+  IL_2fff: conv.i8        
+  IL_3000: div.un         
+  IL_3001: stloc.1        
+  IL_3002: ldloc.1        
+  IL_3003: ldc.i4.s       13
+  IL_3005: conv.i8        
+  IL_3006: bge.un.s       12298
+  IL_3008: ldc.i4.0       
+  IL_3009: ret            
+  IL_300a: ldloc.1        
+  IL_300b: ldc.i4.s       36
+  IL_300d: conv.i8        
+  IL_300e: bge.un.s       12306
+  IL_3010: ldc.i4.1       
+  IL_3011: ret            
+  IL_3012: ldloc.0        
+  IL_3013: conv.i4        
+  IL_3014: ldc.i4.1       
+  IL_3015: add            
+  IL_3016: ret            
+
+---- ItemOrderData::OrderReady rva=4e17
+  maxstack=8 locals_sig=None size=40
+  IL_3018: ldarg.0        
+  IL_3019: call           ItemOrderData::IsCompleteOrder
+  IL_301e: brfalse.s      12350
+  IL_3020: ldarg.0        
+  IL_3021: ldfld          ItemOrderData::timeFinished
+  IL_3026: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_302b: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_3030: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_3035: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToSeconds
+  IL_303a: bgt.un.s       12350
+  IL_303c: ldc.i4.1       
+  IL_303d: ret            
+  IL_303e: ldc.i4.0       
+  IL_303f: ret            
+
+---- ItemOrderData::IsCompleteOrder rva=4e40
+  maxstack=8 locals_sig=None size=44
+  IL_3041: ldarg.0        
+  IL_3042: ldfld          ItemOrderData::sceneName
+  IL_3047: brfalse.s      12395
+  IL_3049: ldarg.0        
+  IL_304a: ldfld          ItemOrderData::timeStarted
+  IL_304f: brfalse.s      12395
+  IL_3051: ldarg.0        
+  IL_3052: ldfld          ItemOrderData::timeFinished
+  IL_3057: brfalse.s      12395
+  IL_3059: ldarg.0        
+  IL_305a: ldfld          ItemOrderData::pickedItemTemplate
+  IL_305f: brfalse.s      12395
+  IL_3061: ldarg.0        
+  IL_3062: ldfld          ItemOrderData::orderName
+  IL_3067: brfalse.s      12395
+  IL_3069: ldc.i4.1       
+  IL_306a: ret            
+  IL_306b: ldc.i4.0       
+  IL_306c: ret            
+
+---- ItemOrderData::SetTemplate rva=4e6d
+  maxstack=8 locals_sig=None size=8
+  IL_306e: ldarg.0        
+  IL_306f: ldarg.1        
+  IL_3070: stfld          ItemOrderData::pickedItemTemplate
+  IL_3075: ret            
+
+---- ItemOrderData::SetArmorMat rva=4e76
+  maxstack=8 locals_sig=None size=8
+  IL_3077: ldarg.0        
+  IL_3078: ldarg.1        
+  IL_3079: stfld          ItemOrderData::pickedArmrMat
+  IL_307e: ret            
+
+---- ItemOrderData::SetWeaponMat rva=4e7f
+  maxstack=8 locals_sig=None size=8
+  IL_3080: ldarg.0        
+  IL_3081: ldarg.1        
+  IL_3082: stfld          ItemOrderData::pickedWpnMat
+  IL_3087: ret            
+
+---- ItemOrderData::SetArmorBools rva=4e88
+  maxstack=8 locals_sig=None size=22
+  IL_3089: ldarg.0        
+  IL_308a: ldarg.1        
+  IL_308b: stfld          ItemOrderData::isPlate
+  IL_3090: ldarg.0        
+  IL_3091: ldarg.2        
+  IL_3092: stfld          ItemOrderData::isChain
+  IL_3097: ldarg.0        
+  IL_3098: ldarg.3        
+  IL_3099: stfld          ItemOrderData::isLeather
+  IL_309e: ret            
+
+---- ItemOrderData::IsArmor rva=4e9f
+  maxstack=8 locals_sig=None size=13
+  IL_30a0: ldarg.0        
+  IL_30a1: ldfld          ItemOrderData::pickedArmrMat
+  IL_30a6: ldc.i4.m1      
+  IL_30a7: beq.s          12459
+  IL_30a9: ldc.i4.1       
+  IL_30aa: ret            
+  IL_30ab: ldc.i4.0       
+  IL_30ac: ret            
+
+---- ItemOrderData::IsWeapon rva=4ead
+  maxstack=8 locals_sig=None size=13
+  IL_30ae: ldarg.0        
+  IL_30af: ldfld          ItemOrderData::pickedWpnMat
+  IL_30b4: ldc.i4.m1      
+  IL_30b5: beq.s          12473
+  IL_30b7: ldc.i4.1       
+  IL_30b8: ret            
+  IL_30b9: ldc.i4.0       
+  IL_30ba: ret            
+
+---- ItemOrderData::GetVariants rva=4ebc
+  maxstack=2 locals_sig=token(0x1100000A) size=117
+  IL_30c8: ldarg.0        
+  IL_30c9: call           ItemOrderData::IsArmor
+  IL_30ce: brfalse.s      12594
+  IL_30d0: ldarg.0        
+  IL_30d1: ldfld          ItemOrderData::isHelmet
+  IL_30d6: brfalse.s      12514
+  IL_30d8: ldarg.0        
+  IL_30d9: ldfld          ItemOrderData::isLeather
+  IL_30de: brtrue.s       12514
+  IL_30e0: ldc.i4.6       
+  IL_30e1: ret            
+  IL_30e2: ldarg.0        
+  IL_30e3: ldfld          ItemOrderData::isPlate
+  IL_30e8: brfalse.s      12574
+  IL_30ea: ldarg.0        
+  IL_30eb: ldfld          ItemOrderData::pickedItemTemplate
+  IL_30f0: stloc.0        
+  IL_30f1: ldloc.0        
+  IL_30f2: ldc.i4.s       102
+  IL_30f4: sub            
+  IL_30f5: switch         [12568, 12603, 12570, 12568, 12568, 12603, 12572]
+  IL_3116: br.s           12603
+  IL_3118: ldc.i4.3       
+  IL_3119: ret            
+  IL_311a: ldc.i4.4       
+  IL_311b: ret            
+  IL_311c: ldc.i4.2       
+  IL_311d: ret            
+  IL_311e: ldarg.0        
+  IL_311f: ldfld          ItemOrderData::isLeather
+  IL_3124: brfalse.s      12603
+  IL_3126: ldarg.0        
+  IL_3127: ldfld          ItemOrderData::pickedItemTemplate
+  IL_312c: ldc.i4.s       104
+  IL_312e: bne.un.s       12603
+  IL_3130: ldc.i4.2       
+  IL_3131: ret            
+  IL_3132: ldarg.0        
+  IL_3133: call           ItemOrderData::IsWeapon
+  IL_3138: pop            
+  IL_3139: ldc.i4.1       
+  IL_313a: ret            
+  IL_313b: ldc.i4.1       
+  IL_313c: ret            
+
+---- ItemOrderData::.ctor rva=4f3d
+  maxstack=8 locals_sig=None size=21
+  IL_313e: ldarg.0        
+  IL_313f: ldc.i4.m1      
+  IL_3140: stfld          ItemOrderData::pickedWpnMat
+  IL_3145: ldarg.0        
+  IL_3146: ldc.i4.m1      
+  IL_3147: stfld          ItemOrderData::pickedArmrMat
+  IL_314c: ldarg.0        
+  IL_314d: call           System.Object::.ctor
+  IL_3152: ret            
+==== TYPE .<>c__DisplayClass38_0 (fields: ['flags'])
+
+---- <>c__DisplayClass38_0::.ctor rva=2050
+  maxstack=8 locals_sig=None size=7
+  IL_0251: ldarg.0        
+  IL_0252: call           System.Object::.ctor
+  IL_0257: ret            
+
+---- <>c__DisplayClass38_0::<ReceiveOrderedItem>b__0 rva=4f53
+  maxstack=8 locals_sig=None size=13
+  IL_3154: ldarg.0        
+  IL_3155: ldarg.0        
+  IL_3156: ldfld          <>c__DisplayClass38_0::flags
+  IL_315b: stfld          <>c__DisplayClass38_0::flags
+  IL_3160: ret            
+==== TYPE .MensChest (fields: ['value__', 'Straps', 'Armbands', 'Kimono', 'Fancy_Armbands', 'Sash', 'Eodoric', 'Dwynnen_surcoat', 'Short_tunic', 'Formal_tunic', 'Toga', 'Reversible_tunic', 'Plain_robes', 'Priest_robes', 'Short_shirt', 'Long_shirt', 'Open_Tunic', 'Wrap', 'Anticlere_Surcoat', 'Challenger_Straps', 'Vest', 'Champion_straps'])
+==== TYPE .MensLegs (fields: ['value__', 'Casual_pants', 'Breeches', 'Short_skirt', 'Khajiit_suit', 'Loincloth', 'Long_Skirt'])
+==== TYPE .MensFeet (fields: ['value__', 'Shoes', 'Tall_Boots', 'Boots', 'Sandals'])
+==== TYPE .MensCloaks (fields: ['value__', 'Casual_cloak', 'Formal_cloak'])
+==== TYPE .WomensChest (fields: ['value__', 'Brassier', 'Formal_brassier', 'Peasant_blouse', 'Eodoric', 'Formal_eodoric', 'Evening_gown', 'Day_gown', 'Casual_dress', 'Strapless_dress', 'Plain_robes', 'Priestess_robes', 'Short_shirt', 'Long_shirt', 'Open_tunic', 'Vest'])
+==== TYPE .WomensLegs (fields: ['value__', 'Casual_pants', 'Khajiit_suit', 'Loincloth', 'Wrap', 'Long_skirt', 'Tights'])
+==== TYPE .WomensFeet (fields: ['value__', 'Shoes', 'Tall_boots', 'Boots', 'Sandals'])
+==== TYPE .WomensCloaks (fields: ['value__', 'Casual_cloak', 'Formal_cloak'])
+==== TYPE .<>c__DisplayClass31_0 (fields: ['flags'])
+
+---- <>c__DisplayClass31_0::.ctor rva=2050
+  maxstack=8 locals_sig=None size=7
+  IL_0251: ldarg.0        
+  IL_0252: call           System.Object::.ctor
+  IL_0257: ret            
+
+---- <>c__DisplayClass31_0::<ReceiveOrderedItem>b__0 rva=4f61
+  maxstack=8 locals_sig=None size=13
+  IL_3162: ldarg.0        
+  IL_3163: ldarg.0        
+  IL_3164: ldfld          <>c__DisplayClass31_0::flags
+  IL_3169: stfld          <>c__DisplayClass31_0::flags
+  IL_316e: ret            

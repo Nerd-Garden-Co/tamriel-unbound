@@ -1,0 +1,31 @@
+{
+  "format": "tuo-pack",
+  "name": "sigil-cults",
+  "title": "SIGIL",
+  "version": "1.9",
+  "author": "author not named in the archive (Nexus 224)",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "SIGIL's New Cults lines near cities, hamlets, farms, graves and dungeon exteriors: cults of the Deep, Fist, Gehenna, Lawbringers, Stargazers and Sun, prophets, gem and potion sellers, envoys, ambushes. 46 of its 150 encounters name Daggerfall Enemy Expansion foes, so it waits for the dex pack (Nexus 224).",
+    "requires": [
+      "dex"
+    ]
+  },
+  "online": "player",
+  "credits": {
+    "what": "150 AZCULT* quests and the QuestList-SIGIL table, verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "author not named in the archive (Nexus 224)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/224"
+  },
+  "registry": {
+    "takes": "the 150 AZCULT* quests and QuestList-SIGIL.txt, verbatim; pack named sigil-cults because the tree's own sigil is its online weapon law",
+    "upstream": "author not named in the archive (Nexus 224)",
+    "readFrom": "shipped .zip SIGIL (1.9)-224-1-9-1707226595 (sha256 f9ccbf871c7ac788...), QuestPacks/SIGIL/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

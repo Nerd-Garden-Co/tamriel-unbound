@@ -1,0 +1,685 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE HorribleHordesMod.HorribleHordes (fields: ['mod', 'dexDetected', 'hordeAdjustSetting', 'hordeAdjust', 'entityBehaviour', 'enemyEntity', 'enemySenses', 'enemyMotor', 'npcBillboardPos'])
+
+---- HorribleHordes::Init rva=2050
+  maxstack=3 locals_sig=None size=161
+  IL_025c: ldarg.0        
+  IL_025d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0262: stsfld         HorribleHordes::mod
+  IL_0267: ldsfld         HorribleHordes::mod
+  IL_026c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0271: newobj         UnityEngine.GameObject::.ctor
+  IL_0276: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027b: pop            
+  IL_027c: ldnull         
+  IL_027d: ldftn          HorribleHordes::CheckOnDungeonEntrance
+  IL_0283: newobj         OnTransitionDungeonInteriorEventHandler::.ctor
+  IL_0288: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonInterior
+  IL_028d: ldsfld         HorribleHordes::mod
+  IL_0292: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0297: ldstr          "Difficulty"
+  IL_029c: ldstr          "HordeAdjustment"
+  IL_02a1: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_02a6: stsfld         HorribleHordes::hordeAdjustSetting
+  IL_02ab: ldstr          "[Horrible Hordes] hordeAdjustSetting = "
+  IL_02b0: ldsflda        HorribleHordes::hordeAdjustSetting
+  IL_02b5: call           System.Int32::ToString
+  IL_02ba: call           System.String::Concat
+  IL_02bf: call           UnityEngine.Debug::Log
+  IL_02c4: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_02c9: ldstr          "76557441-7025-402e-a145-e3e1a28a093d"
+  IL_02ce: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_02d3: brfalse.s      743
+  IL_02d5: ldstr          "[Horrible Hordes] DEX is active"
+  IL_02da: call           UnityEngine.Debug::Log
+  IL_02df: ldc.i4.1       
+  IL_02e0: stsfld         HorribleHordes::dexDetected
+  IL_02e5: br.s           753
+  IL_02e7: ldstr          "[Horrible Hordes] DEX is not detected"
+  IL_02ec: call           UnityEngine.Debug::Log
+  IL_02f1: ldsfld         HorribleHordes::mod
+  IL_02f6: ldc.i4.1       
+  IL_02f7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02fc: ret            
+
+---- HorribleHordes::Start rva=20fd
+  maxstack=8 locals_sig=None size=1
+  IL_02fe: ret            
+
+---- HorribleHordes::CheckOnDungeonEntrance rva=2100
+  maxstack=3 locals_sig=token(0x11000001) size=511
+  IL_030c: ldsfld         HorribleHordes::hordeAdjustSetting
+  IL_0311: stloc.1        
+  IL_0312: ldloc.1        
+  IL_0313: switch         [810, 819, 827, 858]
+  IL_0328: br.s           865
+  IL_032a: ldc.i4.s       10
+  IL_032c: stsfld         HorribleHordes::hordeAdjust
+  IL_0331: br.s           865
+  IL_0333: ldc.i4.0       
+  IL_0334: stsfld         HorribleHordes::hordeAdjust
+  IL_0339: br.s           865
+  IL_033b: ldc.i4.0       
+  IL_033c: ldc.i4.s       12
+  IL_033e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0343: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0348: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_034d: sub            
+  IL_034e: call           UnityEngine.Mathf::Max
+  IL_0353: stsfld         HorribleHordes::hordeAdjust
+  IL_0358: br.s           865
+  IL_035a: ldc.i4.s       -10
+  IL_035c: stsfld         HorribleHordes::hordeAdjust
+  IL_0361: newobj         ::.ctor
+  IL_0366: stsfld         HorribleHordes::npcBillboardPos
+  IL_036b: ldtoken        typeref:DaggerfallWorkshop.Billboard
+  IL_0370: call           System.Type::GetTypeFromHandle
+  IL_0375: call           UnityEngine.Object::FindObjectsOfType
+  IL_037a: castclass      typespec:1b000002
+  IL_037f: stloc.2        
+  IL_0380: ldc.i4.0       
+  IL_0381: stloc.1        
+  IL_0382: br.s           963
+  IL_0384: ldloc.2        
+  IL_0385: ldloc.1        
+  IL_0386: ldelem.ref     
+  IL_0387: stloc.3        
+  IL_0388: ldloc.3        
+  IL_0389: callvirt       UnityEngine.Object::get_name
+  IL_038e: call           HorribleHordes::NPCbillCheck
+  IL_0393: brfalse.s      959
+  IL_0395: ldloc.3        
+  IL_0396: callvirt       UnityEngine.Object::get_name
+  IL_039b: ldstr          "added to npcBillboardPos"
+  IL_03a0: call           System.String::Concat
+  IL_03a5: call           UnityEngine.Debug::Log
+  IL_03aa: ldsfld         HorribleHordes::npcBillboardPos
+  IL_03af: ldloc.3        
+  IL_03b0: callvirt       UnityEngine.Component::get_transform
+  IL_03b5: callvirt       UnityEngine.Transform::get_position
+  IL_03ba: callvirt       ::Add
+  IL_03bf: ldloc.1        
+  IL_03c0: ldc.i4.1       
+  IL_03c1: add            
+  IL_03c2: stloc.1        
+  IL_03c3: ldloc.1        
+  IL_03c4: ldloc.2        
+  IL_03c5: ldlen          
+  IL_03c6: conv.i4        
+  IL_03c7: blt.s          900
+  IL_03c9: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_03ce: stloc.0        
+  IL_03cf: ldc.i4.0       
+  IL_03d0: stloc.s        local(0x0004)
+  IL_03d2: br             1280
+  IL_03d7: ldloc.0        
+  IL_03d8: ldloc.s        local(0x0004)
+  IL_03da: ldelem.ref     
+  IL_03db: stsfld         HorribleHordes::entityBehaviour
+  IL_03e0: ldsfld         HorribleHordes::entityBehaviour
+  IL_03e5: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_03ea: ldc.i4.4       
+  IL_03eb: bne.un         1274
+  IL_03f0: ldsfld         HorribleHordes::entityBehaviour
+  IL_03f5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_03fa: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_03ff: stsfld         HorribleHordes::enemyEntity
+  IL_0404: ldsfld         HorribleHordes::entityBehaviour
+  IL_0409: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_040e: stsfld         HorribleHordes::enemySenses
+  IL_0413: ldsfld         HorribleHordes::entityBehaviour
+  IL_0418: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_041d: stsfld         HorribleHordes::enemyMotor
+  IL_0422: ldsfld         HorribleHordes::enemyEntity
+  IL_0427: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_042c: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_0431: stloc.s        local(0x0005)
+  IL_0433: ldc.i4.0       
+  IL_0434: ldc.i4.s       20
+  IL_0436: ldsfld         HorribleHordes::hordeAdjust
+  IL_043b: sub            
+  IL_043c: call           UnityEngine.Random::Range
+  IL_0441: stloc.s        local(0x0006)
+  IL_0443: ldloc.s        local(0x0006)
+  IL_0445: ldc.i4.0       
+  IL_0446: ble            1227
+  IL_044b: ldsfld         HorribleHordes::entityBehaviour
+  IL_0450: callvirt       UnityEngine.Component::get_transform
+  IL_0455: callvirt       UnityEngine.Transform::get_position
+  IL_045a: call           HorribleHordes::npcBillboardClose
+  IL_045f: brtrue.s       1227
+  IL_0461: ldloc.s        local(0x0005)
+  IL_0463: stloc.1        
+  IL_0464: ldloc.1        
+  IL_0465: ldc.i4.s       21
+  IL_0467: bgt.s          1157
+  IL_0469: ldloc.1        
+  IL_046a: ldc.i4.3       
+  IL_046b: bgt.s          1145
+  IL_046d: ldloc.1        
+  IL_046e: brfalse.s      1192
+  IL_0470: ldloc.1        
+  IL_0471: ldc.i4.3       
+  IL_0472: beq.s          1192
+  IL_0474: br             1274
+  IL_0479: ldloc.1        
+  IL_047a: ldc.i4.s       12
+  IL_047c: beq.s          1205
+  IL_047e: ldloc.1        
+  IL_047f: ldc.i4.s       21
+  IL_0481: beq.s          1205
+  IL_0483: br.s           1274
+  IL_0485: ldloc.1        
+  IL_0486: ldc.i4.s       33
+  IL_0488: bgt.s          1176
+  IL_048a: ldloc.1        
+  IL_048b: ldc.i4.s       24
+  IL_048d: beq.s          1205
+  IL_048f: ldloc.1        
+  IL_0490: ldc.i4.s       32
+  IL_0492: sub            
+  IL_0493: ldc.i4.1       
+  IL_0494: ble.un.s       1216
+  IL_0496: br.s           1274
+  IL_0498: ldloc.1        
+  IL_0499: ldc.i4         256
+  IL_049e: beq.s          1192
+  IL_04a0: ldloc.1        
+  IL_04a1: ldc.i4         260
+  IL_04a6: bne.un.s       1274
+  IL_04a8: ldloc.s        local(0x0005)
+  IL_04aa: ldloc.s        local(0x0006)
+  IL_04ac: ldc.i4.4       
+  IL_04ad: div            
+  IL_04ae: call           HorribleHordes::AddVermin
+  IL_04b3: br.s           1274
+  IL_04b5: ldloc.s        local(0x0005)
+  IL_04b7: ldloc.s        local(0x0006)
+  IL_04b9: call           HorribleHordes::AddOrcs
+  IL_04be: br.s           1274
+  IL_04c0: ldloc.s        local(0x0005)
+  IL_04c2: ldloc.s        local(0x0006)
+  IL_04c4: call           HorribleHordes::AddSkeletons
+  IL_04c9: br.s           1274
+  IL_04cb: ldsfld         HorribleHordes::entityBehaviour
+  IL_04d0: callvirt       UnityEngine.Component::get_transform
+  IL_04d5: callvirt       UnityEngine.Transform::get_position
+  IL_04da: call           HorribleHordes::npcBillboardClose
+  IL_04df: brfalse.s      1274
+  IL_04e1: ldstr          "npc close for "
+  IL_04e6: ldsfld         HorribleHordes::enemyEntity
+  IL_04eb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Name
+  IL_04f0: call           System.String::Concat
+  IL_04f5: call           UnityEngine.Debug::Log
+  IL_04fa: ldloc.s        local(0x0004)
+  IL_04fc: ldc.i4.1       
+  IL_04fd: add            
+  IL_04fe: stloc.s        local(0x0004)
+  IL_0500: ldloc.s        local(0x0004)
+  IL_0502: ldloc.0        
+  IL_0503: ldlen          
+  IL_0504: conv.i4        
+  IL_0505: blt            983
+  IL_050a: ret            
+
+---- HorribleHordes::AddVermin rva=230c
+  maxstack=6 locals_sig=token(0x11000002) size=134
+  IL_0518: ldarg.1        
+  IL_0519: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_051e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0523: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0528: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_052d: ldc.i4.s       10
+  IL_052f: div            
+  IL_0530: ldc.i4.5       
+  IL_0531: sub            
+  IL_0532: sub            
+  IL_0533: starg.s        argument(0x0001)
+  IL_0535: ldc.i4.0       
+  IL_0536: ldarg.1        
+  IL_0537: call           UnityEngine.Mathf::Max
+  IL_053c: starg.s        argument(0x0001)
+  IL_053e: ldsfld         HorribleHordes::enemyMotor
+  IL_0543: callvirt       UnityEngine.Component::get_transform
+  IL_0548: callvirt       UnityEngine.Transform::get_position
+  IL_054d: ldsfld         HorribleHordes::enemyMotor
+  IL_0552: callvirt       UnityEngine.Component::get_transform
+  IL_0557: callvirt       UnityEngine.Transform::get_forward
+  IL_055c: ldc.r4         0.10000000149011612
+  IL_0561: call           UnityEngine.Vector3::op_Multiply
+  IL_0566: call           UnityEngine.Vector3::op_Addition
+  IL_056b: ldsfld         HorribleHordes::enemyEntity
+  IL_0570: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_0575: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_057a: ldarg.1        
+  IL_057b: ldc.i4.0       
+  IL_057c: ldnull         
+  IL_057d: ldc.i4.0       
+  IL_057e: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_0583: stloc.0        
+  IL_0584: ldloc.0        
+  IL_0585: ldlen          
+  IL_0586: conv.i4        
+  IL_0587: starg.s        argument(0x0001)
+  IL_0589: br.s           1433
+  IL_058b: ldarg.1        
+  IL_058c: ldc.i4.1       
+  IL_058d: sub            
+  IL_058e: starg.s        argument(0x0001)
+  IL_0590: ldloc.0        
+  IL_0591: ldarg.1        
+  IL_0592: ldelem.ref     
+  IL_0593: ldc.i4.1       
+  IL_0594: callvirt       UnityEngine.GameObject::SetActive
+  IL_0599: ldarg.1        
+  IL_059a: ldc.i4.0       
+  IL_059b: bgt.s          1419
+  IL_059d: ret            
+
+---- HorribleHordes::AddOrcs rva=23a0
+  maxstack=6 locals_sig=token(0x11000002) size=386
+  IL_05ac: ldarg.1        
+  IL_05ad: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_05b2: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_05b7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_05bc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_05c1: ldc.i4.s       10
+  IL_05c3: div            
+  IL_05c4: ldc.i4.5       
+  IL_05c5: sub            
+  IL_05c6: sub            
+  IL_05c7: starg.s        argument(0x0001)
+  IL_05c9: ldc.i4.0       
+  IL_05ca: ldarg.1        
+  IL_05cb: call           UnityEngine.Mathf::Max
+  IL_05d0: starg.s        argument(0x0001)
+  IL_05d2: ldarg.0        
+  IL_05d3: ldc.i4.s       24
+  IL_05d5: bne.un.s       1502
+  IL_05d7: ldarg.1        
+  IL_05d8: ldc.i4.5       
+  IL_05d9: add            
+  IL_05da: starg.s        argument(0x0001)
+  IL_05dc: br.s           1512
+  IL_05de: ldarg.0        
+  IL_05df: ldc.i4.s       12
+  IL_05e1: bne.un.s       1512
+  IL_05e3: ldarg.1        
+  IL_05e4: ldc.i4.5       
+  IL_05e5: sub            
+  IL_05e6: starg.s        argument(0x0001)
+  IL_05e8: ldarg.1        
+  IL_05e9: ldc.i4.s       20
+  IL_05eb: blt.s          1586
+  IL_05ed: ldarg.1        
+  IL_05ee: ldc.i4.8       
+  IL_05ef: sub            
+  IL_05f0: starg.s        argument(0x0001)
+  IL_05f2: ldsfld         HorribleHordes::enemyMotor
+  IL_05f7: callvirt       UnityEngine.Component::get_transform
+  IL_05fc: callvirt       UnityEngine.Transform::get_position
+  IL_0601: ldsfld         HorribleHordes::enemyMotor
+  IL_0606: callvirt       UnityEngine.Component::get_transform
+  IL_060b: callvirt       UnityEngine.Transform::get_forward
+  IL_0610: ldc.r4         -0.10000000149011612
+  IL_0615: call           UnityEngine.Vector3::op_Multiply
+  IL_061a: call           UnityEngine.Vector3::op_Addition
+  IL_061f: ldc.i4.s       21
+  IL_0621: ldc.i4.1       
+  IL_0622: ldc.i4.0       
+  IL_0623: ldnull         
+  IL_0624: ldc.i4.0       
+  IL_0625: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_062a: ldc.i4.0       
+  IL_062b: ldelem.ref     
+  IL_062c: ldc.i4.1       
+  IL_062d: callvirt       UnityEngine.GameObject::SetActive
+  IL_0632: ldarg.1        
+  IL_0633: ldc.i4.s       13
+  IL_0635: blt.s          1660
+  IL_0637: ldarg.1        
+  IL_0638: ldc.i4.5       
+  IL_0639: sub            
+  IL_063a: starg.s        argument(0x0001)
+  IL_063c: ldsfld         HorribleHordes::enemyMotor
+  IL_0641: callvirt       UnityEngine.Component::get_transform
+  IL_0646: callvirt       UnityEngine.Transform::get_position
+  IL_064b: ldsfld         HorribleHordes::enemyMotor
+  IL_0650: callvirt       UnityEngine.Component::get_transform
+  IL_0655: callvirt       UnityEngine.Transform::get_forward
+  IL_065a: ldc.r4         0.20000000298023224
+  IL_065f: call           UnityEngine.Vector3::op_Multiply
+  IL_0664: call           UnityEngine.Vector3::op_Addition
+  IL_0669: ldc.i4.s       12
+  IL_066b: ldc.i4.1       
+  IL_066c: ldc.i4.0       
+  IL_066d: ldnull         
+  IL_066e: ldc.i4.0       
+  IL_066f: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_0674: ldc.i4.0       
+  IL_0675: ldelem.ref     
+  IL_0676: ldc.i4.1       
+  IL_0677: callvirt       UnityEngine.GameObject::SetActive
+  IL_067c: ldarg.1        
+  IL_067d: ldc.i4.2       
+  IL_067e: bgt.s          1743
+  IL_0680: ldsfld         HorribleHordes::dexDetected
+  IL_0685: brfalse.s      1743
+  IL_0687: ldarg.1        
+  IL_0688: ldc.i4.1       
+  IL_0689: sub            
+  IL_068a: starg.s        argument(0x0001)
+  IL_068c: ldsfld         HorribleHordes::enemyMotor
+  IL_0691: callvirt       UnityEngine.Component::get_transform
+  IL_0696: callvirt       UnityEngine.Transform::get_position
+  IL_069b: ldsfld         HorribleHordes::enemyMotor
+  IL_06a0: callvirt       UnityEngine.Component::get_transform
+  IL_06a5: callvirt       UnityEngine.Transform::get_forward
+  IL_06aa: ldc.r4         -0.20000000298023224
+  IL_06af: call           UnityEngine.Vector3::op_Multiply
+  IL_06b4: call           UnityEngine.Vector3::op_Addition
+  IL_06b9: ldc.i4         256
+  IL_06be: ldc.i4.1       
+  IL_06bf: ldc.i4.0       
+  IL_06c0: ldnull         
+  IL_06c1: ldc.i4.0       
+  IL_06c2: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_06c7: ldc.i4.0       
+  IL_06c8: ldelem.ref     
+  IL_06c9: ldc.i4.1       
+  IL_06ca: callvirt       UnityEngine.GameObject::SetActive
+  IL_06cf: ldarg.1        
+  IL_06d0: ldc.i4.0       
+  IL_06d1: ble.s          1837
+  IL_06d3: ldc.i4.8       
+  IL_06d4: ldarg.1        
+  IL_06d5: call           UnityEngine.Mathf::Min
+  IL_06da: starg.s        argument(0x0001)
+  IL_06dc: ldsfld         HorribleHordes::enemyMotor
+  IL_06e1: callvirt       UnityEngine.Component::get_transform
+  IL_06e6: callvirt       UnityEngine.Transform::get_position
+  IL_06eb: ldsfld         HorribleHordes::enemyMotor
+  IL_06f0: callvirt       UnityEngine.Component::get_transform
+  IL_06f5: callvirt       UnityEngine.Transform::get_forward
+  IL_06fa: ldc.r4         0.10000000149011612
+  IL_06ff: call           UnityEngine.Vector3::op_Multiply
+  IL_0704: call           UnityEngine.Vector3::op_Addition
+  IL_0709: ldc.i4.7       
+  IL_070a: ldarg.1        
+  IL_070b: ldc.i4.0       
+  IL_070c: ldnull         
+  IL_070d: ldc.i4.0       
+  IL_070e: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_0713: stloc.0        
+  IL_0714: ldloc.0        
+  IL_0715: ldlen          
+  IL_0716: conv.i4        
+  IL_0717: starg.s        argument(0x0001)
+  IL_0719: br.s           1833
+  IL_071b: ldarg.1        
+  IL_071c: ldc.i4.1       
+  IL_071d: sub            
+  IL_071e: starg.s        argument(0x0001)
+  IL_0720: ldloc.0        
+  IL_0721: ldarg.1        
+  IL_0722: ldelem.ref     
+  IL_0723: ldc.i4.1       
+  IL_0724: callvirt       UnityEngine.GameObject::SetActive
+  IL_0729: ldarg.1        
+  IL_072a: ldc.i4.0       
+  IL_072b: bgt.s          1819
+  IL_072d: ret            
+
+---- HorribleHordes::AddSkeletons rva=2530
+  maxstack=6 locals_sig=token(0x11000003) size=342
+  IL_073c: ldarg.0        
+  IL_073d: ldc.i4.s       33
+  IL_073f: bne.un.s       1868
+  IL_0741: ldarg.1        
+  IL_0742: ldc.i4.1       
+  IL_0743: ldc.i4.5       
+  IL_0744: call           UnityEngine.Random::Range
+  IL_0749: add            
+  IL_074a: starg.s        argument(0x0001)
+  IL_074c: ldarg.1        
+  IL_074d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0752: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0757: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_075c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0761: ldc.i4.s       10
+  IL_0763: div            
+  IL_0764: ldc.i4.5       
+  IL_0765: sub            
+  IL_0766: sub            
+  IL_0767: starg.s        argument(0x0001)
+  IL_0769: ldc.i4.0       
+  IL_076a: ldarg.1        
+  IL_076b: call           UnityEngine.Mathf::Max
+  IL_0770: starg.s        argument(0x0001)
+  IL_0772: ldarg.1        
+  IL_0773: ldc.i4.s       20
+  IL_0775: ble.s          1991
+  IL_0777: ldsfld         HorribleHordes::dexDetected
+  IL_077c: brfalse.s      1991
+  IL_077e: ldarg.1        
+  IL_077f: ldc.i4.s       10
+  IL_0781: sub            
+  IL_0782: starg.s        argument(0x0001)
+  IL_0784: ldsfld         HorribleHordes::enemyMotor
+  IL_0789: callvirt       UnityEngine.Component::get_transform
+  IL_078e: callvirt       UnityEngine.Transform::get_position
+  IL_0793: ldsfld         HorribleHordes::enemyMotor
+  IL_0798: callvirt       UnityEngine.Component::get_transform
+  IL_079d: callvirt       UnityEngine.Transform::get_forward
+  IL_07a2: ldc.r4         -0.10000000149011612
+  IL_07a7: call           UnityEngine.Vector3::op_Multiply
+  IL_07ac: call           UnityEngine.Vector3::op_Addition
+  IL_07b1: ldc.i4         388
+  IL_07b6: ldc.i4.1       
+  IL_07b7: ldc.i4.0       
+  IL_07b8: ldnull         
+  IL_07b9: ldc.i4.0       
+  IL_07ba: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_07bf: ldc.i4.0       
+  IL_07c0: ldelem.ref     
+  IL_07c1: ldc.i4.1       
+  IL_07c2: callvirt       UnityEngine.GameObject::SetActive
+  IL_07c7: ldarg.1        
+  IL_07c8: ldc.i4.4       
+  IL_07c9: blt.s          2098
+  IL_07cb: ldsfld         HorribleHordes::dexDetected
+  IL_07d0: brfalse.s      2098
+  IL_07d2: ldc.i4.8       
+  IL_07d3: ldarg.1        
+  IL_07d4: call           UnityEngine.Mathf::Min
+  IL_07d9: starg.s        argument(0x0001)
+  IL_07db: ldc.i4.0       
+  IL_07dc: ldarg.1        
+  IL_07dd: call           UnityEngine.Random::Range
+  IL_07e2: stloc.0        
+  IL_07e3: ldsfld         HorribleHordes::enemyMotor
+  IL_07e8: callvirt       UnityEngine.Component::get_transform
+  IL_07ed: callvirt       UnityEngine.Transform::get_position
+  IL_07f2: ldsfld         HorribleHordes::enemyMotor
+  IL_07f7: callvirt       UnityEngine.Component::get_transform
+  IL_07fc: callvirt       UnityEngine.Transform::get_forward
+  IL_0801: ldc.r4         0.20000000298023224
+  IL_0806: call           UnityEngine.Vector3::op_Multiply
+  IL_080b: call           UnityEngine.Vector3::op_Addition
+  IL_0810: ldc.i4         266
+  IL_0815: ldloc.0        
+  IL_0816: ldc.i4.0       
+  IL_0817: ldnull         
+  IL_0818: ldc.i4.0       
+  IL_0819: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_081e: stloc.1        
+  IL_081f: br.s           2094
+  IL_0821: ldloc.0        
+  IL_0822: ldc.i4.1       
+  IL_0823: sub            
+  IL_0824: stloc.0        
+  IL_0825: ldloc.1        
+  IL_0826: ldloc.0        
+  IL_0827: ldelem.ref     
+  IL_0828: ldc.i4.1       
+  IL_0829: callvirt       UnityEngine.GameObject::SetActive
+  IL_082e: ldloc.0        
+  IL_082f: ldc.i4.0       
+  IL_0830: bgt.s          2081
+  IL_0832: ldarg.1        
+  IL_0833: ldc.i4.0       
+  IL_0834: ble.s          2193
+  IL_0836: ldc.i4.8       
+  IL_0837: ldarg.1        
+  IL_0838: call           UnityEngine.Mathf::Min
+  IL_083d: starg.s        argument(0x0001)
+  IL_083f: ldsfld         HorribleHordes::enemyMotor
+  IL_0844: callvirt       UnityEngine.Component::get_transform
+  IL_0849: callvirt       UnityEngine.Transform::get_position
+  IL_084e: ldsfld         HorribleHordes::enemyMotor
+  IL_0853: callvirt       UnityEngine.Component::get_transform
+  IL_0858: callvirt       UnityEngine.Transform::get_forward
+  IL_085d: ldc.r4         0.10000000149011612
+  IL_0862: call           UnityEngine.Vector3::op_Multiply
+  IL_0867: call           UnityEngine.Vector3::op_Addition
+  IL_086c: ldc.i4.s       15
+  IL_086e: ldarg.1        
+  IL_086f: ldc.i4.0       
+  IL_0870: ldnull         
+  IL_0871: ldc.i4.0       
+  IL_0872: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeGameObjects
+  IL_0877: stloc.2        
+  IL_0878: ldloc.2        
+  IL_0879: ldlen          
+  IL_087a: conv.i4        
+  IL_087b: starg.s        argument(0x0001)
+  IL_087d: br.s           2189
+  IL_087f: ldarg.1        
+  IL_0880: ldc.i4.1       
+  IL_0881: sub            
+  IL_0882: starg.s        argument(0x0001)
+  IL_0884: ldloc.2        
+  IL_0885: ldarg.1        
+  IL_0886: ldelem.ref     
+  IL_0887: ldc.i4.1       
+  IL_0888: callvirt       UnityEngine.GameObject::SetActive
+  IL_088d: ldarg.1        
+  IL_088e: ldc.i4.0       
+  IL_088f: bgt.s          2175
+  IL_0891: ret            
+
+---- HorribleHordes::NPCbillCheck rva=2694
+  maxstack=2 locals_sig=None size=262
+  IL_08a0: ldarg.0        
+  IL_08a1: ldstr          "DaggerfallBillboard [TEXTURE.175,"
+  IL_08a6: callvirt       System.String::StartsWith
+  IL_08ab: brtrue         2450
+  IL_08b0: ldarg.0        
+  IL_08b1: ldstr          "DaggerfallBillboard [TEXTURE.176,"
+  IL_08b6: callvirt       System.String::StartsWith
+  IL_08bb: brtrue         2450
+  IL_08c0: ldarg.0        
+  IL_08c1: ldstr          "DaggerfallBillboard [TEXTURE.177,"
+  IL_08c6: callvirt       System.String::StartsWith
+  IL_08cb: brtrue         2450
+  IL_08d0: ldarg.0        
+  IL_08d1: ldstr          "DaggerfallBillboard [TEXTURE.178,"
+  IL_08d6: callvirt       System.String::StartsWith
+  IL_08db: brtrue         2450
+  IL_08e0: ldarg.0        
+  IL_08e1: ldstr          "DaggerfallBillboard [TEXTURE.179,"
+  IL_08e6: callvirt       System.String::StartsWith
+  IL_08eb: brtrue         2450
+  IL_08f0: ldarg.0        
+  IL_08f1: ldstr          "DaggerfallBillboard [TEXTURE.180,"
+  IL_08f6: callvirt       System.String::StartsWith
+  IL_08fb: brtrue         2450
+  IL_0900: ldarg.0        
+  IL_0901: ldstr          "DaggerfallBillboard [TEXTURE.181,"
+  IL_0906: callvirt       System.String::StartsWith
+  IL_090b: brtrue         2450
+  IL_0910: ldarg.0        
+  IL_0911: ldstr          "DaggerfallBillboard [TEXTURE.182,"
+  IL_0916: callvirt       System.String::StartsWith
+  IL_091b: brtrue.s       2450
+  IL_091d: ldarg.0        
+  IL_091e: ldstr          "DaggerfallBillboard [TEXTURE.183,"
+  IL_0923: callvirt       System.String::StartsWith
+  IL_0928: brtrue.s       2450
+  IL_092a: ldarg.0        
+  IL_092b: ldstr          "DaggerfallBillboard [TEXTURE.184,"
+  IL_0930: callvirt       System.String::StartsWith
+  IL_0935: brtrue.s       2450
+  IL_0937: ldarg.0        
+  IL_0938: ldstr          "DaggerfallBillboard [TEXTURE.185,"
+  IL_093d: callvirt       System.String::StartsWith
+  IL_0942: brtrue.s       2450
+  IL_0944: ldarg.0        
+  IL_0945: ldstr          "DaggerfallBillboard [TEXTURE.186,"
+  IL_094a: callvirt       System.String::StartsWith
+  IL_094f: brtrue.s       2450
+  IL_0951: ldarg.0        
+  IL_0952: ldstr          "DaggerfallBillboard [TEXTURE.195,"
+  IL_0957: callvirt       System.String::StartsWith
+  IL_095c: brtrue.s       2450
+  IL_095e: ldarg.0        
+  IL_095f: ldstr          "DaggerfallBillboard [TEXTURE.197,"
+  IL_0964: callvirt       System.String::StartsWith
+  IL_0969: brtrue.s       2450
+  IL_096b: ldarg.0        
+  IL_096c: ldstr          "DaggerfallBillboard [TEXTURE.334,"
+  IL_0971: callvirt       System.String::StartsWith
+  IL_0976: brtrue.s       2450
+  IL_0978: ldarg.0        
+  IL_0979: ldstr          "DaggerfallBillboard [TEXTURE.346,"
+  IL_097e: callvirt       System.String::StartsWith
+  IL_0983: brtrue.s       2450
+  IL_0985: ldarg.0        
+  IL_0986: ldstr          "DaggerfallBillboard [TEXTURE.357,"
+  IL_098b: callvirt       System.String::StartsWith
+  IL_0990: brfalse.s      2468
+  IL_0992: ldarg.0        
+  IL_0993: ldstr          "= true"
+  IL_0998: call           System.String::Concat
+  IL_099d: call           UnityEngine.Debug::Log
+  IL_09a2: ldc.i4.1       
+  IL_09a3: ret            
+  IL_09a4: ldc.i4.0       
+  IL_09a5: ret            
+
+---- HorribleHordes::npcBillboardClose rva=27a8
+  maxstack=2 locals_sig=token(0x11000004) size=64
+  IL_09b4: ldc.i4.0       
+  IL_09b5: stloc.0        
+  IL_09b6: ldsfld         HorribleHordes::npcBillboardPos
+  IL_09bb: callvirt       ::GetEnumerator
+  IL_09c0: stloc.1        
+  IL_09c1: br.s           2521
+  IL_09c3: ldloca.s       local(0x0001)
+  IL_09c5: call           ::get_Current
+  IL_09ca: ldarg.0        
+  IL_09cb: call           UnityEngine.Vector3::Distance
+  IL_09d0: ldc.r4         10.0
+  IL_09d5: bge.un.s       2521
+  IL_09d7: ldc.i4.1       
+  IL_09d8: stloc.0        
+  IL_09d9: ldloca.s       local(0x0001)
+  IL_09db: call           ::MoveNext
+  IL_09e0: brtrue.s       2499
+  IL_09e2: leave.s        2546
+  IL_09e4: ldloca.s       local(0x0001)
+  IL_09e6: constrained.   typespec:1b000003
+  IL_09ec: callvirt       System.IDisposable::Dispose
+  IL_09f1: endfinally     
+  IL_09f2: ldloc.0        
+  IL_09f3: ret            
+
+---- HorribleHordes::.ctor rva=2804
+  maxstack=8 locals_sig=None size=7
+  IL_0a05: ldarg.0        
+  IL_0a06: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0a0b: ret            
+
+---- HorribleHordes::.cctor rva=20fd
+  maxstack=8 locals_sig=None size=1
+  IL_02fe: ret            

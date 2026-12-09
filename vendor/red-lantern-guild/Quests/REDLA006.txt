@@ -1,0 +1,406 @@
+-- Quest: Red Lantern Guild Quest REDLA006
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA006
+DisplayName: Deal with a Rowdy Adventurer
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                There's a boisterous client causing trouble.
+<ce>                      Can you deal with them for us?
+                                     <--->
+<ce>                There's a very boisterous client that's been
+<ce>              nothing but trouble. We hate to turn people away,
+<ce>              but some people are more trouble than their worth.
+<ce>                Perhaps you could politely ask them to leave?
+                                     <--->
+<ce>                     We are very busy at the moment.
+<ce>            But there's an adventurer determined to be a problem.
+<ce>                     Can you deal with them for us?
+                                     <--->
+<ce>                It's not just fun and games here, %pcf.
+<ce>             Sometimes we need to deal with trouble makers.
+<ce>                 Perhaps you can deal with one for us?
+                                     <--->
+<ce>            This is your chance to prove your worth and talent.
+<ce>              There's a trouble maker that needs throwing out
+<ce>               and you're just the %lev to do it. Interested?
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+                                     <--->
+<ce>                  Oh well, I'll get someone more capable
+<ce>                          than you to do it.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+<ce>             You get paid you know! Or are you just work shy!
+                                     <--->
+<ce>               That's a very blinkered viewpoint my friend.
+<ce>             You clearly don't want to get far in this guild!
+
+AcceptQuest:  [1002]
+<ce>                 This boisterous adventurer is on guild
+<ce>                premises somewhere, shouting their mouth 
+<ce>                   off and picking fights with people.
+<ce>                        Kindly show them the door.
+<ce>                If you can't reason with them, well, just
+<ce>                  take care of them however you see fit.
+<ce>                   Oh! They may have a friend with them,
+<ce>                    I don't know, but watch your back!
+                                     <--->
+<ce>                This adventurer is a known trouble maker.
+<ce>               They're around here somewhere. Shouldn't be
+<ce>            too hard to find, they're picking fights apparently.
+<ce>               Persuade them to leave. Use extreme prejudice
+<ce>                  if you have to, but get rid of them.
+<ce>               Might have a buddy with them, so be careful.
+                                     <--->
+<ce>                  There's a rather obnoxious adventurer
+<ce>                lurking and loitering somewhere round here.
+<ce>            Been trying to pick fights with anyone and everyone.
+<ce>               If you could ask them to calm down or leave,
+<ce>              that would be great. There might be two of them.
+<ce>                  Handle it however you see fit. You might
+<ce>                 need to get violent, in fact, I hope you do.
+
+QuestFail:  [1003]
+<ce>                        Where've you been, %pcn.
+<ce>            That troublemaking adventurer ran riot for hours.
+<ce>                  You did nothing! It's not good enough!
+<ce>                      I'm very disappointed in you.
+                                     <--->
+<ce>                         You had one job, %pcn!
+<ce>                          But you did nothing!
+<ce>                Never mind, I don't care about your excuses!
+                                     <--->
+<ce>                   I'm very disappointed in you. %pcn!
+<ce>                    I hope you'll do better next time!
+<ce>                       If there is a next time!
+
+QuestComplete:  [1004]
+<ce>                        Here's your reward, %lev.
+<ce>                           Spend it wisely.
+                                     <--->
+<ce>                  Here's your reward. You've earned it.
+                                     <--->
+<ce>                     You should go far with us, %pcf.
+<ce>                  You deserve this reward for your efforts.
+                                     <--->
+<ce>                    That was indeed a job well done!
+<ce>                       Here's your reward. Enjoy.
+
+RumorsPostsuccess:  [1007]
+Some adventurers seem to think its easy pickens to cause trouble at the Red Lantern. They soon learn their mistake.
+<--->
+Have you heard about the Red Lantern bawdy houses? They don't suffer fools gladly.
+<--->
+The Red Lantern are cracking down on trouble makers. It's about time, if you ask me.
+<--->
+At least the Red Lantern bawdy houses seem to be doing a roaring trade.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. Well done for getting rid of that annoying adventurer.
+<--->
+Greetings, %pcn. You proved yourself to be a useful asset in more ways than one with that last job.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to deal with an unruly adventurer
+causing trouble.
+
+Message:  1011
+%qdt:
+I dealt with an unruly adventurer in __qgiver_ of ___qgiver_
+and was rewarded 350 gold pieces.
+
+Message:  1012
+<ce>                    Well hello there, sweet-cheeks.
+<ce>                   What?! You want me to leave? HA!
+<ce>                 Do you think I'm going to let a mere
+<ce>                    prostitute tell me what to do?
+                                     <--->
+<ce>                You're asking me to leave? By Oblivion no!
+<ce>            I'm here for a good time, do you really think I'm
+<ce>           going to let a strumpet like you tell me what to do?
+                                     <--->
+<ce>                  I'll have you know I'll leave when I'm
+<ce>              good and ready! No floozy tells me what to do!
+<ce>               You really think you can just ask me to leave
+<ce>                       and I won't cause trouble?
+                                     <--->
+<ce>                 What? You want me to calm down or leave?!
+<ce>                     You dare to ask me to calm down?!
+<ce>                  I'd like to see you make me... or do you
+<ce>              honestly think you can talk me into leaving quietly?
+
+Message:  1013
+<ce>                        You're right, you can't!
+<ce>                     Lets get this brawl underway!
+                                     <--->
+<ce>                        Damn right, you can't!
+<ce>                 Now fight me, you good-for-nothing %ra.
+                                     <--->
+<ce>                Then you're more intelligent than you look!
+<ce>                       Come on then, make me leave!
+                                     <--->
+<ce>             A low-life like you can't make me do anything.
+<ce>                            Come on, try it!
+                                     <--->
+<ce>                So, you're ready for a fight then? Good!
+<ce>             There's nothing I like more than a good fight!
+
+Message:  1014
+<ce>                   Well... you present me with a very
+<ce>                 persuasive argument, %pcf. I'll leave,
+<ce>            but only because your personality has won me over.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                 Damn it all to Oblivion. You're charm has
+<ce>                  won me over. Yes, I'll leave quietly.
+<ce>                    Sorry to have bothered you, %pcf.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                                 %oth! 
+<ce>                You're a persausive one, aren't you?
+<ce>              Very well, %pcf. You've talked me into it.
+<ce>           I'll leave without causing any further trouble.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                My, but you're a charming sort, ain't ya?
+<ce>               Such a way with words! I can't bring myself
+<ce>                 to cause trouble for ya, so I'll leave
+<ce>                      %pcf, if just for your sake.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+
+Message:  1015
+<ce>                     Enough of this prittle-prattle!
+<ce>             I'm here for some argy-bargy and a good old fight!
+<ce>                 Take this ya lilly-livered scum-bucket!
+                                     <--->
+<ce>                       Stop with the yackety-yack!
+<ce>              You don't want trouble, but trouble you've got!
+<ce>                  With a capital 'T' and a stinging blade!
+                                     <--->
+<ce>                             Blah-blah-blah!
+<ce>                        Give it a rest, will ya!
+<ce>                       You're not talking me down,
+<ce>                 I'm way too high and spoiling for a rumble!
+                                     <--->
+<ce>                             Blah-blah-blah!
+<ce>                        Give it a rest, will ya!
+<ce>                       You're not talking me down,
+<ce>                 I'm way too high and spoiling for a rumble!
+
+Message:  1017
+<ce>                           Well done, %pcf?
+<ce>                That'll teach them not to mess with the
+<ce>                          Red Lantern Guild.
+                                     <--->
+<ce>              Well, you certainly taught them a lesson, %pcf.
+<ce>           Hopefully it will be a message to others that you
+<ce>                    don't trifle with the Red Lantern.
+                                     <--->
+<ce>              Good going, %pcf. That'll make others think twice
+<ce>                 before starting trouble in the Red Lantern.
+                                     <--->
+<ce>            By the gods, %pcf, you really showed 'em what's what!
+<ce>                       That was a job well done!
+
+Message:  1018
+<ce>                           Well done, %pcf?
+<ce>                You managed to diffuse that situation
+<ce>                          with great aplomb.
+                                     <--->
+<ce>           Well, you certainly have a way with words, %pcf.
+<ce>              Your gift of the gab totally saved the day.
+                                     <--->
+<ce>             Good going, %pcf. I can't believe you managed
+<ce>                 to talk them down with such skill.
+                                     <--->
+<ce>            By the gods, %pcf, you really got them to leave
+<ce>               with no further trouble. I'm impressed!
+
+Message:  1019
+%qdt:
+I managed to talk down a trouble making adventurer
+in __qgiver_ of ___qgiver_.
+I was rewarded 350 gold pieces.
+
+Message:  1020
+<ce>              The trouble making adventurer has finally
+<ce>               left The Red Lantern. No thanks to you.
+<ce>              You should report your failure to _qgiver_.
+
+Message:  1021
+<ce>                 You've got gall, I'll give you that!
+<ce>                  Go on then, give it your best shot!
+                                     <--->
+<ce>                You've got hotspar, I'll give you that!
+<ce>                 I'll grace you with the chance to try!
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _waitingtime_ 12:00
+
+Foe _foe1_ is Barbarian
+Foe _foe2_ is Rogue
+Foe _foe3_ is Nightblade
+Foe _foe4_ is Rogue
+
+Item _reward_ gold
+
+-- Quest start-up:
+	start timer _waitingtime_
+	log 1010 step 0
+	pick one of _barbarian_ _nightblade_
+
+_barbarian_ task:
+	create foe _foe1_ every 0 minutes 1 times with 100% success
+	change foe _foe1_ team 1
+	create foe _foe2_ every 0 minutes 1 times with 50% success
+	change foe _foe2_ team 1
+
+_nightblade_ task:
+	create foe _foe3_ every 0 minutes 1 times with 100% success
+	change foe _foe3_ team 1
+	create foe _foe4_ every 0 minutes 1 times with 50% success
+	change foe _foe4_ team 1
+
+_barbarianclicked_ task:
+	clicked foe _foe1_
+
+_rogue1clicked_ task:
+	clicked foe _foe2_
+
+_nightbladeclicked_ task:
+	clicked foe _foe3_
+
+_rogue2clicked_ task:
+	clicked foe _foe4_
+
+_clickbarbarian_ task:
+	when _barbarianclicked_
+	prompt 1012 yes _debate_ no _fight1_
+
+_clickrogue1_ task:
+	when _rogue1clicked_
+	prompt 1012 yes _debate_ no _fight1_
+
+_clicknightblade_ task:
+	when _nightbladeclicked_
+	prompt 1012 yes _debate_ no _fight1_
+
+_clickrogue2_ task:
+	when _rogue2clicked_
+	prompt 1012 yes _debate_ no _fight1_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 40
+
+_strong_ task:
+	when attribute Personality is at least 60
+
+_verystrong_ task:
+	when attribute Personality is at least 80
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_debate_ task:
+	say 1021
+
+_chance1_ task:
+	when _debate_ and _worstchance_
+	pick one of _talkdown_ _fight2_ _fight2_ _fight2_
+
+_chance2_ task:
+	when _debate_ and _evenchance_
+	pick one of _talkdown_ _fight2_ _fight2_
+
+_chance3_ task:
+	when _debate_ and _goodchance_
+	pick one of _talkdown_ _fight2_
+
+_chance4_ task:
+	when _debate_ and _bestchance_
+	pick one of _talkdown_ _talkdown_ _fight2_
+
+_talkdown_ task:
+	say 1014
+	remove foe _foe1_
+	remove foe _foe2_
+	remove foe _foe3_
+	remove foe _foe4_
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_success1_ task:
+	when _qgiverclicked_ and _talkdown_
+	say 1018
+	remove log step 0
+	log 1019 step 1
+
+_fight1_ task:
+    say 1013
+	change foe _foe1_ team 0
+	change foe _foe2_ team 0
+	change foe _foe3_ team 0
+	change foe _foe4_ team 0
+
+_waitingtime_ task:
+	remove foe _foe1_
+	remove foe _foe2_
+	remove foe _foe3_
+	remove foe _foe4_
+
+_timeout_ task:
+	when _waitingtime_ and not _success_
+	say 1020
+
+_failure_ task:
+	when _qgiverclicked_ and _timeout_
+	say 1003
+	remove log step 0
+	end quest
+
+_fight2_ task:
+    say 1015
+	change foe _foe1_ team 0
+	change foe _foe2_ team 0
+	change foe _foe3_ team 0
+	change foe _foe4_ team 0
+
+_fought_ task:
+	when _fight1_ or _fight2_
+
+_success2_ task:
+	when _qgiverclicked_ and _fought_
+	say 1017
+	remove log step 0
+	log 1011 step 1
+
+_success_ task:
+	when _success1_ or _success2_
+	give pc _reward_
+	end quest

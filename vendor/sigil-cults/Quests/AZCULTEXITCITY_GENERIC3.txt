@@ -1,0 +1,147 @@
+Quest: AZCULTEXITCITY_GENERIC3
+    DisplayName: SIGIL Generic Event 3 - Hunting Noble (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You approach a warrior of noble origin with
+<ce> a company of archer and a couple of hounds. 
+<ce>
+<ce> Judging by their appearance and wild animals
+<ce> nearby noble is about to collect skin trophies
+<ce> for the personal collection. 
+
+Message:  1021
+<ce> Good hunt! 
+<--->
+<ce> This will make for a good story   
+<ce> when we return back home. 
+<--->
+<ce> Take care, %ra.
+
+QBN:
+Foe _nob1_ is Knight
+Foe _nob21_ is Archer
+Foe _nob22_ is 2 Dog
+Foe _an11_ is Grizzley_bear
+Foe _an21_ is Sabretooth_tiger
+
+Clock _cooldown_ 00:20
+Clock _wave_ 00:02
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+    start timer _wave_
+    create foe _nob1_ every 0 minutes 1 times with 100% success
+    create foe _nob21_ every 0 minutes 1 times with 100% success
+    create foe _nob22_ every 0 minutes 1 times with 100% success
+    cast Shield spell on _nob22_
+    cast Nimbleness spell on _nob22_
+    pick one of _A1_ _A2_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _nob1_ infighting true
+    change foe _nob21_ infighting true
+    change foe _nob22_ infighting true
+    change foe _nob1_ team 1
+    change foe _nob21_ team 1
+    change foe _nob22_ team 1
+    clear _teamfight_
+
+_talking_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest
+
+variable _wave_
+variable _A1_
+variable _A2_
+
+_killen1_ task:
+    killed 1 _an11_
+
+_killen2_ task:
+    killed 1 _an21_
+
+_click1_ task:
+    clicked foe _nob1_
+
+_click2_ task:
+    clicked foe _nob21_
+
+_talk1_ task:
+    when _killen1_ and _click1_
+    say 1021
+
+_talk2_ task:
+    when _killen1_ and _click2_
+    say 1021
+
+_talk3_ task:
+    when _killen2_ and _click1_
+    say 1021
+
+_talk4_ task:
+    when _killen2_ and _click2_
+    say 1021
+
+_outcome1_ task:
+    when _A1_ and _wave_
+    start task _teamfight2_
+    create foe _an11_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _an11_ infighting true
+    change foe _an11_ team 0
+    clear _teamfight2_
+
+_outcome2_ task:
+    when _A2_ and _wave_
+    start task _teamfight3_
+    create foe _an21_ every 0 minutes 1 times with 100% success
+
+_teamfight3_ task:
+    daily from 00:00 to 23:59
+    change foe _an21_ infighting true
+    change foe _an21_ team 0
+    clear _teamfight3_
+
+_injury1_ task:
+    injured _nob1_
+    cast Orc_Strength spell on _nob1_
+    cast Troll's_Blood spell on _nob1_
+    cast Heal spell on _nob1_
+    clear _injury1_
+
+_injury2_ task:
+    injured _nob21_
+    cast Orc_Strength spell on _nob21_
+    cast Heal spell on _nob21_
+    cast Shield spell on _nob21_
+
+_injury3_ task:
+    injured _nob22_
+    cast Orc_Strength spell on _nob22_
+    cast Heal spell on _nob22_
+    cast Shield spell on _nob22_
+

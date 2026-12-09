@@ -1,0 +1,18 @@
+{
+    "ModTitle": "Blood N' Dirt",
+    "ModVersion": "1.0.1",
+    "ModAuthor": "GoatBoy-11",
+    "ContactInfo": "",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Enemies show more blood the more hurt they are, and carry dirt that builds up the longer they fight. Wounds and grime sit on the body and turn with the enemy. Blood and dirt each have an on/off switch, a blend mode and an opacity. Works with Advanced NPCs and Daggerfall Enemy Expansion; needs neither.",
+    "GUID": "127f85bd-16d7-4a65-ae33-8f007024792f",
+    "Files": [
+        "Assets/Game/Mods/BloodiedEnemies/Scripts/BloodRules.cs",
+        "Assets/Game/Mods/BloodiedEnemies/Scripts/BloodOverlay.cs",
+        "Assets/Game/Mods/BloodiedEnemies/Scripts/BloodiedEnemiesMod.cs",
+        "Assets/Game/Mods/BloodiedEnemies/Shaders/BloodOverlay.shader",
+        "Assets/Game/Mods/BloodiedEnemies/Masks/BloodMask_Generic.png",
+        "Assets/Game/Mods/BloodiedEnemies/modsettings.json"
+    ],
+    "Dependencies": []
+}

@@ -1,0 +1,239 @@
+Quest: AZCULTEXITCITY_CULTOFSTARGAZERS
+    DisplayName: SIGIL New Cults - Cult of Stargazers Apperentice (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message: 1020
+<ce> Hello, %ra. My name is _apper_. If you somehow
+<ce> wondering what someone like me can be doing in wilderness
+<ce> this time of the year, the definite answer lies in work on my research 
+<ce> project. We, proud members of the Society of Stargazers, need to 
+<ce> prove ourselves with arcane mastery and practice every form of Magicka
+<ce> manipulation. Even dangerous spheres of magic are well worth attention.
+<ce> But we disagree with the politics of both Necromancers and Mages Guild.
+<ce>
+<ce> Anyway, I can use your help. My ritual requires complete concentration, so 
+<ce> if you can wait here for a couple of hours protecting me from any dangers
+<ce> soul gem is yours.
+
+Message:  1021
+<ce> Great. I will begin preparations for the ritual of Void, so get ready for potential 
+<ce> foes coming our way. Hopefully, we both survive the dangerous ritual. 
+
+Message:  1022
+<ce> Do not disturb me at least, if you have no willingness to help me. 
+
+Message:  1023
+<ce> Rather happy _apper_ runs towards you and gives soul gem in hurry to
+<ce> leave towards __location_ direction to never be seen again. 
+    
+
+    
+QBN:
+Person _apper_ faction The_Mages_Guild
+Place _location_ remote magery
+Item _reward_ item class 27 subclass 1
+Foe _apper1_ is 1 Battle_mage
+Foe _amb1_ is 1 Imp
+Foe _amb2_ is 1 Giant_rat
+Foe _amb3_ is 1 Spriggan
+Foe _amb4_ is 1 Giant_bat
+
+Clock _cooldown_ 00:20
+Clock _time1_ 00:15
+Clock _time2_ 00:30
+Clock _time3_ 00:40
+Clock _time4_ 00:25
+
+---- Quest startup
+create foe _apper1_ every 0 minutes 1 times with 100% success
+restrain foe _apper1_
+start timer _cooldown_
+
+_talking_ task:
+    clicked foe _apper1_
+    prompt 1020 yes _protect_ no _nah_
+
+_nah_ task:
+    say 1022
+
+_cooldown_ task:
+    end quest
+
+_protect_ task:
+    say 1021
+    stop timer _cooldown_
+    start timer _time1_
+    pick one of _A1_ _A2_ _A3_ _A4_ _A5_
+    pick one of _danger_ _nodanger_
+
+variable _A1_ 
+variable _A2_ 
+variable _A3_ 
+variable _A4_ 
+variable _A5_
+variable _B1_
+variable _B2_
+variable _B3_
+variable _B4_
+variable _B5_
+variable _C1_
+variable _C2_
+variable _C3_
+variable _C4_
+variable _nodanger_
+variable _danger_
+variable _time1_ 
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _apper1_ infighting true
+    change foe _amb1_ infighting true
+    change foe _amb2_ infighting true
+    change foe _amb3_ infighting true
+    change foe _amb4_ infighting true
+    change foe _apper1_ team 1
+    change foe _amb1_ team 0
+    change foe _amb2_ team 0
+    change foe _amb3_ team 0
+    change foe _amb4_ team 0
+    clear _teamfight_
+
+_outcome1_ task:
+    when _A1_ and _time1_ and _nodanger_
+    when _A2_ and _time1_ and _nodanger_
+    when _A3_ and _time1_ and _nodanger_
+    when _A4_ and _time1_ and _nodanger_
+    when _A5_ and _time1_ and _nodanger_
+    start timer _time2_
+
+_outcome2_ task:
+    when _A1_ and _time1_ and _danger_
+    create foe _amb1_ every 0 minutes 1 times with 100% success
+    create foe _amb2_ every 0 minutes 1 times with 50% success
+    start timer _time2_
+
+_outcome3_ task:
+    when _A2_ and _time1_ and _danger_
+    create foe _amb2_ every 0 minutes 1 times with 100% success
+    create foe _amb3_ every 0 minutes 1 times with 50% success
+    start timer _time2_
+
+_outcome4_ task:
+    when _A3_ and _time1_ and _danger_
+    create foe _amb3_ every 0 minutes 1 times with 100% success
+    create foe _amb4_ every 0 minutes 1 times with 50% success
+    start timer _time2_
+
+_outcome5_ task:
+    when _A4_ and _time1_ and _danger_
+    create foe _amb4_ every 0 minutes 1 times with 100% success
+    create foe _amb3_ every 0 minutes 1 times with 50% success
+    start timer _time2_
+
+_outcome6_ task:
+    when _A5_ and _time1_ and _danger_
+    create foe _amb4_ every 0 minutes 1 times with 100% success
+    create foe _amb1_ every 0 minutes 1 times with 80% success
+    start timer _time2_
+
+_time2_ task:
+    pick one of _B1_ _B2_ _B3_ _B4_ _B5_
+    pick one of _danger_ _nodanger_
+    start timer _time3_
+
+_outcome11_ task:
+    when _B1_ and _danger_ 
+    create foe _amb1_ every 0 minutes 1 times with 100% success
+    create foe _amb2_ every 0 minutes 1 times with 50% success
+
+_outcome12_ task:
+    when _B2_ and _danger_ 
+    create foe _amb2_ every 0 minutes 1 times with 100% success
+    create foe _amb3_ every 0 minutes 1 times with 50% success
+
+_outcome13_ task:
+    when _B3_ and _danger_ 
+    create foe _amb3_ every 0 minutes 1 times with 100% success
+    create foe _amb4_ every 0 minutes 1 times with 50% success
+
+_outcome14_ task:
+    when _B4_ and _danger_ 
+    create foe _amb4_ every 0 minutes 1 times with 100% success
+    create foe _amb3_ every 0 minutes 1 times with 50% success
+
+_outcome15_ task:
+    when _B5_ and _danger_ 
+    create foe _amb4_ every 0 minutes 1 times with 100% success
+    create foe _amb1_ every 0 minutes 1 times with 80% success
+
+_time3_ task:
+    pick one of _C1_ _C2_ _C3_ _C4_ 
+    start timer _time4_
+
+_outcome21_ task:
+    when _time3_ and _C1_ 
+    create foe _amb1_ every 0 minutes 1 times with 100% success
+
+_outcome22_ task:
+    when _time3_ and _C2_ 
+    create foe _amb2_ every 0 minutes 1 times with 100% success
+
+_outcome23_ task:
+    when _time3_ and _C3_ 
+    create foe _amb3_ every 0 minutes 1 times with 100% success
+
+_outcome24_ task:
+    when _time3_ and _C4_ 
+    create foe _amb4_ every 0 minutes 1 times with 100% success
+
+_time4_ task:
+    say 1023
+    get item _reward_
+    make _reward_ permanent
+    remove foe _apper1_
+    end quest
+
+_injured1_ task:
+    injured _apper1_ 
+    cast Feet_of_Notorgo spell on _apper1_
+    cast Shield spell on _apper1_
+    cast Heal spell on _apper1_
+    cast Spell_Resistance spell on _apper1_
+
+_injury11_ task:
+    injured _apper1_
+    cast Balyna's_Balm spell on _apper1_
+    clear _injury11_
+
+_kill1_ task:
+    killed _apper1_
+    end quest 
+
+
+
+
+
+
+
+
+
+
+
+
+

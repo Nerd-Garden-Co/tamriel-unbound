@@ -1,0 +1,97 @@
+Quest: AZCULTEXITFARM_FARMHOMEBAD2
+    DisplayName: SIGIL Farmhomes Encounter 2 - Bad
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Can you spare 80 gold for a war veteran on
+<ce> a way to home? __location_ is rather distant 
+<ce> and I left with almost no food and clothing for
+<ce> long travel. I feel desperate. And I really
+<ce> want to see my home.
+
+Message:  1021
+<ce> Ohh, %ra, this is very noble of you! %god bless your
+<ce> path on the land of %crn. 
+
+Message:  1022
+<ce> Well, kiss off.
+<--->
+<ce> Go away, miser.
+<--->
+<ce> Ehhh, seems like I need to sell my trophies after all.
+
+Message:  1023
+<ce> Sorry, but YOU have money. You do not seem to be poor.
+<ce> For %god sake, I will be at my home soon!
+
+Message:  1024
+<ce> Ahhh, you also seem to be in a miserable state of affairs.
+<ce> Good luck, anyway.
+<--->
+<ce> Ehh. You seem a bit desperate yourself.
+<ce> Good luck, anyway.
+
+QBN: 
+Place _location_ remote farmhome
+Foe _vet_ is 1 Warrior
+
+Clock _cooldown_ 00:20
+
+---- Quest startup
+    start timer _cooldown_
+    create foe _vet_ every 0 minutes 1 times with 100% success
+    restrain foe _vet_
+
+_cooldown_ task:
+    end quest
+
+_talk_ task:
+    clicked foe _vet_
+    prompt 1020 yes _pay_ no _no_ 
+
+_pay_ task:
+    pay 80 money do _thanks_ otherwise do _poor_ 
+
+_thanks_ task:
+    say 1021
+
+_no_ task:
+    pick one of _attack_ _attack_ _noattack_
+
+_noattack_ task:
+    say 1022
+
+_poor_ task:
+    say 1024
+
+_attack_ task:
+    say 1023
+    start task _fightvet_
+    cast Shield spell on _vet_
+
+_fightvet_ task:
+    enemies makehostile
+
+_injury_ task:
+    injured _vet_
+    cast Orc_Strength spell on _vet_
+    cast Nimbleness spell on _vet_
+    clear _injury_
+
+

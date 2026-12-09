@@ -1,0 +1,137 @@
+Quest: URBANORCSENCOUNTER
+DisplayName: Basic Urban Encounters - Orcish
+
+QRC:
+
+Message:  1017
+<ce> The sounds of panic erupt in the %ct
+<ce> of %cn! And some of the uproar, is
+<ce> most definitely of the orcish variety!
+<--->
+<ce> A group of rampaging orcs has found it's way to
+<ce> %cn and is causing chaos in
+<ce> the %ct!
+<--->
+<ce> A band of orc marauders have intruded
+<ce> into the calm and civil %ct of
+<ce> %cn!
+<--->
+<ce> Some marauding orcs have found their way
+<ce> to the quiet %ct of %cn!
+
+QBN:
+
+Foe _2orc_ is 2 Orc
+Foe _3orc_ is 3 Orc
+Foe _1orcsergeant_ is Orc_sergeant
+Foe _1orcshaman_ is Orc_shaman
+Foe _1orcwarlord_ is Orc_warlord
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _2orcs_ _3orcs_ _4orcs1_ _4orcs2_ _4orcs3_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _2orc_ infighting true
+    change foe _2orc_ team 7
+    change foe _3orc_ infighting true
+    change foe _3orc_ team 7
+    change foe _1orcsergeant_ infighting true
+    change foe _1orcsergeant_ team 7
+    change foe _1orcshaman_ infighting true
+    change foe _1orcshaman_ team 7
+    change foe _1orcwarlord_ infighting true
+    change foe _1orcwarlord_ team 7
+    clear _infighting_
+
+_2orcs_ task:
+	create foe _2orc_ every 0 minutes 1 times with 100% success
+	create foe _2orc_ every 0 minutes 1 times with 50% success
+
+_3orcs_ task:
+	create foe _3orc_ every 0 minutes 1 times with 100% success
+	create foe _2orc_ every 0 minutes 1 times with 50% success
+
+_4orcs1_ task:
+	create foe _3orc_ every 0 minutes 1 times with 100% success
+	create foe _1orcsergeant_ every 0 minutes 1 times with 100% success
+	create foe _2orc_ every 0 minutes 1 times with 50% success
+
+_4orcs2_ task:
+	create foe _3orc_ every 0 minutes 1 times with 100% success
+	create foe _1orcshaman_ every 0 minutes 1 times with 100% success
+	create foe _2orc_ every 0 minutes 1 times with 50% success
+
+_4orcs3_ task:
+	create foe _3orc_ every 0 minutes 1 times with 100% success
+	create foe _1orcwarlord_ every 0 minutes 1 times with 100% success
+	create foe _2orc_ every 0 minutes 1 times with 50% success
+	create foe _1orcshaman_ every 0 minutes 1 times with 25% success
+	create foe _1orcsergeant_ every 0 minutes 1 times with 25% success
+
+
+_failsafe_ task:
+    when _timeout_
+    end quest

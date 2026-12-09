@@ -1,0 +1,1210 @@
+{
+ "quest": "_TUTOR_TUO",
+ "script": "src/systems/starts/quests/_TUTOR_TUO.txt",
+ "catalogue": "src/systems/tutorialCatalogue.js",
+ "why": "Every tutorial page id -> the messages of the questline that carry its topic (a journal step the player keeps, and the popup that fires where the topic applies) and the tasks that show them. test/systems/starts/tutor2_questline.test.js holds this sheet to the catalogue and the script. The guide (section \"guide\") says every popup on click, in this order, by the one task per message named here; \"voice\" is the hook convention his lines carry.",
+ "messages": {
+  "1010": {
+   "where": "the start (journal step 0)",
+   "tasks": [
+    "startup"
+   ]
+  },
+  "1011": {
+   "where": "the start, after the basics (journal step 1)",
+   "tasks": [
+    "_b4_"
+   ]
+  },
+  "1012": {
+   "where": "the first dungeon (journal step 2)",
+   "tasks": [
+    "_cave_"
+   ]
+  },
+  "1013": {
+   "where": "the first dungeon (journal step 3)",
+   "tasks": [
+    "_c4_"
+   ]
+  },
+  "1014": {
+   "where": "the first town (journal step 4)",
+   "tasks": [
+    "_town_"
+   ]
+  },
+  "1015": {
+   "where": "the first town (journal step 5)",
+   "tasks": [
+    "_town_"
+   ]
+  },
+  "1016": {
+   "where": "the road out of the first place (journal step 6)",
+   "tasks": [
+    "_road_"
+   ]
+  },
+  "1017": {
+   "where": "an hour after the town (journal step 7)",
+   "tasks": [
+    "_s1_"
+   ]
+  },
+  "1018": {
+   "where": "three hours after the town (journal step 8)",
+   "tasks": [
+    "_s3_"
+   ]
+  },
+  "1019": {
+   "where": "five hours after the town (journal step 9)",
+   "tasks": [
+    "_o1_"
+   ]
+  },
+  "1020": {
+   "where": "the start",
+   "tasks": [
+    "_L20_"
+   ]
+  },
+  "1021": {
+   "where": "the start, two minutes on",
+   "tasks": [
+    "_L21_"
+   ]
+  },
+  "1022": {
+   "where": "the start, four minutes on",
+   "tasks": [
+    "_L22_"
+   ]
+  },
+  "1023": {
+   "where": "the start, six minutes on",
+   "tasks": [
+    "_L23_"
+   ]
+  },
+  "1024": {
+   "where": "the start, eight minutes on",
+   "tasks": [
+    "_L24_"
+   ]
+  },
+  "1030": {
+   "where": "the first dungeon door",
+   "tasks": [
+    "_L30_"
+   ]
+  },
+  "1031": {
+   "where": "the first dungeon",
+   "tasks": [
+    "_L31_"
+   ]
+  },
+  "1032": {
+   "where": "the first dungeon",
+   "tasks": [
+    "_L32_"
+   ]
+  },
+  "1033": {
+   "where": "the first dungeon",
+   "tasks": [
+    "_L33_"
+   ]
+  },
+  "1034": {
+   "where": "the first dungeon",
+   "tasks": [
+    "_L34_"
+   ]
+  },
+  "1035": {
+   "where": "the first dungeon",
+   "tasks": [
+    "_L35_"
+   ]
+  },
+  "1036": {
+   "where": "the first dungeon",
+   "tasks": [
+    "_L36_"
+   ]
+  },
+  "1040": {
+   "where": "the first town's edge",
+   "tasks": [
+    "_L40_"
+   ]
+  },
+  "1041": {
+   "where": "the first tavern",
+   "tasks": [
+    "_L41_"
+   ]
+  },
+  "1042": {
+   "where": "the first shop",
+   "tasks": [
+    "_L42_"
+   ]
+  },
+  "1043": {
+   "where": "the first bank",
+   "tasks": [
+    "_L43_"
+   ]
+  },
+  "1044": {
+   "where": "the first guild hall",
+   "tasks": [
+    "_L44_"
+   ]
+  },
+  "1045": {
+   "where": "the first temple",
+   "tasks": [
+    "_L45_"
+   ]
+  },
+  "1046": {
+   "where": "the first town, three minutes on",
+   "tasks": [
+    "_L46_"
+   ]
+  },
+  "1047": {
+   "where": "the first town, six minutes on",
+   "tasks": [
+    "_L47_"
+   ]
+  },
+  "1048": {
+   "where": "the road out of the first place",
+   "tasks": [
+    "_L48_"
+   ]
+  },
+  "1049": {
+   "where": "the road, three minutes on",
+   "tasks": [
+    "_L49_"
+   ]
+  },
+  "1050": {
+   "where": "the first level gained",
+   "tasks": [
+    "_L50_"
+   ]
+  },
+  "1051": {
+   "where": "the first night (21:00)",
+   "tasks": [
+    "_L51_"
+   ]
+  },
+  "1060": {
+   "where": "an hour after the town",
+   "tasks": [
+    "_L60_"
+   ]
+  },
+  "1061": {
+   "where": "two hours after the town",
+   "tasks": [
+    "_L61_"
+   ]
+  },
+  "1062": {
+   "where": "three hours after the town",
+   "tasks": [
+    "_L62_"
+   ]
+  },
+  "1063": {
+   "where": "four hours after the town",
+   "tasks": [
+    "_L63_"
+   ]
+  },
+  "1070": {
+   "where": "five hours after the town",
+   "tasks": [
+    "_L70_"
+   ]
+  },
+  "1071": {
+   "where": "five and a half hours after the town",
+   "tasks": [
+    "_L71_"
+   ]
+  },
+  "1072": {
+   "where": "six hours after the town",
+   "tasks": [
+    "_L72_"
+   ]
+  },
+  "1080": {
+   "where": "the end of the line, six and a half hours after the town",
+   "tasks": [
+    "_L80_"
+   ]
+  },
+  "1081": {
+   "where": "the guide, clicked past the last word (every click)",
+   "tasks": [
+    "_again_"
+   ]
+  }
+ },
+ "pages": {
+  "welcome": {
+   "messages": [
+    1010,
+    1020
+   ],
+   "tasks": [
+    "startup",
+    "_L20_"
+   ]
+  },
+  "movement": {
+   "messages": [
+    1011,
+    1021
+   ],
+   "tasks": [
+    "_b4_",
+    "_L21_"
+   ]
+  },
+  "interacting": {
+   "messages": [
+    1011,
+    1022
+   ],
+   "tasks": [
+    "_b4_",
+    "_L22_"
+   ]
+  },
+  "hud": {
+   "messages": [
+    1011,
+    1023
+   ],
+   "tasks": [
+    "_b4_",
+    "_L23_"
+   ]
+  },
+  "menu": {
+   "messages": [
+    1011,
+    1024
+   ],
+   "tasks": [
+    "_b4_",
+    "_L24_"
+   ]
+  },
+  "combat": {
+   "messages": [
+    1013,
+    1034
+   ],
+   "tasks": [
+    "_c4_",
+    "_L34_"
+   ]
+  },
+  "death": {
+   "messages": [
+    1013,
+    1034
+   ],
+   "tasks": [
+    "_c4_",
+    "_L34_"
+   ]
+  },
+  "spellbook": {
+   "messages": [
+    1013,
+    1035
+   ],
+   "tasks": [
+    "_c4_",
+    "_L35_"
+   ]
+  },
+  "spellmaker": {
+   "messages": [
+    1013,
+    1035,
+    1044
+   ],
+   "tasks": [
+    "_c4_",
+    "_L35_",
+    "_L44_"
+   ]
+  },
+  "magic-items": {
+   "messages": [
+    1012,
+    1033
+   ],
+   "tasks": [
+    "_cave_",
+    "_L33_"
+   ]
+  },
+  "daedra-summoning": {
+   "messages": [
+    1013,
+    1044,
+    1045
+   ],
+   "tasks": [
+    "_c4_",
+    "_L44_",
+    "_L45_"
+   ]
+  },
+  "quickslots": {
+   "messages": [
+    1012,
+    1033
+   ],
+   "tasks": [
+    "_cave_",
+    "_L33_"
+   ]
+  },
+  "inventory": {
+   "messages": [
+    1012,
+    1032
+   ],
+   "tasks": [
+    "_cave_",
+    "_L32_"
+   ]
+  },
+  "wallet": {
+   "messages": [
+    1012,
+    1032
+   ],
+   "tasks": [
+    "_cave_",
+    "_L32_"
+   ]
+  },
+  "character-sheet": {
+   "messages": [
+    1013,
+    1036,
+    1050
+   ],
+   "tasks": [
+    "_c4_",
+    "_L36_",
+    "_L50_"
+   ]
+  },
+  "level-up": {
+   "messages": [
+    1013,
+    1036,
+    1050
+   ],
+   "tasks": [
+    "_c4_",
+    "_L36_",
+    "_L50_"
+   ]
+  },
+  "rest": {
+   "messages": [
+    1013,
+    1036,
+    1051
+   ],
+   "tasks": [
+    "_c4_",
+    "_L36_",
+    "_L51_"
+   ]
+  },
+  "reputation": {
+   "messages": [
+    1013,
+    1036,
+    1046
+   ],
+   "tasks": [
+    "_c4_",
+    "_L36_",
+    "_L46_"
+   ]
+  },
+  "afflictions": {
+   "messages": [
+    1013,
+    1036,
+    1045
+   ],
+   "tasks": [
+    "_c4_",
+    "_L36_",
+    "_L45_"
+   ]
+  },
+  "automap": {
+   "messages": [
+    1012,
+    1030
+   ],
+   "tasks": [
+    "_cave_",
+    "_L30_"
+   ]
+  },
+  "dungeons": {
+   "messages": [
+    1012,
+    1030
+   ],
+   "tasks": [
+    "_cave_",
+    "_L30_"
+   ]
+  },
+  "searchables": {
+   "messages": [
+    1012,
+    1031
+   ],
+   "tasks": [
+    "_cave_",
+    "_L31_"
+   ]
+  },
+  "torches": {
+   "messages": [
+    1012,
+    1020,
+    1031,
+    1051
+   ],
+   "tasks": [
+    "_L20_",
+    "_hand_",
+    "_cave_",
+    "_L31_",
+    "_L51_"
+   ]
+  },
+  "crime": {
+   "messages": [
+    1014,
+    1040,
+    1046
+   ],
+   "tasks": [
+    "_town_",
+    "_L40_",
+    "_L46_"
+   ]
+  },
+  "travel-map": {
+   "messages": [
+    1016,
+    1048
+   ],
+   "tasks": [
+    "_road_",
+    "_L48_"
+   ]
+  },
+  "travel-view": {
+   "messages": [
+    1016,
+    1048
+   ],
+   "tasks": [
+    "_road_",
+    "_L48_"
+   ]
+  },
+  "carriages": {
+   "messages": [
+    1016,
+    1048
+   ],
+   "tasks": [
+    "_road_",
+    "_L48_"
+   ]
+  },
+  "horse": {
+   "messages": [
+    1016,
+    1048
+   ],
+   "tasks": [
+    "_road_",
+    "_L48_"
+   ]
+  },
+  "wagon": {
+   "messages": [
+    1016,
+    1048
+   ],
+   "tasks": [
+    "_road_",
+    "_L48_"
+   ]
+  },
+  "portal-stone": {
+   "messages": [
+    1016,
+    1048
+   ],
+   "tasks": [
+    "_road_",
+    "_L48_"
+   ]
+  },
+  "talk": {
+   "messages": [
+    1014,
+    1040
+   ],
+   "tasks": [
+    "_town_",
+    "_L40_"
+   ]
+  },
+  "shops": {
+   "messages": [
+    1014,
+    1040,
+    1042
+   ],
+   "tasks": [
+    "_town_",
+    "_L40_",
+    "_L42_"
+   ]
+  },
+  "bank": {
+   "messages": [
+    1014,
+    1040,
+    1043
+   ],
+   "tasks": [
+    "_town_",
+    "_L40_",
+    "_L43_"
+   ]
+  },
+  "guilds": {
+   "messages": [
+    1014,
+    1044,
+    1045
+   ],
+   "tasks": [
+    "_town_",
+    "_L44_",
+    "_L45_"
+   ]
+  },
+  "tavern": {
+   "messages": [
+    1014,
+    1041
+   ],
+   "tasks": [
+    "_town_",
+    "_L41_"
+   ]
+  },
+  "tavern-cards": {
+   "messages": [
+    1014,
+    1041
+   ],
+   "tasks": [
+    "_town_",
+    "_L41_"
+   ]
+  },
+  "kings-gambit": {
+   "messages": [
+    1014,
+    1041
+   ],
+   "tasks": [
+    "_town_",
+    "_L41_"
+   ]
+  },
+  "holdings": {
+   "messages": [
+    1014,
+    1043
+   ],
+   "tasks": [
+    "_town_",
+    "_L43_"
+   ]
+  },
+  "notice-board": {
+   "messages": [
+    1014,
+    1046
+   ],
+   "tasks": [
+    "_town_",
+    "_L46_"
+   ]
+  },
+  "quests": {
+   "messages": [
+    1015,
+    1047
+   ],
+   "tasks": [
+    "_town_",
+    "_L47_"
+   ]
+  },
+  "quest-guide": {
+   "messages": [
+    1015,
+    1047
+   ],
+   "tasks": [
+    "_town_",
+    "_L47_"
+   ]
+  },
+  "bounties": {
+   "messages": [
+    1015,
+    1047
+   ],
+   "tasks": [
+    "_town_",
+    "_L47_"
+   ]
+  },
+  "notebook": {
+   "messages": [
+    1015,
+    1047
+   ],
+   "tasks": [
+    "_town_",
+    "_L47_"
+   ]
+  },
+  "loot": {
+   "messages": [
+    1012,
+    1032
+   ],
+   "tasks": [
+    "_cave_",
+    "_L32_"
+   ]
+  },
+  "materials": {
+   "messages": [
+    1018,
+    1042,
+    1062
+   ],
+   "tasks": [
+    "_s3_",
+    "_L42_",
+    "_L62_"
+   ]
+  },
+  "reforge": {
+   "messages": [
+    1018,
+    1044,
+    1062
+   ],
+   "tasks": [
+    "_s3_",
+    "_L44_",
+    "_L62_"
+   ]
+  },
+  "gem-sockets": {
+   "messages": [
+    1018,
+    1062
+   ],
+   "tasks": [
+    "_s3_",
+    "_L62_"
+   ]
+  },
+  "sigil-sets": {
+   "messages": [
+    1018,
+    1062
+   ],
+   "tasks": [
+    "_s3_",
+    "_L62_"
+   ]
+  },
+  "foraging": {
+   "messages": [
+    1016,
+    1049
+   ],
+   "tasks": [
+    "_road_",
+    "_L49_"
+   ]
+  },
+  "professions": {
+   "messages": [
+    1016,
+    1049
+   ],
+   "tasks": [
+    "_road_",
+    "_L49_"
+   ]
+  },
+  "survival": {
+   "messages": [
+    1016,
+    1049,
+    1051
+   ],
+   "tasks": [
+    "_road_",
+    "_L49_",
+    "_L51_"
+   ]
+  },
+  "ships": {
+   "messages": [
+    1017,
+    1060
+   ],
+   "tasks": [
+    "_s1_",
+    "_L60_"
+   ]
+  },
+  "shipyard": {
+   "messages": [
+    1017,
+    1060
+   ],
+   "tasks": [
+    "_s1_",
+    "_L60_"
+   ]
+  },
+  "lighthouse": {
+   "messages": [
+    1017,
+    1060
+   ],
+   "tasks": [
+    "_s1_",
+    "_L60_"
+   ]
+  },
+  "naval-combat": {
+   "messages": [
+    1017,
+    1060
+   ],
+   "tasks": [
+    "_s1_",
+    "_L60_"
+   ]
+  },
+  "arena": {
+   "messages": [
+    1017,
+    1061
+   ],
+   "tasks": [
+    "_s1_",
+    "_L61_"
+   ]
+  },
+  "oblivion-gate": {
+   "messages": [
+    1017,
+    1061
+   ],
+   "tasks": [
+    "_s1_",
+    "_L61_"
+   ]
+  },
+  "abyss": {
+   "messages": [
+    1017,
+    1061
+   ],
+   "tasks": [
+    "_s1_",
+    "_L61_"
+   ]
+  },
+  "ocean-holes": {
+   "messages": [
+    1017,
+    1061
+   ],
+   "tasks": [
+    "_s1_",
+    "_L61_"
+   ]
+  },
+  "legacy": {
+   "messages": [
+    1018,
+    1063
+   ],
+   "tasks": [
+    "_s3_",
+    "_L63_"
+   ]
+  },
+  "revenants": {
+   "messages": [
+    1018,
+    1063
+   ],
+   "tasks": [
+    "_s3_",
+    "_L63_"
+   ]
+  },
+  "companions": {
+   "messages": [
+    1018,
+    1063
+   ],
+   "tasks": [
+    "_s3_",
+    "_L63_"
+   ]
+  },
+  "online": {
+   "messages": [
+    1019,
+    1070
+   ],
+   "tasks": [
+    "_o1_",
+    "_L70_"
+   ]
+  },
+  "chat": {
+   "messages": [
+    1019,
+    1070
+   ],
+   "tasks": [
+    "_o1_",
+    "_L70_"
+   ]
+  },
+  "party": {
+   "messages": [
+    1019,
+    1071
+   ],
+   "tasks": [
+    "_o1_",
+    "_L71_"
+   ]
+  },
+  "player-trade": {
+   "messages": [
+    1019,
+    1071
+   ],
+   "tasks": [
+    "_o1_",
+    "_L71_"
+   ]
+  },
+  "duel": {
+   "messages": [
+    1019,
+    1071
+   ],
+   "tasks": [
+    "_o1_",
+    "_L71_"
+   ]
+  },
+  "wild-zone": {
+   "messages": [
+    1019,
+    1072
+   ],
+   "tasks": [
+    "_o1_",
+    "_L72_"
+   ]
+  },
+  "chapters": {
+   "messages": [
+    1019,
+    1044,
+    1072
+   ],
+   "tasks": [
+    "_o1_",
+    "_L44_",
+    "_L72_"
+   ]
+  },
+  "player-guilds": {
+   "messages": [
+    1019,
+    1072
+   ],
+   "tasks": [
+    "_o1_",
+    "_L72_"
+   ]
+  },
+  "world-events": {
+   "messages": [
+    1019,
+    1072
+   ],
+   "tasks": [
+    "_o1_",
+    "_L72_"
+   ]
+  }
+ },
+ "closing": {
+  "renownVsExperience": {
+   "messages": [
+    1019,
+    1080
+   ],
+   "tasks": [
+    "_o1_",
+    "_L80_",
+    "_last_"
+   ]
+  }
+ },
+ "guide": {
+  "why": "TUTOR3 (owner 2026-11-23): one person in every start's dungeon who, clicked, says the lessons in the catalogue's order - starts/tutorGuide.js holds his faction, his row, his stands and the lessons' order; test/systems/starts/tutor3_guide.test.js walks him through every start.",
+  "name": "Oswin Greyquill",
+  "key": "Oswin_Greyquill",
+  "symbol": "_guide_",
+  "factionId": 1030,
+  "face": 448,
+  "flat": "182.29",
+  "race": "Breton",
+  "wardrobe": "common",
+  "module": "src/systems/starts/tutorGuide.js",
+  "stands": {
+   "_STARTIB": {
+    "start": "IliacBay",
+    "place": "_iliacbay_",
+    "site": "PirateerHold1",
+    "at": "_atiliacbay_",
+    "task": "_giliacbay_"
+   },
+   "_STARTSK": {
+    "start": "Skyrim",
+    "place": "_skyrim_",
+    "site": "StartSiteSkyrim",
+    "at": "_atskyrim_",
+    "task": "_gskyrim_"
+   },
+   "_STARTMW": {
+    "start": "Morrowind",
+    "place": "_morrowind_",
+    "site": "StartSiteMorrowind",
+    "at": "_atmorrowind_",
+    "task": "_gmorrowind_"
+   },
+   "_STARTIC": {
+    "start": "Imperial",
+    "place": "_imperial_",
+    "site": "StartSiteImperial",
+    "at": "_atimperial_",
+    "task": "_gimperial_"
+   },
+   "_STARTBM": {
+    "start": "BlackMarsh",
+    "place": "_blackmarsh_",
+    "site": "StartSiteBlackMarsh",
+    "at": "_atblackmarsh_",
+    "task": "_gblackmarsh_"
+   },
+   "_STARTEL": {
+    "start": "Elsweyr",
+    "place": "_elsweyr_",
+    "site": "StartSiteElsweyr",
+    "at": "_atelsweyr_",
+    "task": "_gelsweyr_"
+   },
+   "_STARTVW": {
+    "start": "Valenwood",
+    "place": "_valenwood_",
+    "site": "StartSiteValenwood",
+    "at": "_atvalenwood_",
+    "task": "_gvalenwood_"
+   },
+   "_STARTSU": {
+    "start": "Sumurset",
+    "place": "_sumurset_",
+    "site": "StartSiteSumurset",
+    "at": "_atsumurset_",
+    "task": "_gsumurset_"
+   },
+   "_STARTHD": null
+  },
+  "click": "the first click says the welcome (1020); each later click the first lesson in `lessons` not yet said - a lesson its door or clock said first is skipped, and one a click said its door does not repeat (one `say` a message, in task _L<nn>_, wanted by _w<nn>_, said by _s<nn>_); past the last word every click says 1081; the line ends half an hour after the last word (_last_)",
+  "lessons": [
+   1020,
+   1021,
+   1022,
+   1023,
+   1024,
+   1030,
+   1031,
+   1032,
+   1033,
+   1034,
+   1035,
+   1036,
+   1040,
+   1041,
+   1042,
+   1043,
+   1044,
+   1045,
+   1046,
+   1047,
+   1048,
+   1049,
+   1050,
+   1051,
+   1060,
+   1061,
+   1062,
+   1063,
+   1070,
+   1071,
+   1072,
+   1080
+  ],
+  "askAgain": 1081,
+  "messages": [
+   1020,
+   1021,
+   1022,
+   1023,
+   1024,
+   1030,
+   1031,
+   1032,
+   1033,
+   1034,
+   1035,
+   1036,
+   1040,
+   1041,
+   1042,
+   1043,
+   1044,
+   1045,
+   1046,
+   1047,
+   1048,
+   1049,
+   1050,
+   1051,
+   1060,
+   1061,
+   1062,
+   1063,
+   1070,
+   1071,
+   1072,
+   1080,
+   1081
+  ]
+ },
+ "voice": {
+  "why": "The port has no spoken-line lane yet (src/voice is the players' own voice chat); recordings of the guide are keyed by MESSAGE ID, so they slot in without a word of the script moving.",
+  "hook": "-- VOICE: <message id> <speaker> <cue> - a QBN comment line directly above the `say` of every message the guide speaks (the parser skips it)",
+  "regex": "src/systems/starts/tutorGuide.js VOICE_HOOK_RE",
+  "speaker": "Oswin",
+  "recording": "voice/_TUTOR_TUO/<message id>.ogg (tutorGuide.js voiceRecordingPath)",
+  "hooks": {
+   "1020": "welcome",
+   "1021": "movement",
+   "1022": "interacting",
+   "1023": "hud",
+   "1024": "menu",
+   "1030": "dungeons",
+   "1031": "searchables-torches",
+   "1032": "inventory-loot",
+   "1033": "magic-items",
+   "1034": "combat-death",
+   "1035": "spellbook",
+   "1036": "character-rest",
+   "1040": "town",
+   "1041": "tavern",
+   "1042": "shops",
+   "1043": "bank",
+   "1044": "guilds",
+   "1045": "temple",
+   "1046": "reputation-crime",
+   "1047": "quests",
+   "1048": "travel",
+   "1049": "foraging-survival",
+   "1050": "level-up",
+   "1051": "first-night",
+   "1060": "ships",
+   "1061": "trials",
+   "1062": "materials-reforge",
+   "1063": "legacy-kin",
+   "1070": "online-chat",
+   "1071": "party-trade-duel",
+   "1072": "realm",
+   "1080": "renown-vs-experience",
+   "1081": "ask-again"
+  }
+ }
+}

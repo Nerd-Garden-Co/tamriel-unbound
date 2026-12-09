@@ -1,0 +1,756 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE DramaticDeaths.DramaticDeaths (fields: ['mod', 'knockbackMinScale', 'deaths'])
+
+---- DramaticDeaths::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         DramaticDeaths::mod
+  IL_025c: ldsfld         DramaticDeaths::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- DramaticDeaths::Awake rva=2072
+  maxstack=8 locals_sig=None size=61
+  IL_0273: ldarg.0        
+  IL_0274: ldftn          DramaticDeaths::OnEnemySpawn
+  IL_027a: newobj         OnEnemySpawnHandler::.ctor
+  IL_027f: call           DaggerfallWorkshop.Game.GameManager::add_OnEnemySpawn
+  IL_0284: ldsfld         DramaticDeaths::mod
+  IL_0289: ldarg.0        
+  IL_028a: ldftn          DramaticDeaths::LoadSettings
+  IL_0290: newobj         ::.ctor
+  IL_0295: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_029a: ldsfld         DramaticDeaths::mod
+  IL_029f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_02a4: ldsfld         DramaticDeaths::mod
+  IL_02a9: ldc.i4.1       
+  IL_02aa: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02af: ret            
+
+---- DramaticDeaths::LoadSettings rva=20b0
+  maxstack=8 locals_sig=None size=36
+  IL_02b1: ldarga.s       argument(0x0002)
+  IL_02b3: ldstr          "Main"
+  IL_02b8: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_02bd: brfalse.s      724
+  IL_02bf: ldarg.1        
+  IL_02c0: ldstr          "Main"
+  IL_02c5: ldstr          "MinimumKnockbackScale"
+  IL_02ca: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_02cf: stsfld         DramaticDeaths::knockbackMinScale
+  IL_02d4: ret            
+
+---- DramaticDeaths::OnEnemySpawn rva=20d5
+  maxstack=8 locals_sig=None size=8
+  IL_02d6: ldarg.1        
+  IL_02d7: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_02dc: pop            
+  IL_02dd: ret            
+
+---- DramaticDeaths::.ctor rva=20de
+  maxstack=8 locals_sig=None size=7
+  IL_02df: ldarg.0        
+  IL_02e0: call           UnityEngine.MonoBehaviour::.ctor
+  IL_02e5: ret            
+==== TYPE DramaticDeaths.DramaticDeathsDelayer (fields: ['mobile', 'motor', 'entityBehaviour', 'entity', 'sounds', 'death', 'controller', 'effectManager', 'dying', 'died', 'questResourceBehaviour'])
+
+---- DramaticDeathsDelayer::Awake rva=20e8
+  maxstack=3 locals_sig=None size=175
+  IL_02f4: ldarg.0        
+  IL_02f5: ldarg.0        
+  IL_02f6: call           methodspec:UnityEngine.Component::GetComponent
+  IL_02fb: stfld          DramaticDeathsDelayer::entityBehaviour
+  IL_0300: ldarg.0        
+  IL_0301: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_0306: ldarg.0        
+  IL_0307: ldftn          DramaticDeathsDelayer::EntityBehaviour_OnSetEntity
+  IL_030d: newobj         OnSetEntityHandler::.ctor
+  IL_0312: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::add_OnSetEntity
+  IL_0317: ldarg.0        
+  IL_0318: ldarg.0        
+  IL_0319: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_031e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0323: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_0328: stfld          DramaticDeathsDelayer::entity
+  IL_032d: ldarg.0        
+  IL_032e: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_0333: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0338: ldarg.0        
+  IL_0339: ldftn          DramaticDeathsDelayer::EnemyEntity_OnDeath
+  IL_033f: newobj         OnDeathHandler::.ctor
+  IL_0344: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::add_OnDeath
+  IL_0349: ldarg.0        
+  IL_034a: ldarg.0        
+  IL_034b: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0350: callvirt       DaggerfallWorkshop.DaggerfallEnemy::get_MobileUnit
+  IL_0355: stfld          DramaticDeathsDelayer::mobile
+  IL_035a: ldarg.0        
+  IL_035b: ldarg.0        
+  IL_035c: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0361: stfld          DramaticDeathsDelayer::motor
+  IL_0366: ldarg.0        
+  IL_0367: ldarg.0        
+  IL_0368: call           methodspec:UnityEngine.Component::GetComponent
+  IL_036d: stfld          DramaticDeathsDelayer::sounds
+  IL_0372: ldarg.0        
+  IL_0373: ldarg.0        
+  IL_0374: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0379: stfld          DramaticDeathsDelayer::controller
+  IL_037e: ldarg.0        
+  IL_037f: ldarg.0        
+  IL_0380: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0385: stfld          DramaticDeathsDelayer::effectManager
+  IL_038a: ldarg.0        
+  IL_038b: ldarg.0        
+  IL_038c: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0391: stfld          DramaticDeathsDelayer::death
+  IL_0396: ldarg.0        
+  IL_0397: ldfld          DramaticDeathsDelayer::death
+  IL_039c: ldc.i4.0       
+  IL_039d: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_03a2: ret            
+
+---- DramaticDeathsDelayer::PerformDeath rva=21a3
+  maxstack=8 locals_sig=None size=14
+  IL_03a4: ldc.i4.0       
+  IL_03a5: newobj         <PerformDeath>d__12::.ctor
+  IL_03aa: dup            
+  IL_03ab: ldarg.0        
+  IL_03ac: stfld          <PerformDeath>d__12::<>4__this
+  IL_03b1: ret            
+
+---- DramaticDeathsDelayer::GetHumanoidDeathSound rva=21b4
+  maxstack=2 locals_sig=None size=151
+  IL_03c0: ldarg.1        
+  IL_03c1: ldc.i4.1       
+  IL_03c2: sub            
+  IL_03c3: switch         [1002, 1015, 1028, 1041, 1054, 1067, 1080, 1096]
+  IL_03e8: br.s           1109
+  IL_03ea: ldarg.2        
+  IL_03eb: ldc.i4.2       
+  IL_03ec: beq.s          1009
+  IL_03ee: ldc.i4.s       45
+  IL_03f0: ret            
+  IL_03f1: ldc.i4         392
+  IL_03f6: ret            
+  IL_03f7: ldarg.2        
+  IL_03f8: ldc.i4.2       
+  IL_03f9: beq.s          1022
+  IL_03fb: ldc.i4.s       48
+  IL_03fd: ret            
+  IL_03fe: ldc.i4         395
+  IL_0403: ret            
+  IL_0404: ldarg.2        
+  IL_0405: ldc.i4.2       
+  IL_0406: beq.s          1035
+  IL_0408: ldc.i4.s       51
+  IL_040a: ret            
+  IL_040b: ldc.i4         398
+  IL_0410: ret            
+  IL_0411: ldarg.2        
+  IL_0412: ldc.i4.2       
+  IL_0413: beq.s          1048
+  IL_0415: ldc.i4.s       54
+  IL_0417: ret            
+  IL_0418: ldc.i4         401
+  IL_041d: ret            
+  IL_041e: ldarg.2        
+  IL_041f: ldc.i4.2       
+  IL_0420: beq.s          1061
+  IL_0422: ldc.i4.s       57
+  IL_0424: ret            
+  IL_0425: ldc.i4         404
+  IL_042a: ret            
+  IL_042b: ldarg.2        
+  IL_042c: ldc.i4.2       
+  IL_042d: beq.s          1074
+  IL_042f: ldc.i4.s       60
+  IL_0431: ret            
+  IL_0432: ldc.i4         407
+  IL_0437: ret            
+  IL_0438: ldarg.2        
+  IL_0439: ldc.i4.2       
+  IL_043a: beq.s          1090
+  IL_043c: ldc.i4         424
+  IL_0441: ret            
+  IL_0442: ldc.i4         410
+  IL_0447: ret            
+  IL_0448: ldarg.2        
+  IL_0449: ldc.i4.2       
+  IL_044a: beq.s          1106
+  IL_044c: ldc.i4         427
+  IL_0451: ret            
+  IL_0452: ldc.i4.s       42
+  IL_0454: ret            
+  IL_0455: ldc.i4.m1      
+  IL_0456: ret            
+
+---- DramaticDeathsDelayer::CompleteDeath rva=2258
+  maxstack=5 locals_sig=token(0x11000001) size=548
+  IL_0464: ldarg.0        
+  IL_0465: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_046a: call           UnityEngine.Object::op_Implicit
+  IL_046f: brtrue.s       1138
+  IL_0471: ret            
+  IL_0472: ldarg.0        
+  IL_0473: ldc.i4.1       
+  IL_0474: stfld          DramaticDeathsDelayer::died
+  IL_0479: ldstr          "DRAMATIC DEATHS - Completing Death!"
+  IL_047e: call           UnityEngine.Debug::Log
+  IL_0483: ldarg.0        
+  IL_0484: call           UnityEngine.Component::get_gameObject
+  IL_0489: ldc.i4.0       
+  IL_048a: callvirt       UnityEngine.GameObject::SetActive
+  IL_048f: ldarg.0        
+  IL_0490: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_0495: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_049a: stloc.0        
+  IL_049b: ldloc.0        
+  IL_049c: call           UnityEngine.Object::op_Implicit
+  IL_04a1: brfalse.s      1226
+  IL_04a3: ldloc.0        
+  IL_04a4: callvirt       DaggerfallWorkshop.Game.EnemySenses::get_Target
+  IL_04a9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04ae: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntityBehaviour
+  IL_04b3: call           UnityEngine.Object::op_Equality
+  IL_04b8: brfalse.s      1226
+  IL_04ba: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04bf: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_04c4: ldc.i4.0       
+  IL_04c5: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SetEnemyAlert
+  IL_04ca: ldarg.1        
+  IL_04cb: brtrue.s       1230
+  IL_04cd: ret            
+  IL_04ce: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_04d3: ldstr          "thingJustDied"
+  IL_04d8: ldc.i4.0       
+  IL_04d9: ldc.i4.0       
+  IL_04da: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_04df: stloc.1        
+  IL_04e0: ldloc.1        
+  IL_04e1: ldstr          "%s"
+  IL_04e6: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_04eb: ldarg.0        
+  IL_04ec: ldfld          DramaticDeathsDelayer::mobile
+  IL_04f1: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_04f6: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_04fb: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedEnemyName
+  IL_0500: callvirt       System.String::Replace
+  IL_0505: stloc.1        
+  IL_0506: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_050b: callvirt       DaggerfallWorkshop.SettingsManager::get_DisableEnemyDeathAlert
+  IL_0510: brtrue.s       1309
+  IL_0512: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0517: ldloc.1        
+  IL_0518: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_051d: ldarg.0        
+  IL_051e: ldfld          DramaticDeathsDelayer::mobile
+  IL_0523: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_0528: ldfld          DaggerfallWorkshop.MobileEnemy::Gender
+  IL_052d: ldc.i4.1       
+  IL_052e: bne.un.s       1365
+  IL_0530: ldarg.0        
+  IL_0531: ldfld          DramaticDeathsDelayer::mobile
+  IL_0536: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_053b: ldfld          DaggerfallWorkshop.MobileEnemy::FemaleCorpseTexture
+  IL_0540: brfalse.s      1365
+  IL_0542: ldarg.0        
+  IL_0543: ldfld          DramaticDeathsDelayer::mobile
+  IL_0548: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_054d: ldfld          DaggerfallWorkshop.MobileEnemy::FemaleCorpseTexture
+  IL_0552: stloc.2        
+  IL_0553: br.s           1382
+  IL_0555: ldarg.0        
+  IL_0556: ldfld          DramaticDeathsDelayer::mobile
+  IL_055b: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_0560: ldfld          DaggerfallWorkshop.MobileEnemy::CorpseTexture
+  IL_0565: stloc.2        
+  IL_0566: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_056b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0570: ldarg.0        
+  IL_0571: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_0576: callvirt       UnityEngine.Component::get_gameObject
+  IL_057b: ldarg.0        
+  IL_057c: ldfld          DramaticDeathsDelayer::entity
+  IL_0581: ldloc.2        
+  IL_0582: call           DaggerfallWorkshop.DaggerfallUnity::get_NextUID
+  IL_0587: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateLootableCorpseMarker
+  IL_058c: stloc.3        
+  IL_058d: ldarg.0        
+  IL_058e: ldfld          DramaticDeathsDelayer::questResourceBehaviour
+  IL_0593: call           UnityEngine.Object::op_Implicit
+  IL_0598: brfalse.s      1451
+  IL_059a: ldloc.3        
+  IL_059b: ldarg.0        
+  IL_059c: ldfld          DramaticDeathsDelayer::questResourceBehaviour
+  IL_05a1: callvirt       DaggerfallWorkshop.Game.Questing.QuestResourceBehaviour::get_QuestUID
+  IL_05a6: stfld          DaggerfallWorkshop.DaggerfallLoot::corpseQuestUID
+  IL_05ab: ldarg.0        
+  IL_05ac: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_05b1: ldloc.3        
+  IL_05b2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::set_CorpseLootContainer
+  IL_05b7: ldloc.3        
+  IL_05b8: callvirt       DaggerfallWorkshop.DaggerfallLoot::get_Items
+  IL_05bd: ldarg.0        
+  IL_05be: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_05c3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_05c8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_05cd: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::TransferAll
+  IL_05d2: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_05d7: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallAudioSource
+  IL_05dc: call           UnityEngine.Object::op_Implicit
+  IL_05e1: brfalse.s      1540
+  IL_05e3: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_05e8: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallAudioSource
+  IL_05ed: ldc.i4.s       15
+  IL_05ef: ldloc.3        
+  IL_05f0: callvirt       UnityEngine.Component::get_transform
+  IL_05f5: callvirt       UnityEngine.Transform::get_position
+  IL_05fa: ldc.r4         1.0
+  IL_05ff: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::PlayClipAtPoint
+  IL_0604: ldsfld         DramaticDeaths::deaths
+  IL_0609: ldc.i4.2       
+  IL_060a: rem            
+  IL_060b: brtrue.s       1618
+  IL_060d: ldloca.s       local(0x0004)
+  IL_060f: ldloc.3        
+  IL_0610: callvirt       UnityEngine.Component::get_transform
+  IL_0615: callvirt       UnityEngine.Transform::get_localScale
+  IL_061a: ldfld          UnityEngine.Vector3::x
+  IL_061f: neg            
+  IL_0620: ldloc.3        
+  IL_0621: callvirt       UnityEngine.Component::get_transform
+  IL_0626: callvirt       UnityEngine.Transform::get_localScale
+  IL_062b: ldfld          UnityEngine.Vector3::y
+  IL_0630: ldloc.3        
+  IL_0631: callvirt       UnityEngine.Component::get_transform
+  IL_0636: callvirt       UnityEngine.Transform::get_localScale
+  IL_063b: ldfld          UnityEngine.Vector3::z
+  IL_0640: call           UnityEngine.Vector3::.ctor
+  IL_0645: ldloc.3        
+  IL_0646: callvirt       UnityEngine.Component::get_transform
+  IL_064b: ldloc.s        local(0x0004)
+  IL_064d: callvirt       UnityEngine.Transform::set_localScale
+  IL_0652: ldsfld         DramaticDeaths::deaths
+  IL_0657: ldc.i4.s       11
+  IL_0659: bge.s          1641
+  IL_065b: ldsfld         DramaticDeaths::deaths
+  IL_0660: ldc.i4.1       
+  IL_0661: add            
+  IL_0662: stsfld         DramaticDeaths::deaths
+  IL_0667: br.s           1647
+  IL_0669: ldc.i4.0       
+  IL_066a: stsfld         DramaticDeaths::deaths
+  IL_066f: ldsfld         DaggerfallWorkshop.Game.EnemyDeath::OnEnemyDeath
+  IL_0674: brfalse.s      1671
+  IL_0676: ldsfld         DaggerfallWorkshop.Game.EnemyDeath::OnEnemyDeath
+  IL_067b: ldarg.0        
+  IL_067c: ldfld          DramaticDeathsDelayer::death
+  IL_0681: ldnull         
+  IL_0682: callvirt       System.EventHandler::Invoke
+  IL_0687: ret            
+
+---- DramaticDeathsDelayer::EntityBehaviour_OnSetEntity rva=2488
+  maxstack=8 locals_sig=None size=60
+  IL_0689: ldarg.1        
+  IL_068a: brfalse.s      1694
+  IL_068c: ldarg.1        
+  IL_068d: ldarg.0        
+  IL_068e: ldftn          DramaticDeathsDelayer::EnemyEntity_OnDeath
+  IL_0694: newobj         OnDeathHandler::.ctor
+  IL_0699: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::remove_OnDeath
+  IL_069e: ldarg.2        
+  IL_069f: brfalse.s      1732
+  IL_06a1: ldarg.0        
+  IL_06a2: ldarg.2        
+  IL_06a3: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_06a8: stfld          DramaticDeathsDelayer::entity
+  IL_06ad: ldarg.0        
+  IL_06ae: ldfld          DramaticDeathsDelayer::entity
+  IL_06b3: ldarg.0        
+  IL_06b4: ldftn          DramaticDeathsDelayer::EnemyEntity_OnDeath
+  IL_06ba: newobj         OnDeathHandler::.ctor
+  IL_06bf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::add_OnDeath
+  IL_06c4: ret            
+
+---- DramaticDeathsDelayer::EnemyEntity_OnDeath rva=24c5
+  maxstack=8 locals_sig=None size=35
+  IL_06c6: ldarg.0        
+  IL_06c7: ldfld          DramaticDeathsDelayer::dying
+  IL_06cc: brfalse.s      1743
+  IL_06ce: ret            
+  IL_06cf: ldarg.0        
+  IL_06d0: ldarg.0        
+  IL_06d1: call           DramaticDeathsDelayer::PerformDeath
+  IL_06d6: stfld          DramaticDeathsDelayer::dying
+  IL_06db: ldarg.0        
+  IL_06dc: ldarg.0        
+  IL_06dd: ldfld          DramaticDeathsDelayer::dying
+  IL_06e2: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_06e7: pop            
+  IL_06e8: ret            
+
+---- DramaticDeathsDelayer::OnDisable rva=24e9
+  maxstack=8 locals_sig=None size=36
+  IL_06ea: ldarg.0        
+  IL_06eb: ldfld          DramaticDeathsDelayer::died
+  IL_06f0: brtrue.s       1805
+  IL_06f2: ldarg.0        
+  IL_06f3: ldfld          DramaticDeathsDelayer::dying
+  IL_06f8: brfalse.s      1805
+  IL_06fa: ldarg.0        
+  IL_06fb: ldarg.0        
+  IL_06fc: ldfld          DramaticDeathsDelayer::dying
+  IL_0701: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_0706: ldarg.0        
+  IL_0707: ldc.i4.0       
+  IL_0708: call           DramaticDeathsDelayer::CompleteDeath
+  IL_070d: ret            
+
+---- DramaticDeathsDelayer::.ctor rva=20de
+  maxstack=8 locals_sig=None size=7
+  IL_02df: ldarg.0        
+  IL_02e0: call           UnityEngine.MonoBehaviour::.ctor
+  IL_02e5: ret            
+==== TYPE DramaticDeaths.DramaticDeathsCorpseGrounder (fields: ['grounded'])
+
+---- DramaticDeathsCorpseGrounder::FindGroundPosition rva=2510
+  maxstack=3 locals_sig=token(0x11000002) size=58
+  IL_071c: ldarg.0        
+  IL_071d: call           UnityEngine.Component::get_transform
+  IL_0722: callvirt       UnityEngine.Transform::get_position
+  IL_0727: call           UnityEngine.Vector3::get_down
+  IL_072c: newobj         UnityEngine.Ray::.ctor
+  IL_0731: ldloca.s       local(0x0000)
+  IL_0733: ldarg.1        
+  IL_0734: call           UnityEngine.Physics::Raycast
+  IL_0739: brfalse.s      1866
+  IL_073b: ldarg.0        
+  IL_073c: ldc.i4.1       
+  IL_073d: stfld          DramaticDeathsCorpseGrounder::grounded
+  IL_0742: ldloca.s       local(0x0000)
+  IL_0744: call           UnityEngine.RaycastHit::get_point
+  IL_0749: ret            
+  IL_074a: ldarg.0        
+  IL_074b: call           UnityEngine.Component::get_transform
+  IL_0750: callvirt       UnityEngine.Transform::get_position
+  IL_0755: ret            
+
+---- DramaticDeathsCorpseGrounder::OnEnable rva=2558
+  maxstack=4 locals_sig=token(0x11000003) size=84
+  IL_0764: ldarg.0        
+  IL_0765: ldfld          DramaticDeathsCorpseGrounder::grounded
+  IL_076a: brtrue.s       1975
+  IL_076c: ldarg.0        
+  IL_076d: call           UnityEngine.Component::get_gameObject
+  IL_0772: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0777: stloc.0        
+  IL_0778: ldarg.0        
+  IL_0779: ldc.r4         32.0
+  IL_077e: call           DramaticDeathsCorpseGrounder::FindGroundPosition
+  IL_0783: stloc.1        
+  IL_0784: ldloc.1        
+  IL_0785: call           UnityEngine.Vector3::get_up
+  IL_078a: ldloc.0        
+  IL_078b: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0790: ldfld          DaggerfallWorkshop.BillboardSummary::Size
+  IL_0795: ldfld          UnityEngine.Vector2::y
+  IL_079a: ldc.r4         2.0
+  IL_079f: div            
+  IL_07a0: call           UnityEngine.Vector3::op_Multiply
+  IL_07a5: call           UnityEngine.Vector3::op_Addition
+  IL_07aa: stloc.1        
+  IL_07ab: ldarg.0        
+  IL_07ac: call           UnityEngine.Component::get_transform
+  IL_07b1: ldloc.1        
+  IL_07b2: callvirt       UnityEngine.Transform::set_position
+  IL_07b7: ret            
+
+---- DramaticDeathsCorpseGrounder::.ctor rva=20de
+  maxstack=8 locals_sig=None size=7
+  IL_02df: ldarg.0        
+  IL_02e0: call           UnityEngine.MonoBehaviour::.ctor
+  IL_02e5: ret            
+==== TYPE .<PerformDeath>d__12 (fields: ['<>1__state', '<>2__current', '<>4__this', '<knockbackMin>5__2', '<tries>5__3'])
+
+---- <PerformDeath>d__12::.ctor rva=25b8
+  maxstack=8 locals_sig=None size=14
+  IL_07b9: ldarg.0        
+  IL_07ba: call           System.Object::.ctor
+  IL_07bf: ldarg.0        
+  IL_07c0: ldarg.1        
+  IL_07c1: stfld          <PerformDeath>d__12::<>1__state
+  IL_07c6: ret            
+
+---- <PerformDeath>d__12::System.IDisposable.Dispose rva=25c7
+  maxstack=8 locals_sig=None size=1
+  IL_07c8: ret            
+
+---- <PerformDeath>d__12::MoveNext rva=25cc
+  maxstack=4 locals_sig=token(0x11000004) size=739
+  IL_07d8: ldarg.0        
+  IL_07d9: ldfld          <PerformDeath>d__12::<>1__state
+  IL_07de: stloc.0        
+  IL_07df: ldarg.0        
+  IL_07e0: ldfld          <PerformDeath>d__12::<>4__this
+  IL_07e5: stloc.1        
+  IL_07e6: ldloc.0        
+  IL_07e7: switch         [2042, 2247, 2674]
+  IL_07f8: ldc.i4.0       
+  IL_07f9: ret            
+  IL_07fa: ldarg.0        
+  IL_07fb: ldc.i4.m1      
+  IL_07fc: stfld          <PerformDeath>d__12::<>1__state
+  IL_0801: ldstr          "DRAMATIC DEATHS - Performing Death!"
+  IL_0806: call           UnityEngine.Debug::Log
+  IL_080b: ldarg.0        
+  IL_080c: ldc.r4         100.0
+  IL_0811: ldsfld         DramaticDeaths::knockbackMinScale
+  IL_0816: mul            
+  IL_0817: stfld          <PerformDeath>d__12::<knockbackMin>5__2
+  IL_081c: ldloc.1        
+  IL_081d: ldfld          DramaticDeathsDelayer::motor
+  IL_0822: callvirt       DaggerfallWorkshop.Game.EnemyMotor::get_KnockbackSpeed
+  IL_0827: ldarg.0        
+  IL_0828: ldfld          <PerformDeath>d__12::<knockbackMin>5__2
+  IL_082d: bge.un.s       2112
+  IL_082f: ldloc.1        
+  IL_0830: ldfld          DramaticDeathsDelayer::motor
+  IL_0835: ldarg.0        
+  IL_0836: ldfld          <PerformDeath>d__12::<knockbackMin>5__2
+  IL_083b: callvirt       DaggerfallWorkshop.Game.EnemyMotor::set_KnockbackSpeed
+  IL_0840: ldloc.1        
+  IL_0841: ldfld          DramaticDeathsDelayer::mobile
+  IL_0846: ldc.i4.2       
+  IL_0847: callvirt       DaggerfallWorkshop.MobileUnit::ChangeEnemyState
+  IL_084c: ldloc.1        
+  IL_084d: ldloc.1        
+  IL_084e: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0853: stfld          DramaticDeathsDelayer::questResourceBehaviour
+  IL_0858: ldloc.1        
+  IL_0859: ldfld          DramaticDeathsDelayer::questResourceBehaviour
+  IL_085e: call           UnityEngine.Object::op_Implicit
+  IL_0863: brfalse        2299
+  IL_0868: ldarg.0        
+  IL_0869: ldc.i4.0       
+  IL_086a: stfld          <PerformDeath>d__12::<tries>5__3
+  IL_086f: br.s           2254
+  IL_0871: ldloc.1        
+  IL_0872: ldfld          DramaticDeathsDelayer::motor
+  IL_0877: callvirt       DaggerfallWorkshop.Game.EnemyMotor::get_KnockbackSpeed
+  IL_087c: ldarg.0        
+  IL_087d: ldfld          <PerformDeath>d__12::<knockbackMin>5__2
+  IL_0882: bge.un.s       2197
+  IL_0884: ldloc.1        
+  IL_0885: ldfld          DramaticDeathsDelayer::motor
+  IL_088a: ldarg.0        
+  IL_088b: ldfld          <PerformDeath>d__12::<knockbackMin>5__2
+  IL_0890: callvirt       DaggerfallWorkshop.Game.EnemyMotor::set_KnockbackSpeed
+  IL_0895: ldloc.1        
+  IL_0896: ldfld          DramaticDeathsDelayer::mobile
+  IL_089b: ldc.i4.2       
+  IL_089c: callvirt       DaggerfallWorkshop.MobileUnit::ChangeEnemyState
+  IL_08a1: ldarg.0        
+  IL_08a2: ldfld          <PerformDeath>d__12::<tries>5__3
+  IL_08a7: stloc.s        local(0x0004)
+  IL_08a9: ldarg.0        
+  IL_08aa: ldloc.s        local(0x0004)
+  IL_08ac: ldc.i4.1       
+  IL_08ad: add            
+  IL_08ae: stfld          <PerformDeath>d__12::<tries>5__3
+  IL_08b3: ldarg.0        
+  IL_08b4: newobj         UnityEngine.WaitForEndOfFrame::.ctor
+  IL_08b9: stfld          <PerformDeath>d__12::<>2__current
+  IL_08be: ldarg.0        
+  IL_08bf: ldc.i4.1       
+  IL_08c0: stfld          <PerformDeath>d__12::<>1__state
+  IL_08c5: ldc.i4.1       
+  IL_08c6: ret            
+  IL_08c7: ldarg.0        
+  IL_08c8: ldc.i4.m1      
+  IL_08c9: stfld          <PerformDeath>d__12::<>1__state
+  IL_08ce: ldloc.1        
+  IL_08cf: ldfld          DramaticDeathsDelayer::questResourceBehaviour
+  IL_08d4: callvirt       DaggerfallWorkshop.Game.Questing.QuestResourceBehaviour::get_IsFoeDead
+  IL_08d9: brtrue.s       2277
+  IL_08db: ldarg.0        
+  IL_08dc: ldfld          <PerformDeath>d__12::<tries>5__3
+  IL_08e1: ldc.i4.s       100
+  IL_08e3: blt.s          2161
+  IL_08e5: ldloc.1        
+  IL_08e6: ldfld          DramaticDeathsDelayer::questResourceBehaviour
+  IL_08eb: callvirt       DaggerfallWorkshop.Game.Questing.QuestResourceBehaviour::get_IsFoeDead
+  IL_08f0: brtrue.s       2299
+  IL_08f2: ldloc.1        
+  IL_08f3: ldnull         
+  IL_08f4: stfld          DramaticDeathsDelayer::dying
+  IL_08f9: ldc.i4.0       
+  IL_08fa: ret            
+  IL_08fb: ldc.i4.s       12
+  IL_08fd: stloc.s        local(0x0005)
+  IL_08ff: br.s           2350
+  IL_0901: ldloc.1        
+  IL_0902: ldfld          DramaticDeathsDelayer::entity
+  IL_0907: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_090c: ldloc.s        local(0x0005)
+  IL_090e: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0913: brfalse.s      2344
+  IL_0915: ldloc.1        
+  IL_0916: ldfld          DramaticDeathsDelayer::entity
+  IL_091b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0920: ldloc.s        local(0x0005)
+  IL_0922: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_0927: pop            
+  IL_0928: ldloc.s        local(0x0005)
+  IL_092a: ldc.i4.1       
+  IL_092b: add            
+  IL_092c: stloc.s        local(0x0005)
+  IL_092e: ldloc.s        local(0x0005)
+  IL_0930: ldc.i4.s       26
+  IL_0932: ble.s          2305
+  IL_0934: ldc.i4.s       108
+  IL_0936: ldc.i4.0       
+  IL_0937: ldc.i4.5       
+  IL_0938: call           UnityEngine.Random::Range
+  IL_093d: add            
+  IL_093e: stloc.2        
+  IL_093f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0944: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallAudioSource
+  IL_0949: ldloc.2        
+  IL_094a: ldloc.1        
+  IL_094b: call           UnityEngine.Component::get_transform
+  IL_0950: callvirt       UnityEngine.Transform::get_position
+  IL_0955: ldc.r4         1.0
+  IL_095a: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::PlayClipAtPoint
+  IL_095f: ldloc.1        
+  IL_0960: call           methodspec:UnityEngine.Component::GetComponent
+  IL_0965: stloc.3        
+  IL_0966: ldloc.3        
+  IL_0967: call           UnityEngine.Object::op_Implicit
+  IL_096c: brfalse        2566
+  IL_0971: ldloc.3        
+  IL_0972: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::IsPlaying
+  IL_0977: brfalse.s      2436
+  IL_0979: ldloc.3        
+  IL_097a: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::get_AudioSource
+  IL_097f: callvirt       UnityEngine.AudioSource::Stop
+  IL_0984: ldloc.1        
+  IL_0985: ldfld          DramaticDeathsDelayer::sounds
+  IL_098a: ldfld          DaggerfallWorkshop.Game.EnemySounds::AttackSound
+  IL_098f: stloc.s        local(0x0006)
+  IL_0991: ldloc.1        
+  IL_0992: ldfld          DramaticDeathsDelayer::entityBehaviour
+  IL_0997: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_099c: ldc.i4.5       
+  IL_099d: bne.un.s       2548
+  IL_099f: ldloc.1        
+  IL_09a0: ldfld          DramaticDeathsDelayer::mobile
+  IL_09a5: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_09aa: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_09af: ldc.i4         146
+  IL_09b4: bne.un.s       2508
+  IL_09b6: ldloc.1        
+  IL_09b7: ldloc.1        
+  IL_09b8: ldfld          DramaticDeathsDelayer::sounds
+  IL_09bd: ldfld          DaggerfallWorkshop.Game.EnemySounds::RaceForSounds
+  IL_09c2: ldc.i4.2       
+  IL_09c3: call           DramaticDeathsDelayer::GetHumanoidDeathSound
+  IL_09c8: stloc.s        local(0x0006)
+  IL_09ca: br.s           2548
+  IL_09cc: ldloc.1        
+  IL_09cd: ldloc.1        
+  IL_09ce: ldfld          DramaticDeathsDelayer::sounds
+  IL_09d3: ldfld          DaggerfallWorkshop.Game.EnemySounds::RaceForSounds
+  IL_09d8: ldloc.1        
+  IL_09d9: ldfld          DramaticDeathsDelayer::mobile
+  IL_09de: callvirt       DaggerfallWorkshop.MobileUnit::get_Summary
+  IL_09e3: ldfld          MobileUnitSummary::Enemy
+  IL_09e8: ldfld          DaggerfallWorkshop.MobileEnemy::Gender
+  IL_09ed: call           DramaticDeathsDelayer::GetHumanoidDeathSound
+  IL_09f2: stloc.s        local(0x0006)
+  IL_09f4: ldloc.3        
+  IL_09f5: ldloc.s        local(0x0006)
+  IL_09f7: ldc.r4         1.0
+  IL_09fc: ldc.r4         1.0
+  IL_0a01: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::PlayOneShot
+  IL_0a06: ldloc.1        
+  IL_0a07: ldfld          DramaticDeathsDelayer::effectManager
+  IL_0a0c: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::ClearSpellBundles
+  IL_0a11: ldloc.1        
+  IL_0a12: ldfld          DramaticDeathsDelayer::controller
+  IL_0a17: callvirt       UnityEngine.Component::get_gameObject
+  IL_0a1c: ldstr          "Player"
+  IL_0a21: call           UnityEngine.LayerMask::NameToLayer
+  IL_0a26: callvirt       UnityEngine.GameObject::set_layer
+  IL_0a2b: br.s           2681
+  IL_0a2d: ldloc.1        
+  IL_0a2e: ldfld          DramaticDeathsDelayer::mobile
+  IL_0a33: ldc.i4.2       
+  IL_0a34: callvirt       DaggerfallWorkshop.MobileUnit::ChangeEnemyState
+  IL_0a39: ldloc.1        
+  IL_0a3a: ldfld          DramaticDeathsDelayer::entity
+  IL_0a3f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsImmuneToParalysis
+  IL_0a44: brfalse.s      2642
+  IL_0a46: ldloc.1        
+  IL_0a47: ldfld          DramaticDeathsDelayer::entity
+  IL_0a4c: ldc.i4.0       
+  IL_0a4d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_IsImmuneToParalysis
+  IL_0a52: ldloc.1        
+  IL_0a53: ldfld          DramaticDeathsDelayer::entity
+  IL_0a58: ldc.i4.1       
+  IL_0a59: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_IsParalyzed
+  IL_0a5e: ldarg.0        
+  IL_0a5f: newobj         UnityEngine.WaitForEndOfFrame::.ctor
+  IL_0a64: stfld          <PerformDeath>d__12::<>2__current
+  IL_0a69: ldarg.0        
+  IL_0a6a: ldc.i4.2       
+  IL_0a6b: stfld          <PerformDeath>d__12::<>1__state
+  IL_0a70: ldc.i4.1       
+  IL_0a71: ret            
+  IL_0a72: ldarg.0        
+  IL_0a73: ldc.i4.m1      
+  IL_0a74: stfld          <PerformDeath>d__12::<>1__state
+  IL_0a79: ldloc.1        
+  IL_0a7a: ldfld          DramaticDeathsDelayer::motor
+  IL_0a7f: callvirt       DaggerfallWorkshop.Game.EnemyMotor::get_KnockbackSpeed
+  IL_0a84: ldc.r4         0.0
+  IL_0a89: bgt.s          2605
+  IL_0a8b: ldloc.1        
+  IL_0a8c: ldfld          DramaticDeathsDelayer::controller
+  IL_0a91: callvirt       UnityEngine.CharacterController::get_isGrounded
+  IL_0a96: brtrue.s       2731
+  IL_0a98: ldloc.1        
+  IL_0a99: ldfld          DramaticDeathsDelayer::mobile
+  IL_0a9e: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_0aa3: ldfld          DaggerfallWorkshop.MobileEnemy::Behaviour
+  IL_0aa8: ldc.i4.2       
+  IL_0aa9: bne.un.s       2605
+  IL_0aab: ldloc.1        
+  IL_0aac: ldc.i4.1       
+  IL_0aad: call           DramaticDeathsDelayer::CompleteDeath
+  IL_0ab2: ldloc.1        
+  IL_0ab3: ldnull         
+  IL_0ab4: stfld          DramaticDeathsDelayer::dying
+  IL_0ab9: ldc.i4.0       
+  IL_0aba: ret            
+
+---- <PerformDeath>d__12::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=28bb
+  maxstack=8 locals_sig=None size=7
+  IL_0abc: ldarg.0        
+  IL_0abd: ldfld          <PerformDeath>d__12::<>2__current
+  IL_0ac2: ret            
+
+---- <PerformDeath>d__12::System.Collections.IEnumerator.Reset rva=28c3
+  maxstack=8 locals_sig=None size=6
+  IL_0ac4: newobj         System.NotSupportedException::.ctor
+  IL_0ac9: throw          
+
+---- <PerformDeath>d__12::System.Collections.IEnumerator.get_Current rva=28bb
+  maxstack=8 locals_sig=None size=7
+  IL_0abc: ldarg.0        
+  IL_0abd: ldfld          <PerformDeath>d__12::<>2__current
+  IL_0ac2: ret            

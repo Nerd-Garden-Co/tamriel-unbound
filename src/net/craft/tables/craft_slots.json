@@ -1,0 +1,115 @@
+{
+  "CRAFT_SLOTS": {
+    "slot_cap": 6,
+    "kinds": {
+      "metal": ["ingot:", "metal:"],
+      "stone": ["stone:"],
+      "plank": ["plank:", "wood:heartwood"],
+      "leather": ["leather:"],
+      "hide": ["hide:"],
+      "cloth": ["cloth:"],
+      "gem": ["gem:"],
+      "herb": ["p1:", "p2:", "herb:"],
+      "food": ["food:"],
+      "solvent": ["water:", "oil:", "reagent:pure-water", "reagent:rain-water"],
+      "essence": ["essence:", "compost"],
+      "fat": ["fat:"]
+    },
+    "defaults": {
+      "metal": "ingot:iron", "stone": "stone:cut", "plank": "plank:pine", "leather": "leather:cured", "hide": null,
+      "cloth": "cloth:linen", "gem": null, "herb": null, "food": null, "solvent": "water:clean", "essence": null, "fat": null
+    },
+    "families": {
+      "blade": [
+        { "id": "blade", "w": 0.35, "fills": ["metal"], "grade_only": false, "stat": "damage" },
+        { "id": "guard", "w": 0.15, "fills": ["metal", "stone"], "grade_only": true, "stat": "armor" },
+        { "id": "hilt", "w": 0.20, "fills": ["plank", "metal"], "grade_only": true, "stat": "castSpeed" },
+        { "id": "wrap", "w": 0.10, "fills": ["leather", "cloth"], "grade_only": true, "stat": "condition" },
+        { "id": "pommel", "w": 0.20, "fills": ["metal", "gem"], "grade_only": false, "stat": "gem" }
+      ],
+      "axe": [
+        { "id": "head", "w": 0.40, "fills": ["metal"], "grade_only": false, "stat": "damage" },
+        { "id": "haft", "w": 0.40, "fills": ["plank"], "grade_only": false, "stat": "slayer" },
+        { "id": "binding", "w": 0.20, "fills": ["leather"], "grade_only": true, "stat": "condition" }
+      ],
+      "hammer": [
+        { "id": "head", "w": 0.45, "fills": ["metal"], "grade_only": false, "stat": "damage" },
+        { "id": "haft", "w": 0.35, "fills": ["plank"], "grade_only": false, "stat": "slayer" },
+        { "id": "grip", "w": 0.20, "fills": ["leather"], "grade_only": true, "stat": "condition" }
+      ],
+      "pole": [
+        { "id": "tip", "w": 0.30, "fills": ["metal"], "grade_only": false, "stat": "damage" },
+        { "id": "shaft", "w": 0.35, "fills": ["plank"], "grade_only": false, "stat": "technique" },
+        { "id": "binding", "w": 0.15, "fills": ["leather"], "grade_only": true, "stat": "condition" },
+        { "id": "butt", "w": 0.20, "fills": ["metal"], "grade_only": true, "stat": "thorns" }
+      ],
+      "bow": [
+        { "id": "stave", "w": 0.50, "fills": ["plank"], "grade_only": false, "stat": "damage" },
+        { "id": "string", "w": 0.30, "fills": ["cloth", "hide"], "grade_only": true, "stat": "castSpeed" },
+        { "id": "grip", "w": 0.20, "fills": ["leather"], "grade_only": true, "stat": "condition" }
+      ],
+      "plate": [
+        { "id": "plate", "w": 0.50, "fills": ["metal"], "grade_only": false, "stat": "armor" },
+        { "id": "liner", "w": 0.25, "fills": ["cloth"], "grade_only": true, "stat": "warmth" },
+        { "id": "fittings", "w": 0.25, "fills": ["metal", "leather"], "grade_only": true, "stat": "resist" }
+      ],
+      "chain": [
+        { "id": "mesh", "w": 0.50, "fills": ["metal"], "grade_only": false, "stat": "armor" },
+        { "id": "backing", "w": 0.25, "fills": ["cloth"], "grade_only": true, "stat": "warmth" },
+        { "id": "fasteners", "w": 0.25, "fills": ["metal", "leather"], "grade_only": true, "stat": "resist" }
+      ],
+      "leather": [
+        { "id": "hide", "w": 0.50, "fills": ["leather", "hide"], "grade_only": false, "stat": "armor" },
+        { "id": "straps", "w": 0.25, "fills": ["leather"], "grade_only": true, "stat": "weight" },
+        { "id": "lining", "w": 0.25, "fills": ["cloth"], "grade_only": true, "stat": "warmth" }
+      ],
+      "cloth": [
+        { "id": "body", "w": 0.50, "fills": ["cloth"], "grade_only": false, "stat": "standing" },
+        { "id": "trim", "w": 0.25, "fills": ["cloth"], "grade_only": true, "stat": "warmth" },
+        { "id": "fasteners", "w": 0.25, "fills": ["metal", "leather"], "grade_only": true, "stat": "condition" }
+      ],
+      "shield": [
+        { "id": "face", "w": 0.40, "fills": ["metal"], "grade_only": false, "stat": "armor" },
+        { "id": "core", "w": 0.35, "fills": ["plank"], "grade_only": true, "stat": "weight" },
+        { "id": "grip", "w": 0.25, "fills": ["leather"], "grade_only": true, "stat": "condition" }
+      ],
+      "tool": [
+        { "id": "head", "w": 0.50, "fills": ["metal"], "grade_only": false, "stat": "life" },
+        { "id": "haft", "w": 0.30, "fills": ["plank"], "grade_only": true, "stat": "speed" },
+        { "id": "binding", "w": 0.20, "fills": ["leather"], "grade_only": true, "stat": "toolStep" }
+      ],
+      "jewel": [
+        { "id": "setting", "w": 0.40, "fills": ["metal", "cloth", "plank"], "grade_only": false, "stat": "points" },
+        { "id": "stone", "w": 0.40, "fills": ["gem"], "grade_only": false, "stat": "focus" },
+        { "id": "band", "w": 0.20, "fills": ["metal", "cloth", "leather"], "grade_only": true, "stat": "condition" }
+      ],
+      "potion": [
+        { "id": "base", "w": 0.20, "fills": ["solvent"], "grade_only": true, "stat": "use" },
+        { "id": "agent", "w": 0.50, "fills": ["herb"], "grade_only": false, "stat": "effect" },
+        { "id": "flux", "w": 0.30, "fills": ["essence", "herb"], "grade_only": false, "stat": "magnitude" }
+      ],
+      "dish": [
+        { "id": "main", "w": 0.50, "fills": ["food"], "grade_only": false, "stat": "effect" },
+        { "id": "side", "w": 0.30, "fills": ["herb", "food"], "grade_only": false, "stat": "effect2" },
+        { "id": "prep", "w": 0.20, "fills": ["food", "solvent", "herb"], "grade_only": true, "stat": "duration" }
+      ],
+      "bandage": [
+        { "id": "wrap", "w": 0.50, "fills": ["cloth", "plank", "fat", "food"], "grade_only": true, "stat": "heal" },
+        { "id": "herb", "w": 0.50, "fills": ["herb"], "grade_only": false, "stat": "tier" }
+      ],
+      "furniture": [
+        { "id": "frame", "w": 0.40, "fills": ["plank", "stone", "cloth", "hide"], "grade_only": false, "stat": "worth" },
+        { "id": "surface", "w": 0.40, "fills": ["plank", "stone", "cloth", "hide", "leather"], "grade_only": false, "stat": "worth" },
+        { "id": "finish", "w": 0.20, "fills": ["leather", "cloth", "hide", "plank", "stone"], "grade_only": true, "stat": "rest" }
+      ]
+    },
+    "kind_family": {
+      "weapon": "blade", "plate": "plate", "chain": "chain", "shield": "shield", "tool": "tool", "kit": "tool", "staff": "pole",
+      "bow": "bow", "leather": "leather", "garment": "cloth", "furniture": "furniture", "jewel": "jewel", "dish": "dish",
+      "medical": "bandage", "potion": "potion", "arrows": null, "siege": null
+    },
+    "product_family": { "mace": "hammer", "flail": "hammer", "warhammer": "hammer", "battleaxe": "axe", "waraxe": "axe" },
+    "material_ceiling": [[1.5, "common"], [2.5, "magic"], [3.5, "rare"], [4.5, "legendary"], [5.5, "fine"], [6.5, "superior"], [7.5, "masterwork"], [null, "exquisite"]],
+    "grade_ceiling": ["common", "legendary", "fine", "masterwork", "exquisite"]
+  }
+}

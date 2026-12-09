@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "usable-starting-equipment",
+  "title": "Usable Starting Equipment",
+  "version": "1.0.5",
+  "author": "Ralzar",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "character",
+  "switch": { "default": true, "description": "Set by the server ruleset (DIRECTIVE 47: tunable usableStartingEquipment.enabled), not here. The opening quest line offers every new character the starting set their class can wield before they leave the dungeon: weapons and armour the class may not use are made over into pieces it may (Ralzar's Usable Starting Equipment, read off its assembly), a piece with no usable form is let go for a garment or a little gold, and the class's own weapons are handed over if the bag lacks them. Online every player is offered their own set." },
+  "online": "player",
+  "credits": {
+    "what": "Usable Starting Equipment 1.0.5 (Nexus 232): the conversion that makes a new character's weapons and armour usable by their class, read off the shipped assembly method by method; the port binds it to the opening quest line's step and ships the class starting sets as data (DIRECTIVE 42 (a)).",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/usable-starting-equipment/README.md",
+    "contact": "Ralzar (https://www.nexusmods.com/daggerfallunity/mods/232)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/232"
+  },
+  "registry": {
+    "takes": "the manifest verbatim, the assembly byte for byte (`Usable Starting Equipment.dll`, 14,848 bytes, read never run) and its IL dump (`il/`; the bundle carries no C#); the conversion law restated 1:1 (ConvertEquipment, ConvertArmor, ConvertShield, ConvertWeapon, WrongWpnDyeCheck, the three NotPossible arms) and bound to the opening quest line's step instead of the mod's ten-second clock; the eighteen class starting sets as data (`StartingSets.json`) with the port's own stand-in rule for a kit weapon the class forbids",
+    "upstream": "Ralzar",
+    "readFrom": "shipped `.zip` `Usable Starting Equipment-232-1-0-5-1747577962` (Nexus 232), its `Mods/usable starting equipment.dfmod` opened by tools/usableStartingEquipmentExtract.mjs with the tree's own UnityFS reader",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive - open until quoted",
+    "slice": "M2-5 (DIRECTIVE 42 (a)) - the law in src/systems/usableStartingEquipment/ (useLaw.js, useConvert.js, startingSetLaw.js, startingSets.js), the quest action src/systems/quest/startingEquipmentAction.js, the _STARTIB / _STARTHD patches in quest/questPatches.js; Rust tuo-entity combat/usable_start/, tuo-quest actions/starting_set.rs + patches.rs",
+    "sourceRecord": "-"
+  }
+}

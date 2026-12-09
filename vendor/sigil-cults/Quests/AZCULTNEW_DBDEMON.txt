@@ -1,0 +1,77 @@
+Quest: AZCULTNEW_DBDEMON
+DisplayName: SIGIL New Encounter - Unfortunate Summon   
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+Message:  1019
+<ce>        Suddenly you hear rude screams and at first glance you
+<ce>      see two cultists summoning a demon they couldn't control,
+<ce>     along with a mutilated corpse. Judging by the clothes, they
+<ce>      are two members of the Dark Brotherhood and the sacrifice
+<ce>                 must have been dedicated to Mephala.
+<ce>
+<ce>            They probably didn't mean to summon the demon
+<ce>                   at all, but things went wrong...
+
+QBN:
+Foe _group11_ is Dark_Slayer	
+Foe _group12_ is Dark_Slayer	
+Foe _group2_ is Fire_Daemon
+
+Clock _cooldown_ 00:20
+
+---- Quest startup
+    say 1019
+    create foe _group11_ every 0 minutes 1 times with 100% success
+    create foe _group12_ every 0 minutes 1 times with 100% success
+    create foe _group2_ every 0 minutes 1 times with 100% success
+    cast Shield spell on _group11_
+    cast Spell_Shield spell on _group11_
+    cast Shield spell on _group12_
+    cast Spell_Shield spell on _group12_
+    start timer _cooldown_
+
+_cooldown_ task:
+    end quest
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _group11_ infighting true
+    change foe _group12_ infighting true
+    change foe _group2_ infighting true
+    change foe _group11_ team 3
+    change foe _group12_ team 3
+    change foe _group2_ team 0
+    clear _teamfight_
+
+_injury1_ task:
+    injured _group11_
+    cast Shield spell on _group11_
+    cast Heal spell on _group11_
+
+_injury2_ task:
+    injured _group12_
+    cast Shield spell on _group12_
+    cast Heal spell on _group12_
+
+_injury3_ task:
+    injured _group2_
+    cast Frostbite spell on _group2_
+    clear _injury3_
+
+

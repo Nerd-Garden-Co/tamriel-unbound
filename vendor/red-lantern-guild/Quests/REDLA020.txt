@@ -1,0 +1,557 @@
+-- Quest: Red Lantern Guild Quest REDLA020
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA020
+DisplayName: An Unusual and Risky Request (One)
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                  We've had an unusual and risky request
+<ce>                  from a client that's payed for a home
+<ce>                     servicing, if your interested?
+                                     <--->
+<ce>                 There's a rather unusual client that has
+<ce>                requested a potentially risky home servicing.
+<ce>                       We hate to keep people waiting.
+<ce>                   Perhaps you could see to their needs?
+                                     <--->
+<ce>                     We are very busy at the moment.
+<ce>                 Would you ease the backlog a little by
+<ce>             taking care of one of our more unusual clients?
+                                     <--->
+<ce>              Servicing clients is a major part of our job.
+<ce>                   Perhaps you could see your way to
+<ce>                        helping out a little?
+                                     <--->
+<ce>             This is your chance to prove your worth and talent.
+<ce>            There's an unusual and risky client that is in need of
+<ce>              a good servicing, if you get my drift. Interested?
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+                                     <--->
+<ce>                  Oh well, more fees for the rest of us.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+<ce>             You get paid you know! Or are you just work shy!
+                                     <--->
+<ce>               That's a very blinkered viewpoint my friend.
+<ce>           You clearly don't want to get far in this profession!
+
+AcceptQuest:  [1002]
+<ce>               The client, a rather notorious Barbarian warlord, 
+<ce>                   is =warlord_ and %g1's waiting in %g3
+<ce>                        stronghold, ___stronghold_.
+<ce>                   Give %g2 the time of %g3 life.
+<ce>            You have =waitingtime_ days to tend to %g3 needs.
+<ce>                  Be sure to get paid 600 gold upfront,
+<ce>                 then come see me after the deed is done.
+                                     <--->
+<ce>                The client, =warlord_, is waiting at %g3
+<ce>                        stronghold, ___stronghold_.
+<ce>              They're a rather notorious Barbarian warlord, so
+<ce>                 give %g2 a session %g1'll never forget.
+<ce>               Try get it done in the next =waitingtime_ days.
+<ce>                Be sure to get the payment of 600 gold, then
+<ce>                      after you've earned it, see me.
+                                     <--->
+<ce>              There's a rather notorious Barbarian warlord of
+<ce>                        called =warlord_ and %g1's
+<ce>                 waiting in %g3 stronghold, ___stronghold_.
+<ce>           You've got =waitingtime_ days in which to service %g2.
+<ce>               Be sure to get the payment of 600 gold, then
+<ce>                  make sure they get their money's worth.
+<ce>                   Once you're done, speak to me again.
+
+QuestFail:  [1003]
+<ce>                   What?! You let the warlord get away?
+<ce>                          Very poor show, %pcn.
+<ce>                You can't let your personal problems get in the
+<ce>                       way of making money. Not here!
+                                     <--->
+<ce>                         You had one job, %pcn!
+<ce>                        What were you thinking?
+<ce>                Never mind, I don't care about your excuses!
+                                     <--->
+<ce>                     That's a very poor show, %pcn.
+<ce>                Letting a powerful warlord get away like that!
+<ce>                  You do know we are here to make money?
+                                     <--->
+<ce>                   I'm very disappointed in you. %pcn!
+<ce>                    I hope you'll do better next time!
+<ce>                       If there is a next time!
+
+QuestComplete:  [1004]
+<ce> You certainly got the goods, %pcf... 
+<ce> and you know how to use 'em!
+<--->
+<ce> You're full of surprises, ain't ya %pcf!
+<--->
+<ce> Damn, but you're good %pcf!
+<--->
+<ce> You're the greatest, %pcf.
+<ce> I think I could fall for you.
+<--->
+<ce> You're quite the catch, %pcf.
+<ce> I wish I could make you mine!
+
+RumorsPostfailure:  [1006]
+At least the Red Lantern bawdy houses seem to be doing a roaring trade... more than they can handle apparently.
+<--->
+The Red Lantern are being kept busy at the moment. They're even turning people down it seems.
+<--->
+Have you heard about the Red Lantern bawdy houses? They're supposed to cater to anyone who has the gold.
+
+RumorsPostsuccess:  [1007]
+Some warlord has been singing your praises. Says they had a real good time with you, %pcf.
+<--->
+Have you heard about the Red Lantern bawdy houses? They cater to anyone who has the gold.
+<--->
+A Barbarian warlord is looking for a particular Red Lantern prostitute. Rocked their world it seems.
+<--->
+At least the Red Lantern bawdy houses seem to be doing a roaring trade.
+<--->
+The Red Lantern are being kept busy at the moment. They're raking in the money apparently.
+<--->
+There must be something in the air, the Red Lantern is busier than ever.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. That Barbarian warlord you serviced has been telling anyone and everyone about how good you were.
+<--->
+That Barbarian warlord you serviced is all love sick apparently. I think they may be smitten.
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. I hope you realise what a mistake you made last time.
+<--->
+That Barbarian warlord you turned down, their associates have been bad-mouthing the Red Lantern all round town. We expect better of you, %pcn!
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of
+___qgiver_ asked me to service a Barbarian 
+warlord called =warlord_ whose staying at
+___stronghold_. 
+I have =waitingtime_ days to do the deed
+and then report back for my reward.
+
+Message:  1011
+%qdt:
+I serviced a Barbarian warlord named =warlord_
+in ___stronghold_
+and showed them a real good time. I must now
+return to _qgiver_ in
+__qgiver_ at ___qgiver_ for my
+reward of 300 gold pieces.
+Unfortunately, I now have the sort of ich that you
+cannot scratch in polite society.
+
+Message:  1012
+<ce>                    Well hello there, sweet-cheeks.
+<ce>             You look like your worth way more than 600 gold.
+<ce>                    Here's the fee, if you want it?
+                                     <--->
+<ce>                We can do it like a pair of wolves in heat?
+<ce>               I'm gonna make you earn that 600 gold pieces.
+<ce>                           Do we have a deal?
+                                     <--->
+<ce>                   You'll let me use you as a plaything?
+<ce>                And it'll only cost me 600? I'm in heaven!
+<ce>                            Let's do this?
+                                     <--->
+<ce>                  600 gold pieces and you're all mine?
+<ce>                   I can do whatever I want with you?
+<ce>                Say the word babe and the money is yours?
+
+Message:  1013
+<ce>                         Enough of the talking.
+<ce>                     Now get down and dirty with me.
+                                     <--->
+<ce>                        Now take me, I'm yours.
+                                     <--->
+<ce>             Now, let's do something we can both be ashamed of.
+                                     <--->
+<ce>          Now service me like you've never serviced anyone before.
+                                     <--->
+<ce>              Now, let's get down to the business of pleasure.
+
+Message:  1014
+<ce>                       What?! Your refusing me?
+<ce>                   What kind of a prostitute are you?
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+                                     <--->
+<ce>                       You're turning me away?
+<ce>           The Red Lantern seems to have the wrong priorities.
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+                                     <--->
+<ce>                 You too good for my money, is that it?
+<ce>                    I'm going to lodge a complaint!
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+                                     <--->
+<ce>                  My money not good enough for you, eh?
+<ce>                  Then I shall take my money elsewhere!
+<ce>                                   
+<ce>              (you should report your failure to _qgiver_)
+
+Message:  1015
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                        I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                       Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Sanguine that was amazing, %pcf.
+<ce>                       I can barely stop blushing!
+                                     <--->
+<ce>                          Let's get down to it!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                  By Sanguine that was incredible, %pcf.
+                                     <--->
+<ce>                               Splendid!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                        I want my money's worth.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                        That was SO good, %pcf.
+                                     <--->
+<ce>                        Right then, lets do the do.
+<ce>                         Time is money, afterall.
+<ce>                                  ...
+<ce>                           Quick, Touch me.
+<ce>                           Oh, that's good.
+<ce>                                  ...
+<ce>                      Caress me. Yeah, that's right.
+<ce>                                  ...
+<ce>                          There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                               Oooh! Aaah!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                         That was the best ever!
+
+Message:  1016
+<ce>                   No prostitute turns me down without
+<ce>                getting a beating from my companions and I!
+
+Message:  1017
+<ce>                   Thank you for the happy ending, %pcf.
+<ce>                       It was worth every penny.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                I usually last a lot longer than that, %pcf.
+<ce>                      But you were such a good lover,
+<ce>                         I couldn't contain myself.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                 Well, it's certainly true that you get
+<ce>                           what you pay for.
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                 Good job, %pcf. You earned every penny!
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+                                     <--->
+<ce>                    %oth, that was money well spent!
+<ce>                                   
+<ce>              (you should report your success to _qgiver_)
+
+
+Message:  1018
+%qdt:
+I serviced a Barbarian warlord named =warlord_
+in ___stronghold_
+and showed them a real good time. I must now
+return to _qgiver_ in
+__qgiver_ at ___qgiver_ for my
+reward of 300 gold pieces.
+
+Message:  1019
+<ce>                   What happened to that client's fee?
+<ce>                          You've spent it?!
+<ce>             Well, this is a very sorry state of affairs!
+<ce>          I'm not sure we'll ever be able to trust you again!
+
+Message:  1020
+<ce>                The client got sick of waiting and has
+<ce>                     left the rendezvous location.
+<ce>               You should report your failure to _qgiver_.
+
+Message:  1021
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                               %oth! NO!
+<ce>                       This isn't doing it for me!
+<ce>                                  ...
+<ce>                       You're doing it all wrong!
+<ce>                         I WANT MY MONEY BACK!
+<ce>                                  ...
+<ce>                       WHAT DO YOU MEAN YOU WON'T
+<ce>                         GIVE ME MY MONEY BACK!
+<ce>                                  ...
+<ce>                        Then my companions and I
+<ce>                        shall teach you a lesson
+<ce>                         AND TAKE MY MONEY BACK!
+
+Message:  1022
+<ce>                 I'm afraid rude and violent clients are a
+<ce>                     common risk we have to deal with.
+<ce>                  Well done for dealing with it decisively.
+<ce>                    You've proved you can handle yourself
+<ce>                     and still come away with the gold.
+<ce>                            Well done, %pcf.
+<ce>              I'll take 300 gold for the Red Lantern's coffers,
+<ce>                and you keep the other 300. You've earned it.
+
+Message:  1023
+%qdt:
+I tried to service a Barbarian warlord 
+named =warlord_ in
+___stronghold_,
+but they weren't happy and they and their lackies
+attacked me, trying to take my fee back. I fought them off
+and was still rewarded 300 gold pieces by the Red Lantern.
+
+Message:  1024
+I serviced a Barbarian warlord named =warlord_
+in ___stronghold_
+and showed them a real good time. I was rewarded
+300 gold pieces by the Red Lantern Guild.
+
+Message:  1025
+<ce>                    Another satisfied customer, %pcf?
+<ce>                   Well done. I'll take the client's fee
+<ce>                   and give you half back for yourself.
+<ce>                           Spend it wisely.
+                                     <--->
+<ce>              Well, I hear the client was very satisfied, %pcf.
+<ce>           That's another 300 gold for the Red Lantern's coffers,
+<ce>                  and 300 gold for you. You've earned it.
+                                     <--->
+<ce>                 From what I hear =warlord_ was very happy,
+<ce>             so I'd say that went well, %pcf. I'll take the fee
+<ce>                       and here's your half back.
+                                     <--->
+<ce>           By the gods, %pcf, from what I hear, you really gave that
+<ce>           warlord a good seeing to. They could barely walk straight!
+<ce>                       Here's your half of the fee.
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Place _stronghold_ remote dungeon15
+
+Clock _waitingtime_ 16.00:00 20.00:00
+
+Foe _warlord_ is Barbarian
+Foe _foe1_ is 2 Rogue
+Foe _foe2_ is 2 Barbarian
+
+Item _reward_ gold range 300 to 300
+Item _fee_ gold range 600 to 600
+
+-- Quest start-up:
+	start timer _waitingtime_
+	log 1010 step 0
+	reveal _stronghold_
+	place foe _warlord_ at _stronghold_
+    restrain foe _warlord_
+
+_warlordclicked_ task:
+	clicked foe _warlord_
+
+_clickwarlord_ task:
+	when _warlordclicked_
+	clear _qgiverclicked_
+	prompt 1012 yes _acceptclient_ no _turndownclient_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 60
+
+_strong_ task:
+	when attribute Personality is at least 75
+
+_verystrong_ task:
+	when attribute Personality is at least 90
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_acceptclient_ task:
+	say 1013
+	get item _fee_
+
+_chance1_ task:
+	when _acceptclient_ and _worstchance_
+	pick one of _sex1_ _sex1_ _sex2_
+
+_chance2_ task:
+	when _acceptclient_ and _evenchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance3_ task:
+	when _acceptclient_ and _goodchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_chance4_ task:
+	when _acceptclient_ and _bestchance_
+	pick one of _sex1_ _sex1_ _sex1_ _sex1_ _sex1_ _sex2_
+
+_sex1_ task:
+	say 1015
+	pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+	pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+	pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+	pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+	say 1017
+    train pc Streetwise
+	make pc ill with Witches'_Pox
+	remove log step 0
+	log 1011 step 1
+
+_leprosy_ task:
+	say 1017
+    train pc Streetwise
+	make pc ill with Leprosy
+	remove log step 0
+	log 1011 step 1
+
+_plague_ task:
+	say 1017
+    train pc Streetwise
+	make pc ill with Plague
+	remove log step 0
+	log 1011 step 1
+
+_pcclear_ task:
+	say 1017
+    train pc Streetwise
+	remove log step 0
+	log 1018 step 1
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_success_ task:
+	when _qgiverclicked_ and _acceptclient_
+	pay 300 money do _feepaid_ otherwise do _pcpoor_
+
+_feepaid_ task:
+	say 1025
+	give pc _reward_
+	remove log step 1
+	log 1024 step 2
+	end quest
+
+_pcpoor_ task:
+	say 1019
+	change repute with _qgiver_ by -10
+	remove log step 0
+	remove log step 1
+	end quest
+
+_turndownclient_ task:
+	say 1014
+	pick one of _stropoff_ _turnviolent_
+
+_stropoff_ task:
+	remove foe _warlord_
+
+_turnviolent_ task:
+	say 1016
+	unrestrain foe _warlord_
+	create foe _foe1_ every 0 minutes 1 times with 100% success
+	create foe _foe2_ every 2 minutes 5 times with 50% success
+
+_failure1_ task:
+	when _qgiverclicked_ and _turndownclient_
+	say 1003
+	remove log step 0
+	end quest
+
+_waitingtime_ task:
+	remove foe _warlord_
+
+_timeout_ task:
+	when _waitingtime_ and not _clickwarlord_
+	say 1020
+
+_failure2_ task:
+	when _qgiverclicked_ and _timeout_
+	say 1003
+	remove log step 0
+	end quest
+
+_sex2_ task:
+	say 1021
+	change foe _warlord_ team 0
+	create foe _foe1_ every 0 minutes 1 times with 100% success
+	create foe _foe2_ every 2 minutes 5 times with 50% success
+
+_fightclient_ task:
+	when _qgiverclicked_ and _sex2_
+	say 1022
+	pay 300 money do _fightfeepaid_ otherwise do _pcpoor_
+
+_fightfeepaid_ task:
+	change repute with _qgiver_ by +5
+	remove log step 0
+	log 1023 step 1
+	end quest

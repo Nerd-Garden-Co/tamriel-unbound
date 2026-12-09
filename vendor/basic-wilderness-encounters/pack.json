@@ -1,0 +1,31 @@
+{
+  "format": "tuo-pack",
+  "name": "basic-wilderness-encounters",
+  "title": "Basic Wilderness Encounters (DEX)",
+  "version": "1.6",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": false,
+    "description": "Harbinger451's Basic Wilderness Encounters, the DEX build: clock-driven mob and ally spawns in the wilds, day and night, by climate; 15 of its 32 encounters name Daggerfall Enemy Expansion foes, so it waits for the dex pack. Off by default - the port's living world spawns its own (Nexus 585).",
+    "requires": [
+      "dex"
+    ]
+  },
+  "online": "player",
+  "credits": {
+    "what": "32 quests and the QuestList-BasicWildernessEncounters table, verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/585"
+  },
+  "registry": {
+    "takes": "the BWENC000-003 clock quests, the 28 *ENCOUNTER* quests and QuestList-BasicWildernessEncounters.txt, verbatim; the readme beside them",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip Basic Wilderness Encounters DEX-585-1-6-1758812139 (sha256 2d778153eb717808...), QuestPacks/Harbinger451/BasicWildernessEncounters Quests/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,37 @@
+{
+    "format": "tuo-rw-palette",
+    "pack": "penwick-papers",
+    "version": "1.0.0",
+    "entries": [
+        {
+            "id": "penwick-peephole",
+            "kind": "fixture",
+            "assets": ["Textures/PeepHole.png", "Textures/PeepSlit.png"],
+            "law": "penwick/dirty_tricks (door peep)",
+            "attach": ["door"],
+            "settings": { "crouched": { "type": "bool", "default": false, "description": "peep under the door (the slit) instead of through the hole" } },
+            "description": "A peephole/peep-slit view placed on a dungeon door; the hand-placed instance runs the same peep view the DirtyTricks-Peep feature runs on a clicked door."
+        },
+        {
+            "id": "penwick-rope-anchor",
+            "kind": "fixture",
+            "assets": ["Textures/Rope.png", "Textures/RopeHi.png", "Textures/GrapplingHook.png"],
+            "law": "penwick/grappling_hook (rope climb)",
+            "attach": ["ledge", "wall"],
+            "settings": { "length": { "type": "int", "default": 0, "min": 0, "max": 32, "description": "rope drop in units; 0 = reach the floor below the anchor" } },
+            "description": "A pre-placed hook-and-rope anchor on a ledge/wall; the hand-placed instance deploys the same climbable rope portable-wall the grappling hook deploys when a ledge is activated in Grab mode."
+        },
+        {
+            "id": "penwick-trap-snare",
+            "kind": "trap",
+            "assets": [],
+            "law": "penwick/trapping (snare)",
+            "attach": ["floor"],
+            "settings": {
+                "family": { "type": "enum", "options": ["snare", "venomous", "paralyzing", "flaming-wroth"], "default": "snare", "description": "trap family (Snaring/Venomous/Paralyzing/Flaming Wroth)" },
+                "version": { "type": "int", "default": 1, "min": 1, "max": 4, "description": "trap version; later versions trigger more reliably" }
+            },
+            "description": "A player-style snare/trap laid on dungeon floor; the hand-placed instance runs the same Trapping law the player's Steal-mode trap laying runs (placed_by seed|rw: one law, two placers). Trap sprites/sounds are the dungeon-traps pack's or the base game's - this pack ships no trap art."
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "red-lantern-guild",
+  "title": "The Red Lantern Guild",
+  "version": "2.1",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "adult": true,
+  "switch": {
+    "default": false,
+    "description": "The Red Lantern (faction 1300, GGroup8): a guild of pleasure that is a front for espionage and blackmail for the Thieves Guild and the Blades - its bawdy house in the MARKAA00 shopping plaza, its 23 quests and its signs (Nexus 483). Admission and promotion go by Personality as well as reputation and skill. Adult: every quest is flagged X, so the pack reads only behind the Player Nudity setting and, online, a room that allows adult packs."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The 23 quests REDLA000-022 and their list verbatim, and out of the shipped bundle the whole MARKAA00.RMB block, its building record 9, the three sign textures and the manifest - all verbatim; the guild's law is restated from the bundle's own DLL, dumped as il/The_Red_Lantern_Guild.il.txt",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/483"
+  },
+  "registry": {
+    "takes": "the 23 quests (`Quests/REDLA000-022.txt`) and the list (every row flag X, guild group GGroup8) byte for byte, and the author's readme; out of `Mods/the red lantern guild.dfmod`: the whole `WorldData/MARKAA00.RMB.json`, `WorldData/MARKAA00.RMB-15-building9.json`, `Textures/067_13-0.png`, `Textures/067_14-0.png`, `Textures/RedLantSign.png` and the manifest, byte for byte; `Factions/RedLanternGuild.json` is the guild row restated off the bundle's DLL (il/). NOT here: `46000.fbx` (a Unity mesh the port reads no form of - the sign stands on Daggerfall's own signboard 43701) and the DLL itself (read, never run). An adult pack - `adult: true`, switch default off",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `The Red Lantern Guild-483-2-1-1775574200` (Nexus 483), the `QuestPacks/Harbinger451/RedLanternGuild Quests` folder flattened to `Quests/`",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-Q3 (quests) + MB-G (guild, block, signs) - DIRECTIVE 40",
+    "sourceRecord": "-"
+  }
+}

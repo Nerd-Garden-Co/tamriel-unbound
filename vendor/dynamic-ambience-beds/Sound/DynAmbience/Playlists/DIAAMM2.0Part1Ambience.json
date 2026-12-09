@@ -1,0 +1,414 @@
+[
+    {
+        "Name": "AlchemistOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [0]
+    },
+    {
+        "Name": "ArchaeologistsGuild",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [11],
+        "FactionId": [1000]
+    },
+    {
+        "Name": "ArmorerWeaponSmithOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [2, 13]
+    },
+    {
+        "Name": "BankGemClothingStoreOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [3, 6, 8]
+    },
+    {
+        "Name": "BardsGuild",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [11],
+        "FactionId": [1310]
+    },
+    {
+        "Name": "DarkBrotherhood",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [11],
+        "FactionId": [108]
+    },
+    {
+        "Name": "FightersOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [11, 14],
+        "FactionId": [41, 368, 408, 409, 410, 411, 413, 414, 415, 416, 417]
+    },
+    {
+        "Name": "FightersClosedDay",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": false,
+        "BuildingIsOpen": false,
+        "BuildingType": [11, 14],
+        "FactionId": [41, 368, 408, 409, 410, 411, 413, 414, 415, 416, 417]
+    },
+    {
+        "Name": "FightersClosedNight",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": true,
+        "BuildingIsOpen": false,
+        "BuildingType": [11, 14],
+        "FactionId": [41, 368, 408, 409, 410, 411, 413, 414, 415, 416, 417]
+    },
+    {
+        "Name": "GeneralPawnShopOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [9, 12]
+    },
+    {
+        "Name": "HouseForSaleDay",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": false,
+        "BuildingType": [1]
+    },
+    {
+        "Name": "HouseForSaleNight",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": true,
+        "BuildingType": [1]
+    },
+    {
+        "Name": "LibraryBooksellerOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [5, 10]
+    },
+    {
+        "Name": "MagesGuildOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [11],
+        "FactionId": [40]
+    },
+    {
+        "Name": "MagesGuildClosedDay",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": false,
+        "BuildingIsOpen": false,
+        "BuildingType": [11],
+        "FactionId": [40]
+    },
+    {
+        "Name": "MagesGuildClosedNight",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": true,
+        "BuildingIsOpen": false,
+        "BuildingType": [11],
+        "FactionId": [40]
+    },
+    {
+        "Name": "PalaceOpen",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingIsOpen": true,
+        "BuildingType": [16]
+    },
+    {
+        "Name": "PalaceClosedDay",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": false,
+        "BuildingIsOpen": false,
+        "BuildingType": [16]
+    },
+    {
+        "Name": "PalaceClosedNight",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": true,
+        "BuildingIsOpen": false,
+        "BuildingType": [16]
+    },
+    {
+        "Name": "RedLanternGuild",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [11],
+        "FactionId": [1300]
+    },
+    {
+        "Name": "ShipInterior",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [24]
+    },
+    {
+        "Name": "ShopClosedDay",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": false,
+        "BuildingIsOpen": false,
+        "BuildingType": [0, 2, 3, 5, 6, 8, 9, 10, 12, 13]
+    },
+    {
+        "Name": "ShopClosedNight",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": true,
+        "BuildingIsOpen": false,
+        "BuildingType": [0, 2, 3, 5, 6, 8, 9, 10, 12, 13]
+    },
+    {
+        "Name": "Tavern",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [15]
+    },
+    {
+        "Name": "Temple",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [14]
+    },
+    {
+        "Name": "ThievesGuild",
+        "StartMenu": false,
+        "Interior": true,
+        "BuildingType": [7, 11],
+        "FactionId": [42]
+    },
+    {
+        "Name": "HouseDay",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": false,
+        "BuildingType": [4, 17, 18, 19, 20, 21, 22, 23]
+    },
+    {
+        "Name": "HouseNight",
+        "StartMenu": false,
+        "Interior": true,
+        "Night": true,
+        "BuildingType": [4, 17, 18, 19, 20, 21, 22, 23]
+    },
+    {
+        "Name": "Castle",
+        "StartMenu": false,
+        "DungeonCastle": true
+    },
+    {
+        "Name": "InteriorDungeonCoven",
+        "StartMenu": false,
+        "Dungeon": true,
+        "DungeonType": [7, 8, 9],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "InteriorDungeonGraveyard",
+        "StartMenu": false,
+        "Dungeon": true,
+        "DungeonType": [0, 18],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "InteriorDungeonKeep",
+        "StartMenu": false,
+        "Dungeon": true,
+        "DungeonType": [1, 2, 3, 13, 15],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "InteriorDungeonLabyrinth",
+        "StartMenu": false,
+        "Dungeon": true,
+        "DungeonType": [5, 6, 10, 12, 14, 16, 17],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "InteriorDungeonRuin",
+        "StartMenu": false,
+        "Dungeon": true,
+        "DungeonType": [4, 11],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "ShipExterior",
+        "StartMenu": false,
+        "Interior": false,
+        "LocationType": [14]
+    },
+    {
+        "Name": "TownDay",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "LocationType": [0, 1]
+    },
+    {
+        "Name": "VillageDay",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "LocationType": [2, 3, 5, 6]
+    },
+    {
+        "Name": "UrbanNight",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "LocationType": [0, 1, 2, 5, 6]
+    },
+    {
+        "Name": "TropicalDay",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "ClimateIndex": [227, 228]
+    },
+    {
+        "Name": "TropicalNight",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "ClimateIndex": [227, 228]
+    },
+    {
+        "Name": "DesertDay",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "ClimateIndex": [224, 225, 229]
+    },
+    {
+        "Name": "DesertNight",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "ClimateIndex": [224, 225, 229]
+    },
+    {
+        "Name": "TemperateMountainDaySunny",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [0, 1],
+        "ClimateIndex": [226, 230, 231, 232]
+    },
+    {
+        "Name": "TemperateMountainNightClear",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [0, 1],
+        "ClimateIndex": [226, 230, 231, 232]
+    },
+    {
+        "Name": "DayOvercast",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [2, 3],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "NightOvercast",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [2, 3],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "DayRaining",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [4, 5],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "NightRaining",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [4, 5],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "DaySnowing",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": false,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [6],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "NightSnowing",
+        "StartMenu": false,
+        "Interior": false,
+        "Night": true,
+        "Dungeon": false,
+        "DungeonCastle": false,
+        "WeatherType": [6],
+        "ClimateIndex": [224, 225, 226, 227, 228, 229, 230, 231, 232]
+    },
+    {
+        "Name": "OceanCalm",
+        "StartMenu": false,
+        "Interior": false,
+        "WeatherType": [0, 1, 2, 3],
+        "ClimateIndex": [223]
+    },
+    {
+        "Name": "OceanRough",
+        "StartMenu": false,
+        "Interior": false,
+        "WeatherType": [4, 5, 6],
+        "ClimateIndex": [223]
+    },
+    {
+        "Name": "Underwater",
+        "StartMenu": false,
+        "Submerged": true
+    }
+]

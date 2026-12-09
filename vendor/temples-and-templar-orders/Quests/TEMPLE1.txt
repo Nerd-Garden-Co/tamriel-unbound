@@ -1,0 +1,162 @@
+Quest: TEMPLE1
+DisplayName: Cultist Apprehension
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>              I have a job here for a well-equipped and
+<ce>                 trusted mercenary, and it'll get you
+<ce>                         closer to promotion.
+<ce>                    Sounds like a good fit, %pcn?
+                                     <--->
+<ce>               We have credible reports of a dangerous
+<ce>             cultist in this city. We need someone brave
+<ce>                    enough to root him or her out.
+<ce>                        Are you willing, %pcn?
+
+RefuseQuest:  [1001]
+<ce>                      Perhaps promotion doesn't
+<ce>                       matter to you after all.
+<ce>                         No worries. We have
+<ce>                     plenty of dedicated people.
+                                     <--->
+<ce>                         That's unfortunate.
+                                     <--->
+<ce>              Are you just wasting time here then, %pct?
+
+AcceptQuest:  [1002]
+<ce>         First, you'll travel to __shop1_. There you'll find
+<ce>          _resident3_ in _shop1_, a trader of rare mystical
+<ce>          tomes. Get %g2 to show you where our enemy hides.
+<ce>              All we know is that =timer_ days will pass
+<ce>                    before something awful happens
+<ce>                    if we fail. %god be with you.
+
+QuestComplete:  [1004]
+<ce>     Thank %god, and thank you for preventing a future slaughter.
+<ce>      I hope these _reward_ gold pieces will keep you motivated.
+
+RumorsDuringQuest:  [1005]
+I heard a rumor from an innkeeper about infernal green lights coming from a local residence. I hope he was drunk!
+
+RumorsPostfailure:  [1006]
+There was a wave of ritual killings across the __house_! At least they executed the killer this morning. Hooray!
+
+RumorsPostSuccess:  [1007]
+Ohh, my sweet %god! Somebody slew a potential maniac in the ____house_. The gods continue to watch over us. Ohh, and nice to see you, %pcn!
+
+QuestorPostsuccess:  [1008]
+Our sanctuary and I owe you a lot! What can I do for you?
+
+QuestorPostfailure:  [1009]
+I have nothing to say to you. Be quick about your business. 
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ of __questgiver_ wants 
+ me to travel to __shop1_ to
+ speak to _resident3_ in _shop1_.
+ I have to locate a cultist preparing
+ some sort of dark ritual
+ in ___questgiver_.
+ Said cultist must be
+ stopped within =timer_ days. 
+
+Message:  1011
+%qdt:
+ _resident3_ told me to go to _house_
+ in __house_ to find said madman.
+
+Message:  1012
+<ce>       "Oh, of course I'll help you %pcf!  After all, I have to
+<ce>         prove that my interests in the dark arts are merely
+<ce>          artistic. Let me see... Go to _house_ in __house_.
+<ce>          That's the only client I have living in that city.
+<ce>                    Gotta be the right one, huh?"
+
+Message:  1013
+<ce>                %pcn! Welcome! I know why you're here.
+<ce>                   You'll be the first to taste my
+<ce>                   righteous fury against __house_.
+
+Message:  1015
+<ce>              Suddenly, you feel a dark presence nearby.
+<ce>              It appears your efforts are being watched.
+
+Message:  1016
+%qdt:
+ The cultist is dead. I need
+ to report back to __questgiver_.
+
+Message:  1017
+<ce>               %pcf, an assassin, and a temple lapdog..
+
+QBN:
+Item _reward_ gold
+
+Person _questgiver_ group Questor
+Person _resident3_ group Banker
+Person _cultist_ group Resident2
+
+Place _house_ local house2
+Place _shop1_ remote bookstore
+
+Clock _timer_ 5.00:00 10.00:00 flag 17 range 0 3
+
+Foe _hum_ is 1 Mage
+Foe _mon1_ is 1 Skeletal_warrior
+Foe _mon2_ is 1 Ghost
+Foe _mon3_ is 1 Zombie
+
+--	Quest start-up:
+  start timer _timer_
+  place npc _resident3_ at _shop1_
+  log 1010 step 1
+
+-- description
+_click1_ task:
+  clicked npc _resident3_
+
+-- description
+_clue_ task:
+  when _click1_
+  say 1012
+  say 1015
+  place foe _mon3_ at _shop1_
+
+_cultistsafehouse_ task:
+  when _clue_
+  log 1011 step 2
+  place npc _cultist_ at _house_
+
+_click2_ task:
+  clicked npc _cultist_
+
+_encounter_ task:
+  when _click2_
+  say 1013
+  clear _click1_
+  hide npc _cultist_
+  place foe _hum_ at _house_
+  place foe _mon2_ at _house_
+  create foe _mon1_ every 5 minutes 1 times with 40% success
+
+_slain_ task:
+  killed 1 _hum_ saying 1017
+  log 1016 step 3
+
+_victory_ task:
+  when _qgclicked_ and _slain_
+  legal repute +1
+  give pc _reward_
+  end quest
+
+_qgclicked_ task:
+  clicked npc _questgiver_
+
+_timer_ task:
+  end quest
+
+_clearclick_ task:
+  when _qgclicked_ and not _slain_
+  clear _qgclicked_ _clearclick_

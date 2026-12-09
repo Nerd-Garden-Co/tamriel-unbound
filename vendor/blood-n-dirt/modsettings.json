@@ -1,0 +1,105 @@
+{
+    "Version": "1.3",
+    "Sections": [
+        {
+            "Name": "Blood",
+            "Description": "Hurt enemies show more blood the lower their health.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "Blood",
+                    "Description": "Show blood on hurt enemies.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Options": [
+                        "Tint",
+                        "Normal",
+                        "Multiply",
+                        "Overlay",
+                        "Soft light",
+                        "Hard light",
+                        "Colour"
+                    ],
+                    "Value": 3,
+                    "Name": "BlendMode",
+                    "Description": "How blood mixes with the enemy's colours, as in paint programs.\rTint: colours and keeps shading. Normal: plain colour. Multiply: darker.\rOverlay, Soft light, Hard light: keep more of the cloth. Colour: hue only.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 100,
+                    "Value": 85,
+                    "Name": "Opacity",
+                    "Description": "How strongly the blood shows, in percent.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                }
+            ]
+        },
+        {
+            "Name": "Dirt",
+            "Description": "Enemies carry some grime when met and get dirtier the longer they fight.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "Dirt",
+                    "Description": "Show dirt on enemies: monsters and dungeon dwellers start dirtier\rthan people in town; about 90 seconds of fighting makes anyone filthy.\rFollowers and companions get clean again out of battle (2 game hours).",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Options": [
+                        "Tint",
+                        "Normal",
+                        "Multiply",
+                        "Overlay",
+                        "Soft light",
+                        "Hard light",
+                        "Colour"
+                    ],
+                    "Value": 4,
+                    "Name": "BlendMode",
+                    "Description": "How dirt mixes with the enemy's colours, as in paint programs.\rTint: colours and keeps shading. Normal: plain colour. Multiply: darker.\rOverlay, Soft light, Hard light: keep more of the cloth. Colour: hue only.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 100,
+                    "Value": 50,
+                    "Name": "Opacity",
+                    "Description": "How strongly the dirt shows, in percent.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                }
+            ]
+        },
+        {
+            "Name": "Pixels",
+            "Description": "How fine the blood and dirt pixels are.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Options": [
+                        "1x (sprite pixels)",
+                        "2x",
+                        "3x",
+                        "4x",
+                        "5x",
+                        "6x"
+                    ],
+                    "Value": 3,
+                    "Name": "Detail",
+                    "Description": "Blood and dirt pixels per sprite pixel, each way.\r1x: as blocky as the sprite. 6x: finest, edges barely show.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                }
+            ]
+        }
+    ]
+}

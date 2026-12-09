@@ -1,0 +1,249 @@
+Quest: TEMPLED2
+DisplayName: Lost Collection of Temple
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>         We have some really interesting news this day, %pcn.
+<ce>                A few sacred items from our once lost
+<ce>              collection have resurfaced. Unfortunately,
+<ce>               they're in the hands of some robbers who
+<ce>              plan to sell them to the highest bidder on
+<ce>                          the black market.
+<ce>
+<ce>             With the help of court officials, the clergy
+<ce>             of Dibella seeks to apprehend the criminals
+<ce>                       and retrieve the items.
+<ce>               Can we count on you for this work, %pcn?
+
+RefuseQuest:  [1001]
+<ce>              Hmm. It seems that the beauty and history
+<ce>                    of Dibella mean little to you.
+
+AcceptQuest:  [1002]
+<ce>           Good. Now, listen carefully. Your task begins at
+<ce>              _house1_, a local gambling house, where at
+<ce>            leastone member of the gang will be residing.
+<ce>         Try to get the locations of other members and search
+<ce>           for the two rumored items of interest. Try to be
+<ce>             here within =timer_ days, before we disavow
+<ce>                the items to save face as a necessity.
+
+QuestComplete:  [1004]
+<ce>             Marvellous! Here is your reward in gold and
+<ce>        personal thanks from a noble patron of Dibell's House.
+
+RumorsDuringQuest:  [1005]
+<ce>           A gang of robbers are planning an auction in who
+<ce>            knows where for some items that they claim are
+<ce>                          sacred to Dibella.
+
+RumorsPostFailure:  [1006]
+<ce> Some gang of robbers left %crn with a large sum of gold after a secret auction.
+
+RumorsPostSuccess:  [1007]
+<ce> __questgiver_ returned once lost items of interest into temple collection.
+
+QuestorPostSuccess:  [1008]
+<ce>  Of course, I remember your dedication during the last task, %pcn.
+
+QuestorPostFailure:  [1009]
+<ce>        We lost more than enough for your lack of dedication!
+
+QuestLogEntry:  [1010]
+%qdt:
+ A local house, _house1_, is my first location
+ of interest. I must search for a member of the 
+ gang and get all information about other members.
+ My time is limited to =timer_ days.
+
+Message:  1011
+<ce>       A burly bouncer approaches you after entering _house1_.
+<ce>         He tells you about the simple rules of the gambling
+<ce>            house: no fights, no theft and no questioning
+<ce>             of the rules above. Afterwards, the bouncer
+<ce>             and other lookouts start to watch over you.
+
+Message:  1012
+<ce>           You approach a man covered in dirt, looking like
+<ce>            someone from a recent raid or robbery. The man
+<ce>             in question responds with an invitation to a
+<ce>             friendly game of cards. After playing for a
+<ce>         couple of games, the suspect is much more talkative.
+<ce>
+<ce>           Do you want to intimidate the suspect instead of
+<ce>                     lying about your intentions?
+
+Message:  1013
+<ce>            After you present yourself as an agent of %crn
+<ce>            court and talk about potential punishment for
+<ce>             stealing __questgiver_ property, the robber
+<ce>            cracks. He tells you about __site1_ as a place
+<ce>            where members of the gang are currently hiding
+<ce>                             from court.
+<ce>            Afterwards, the robber walks outside in fear.
+
+Message:  1014
+%qdt:
+ __site1_ is the current hideout of robbers, who hold both items of interest.
+
+Message:  1015
+<ce>             Your words do not make the right impression
+<ce>           and the robber stands untouched. Your persistent
+<ce>          efforts to allay suspicion only make matters worse
+<ce>          and the robber alerts the thugs to your position.
+
+Message:  1016
+<ce>            The gang member's backpack has all the answers
+<ce>                  you need. __site1_ is the current
+<ce>                         hideout of the gang!
+
+Message:  1017
+<ce>              After you present yourself as a new member
+<ce>               of the gang and successfully cover your
+<ce>              history as a thug for a local crime baron,
+<ce>                  the robber starts to believe you.
+<ce>                He tells you about __site1_ as a place
+<ce>               where members of the gang are currently
+<ce>                        hiding from the court.
+<ce>
+<ce>       Afterwards, the robber walks outside to a nearby tavern.
+
+Message:  1018
+<ce>              Your presence here is quickly noticed and
+<ce>         clearly unwelcome. Better to prepare for bloodshed.
+
+Message:  1019
+<ce>       You find the sacred _part1_ on one of the gang members.
+<ce>            You also find a small parchment with a list of
+<ce>             errands for the rest of the gang to complete
+<ce>                         outside of _site1_.
+<ce>         The second group probably has the other sacred item
+<ce>            and it won't take them long to complete these
+<ce>                  errands, so they will return soon.
+
+Message:  1020
+%qdt:
+ I need to wait for a bit in __site1_ to 
+ possess a second item from the collection. 
+
+Message:  1021
+<ce>       You hear loud footsteps near the entrance to a hideout.
+
+Message:  1022
+<ce>   A precious _part2_ almost falls from the hands of the last gangster.
+
+Message:  1023
+%qdt:
+ __questgiver_ missionary awaits me in ___questgiver_ area.
+
+QBN:
+Item _reward_ gold
+Item _part1_ scarab
+Item _part2_ talisman
+
+Person _questgiver_ group Questor
+Person _member_ faction The_Thieves_Guild male
+Place _house1_ local house2
+Place _site1_ remote graveyard
+
+Foe _mem1_ is 1 Acrobat
+Foe _bou_ is 2 Warrior
+Foe _gang_ is 1 Rogue
+Foe _gang2_ is 2 Assassin
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+Clock _timer3_ 01:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _member_ at _house1_
+    pc at _house1_ set _inside1_
+    pc at _site1_ set _inside2_
+    reveal _site1_
+
+_skill1_ task:
+    when skill Streetwise is at least 30
+
+_skill2_ task:
+    when skill Etiquette is at least 30
+
+_inside1_ task:
+    say 1011
+
+_membertalk_ task:
+    clicked npc _member_
+    prompt 1012 yes _A1_ no _A2_
+
+variable _A1_
+variable _A2_
+
+_success1_ task:
+    when _A1_ and _skill1_
+    say 1013
+    log 1014 step 1
+    hide npc _member_
+
+_failure1_ task:
+    when _A1_ and not _skill1_
+    say 1015
+    hide npc _member_
+    place foe _mem1_ at _house1_
+    create foe _bou_ every 1 minutes 3 times with 100% success
+
+_slay1_ task:
+    killed _mem1_
+    say 1016
+    log 1014 step 2
+
+_success2_ task:
+    when _A2_ and _skill2_
+    say 1017
+    log 1014 step 3
+    hide npc _member_
+
+_failure2_ task:
+    when _A2_ and not _skill2_
+    say 1015
+    hide npc _member_
+    place foe _mem1_ at _house1_
+    create foe _bou_ every 1 minutes 3 times with 100% success
+
+_inside2_ task:
+    say 1018
+    create foe _gang_ every 1 minutes 6 times with 100% success
+
+_slay2_ task:
+    killed 6 _gang_
+    say 1019
+    get item _part1_
+    start timer _timer3_
+    log 1020 step 4
+
+_timer3_ task:
+    say 1021
+    create foe _gang2_ every 0 minutes 1 times with 100% success
+
+_slay3_ task:
+    killed 2 _gang2_
+    say 1022
+    get item _part2_
+    log 1023 step 5
+
+_victory_ task:
+    when _qgclicked_ and _slay3_
+    give pc _reward_
+    legal repute +3
+    change repute with _questgiver_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _slay3_
+    clear _qgclicked_ _clearclick_

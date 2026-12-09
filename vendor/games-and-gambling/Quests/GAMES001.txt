@@ -1,0 +1,628 @@
+-- Quest: C:\QUESTS\WORKING\GAMES001.Qbn.
+-- StartsBy: NPC
+-- Questee: anyone
+-- Questor: peasant
+-- Repute: 0
+-- QuestId: 81
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 48
+Quest: GAMES001
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>            You look like you might be up for a little wager?
+                                     <--->
+<ce>             Can I interest you in a little bet, young %ra?
+                                     <--->
+<ce>               How would you feel about a game of chance?
+                                     <--->
+<ce>             Would a game of chance interest you, my friend?
+                                     <--->
+<ce>                You look like you might chance your luck.
+<ce>                Care to make a wager with me, my friend?
+
+RefuseQuest:  [1001]
+<ce>                    Then stop wasting my time, %ra.
+                                     <--->
+<ce>            Then move along so I can reel the next sucker in.
+                                     <--->
+<ce>                Didn't think you would say yes anyway.
+<ce>                         Now begone with you.
+                                     <--->
+<ce>                        Yeah, yeah, whatever!
+<ce>                I ain't got time for the likes of you.
+
+AcceptQuest:  [1002]
+<ce>                     How about a simple game of dice? 
+<ce>                We each throw a dice and the highest wins,
+<ce>                 but let us agree the wager amount first.
+                                     <--->
+<ce>                 I'll wager some gold on a game of dice.
+<ce>                        The highest roll wins.
+<ce>                 But, first we must decide how much to bet.
+                                     <--->
+<ce>                A simple game of dice is a tried and tested
+<ce>                       game of chance. But first,
+<ce>                   let us decide on the amount to bet!
+                                     <--->
+<ce>                    The throw of a dice will show us
+<ce>                the difference between winning and loosing.
+<ce>              Whoever rolls the highest score wins. It's simple.
+<ce>                  Now, let us agree on the wager amount!
+
+QuestFail:  [1003]
+<ce>                          Ha! I won, you lost!
+<ce>                       Better luck next time, %pcn.
+<ce>                          I'll enjoy your gold.
+                                     <--->
+<ce>                                 %oth!
+<ce>                             Bad luck, %pcn.
+<ce>                     I'm on a winning streak today!
+<ce>                Now I have your gold, where's the next fool?
+                                     <--->
+<ce>                          I won this one, %pcf.
+<ce>                    But your luck will change one day.
+<ce>                         Thank you for the gold!
+                                     <--->
+<ce>                            Bad luck, %pcf.
+<ce>                     Your luck will change one day,
+<ce>                        As, I'm sure, will mine.
+<ce>                  In the mean time, I've got your gold.
+
+QuestComplete:  [1004]
+<ce>                                 %oth!
+<ce>                  You're luckier than you look, %pcn.
+<ce>                            Enjoy your gold.
+                                     <--->
+<ce>                            By %god %g2self!
+<ce>            My luck will change one day, you mark my words!
+                                     <--->
+<ce>                         You win this one, %pcf.
+<ce>                    But your luck will change one day.
+                                     <--->
+<ce>                        Damn and blast you, %pcf.
+<ce>                     Your luck will change one day,
+<ce>                     and I hope I'm there to see it.
+
+RumorsPostfailure:  [1006]
+I hear some %ra lost a tidy bit of money to _qgiver_. These rubes never learn.
+<--->
+A wandering %ra agreed a wager with _qgiver_. Needless to say, they lost.
+
+RumorsPostsuccess:  [1007]
+I hear some %ra beat _qgiver_ at %g3 own game. Luck is a fickle mistress.
+<--->
+A wandering %ra took a tidy bit of money from _qgiver_ in a wager. It's about time %g3 luck ran out.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I hope you enjoyed your winnings.
+<--->
+You beat me fare and square in that bet on a game of dice so I'm not bitter at all, %pcf.
+
+QuestorPostfailure:  [1009]
+Are you still sulking, %pcf. I beat you fare and square.
+<--->
+You're not still sore about me winning that bet on a game of dice are you?
+
+QuestLogEntry:  [1010]
+%qdt
+I made a small wager on a game dice
+with _qgiver_ in __qgiver_ of ___qgiver_.
+
+Message:  1011
+<ce>                     How does 100 gold pieces sound
+<ce>                    for this friendly wager of ours?
+                                     <--->
+<ce>                   100 gold would add a little spice, eh?
+<ce>                      Are you up to a little bet?
+                                     <--->
+<ce>                   How about we place a small bet of
+<ce>                    100 gold to add a little peril
+<ce>                          to the proceedings?
+
+Message:  1012
+<ce>                        What? Too rich for you?
+<ce>                Then move along and stop wasting my time!
+                                     <--->
+<ce>                   Haven't got 100 gold to spare, eh?
+<ce>               Well then, you're no good to me. Move along!
+                                     <--->
+<ce>               You're too important for a little game, eh?
+<ce>              Or are you too important for the likes of me?
+<ce>                      Is that it? Yeah, whatever!
+<ce>                          Be gone with you!
+
+Message:  1013
+<ce>                     It's only fare that I go first. 
+<ce>                    And then you can try and beat me!
+<ce>                       (_qgiver_ rolls %g3 dice)
+<ce>                 Oh! Oh! Oh! Oh, it's only a one. Damn!
+<ce>                You should be able to beat that, %pcf!
+<ce>                 Oh well, now it's your turn to roll.
+
+Message:  1014
+<ce>                     It's only fare that I go first. 
+<ce>                    And then you can try and beat me!
+<ce>                       (_qgiver_ rolls %g3 dice)
+<ce>                 Oh! Oh! Oh! Oh, it's just a two. Damn!
+<ce>                You should be able to beat that, %pcf!
+<ce>                 Oh well, now it's your turn to roll.
+
+Message:  1015
+<ce>                     It's only fare that I go first. 
+<ce>                    And then you can try and beat me!
+<ce>                       (_qgiver_ rolls %g3 dice)
+<ce>               Oh! Oh! Oh! And... it's a three. Not great!
+<ce>                  You might be able to beat that, %pcf!
+<ce>                   Oh well, now it's your turn to roll.
+
+Message:  1016
+<ce>                     It's only fare that I go first. 
+<ce>                    And then you can try and beat me!
+<ce>                       (_qgiver_ rolls %g3 dice)
+<ce>                Oh! Oh! Oh! And... it's a four. Not bad!
+<ce>                  You might still be able to beat it, %pcf!
+<ce>                       Now it's your turn to roll.
+
+Message:  1017
+<ce>                     It's only fare that I go first. 
+<ce>                    And then you can try and beat me!
+<ce>                       (_qgiver_ rolls %g3 dice)
+<ce>               Oh! Oh! Oh! And... it's a five. Pretty good!
+<ce>                  You might still beat it though, %pcf!
+<ce>                Well, go on then, it's your turn to roll.
+
+Message:  1018
+<ce>                     It's only fare that I go first. 
+<ce>                    And then you can try and beat me!
+<ce>                       (_qgiver_ rolls %g3 dice)
+<ce>                Oh! Oh! Oh! And... it's a six. Excelent!
+<ce>               You might still manage a draw though, %pcf!
+<ce>                Well, go on then, it's your turn to roll.
+
+Message: 1019
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a one for you
+<ce>                            and you lose!
+
+Message: 1020
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a one for you
+<ce>                             and you draw!
+<ce>                        How about we play again?
+
+Message: 1021
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a two for you!
+<ce>                            and you lose!
+
+Message: 1022
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a two for you!
+<ce>                             and you draw!
+<ce>                        How about we play again?
+
+Message: 1023
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a two for you!
+<ce>                             and you win!
+
+Message: 1024
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a three for you!
+<ce>                            and you lose!
+
+Message: 1025
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a three for you!
+<ce>                             and you draw!
+<ce>                        How about we play again?
+
+Message: 1026
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a three for you!
+<ce>                             and you win!
+
+Message: 1027
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a four for you!
+<ce>                            and you lose!
+
+Message: 1028
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a four for you!
+<ce>                             and you draw!
+<ce>                        How about we play again?
+
+Message: 1029
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a four for you!
+<ce>                             and you win!
+
+Message: 1030
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a five for you!
+<ce>                            and you lose!
+
+Message: 1031
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a five for you!
+<ce>                             and you draw!
+<ce>                        How about we play again?
+
+Message: 1032
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a five for you!
+<ce>                             and you win!
+
+Message: 1033
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a six for you!
+<ce>                             and you draw!
+<ce>                        How about we play again?
+
+Message: 1034
+<ce>                         (You roll your dice)
+<ce>                 Oh! Oh! Oh! And... it's a six for you!
+<ce>                             and you win!
+
+Message:  1035
+<ce>                        Ha! You lose and I win!
+<ce>                            Yes! Yes! YES!
+<ce>                       Cough up the gold, loser!
+
+Message:  1036
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+100 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1037
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 100 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1038
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 100 gold coins I owed for our wager
+on a game of dice.
+
+Message:  1039
+_qgiver_ is fuming that some lowlife %ra named %pcf refused to honor a wager. Wait, was that you?
+
+Message:  1040
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ paid me
+the 100 gold coins he owed for our wager
+on a game of dice.
+
+Message:  1041
+<ce>                    Wait a minute ... did you cheat?
+<ce>                          You cheated, didn't you!
+<ce>                                 CHEAT!
+<ce>                       I'll KILL you for this,
+<ce>                      You low down cheating %ra!
+
+Message:  1042
+<ce>                      Wait! Wait! Stop please!
+<ce>                        Don't hurt me again!
+<ce>                        I'm sorry! I'm sorry!
+<ce>                  You didn't cheat, I was just trying
+<ce>                  to get out of paying your winnings.
+<ce>                   Here's your gold, please take it!
+
+Message:  1043
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ accused me
+of cheating during a game of dice, so I
+taught %g2 a lesson he won't forget. He
+gave me the 100 gold I was due.
+
+Message:  1044
+<ce>                 What?! You're accusing ME of cheating?
+<ce>              How dare you, you dirty good for nothing %ra!
+<ce>             I'm gonna teach you a lesson you won't forget!
+<ce>                   Let's see the metal of your blade!
+
+Message:  1046
+<ce>                      Wait! Wait! Stop please!
+<ce>                        Don't hurt me again!
+<ce>                        I'm sorry! I'm sorry!
+<ce>              I did cheat, I did! Please don't kill me!
+<ce>                Here's your winnings, please take it!
+
+Message:  1047
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ tried to
+cheat me during a game of dice, so I
+taught %g2 a lesson he won't forget. He
+gave me the 100 gold I was due.
+
+Message: 1048
+<ce>        I've forcibly collected the 100 gold owed to _qgiver_
+<ce>           so will now leave you bruised, but in one piece.
+
+Message: 1049
+<ce>         You still do not have the 100 gold owed to _qgiver_
+<ce>         so I'll teach you a lesson you won't easily forget!
+
+
+QBN:
+
+Item _gold_ gold range 100 to 100
+
+Person _qgiver_ group Questor
+
+Clock _paywindow_ 12:00
+
+Foe _thief1_ is Thief
+Foe _thief2_ is Thief
+Foe _rogue_ is Rogue
+
+
+-- Quest start-up:
+	prompt 1011 yes _play_ no _quit_
+	log 1010 step 0 
+
+_play_ task:
+	pick one of _npc1_ _npc2_ _npc3_ _npc4_ _npc5_ _npc6_
+
+_quit_ task:
+	say 1012
+	remove log step 0
+	change repute with _qgiver_ by -2
+	end quest
+
+_npc1_ task:
+	say 1013
+	pick one of _npc1pc1_ _npc1pc2_ _npc1pc3_ _npc1pc4_ _npc1pc5_ _npc1pc6_
+
+_npc1pc1_ task:
+	clear _play_
+	prompt 1020 yes _play_ no _quit_
+
+_npc1pc2_ task:
+	say 1023
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc1pc3_ task:
+	say 1026
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc1pc4_ task:
+	say 1029
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc1pc5_ task:
+	say 1032
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc1pc6_ task:
+	say 1034
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc2_ task:
+	say 1014
+	pick one of _npc2pc1_ _npc2pc2_ _npc2pc3_ _npc2pc4_ _npc2pc5_ _npc2pc6_
+
+_npc2pc1_ task:
+	say 1019
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc2pc2_ task:
+	clear _play_
+	prompt 1022 yes _play_ no _quit_
+
+_npc2pc3_ task:
+	say 1026
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc2pc4_ task:
+	say 1029
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc2pc5_ task:
+	say 1032
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc2pc6_ task:
+	say 1034
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc3_ task:
+	say 1015
+	pick one of _npc3pc1_ _npc3pc2_ _npc3pc3_ _npc3pc4_ _npc3pc5_ _npc3pc6_
+
+_npc3pc1_ task:
+	say 1019
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc3pc2_ task:
+	say 1021
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc3pc3_ task:
+	clear _play_
+	prompt 1025 yes _play_ no _quit_
+
+_npc3pc4_ task:
+	say 1029
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc3pc5_ task:
+	say 1032
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc3pc6_ task:
+	say 1034
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc4_ task:
+	say 1016
+	pick one of _npc4pc1_ _npc4pc2_ _npc4pc3_ _npc4pc4_ _npc4pc5_ _npc4pc6_
+
+_npc4pc1_ task: 
+	say 1019
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc4pc2_ task: 
+	say 1021
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc4pc3_ task: 
+	say 1024
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc4pc4_ task: 
+	clear _play_
+	prompt 1028 yes _play_ no _quit_
+
+_npc4pc5_ task: 
+	say 1032
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc4pc6_ task: 
+	say 1034
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc5_ task:
+	say 1017
+	pick one of _npc5pc1_ _npc5pc2_ _npc5pc3_ _npc5pc4_ _npc5pc5_ _npc5pc6_
+
+_npc5pc1_ task:
+	say 1019
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc5pc2_ task:
+	say 1021
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc5pc3_ task:
+	say 1024
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc5pc4_ task:
+	say 1027
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc5pc5_ task:
+	clear _play_
+	prompt 1031 yes _play_ no _quit_
+
+_npc5pc6_ task:
+	say 1034
+	pick one of _win1_ _win1_ _win1_ _win1_ _win1_ _win2_
+
+_npc6_ task:
+	say 1018
+	pick one of _npc6pc1_ _npc6pc2_ _npc6pc3_ _npc6pc4_ _npc6pc5_ _npc6pc6_
+
+_npc6pc1_ task:
+	say 1019
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc6pc2_ task:
+	say 1021
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc6pc3_ task:
+	say 1024
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc6pc4_ task:
+	say 1027
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc6pc5_ task:
+	say 1030
+	pick one of _lose1_ _lose1_ _lose1_ _lose1_ _lose1_ _lose2_
+
+_npc6pc6_ task:
+	clear _play_
+	prompt 1033 yes _play_ no _quit_
+
+_win1_ task:
+	give pc _gold_
+	change repute with _qgiver_ by -5 
+	remove log step 0
+	log 1040 step 1
+	end quest
+
+_win2_ task:
+	say 1041
+	hide npc _qgiver_
+	create foe _thief1_ every 0 minutes 1 times with 100% success
+
+_thief1injured_ task:
+	injured _thief1_ saying 1042
+	give pc _gold_
+	change repute with _qgiver_ by -5 
+	remove log step 0
+	log 1043 step 1
+	remove foe _thief1_
+	end quest
+
+_lose1_ task:
+	say 1035
+	remove log step 0
+	log 1036 step 1
+
+_lose2_ task:
+	say 1044
+	hide npc _qgiver_
+	create foe _thief2_ every 0 minutes 1 times with 100% success
+
+_thief2injured_ task:
+	injured _thief2_ saying 1046
+	give pc _gold_
+	change repute with _qgiver_ by -10 
+	remove log step 0
+	log 1047 step 1
+	remove foe _thief2_
+	end quest
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_pcpay_ task:
+	when _qgiverclicked_ and _lose1_
+	pay 100 money do _pcpaid_ otherwise do _pcpoor_
+
+_pcpaid_ task:
+	say 1003
+	change repute with _qgiver_ by +7
+	clear _pcpay_
+	remove log step 1
+	log 1038 step 2
+	end quest
+
+_pcpoor_ task:
+	say 1037
+	start timer _paywindow_ 
+
+_paywindow_ task:
+	create foe _rogue_ every 0 minutes 1 times with 100% success
+
+_injurerogue_ task:
+	injured _rogue_ 
+	
+_payrogue_ task:
+	when _injurerogue_ and _pcpoor_
+    pay 100 money do _roguepaid_ otherwise do _attack_
+
+_roguepaid_ task:
+	say 1048
+	remove foe _rogue_
+	remove log step 1
+	end quest
+
+_attack_ task:
+	say 1049
+	rumor mill 1039
+	change repute with _qgiver_ by -15
+	remove log step 1
+	end quest

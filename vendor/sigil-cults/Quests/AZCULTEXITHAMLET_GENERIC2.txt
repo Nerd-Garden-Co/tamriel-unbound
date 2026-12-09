@@ -1,0 +1,77 @@
+Quest: AZCULTEXITHAMLET_GENERIC2
+    DisplayName: SIGIL Generic Event 2 - Stealing Attempt (Near Hamlet)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1010
+<ce>                  You meet thieves intent on taking
+<ce>              your belongings and leaving no witnesses.
+                                     <--->
+<ce>               Some criminals crawl out to ambush you.
+                                     <--->
+<ce>                     You are waylaid by thieves.
+                                     <--->
+<ce>         Someone whispers nearby, "I bet that %ra has money."
+
+QBN:
+Clock _cooldown_ 00:20
+Clock _pick_ 00:01
+
+Foe _e1_ is 2 Thief
+Foe _e2_ is 2 Burglar
+Foe _e3_ is 2 Acrobat
+Foe _e4_ is 2 Rogue
+
+--	Quest start-up:
+    start timer _cooldown_
+    start timer _pick_
+
+_pick_ task:
+    say 1010
+    pick one of _f1_ _f2_ _f3_ _f4_
+
+_f1_ task:
+    create foe _e1_ every 0 minutes 1 times with 100% success
+
+_f2_ task:
+    create foe _e2_ every 0 minutes 1 times with 100% success
+
+_f3_ task:
+    create foe _e3_ every 0 minutes 1 times with 100% success
+
+_f4_ task:
+    create foe _e4_ every 0 minutes 1 times with 100% success
+
+_injury1_ task:
+    injured _e1_
+    cast Nimbleness spell on _e1_
+
+_injury2_ task:
+    injured _e2_
+    cast Orc_Strength spell on _e2_
+
+_injury3_ task:
+    injured _e3_
+    cast Nimbleness spell on _e3_
+
+_injury4_ task:
+    injured _e4_
+    cast Feet_of_Notorgo spell on _e4_
+
+_cooldown_ task:
+    end quest

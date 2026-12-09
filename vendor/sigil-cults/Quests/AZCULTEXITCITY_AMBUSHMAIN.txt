@@ -1,0 +1,89 @@
+Quest: AZCULTEXITCITY_AMBUSHMAIN
+    DisplayName: SIGIL Monsters Spawn Variant Selector (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:04
+Clock _eventtimecheck_ 00:02
+Clock _enccheck_ 00:01
+
+---- Quest startup
+    start timer _eventtimecheck_
+    start timer _cooldown_
+    start timer _enccheck_
+
+----------**Check Skills Ability**---
+
+_stealth1_ task:
+    when skill Stealth is at least 45
+
+_stealth2_ task:
+    when skill Stealth is at least 60
+
+---------*Chance Selection**---
+
+_stealthcheck_ task:
+    when _stealthntry_ and _stealth1_
+    pick one of _chancepass_ _chancefail_ _chancefail_
+
+_stealthcheck2_ task:
+    when _stealthntry_ and _stealth2_
+    pick one of _chancepass_ _chancefail_
+
+_stealthcheck3_ task:
+    when _stealthntry_ and not _stealth1_
+    pick one of _chancepass_ _chancefail_ _chancefail_ _chancefail_
+
+_checkpass_ task:
+    when _chancepass_ and _enccheck_
+    stop timer _eventtimecheck_
+
+variable _eventtimepass_
+variable _stealthntry_
+variable _enccheck_
+variable _chancepass_
+variable _chancefail_
+
+_cooldown_ task:
+    end quest
+
+_eventtimecheck_ task:
+    setvar _eventtimepass_
+
+_eventcheck_ task:
+    when _eventtimepass_
+    pick one of _eventtrue_
+
+----------**SelectEventCheck**---
+
+_eventtrue_ task:
+    pick one of _amb1_ _amb2_ _amb3_ _amb4_ _amb2_ 
+
+_amb1_ task:
+    start quest AZCULTEXITCITY_AMBUSH1
+
+_amb2_ task:
+    start quest AZCULTEXITCITY_AMBUSH2
+
+_amb3_ task:
+    start quest AZCULTEXITCITY_AMBUSH3
+
+_amb4_ task:
+    start quest AZCULTEXITCITY_AMBUSH4

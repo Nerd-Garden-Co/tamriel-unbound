@@ -1,0 +1,4330 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE TemperedInteriors.TemperedInteriorsMod (fields: ['mod', 'Instance', 'TransitionArgs', 'UsingHiResTextures', 'Quality', 'BuildingType', 'Faction', 'ProprietorLocation', 'ClimateBase', 'chairs', 'tables'])
+
+---- TemperedInteriorsMod::Init rva=2050
+  maxstack=8 locals_sig=None size=44
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         TemperedInteriorsMod::mod
+  IL_025c: ldsfld         TemperedInteriorsMod::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ldsfld         TemperedInteriorsMod::mod
+  IL_0276: ldc.i4.1       
+  IL_0277: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_027c: ret            
+
+---- TemperedInteriorsMod::IsVisibleToProprietor rva=2080
+  maxstack=3 locals_sig=token(0x11000001) size=102
+  IL_028c: ldarg.1        
+  IL_028d: callvirt       UnityEngine.Component::get_transform
+  IL_0292: callvirt       UnityEngine.Transform::get_position
+  IL_0297: call           Utility::FindGround
+  IL_029c: call           UnityEngine.Vector3::get_up
+  IL_02a1: ldc.r4         2.0
+  IL_02a6: call           UnityEngine.Vector3::op_Multiply
+  IL_02ab: call           UnityEngine.Vector3::op_Addition
+  IL_02b0: ldarg.0        
+  IL_02b1: ldfld          TemperedInteriorsMod::ProprietorLocation
+  IL_02b6: call           UnityEngine.Vector3::get_up
+  IL_02bb: call           UnityEngine.Vector3::op_Addition
+  IL_02c0: stloc.0        
+  IL_02c1: ldloc.0        
+  IL_02c2: call           UnityEngine.Vector3::op_Subtraction
+  IL_02c7: stloc.1        
+  IL_02c8: ldloca.s       local(0x0001)
+  IL_02ca: call           UnityEngine.Vector3::get_magnitude
+  IL_02cf: ldc.r4         30.0
+  IL_02d4: call           UnityEngine.Mathf::Min
+  IL_02d9: stloc.2        
+  IL_02da: ldloc.0        
+  IL_02db: ldloca.s       local(0x0001)
+  IL_02dd: call           UnityEngine.Vector3::get_normalized
+  IL_02e2: newobj         UnityEngine.Ray::.ctor
+  IL_02e7: ldloc.2        
+  IL_02e8: ldc.i4.1       
+  IL_02e9: call           UnityEngine.Physics::Raycast
+  IL_02ee: ldc.i4.0       
+  IL_02ef: ceq            
+  IL_02f1: ret            
+
+---- TemperedInteriorsMod::Start rva=20f4
+  maxstack=3 locals_sig=None size=89
+  IL_0300: ldstr          "Start(): TemperedInteriors"
+  IL_0305: call           UnityEngine.Debug::Log
+  IL_030a: ldarg.0        
+  IL_030b: stsfld         TemperedInteriorsMod::Instance
+  IL_0310: ldarg.0        
+  IL_0311: ldftn          TemperedInteriorsMod::PlayerEnterExit_OnTransitionInterior
+  IL_0317: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_031c: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionInterior
+  IL_0321: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0326: ldc.i4.0       
+  IL_0327: stfld          DaggerfallWorkshop.DaggerfallUnity::Option_CombineRMB
+  IL_032c: call           TexturesExtension::Load
+  IL_0331: ldarg.0        
+  IL_0332: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0337: ldstr          "DREAM - TEXTURES"
+  IL_033c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetMod
+  IL_0341: ldnull         
+  IL_0342: cgt.un         
+  IL_0344: stfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0349: call           Lighting::Init
+  IL_034e: ldstr          "Finished Start(): TemperedInteriors"
+  IL_0353: call           UnityEngine.Debug::Log
+  IL_0358: ret            
+
+---- TemperedInteriorsMod::Update rva=2159
+  maxstack=8 locals_sig=None size=31
+  IL_035a: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_035f: brfalse.s      866
+  IL_0361: ret            
+  IL_0362: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0367: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_036c: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_0371: brfalse.s      888
+  IL_0373: call           Lighting::AdjustAmbientLight
+  IL_0378: ret            
+
+---- TemperedInteriorsMod::PlayerEnterExit_OnTransitionInterior rva=217c
+  maxstack=2 locals_sig=token(0x11000002) size=51
+  IL_0388: ldarg.0        
+  IL_0389: ldarg.1        
+  IL_038a: stfld          TemperedInteriorsMod::TransitionArgs
+  IL_038f: ldarg.0        
+  IL_0390: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_0395: call           Lighting::SetGroundLevel
+  IL_039a: ldarg.0        
+  IL_039b: call           TemperedInteriorsMod::AdjustInterior
+  IL_03a0: leave.s        954
+  IL_03a2: stloc.0        
+  IL_03a3: ldstr          "Exception in TemperedInteriorsMod: "
+  IL_03a8: ldloc.0        
+  IL_03a9: callvirt       System.Object::ToString
+  IL_03ae: call           System.String::Concat
+  IL_03b3: call           UnityEngine.Debug::LogError
+  IL_03b8: leave.s        954
+  IL_03ba: ret            
+
+---- TemperedInteriorsMod::AdjustInterior rva=21cc
+  maxstack=2 locals_sig=token(0x11000003) size=308
+  IL_03d8: ldarg.0        
+  IL_03d9: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_03de: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_03e3: call           UnityEngine.Vector3::get_zero
+  IL_03e8: call           Utility::GenerateHashValue
+  IL_03ed: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_03f2: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_03f7: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_03fc: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_DayOfYear
+  IL_0401: add            
+  IL_0402: call           Utility::Init
+  IL_0407: ldarg.0        
+  IL_0408: ldarg.0        
+  IL_0409: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_040e: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_0413: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0418: ldfld          BuildingData::Quality
+  IL_041d: stfld          TemperedInteriorsMod::Quality
+  IL_0422: ldarg.0        
+  IL_0423: ldarg.0        
+  IL_0424: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_0429: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_042e: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0433: ldfld          BuildingData::BuildingType
+  IL_0438: stfld          TemperedInteriorsMod::BuildingType
+  IL_043d: ldarg.0        
+  IL_043e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0443: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0448: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_044d: ldfld          DiscoveredBuilding::factionID
+  IL_0452: stfld          TemperedInteriorsMod::Faction
+  IL_0457: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_045c: stloc.0        
+  IL_045d: ldarg.0        
+  IL_045e: ldc.i4.2       
+  IL_045f: stfld          TemperedInteriorsMod::ClimateBase
+  IL_0464: ldloc.0        
+  IL_0465: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_046a: ldfld          DaggerfallWorkshop.Game.PlayerEnterExit::OverrideLocation
+  IL_046f: call           UnityEngine.Object::op_Implicit
+  IL_0474: brfalse.s      1171
+  IL_0476: ldarg.0        
+  IL_0477: ldloc.0        
+  IL_0478: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_047d: ldfld          DaggerfallWorkshop.Game.PlayerEnterExit::OverrideLocation
+  IL_0482: callvirt       DaggerfallWorkshop.DaggerfallLocation::get_Summary
+  IL_0487: ldfld          LocationSummary::Climate
+  IL_048c: stfld          TemperedInteriorsMod::ClimateBase
+  IL_0491: br.s           1198
+  IL_0493: ldarg.0        
+  IL_0494: ldloc.0        
+  IL_0495: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_049a: callvirt       DaggerfallWorkshop.PlayerGPS::get_ClimateSettings
+  IL_049f: ldfld          ClimateSettings::ClimateType
+  IL_04a4: call           DaggerfallWorkshop.Utility.ClimateSwaps::FromAPIClimateBase
+  IL_04a9: stfld          TemperedInteriorsMod::ClimateBase
+  IL_04ae: ldarg.0        
+  IL_04af: ldarg.0        
+  IL_04b0: call           TemperedInteriorsMod::FindProprietor
+  IL_04b5: stfld          TemperedInteriorsMod::ProprietorLocation
+  IL_04ba: ldarg.0        
+  IL_04bb: call           TemperedInteriorsMod::GetDoors
+  IL_04c0: stloc.1        
+  IL_04c1: ldarg.0        
+  IL_04c2: ldloc.1        
+  IL_04c3: call           TemperedInteriorsMod::CheckReverseDoorHinges
+  IL_04c8: ldloc.1        
+  IL_04c9: callvirt       ::GetEnumerator
+  IL_04ce: stloc.2        
+  IL_04cf: br.s           1248
+  IL_04d1: ldloca.s       local(0x0002)
+  IL_04d3: call           ::get_Current
+  IL_04d8: stloc.3        
+  IL_04d9: ldarg.0        
+  IL_04da: ldloc.3        
+  IL_04db: call           TemperedInteriorsMod::ChangeDoorTexture
+  IL_04e0: ldloca.s       local(0x0002)
+  IL_04e2: call           ::MoveNext
+  IL_04e7: brtrue.s       1233
+  IL_04e9: leave.s        1273
+  IL_04eb: ldloca.s       local(0x0002)
+  IL_04ed: constrained.   typespec:1b000002
+  IL_04f3: callvirt       System.IDisposable::Dispose
+  IL_04f8: endfinally     
+  IL_04f9: ldarg.0        
+  IL_04fa: call           TemperedInteriorsMod::AdjustModels
+  IL_04ff: ldarg.0        
+  IL_0500: call           TemperedInteriorsMod::AdjustFlats
+  IL_0505: ldloc.1        
+  IL_0506: call           Filth::Add
+  IL_050b: ret            
+
+---- TemperedInteriorsMod::FindProprietor rva=231c
+  maxstack=2 locals_sig=token(0x11000004) size=60
+  IL_0528: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_052d: stloc.0        
+  IL_052e: ldc.i4.0       
+  IL_052f: stloc.1        
+  IL_0530: br.s           1368
+  IL_0532: ldloc.0        
+  IL_0533: ldloc.1        
+  IL_0534: ldelem.ref     
+  IL_0535: stloc.2        
+  IL_0536: ldloc.2        
+  IL_0537: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_053c: ldfld          NPCData::factionID
+  IL_0541: ldc.i4         510
+  IL_0546: bne.un.s       1364
+  IL_0548: ldloc.2        
+  IL_0549: callvirt       UnityEngine.Component::get_transform
+  IL_054e: callvirt       UnityEngine.Transform::get_position
+  IL_0553: ret            
+  IL_0554: ldloc.1        
+  IL_0555: ldc.i4.1       
+  IL_0556: add            
+  IL_0557: stloc.1        
+  IL_0558: ldloc.1        
+  IL_0559: ldloc.0        
+  IL_055a: ldlen          
+  IL_055b: conv.i4        
+  IL_055c: blt.s          1330
+  IL_055e: call           UnityEngine.Vector3::get_zero
+  IL_0563: ret            
+
+---- TemperedInteriorsMod::GetDoors rva=2364
+  maxstack=2 locals_sig=token(0x11000005) size=118
+  IL_0570: ldstr          "ID=(\d+)"
+  IL_0575: newobj         System.Text.RegularExpressions.Regex::.ctor
+  IL_057a: stloc.0        
+  IL_057b: newobj         ::.ctor
+  IL_0580: stloc.1        
+  IL_0581: ldarg.0        
+  IL_0582: ldstr          "Action Doors"
+  IL_0587: call           TemperedInteriorsMod::GetChildObjects
+  IL_058c: stloc.2        
+  IL_058d: ldc.i4.0       
+  IL_058e: stloc.3        
+  IL_058f: br.s           1502
+  IL_0591: ldloc.2        
+  IL_0592: ldloc.3        
+  IL_0593: ldelem.ref     
+  IL_0594: stloc.s        local(0x0004)
+  IL_0596: ldloc.0        
+  IL_0597: ldloc.s        local(0x0004)
+  IL_0599: callvirt       UnityEngine.Object::get_name
+  IL_059e: callvirt       System.Text.RegularExpressions.Regex::Match
+  IL_05a3: stloc.s        local(0x0005)
+  IL_05a5: ldloc.s        local(0x0005)
+  IL_05a7: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_05ac: callvirt       System.Text.RegularExpressions.GroupCollection::get_Count
+  IL_05b1: ldc.i4.2       
+  IL_05b2: bne.un.s       1498
+  IL_05b4: ldloc.s        local(0x0005)
+  IL_05b6: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_05bb: ldc.i4.1       
+  IL_05bc: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_05c1: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_05c6: call           System.UInt32::Parse
+  IL_05cb: ldc.i4         9000
+  IL_05d0: bne.un.s       1498
+  IL_05d2: ldloc.1        
+  IL_05d3: ldloc.s        local(0x0004)
+  IL_05d5: callvirt       ::Add
+  IL_05da: ldloc.3        
+  IL_05db: ldc.i4.1       
+  IL_05dc: add            
+  IL_05dd: stloc.3        
+  IL_05de: ldloc.3        
+  IL_05df: ldloc.2        
+  IL_05e0: ldlen          
+  IL_05e1: conv.i4        
+  IL_05e2: blt.s          1425
+  IL_05e4: ldloc.1        
+  IL_05e5: ret            
+
+---- TemperedInteriorsMod::CheckReverseDoorHinges rva=23e8
+  maxstack=4 locals_sig=token(0x11000006) size=204
+  IL_05f4: ldarg.1        
+  IL_05f5: callvirt       ::GetEnumerator
+  IL_05fa: stloc.0        
+  IL_05fb: br             1699
+  IL_0600: ldloca.s       local(0x0000)
+  IL_0602: call           ::get_Current
+  IL_0607: stloc.1        
+  IL_0608: ldloc.1        
+  IL_0609: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_060e: stloc.2        
+  IL_060f: ldloc.2        
+  IL_0610: callvirt       UnityEngine.Renderer::get_bounds
+  IL_0615: stloc.s        local(0x0004)
+  IL_0617: ldloca.s       local(0x0004)
+  IL_0619: call           UnityEngine.Bounds::get_center
+  IL_061e: stloc.3        
+  IL_061f: ldloc.3        
+  IL_0620: call           UnityEngine.Vector3::get_down
+  IL_0625: ldloc.2        
+  IL_0626: callvirt       UnityEngine.Renderer::get_bounds
+  IL_062b: stloc.s        local(0x0004)
+  IL_062d: ldloca.s       local(0x0004)
+  IL_062f: call           UnityEngine.Bounds::get_extents
+  IL_0634: ldfld          UnityEngine.Vector3::y
+  IL_0639: ldc.r4         0.20000000298023224
+  IL_063e: sub            
+  IL_063f: call           UnityEngine.Vector3::op_Multiply
+  IL_0644: call           UnityEngine.Vector3::op_Addition
+  IL_0649: stloc.3        
+  IL_064a: ldloc.3        
+  IL_064b: ldloc.1        
+  IL_064c: callvirt       UnityEngine.GameObject::get_transform
+  IL_0651: callvirt       UnityEngine.Transform::get_forward
+  IL_0656: ldc.r4         1.2000000476837158
+  IL_065b: call           UnityEngine.Physics::Raycast
+  IL_0660: brfalse.s      1699
+  IL_0662: ldloc.3        
+  IL_0663: ldloc.1        
+  IL_0664: callvirt       UnityEngine.GameObject::get_transform
+  IL_0669: callvirt       UnityEngine.Transform::get_forward
+  IL_066e: call           UnityEngine.Vector3::op_UnaryNegation
+  IL_0673: ldc.r4         1.2000000476837158
+  IL_0678: call           UnityEngine.Physics::Raycast
+  IL_067d: brtrue.s       1699
+  IL_067f: ldloc.1        
+  IL_0680: callvirt       UnityEngine.GameObject::get_transform
+  IL_0685: ldloc.2        
+  IL_0686: callvirt       UnityEngine.Renderer::get_bounds
+  IL_068b: stloc.s        local(0x0004)
+  IL_068d: ldloca.s       local(0x0004)
+  IL_068f: call           UnityEngine.Bounds::get_center
+  IL_0694: call           UnityEngine.Vector3::get_up
+  IL_0699: ldc.r4         180.0
+  IL_069e: callvirt       UnityEngine.Transform::RotateAround
+  IL_06a3: ldloca.s       local(0x0000)
+  IL_06a5: call           ::MoveNext
+  IL_06aa: brtrue         1536
+  IL_06af: leave.s        1727
+  IL_06b1: ldloca.s       local(0x0000)
+  IL_06b3: constrained.   typespec:1b000002
+  IL_06b9: callvirt       System.IDisposable::Dispose
+  IL_06be: endfinally     
+  IL_06bf: ret            
+
+---- TemperedInteriorsMod::AdjustModels rva=24d0
+  maxstack=3 locals_sig=token(0x11000007) size=488
+  IL_06dc: ldstr          "ID=(\d+)"
+  IL_06e1: newobj         System.Text.RegularExpressions.Regex::.ctor
+  IL_06e6: stloc.0        
+  IL_06e7: ldarg.0        
+  IL_06e8: ldstr          "Models"
+  IL_06ed: call           TemperedInteriorsMod::GetChildObjects
+  IL_06f2: stloc.1        
+  IL_06f3: ldc.i4.0       
+  IL_06f4: stloc.2        
+  IL_06f5: br             2234
+  IL_06fa: ldloc.1        
+  IL_06fb: ldloc.2        
+  IL_06fc: ldelem.ref     
+  IL_06fd: stloc.3        
+  IL_06fe: ldloc.3        
+  IL_06ff: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0704: call           UnityEngine.Object::op_Implicit
+  IL_0709: brtrue         2230
+  IL_070e: ldloc.0        
+  IL_070f: ldloc.3        
+  IL_0710: callvirt       UnityEngine.Object::get_name
+  IL_0715: callvirt       System.Text.RegularExpressions.Regex::Match
+  IL_071a: stloc.s        local(0x0004)
+  IL_071c: ldloc.s        local(0x0004)
+  IL_071e: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_0723: callvirt       System.Text.RegularExpressions.GroupCollection::get_Count
+  IL_0728: ldc.i4.2       
+  IL_0729: bne.un         2230
+  IL_072e: ldloc.s        local(0x0004)
+  IL_0730: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_0735: ldc.i4.1       
+  IL_0736: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_073b: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_0740: call           System.UInt32::Parse
+  IL_0745: stloc.s        local(0x0005)
+  IL_0747: ldloc.s        local(0x0005)
+  IL_0749: ldc.i4         41000
+  IL_074e: blt.un.s       1893
+  IL_0750: ldloc.s        local(0x0005)
+  IL_0752: ldc.i4         41002
+  IL_0757: bgt.un.s       1893
+  IL_0759: ldarg.0        
+  IL_075a: ldloc.3        
+  IL_075b: call           TemperedInteriorsMod::ChangeBedTextures
+  IL_0760: br             2230
+  IL_0765: ldsfld         TemperedInteriorsMod::chairs
+  IL_076a: ldloc.s        local(0x0005)
+  IL_076c: callvirt       ::Contains
+  IL_0771: brfalse.s      1953
+  IL_0773: ldloc.s        local(0x0005)
+  IL_0775: ldc.i4         41102
+  IL_077a: beq.s          1936
+  IL_077c: ldloc.s        local(0x0005)
+  IL_077e: ldc.i4         41122
+  IL_0783: beq.s          1936
+  IL_0785: ldloc.s        local(0x0005)
+  IL_0787: ldc.i4         41123
+  IL_078c: ceq            
+  IL_078e: br.s           1937
+  IL_0790: ldc.i4.1       
+  IL_0791: stloc.s        local(0x0006)
+  IL_0793: ldarg.0        
+  IL_0794: ldloc.3        
+  IL_0795: ldloc.s        local(0x0006)
+  IL_0797: call           TemperedInteriorsMod::ChangeChairTextures
+  IL_079c: br             2230
+  IL_07a1: ldsfld         TemperedInteriorsMod::tables
+  IL_07a6: ldloc.s        local(0x0005)
+  IL_07a8: callvirt       ::Contains
+  IL_07ad: brfalse.s      1981
+  IL_07af: ldarg.0        
+  IL_07b0: ldloc.3        
+  IL_07b1: ldloc.s        local(0x0005)
+  IL_07b3: call           TemperedInteriorsMod::ChangeTableTextures
+  IL_07b8: br             2230
+  IL_07bd: ldloc.s        local(0x0005)
+  IL_07bf: ldc.i4         41126
+  IL_07c4: beq.s          2008
+  IL_07c6: ldloc.s        local(0x0005)
+  IL_07c8: ldc.i4         41105
+  IL_07cd: beq.s          2008
+  IL_07cf: ldloc.s        local(0x0005)
+  IL_07d1: ldc.i4         41106
+  IL_07d6: bne.un.s       2020
+  IL_07d8: ldarg.0        
+  IL_07d9: ldloc.3        
+  IL_07da: call           TemperedInteriorsMod::ChangeBenchTextures
+  IL_07df: br             2230
+  IL_07e4: ldloc.s        local(0x0005)
+  IL_07e6: ldc.i4         41800
+  IL_07eb: beq.s          2056
+  IL_07ed: ldloc.s        local(0x0005)
+  IL_07ef: ldc.i4         41801
+  IL_07f4: beq.s          2056
+  IL_07f6: ldloc.s        local(0x0005)
+  IL_07f8: ldc.i4         41003
+  IL_07fd: beq.s          2056
+  IL_07ff: ldloc.s        local(0x0005)
+  IL_0801: ldc.i4         41004
+  IL_0806: bne.un.s       2068
+  IL_0808: ldarg.0        
+  IL_0809: ldloc.3        
+  IL_080a: call           TemperedInteriorsMod::ChangeWardrobeTextures
+  IL_080f: br             2230
+  IL_0814: ldloc.s        local(0x0005)
+  IL_0816: ldc.i4         74800
+  IL_081b: blt.un.s       2098
+  IL_081d: ldloc.s        local(0x0005)
+  IL_081f: ldc.i4         74808
+  IL_0824: bgt.un.s       2098
+  IL_0826: ldarg.0        
+  IL_0827: ldloc.3        
+  IL_0828: call           TemperedInteriorsMod::ChangeCarpetTextures
+  IL_082d: br             2230
+  IL_0832: ldloc.s        local(0x0005)
+  IL_0834: ldc.i4         75800
+  IL_0839: blt.un.s       2125
+  IL_083b: ldloc.s        local(0x0005)
+  IL_083d: ldc.i4         75808
+  IL_0842: bgt.un.s       2125
+  IL_0844: ldarg.0        
+  IL_0845: ldloc.3        
+  IL_0846: call           TemperedInteriorsMod::ChangeCarpetTextures
+  IL_084b: br.s           2230
+  IL_084d: ldloc.s        local(0x0005)
+  IL_084f: ldc.i4         42500
+  IL_0854: blt.un.s       2152
+  IL_0856: ldloc.s        local(0x0005)
+  IL_0858: ldc.i4         42535
+  IL_085d: bgt.un.s       2152
+  IL_085f: ldarg.0        
+  IL_0860: ldloc.3        
+  IL_0861: call           TemperedInteriorsMod::ChangeTapestryTextures
+  IL_0866: br.s           2230
+  IL_0868: ldloc.s        local(0x0005)
+  IL_086a: ldc.i4         42536
+  IL_086f: blt.un.s       2179
+  IL_0871: ldloc.s        local(0x0005)
+  IL_0873: ldc.i4         42571
+  IL_0878: bgt.un.s       2179
+  IL_087a: ldarg.0        
+  IL_087b: ldloc.3        
+  IL_087c: call           TemperedInteriorsMod::ChangeTapestryTextures
+  IL_0881: br.s           2230
+  IL_0883: ldloc.s        local(0x0005)
+  IL_0885: ldc.i4         51115
+  IL_088a: blt.un.s       2206
+  IL_088c: ldloc.s        local(0x0005)
+  IL_088e: ldc.i4         51120
+  IL_0893: bgt.un.s       2206
+  IL_0895: ldarg.0        
+  IL_0896: ldloc.3        
+  IL_0897: call           TemperedInteriorsMod::ModifyPainting
+  IL_089c: br.s           2230
+  IL_089e: ldloc.s        local(0x0005)
+  IL_08a0: ldc.i4         41120
+  IL_08a5: bne.un.s       2230
+  IL_08a7: ldarg.0        
+  IL_08a8: ldfld          TemperedInteriorsMod::Quality
+  IL_08ad: ldc.i4.7       
+  IL_08ae: bge.s          2230
+  IL_08b0: ldloc.3        
+  IL_08b1: call           UnityEngine.Object::Destroy
+  IL_08b6: ldloc.2        
+  IL_08b7: ldc.i4.1       
+  IL_08b8: add            
+  IL_08b9: stloc.2        
+  IL_08ba: ldloc.2        
+  IL_08bb: ldloc.1        
+  IL_08bc: ldlen          
+  IL_08bd: conv.i4        
+  IL_08be: blt            1786
+  IL_08c3: ret            
+
+---- TemperedInteriorsMod::GetChildObjects rva=26c4
+  maxstack=4 locals_sig=token(0x11000008) size=85
+  IL_08d0: ldarg.0        
+  IL_08d1: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_08d6: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_08db: callvirt       UnityEngine.Component::get_transform
+  IL_08e0: ldarg.1        
+  IL_08e1: callvirt       UnityEngine.Transform::Find
+  IL_08e6: stloc.0        
+  IL_08e7: ldloc.0        
+  IL_08e8: ldnull         
+  IL_08e9: call           UnityEngine.Object::op_Equality
+  IL_08ee: brfalse.s      2295
+  IL_08f0: ldc.i4.0       
+  IL_08f1: newarr         typeref:UnityEngine.GameObject
+  IL_08f6: ret            
+  IL_08f7: ldloc.0        
+  IL_08f8: callvirt       UnityEngine.Transform::get_childCount
+  IL_08fd: newarr         typeref:UnityEngine.GameObject
+  IL_0902: stloc.1        
+  IL_0903: ldc.i4.0       
+  IL_0904: stloc.2        
+  IL_0905: br.s           2330
+  IL_0907: ldloc.1        
+  IL_0908: ldloc.2        
+  IL_0909: ldloc.0        
+  IL_090a: ldloc.2        
+  IL_090b: callvirt       UnityEngine.Transform::GetChild
+  IL_0910: callvirt       UnityEngine.Component::get_gameObject
+  IL_0915: stelem.ref     
+  IL_0916: ldloc.2        
+  IL_0917: ldc.i4.1       
+  IL_0918: add            
+  IL_0919: stloc.2        
+  IL_091a: ldloc.2        
+  IL_091b: ldloc.0        
+  IL_091c: callvirt       UnityEngine.Transform::get_childCount
+  IL_0921: blt.s          2311
+  IL_0923: ldloc.1        
+  IL_0924: ret            
+
+---- TemperedInteriorsMod::ChangeBedTextures rva=2728
+  maxstack=4 locals_sig=token(0x11000009) size=269
+  IL_0934: ldarg.0        
+  IL_0935: ldfld          TemperedInteriorsMod::Quality
+  IL_093a: ldc.i4.6       
+  IL_093b: bge.s          2415
+  IL_093d: ldarg.1        
+  IL_093e: ldc.i4.s       90
+  IL_0940: ldc.i4.5       
+  IL_0941: newobj         ::.ctor
+  IL_0946: ldc.i4.5       
+  IL_0947: ldc.i4.0       
+  IL_0948: call           Utility::SwapModelTexture
+  IL_094d: ldarg.1        
+  IL_094e: ldc.i4.s       90
+  IL_0950: ldc.i4.6       
+  IL_0951: newobj         ::.ctor
+  IL_0956: ldc.i4.3       
+  IL_0957: ldc.i4.0       
+  IL_0958: call           Utility::SwapModelTexture
+  IL_095d: ldarg.1        
+  IL_095e: ldc.i4.s       90
+  IL_0960: ldc.i4.7       
+  IL_0961: newobj         ::.ctor
+  IL_0966: ldc.i4.1       
+  IL_0967: ldc.i4.0       
+  IL_0968: call           Utility::SwapModelTexture
+  IL_096d: br.s           2473
+  IL_096f: ldarg.0        
+  IL_0970: ldfld          TemperedInteriorsMod::Quality
+  IL_0975: ldc.i4.s       15
+  IL_0977: ble.s          2473
+  IL_0979: ldarg.1        
+  IL_097a: ldc.i4.s       90
+  IL_097c: ldc.i4.5       
+  IL_097d: newobj         ::.ctor
+  IL_0982: ldc.i4.4       
+  IL_0983: ldc.i4.0       
+  IL_0984: call           Utility::SwapModelTexture
+  IL_0989: ldarg.1        
+  IL_098a: ldc.i4.s       90
+  IL_098c: ldc.i4.6       
+  IL_098d: newobj         ::.ctor
+  IL_0992: ldc.i4.2       
+  IL_0993: ldc.i4.0       
+  IL_0994: call           Utility::SwapModelTexture
+  IL_0999: ldarg.1        
+  IL_099a: ldc.i4.s       90
+  IL_099c: ldc.i4.7       
+  IL_099d: newobj         ::.ctor
+  IL_09a2: ldc.i4.0       
+  IL_09a3: ldc.i4.0       
+  IL_09a4: call           Utility::SwapModelTexture
+  IL_09a9: ldarg.1        
+  IL_09aa: callvirt       UnityEngine.GameObject::get_transform
+  IL_09af: callvirt       UnityEngine.Transform::get_position
+  IL_09b4: call           UnityEngine.Vector3::get_up
+  IL_09b9: ldc.r4         0.30000001192092896
+  IL_09be: call           UnityEngine.Vector3::op_Multiply
+  IL_09c3: call           UnityEngine.Vector3::op_Addition
+  IL_09c8: call           Utility::FindGround
+  IL_09cd: stloc.0        
+  IL_09ce: br.s           2607
+  IL_09d0: ldloc.0        
+  IL_09d1: ldarg.1        
+  IL_09d2: callvirt       UnityEngine.GameObject::get_transform
+  IL_09d7: callvirt       UnityEngine.Transform::get_right
+  IL_09dc: ldc.r4         -0.4000000059604645
+  IL_09e1: ldc.r4         0.4000000059604645
+  IL_09e6: call           Utility::Random
+  IL_09eb: call           UnityEngine.Vector3::op_Multiply
+  IL_09f0: call           UnityEngine.Vector3::op_Addition
+  IL_09f5: ldarg.1        
+  IL_09f6: callvirt       UnityEngine.GameObject::get_transform
+  IL_09fb: callvirt       UnityEngine.Transform::get_forward
+  IL_0a00: ldc.r4         -0.4000000059604645
+  IL_0a05: ldc.r4         0.4000000059604645
+  IL_0a0a: call           Utility::Random
+  IL_0a0f: call           UnityEngine.Vector3::op_Multiply
+  IL_0a14: call           UnityEngine.Vector3::op_Addition
+  IL_0a19: call           UnityEngine.Vector3::get_up
+  IL_0a1e: ldarg.1        
+  IL_0a1f: callvirt       UnityEngine.GameObject::get_transform
+  IL_0a24: callvirt       UnityEngine.Transform::get_parent
+  IL_0a29: call           Filth::AddStain
+  IL_0a2e: pop            
+  IL_0a2f: ldarg.0        
+  IL_0a30: ldfld          TemperedInteriorsMod::Quality
+  IL_0a35: ldc.i4.s       -4
+  IL_0a37: ldc.i4.s       11
+  IL_0a39: call           Utility::Random
+  IL_0a3e: blt.s          2512
+  IL_0a40: ret            
+
+---- TemperedInteriorsMod::ChangeChairTextures rva=2844
+  maxstack=4 locals_sig=token(0x1100000A) size=150
+  IL_0a50: ldarg.0        
+  IL_0a51: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0a56: ldc.i4.0       
+  IL_0a57: ceq            
+  IL_0a59: stloc.1        
+  IL_0a5a: ldarg.0        
+  IL_0a5b: ldfld          TemperedInteriorsMod::Quality
+  IL_0a60: ldc.i4.s       18
+  IL_0a62: cgt            
+  IL_0a64: ldarg.2        
+  IL_0a65: and            
+  IL_0a66: brfalse.s      2679
+  IL_0a68: ldloca.s       local(0x0000)
+  IL_0a6a: ldc.i4         450
+  IL_0a6f: ldc.i4.6       
+  IL_0a70: call           ::.ctor
+  IL_0a75: br.s           2773
+  IL_0a77: ldarg.0        
+  IL_0a78: ldfld          TemperedInteriorsMod::Quality
+  IL_0a7d: ldc.i4.s       16
+  IL_0a7f: ble.s          2701
+  IL_0a81: ldloca.s       local(0x0000)
+  IL_0a83: ldc.i4.s       87
+  IL_0a85: ldc.i4.8       
+  IL_0a86: call           ::.ctor
+  IL_0a8b: br.s           2773
+  IL_0a8d: ldarg.0        
+  IL_0a8e: ldfld          TemperedInteriorsMod::Quality
+  IL_0a93: ldc.i4.s       13
+  IL_0a95: ble.s          2726
+  IL_0a97: ldloca.s       local(0x0000)
+  IL_0a99: ldc.i4         446
+  IL_0a9e: ldc.i4.1       
+  IL_0a9f: call           ::.ctor
+  IL_0aa4: br.s           2773
+  IL_0aa6: ldarg.0        
+  IL_0aa7: ldfld          TemperedInteriorsMod::Quality
+  IL_0aac: ldc.i4.s       9
+  IL_0aae: ble.s          2748
+  IL_0ab0: ldloca.s       local(0x0000)
+  IL_0ab2: ldc.i4.s       50
+  IL_0ab4: ldc.i4.0       
+  IL_0ab5: call           ::.ctor
+  IL_0aba: br.s           2773
+  IL_0abc: ldarg.0        
+  IL_0abd: ldfld          TemperedInteriorsMod::Quality
+  IL_0ac2: ldc.i4.5       
+  IL_0ac3: bge.s          2772
+  IL_0ac5: ldloca.s       local(0x0000)
+  IL_0ac7: ldc.i4         321
+  IL_0acc: ldc.i4.2       
+  IL_0acd: call           ::.ctor
+  IL_0ad2: br.s           2773
+  IL_0ad4: ret            
+  IL_0ad5: ldarg.1        
+  IL_0ad6: ldc.i4.s       67
+  IL_0ad8: ldc.i4.0       
+  IL_0ad9: newobj         ::.ctor
+  IL_0ade: ldloc.0        
+  IL_0adf: ldloc.1        
+  IL_0ae0: call           Utility::SwapModelTexture
+  IL_0ae5: ret            
+
+---- TemperedInteriorsMod::ChangeTableTextures rva=28e8
+  maxstack=4 locals_sig=token(0x1100000A) size=125
+  IL_0af4: ldarg.0        
+  IL_0af5: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0afa: ldc.i4.0       
+  IL_0afb: ceq            
+  IL_0afd: stloc.1        
+  IL_0afe: ldarg.0        
+  IL_0aff: ldfld          TemperedInteriorsMod::Quality
+  IL_0b04: ldc.i4.s       16
+  IL_0b06: ble.s          2838
+  IL_0b08: ldloca.s       local(0x0000)
+  IL_0b0a: ldc.i4.s       67
+  IL_0b0c: ldc.i4.2       
+  IL_0b0d: call           ::.ctor
+  IL_0b12: ldc.i4.0       
+  IL_0b13: stloc.1        
+  IL_0b14: br.s           2896
+  IL_0b16: ldarg.0        
+  IL_0b17: ldfld          TemperedInteriorsMod::Quality
+  IL_0b1c: ldc.i4.s       11
+  IL_0b1e: ble.s          2871
+  IL_0b20: ldarg.2        
+  IL_0b21: ldc.i4         41121
+  IL_0b26: beq.s          2871
+  IL_0b28: ldloca.s       local(0x0000)
+  IL_0b2a: ldc.i4         366
+  IL_0b2f: ldc.i4.4       
+  IL_0b30: call           ::.ctor
+  IL_0b35: br.s           2896
+  IL_0b37: ldarg.0        
+  IL_0b38: ldfld          TemperedInteriorsMod::Quality
+  IL_0b3d: ldc.i4.5       
+  IL_0b3e: bge.s          2895
+  IL_0b40: ldloca.s       local(0x0000)
+  IL_0b42: ldc.i4         321
+  IL_0b47: ldc.i4.2       
+  IL_0b48: call           ::.ctor
+  IL_0b4d: br.s           2896
+  IL_0b4f: ret            
+  IL_0b50: ldarg.1        
+  IL_0b51: ldc.i4.s       67
+  IL_0b53: ldc.i4.0       
+  IL_0b54: newobj         ::.ctor
+  IL_0b59: ldloc.0        
+  IL_0b5a: ldloc.1        
+  IL_0b5b: call           Utility::SwapModelTexture
+  IL_0b60: ldarg.1        
+  IL_0b61: ldc.i4.s       67
+  IL_0b63: ldc.i4.1       
+  IL_0b64: newobj         ::.ctor
+  IL_0b69: ldloc.0        
+  IL_0b6a: ldloc.1        
+  IL_0b6b: call           Utility::SwapModelTexture
+  IL_0b70: ret            
+
+---- TemperedInteriorsMod::ChangeBenchTextures rva=2974
+  maxstack=4 locals_sig=token(0x1100000A) size=76
+  IL_0b80: ldarg.0        
+  IL_0b81: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0b86: ldc.i4.0       
+  IL_0b87: ceq            
+  IL_0b89: stloc.1        
+  IL_0b8a: ldarg.0        
+  IL_0b8b: ldfld          TemperedInteriorsMod::Quality
+  IL_0b90: ldc.i4.s       16
+  IL_0b92: ble.s          2978
+  IL_0b94: ldloca.s       local(0x0000)
+  IL_0b96: ldc.i4.s       67
+  IL_0b98: ldc.i4.2       
+  IL_0b99: call           ::.ctor
+  IL_0b9e: ldc.i4.0       
+  IL_0b9f: stloc.1        
+  IL_0ba0: br.s           3003
+  IL_0ba2: ldarg.0        
+  IL_0ba3: ldfld          TemperedInteriorsMod::Quality
+  IL_0ba8: ldc.i4.5       
+  IL_0ba9: bge.s          3002
+  IL_0bab: ldloca.s       local(0x0000)
+  IL_0bad: ldc.i4         321
+  IL_0bb2: ldc.i4.2       
+  IL_0bb3: call           ::.ctor
+  IL_0bb8: br.s           3003
+  IL_0bba: ret            
+  IL_0bbb: ldarg.1        
+  IL_0bbc: ldc.i4.s       67
+  IL_0bbe: ldc.i4.0       
+  IL_0bbf: newobj         ::.ctor
+  IL_0bc4: ldloc.0        
+  IL_0bc5: ldloc.1        
+  IL_0bc6: call           Utility::SwapModelTexture
+  IL_0bcb: ret            
+
+---- TemperedInteriorsMod::ChangeWardrobeTextures rva=29cc
+  maxstack=4 locals_sig=None size=79
+  IL_0bd8: ldarg.0        
+  IL_0bd9: ldfld          TemperedInteriorsMod::Quality
+  IL_0bde: ldc.i4.s       10
+  IL_0be0: ble.s          3110
+  IL_0be2: ldarg.1        
+  IL_0be3: ldc.i4.s       90
+  IL_0be5: ldc.i4.8       
+  IL_0be6: newobj         ::.ctor
+  IL_0beb: ldc.i4.6       
+  IL_0bec: ldc.i4.0       
+  IL_0bed: call           Utility::SwapModelTexture
+  IL_0bf2: ldarg.1        
+  IL_0bf3: ldc.i4.s       90
+  IL_0bf5: ldc.i4.s       9
+  IL_0bf7: newobj         ::.ctor
+  IL_0bfc: ldc.i4.7       
+  IL_0bfd: ldc.i4.0       
+  IL_0bfe: call           Utility::SwapModelTexture
+  IL_0c03: ldarg.1        
+  IL_0c04: ldc.i4.s       90
+  IL_0c06: ldc.i4.s       10
+  IL_0c08: newobj         ::.ctor
+  IL_0c0d: ldc.i4.8       
+  IL_0c0e: ldc.i4.0       
+  IL_0c0f: call           Utility::SwapModelTexture
+  IL_0c14: ldarg.1        
+  IL_0c15: ldc.i4.s       90
+  IL_0c17: ldc.i4.s       11
+  IL_0c19: newobj         ::.ctor
+  IL_0c1e: ldc.i4.s       9
+  IL_0c20: ldc.i4.0       
+  IL_0c21: call           Utility::SwapModelTexture
+  IL_0c26: ret            
+
+---- TemperedInteriorsMod::ChangeDoorTexture rva=2a28
+  maxstack=4 locals_sig=token(0x1100000B) size=146
+  IL_0c34: ldarg.0        
+  IL_0c35: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0c3a: ldc.i4.0       
+  IL_0c3b: ceq            
+  IL_0c3d: stloc.0        
+  IL_0c3e: ldarg.0        
+  IL_0c3f: ldfld          TemperedInteriorsMod::Quality
+  IL_0c44: ldc.i4.s       13
+  IL_0c46: ble.s          3269
+  IL_0c48: ldarg.1        
+  IL_0c49: ldc.i4.s       74
+  IL_0c4b: ldc.i4.0       
+  IL_0c4c: newobj         ::.ctor
+  IL_0c51: ldc.i4.s       10
+  IL_0c53: ldloc.0        
+  IL_0c54: call           Utility::SwapModelTexture
+  IL_0c59: ldarg.1        
+  IL_0c5a: ldc.i4         174
+  IL_0c5f: ldc.i4.0       
+  IL_0c60: newobj         ::.ctor
+  IL_0c65: ldc.i4.s       10
+  IL_0c67: ldloc.0        
+  IL_0c68: call           Utility::SwapModelTexture
+  IL_0c6d: ldarg.1        
+  IL_0c6e: ldc.i4         374
+  IL_0c73: ldc.i4.0       
+  IL_0c74: newobj         ::.ctor
+  IL_0c79: ldc.i4.s       10
+  IL_0c7b: ldloc.0        
+  IL_0c7c: call           Utility::SwapModelTexture
+  IL_0c81: ldarg.1        
+  IL_0c82: ldc.i4         474
+  IL_0c87: ldc.i4.0       
+  IL_0c88: newobj         ::.ctor
+  IL_0c8d: ldc.i4.s       10
+  IL_0c8f: ldloc.0        
+  IL_0c90: call           Utility::SwapModelTexture
+  IL_0c95: ldarg.1        
+  IL_0c96: ldc.i4.0       
+  IL_0c97: ldc.i4.s       74
+  IL_0c99: newobj         ::.ctor
+  IL_0c9e: ldc.i4.0       
+  IL_0c9f: ldc.i4.s       45
+  IL_0ca1: newobj         ::.ctor
+  IL_0ca6: ldc.i4.0       
+  IL_0ca7: call           Utility::SwapModelTexture
+  IL_0cac: ldarg.1        
+  IL_0cad: ldc.i4.s       67
+  IL_0caf: ldc.i4.s       12
+  IL_0cb1: newobj         ::.ctor
+  IL_0cb6: ldc.i4.s       67
+  IL_0cb8: ldc.i4.s       10
+  IL_0cba: newobj         ::.ctor
+  IL_0cbf: ldc.i4.0       
+  IL_0cc0: call           Utility::SwapModelTexture
+  IL_0cc5: ret            
+
+---- TemperedInteriorsMod::ChangeCarpetTextures rva=2ac8
+  maxstack=4 locals_sig=token(0x1100000C) size=319
+  IL_0cd4: ldarg.0        
+  IL_0cd5: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_0cda: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_0cdf: ldarg.1        
+  IL_0ce0: callvirt       UnityEngine.GameObject::get_transform
+  IL_0ce5: callvirt       UnityEngine.Transform::get_position
+  IL_0cea: call           Utility::GenerateHashValue
+  IL_0cef: stloc.0        
+  IL_0cf0: ldarg.0        
+  IL_0cf1: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0cf6: ldc.i4.0       
+  IL_0cf7: ceq            
+  IL_0cf9: stloc.1        
+  IL_0cfa: ldarg.1        
+  IL_0cfb: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0d00: call           Utility::ExtractMainTextureValue
+  IL_0d05: stloc.2        
+  IL_0d06: ldarg.0        
+  IL_0d07: ldfld          TemperedInteriorsMod::Quality
+  IL_0d0c: ldc.i4.6       
+  IL_0d0d: blt.s          3355
+  IL_0d0f: ldarg.0        
+  IL_0d10: ldfld          TemperedInteriorsMod::Quality
+  IL_0d15: ldloc.0        
+  IL_0d16: ldc.i4.s       13
+  IL_0d18: rem.un         
+  IL_0d19: bge.un.s       3401
+  IL_0d1b: ldarg.1        
+  IL_0d1c: ldloc.2        
+  IL_0d1d: ldc.i4.s       11
+  IL_0d1f: ldloc.1        
+  IL_0d20: call           Utility::SwapModelTexture
+  IL_0d25: ldarg.1        
+  IL_0d26: ldc.i4.s       49
+  IL_0d28: ldc.i4.s       9
+  IL_0d2a: newobj         ::.ctor
+  IL_0d2f: ldc.i4.s       12
+  IL_0d31: ldloc.1        
+  IL_0d32: call           Utility::SwapModelTexture
+  IL_0d37: ldarg.1        
+  IL_0d38: ldc.i4.s       49
+  IL_0d3a: ldc.i4.s       10
+  IL_0d3c: newobj         ::.ctor
+  IL_0d41: ldc.i4.s       13
+  IL_0d43: ldloc.1        
+  IL_0d44: call           Utility::SwapModelTexture
+  IL_0d49: ldarg.1        
+  IL_0d4a: callvirt       UnityEngine.GameObject::get_transform
+  IL_0d4f: callvirt       UnityEngine.Transform::get_forward
+  IL_0d54: call           UnityEngine.Vector3::get_up
+  IL_0d59: call           UnityEngine.Vector3::op_Subtraction
+  IL_0d5e: stloc.s        local(0x0004)
+  IL_0d60: ldloca.s       local(0x0004)
+  IL_0d62: call           UnityEngine.Vector3::get_magnitude
+  IL_0d67: ldc.r4         0.009999999776482582
+  IL_0d6c: ble.un.s       3439
+  IL_0d6e: ret            
+  IL_0d6f: ldarg.1        
+  IL_0d70: callvirt       UnityEngine.GameObject::get_transform
+  IL_0d75: callvirt       UnityEngine.Transform::get_position
+  IL_0d7a: call           UnityEngine.Vector3::get_up
+  IL_0d7f: ldc.r4         0.10999999940395355
+  IL_0d84: call           UnityEngine.Vector3::op_Multiply
+  IL_0d89: call           UnityEngine.Vector3::op_Addition
+  IL_0d8e: stloc.3        
+  IL_0d8f: br.s           3568
+  IL_0d91: ldloc.3        
+  IL_0d92: ldarg.1        
+  IL_0d93: callvirt       UnityEngine.GameObject::get_transform
+  IL_0d98: callvirt       UnityEngine.Transform::get_right
+  IL_0d9d: ldc.r4         -1.5
+  IL_0da2: ldc.r4         1.5
+  IL_0da7: call           Utility::Random
+  IL_0dac: call           UnityEngine.Vector3::op_Multiply
+  IL_0db1: call           UnityEngine.Vector3::op_Addition
+  IL_0db6: ldarg.1        
+  IL_0db7: callvirt       UnityEngine.GameObject::get_transform
+  IL_0dbc: callvirt       UnityEngine.Transform::get_up
+  IL_0dc1: ldc.r4         -1.5
+  IL_0dc6: ldc.r4         1.5
+  IL_0dcb: call           Utility::Random
+  IL_0dd0: call           UnityEngine.Vector3::op_Multiply
+  IL_0dd5: call           UnityEngine.Vector3::op_Addition
+  IL_0dda: call           UnityEngine.Vector3::get_up
+  IL_0ddf: ldarg.1        
+  IL_0de0: callvirt       UnityEngine.GameObject::get_transform
+  IL_0de5: callvirt       UnityEngine.Transform::get_parent
+  IL_0dea: call           Filth::AddStain
+  IL_0def: pop            
+  IL_0df0: ldarg.0        
+  IL_0df1: ldfld          TemperedInteriorsMod::Quality
+  IL_0df6: ldc.i4.s       -3
+  IL_0df8: ldc.i4.s       9
+  IL_0dfa: call           Utility::Random
+  IL_0dff: blt.s          3473
+  IL_0e01: ldarg.0        
+  IL_0e02: ldfld          TemperedInteriorsMod::Quality
+  IL_0e07: ldloc.0        
+  IL_0e08: ldc.i4.8       
+  IL_0e09: rem.un         
+  IL_0e0a: bge.un.s       3602
+  IL_0e0c: ldarg.1        
+  IL_0e0d: call           UnityEngine.Object::Destroy
+  IL_0e12: ret            
+
+---- TemperedInteriorsMod::ChangeTapestryTextures rva=2c14
+  maxstack=4 locals_sig=token(0x1100000D) size=59
+  IL_0e20: ldarg.0        
+  IL_0e21: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_0e26: ldc.i4.0       
+  IL_0e27: ceq            
+  IL_0e29: stloc.0        
+  IL_0e2a: ldarg.0        
+  IL_0e2b: ldfld          TemperedInteriorsMod::Quality
+  IL_0e30: ldc.i4.5       
+  IL_0e31: bge.s          3642
+  IL_0e33: ldarg.1        
+  IL_0e34: call           UnityEngine.Object::Destroy
+  IL_0e39: ret            
+  IL_0e3a: ldarg.0        
+  IL_0e3b: ldfld          TemperedInteriorsMod::Quality
+  IL_0e40: ldc.i4.s       10
+  IL_0e42: bge.s          3674
+  IL_0e44: ldarg.1        
+  IL_0e45: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0e4a: call           Utility::ExtractMainTextureValue
+  IL_0e4f: stloc.1        
+  IL_0e50: ldarg.1        
+  IL_0e51: ldloc.1        
+  IL_0e52: ldc.i4.s       14
+  IL_0e54: ldloc.0        
+  IL_0e55: call           Utility::SwapModelTexture
+  IL_0e5a: ret            
+
+---- TemperedInteriorsMod::ModifyPainting rva=2c5c
+  maxstack=4 locals_sig=token(0x1100000E) size=118
+  IL_0e68: ldarg.0        
+  IL_0e69: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_0e6e: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_0e73: ldarg.1        
+  IL_0e74: callvirt       UnityEngine.GameObject::get_transform
+  IL_0e79: callvirt       UnityEngine.Transform::get_position
+  IL_0e7e: call           Utility::GenerateHashValue
+  IL_0e83: stloc.0        
+  IL_0e84: ldarg.0        
+  IL_0e85: ldfld          TemperedInteriorsMod::Quality
+  IL_0e8a: ldloc.0        
+  IL_0e8b: ldc.i4.s       9
+  IL_0e8d: rem.un         
+  IL_0e8e: bge.un.s       3735
+  IL_0e90: ldarg.1        
+  IL_0e91: call           UnityEngine.Object::Destroy
+  IL_0e96: ret            
+  IL_0e97: ldloc.0        
+  IL_0e98: conv.u8        
+  IL_0e99: ldarg.0        
+  IL_0e9a: ldfld          TemperedInteriorsMod::Quality
+  IL_0e9f: ldc.i4.2       
+  IL_0ea0: add            
+  IL_0ea1: conv.i8        
+  IL_0ea2: rem            
+  IL_0ea3: brtrue.s       3805
+  IL_0ea5: ldarg.1        
+  IL_0ea6: callvirt       UnityEngine.GameObject::get_transform
+  IL_0eab: callvirt       UnityEngine.Transform::get_forward
+  IL_0eb0: ldfld          UnityEngine.Vector3::y
+  IL_0eb5: ldc.r4         0.0
+  IL_0eba: bne.un.s       3805
+  IL_0ebc: ldloc.0        
+  IL_0ebd: ldc.i4.s       16
+  IL_0ebf: rem.un         
+  IL_0ec0: ldc.i4.8       
+  IL_0ec1: sub            
+  IL_0ec2: conv.r.un      
+  IL_0ec3: conv.r4        
+  IL_0ec4: stloc.1        
+  IL_0ec5: ldarg.1        
+  IL_0ec6: callvirt       UnityEngine.GameObject::get_transform
+  IL_0ecb: ldarg.1        
+  IL_0ecc: callvirt       UnityEngine.GameObject::get_transform
+  IL_0ed1: callvirt       UnityEngine.Transform::get_forward
+  IL_0ed6: ldloc.1        
+  IL_0ed7: ldc.i4.0       
+  IL_0ed8: callvirt       UnityEngine.Transform::Rotate
+  IL_0edd: ret            
+
+---- TemperedInteriorsMod::AdjustFlats rva=2ce0
+  maxstack=3 locals_sig=token(0x1100000F) size=272
+  IL_0eec: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_0ef1: stloc.0        
+  IL_0ef2: ldc.i4.0       
+  IL_0ef3: stloc.1        
+  IL_0ef4: br             4082
+  IL_0ef9: ldloc.0        
+  IL_0efa: ldloc.1        
+  IL_0efb: ldelem.ref     
+  IL_0efc: stloc.2        
+  IL_0efd: ldloc.2        
+  IL_0efe: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_0f03: call           UnityEngine.Object::op_Implicit
+  IL_0f08: brtrue         4078
+  IL_0f0d: ldloc.2        
+  IL_0f0e: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0f13: ldfld          DaggerfallWorkshop.BillboardSummary::Archive
+  IL_0f18: ldc.i4         200
+  IL_0f1d: bne.un.s       3897
+  IL_0f1f: ldloc.2        
+  IL_0f20: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0f25: ldfld          DaggerfallWorkshop.BillboardSummary::Record
+  IL_0f2a: ldc.i4.6       
+  IL_0f2b: bgt.s          3897
+  IL_0f2d: ldarg.0        
+  IL_0f2e: ldloc.2        
+  IL_0f2f: call           TemperedInteriorsMod::SwapGoblet
+  IL_0f34: br             4078
+  IL_0f39: ldloc.2        
+  IL_0f3a: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0f3f: ldfld          DaggerfallWorkshop.BillboardSummary::Archive
+  IL_0f44: ldc.i4         210
+  IL_0f49: bne.un.s       3932
+  IL_0f4b: ldloc.2        
+  IL_0f4c: ldarg.0        
+  IL_0f4d: ldfld          TemperedInteriorsMod::Quality
+  IL_0f52: call           Lighting::Swap
+  IL_0f57: br             4078
+  IL_0f5c: ldloc.2        
+  IL_0f5d: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0f62: ldfld          DaggerfallWorkshop.BillboardSummary::Archive
+  IL_0f67: ldc.i4         211
+  IL_0f6c: bne.un.s       3996
+  IL_0f6e: ldloc.2        
+  IL_0f6f: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0f74: ldfld          DaggerfallWorkshop.BillboardSummary::Record
+  IL_0f79: ldc.i4.s       40
+  IL_0f7b: bne.un.s       3996
+  IL_0f7d: ldarg.0        
+  IL_0f7e: ldfld          TemperedInteriorsMod::Quality
+  IL_0f83: ldc.i4.s       9
+  IL_0f85: bge.s          3996
+  IL_0f87: ldloc.2        
+  IL_0f88: ldc.i4         211
+  IL_0f8d: ldc.i4.s       10
+  IL_0f8f: newobj         ::.ctor
+  IL_0f94: ldc.i4.3       
+  IL_0f95: call           Utility::SwapFlat
+  IL_0f9a: br.s           4078
+  IL_0f9c: ldloc.2        
+  IL_0f9d: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0fa2: ldfld          DaggerfallWorkshop.BillboardSummary::Archive
+  IL_0fa7: ldc.i4         213
+  IL_0fac: bne.un.s       4023
+  IL_0fae: ldarg.0        
+  IL_0faf: ldloc.2        
+  IL_0fb0: call           TemperedInteriorsMod::AdjustPlant
+  IL_0fb5: br.s           4078
+  IL_0fb7: ldloc.2        
+  IL_0fb8: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0fbd: ldfld          DaggerfallWorkshop.BillboardSummary::Archive
+  IL_0fc2: ldc.i4         254
+  IL_0fc7: bne.un.s       4078
+  IL_0fc9: ldloc.2        
+  IL_0fca: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0fcf: ldfld          DaggerfallWorkshop.BillboardSummary::Record
+  IL_0fd4: ldc.i4.s       26
+  IL_0fd6: blt.s          4078
+  IL_0fd8: ldloc.2        
+  IL_0fd9: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0fde: ldfld          DaggerfallWorkshop.BillboardSummary::Record
+  IL_0fe3: ldc.i4.s       33
+  IL_0fe5: bgt.s          4078
+  IL_0fe7: ldarg.0        
+  IL_0fe8: ldloc.2        
+  IL_0fe9: call           TemperedInteriorsMod::AdjustPlant
+  IL_0fee: ldloc.1        
+  IL_0fef: ldc.i4.1       
+  IL_0ff0: add            
+  IL_0ff1: stloc.1        
+  IL_0ff2: ldloc.1        
+  IL_0ff3: ldloc.0        
+  IL_0ff4: ldlen          
+  IL_0ff5: conv.i4        
+  IL_0ff6: blt            3833
+  IL_0ffb: ret            
+
+---- TemperedInteriorsMod::SwapGoblet rva=2dfc
+  maxstack=3 locals_sig=token(0x11000010) size=98
+  IL_1008: ldarg.0        
+  IL_1009: ldfld          TemperedInteriorsMod::Quality
+  IL_100e: ldc.i4.6       
+  IL_100f: bge.s          4117
+  IL_1011: ldc.i4.6       
+  IL_1012: stloc.0        
+  IL_1013: br.s           4183
+  IL_1015: ldarg.0        
+  IL_1016: ldfld          TemperedInteriorsMod::Quality
+  IL_101b: ldc.i4.s       12
+  IL_101d: bge.s          4143
+  IL_101f: ldc.i4.s       50
+  IL_1021: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1026: brtrue.s       4139
+  IL_1028: ldc.i4.2       
+  IL_1029: br.s           4140
+  IL_102b: ldc.i4.0       
+  IL_102c: stloc.0        
+  IL_102d: br.s           4183
+  IL_102f: ldarg.0        
+  IL_1030: ldfld          TemperedInteriorsMod::Quality
+  IL_1035: ldc.i4.s       17
+  IL_1037: bge.s          4169
+  IL_1039: ldc.i4.s       50
+  IL_103b: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1040: brtrue.s       4165
+  IL_1042: ldc.i4.3       
+  IL_1043: br.s           4166
+  IL_1045: ldc.i4.1       
+  IL_1046: stloc.0        
+  IL_1047: br.s           4183
+  IL_1049: ldc.i4.s       50
+  IL_104b: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1050: brtrue.s       4181
+  IL_1052: ldc.i4.5       
+  IL_1053: br.s           4182
+  IL_1055: ldc.i4.4       
+  IL_1056: stloc.0        
+  IL_1057: ldarg.1        
+  IL_1058: ldc.i4         200
+  IL_105d: ldloc.0        
+  IL_105e: newobj         ::.ctor
+  IL_1063: ldc.i4.3       
+  IL_1064: call           Utility::SwapFlat
+  IL_1069: ret            
+
+---- TemperedInteriorsMod::AdjustPlant rva=2e6c
+  maxstack=3 locals_sig=token(0x11000011) size=62
+  IL_1078: ldarg.0        
+  IL_1079: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_107e: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_1083: ldarg.1        
+  IL_1084: callvirt       UnityEngine.Component::get_transform
+  IL_1089: callvirt       UnityEngine.Transform::get_position
+  IL_108e: call           Utility::GenerateHashValue
+  IL_1093: stloc.0        
+  IL_1094: ldarg.0        
+  IL_1095: ldfld          TemperedInteriorsMod::BuildingType
+  IL_109a: ldc.i4.s       14
+  IL_109c: beq.s          4277
+  IL_109e: ldarg.0        
+  IL_109f: ldfld          TemperedInteriorsMod::Quality
+  IL_10a4: ldloc.0        
+  IL_10a5: ldc.i4.s       10
+  IL_10a7: rem.un         
+  IL_10a8: bge.un.s       4277
+  IL_10aa: ldarg.1        
+  IL_10ab: callvirt       UnityEngine.Component::get_gameObject
+  IL_10b0: call           UnityEngine.Object::Destroy
+  IL_10b5: ret            
+
+---- TemperedInteriorsMod::.ctor rva=2eb6
+  maxstack=8 locals_sig=None size=7
+  IL_10b7: ldarg.0        
+  IL_10b8: call           UnityEngine.MonoBehaviour::.ctor
+  IL_10bd: ret            
+
+---- TemperedInteriorsMod::.cctor rva=2ec0
+  maxstack=3 locals_sig=None size=186
+  IL_10cc: newobj         ::.ctor
+  IL_10d1: dup            
+  IL_10d2: ldc.i4         41100
+  IL_10d7: callvirt       ::Add
+  IL_10dc: dup            
+  IL_10dd: ldc.i4         41101
+  IL_10e2: callvirt       ::Add
+  IL_10e7: dup            
+  IL_10e8: ldc.i4         41103
+  IL_10ed: callvirt       ::Add
+  IL_10f2: dup            
+  IL_10f3: ldc.i4         41119
+  IL_10f8: callvirt       ::Add
+  IL_10fd: dup            
+  IL_10fe: ldc.i4         41102
+  IL_1103: callvirt       ::Add
+  IL_1108: dup            
+  IL_1109: ldc.i4         41122
+  IL_110e: callvirt       ::Add
+  IL_1113: dup            
+  IL_1114: ldc.i4         41123
+  IL_1119: callvirt       ::Add
+  IL_111e: stsfld         TemperedInteriorsMod::chairs
+  IL_1123: newobj         ::.ctor
+  IL_1128: dup            
+  IL_1129: ldc.i4         41130
+  IL_112e: callvirt       ::Add
+  IL_1133: dup            
+  IL_1134: ldc.i4         41121
+  IL_1139: callvirt       ::Add
+  IL_113e: dup            
+  IL_113f: ldc.i4         41112
+  IL_1144: callvirt       ::Add
+  IL_1149: dup            
+  IL_114a: ldc.i4         51103
+  IL_114f: callvirt       ::Add
+  IL_1154: dup            
+  IL_1155: ldc.i4         41108
+  IL_115a: callvirt       ::Add
+  IL_115f: dup            
+  IL_1160: ldc.i4         51104
+  IL_1165: callvirt       ::Add
+  IL_116a: dup            
+  IL_116b: ldc.i4         41109
+  IL_1170: callvirt       ::Add
+  IL_1175: dup            
+  IL_1176: ldc.i4         41110
+  IL_117b: callvirt       ::Add
+  IL_1180: stsfld         TemperedInteriorsMod::tables
+  IL_1185: ret            
+==== TYPE TemperedInteriors.Lighting (fields: ['playerAmbientLight', 'defaultNightAmbient', 'defaultDayAmbient', 'groundLevelPosition'])
+
+---- Lighting::Init rva=2f88
+  maxstack=1 locals_sig=None size=94
+  IL_1194: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1199: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_119e: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_11a3: stsfld         Lighting::playerAmbientLight
+  IL_11a8: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_11ad: callvirt       DaggerfallWorkshop.SettingsManager::get_AmbientLitInteriors
+  IL_11b2: brfalse.s      4563
+  IL_11b4: ldsfld         Lighting::playerAmbientLight
+  IL_11b9: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorNightAmbientLight_AmbientOnly
+  IL_11be: stsfld         Lighting::defaultNightAmbient
+  IL_11c3: ldsfld         Lighting::playerAmbientLight
+  IL_11c8: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorAmbientLight_AmbientOnly
+  IL_11cd: stsfld         Lighting::defaultDayAmbient
+  IL_11d2: ret            
+  IL_11d3: ldsfld         Lighting::playerAmbientLight
+  IL_11d8: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorNightAmbientLight
+  IL_11dd: stsfld         Lighting::defaultNightAmbient
+  IL_11e2: ldsfld         Lighting::playerAmbientLight
+  IL_11e7: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorAmbientLight
+  IL_11ec: stsfld         Lighting::defaultDayAmbient
+  IL_11f1: ret            
+
+---- Lighting::SetGroundLevel rva=2ff4
+  maxstack=3 locals_sig=token(0x11000012) size=55
+  IL_1200: ldarg.0        
+  IL_1201: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_1206: ldloca.s       local(0x0000)
+  IL_1208: ldloca.s       local(0x0001)
+  IL_120a: callvirt       DaggerfallWorkshop.DaggerfallInterior::FindLowestOuterInteriorDoor
+  IL_120f: brtrue.s       4646
+  IL_1211: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1216: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_121b: callvirt       UnityEngine.GameObject::get_transform
+  IL_1220: callvirt       UnityEngine.Transform::get_position
+  IL_1225: stloc.0        
+  IL_1226: ldloc.0        
+  IL_1227: call           UnityEngine.Vector3::get_down
+  IL_122c: call           UnityEngine.Vector3::op_Addition
+  IL_1231: stsfld         Lighting::groundLevelPosition
+  IL_1236: ret            
+
+---- Lighting::AdjustAmbientLight rva=3038
+  maxstack=3 locals_sig=token(0x11000013) size=137
+  IL_1244: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1249: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_124e: callvirt       UnityEngine.GameObject::get_transform
+  IL_1253: callvirt       UnityEngine.Transform::get_position
+  IL_1258: ldfld          UnityEngine.Vector3::y
+  IL_125d: ldsflda        Lighting::groundLevelPosition
+  IL_1262: ldfld          UnityEngine.Vector3::y
+  IL_1267: sub            
+  IL_1268: ldc.r4         0.20000000298023224
+  IL_126d: add            
+  IL_126e: stloc.0        
+  IL_126f: ldloc.0        
+  IL_1270: ldc.r4         -10.0
+  IL_1275: ldc.r4         0.0
+  IL_127a: call           UnityEngine.Mathf::Clamp
+  IL_127f: stloc.0        
+  IL_1280: ldc.r4         1.0
+  IL_1285: ldloc.0        
+  IL_1286: ldc.r4         -3.0
+  IL_128b: div            
+  IL_128c: add            
+  IL_128d: stloc.1        
+  IL_128e: ldc.r4         1.0
+  IL_1293: ldloc.1        
+  IL_1294: div            
+  IL_1295: stloc.2        
+  IL_1296: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_129b: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_12a0: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_12a5: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_IsNight
+  IL_12aa: brfalse.s      4794
+  IL_12ac: ldsfld         Lighting::defaultNightAmbient
+  IL_12b1: ldloc.2        
+  IL_12b2: call           UnityEngine.Color::op_Multiply
+  IL_12b7: stloc.3        
+  IL_12b8: br.s           4806
+  IL_12ba: ldsfld         Lighting::defaultDayAmbient
+  IL_12bf: ldloc.2        
+  IL_12c0: call           UnityEngine.Color::op_Multiply
+  IL_12c5: stloc.3        
+  IL_12c6: ldloc.3        
+  IL_12c7: call           Lighting::SetAmbientLight
+  IL_12cc: ret            
+
+---- Lighting::SetAmbientLight rva=30d0
+  maxstack=2 locals_sig=None size=94
+  IL_12dc: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_12e1: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_12e6: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_12eb: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_IsNight
+  IL_12f0: brfalse.s      4886
+  IL_12f2: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_12f7: callvirt       DaggerfallWorkshop.SettingsManager::get_AmbientLitInteriors
+  IL_12fc: brfalse.s      4874
+  IL_12fe: ldsfld         Lighting::playerAmbientLight
+  IL_1303: ldarg.0        
+  IL_1304: stfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorNightAmbientLight_AmbientOnly
+  IL_1309: ret            
+  IL_130a: ldsfld         Lighting::playerAmbientLight
+  IL_130f: ldarg.0        
+  IL_1310: stfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorNightAmbientLight
+  IL_1315: ret            
+  IL_1316: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_131b: callvirt       DaggerfallWorkshop.SettingsManager::get_AmbientLitInteriors
+  IL_1320: brfalse.s      4910
+  IL_1322: ldsfld         Lighting::playerAmbientLight
+  IL_1327: ldarg.0        
+  IL_1328: stfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorAmbientLight_AmbientOnly
+  IL_132d: ret            
+  IL_132e: ldsfld         Lighting::playerAmbientLight
+  IL_1333: ldarg.0        
+  IL_1334: stfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorAmbientLight
+  IL_1339: ret            
+
+---- Lighting::Swap rva=313c
+  maxstack=3 locals_sig=token(0x11000014) size=541
+  IL_1348: ldsfld         TemperedInteriorsMod::Instance
+  IL_134d: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_1352: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_1357: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_135c: ldfld          BuildingData::BuildingType
+  IL_1361: stloc.0        
+  IL_1362: ldarg.0        
+  IL_1363: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_1368: ldfld          DaggerfallWorkshop.BillboardSummary::Record
+  IL_136d: stloc.1        
+  IL_136e: ldloc.1        
+  IL_136f: ldc.i4.3       
+  IL_1370: sub            
+  IL_1371: switch         [5045, 5083, 5113, 5476, 5476, 5143, 5183, 5476, 5216, 5476, 5263]
+  IL_13a2: ldloc.1        
+  IL_13a3: ldc.i4.s       22
+  IL_13a5: beq            5318
+  IL_13aa: ldloc.1        
+  IL_13ab: ldc.i4.s       24
+  IL_13ad: sub            
+  IL_13ae: ldc.i4.2       
+  IL_13af: ble.un         5362
+  IL_13b4: ret            
+  IL_13b5: ldarg.1        
+  IL_13b6: ldc.i4.s       16
+  IL_13b8: ble.s          5059
+  IL_13ba: ldarg.0        
+  IL_13bb: ldc.i4.5       
+  IL_13bc: ldc.i4.3       
+  IL_13bd: call           Lighting::SwapLight
+  IL_13c2: ret            
+  IL_13c3: ldarg.1        
+  IL_13c4: ldc.i4.7       
+  IL_13c5: ble            5476
+  IL_13ca: ldarg.0        
+  IL_13cb: ldarg.1        
+  IL_13cc: ldc.i4.s       16
+  IL_13ce: blt.s          5075
+  IL_13d0: ldc.i4.5       
+  IL_13d1: br.s           5076
+  IL_13d3: ldc.i4.4       
+  IL_13d4: ldc.i4.1       
+  IL_13d5: call           Lighting::SwapLight
+  IL_13da: ret            
+  IL_13db: ldarg.1        
+  IL_13dc: ldc.i4.8       
+  IL_13dd: bge.s          5096
+  IL_13df: ldarg.0        
+  IL_13e0: ldc.i4.3       
+  IL_13e1: ldc.i4.3       
+  IL_13e2: call           Lighting::SwapLight
+  IL_13e7: ret            
+  IL_13e8: ldarg.1        
+  IL_13e9: ldc.i4.s       16
+  IL_13eb: ble            5476
+  IL_13f0: ldarg.0        
+  IL_13f1: ldc.i4.5       
+  IL_13f2: ldc.i4.1       
+  IL_13f3: call           Lighting::SwapLight
+  IL_13f8: ret            
+  IL_13f9: ldarg.1        
+  IL_13fa: ldc.i4.7       
+  IL_13fb: bge.s          5126
+  IL_13fd: ldarg.0        
+  IL_13fe: ldc.i4.3       
+  IL_13ff: ldc.i4.3       
+  IL_1400: call           Lighting::SwapLight
+  IL_1405: ret            
+  IL_1406: ldarg.1        
+  IL_1407: ldc.i4.s       14
+  IL_1409: bge            5476
+  IL_140e: ldarg.0        
+  IL_140f: ldc.i4.4       
+  IL_1410: ldc.i4.3       
+  IL_1411: call           Lighting::SwapLight
+  IL_1416: ret            
+  IL_1417: ldloc.0        
+  IL_1418: ldc.i4.s       11
+  IL_141a: beq            5476
+  IL_141f: ldarg.1        
+  IL_1420: ldc.i4.8       
+  IL_1421: bge.s          5165
+  IL_1423: ldarg.0        
+  IL_1424: ldc.i4.s       25
+  IL_1426: ldc.i4.0       
+  IL_1427: call           Lighting::SwapLight
+  IL_142c: ret            
+  IL_142d: ldarg.1        
+  IL_142e: ldc.i4.s       14
+  IL_1430: bge            5476
+  IL_1435: ldarg.0        
+  IL_1436: ldc.i4.s       23
+  IL_1438: ldc.i4.1       
+  IL_1439: call           Lighting::SwapLight
+  IL_143e: ret            
+  IL_143f: ldarg.1        
+  IL_1440: ldc.i4.s       9
+  IL_1442: bge.s          5198
+  IL_1444: ldarg.0        
+  IL_1445: ldc.i4.s       25
+  IL_1447: ldc.i4.0       
+  IL_1448: call           Lighting::SwapLight
+  IL_144d: ret            
+  IL_144e: ldarg.1        
+  IL_144f: ldc.i4.s       14
+  IL_1451: bge            5476
+  IL_1456: ldarg.0        
+  IL_1457: ldc.i4.s       23
+  IL_1459: ldc.i4.0       
+  IL_145a: call           Lighting::SwapLight
+  IL_145f: ret            
+  IL_1460: ldarg.1        
+  IL_1461: ldc.i4.s       15
+  IL_1463: ble.s          5231
+  IL_1465: ldarg.0        
+  IL_1466: ldc.i4.s       13
+  IL_1468: ldc.i4.0       
+  IL_1469: call           Lighting::SwapLight
+  IL_146e: ret            
+  IL_146f: ldarg.1        
+  IL_1470: ldc.i4.s       11
+  IL_1472: ble.s          5246
+  IL_1474: ldarg.0        
+  IL_1475: ldc.i4.s       22
+  IL_1477: ldc.i4.0       
+  IL_1478: call           Lighting::SwapLight
+  IL_147d: ret            
+  IL_147e: ldarg.1        
+  IL_147f: ldc.i4.7       
+  IL_1480: ble            5476
+  IL_1485: ldarg.0        
+  IL_1486: ldc.i4.s       26
+  IL_1488: ldc.i4.0       
+  IL_1489: call           Lighting::SwapLight
+  IL_148e: ret            
+  IL_148f: ldloc.0        
+  IL_1490: ldc.i4.s       11
+  IL_1492: beq            5476
+  IL_1497: ldarg.1        
+  IL_1498: ldc.i4.7       
+  IL_1499: bge.s          5285
+  IL_149b: ldarg.0        
+  IL_149c: ldc.i4.s       11
+  IL_149e: ldc.i4.0       
+  IL_149f: call           Lighting::SwapLight
+  IL_14a4: ret            
+  IL_14a5: ldarg.1        
+  IL_14a6: ldc.i4.s       12
+  IL_14a8: bge.s          5300
+  IL_14aa: ldarg.0        
+  IL_14ab: ldc.i4.s       27
+  IL_14ad: ldc.i4.0       
+  IL_14ae: call           Lighting::SwapLight
+  IL_14b3: ret            
+  IL_14b4: ldarg.1        
+  IL_14b5: ldc.i4.s       16
+  IL_14b7: bge            5476
+  IL_14bc: ldarg.0        
+  IL_14bd: ldc.i4.s       22
+  IL_14bf: ldc.i4.0       
+  IL_14c0: call           Lighting::SwapLight
+  IL_14c5: ret            
+  IL_14c6: ldarg.1        
+  IL_14c7: ldc.i4.7       
+  IL_14c8: bge.s          5332
+  IL_14ca: ldarg.0        
+  IL_14cb: ldc.i4.s       11
+  IL_14cd: ldc.i4.0       
+  IL_14ce: call           Lighting::SwapLight
+  IL_14d3: ret            
+  IL_14d4: ldarg.1        
+  IL_14d5: ldc.i4.s       12
+  IL_14d7: bge.s          5347
+  IL_14d9: ldarg.0        
+  IL_14da: ldc.i4.s       26
+  IL_14dc: ldc.i4.0       
+  IL_14dd: call           Lighting::SwapLight
+  IL_14e2: ret            
+  IL_14e3: ldarg.1        
+  IL_14e4: ldc.i4.s       15
+  IL_14e6: ble.s          5476
+  IL_14e8: ldarg.0        
+  IL_14e9: ldc.i4.s       13
+  IL_14eb: ldc.i4.0       
+  IL_14ec: call           Lighting::SwapLight
+  IL_14f1: ret            
+  IL_14f2: ldarg.1        
+  IL_14f3: ldc.i4.s       10
+  IL_14f5: ble.s          5448
+  IL_14f7: ldloc.0        
+  IL_14f8: ldc.i4.s       15
+  IL_14fa: bne.un.s       5448
+  IL_14fc: ldsfld         TemperedInteriorsMod::Instance
+  IL_1501: ldarg.0        
+  IL_1502: callvirt       TemperedInteriorsMod::IsVisibleToProprietor
+  IL_1507: brfalse.s      5448
+  IL_1509: ldarg.0        
+  IL_150a: callvirt       UnityEngine.Component::get_transform
+  IL_150f: callvirt       UnityEngine.Transform::get_position
+  IL_1514: call           Utility::FindGround
+  IL_1519: stloc.2        
+  IL_151a: ldarg.0        
+  IL_151b: call           Lighting::FindBottom
+  IL_1520: ldloc.2        
+  IL_1521: call           UnityEngine.Vector3::op_Subtraction
+  IL_1526: stloc.3        
+  IL_1527: ldloca.s       local(0x0003)
+  IL_1529: call           UnityEngine.Vector3::get_magnitude
+  IL_152e: ldc.r4         3.0
+  IL_1533: ble.un.s       5476
+  IL_1535: ldarg.0        
+  IL_1536: ldarg.1        
+  IL_1537: ldc.i4.s       18
+  IL_1539: blt.s          5439
+  IL_153b: ldc.i4.s       9
+  IL_153d: br.s           5441
+  IL_153f: ldc.i4.s       23
+  IL_1541: ldc.i4.1       
+  IL_1542: call           Lighting::SwapLight
+  IL_1547: ret            
+  IL_1548: ldarg.1        
+  IL_1549: ldc.i4.s       14
+  IL_154b: ble.s          5463
+  IL_154d: ldarg.0        
+  IL_154e: ldc.i4.s       13
+  IL_1550: ldc.i4.0       
+  IL_1551: call           Lighting::SwapLight
+  IL_1556: ret            
+  IL_1557: ldarg.1        
+  IL_1558: ldc.i4.6       
+  IL_1559: bge.s          5476
+  IL_155b: ldarg.0        
+  IL_155c: ldc.i4.s       11
+  IL_155e: ldc.i4.1       
+  IL_155f: call           Lighting::SwapLight
+  IL_1564: ret            
+
+---- Lighting::FindBottom rva=3368
+  maxstack=3 locals_sig=token(0x11000015) size=63
+  IL_1574: ldarg.0        
+  IL_1575: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_157a: callvirt       UnityEngine.Renderer::get_bounds
+  IL_157f: stloc.2        
+  IL_1580: ldloca.s       local(0x0002)
+  IL_1582: call           UnityEngine.Bounds::get_extents
+  IL_1587: ldfld          UnityEngine.Vector3::y
+  IL_158c: stloc.0        
+  IL_158d: ldarg.0        
+  IL_158e: callvirt       UnityEngine.Component::get_transform
+  IL_1593: callvirt       UnityEngine.Transform::get_position
+  IL_1598: stloc.1        
+  IL_1599: ldloc.1        
+  IL_159a: ldfld          UnityEngine.Vector3::x
+  IL_159f: ldloc.1        
+  IL_15a0: ldfld          UnityEngine.Vector3::y
+  IL_15a5: ldloc.0        
+  IL_15a6: sub            
+  IL_15a7: ldloc.1        
+  IL_15a8: ldfld          UnityEngine.Vector3::z
+  IL_15ad: newobj         UnityEngine.Vector3::.ctor
+  IL_15b2: ret            
+
+---- Lighting::SwapLight rva=33b4
+  maxstack=3 locals_sig=token(0x11000016) size=96
+  IL_15c0: ldc.i4         210
+  IL_15c5: ldarg.1        
+  IL_15c6: ldarg.0        
+  IL_15c7: callvirt       UnityEngine.Component::get_transform
+  IL_15cc: callvirt       UnityEngine.Transform::get_parent
+  IL_15d1: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateDaggerfallBillboardGameObject
+  IL_15d6: stloc.0        
+  IL_15d7: ldarg.1        
+  IL_15d8: ldc.i4.s       22
+  IL_15da: bne.un.s       5641
+  IL_15dc: ldarg.0        
+  IL_15dd: callvirt       UnityEngine.Component::get_gameObject
+  IL_15e2: call           Utility::GetHeight
+  IL_15e7: ldc.r4         2.799999952316284
+  IL_15ec: bge.un.s       5641
+  IL_15ee: ldloc.0        
+  IL_15ef: callvirt       UnityEngine.GameObject::get_transform
+  IL_15f4: dup            
+  IL_15f5: callvirt       UnityEngine.Transform::get_localScale
+  IL_15fa: ldc.r4         0.75
+  IL_15ff: call           UnityEngine.Vector3::op_Multiply
+  IL_1604: callvirt       UnityEngine.Transform::set_localScale
+  IL_1609: ldarg.1        
+  IL_160a: ldloc.0        
+  IL_160b: call           Lighting::AddLight
+  IL_1610: ldarg.0        
+  IL_1611: ldloc.0        
+  IL_1612: ldarg.2        
+  IL_1613: call           Utility::SwapFlat
+  IL_1618: ldloc.0        
+  IL_1619: ldarg.1        
+  IL_161a: call           Lighting::AddSupport
+  IL_161f: ret            
+
+---- Lighting::AddSupport rva=3420
+  maxstack=5 locals_sig=token(0x11000017) size=250
+  IL_162c: ldarg.1        
+  IL_162d: ldc.i4.s       11
+  IL_162f: beq.s          5692
+  IL_1631: ldarg.1        
+  IL_1632: ldc.i4.s       9
+  IL_1634: beq.s          5692
+  IL_1636: ldarg.1        
+  IL_1637: ldc.i4.s       23
+  IL_1639: beq.s          5692
+  IL_163b: ret            
+  IL_163c: ldarg.0        
+  IL_163d: callvirt       UnityEngine.GameObject::get_transform
+  IL_1642: callvirt       UnityEngine.Transform::get_position
+  IL_1647: call           Utility::FindCeiling
+  IL_164c: stloc.0        
+  IL_164d: ldarg.0        
+  IL_164e: callvirt       UnityEngine.GameObject::get_transform
+  IL_1653: callvirt       UnityEngine.Transform::get_position
+  IL_1658: ldloc.0        
+  IL_1659: call           UnityEngine.Vector3::Distance
+  IL_165e: ldarg.0        
+  IL_165f: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1664: callvirt       UnityEngine.Renderer::get_bounds
+  IL_1669: stloc.s        local(0x0006)
+  IL_166b: ldloca.s       local(0x0006)
+  IL_166d: call           UnityEngine.Bounds::get_extents
+  IL_1672: stloc.1        
+  IL_1673: ldloc.1        
+  IL_1674: ldfld          UnityEngine.Vector3::y
+  IL_1679: sub            
+  IL_167a: stloc.2        
+  IL_167b: ldloc.2        
+  IL_167c: ldc.r4         0.10000000149011612
+  IL_1681: bge.un.s       5764
+  IL_1683: ret            
+  IL_1684: ldstr          "Tempered Interiors Light Support"
+  IL_1689: newobj         UnityEngine.GameObject::.ctor
+  IL_168e: dup            
+  IL_168f: callvirt       UnityEngine.GameObject::get_transform
+  IL_1694: ldarg.0        
+  IL_1695: callvirt       UnityEngine.GameObject::get_transform
+  IL_169a: callvirt       UnityEngine.Transform::set_parent
+  IL_169f: dup            
+  IL_16a0: callvirt       UnityEngine.GameObject::get_transform
+  IL_16a5: call           UnityEngine.Vector3::get_up
+  IL_16aa: ldloc.2        
+  IL_16ab: ldc.r4         2.0
+  IL_16b0: div            
+  IL_16b1: ldloc.1        
+  IL_16b2: ldfld          UnityEngine.Vector3::y
+  IL_16b7: add            
+  IL_16b8: call           UnityEngine.Vector3::op_Multiply
+  IL_16bd: callvirt       UnityEngine.Transform::set_localPosition
+  IL_16c2: ldarg.1        
+  IL_16c3: ldc.i4.s       11
+  IL_16c5: beq.s          5840
+  IL_16c7: ldc.i4.s       16
+  IL_16c9: call           TexturesExtension::Get
+  IL_16ce: br.s           5847
+  IL_16d0: ldc.i4.s       15
+  IL_16d2: call           TexturesExtension::Get
+  IL_16d7: stloc.3        
+  IL_16d8: dup            
+  IL_16d9: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_16de: ldarg.1        
+  IL_16df: ldc.i4.s       11
+  IL_16e1: beq.s          5866
+  IL_16e3: ldc.r4         0.10000000149011612
+  IL_16e8: br.s           5871
+  IL_16ea: ldc.r4         0.5
+  IL_16ef: stloc.s        local(0x0004)
+  IL_16f1: ldloca.s       local(0x0005)
+  IL_16f3: ldloc.s        local(0x0004)
+  IL_16f5: ldloc.2        
+  IL_16f6: call           UnityEngine.Vector2::.ctor
+  IL_16fb: ldloc.3        
+  IL_16fc: ldloc.s        local(0x0005)
+  IL_16fe: ldc.i4.0       
+  IL_16ff: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_1704: pop            
+  IL_1705: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_170a: callvirt       UnityEngine.Renderer::get_sharedMaterial
+  IL_170f: ldc.r4         1.0
+  IL_1714: ldloc.2        
+  IL_1715: ldc.r4         10.0
+  IL_171a: mul            
+  IL_171b: newobj         UnityEngine.Vector2::.ctor
+  IL_1720: callvirt       UnityEngine.Material::set_mainTextureScale
+  IL_1725: ret            
+
+---- Lighting::AddLight rva=3528
+  maxstack=5 locals_sig=token(0x11000018) size=2043
+  IL_1734: ldarg.1        
+  IL_1735: callvirt       UnityEngine.GameObject::get_transform
+  IL_173a: stloc.0        
+  IL_173b: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1740: ldfld          DaggerfallWorkshop.DaggerfallUnity::Option_InteriorLightPrefab
+  IL_1745: ldnull         
+  IL_1746: call           UnityEngine.Object::op_Equality
+  IL_174b: brfalse.s      5966
+  IL_174d: ret            
+  IL_174e: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1753: ldfld          DaggerfallWorkshop.DaggerfallUnity::Option_InteriorLightPrefab
+  IL_1758: callvirt       UnityEngine.Component::get_gameObject
+  IL_175d: ldsfld         System.String::Empty
+  IL_1762: ldloc.0        
+  IL_1763: call           UnityEngine.Vector3::get_zero
+  IL_1768: call           DaggerfallWorkshop.Utility.GameObjectHelper::InstantiatePrefab
+  IL_176d: stloc.1        
+  IL_176e: ldloc.1        
+  IL_176f: callvirt       UnityEngine.GameObject::get_transform
+  IL_1774: call           UnityEngine.Vector3::get_zero
+  IL_1779: callvirt       UnityEngine.Transform::set_localPosition
+  IL_177e: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1783: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MeshReader
+  IL_1788: ldc.i4         210
+  IL_178d: ldarg.0        
+  IL_178e: callvirt       DaggerfallWorkshop.MeshReader::GetScaledBillboardSize
+  IL_1793: ldc.r4         0.02500000037252903
+  IL_1798: call           UnityEngine.Vector2::op_Multiply
+  IL_179d: stloc.2        
+  IL_179e: ldarg.0        
+  IL_179f: switch         [6177, 6986, 6224, 6271, 6986, 6318, 6365, 6986, 6986, 6412, 6986, 6459, 6986, 6506, 6553, 6607, 6986, 6661, 6986, 6986, 6708, 6755, 6809, 6986, 6856, 6900, 6986, 6944, 6986, 6986]
+  IL_181c: br             6986
+  IL_1821: ldloc.1        
+  IL_1822: callvirt       UnityEngine.GameObject::get_transform
+  IL_1827: dup            
+  IL_1828: callvirt       UnityEngine.Transform::get_localPosition
+  IL_182d: ldc.r4         0.0
+  IL_1832: ldc.r4         -0.10000000149011612
+  IL_1837: ldc.r4         0.0
+  IL_183c: newobj         UnityEngine.Vector3::.ctor
+  IL_1841: call           UnityEngine.Vector3::op_Addition
+  IL_1846: callvirt       UnityEngine.Transform::set_localPosition
+  IL_184b: br             6986
+  IL_1850: ldloc.1        
+  IL_1851: callvirt       UnityEngine.GameObject::get_transform
+  IL_1856: dup            
+  IL_1857: callvirt       UnityEngine.Transform::get_localPosition
+  IL_185c: ldc.r4         0.0
+  IL_1861: ldc.r4         0.10000000149011612
+  IL_1866: ldc.r4         0.0
+  IL_186b: newobj         UnityEngine.Vector3::.ctor
+  IL_1870: call           UnityEngine.Vector3::op_Addition
+  IL_1875: callvirt       UnityEngine.Transform::set_localPosition
+  IL_187a: br             6986
+  IL_187f: ldloc.1        
+  IL_1880: callvirt       UnityEngine.GameObject::get_transform
+  IL_1885: dup            
+  IL_1886: callvirt       UnityEngine.Transform::get_localPosition
+  IL_188b: ldc.r4         0.0
+  IL_1890: ldc.r4         0.10000000149011612
+  IL_1895: ldc.r4         0.0
+  IL_189a: newobj         UnityEngine.Vector3::.ctor
+  IL_189f: call           UnityEngine.Vector3::op_Addition
+  IL_18a4: callvirt       UnityEngine.Transform::set_localPosition
+  IL_18a9: br             6986
+  IL_18ae: ldloc.1        
+  IL_18af: callvirt       UnityEngine.GameObject::get_transform
+  IL_18b4: dup            
+  IL_18b5: callvirt       UnityEngine.Transform::get_localPosition
+  IL_18ba: ldc.r4         0.0
+  IL_18bf: ldc.r4         0.15000000596046448
+  IL_18c4: ldc.r4         0.0
+  IL_18c9: newobj         UnityEngine.Vector3::.ctor
+  IL_18ce: call           UnityEngine.Vector3::op_Addition
+  IL_18d3: callvirt       UnityEngine.Transform::set_localPosition
+  IL_18d8: br             6986
+  IL_18dd: ldloc.1        
+  IL_18de: callvirt       UnityEngine.GameObject::get_transform
+  IL_18e3: dup            
+  IL_18e4: callvirt       UnityEngine.Transform::get_localPosition
+  IL_18e9: ldc.r4         0.0
+  IL_18ee: ldc.r4         0.6000000238418579
+  IL_18f3: ldc.r4         0.0
+  IL_18f8: newobj         UnityEngine.Vector3::.ctor
+  IL_18fd: call           UnityEngine.Vector3::op_Addition
+  IL_1902: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1907: br             6986
+  IL_190c: ldloc.1        
+  IL_190d: callvirt       UnityEngine.GameObject::get_transform
+  IL_1912: dup            
+  IL_1913: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1918: ldc.r4         0.0
+  IL_191d: ldc.r4         0.4000000059604645
+  IL_1922: ldc.r4         0.0
+  IL_1927: newobj         UnityEngine.Vector3::.ctor
+  IL_192c: call           UnityEngine.Vector3::op_Addition
+  IL_1931: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1936: br             6986
+  IL_193b: ldloc.1        
+  IL_193c: callvirt       UnityEngine.GameObject::get_transform
+  IL_1941: dup            
+  IL_1942: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1947: ldc.r4         0.0
+  IL_194c: ldc.r4         -0.4000000059604645
+  IL_1951: ldc.r4         0.0
+  IL_1956: newobj         UnityEngine.Vector3::.ctor
+  IL_195b: call           UnityEngine.Vector3::op_Addition
+  IL_1960: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1965: br             6986
+  IL_196a: ldloc.1        
+  IL_196b: callvirt       UnityEngine.GameObject::get_transform
+  IL_1970: dup            
+  IL_1971: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1976: ldc.r4         0.0
+  IL_197b: ldc.r4         -0.3499999940395355
+  IL_1980: ldc.r4         0.0
+  IL_1985: newobj         UnityEngine.Vector3::.ctor
+  IL_198a: call           UnityEngine.Vector3::op_Addition
+  IL_198f: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1994: br             6986
+  IL_1999: ldloc.1        
+  IL_199a: callvirt       UnityEngine.GameObject::get_transform
+  IL_199f: dup            
+  IL_19a0: callvirt       UnityEngine.Transform::get_localPosition
+  IL_19a5: ldc.r4         0.0
+  IL_19aa: ldloc.2        
+  IL_19ab: ldfld          UnityEngine.Vector2::y
+  IL_19b0: ldc.r4         2.0
+  IL_19b5: div            
+  IL_19b6: ldc.r4         0.0
+  IL_19bb: newobj         UnityEngine.Vector3::.ctor
+  IL_19c0: call           UnityEngine.Vector3::op_Addition
+  IL_19c5: callvirt       UnityEngine.Transform::set_localPosition
+  IL_19ca: br             6986
+  IL_19cf: ldloc.1        
+  IL_19d0: callvirt       UnityEngine.GameObject::get_transform
+  IL_19d5: dup            
+  IL_19d6: callvirt       UnityEngine.Transform::get_localPosition
+  IL_19db: ldc.r4         0.0
+  IL_19e0: ldloc.2        
+  IL_19e1: ldfld          UnityEngine.Vector2::y
+  IL_19e6: ldc.r4         2.0
+  IL_19eb: div            
+  IL_19ec: ldc.r4         0.0
+  IL_19f1: newobj         UnityEngine.Vector3::.ctor
+  IL_19f6: call           UnityEngine.Vector3::op_Addition
+  IL_19fb: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1a00: br             6986
+  IL_1a05: ldloc.1        
+  IL_1a06: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a0b: dup            
+  IL_1a0c: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1a11: ldc.r4         0.0
+  IL_1a16: ldc.r4         0.20000000298023224
+  IL_1a1b: ldc.r4         0.0
+  IL_1a20: newobj         UnityEngine.Vector3::.ctor
+  IL_1a25: call           UnityEngine.Vector3::op_Addition
+  IL_1a2a: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1a2f: br             6986
+  IL_1a34: ldloc.1        
+  IL_1a35: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a3a: dup            
+  IL_1a3b: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1a40: ldc.r4         0.0
+  IL_1a45: ldc.r4         0.6000000238418579
+  IL_1a4a: ldc.r4         0.0
+  IL_1a4f: newobj         UnityEngine.Vector3::.ctor
+  IL_1a54: call           UnityEngine.Vector3::op_Addition
+  IL_1a59: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1a5e: br             6986
+  IL_1a63: ldloc.1        
+  IL_1a64: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a69: dup            
+  IL_1a6a: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1a6f: ldc.r4         0.0
+  IL_1a74: ldloc.2        
+  IL_1a75: ldfld          UnityEngine.Vector2::y
+  IL_1a7a: ldc.r4         2.4000000953674316
+  IL_1a7f: div            
+  IL_1a80: ldc.r4         0.0
+  IL_1a85: newobj         UnityEngine.Vector3::.ctor
+  IL_1a8a: call           UnityEngine.Vector3::op_Addition
+  IL_1a8f: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1a94: br             6986
+  IL_1a99: ldloc.1        
+  IL_1a9a: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a9f: dup            
+  IL_1aa0: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1aa5: ldc.r4         0.0
+  IL_1aaa: ldc.r4         -0.5
+  IL_1aaf: ldc.r4         0.0
+  IL_1ab4: newobj         UnityEngine.Vector3::.ctor
+  IL_1ab9: call           UnityEngine.Vector3::op_Addition
+  IL_1abe: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1ac3: br             6986
+  IL_1ac8: ldloc.1        
+  IL_1ac9: callvirt       UnityEngine.GameObject::get_transform
+  IL_1ace: dup            
+  IL_1acf: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1ad4: ldc.r4         0.0
+  IL_1ad9: ldc.r4         -1.850000023841858
+  IL_1ade: ldc.r4         0.0
+  IL_1ae3: newobj         UnityEngine.Vector3::.ctor
+  IL_1ae8: call           UnityEngine.Vector3::op_Addition
+  IL_1aed: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1af2: br.s           6986
+  IL_1af4: ldloc.1        
+  IL_1af5: callvirt       UnityEngine.GameObject::get_transform
+  IL_1afa: dup            
+  IL_1afb: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1b00: ldc.r4         0.0
+  IL_1b05: ldc.r4         -1.0
+  IL_1b0a: ldc.r4         0.0
+  IL_1b0f: newobj         UnityEngine.Vector3::.ctor
+  IL_1b14: call           UnityEngine.Vector3::op_Addition
+  IL_1b19: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1b1e: br.s           6986
+  IL_1b20: ldloc.1        
+  IL_1b21: callvirt       UnityEngine.GameObject::get_transform
+  IL_1b26: dup            
+  IL_1b27: callvirt       UnityEngine.Transform::get_localPosition
+  IL_1b2c: ldc.r4         0.0
+  IL_1b31: ldc.r4         -0.019999999552965164
+  IL_1b36: ldc.r4         0.0
+  IL_1b3b: newobj         UnityEngine.Vector3::.ctor
+  IL_1b40: call           UnityEngine.Vector3::op_Addition
+  IL_1b45: callvirt       UnityEngine.Transform::set_localPosition
+  IL_1b4a: ldloc.1        
+  IL_1b4b: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1b50: stloc.3        
+  IL_1b51: ldarg.0        
+  IL_1b52: switch         [7120, 7169, 7218, 7263, 7282, 7301, 7339, 7388, 7400, 7427, 7465, 7477, 7500, 7512, 7982, 7982, 7982, 7568, 7982, 7982, 7606, 7655, 7711, 7749, 7787, 7836, 7885, 7934, 7982, 7982]
+  IL_1bcf: ret            
+  IL_1bd0: ldloc.3        
+  IL_1bd1: ldc.r4         20.0
+  IL_1bd6: callvirt       UnityEngine.Light::set_range
+  IL_1bdb: ldloc.3        
+  IL_1bdc: ldc.r4         1.100000023841858
+  IL_1be1: callvirt       UnityEngine.Light::set_intensity
+  IL_1be6: ldloc.3        
+  IL_1be7: ldc.r4         0.949999988079071
+  IL_1bec: ldc.r4         0.9100000262260437
+  IL_1bf1: ldc.r4         0.6299999952316284
+  IL_1bf6: newobj         UnityEngine.Color::.ctor
+  IL_1bfb: callvirt       UnityEngine.Light::set_color
+  IL_1c00: ret            
+  IL_1c01: ldloc.3        
+  IL_1c02: ldc.r4         20.0
+  IL_1c07: callvirt       UnityEngine.Light::set_range
+  IL_1c0c: ldloc.3        
+  IL_1c0d: ldc.r4         1.0
+  IL_1c12: callvirt       UnityEngine.Light::set_intensity
+  IL_1c17: ldloc.3        
+  IL_1c18: ldc.r4         1.0
+  IL_1c1d: ldc.r4         0.9100000262260437
+  IL_1c22: ldc.r4         0.6299999952316284
+  IL_1c27: newobj         UnityEngine.Color::.ctor
+  IL_1c2c: callvirt       UnityEngine.Light::set_color
+  IL_1c31: ret            
+  IL_1c32: ldloc.3        
+  IL_1c33: dup            
+  IL_1c34: callvirt       UnityEngine.Light::get_range
+  IL_1c39: ldc.r4         3.0
+  IL_1c3e: div            
+  IL_1c3f: callvirt       UnityEngine.Light::set_range
+  IL_1c44: ldloc.3        
+  IL_1c45: ldc.r4         1.0
+  IL_1c4a: ldc.r4         0.9900000095367432
+  IL_1c4f: ldc.r4         0.8199999928474426
+  IL_1c54: newobj         UnityEngine.Color::.ctor
+  IL_1c59: callvirt       UnityEngine.Light::set_color
+  IL_1c5e: ret            
+  IL_1c5f: ldloc.3        
+  IL_1c60: dup            
+  IL_1c61: callvirt       UnityEngine.Light::get_range
+  IL_1c66: ldc.r4         3.0
+  IL_1c6b: div            
+  IL_1c6c: callvirt       UnityEngine.Light::set_range
+  IL_1c71: ret            
+  IL_1c72: ldloc.3        
+  IL_1c73: dup            
+  IL_1c74: callvirt       UnityEngine.Light::get_range
+  IL_1c79: ldc.r4         3.0
+  IL_1c7e: div            
+  IL_1c7f: callvirt       UnityEngine.Light::set_range
+  IL_1c84: ret            
+  IL_1c85: ldloc.3        
+  IL_1c86: ldc.r4         7.5
+  IL_1c8b: callvirt       UnityEngine.Light::set_range
+  IL_1c90: ldloc.3        
+  IL_1c91: ldc.r4         1.0
+  IL_1c96: ldc.r4         0.8899999856948853
+  IL_1c9b: ldc.r4         0.6100000143051147
+  IL_1ca0: newobj         UnityEngine.Color::.ctor
+  IL_1ca5: callvirt       UnityEngine.Light::set_color
+  IL_1caa: ret            
+  IL_1cab: ldloc.3        
+  IL_1cac: ldc.r4         15.0
+  IL_1cb1: callvirt       UnityEngine.Light::set_range
+  IL_1cb6: ldloc.3        
+  IL_1cb7: ldc.r4         0.75
+  IL_1cbc: callvirt       UnityEngine.Light::set_intensity
+  IL_1cc1: ldloc.3        
+  IL_1cc2: ldc.r4         1.0
+  IL_1cc7: ldc.r4         0.9300000071525574
+  IL_1ccc: ldc.r4         0.6200000047683716
+  IL_1cd1: newobj         UnityEngine.Color::.ctor
+  IL_1cd6: callvirt       UnityEngine.Light::set_color
+  IL_1cdb: ret            
+  IL_1cdc: ldloc.3        
+  IL_1cdd: ldc.r4         0.0
+  IL_1ce2: callvirt       UnityEngine.Light::set_range
+  IL_1ce7: ret            
+  IL_1ce8: ldloc.3        
+  IL_1ce9: ldc.r4         0.6800000071525574
+  IL_1cee: ldc.r4         1.0
+  IL_1cf3: ldc.r4         0.9399999976158142
+  IL_1cf8: newobj         UnityEngine.Color::.ctor
+  IL_1cfd: callvirt       UnityEngine.Light::set_color
+  IL_1d02: ret            
+  IL_1d03: ldloc.3        
+  IL_1d04: ldc.r4         15.0
+  IL_1d09: callvirt       UnityEngine.Light::set_range
+  IL_1d0e: ldloc.3        
+  IL_1d0f: ldc.r4         1.0
+  IL_1d14: ldc.r4         0.9200000166893005
+  IL_1d19: ldc.r4         0.6000000238418579
+  IL_1d1e: newobj         UnityEngine.Color::.ctor
+  IL_1d23: callvirt       UnityEngine.Light::set_color
+  IL_1d28: ret            
+  IL_1d29: ldloc.3        
+  IL_1d2a: ldc.r4         0.0
+  IL_1d2f: callvirt       UnityEngine.Light::set_range
+  IL_1d34: ret            
+  IL_1d35: ldloc.3        
+  IL_1d36: ldc.r4         5.0
+  IL_1d3b: callvirt       UnityEngine.Light::set_range
+  IL_1d40: ldloc.3        
+  IL_1d41: ldc.r4         0.800000011920929
+  IL_1d46: callvirt       UnityEngine.Light::set_intensity
+  IL_1d4b: ret            
+  IL_1d4c: ldloc.3        
+  IL_1d4d: ldc.r4         0.0
+  IL_1d52: callvirt       UnityEngine.Light::set_range
+  IL_1d57: ret            
+  IL_1d58: ldloc.3        
+  IL_1d59: dup            
+  IL_1d5a: callvirt       UnityEngine.Light::get_range
+  IL_1d5f: ldc.r4         1.2000000476837158
+  IL_1d64: mul            
+  IL_1d65: callvirt       UnityEngine.Light::set_range
+  IL_1d6a: ldloc.3        
+  IL_1d6b: ldc.r4         1.100000023841858
+  IL_1d70: callvirt       UnityEngine.Light::set_intensity
+  IL_1d75: ldloc.3        
+  IL_1d76: ldc.r4         0.9300000071525574
+  IL_1d7b: ldc.r4         0.8399999737739563
+  IL_1d80: ldc.r4         0.49000000953674316
+  IL_1d85: newobj         UnityEngine.Color::.ctor
+  IL_1d8a: callvirt       UnityEngine.Light::set_color
+  IL_1d8f: ret            
+  IL_1d90: ldloc.3        
+  IL_1d91: ldc.r4         0.800000011920929
+  IL_1d96: callvirt       UnityEngine.Light::set_intensity
+  IL_1d9b: ldloc.3        
+  IL_1d9c: ldc.r4         1.0
+  IL_1da1: ldc.r4         0.9700000286102295
+  IL_1da6: ldc.r4         0.8700000047683716
+  IL_1dab: newobj         UnityEngine.Color::.ctor
+  IL_1db0: callvirt       UnityEngine.Light::set_color
+  IL_1db5: ret            
+  IL_1db6: ldloc.3        
+  IL_1db7: ldc.r4         12.0
+  IL_1dbc: callvirt       UnityEngine.Light::set_range
+  IL_1dc1: ldloc.3        
+  IL_1dc2: ldc.r4         0.75
+  IL_1dc7: callvirt       UnityEngine.Light::set_intensity
+  IL_1dcc: ldloc.3        
+  IL_1dcd: ldc.r4         1.0
+  IL_1dd2: ldc.r4         0.9200000166893005
+  IL_1dd7: ldc.r4         0.7200000286102295
+  IL_1ddc: newobj         UnityEngine.Color::.ctor
+  IL_1de1: callvirt       UnityEngine.Light::set_color
+  IL_1de6: ret            
+  IL_1de7: ldloc.3        
+  IL_1de8: dup            
+  IL_1de9: callvirt       UnityEngine.Light::get_range
+  IL_1dee: ldc.r4         3.0
+  IL_1df3: div            
+  IL_1df4: callvirt       UnityEngine.Light::set_range
+  IL_1df9: ldloc.3        
+  IL_1dfa: ldc.r4         0.5
+  IL_1dff: callvirt       UnityEngine.Light::set_intensity
+  IL_1e04: ldloc.3        
+  IL_1e05: ldc.r4         1.0
+  IL_1e0a: ldc.r4         0.949999988079071
+  IL_1e0f: ldc.r4         0.6700000166893005
+  IL_1e14: newobj         UnityEngine.Color::.ctor
+  IL_1e19: callvirt       UnityEngine.Light::set_color
+  IL_1e1e: ret            
+  IL_1e1f: ldloc.3        
+  IL_1e20: ldc.r4         1.399999976158142
+  IL_1e25: callvirt       UnityEngine.Light::set_intensity
+  IL_1e2a: ldloc.3        
+  IL_1e2b: ldc.r4         1.0
+  IL_1e30: ldc.r4         0.949999988079071
+  IL_1e35: ldc.r4         0.7799999713897705
+  IL_1e3a: newobj         UnityEngine.Color::.ctor
+  IL_1e3f: callvirt       UnityEngine.Light::set_color
+  IL_1e44: ret            
+  IL_1e45: ldloc.3        
+  IL_1e46: ldc.r4         15.0
+  IL_1e4b: callvirt       UnityEngine.Light::set_range
+  IL_1e50: ldloc.3        
+  IL_1e51: ldc.r4         1.0
+  IL_1e56: ldc.r4         0.9200000166893005
+  IL_1e5b: ldc.r4         0.6000000238418579
+  IL_1e60: newobj         UnityEngine.Color::.ctor
+  IL_1e65: callvirt       UnityEngine.Light::set_color
+  IL_1e6a: ret            
+  IL_1e6b: ldloc.3        
+  IL_1e6c: ldc.r4         10.0
+  IL_1e71: callvirt       UnityEngine.Light::set_range
+  IL_1e76: ldloc.3        
+  IL_1e77: ldc.r4         1.2000000476837158
+  IL_1e7c: callvirt       UnityEngine.Light::set_intensity
+  IL_1e81: ldloc.3        
+  IL_1e82: ldc.r4         1.0
+  IL_1e87: ldc.r4         0.9800000190734863
+  IL_1e8c: ldc.r4         0.6399999856948853
+  IL_1e91: newobj         UnityEngine.Color::.ctor
+  IL_1e96: callvirt       UnityEngine.Light::set_color
+  IL_1e9b: ret            
+  IL_1e9c: ldloc.3        
+  IL_1e9d: ldc.r4         10.0
+  IL_1ea2: callvirt       UnityEngine.Light::set_range
+  IL_1ea7: ldloc.3        
+  IL_1ea8: ldc.r4         1.2000000476837158
+  IL_1ead: callvirt       UnityEngine.Light::set_intensity
+  IL_1eb2: ldloc.3        
+  IL_1eb3: ldc.r4         1.0
+  IL_1eb8: ldc.r4         0.9800000190734863
+  IL_1ebd: ldc.r4         0.6399999856948853
+  IL_1ec2: newobj         UnityEngine.Color::.ctor
+  IL_1ec7: callvirt       UnityEngine.Light::set_color
+  IL_1ecc: ret            
+  IL_1ecd: ldloc.3        
+  IL_1ece: ldc.r4         10.0
+  IL_1ed3: callvirt       UnityEngine.Light::set_range
+  IL_1ed8: ldloc.3        
+  IL_1ed9: ldc.r4         1.2000000476837158
+  IL_1ede: callvirt       UnityEngine.Light::set_intensity
+  IL_1ee3: ldloc.3        
+  IL_1ee4: ldc.r4         1.0
+  IL_1ee9: ldc.r4         0.9800000190734863
+  IL_1eee: ldc.r4         0.6399999856948853
+  IL_1ef3: newobj         UnityEngine.Color::.ctor
+  IL_1ef8: callvirt       UnityEngine.Light::set_color
+  IL_1efd: ret            
+  IL_1efe: ldloc.3        
+  IL_1eff: ldc.r4         10.0
+  IL_1f04: callvirt       UnityEngine.Light::set_range
+  IL_1f09: ldloc.3        
+  IL_1f0a: ldc.r4         1.2000000476837158
+  IL_1f0f: callvirt       UnityEngine.Light::set_intensity
+  IL_1f14: ldloc.3        
+  IL_1f15: ldc.r4         1.0
+  IL_1f1a: ldc.r4         0.9800000190734863
+  IL_1f1f: ldc.r4         0.6399999856948853
+  IL_1f24: newobj         UnityEngine.Color::.ctor
+  IL_1f29: callvirt       UnityEngine.Light::set_color
+  IL_1f2e: ret            
+==== TYPE TemperedInteriors.Alignment (fields: ['value__', 'Top', 'Bottom', 'Middle', 'Ground'])
+==== TYPE TemperedInteriors.Utility (fields: ['rgxTextureName', 'dfUnity', 'textureDict', 'random'])
+
+---- Utility::Init rva=3d2f
+  maxstack=8 locals_sig=None size=12
+  IL_1f30: ldarg.0        
+  IL_1f31: newobj         System.Random::.ctor
+  IL_1f36: stsfld         Utility::random
+  IL_1f3b: ret            
+
+---- Utility::Random rva=3d3c
+  maxstack=2 locals_sig=token(0x11000019) size=34
+  IL_1f48: ldarg.1        
+  IL_1f49: ldarg.0        
+  IL_1f4a: sub            
+  IL_1f4b: stloc.0        
+  IL_1f4c: ldloc.0        
+  IL_1f4d: ldc.r4         0.0
+  IL_1f52: bgt.un.s       8022
+  IL_1f54: ldarg.0        
+  IL_1f55: ret            
+  IL_1f56: ldsfld         Utility::random
+  IL_1f5b: callvirt       System.Random::NextDouble
+  IL_1f60: conv.r4        
+  IL_1f61: stloc.1        
+  IL_1f62: ldloc.0        
+  IL_1f63: ldloc.1        
+  IL_1f64: mul            
+  IL_1f65: stloc.2        
+  IL_1f66: ldarg.0        
+  IL_1f67: ldloc.2        
+  IL_1f68: add            
+  IL_1f69: ret            
+
+---- Utility::Random rva=3d6a
+  maxstack=8 locals_sig=None size=13
+  IL_1f6b: ldsfld         Utility::random
+  IL_1f70: ldarg.0        
+  IL_1f71: ldarg.1        
+  IL_1f72: callvirt       System.Random::Next
+  IL_1f77: ret            
+
+---- Utility::GenerateHashValue rva=3d78
+  maxstack=8 locals_sig=None size=54
+  IL_1f79: ldarg.0        
+  IL_1f7a: callvirt       UnityEngine.Object::get_name
+  IL_1f7f: callvirt       System.Object::GetHashCode
+  IL_1f84: ldarg.1        
+  IL_1f85: ldfld          UnityEngine.Vector3::x
+  IL_1f8a: ldc.r4         10.0
+  IL_1f8f: mul            
+  IL_1f90: conv.u4        
+  IL_1f91: add            
+  IL_1f92: ldarg.1        
+  IL_1f93: ldfld          UnityEngine.Vector3::y
+  IL_1f98: ldc.r4         10.0
+  IL_1f9d: mul            
+  IL_1f9e: conv.u4        
+  IL_1f9f: add            
+  IL_1fa0: ldarg.1        
+  IL_1fa1: ldfld          UnityEngine.Vector3::z
+  IL_1fa6: ldc.r4         10.0
+  IL_1fab: mul            
+  IL_1fac: conv.u4        
+  IL_1fad: add            
+  IL_1fae: ret            
+
+---- Utility::ExtractMainTextureValue rva=3db0
+  maxstack=3 locals_sig=token(0x1100001A) size=94
+  IL_1fbc: ldsfld         Utility::rgxTextureName
+  IL_1fc1: ldarg.0        
+  IL_1fc2: callvirt       UnityEngine.Renderer::get_material
+  IL_1fc7: callvirt       System.Object::ToString
+  IL_1fcc: callvirt       System.Text.RegularExpressions.Regex::Match
+  IL_1fd1: stloc.0        
+  IL_1fd2: ldloc.0        
+  IL_1fd3: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_1fd8: callvirt       System.Text.RegularExpressions.GroupCollection::get_Count
+  IL_1fdd: ldc.i4.3       
+  IL_1fde: beq.s          8168
+  IL_1fe0: ldc.i4.0       
+  IL_1fe1: ldc.i4.0       
+  IL_1fe2: newobj         ::.ctor
+  IL_1fe7: ret            
+  IL_1fe8: ldloc.0        
+  IL_1fe9: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_1fee: ldc.i4.1       
+  IL_1fef: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_1ff4: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_1ff9: call           System.Int32::Parse
+  IL_1ffe: ldloc.0        
+  IL_1fff: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_2004: ldc.i4.2       
+  IL_2005: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_200a: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_200f: call           System.Int32::Parse
+  IL_2014: newobj         ::.ctor
+  IL_2019: ret            
+
+---- Utility::GetHeight rva=3e1a
+  maxstack=8 locals_sig=None size=17
+  IL_201b: ldarg.0        
+  IL_201c: callvirt       UnityEngine.GameObject::get_transform
+  IL_2021: callvirt       UnityEngine.Transform::get_position
+  IL_2026: call           Utility::GetHeight
+  IL_202b: ret            
+
+---- Utility::GetHeight rva=3e2c
+  maxstack=3 locals_sig=token(0x1100001B) size=35
+  IL_2038: ldarg.0        
+  IL_2039: call           UnityEngine.Vector3::get_down
+  IL_203e: ldloca.s       local(0x0000)
+  IL_2040: call           UnityEngine.Physics::Raycast
+  IL_2045: brfalse.s      8277
+  IL_2047: ldarg.0        
+  IL_2048: ldloca.s       local(0x0000)
+  IL_204a: call           UnityEngine.RaycastHit::get_point
+  IL_204f: call           UnityEngine.Vector3::Distance
+  IL_2054: ret            
+  IL_2055: ldc.r4         999.0
+  IL_205a: ret            
+
+---- Utility::FindGround rva=3e5c
+  maxstack=3 locals_sig=token(0x1100001B) size=25
+  IL_2068: ldarg.0        
+  IL_2069: call           UnityEngine.Vector3::get_down
+  IL_206e: ldloca.s       local(0x0000)
+  IL_2070: call           UnityEngine.Physics::Raycast
+  IL_2075: brfalse.s      8319
+  IL_2077: ldloca.s       local(0x0000)
+  IL_2079: call           UnityEngine.RaycastHit::get_point
+  IL_207e: ret            
+  IL_207f: ldarg.0        
+  IL_2080: ret            
+
+---- Utility::FindCeiling rva=3e84
+  maxstack=3 locals_sig=token(0x1100001B) size=25
+  IL_2090: ldarg.0        
+  IL_2091: call           UnityEngine.Vector3::get_up
+  IL_2096: ldloca.s       local(0x0000)
+  IL_2098: call           UnityEngine.Physics::Raycast
+  IL_209d: brfalse.s      8359
+  IL_209f: ldloca.s       local(0x0000)
+  IL_20a1: call           UnityEngine.RaycastHit::get_point
+  IL_20a6: ret            
+  IL_20a7: ldarg.0        
+  IL_20a8: ret            
+
+---- Utility::SwapFlat rva=3eac
+  maxstack=3 locals_sig=token(0x1100001C) size=64
+  IL_20b8: ldarg.1        
+  IL_20b9: dup            
+  IL_20ba: ldfld          ::Item1
+  IL_20bf: stloc.0        
+  IL_20c0: ldfld          ::Item2
+  IL_20c5: stloc.1        
+  IL_20c6: ldloc.0        
+  IL_20c7: ldloc.1        
+  IL_20c8: ldarg.0        
+  IL_20c9: callvirt       UnityEngine.Component::get_transform
+  IL_20ce: callvirt       UnityEngine.Transform::get_parent
+  IL_20d3: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateDaggerfallBillboardGameObject
+  IL_20d8: stloc.2        
+  IL_20d9: ldloc.2        
+  IL_20da: ldarg.0        
+  IL_20db: callvirt       UnityEngine.Object::get_name
+  IL_20e0: ldstr          " (Tempered Interiors Replacement)"
+  IL_20e5: call           System.String::Concat
+  IL_20ea: callvirt       UnityEngine.Object::set_name
+  IL_20ef: ldarg.0        
+  IL_20f0: ldloc.2        
+  IL_20f1: ldarg.2        
+  IL_20f2: call           Utility::SwapFlat
+  IL_20f7: ret            
+
+---- Utility::SwapFlat rva=3ef8
+  maxstack=4 locals_sig=token(0x1100001D) size=244
+  IL_2104: ldarg.1        
+  IL_2105: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_210a: stloc.0        
+  IL_210b: ldarg.0        
+  IL_210c: callvirt       UnityEngine.Component::get_transform
+  IL_2111: callvirt       UnityEngine.Transform::get_position
+  IL_2116: stloc.1        
+  IL_2117: ldarg.0        
+  IL_2118: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_211d: ldfld          DaggerfallWorkshop.BillboardSummary::Size
+  IL_2122: ldfld          UnityEngine.Vector2::y
+  IL_2127: ldloc.0        
+  IL_2128: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_212d: ldfld          DaggerfallWorkshop.BillboardSummary::Size
+  IL_2132: ldfld          UnityEngine.Vector2::y
+  IL_2137: ldloc.0        
+  IL_2138: callvirt       UnityEngine.Component::get_transform
+  IL_213d: callvirt       UnityEngine.Transform::get_localScale
+  IL_2142: ldfld          UnityEngine.Vector3::y
+  IL_2147: mul            
+  IL_2148: stloc.2        
+  IL_2149: ldloc.2        
+  IL_214a: sub            
+  IL_214b: ldc.r4         2.0
+  IL_2150: div            
+  IL_2151: stloc.3        
+  IL_2152: ldarg.2        
+  IL_2153: ldc.i4.1       
+  IL_2154: bne.un.s       8572
+  IL_2156: ldloc.0        
+  IL_2157: callvirt       UnityEngine.Component::get_transform
+  IL_215c: ldloc.1        
+  IL_215d: ldfld          UnityEngine.Vector3::x
+  IL_2162: ldloc.1        
+  IL_2163: ldfld          UnityEngine.Vector3::y
+  IL_2168: ldloc.3        
+  IL_2169: sub            
+  IL_216a: ldloc.1        
+  IL_216b: ldfld          UnityEngine.Vector3::z
+  IL_2170: newobj         UnityEngine.Vector3::.ctor
+  IL_2175: callvirt       UnityEngine.Transform::set_position
+  IL_217a: br.s           8684
+  IL_217c: ldarg.2        
+  IL_217d: brtrue.s       8613
+  IL_217f: ldloc.0        
+  IL_2180: callvirt       UnityEngine.Component::get_transform
+  IL_2185: ldloc.1        
+  IL_2186: ldfld          UnityEngine.Vector3::x
+  IL_218b: ldloc.1        
+  IL_218c: ldfld          UnityEngine.Vector3::y
+  IL_2191: ldloc.3        
+  IL_2192: add            
+  IL_2193: ldloc.1        
+  IL_2194: ldfld          UnityEngine.Vector3::z
+  IL_2199: newobj         UnityEngine.Vector3::.ctor
+  IL_219e: callvirt       UnityEngine.Transform::set_position
+  IL_21a3: br.s           8684
+  IL_21a5: ldarg.2        
+  IL_21a6: ldc.i4.3       
+  IL_21a7: bne.un.s       8672
+  IL_21a9: ldloc.0        
+  IL_21aa: callvirt       UnityEngine.Component::get_transform
+  IL_21af: ldarg.0        
+  IL_21b0: callvirt       UnityEngine.Component::get_transform
+  IL_21b5: callvirt       UnityEngine.Transform::get_position
+  IL_21ba: call           Utility::FindGround
+  IL_21bf: call           UnityEngine.Vector3::get_up
+  IL_21c4: ldloc.2        
+  IL_21c5: call           UnityEngine.Vector3::op_Multiply
+  IL_21ca: ldc.r4         2.0
+  IL_21cf: call           UnityEngine.Vector3::op_Division
+  IL_21d4: call           UnityEngine.Vector3::op_Addition
+  IL_21d9: callvirt       UnityEngine.Transform::set_position
+  IL_21de: br.s           8684
+  IL_21e0: ldloc.0        
+  IL_21e1: callvirt       UnityEngine.Component::get_transform
+  IL_21e6: ldloc.1        
+  IL_21e7: callvirt       UnityEngine.Transform::set_position
+  IL_21ec: ldarg.0        
+  IL_21ed: callvirt       UnityEngine.Component::get_gameObject
+  IL_21f2: call           UnityEngine.Object::Destroy
+  IL_21f7: ret            
+
+---- Utility::GetStashedTexture rva=3ff8
+  maxstack=3 locals_sig=token(0x1100001E) size=92
+  IL_2204: ldsfld         Utility::textureDict
+  IL_2209: ldarg.0        
+  IL_220a: box            typedef:TemperedInteriors.Textures
+  IL_220f: callvirt       ::ContainsKey
+  IL_2214: brfalse.s      8743
+  IL_2216: ldsfld         Utility::textureDict
+  IL_221b: ldarg.0        
+  IL_221c: box            typedef:TemperedInteriors.Textures
+  IL_2221: callvirt       ::get_Item
+  IL_2226: ret            
+  IL_2227: ldarg.0        
+  IL_2228: call           TexturesExtension::Get
+  IL_222d: stloc.0        
+  IL_222e: ldloc.0        
+  IL_222f: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2234: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_2239: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_223e: callvirt       UnityEngine.Texture::set_filterMode
+  IL_2243: ldarg.1        
+  IL_2244: brfalse.s      8781
+  IL_2246: ldloc.0        
+  IL_2247: call           Utility::ScaleTextureDown
+  IL_224c: stloc.0        
+  IL_224d: ldsfld         Utility::textureDict
+  IL_2252: ldarg.0        
+  IL_2253: box            typedef:TemperedInteriors.Textures
+  IL_2258: ldloc.0        
+  IL_2259: callvirt       ::Add
+  IL_225e: ldloc.0        
+  IL_225f: ret            
+
+---- Utility::GetStashedTexture rva=4060
+  maxstack=5 locals_sig=token(0x1100001F) size=124
+  IL_226c: ldsfld         Utility::textureDict
+  IL_2271: ldarg.0        
+  IL_2272: box            typespec:1b000004
+  IL_2277: callvirt       ::ContainsKey
+  IL_227c: brfalse.s      8847
+  IL_227e: ldsfld         Utility::textureDict
+  IL_2283: ldarg.0        
+  IL_2284: box            typespec:1b000004
+  IL_2289: callvirt       ::get_Item
+  IL_228e: ret            
+  IL_228f: ldarg.0        
+  IL_2290: dup            
+  IL_2291: ldfld          ::Item1
+  IL_2296: stloc.0        
+  IL_2297: ldfld          ::Item2
+  IL_229c: stloc.1        
+  IL_229d: ldsfld         Utility::dfUnity
+  IL_22a2: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_22a7: callvirt       DaggerfallWorkshop.MaterialReader::get_TextureReader
+  IL_22ac: ldloc.0        
+  IL_22ad: ldloc.1        
+  IL_22ae: ldc.i4.0       
+  IL_22af: ldc.i4.0       
+  IL_22b0: callvirt       DaggerfallWorkshop.Utility.TextureReader::GetTexture2D
+  IL_22b5: stloc.2        
+  IL_22b6: ldloc.2        
+  IL_22b7: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_22bc: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_22c1: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_22c6: callvirt       UnityEngine.Texture::set_filterMode
+  IL_22cb: ldarg.1        
+  IL_22cc: brfalse.s      8917
+  IL_22ce: ldloc.2        
+  IL_22cf: call           Utility::ScaleTextureDown
+  IL_22d4: stloc.2        
+  IL_22d5: ldsfld         Utility::textureDict
+  IL_22da: ldarg.0        
+  IL_22db: box            typespec:1b000004
+  IL_22e0: ldloc.2        
+  IL_22e1: callvirt       ::Add
+  IL_22e6: ldloc.2        
+  IL_22e7: ret            
+
+---- Utility::UseGhostShader rva=40e8
+  maxstack=4 locals_sig=token(0x11000020) size=102
+  IL_22f4: ldarg.0        
+  IL_22f5: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_22fa: stloc.0        
+  IL_22fb: ldloc.0        
+  IL_22fc: ldnull         
+  IL_22fd: call           UnityEngine.Object::op_Equality
+  IL_2302: brfalse.s      8965
+  IL_2304: ret            
+  IL_2305: ldstr          "Daggerfall/GhostShader"
+  IL_230a: call           UnityEngine.Shader::Find
+  IL_230f: stloc.1        
+  IL_2310: ldloc.0        
+  IL_2311: callvirt       UnityEngine.Renderer::get_materials
+  IL_2316: ldlen          
+  IL_2317: conv.i4        
+  IL_2318: newarr         typeref:UnityEngine.Material
+  IL_231d: stloc.2        
+  IL_231e: ldc.i4.0       
+  IL_231f: stloc.3        
+  IL_2320: br.s           9036
+  IL_2322: ldloc.2        
+  IL_2323: ldloc.3        
+  IL_2324: ldloc.0        
+  IL_2325: callvirt       UnityEngine.Renderer::get_materials
+  IL_232a: ldloc.3        
+  IL_232b: ldelem.ref     
+  IL_232c: stelem.ref     
+  IL_232d: ldloc.2        
+  IL_232e: ldloc.3        
+  IL_232f: ldelem.ref     
+  IL_2330: ldloc.1        
+  IL_2331: callvirt       UnityEngine.Material::set_shader
+  IL_2336: ldloc.2        
+  IL_2337: ldloc.3        
+  IL_2338: ldelem.ref     
+  IL_2339: ldstr          "_Cutoff"
+  IL_233e: ldc.r4         0.10000000149011612
+  IL_2343: callvirt       UnityEngine.Material::SetFloat
+  IL_2348: ldloc.3        
+  IL_2349: ldc.i4.1       
+  IL_234a: add            
+  IL_234b: stloc.3        
+  IL_234c: ldloc.3        
+  IL_234d: ldloc.2        
+  IL_234e: ldlen          
+  IL_234f: conv.i4        
+  IL_2350: blt.s          8994
+  IL_2352: ldloc.0        
+  IL_2353: ldloc.2        
+  IL_2354: callvirt       UnityEngine.Renderer::set_materials
+  IL_2359: ret            
+
+---- Utility::SwapModelTexture rva=415c
+  maxstack=3 locals_sig=token(0x1100001E) size=25
+  IL_2368: ldarg.2        
+  IL_2369: ldarg.3        
+  IL_236a: call           Utility::GetStashedTexture
+  IL_236f: stloc.0        
+  IL_2370: ldloc.0        
+  IL_2371: call           UnityEngine.Object::op_Implicit
+  IL_2376: brfalse.s      9088
+  IL_2378: ldarg.0        
+  IL_2379: ldarg.1        
+  IL_237a: ldloc.0        
+  IL_237b: call           Utility::SwapModelTexture
+  IL_2380: ret            
+
+---- Utility::SwapModelTexture rva=4184
+  maxstack=3 locals_sig=token(0x1100001E) size=25
+  IL_2390: ldarg.2        
+  IL_2391: ldarg.3        
+  IL_2392: call           Utility::GetStashedTexture
+  IL_2397: stloc.0        
+  IL_2398: ldloc.0        
+  IL_2399: call           UnityEngine.Object::op_Implicit
+  IL_239e: brfalse.s      9128
+  IL_23a0: ldarg.0        
+  IL_23a1: ldarg.1        
+  IL_23a2: ldloc.0        
+  IL_23a3: call           Utility::SwapModelTexture
+  IL_23a8: ret            
+
+---- Utility::SwapModelTexture rva=41ac
+  maxstack=3 locals_sig=token(0x11000021) size=293
+  IL_23b8: ldarg.0        
+  IL_23b9: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_23be: stloc.0        
+  IL_23bf: ldloc.0        
+  IL_23c0: ldnull         
+  IL_23c1: call           UnityEngine.Object::op_Equality
+  IL_23c6: brfalse.s      9161
+  IL_23c8: ret            
+  IL_23c9: ldloc.0        
+  IL_23ca: callvirt       UnityEngine.Renderer::get_materials
+  IL_23cf: ldlen          
+  IL_23d0: conv.i4        
+  IL_23d1: newarr         typeref:UnityEngine.Material
+  IL_23d6: stloc.1        
+  IL_23d7: ldc.i4.0       
+  IL_23d8: stloc.2        
+  IL_23d9: ldc.i4.0       
+  IL_23da: stloc.3        
+  IL_23db: br             9412
+  IL_23e0: ldloc.0        
+  IL_23e1: callvirt       UnityEngine.Renderer::get_materials
+  IL_23e6: ldloc.3        
+  IL_23e7: ldelem.ref     
+  IL_23e8: stloc.s        local(0x0004)
+  IL_23ea: ldloc.1        
+  IL_23eb: ldloc.3        
+  IL_23ec: ldloc.s        local(0x0004)
+  IL_23ee: stelem.ref     
+  IL_23ef: ldloc.2        
+  IL_23f0: brtrue         9408
+  IL_23f5: ldsfld         Utility::rgxTextureName
+  IL_23fa: ldloc.s        local(0x0004)
+  IL_23fc: callvirt       System.Object::ToString
+  IL_2401: callvirt       System.Text.RegularExpressions.Regex::Match
+  IL_2406: stloc.s        local(0x0005)
+  IL_2408: ldloc.s        local(0x0005)
+  IL_240a: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_240f: callvirt       System.Text.RegularExpressions.GroupCollection::get_Count
+  IL_2414: ldc.i4.3       
+  IL_2415: bne.un         9408
+  IL_241a: ldloc.s        local(0x0005)
+  IL_241c: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_2421: ldc.i4.1       
+  IL_2422: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_2427: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_242c: call           System.Int32::Parse
+  IL_2431: ldloc.s        local(0x0005)
+  IL_2433: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_2438: ldc.i4.2       
+  IL_2439: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_243e: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_2443: call           System.Int32::Parse
+  IL_2448: newobj         ::.ctor
+  IL_244d: ldarg.1        
+  IL_244e: stloc.s        local(0x0006)
+  IL_2450: stloc.s        local(0x0007)
+  IL_2452: ldloc.s        local(0x0006)
+  IL_2454: ldfld          ::Item1
+  IL_2459: ldloc.s        local(0x0007)
+  IL_245b: ldfld          ::Item1
+  IL_2460: bne.un.s       9408
+  IL_2462: ldloc.s        local(0x0006)
+  IL_2464: ldfld          ::Item2
+  IL_2469: ldloc.s        local(0x0007)
+  IL_246b: ldfld          ::Item2
+  IL_2470: bne.un.s       9408
+  IL_2472: ldloc.s        local(0x0004)
+  IL_2474: ldstr          "_NORMALMAP"
+  IL_2479: callvirt       UnityEngine.Material::DisableKeyword
+  IL_247e: ldloc.s        local(0x0004)
+  IL_2480: ldstr          "_PARALLAXMAP"
+  IL_2485: callvirt       UnityEngine.Material::DisableKeyword
+  IL_248a: ldloc.s        local(0x0004)
+  IL_248c: ldstr          "_OcclusionMap"
+  IL_2491: ldnull         
+  IL_2492: callvirt       UnityEngine.Material::SetTexture
+  IL_2497: ldloc.s        local(0x0004)
+  IL_2499: ldstr          "_ParallaxMap"
+  IL_249e: ldnull         
+  IL_249f: callvirt       UnityEngine.Material::SetTexture
+  IL_24a4: ldloc.s        local(0x0004)
+  IL_24a6: ldstr          "_BumpMap"
+  IL_24ab: ldnull         
+  IL_24ac: callvirt       UnityEngine.Material::SetTexture
+  IL_24b1: ldloc.s        local(0x0004)
+  IL_24b3: ldarg.2        
+  IL_24b4: callvirt       UnityEngine.Material::set_mainTexture
+  IL_24b9: ldloc.1        
+  IL_24ba: ldloc.3        
+  IL_24bb: ldloc.s        local(0x0004)
+  IL_24bd: stelem.ref     
+  IL_24be: ldc.i4.1       
+  IL_24bf: stloc.2        
+  IL_24c0: ldloc.3        
+  IL_24c1: ldc.i4.1       
+  IL_24c2: add            
+  IL_24c3: stloc.3        
+  IL_24c4: ldloc.3        
+  IL_24c5: ldloc.0        
+  IL_24c6: callvirt       UnityEngine.Renderer::get_materials
+  IL_24cb: ldlen          
+  IL_24cc: conv.i4        
+  IL_24cd: blt            9184
+  IL_24d2: ldloc.2        
+  IL_24d3: brfalse.s      9436
+  IL_24d5: ldloc.0        
+  IL_24d6: ldloc.1        
+  IL_24d7: callvirt       UnityEngine.Renderer::set_materials
+  IL_24dc: ret            
+
+---- Utility::ScaleTextureDown rva=42e0
+  maxstack=5 locals_sig=token(0x11000022) size=118
+  IL_24ec: ldarg.0        
+  IL_24ed: callvirt       UnityEngine.Texture::get_width
+  IL_24f2: ldc.i4.2       
+  IL_24f3: div            
+  IL_24f4: stloc.0        
+  IL_24f5: ldarg.0        
+  IL_24f6: callvirt       UnityEngine.Texture::get_height
+  IL_24fb: ldc.i4.2       
+  IL_24fc: div            
+  IL_24fd: stloc.1        
+  IL_24fe: ldloc.0        
+  IL_24ff: ldloc.1        
+  IL_2500: call           UnityEngine.RenderTexture::GetTemporary
+  IL_2505: stloc.2        
+  IL_2506: ldloc.0        
+  IL_2507: ldloc.1        
+  IL_2508: newobj         UnityEngine.Texture2D::.ctor
+  IL_250d: stloc.3        
+  IL_250e: ldloc.3        
+  IL_250f: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2514: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_2519: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_251e: callvirt       UnityEngine.Texture::set_filterMode
+  IL_2523: ldloc.2        
+  IL_2524: call           UnityEngine.RenderTexture::set_active
+  IL_2529: ldarg.0        
+  IL_252a: ldloc.2        
+  IL_252b: call           UnityEngine.Graphics::Blit
+  IL_2530: ldloc.3        
+  IL_2531: ldc.r4         0.0
+  IL_2536: ldc.r4         0.0
+  IL_253b: ldloc.0        
+  IL_253c: conv.r4        
+  IL_253d: ldloc.1        
+  IL_253e: conv.r4        
+  IL_253f: newobj         UnityEngine.Rect::.ctor
+  IL_2544: ldc.i4.0       
+  IL_2545: ldc.i4.0       
+  IL_2546: callvirt       UnityEngine.Texture2D::ReadPixels
+  IL_254b: ldloc.3        
+  IL_254c: callvirt       UnityEngine.Texture2D::Apply
+  IL_2551: leave.s        9568
+  IL_2553: ldnull         
+  IL_2554: call           UnityEngine.RenderTexture::set_active
+  IL_2559: ldloc.2        
+  IL_255a: call           UnityEngine.RenderTexture::ReleaseTemporary
+  IL_255f: endfinally     
+  IL_2560: ldloc.3        
+  IL_2561: ret            
+
+---- Utility::.cctor rva=4374
+  maxstack=8 locals_sig=None size=36
+  IL_2575: ldstr          "(\d+)\D+(\d+)"
+  IL_257a: newobj         System.Text.RegularExpressions.Regex::.ctor
+  IL_257f: stsfld         Utility::rgxTextureName
+  IL_2584: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2589: stsfld         Utility::dfUnity
+  IL_258e: newobj         ::.ctor
+  IL_2593: stsfld         Utility::textureDict
+  IL_2598: ret            
+==== TYPE TemperedInteriors.Filth (fields: ['residenceTypes'])
+
+---- Filth::Add rva=439c
+  maxstack=3 locals_sig=token(0x11000023) size=87
+  IL_25a8: ldarg.0        
+  IL_25a9: call           Filth::GetRooms
+  IL_25ae: stloc.0        
+  IL_25af: ldsfld         TemperedInteriorsMod::Instance
+  IL_25b4: ldfld          TemperedInteriorsMod::Quality
+  IL_25b9: stloc.1        
+  IL_25ba: ldloc.1        
+  IL_25bb: ldc.i4.6       
+  IL_25bc: ble.s          9663
+  IL_25be: ret            
+  IL_25bf: ldsfld         TemperedInteriorsMod::Instance
+  IL_25c4: ldfld          TemperedInteriorsMod::BuildingType
+  IL_25c9: stloc.2        
+  IL_25ca: ldsfld         Filth::residenceTypes
+  IL_25cf: ldloc.2        
+  IL_25d0: callvirt       ::Contains
+  IL_25d5: brtrue.s       9688
+  IL_25d7: ret            
+  IL_25d8: newobj         ::.ctor
+  IL_25dd: stloc.3        
+  IL_25de: ldloc.0        
+  IL_25df: ldloc.1        
+  IL_25e0: call           Filth::AddItems
+  IL_25e5: stloc.s        local(0x0004)
+  IL_25e7: ldloc.3        
+  IL_25e8: ldloc.s        local(0x0004)
+  IL_25ea: callvirt       ::AddRange
+  IL_25ef: ldloc.0        
+  IL_25f0: ldloc.1        
+  IL_25f1: ldloc.3        
+  IL_25f2: call           Filth::AddRats
+  IL_25f7: ldloc.0        
+  IL_25f8: ldloc.1        
+  IL_25f9: call           Filth::AddSkellies
+  IL_25fe: ret            
+
+---- Filth::AddStain rva=4400
+  maxstack=6 locals_sig=token(0x11000024) size=193
+  IL_260c: ldstr          "Tempered Interiors Stain"
+  IL_2611: newobj         UnityEngine.GameObject::.ctor
+  IL_2616: dup            
+  IL_2617: callvirt       UnityEngine.GameObject::get_transform
+  IL_261c: ldarg.2        
+  IL_261d: callvirt       UnityEngine.Transform::set_parent
+  IL_2622: dup            
+  IL_2623: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_2628: ldloca.s       local(0x0000)
+  IL_262a: ldc.r4         0.4000000059604645
+  IL_262f: ldc.r4         0.800000011920929
+  IL_2634: call           Utility::Random
+  IL_2639: ldc.r4         0.4000000059604645
+  IL_263e: ldc.r4         0.800000011920929
+  IL_2643: call           Utility::Random
+  IL_2648: call           UnityEngine.Vector2::.ctor
+  IL_264d: dup            
+  IL_264e: ldc.i4.s       17
+  IL_2650: call           TexturesExtension::Get
+  IL_2655: ldloc.0        
+  IL_2656: callvirt       StaticBillboard::SetMaterial
+  IL_265b: pop            
+  IL_265c: dup            
+  IL_265d: callvirt       UnityEngine.Component::get_transform
+  IL_2662: ldarg.1        
+  IL_2663: callvirt       UnityEngine.Transform::set_forward
+  IL_2668: ldarg.1        
+  IL_2669: call           UnityEngine.Vector3::get_up
+  IL_266e: call           UnityEngine.Vector3::Angle
+  IL_2673: ldc.r4         1.0
+  IL_2678: bge.un.s       9874
+  IL_267a: ldarg.0        
+  IL_267b: ldarg.1        
+  IL_267c: ldc.r4         0.5
+  IL_2681: call           UnityEngine.Vector3::op_Multiply
+  IL_2686: call           UnityEngine.Vector3::op_Addition
+  IL_268b: call           Utility::FindGround
+  IL_2690: starg.s        argument(0x0000)
+  IL_2692: ldarg.0        
+  IL_2693: ldarg.1        
+  IL_2694: ldc.r4         0.009999999776482582
+  IL_2699: call           UnityEngine.Vector3::op_Multiply
+  IL_269e: call           UnityEngine.Vector3::op_Addition
+  IL_26a3: starg.s        argument(0x0000)
+  IL_26a5: dup            
+  IL_26a6: callvirt       UnityEngine.Component::get_transform
+  IL_26ab: ldarg.0        
+  IL_26ac: callvirt       UnityEngine.Transform::set_position
+  IL_26b1: callvirt       UnityEngine.Component::get_transform
+  IL_26b6: ldarg.1        
+  IL_26b7: ldc.r4         0.0
+  IL_26bc: ldc.r4         359.0
+  IL_26c1: call           Utility::Random
+  IL_26c6: ldc.i4.0       
+  IL_26c7: callvirt       UnityEngine.Transform::Rotate
+  IL_26cc: ret            
+
+---- Filth::AddItems rva=44d0
+  maxstack=3 locals_sig=token(0x11000025) size=89
+  IL_26dc: newobj         ::.ctor
+  IL_26e1: stloc.0        
+  IL_26e2: ldarg.0        
+  IL_26e3: callvirt       ::GetEnumerator
+  IL_26e8: stloc.1        
+  IL_26e9: br.s           10010
+  IL_26eb: ldloca.s       local(0x0001)
+  IL_26ed: call           ::get_Current
+  IL_26f2: stloc.2        
+  IL_26f3: ldloc.0        
+  IL_26f4: ldloc.2        
+  IL_26f5: ldarg.1        
+  IL_26f6: call           Filth::AddBits
+  IL_26fb: callvirt       ::AddRange
+  IL_2700: ldloc.0        
+  IL_2701: ldloc.2        
+  IL_2702: ldarg.1        
+  IL_2703: call           Filth::AddStains
+  IL_2708: callvirt       ::AddRange
+  IL_270d: ldloc.0        
+  IL_270e: ldloc.2        
+  IL_270f: ldarg.1        
+  IL_2710: call           Filth::AddPoop
+  IL_2715: callvirt       ::AddRange
+  IL_271a: ldloca.s       local(0x0001)
+  IL_271c: call           ::MoveNext
+  IL_2721: brtrue.s       9963
+  IL_2723: leave.s        10035
+  IL_2725: ldloca.s       local(0x0001)
+  IL_2727: constrained.   typespec:1b000009
+  IL_272d: callvirt       System.IDisposable::Dispose
+  IL_2732: endfinally     
+  IL_2733: ldloc.0        
+  IL_2734: ret            
+
+---- Filth::GetRooms rva=4548
+  maxstack=3 locals_sig=token(0x11000026) size=249
+  IL_2754: newobj         ::.ctor
+  IL_2759: stloc.0        
+  IL_275a: ldarg.0        
+  IL_275b: callvirt       ::GetEnumerator
+  IL_2760: stloc.1        
+  IL_2761: br             10287
+  IL_2766: ldloca.s       local(0x0001)
+  IL_2768: call           ::get_Current
+  IL_276d: stloc.2        
+  IL_276e: ldloc.2        
+  IL_276f: callvirt       UnityEngine.GameObject::get_transform
+  IL_2774: callvirt       UnityEngine.Transform::get_position
+  IL_2779: ldloc.2        
+  IL_277a: callvirt       UnityEngine.GameObject::get_transform
+  IL_277f: callvirt       UnityEngine.Transform::get_forward
+  IL_2784: call           Filth::GetBounds
+  IL_2789: stloc.3        
+  IL_278a: ldloc.3        
+  IL_278b: newobj         Room::.ctor
+  IL_2790: stloc.s        local(0x0004)
+  IL_2792: ldloc.0        
+  IL_2793: ldloc.s        local(0x0004)
+  IL_2795: call           Filth::FindRoom
+  IL_279a: stloc.s        local(0x0005)
+  IL_279c: ldloca.s       local(0x0003)
+  IL_279e: call           UnityEngine.Bounds::get_size
+  IL_27a3: ldfld          UnityEngine.Vector3::x
+  IL_27a8: ldc.r4         0.0
+  IL_27ad: ble.un.s       10188
+  IL_27af: ldloc.s        local(0x0005)
+  IL_27b1: brtrue.s       10173
+  IL_27b3: ldloc.0        
+  IL_27b4: ldloc.s        local(0x0004)
+  IL_27b6: callvirt       ::Add
+  IL_27bb: br.s           10188
+  IL_27bd: ldloc.s        local(0x0005)
+  IL_27bf: dup            
+  IL_27c0: ldfld          Room::DoorCount
+  IL_27c5: ldc.i4.1       
+  IL_27c6: add            
+  IL_27c7: stfld          Room::DoorCount
+  IL_27cc: ldloc.2        
+  IL_27cd: callvirt       UnityEngine.GameObject::get_transform
+  IL_27d2: callvirt       UnityEngine.Transform::get_position
+  IL_27d7: ldloc.2        
+  IL_27d8: callvirt       UnityEngine.GameObject::get_transform
+  IL_27dd: callvirt       UnityEngine.Transform::get_forward
+  IL_27e2: call           UnityEngine.Vector3::op_UnaryNegation
+  IL_27e7: call           Filth::GetBounds
+  IL_27ec: stloc.3        
+  IL_27ed: ldloc.3        
+  IL_27ee: newobj         Room::.ctor
+  IL_27f3: stloc.s        local(0x0004)
+  IL_27f5: ldloc.0        
+  IL_27f6: ldloc.s        local(0x0004)
+  IL_27f8: call           Filth::FindRoom
+  IL_27fd: stloc.s        local(0x0005)
+  IL_27ff: ldloca.s       local(0x0003)
+  IL_2801: call           UnityEngine.Bounds::get_size
+  IL_2806: ldfld          UnityEngine.Vector3::x
+  IL_280b: ldc.r4         0.0
+  IL_2810: ble.un.s       10287
+  IL_2812: ldloc.s        local(0x0005)
+  IL_2814: brtrue.s       10272
+  IL_2816: ldloc.0        
+  IL_2817: ldloc.s        local(0x0004)
+  IL_2819: callvirt       ::Add
+  IL_281e: br.s           10287
+  IL_2820: ldloc.s        local(0x0005)
+  IL_2822: dup            
+  IL_2823: ldfld          Room::DoorCount
+  IL_2828: ldc.i4.1       
+  IL_2829: add            
+  IL_282a: stfld          Room::DoorCount
+  IL_282f: ldloca.s       local(0x0001)
+  IL_2831: call           ::MoveNext
+  IL_2836: brtrue         10086
+  IL_283b: leave.s        10315
+  IL_283d: ldloca.s       local(0x0001)
+  IL_283f: constrained.   typespec:1b000002
+  IL_2845: callvirt       System.IDisposable::Dispose
+  IL_284a: endfinally     
+  IL_284b: ldloc.0        
+  IL_284c: ret            
+
+---- Filth::FindRoom rva=4660
+  maxstack=3 locals_sig=token(0x11000027) size=124
+  IL_286c: ldarg.0        
+  IL_286d: callvirt       ::GetEnumerator
+  IL_2872: stloc.0        
+  IL_2873: br.s           10442
+  IL_2875: ldloca.s       local(0x0000)
+  IL_2877: call           ::get_Current
+  IL_287c: stloc.1        
+  IL_287d: ldloc.1        
+  IL_287e: ldflda         Room::Bounds
+  IL_2883: call           UnityEngine.Bounds::get_center
+  IL_2888: ldarg.1        
+  IL_2889: ldflda         Room::Bounds
+  IL_288e: call           UnityEngine.Bounds::get_center
+  IL_2893: call           UnityEngine.Vector3::op_Subtraction
+  IL_2898: stloc.2        
+  IL_2899: ldloca.s       local(0x0002)
+  IL_289b: call           UnityEngine.Vector3::get_normalized
+  IL_28a0: stloc.3        
+  IL_28a1: ldloca.s       local(0x0002)
+  IL_28a3: call           UnityEngine.Vector3::get_magnitude
+  IL_28a8: ldc.r4         0.10000000149011612
+  IL_28ad: add            
+  IL_28ae: stloc.s        local(0x0004)
+  IL_28b0: ldarg.1        
+  IL_28b1: ldflda         Room::Bounds
+  IL_28b6: call           UnityEngine.Bounds::get_center
+  IL_28bb: ldloc.3        
+  IL_28bc: ldloc.s        local(0x0004)
+  IL_28be: call           UnityEngine.Physics::Raycast
+  IL_28c3: brtrue.s       10442
+  IL_28c5: ldloc.1        
+  IL_28c6: stloc.s        local(0x0005)
+  IL_28c8: leave.s        10469
+  IL_28ca: ldloca.s       local(0x0000)
+  IL_28cc: call           ::MoveNext
+  IL_28d1: brtrue.s       10357
+  IL_28d3: leave.s        10467
+  IL_28d5: ldloca.s       local(0x0000)
+  IL_28d7: constrained.   typespec:1b000009
+  IL_28dd: callvirt       System.IDisposable::Dispose
+  IL_28e2: endfinally     
+  IL_28e3: ldnull         
+  IL_28e4: ret            
+  IL_28e5: ldloc.s        local(0x0005)
+  IL_28e7: ret            
+
+---- Filth::AddBits rva=46f8
+  maxstack=4 locals_sig=token(0x11000028) size=228
+  IL_2904: newobj         ::.ctor
+  IL_2909: stloc.0        
+  IL_290a: ldarg.0        
+  IL_290b: ldflda         Room::Bounds
+  IL_2910: call           UnityEngine.Bounds::get_size
+  IL_2915: ldfld          UnityEngine.Vector3::x
+  IL_291a: ldarg.0        
+  IL_291b: ldflda         Room::Bounds
+  IL_2920: call           UnityEngine.Bounds::get_size
+  IL_2925: ldfld          UnityEngine.Vector3::z
+  IL_292a: mul            
+  IL_292b: stloc.1        
+  IL_292c: ldarg.1        
+  IL_292d: ldc.i4.8       
+  IL_292e: bgt.s          10552
+  IL_2930: ldloc.1        
+  IL_2931: ldc.r4         15.0
+  IL_2936: bge.un.s       10554
+  IL_2938: ldloc.0        
+  IL_2939: ret            
+  IL_293a: call           DaggerfallWorkshop.Utility.GameObjectHelper::GetBestParent
+  IL_293f: stloc.2        
+  IL_2940: ldsfld         TemperedInteriorsMod::Instance
+  IL_2945: ldfld          TemperedInteriorsMod::UsingHiResTextures
+  IL_294a: ldc.i4.0       
+  IL_294b: ceq            
+  IL_294d: stloc.3        
+  IL_294e: br             10711
+  IL_2953: ldstr          "Tempered Interiors FoodBit"
+  IL_2958: newobj         UnityEngine.GameObject::.ctor
+  IL_295d: stloc.s        local(0x0004)
+  IL_295f: ldloc.s        local(0x0004)
+  IL_2961: callvirt       UnityEngine.GameObject::get_transform
+  IL_2966: ldloc.2        
+  IL_2967: callvirt       UnityEngine.Transform::set_parent
+  IL_296c: ldloc.s        local(0x0004)
+  IL_296e: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_2973: stloc.s        local(0x0005)
+  IL_2975: ldc.i4.s       18
+  IL_2977: ldloc.3        
+  IL_2978: call           Utility::GetStashedTexture
+  IL_297d: stloc.s        local(0x0006)
+  IL_297f: ldloca.s       local(0x0007)
+  IL_2981: ldc.r4         0.07999999821186066
+  IL_2986: ldc.r4         0.11999999731779099
+  IL_298b: call           Utility::Random
+  IL_2990: ldc.r4         0.07999999821186066
+  IL_2995: ldc.r4         0.11999999731779099
+  IL_299a: call           Utility::Random
+  IL_299f: call           UnityEngine.Vector2::.ctor
+  IL_29a4: ldloc.s        local(0x0005)
+  IL_29a6: ldloc.s        local(0x0006)
+  IL_29a8: ldloc.s        local(0x0007)
+  IL_29aa: ldc.i4.0       
+  IL_29ab: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_29b0: pop            
+  IL_29b1: ldloc.s        local(0x0004)
+  IL_29b3: callvirt       UnityEngine.GameObject::get_transform
+  IL_29b8: ldarg.0        
+  IL_29b9: ldloc.s        local(0x0005)
+  IL_29bb: call           Filth::DetermineItemLocation
+  IL_29c0: callvirt       UnityEngine.Transform::set_position
+  IL_29c5: ldloc.0        
+  IL_29c6: ldloc.s        local(0x0004)
+  IL_29c8: callvirt       UnityEngine.GameObject::get_transform
+  IL_29cd: callvirt       UnityEngine.Transform::get_position
+  IL_29d2: callvirt       ::Add
+  IL_29d7: ldarg.1        
+  IL_29d8: ldc.i4.s       -2
+  IL_29da: ldc.i4.s       9
+  IL_29dc: call           Utility::Random
+  IL_29e1: blt            10579
+  IL_29e6: ldloc.0        
+  IL_29e7: ret            
+
+---- Filth::AddStains rva=47e8
+  maxstack=3 locals_sig=token(0x11000029) size=56
+  IL_29f4: newobj         ::.ctor
+  IL_29f9: stloc.0        
+  IL_29fa: call           DaggerfallWorkshop.Utility.GameObjectHelper::GetBestParent
+  IL_29ff: stloc.1        
+  IL_2a00: br.s           10782
+  IL_2a02: ldarg.0        
+  IL_2a03: ldnull         
+  IL_2a04: call           Filth::DetermineItemLocation
+  IL_2a09: stloc.2        
+  IL_2a0a: ldloc.2        
+  IL_2a0b: call           UnityEngine.Vector3::get_up
+  IL_2a10: ldloc.1        
+  IL_2a11: call           Filth::AddStain
+  IL_2a16: pop            
+  IL_2a17: ldloc.0        
+  IL_2a18: ldloc.2        
+  IL_2a19: callvirt       ::Add
+  IL_2a1e: ldarg.1        
+  IL_2a1f: ldc.i4.s       -4
+  IL_2a21: ldc.i4.s       10
+  IL_2a23: call           Utility::Random
+  IL_2a28: blt.s          10754
+  IL_2a2a: ldloc.0        
+  IL_2a2b: ret            
+
+---- Filth::AddPoop rva=482c
+  maxstack=3 locals_sig=token(0x1100002A) size=221
+  IL_2a38: newobj         ::.ctor
+  IL_2a3d: stloc.0        
+  IL_2a3e: ldarg.0        
+  IL_2a3f: ldflda         Room::Bounds
+  IL_2a44: call           UnityEngine.Bounds::get_size
+  IL_2a49: ldfld          UnityEngine.Vector3::x
+  IL_2a4e: ldarg.0        
+  IL_2a4f: ldflda         Room::Bounds
+  IL_2a54: call           UnityEngine.Bounds::get_size
+  IL_2a59: ldfld          UnityEngine.Vector3::z
+  IL_2a5e: mul            
+  IL_2a5f: stloc.1        
+  IL_2a60: ldloc.1        
+  IL_2a61: ldc.r4         70.0
+  IL_2a66: ble.un.s       10858
+  IL_2a68: ldloc.0        
+  IL_2a69: ret            
+  IL_2a6a: call           DaggerfallWorkshop.Utility.GameObjectHelper::GetBestParent
+  IL_2a6f: stloc.2        
+  IL_2a70: ldloc.1        
+  IL_2a71: ldc.r4         10.0
+  IL_2a76: clt            
+  IL_2a78: stloc.3        
+  IL_2a79: br.s           11000
+  IL_2a7b: ldc.i4         253
+  IL_2a80: ldc.i4.s       21
+  IL_2a82: ldloc.2        
+  IL_2a83: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateDaggerfallBillboardGameObject
+  IL_2a88: stloc.s        local(0x0004)
+  IL_2a8a: ldloc.s        local(0x0004)
+  IL_2a8c: ldstr          "Tempered Interiors Poop"
+  IL_2a91: callvirt       UnityEngine.Object::set_name
+  IL_2a96: ldloc.s        local(0x0004)
+  IL_2a98: callvirt       UnityEngine.GameObject::get_transform
+  IL_2a9d: dup            
+  IL_2a9e: callvirt       UnityEngine.Transform::get_localScale
+  IL_2aa3: ldc.r4         0.6000000238418579
+  IL_2aa8: call           UnityEngine.Vector3::op_Multiply
+  IL_2aad: callvirt       UnityEngine.Transform::set_localScale
+  IL_2ab2: ldloc.s        local(0x0004)
+  IL_2ab4: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_2ab9: stloc.s        local(0x0005)
+  IL_2abb: ldloc.s        local(0x0004)
+  IL_2abd: callvirt       UnityEngine.GameObject::get_transform
+  IL_2ac2: ldarg.0        
+  IL_2ac3: ldloc.s        local(0x0005)
+  IL_2ac5: call           Filth::DetermineItemLocation
+  IL_2aca: callvirt       UnityEngine.Transform::set_position
+  IL_2acf: ldsfld         TemperedInteriorsMod::Instance
+  IL_2ad4: ldloc.s        local(0x0005)
+  IL_2ad6: callvirt       TemperedInteriorsMod::IsVisibleToProprietor
+  IL_2adb: brfalse.s      10982
+  IL_2add: ldloc.s        local(0x0004)
+  IL_2adf: call           UnityEngine.Object::Destroy
+  IL_2ae4: br.s           11000
+  IL_2ae6: ldloc.0        
+  IL_2ae7: ldloc.s        local(0x0004)
+  IL_2ae9: callvirt       UnityEngine.GameObject::get_transform
+  IL_2aee: callvirt       UnityEngine.Transform::get_position
+  IL_2af3: callvirt       ::Add
+  IL_2af8: ldarg.1        
+  IL_2af9: ldloc.3        
+  IL_2afa: brtrue.s       11014
+  IL_2afc: ldc.i4.s       -5
+  IL_2afe: ldc.i4.5       
+  IL_2aff: call           Utility::Random
+  IL_2b04: br.s           11022
+  IL_2b06: ldc.i4.s       -3
+  IL_2b08: ldc.i4.7       
+  IL_2b09: call           Utility::Random
+  IL_2b0e: blt            10875
+  IL_2b13: ldloc.0        
+  IL_2b14: ret            
+
+---- Filth::AddRats rva=4918
+  maxstack=3 locals_sig=token(0x1100002B) size=149
+  IL_2b24: ldarg.0        
+  IL_2b25: callvirt       ::GetEnumerator
+  IL_2b2a: stloc.0        
+  IL_2b2b: br.s           11167
+  IL_2b2d: ldloca.s       local(0x0000)
+  IL_2b2f: call           ::get_Current
+  IL_2b34: stloc.1        
+  IL_2b35: ldloc.1        
+  IL_2b36: ldflda         Room::Bounds
+  IL_2b3b: call           UnityEngine.Bounds::get_size
+  IL_2b40: ldfld          UnityEngine.Vector3::x
+  IL_2b45: ldloc.1        
+  IL_2b46: ldflda         Room::Bounds
+  IL_2b4b: call           UnityEngine.Bounds::get_size
+  IL_2b50: ldfld          UnityEngine.Vector3::z
+  IL_2b55: mul            
+  IL_2b56: ldc.r4         10.0
+  IL_2b5b: bge.un.s       11156
+  IL_2b5d: br.s           11167
+  IL_2b5f: ldloc.1        
+  IL_2b60: ldnull         
+  IL_2b61: call           Filth::DetermineItemLocation
+  IL_2b66: call           UnityEngine.Vector3::get_up
+  IL_2b6b: ldc.r4         0.10000000149011612
+  IL_2b70: call           UnityEngine.Vector3::op_Multiply
+  IL_2b75: call           UnityEngine.Vector3::op_Addition
+  IL_2b7a: stloc.2        
+  IL_2b7b: ldarg.1        
+  IL_2b7c: ldc.i4.3       
+  IL_2b7d: sub            
+  IL_2b7e: ldc.i4.s       10
+  IL_2b80: call           Utility::Random
+  IL_2b85: ldc.i4.0       
+  IL_2b86: blt.s          11147
+  IL_2b88: ldc.i4.1       
+  IL_2b89: br.s           11148
+  IL_2b8b: ldc.i4.2       
+  IL_2b8c: ldloc.2        
+  IL_2b8d: ldarg.2        
+  IL_2b8e: call           Rats::AddRat
+  IL_2b93: pop            
+  IL_2b94: ldarg.1        
+  IL_2b95: ldc.i4.s       -5
+  IL_2b97: ldc.i4.6       
+  IL_2b98: call           Utility::Random
+  IL_2b9d: blt.s          11103
+  IL_2b9f: ldloca.s       local(0x0000)
+  IL_2ba1: call           ::MoveNext
+  IL_2ba6: brtrue.s       11053
+  IL_2ba8: leave.s        11192
+  IL_2baa: ldloca.s       local(0x0000)
+  IL_2bac: constrained.   typespec:1b000009
+  IL_2bb2: callvirt       System.IDisposable::Dispose
+  IL_2bb7: endfinally     
+  IL_2bb8: ret            
+
+---- Filth::AddSkellies rva=49cc
+  maxstack=5 locals_sig=token(0x1100002C) size=309
+  IL_2bd8: ldarg.1        
+  IL_2bd9: ldc.i4.4       
+  IL_2bda: ble.s          11229
+  IL_2bdc: ret            
+  IL_2bdd: ldarg.0        
+  IL_2bde: callvirt       ::GetEnumerator
+  IL_2be3: stloc.0        
+  IL_2be4: br             11504
+  IL_2be9: ldloca.s       local(0x0000)
+  IL_2beb: call           ::get_Current
+  IL_2bf0: stloc.1        
+  IL_2bf1: ldloc.1        
+  IL_2bf2: ldflda         Room::Bounds
+  IL_2bf7: call           UnityEngine.Bounds::get_size
+  IL_2bfc: ldfld          UnityEngine.Vector3::x
+  IL_2c01: ldloc.1        
+  IL_2c02: ldflda         Room::Bounds
+  IL_2c07: call           UnityEngine.Bounds::get_size
+  IL_2c0c: ldfld          UnityEngine.Vector3::z
+  IL_2c11: mul            
+  IL_2c12: conv.r8        
+  IL_2c13: ldc.r8         6.5
+  IL_2c1c: bgt            11504
+  IL_2c21: ldloc.1        
+  IL_2c22: ldfld          Room::DoorCount
+  IL_2c27: ldc.i4.1       
+  IL_2c28: bgt            11504
+  IL_2c2d: ldloc.1        
+  IL_2c2e: ldflda         Room::Bounds
+  IL_2c33: call           UnityEngine.Bounds::get_size
+  IL_2c38: ldfld          UnityEngine.Vector3::x
+  IL_2c3d: ldc.r4         1.0
+  IL_2c42: blt            11504
+  IL_2c47: ldloc.1        
+  IL_2c48: ldflda         Room::Bounds
+  IL_2c4d: call           UnityEngine.Bounds::get_size
+  IL_2c52: ldfld          UnityEngine.Vector3::z
+  IL_2c57: ldc.r4         1.0
+  IL_2c5c: blt            11504
+  IL_2c61: ldsfld         TemperedInteriorsMod::Instance
+  IL_2c66: ldfld          TemperedInteriorsMod::TransitionArgs
+  IL_2c6b: callvirt       TransitionEventArgs::get_DaggerfallInterior
+  IL_2c70: ldloc.1        
+  IL_2c71: ldflda         Room::Bounds
+  IL_2c76: call           UnityEngine.Bounds::get_center
+  IL_2c7b: call           Utility::GenerateHashValue
+  IL_2c80: ldc.i4.s       12
+  IL_2c82: rem.un         
+  IL_2c83: brtrue.s       11504
+  IL_2c85: call           DaggerfallWorkshop.Utility.GameObjectHelper::GetBestParent
+  IL_2c8a: stloc.2        
+  IL_2c8b: ldc.i4         306
+  IL_2c90: ldc.i4.1       
+  IL_2c91: ldloc.2        
+  IL_2c92: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateDaggerfallBillboardGameObject
+  IL_2c97: dup            
+  IL_2c98: ldstr          "Tempered Interiors Skeleton"
+  IL_2c9d: callvirt       UnityEngine.Object::set_name
+  IL_2ca2: dup            
+  IL_2ca3: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_2ca8: stloc.3        
+  IL_2ca9: ldloc.1        
+  IL_2caa: ldflda         Room::Bounds
+  IL_2caf: call           UnityEngine.Bounds::get_center
+  IL_2cb4: call           Utility::FindGround
+  IL_2cb9: stloc.s        local(0x0004)
+  IL_2cbb: ldloc.s        local(0x0004)
+  IL_2cbd: call           UnityEngine.Vector3::get_up
+  IL_2cc2: ldloc.3        
+  IL_2cc3: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_2cc8: ldfld          DaggerfallWorkshop.BillboardSummary::Size
+  IL_2ccd: ldfld          UnityEngine.Vector2::y
+  IL_2cd2: ldc.r4         2.0
+  IL_2cd7: div            
+  IL_2cd8: call           UnityEngine.Vector3::op_Multiply
+  IL_2cdd: call           UnityEngine.Vector3::op_Addition
+  IL_2ce2: stloc.s        local(0x0004)
+  IL_2ce4: callvirt       UnityEngine.GameObject::get_transform
+  IL_2ce9: ldloc.s        local(0x0004)
+  IL_2ceb: callvirt       UnityEngine.Transform::set_position
+  IL_2cf0: ldloca.s       local(0x0000)
+  IL_2cf2: call           ::MoveNext
+  IL_2cf7: brtrue         11241
+  IL_2cfc: leave.s        11532
+  IL_2cfe: ldloca.s       local(0x0000)
+  IL_2d00: constrained.   typespec:1b000009
+  IL_2d06: callvirt       System.IDisposable::Dispose
+  IL_2d0b: endfinally     
+  IL_2d0c: ret            
+
+---- Filth::DetermineItemLocation rva=4b2c
+  maxstack=5 locals_sig=token(0x1100002D) size=221
+  IL_2d38: ldc.r4         -1.0
+  IL_2d3d: ldc.r4         1.0
+  IL_2d42: call           Utility::Random
+  IL_2d47: ldc.r4         0.0
+  IL_2d4c: ldc.r4         -1.0
+  IL_2d51: ldc.r4         1.0
+  IL_2d56: call           Utility::Random
+  IL_2d5b: newobj         UnityEngine.Vector3::.ctor
+  IL_2d60: stloc.3        
+  IL_2d61: ldloca.s       local(0x0003)
+  IL_2d63: call           UnityEngine.Vector3::get_normalized
+  IL_2d68: stloc.0        
+  IL_2d69: ldarg.0        
+  IL_2d6a: ldflda         Room::Bounds
+  IL_2d6f: call           UnityEngine.Bounds::get_center
+  IL_2d74: stloc.1        
+  IL_2d75: ldarg.0        
+  IL_2d76: ldflda         Room::Bounds
+  IL_2d7b: call           UnityEngine.Bounds::get_center
+  IL_2d80: ldloc.0        
+  IL_2d81: ldloca.s       local(0x0002)
+  IL_2d83: ldc.r4         50.0
+  IL_2d88: call           UnityEngine.Physics::Raycast
+  IL_2d8d: brfalse.s      11699
+  IL_2d8f: ldloc.1        
+  IL_2d90: ldloc.0        
+  IL_2d91: ldc.r4         0.0
+  IL_2d96: ldloca.s       local(0x0002)
+  IL_2d98: call           UnityEngine.RaycastHit::get_distance
+  IL_2d9d: ldc.r4         0.15000000596046448
+  IL_2da2: sub            
+  IL_2da3: call           Utility::Random
+  IL_2da8: call           UnityEngine.Vector3::op_Multiply
+  IL_2dad: call           UnityEngine.Vector3::op_Addition
+  IL_2db2: stloc.1        
+  IL_2db3: ldloc.1        
+  IL_2db4: call           Utility::FindGround
+  IL_2db9: stloc.1        
+  IL_2dba: ldarg.1        
+  IL_2dbb: ldnull         
+  IL_2dbc: call           UnityEngine.Object::op_Inequality
+  IL_2dc1: brfalse.s      11773
+  IL_2dc3: ldloc.1        
+  IL_2dc4: call           UnityEngine.Vector3::get_up
+  IL_2dc9: ldarg.1        
+  IL_2dca: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_2dcf: ldfld          DaggerfallWorkshop.BillboardSummary::Size
+  IL_2dd4: ldfld          UnityEngine.Vector2::y
+  IL_2dd9: ldarg.1        
+  IL_2dda: callvirt       UnityEngine.Component::get_transform
+  IL_2ddf: callvirt       UnityEngine.Transform::get_localScale
+  IL_2de4: ldfld          UnityEngine.Vector3::y
+  IL_2de9: mul            
+  IL_2dea: ldc.r4         2.0
+  IL_2def: div            
+  IL_2df0: call           UnityEngine.Vector3::op_Multiply
+  IL_2df5: call           UnityEngine.Vector3::op_Addition
+  IL_2dfa: stloc.1        
+  IL_2dfb: br.s           11795
+  IL_2dfd: ldloc.1        
+  IL_2dfe: call           UnityEngine.Vector3::get_up
+  IL_2e03: ldc.r4         0.019999999552965164
+  IL_2e08: call           UnityEngine.Vector3::op_Multiply
+  IL_2e0d: call           UnityEngine.Vector3::op_Addition
+  IL_2e12: stloc.1        
+  IL_2e13: ldloc.1        
+  IL_2e14: ret            
+
+---- Filth::GetBounds rva=4c18
+  maxstack=5 locals_sig=token(0x1100002E) size=232
+  IL_2e24: ldloca.s       local(0x0000)
+  IL_2e26: initobj        typeref:UnityEngine.Bounds
+  IL_2e2c: ldarg.0        
+  IL_2e2d: ldarg.1        
+  IL_2e2e: ldc.r4         0.44999998807907104
+  IL_2e33: call           UnityEngine.Vector3::op_Multiply
+  IL_2e38: call           UnityEngine.Vector3::op_Addition
+  IL_2e3d: stloc.1        
+  IL_2e3e: ldloc.1        
+  IL_2e3f: call           Utility::FindCeiling
+  IL_2e44: call           UnityEngine.Vector3::get_down
+  IL_2e49: ldc.r4         0.20000000298023224
+  IL_2e4e: call           UnityEngine.Vector3::op_Multiply
+  IL_2e53: call           UnityEngine.Vector3::op_Addition
+  IL_2e58: stloc.1        
+  IL_2e59: ldloc.1        
+  IL_2e5a: ldarg.1        
+  IL_2e5b: ldloca.s       local(0x0002)
+  IL_2e5d: ldc.r4         100.0
+  IL_2e62: call           UnityEngine.Physics::Raycast
+  IL_2e67: brtrue.s       11883
+  IL_2e69: ldloc.0        
+  IL_2e6a: ret            
+  IL_2e6b: ldloca.s       local(0x0002)
+  IL_2e6d: call           UnityEngine.RaycastHit::get_distance
+  IL_2e72: stloc.3        
+  IL_2e73: ldloc.1        
+  IL_2e74: ldarg.1        
+  IL_2e75: ldloc.3        
+  IL_2e76: ldc.r4         2.0
+  IL_2e7b: div            
+  IL_2e7c: call           UnityEngine.Vector3::op_Multiply
+  IL_2e81: call           UnityEngine.Vector3::op_Addition
+  IL_2e86: ldarg.1        
+  IL_2e87: call           UnityEngine.Vector3::get_up
+  IL_2e8c: call           UnityEngine.Vector3::Cross
+  IL_2e91: stloc.s        local(0x0007)
+  IL_2e93: ldloca.s       local(0x0007)
+  IL_2e95: call           UnityEngine.Vector3::get_normalized
+  IL_2e9a: stloc.s        local(0x0004)
+  IL_2e9c: ldloc.s        local(0x0004)
+  IL_2e9e: ldloca.s       local(0x0002)
+  IL_2ea0: ldc.r4         100.0
+  IL_2ea5: call           UnityEngine.Physics::Raycast
+  IL_2eaa: brtrue.s       11950
+  IL_2eac: ldloc.0        
+  IL_2ead: ret            
+  IL_2eae: ldloca.s       local(0x0002)
+  IL_2eb0: call           UnityEngine.RaycastHit::get_point
+  IL_2eb5: stloc.s        local(0x0005)
+  IL_2eb7: ldloc.s        local(0x0005)
+  IL_2eb9: ldloc.s        local(0x0004)
+  IL_2ebb: call           UnityEngine.Vector3::op_UnaryNegation
+  IL_2ec0: ldloca.s       local(0x0002)
+  IL_2ec2: ldc.r4         100.0
+  IL_2ec7: call           UnityEngine.Physics::Raycast
+  IL_2ecc: brtrue.s       11984
+  IL_2ece: ldloc.0        
+  IL_2ecf: ret            
+  IL_2ed0: ldloca.s       local(0x0002)
+  IL_2ed2: call           UnityEngine.RaycastHit::get_distance
+  IL_2ed7: stloc.s        local(0x0006)
+  IL_2ed9: ldloca.s       local(0x0000)
+  IL_2edb: ldloc.s        local(0x0005)
+  IL_2edd: ldloc.s        local(0x0004)
+  IL_2edf: ldloc.s        local(0x0006)
+  IL_2ee1: ldc.r4         2.0
+  IL_2ee6: div            
+  IL_2ee7: call           UnityEngine.Vector3::op_Multiply
+  IL_2eec: call           UnityEngine.Vector3::op_Subtraction
+  IL_2ef1: call           UnityEngine.Bounds::set_center
+  IL_2ef6: ldloca.s       local(0x0000)
+  IL_2ef8: ldloc.3        
+  IL_2ef9: ldc.r4         2.0
+  IL_2efe: ldloc.s        local(0x0006)
+  IL_2f00: newobj         UnityEngine.Vector3::.ctor
+  IL_2f05: call           UnityEngine.Bounds::set_size
+  IL_2f0a: ldloc.0        
+  IL_2f0b: ret            
+
+---- Filth::.cctor rva=4d0c
+  maxstack=8 locals_sig=None size=51
+  IL_2f0d: newobj         ::.ctor
+  IL_2f12: dup            
+  IL_2f13: ldc.i4.s       15
+  IL_2f15: callvirt       ::Add
+  IL_2f1a: dup            
+  IL_2f1b: ldc.i4.s       17
+  IL_2f1d: callvirt       ::Add
+  IL_2f22: dup            
+  IL_2f23: ldc.i4.s       18
+  IL_2f25: callvirt       ::Add
+  IL_2f2a: dup            
+  IL_2f2b: ldc.i4.s       19
+  IL_2f2d: callvirt       ::Add
+  IL_2f32: dup            
+  IL_2f33: ldc.i4.s       20
+  IL_2f35: callvirt       ::Add
+  IL_2f3a: stsfld         Filth::residenceTypes
+  IL_2f3f: ret            
+==== TYPE TemperedInteriors.Rats (fields: ['RatObjectName'])
+
+---- Rats::.cctor rva=4d40
+  maxstack=8 locals_sig=None size=43
+  IL_2f41: ldstr          "Tempered Interiors Rat Vermin"
+  IL_2f46: stsfld         Rats::RatObjectName
+  IL_2f4b: ldsfld         DaggerfallWorkshop.Game.EnemyDeath::OnEnemyDeath
+  IL_2f50: ldnull         
+  IL_2f51: ldftn          Rats::EnemyDeath_OnDeathHandler
+  IL_2f57: newobj         System.EventHandler::.ctor
+  IL_2f5c: call           System.Delegate::Combine
+  IL_2f61: castclass      typeref:System.EventHandler
+  IL_2f66: stsfld         DaggerfallWorkshop.Game.EnemyDeath::OnEnemyDeath
+  IL_2f6b: ret            
+
+---- Rats::AddRat rva=4d6c
+  maxstack=8 locals_sig=None size=35
+  IL_2f6d: ldarg.0        
+  IL_2f6e: ldc.i4.1       
+  IL_2f6f: ldc.i4.3       
+  IL_2f70: call           UnityEngine.Mathf::Clamp
+  IL_2f75: starg.s        argument(0x0000)
+  IL_2f77: ldarg.0        
+  IL_2f78: ldarg.1        
+  IL_2f79: call           Rats::CreateRat
+  IL_2f7e: dup            
+  IL_2f7f: callvirt       UnityEngine.Component::get_gameObject
+  IL_2f84: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_2f89: ldarg.2        
+  IL_2f8a: callvirt       RatLogic::SetPointsOfInterest
+  IL_2f8f: ret            
+
+---- Rats::CreateRat rva=4d90
+  maxstack=8 locals_sig=token(0x1100002F) size=288
+  IL_2f9c: ldc.i4.0       
+  IL_2f9d: stloc.0        
+  IL_2f9e: ldsfld         Rats::RatObjectName
+  IL_2fa3: stloc.1        
+  IL_2fa4: call           DaggerfallWorkshop.Utility.GameObjectHelper::GetBestParent
+  IL_2fa9: stloc.2        
+  IL_2faa: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2faf: ldfld          DaggerfallWorkshop.DaggerfallUnity::Option_EnemyPrefab
+  IL_2fb4: callvirt       UnityEngine.Component::get_gameObject
+  IL_2fb9: ldloc.1        
+  IL_2fba: ldloc.2        
+  IL_2fbb: ldarg.1        
+  IL_2fbc: call           DaggerfallWorkshop.Utility.GameObjectHelper::InstantiatePrefab
+  IL_2fc1: dup            
+  IL_2fc2: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_2fc7: dup            
+  IL_2fc8: ldloc.0        
+  IL_2fc9: ldc.i4.1       
+  IL_2fca: ldc.i4.2       
+  IL_2fcb: ldc.i4.0       
+  IL_2fcc: ldc.i4.0       
+  IL_2fcd: callvirt       DaggerfallWorkshop.Game.SetupDemoEnemy::ApplyEnemySettings
+  IL_2fd2: callvirt       DaggerfallWorkshop.Game.SetupDemoEnemy::GetMobileBillboardChild
+  IL_2fd7: dup            
+  IL_2fd8: callvirt       DaggerfallWorkshop.MobileUnit::get_Enemy
+  IL_2fdd: stloc.3        
+  IL_2fde: ldloca.s       local(0x0003)
+  IL_2fe0: ldc.i4.1       
+  IL_2fe1: stfld          DaggerfallWorkshop.MobileEnemy::MinDamage
+  IL_2fe6: ldloca.s       local(0x0003)
+  IL_2fe8: ldarg.0        
+  IL_2fe9: stfld          DaggerfallWorkshop.MobileEnemy::MaxDamage
+  IL_2fee: ldloca.s       local(0x0003)
+  IL_2ff0: ldc.i4.1       
+  IL_2ff1: stfld          DaggerfallWorkshop.MobileEnemy::Weight
+  IL_2ff6: ldloca.s       local(0x0003)
+  IL_2ff8: ldarg.0        
+  IL_2ff9: stfld          DaggerfallWorkshop.MobileEnemy::MinHealth
+  IL_2ffe: ldloca.s       local(0x0003)
+  IL_3000: ldarg.0        
+  IL_3001: ldc.i4.2       
+  IL_3002: mul            
+  IL_3003: stfld          DaggerfallWorkshop.MobileEnemy::MaxHealth
+  IL_3008: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_300d: ldloc.3        
+  IL_300e: ldc.i4.1       
+  IL_300f: ldc.i4.0       
+  IL_3010: callvirt       DaggerfallWorkshop.MobileUnit::SetEnemy
+  IL_3015: dup            
+  IL_3016: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_301b: stloc.s        local(0x0004)
+  IL_301d: ldloc.s        local(0x0004)
+  IL_301f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_3024: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_3029: ldloc.3        
+  IL_302a: ldloc.s        local(0x0004)
+  IL_302c: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_3031: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::SetEnemyCareer
+  IL_3036: ldc.r4         0.20000000298023224
+  IL_303b: ldarg.0        
+  IL_303c: conv.r4        
+  IL_303d: mul            
+  IL_303e: stloc.s        local(0x0005)
+  IL_3040: ldloc.s        local(0x0004)
+  IL_3042: callvirt       UnityEngine.Component::get_transform
+  IL_3047: ldloc.s        local(0x0005)
+  IL_3049: ldloc.s        local(0x0005)
+  IL_304b: ldloc.s        local(0x0005)
+  IL_304d: newobj         UnityEngine.Vector3::.ctor
+  IL_3052: callvirt       UnityEngine.Transform::set_localScale
+  IL_3057: ldloc.s        local(0x0004)
+  IL_3059: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_305e: dup            
+  IL_305f: ldc.r4         0.6499999761581421
+  IL_3064: ldarg.0        
+  IL_3065: conv.r4        
+  IL_3066: mul            
+  IL_3067: callvirt       UnityEngine.CharacterController::set_height
+  IL_306c: ldc.r4         3.0
+  IL_3071: call           DaggerfallWorkshop.Utility.GameObjectHelper::AlignControllerToGround
+  IL_3076: ldloc.s        local(0x0004)
+  IL_3078: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_307d: dup            
+  IL_307e: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::get_AudioSource
+  IL_3083: dup            
+  IL_3084: callvirt       UnityEngine.AudioSource::get_pitch
+  IL_3089: ldc.r4         5.0
+  IL_308e: ldarg.0        
+  IL_308f: conv.r4        
+  IL_3090: sub            
+  IL_3091: ldc.r4         4.0
+  IL_3096: div            
+  IL_3097: add            
+  IL_3098: callvirt       UnityEngine.AudioSource::set_pitch
+  IL_309d: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::get_AudioSource
+  IL_30a2: dup            
+  IL_30a3: callvirt       UnityEngine.AudioSource::get_volume
+  IL_30a8: ldc.r4         5.0
+  IL_30ad: div            
+  IL_30ae: callvirt       UnityEngine.AudioSource::set_volume
+  IL_30b3: ldc.i4.1       
+  IL_30b4: callvirt       UnityEngine.GameObject::SetActive
+  IL_30b9: ldloc.s        local(0x0004)
+  IL_30bb: ret            
+
+---- Rats::EnemyDeath_OnDeathHandler rva=4ebc
+  maxstack=4 locals_sig=token(0x11000030) size=155
+  IL_30c8: ldarg.0        
+  IL_30c9: brtrue.s       12492
+  IL_30cb: ret            
+  IL_30cc: ldarg.0        
+  IL_30cd: castclass      typeref:DaggerfallWorkshop.Game.EnemyDeath
+  IL_30d2: stloc.0        
+  IL_30d3: ldloc.0        
+  IL_30d4: callvirt       UnityEngine.Object::get_name
+  IL_30d9: ldsfld         Rats::RatObjectName
+  IL_30de: callvirt       System.String::Equals
+  IL_30e3: brfalse.s      12642
+  IL_30e5: ldloc.0        
+  IL_30e6: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_30eb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_CorpseLootContainer
+  IL_30f0: stloc.1        
+  IL_30f1: ldloc.1        
+  IL_30f2: ldnull         
+  IL_30f3: call           UnityEngine.Object::op_Inequality
+  IL_30f8: brfalse.s      12642
+  IL_30fa: ldloc.1        
+  IL_30fb: callvirt       UnityEngine.Component::get_transform
+  IL_3100: ldloc.0        
+  IL_3101: callvirt       UnityEngine.Component::get_transform
+  IL_3106: callvirt       UnityEngine.Transform::get_localScale
+  IL_310b: callvirt       UnityEngine.Transform::set_localScale
+  IL_3110: ldloc.1        
+  IL_3111: ldc.i4.0       
+  IL_3112: conv.i8        
+  IL_3113: callvirt       DaggerfallWorkshop.DaggerfallLoot::set_LoadID
+  IL_3118: ldloc.0        
+  IL_3119: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_311e: ldc.r4         16.0
+  IL_3123: callvirt       DaggerfallWorkshop.Game.EnemyMotor::FindGroundPosition
+  IL_3128: stloc.2        
+  IL_3129: ldloc.0        
+  IL_312a: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_312f: callvirt       UnityEngine.CharacterController::get_radius
+  IL_3134: ldloc.1        
+  IL_3135: callvirt       UnityEngine.Component::get_transform
+  IL_313a: callvirt       UnityEngine.Transform::get_localScale
+  IL_313f: ldfld          UnityEngine.Vector3::x
+  IL_3144: mul            
+  IL_3145: stloc.3        
+  IL_3146: ldloc.1        
+  IL_3147: callvirt       UnityEngine.Component::get_transform
+  IL_314c: ldloc.2        
+  IL_314d: call           UnityEngine.Vector3::get_up
+  IL_3152: ldloc.3        
+  IL_3153: call           UnityEngine.Vector3::op_Multiply
+  IL_3158: call           UnityEngine.Vector3::op_Addition
+  IL_315d: callvirt       UnityEngine.Transform::set_position
+  IL_3162: ret            
+==== TYPE TemperedInteriors.RatLogic (fields: ['pointsOfInterest', 'destination', 'motor', 'senses', 'controller', 'moveSpeed', 'pawsTime', 'lastChoiceTime'])
+
+---- RatLogic::SetPointsOfInterest rva=4f63
+  maxstack=8 locals_sig=None size=17
+  IL_3164: ldarg.0        
+  IL_3165: ldarg.1        
+  IL_3166: dup            
+  IL_3167: brtrue.s       12655
+  IL_3169: pop            
+  IL_316a: newobj         ::.ctor
+  IL_316f: stfld          RatLogic::pointsOfInterest
+  IL_3174: ret            
+
+---- RatLogic::Start rva=4f75
+  maxstack=8 locals_sig=None size=48
+  IL_3176: ldarg.0        
+  IL_3177: ldarg.0        
+  IL_3178: call           methodspec:UnityEngine.Component::GetComponent
+  IL_317d: stfld          RatLogic::motor
+  IL_3182: ldarg.0        
+  IL_3183: ldarg.0        
+  IL_3184: call           methodspec:UnityEngine.Component::GetComponent
+  IL_3189: stfld          RatLogic::senses
+  IL_318e: ldarg.0        
+  IL_318f: ldarg.0        
+  IL_3190: call           methodspec:UnityEngine.Component::GetComponent
+  IL_3195: stfld          RatLogic::controller
+  IL_319a: ldarg.0        
+  IL_319b: ldc.r4         2.5
+  IL_31a0: stfld          RatLogic::moveSpeed
+  IL_31a5: ret            
+
+---- RatLogic::Update rva=4fa8
+  maxstack=2 locals_sig=None size=79
+  IL_31b4: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_31b9: brfalse.s      12732
+  IL_31bb: ret            
+  IL_31bc: ldarg.0        
+  IL_31bd: ldfld          RatLogic::motor
+  IL_31c2: callvirt       DaggerfallWorkshop.Game.EnemyMotor::get_IsHostile
+  IL_31c7: brfalse.s      12757
+  IL_31c9: ldarg.0        
+  IL_31ca: call           UnityEngine.Vector3::get_zero
+  IL_31cf: stfld          RatLogic::destination
+  IL_31d4: ret            
+  IL_31d5: call           UnityEngine.Time::get_time
+  IL_31da: ldarg.0        
+  IL_31db: ldfld          RatLogic::pawsTime
+  IL_31e0: bge.un.s       12771
+  IL_31e2: ret            
+  IL_31e3: ldarg.0        
+  IL_31e4: ldfld          RatLogic::destination
+  IL_31e9: call           UnityEngine.Vector3::get_zero
+  IL_31ee: call           UnityEngine.Vector3::op_Equality
+  IL_31f3: brfalse.s      12796
+  IL_31f5: ldarg.0        
+  IL_31f6: call           RatLogic::ChooseDestination
+  IL_31fb: ret            
+  IL_31fc: ldarg.0        
+  IL_31fd: call           RatLogic::Move
+  IL_3202: ret            
+
+---- RatLogic::Move rva=5004
+  maxstack=5 locals_sig=token(0x11000031) size=244
+  IL_3210: ldarg.0        
+  IL_3211: call           UnityEngine.Component::get_transform
+  IL_3216: callvirt       UnityEngine.Transform::get_position
+  IL_321b: ldarg.0        
+  IL_321c: ldfld          RatLogic::destination
+  IL_3221: call           UnityEngine.Vector3::Distance
+  IL_3226: ldarg.0        
+  IL_3227: ldfld          RatLogic::controller
+  IL_322c: callvirt       UnityEngine.CharacterController::get_radius
+  IL_3231: ldc.r4         0.029999999329447746
+  IL_3236: add            
+  IL_3237: bgt.un.s       12900
+  IL_3239: ldarg.0        
+  IL_323a: call           UnityEngine.Vector3::get_zero
+  IL_323f: stfld          RatLogic::destination
+  IL_3244: ldarg.0        
+  IL_3245: call           UnityEngine.Time::get_time
+  IL_324a: ldc.r4         0.0
+  IL_324f: ldc.r4         4.0
+  IL_3254: call           UnityEngine.Random::Range
+  IL_3259: add            
+  IL_325a: stfld          RatLogic::pawsTime
+  IL_325f: br             13029
+  IL_3264: ldarg.0        
+  IL_3265: ldfld          RatLogic::destination
+  IL_326a: ldarg.0        
+  IL_326b: call           UnityEngine.Component::get_transform
+  IL_3270: callvirt       UnityEngine.Transform::get_position
+  IL_3275: call           UnityEngine.Vector3::op_Subtraction
+  IL_327a: stloc.2        
+  IL_327b: ldloca.s       local(0x0002)
+  IL_327d: call           UnityEngine.Vector3::get_normalized
+  IL_3282: stloc.0        
+  IL_3283: ldarg.0        
+  IL_3284: ldfld          RatLogic::senses
+  IL_3289: ldc.r4         5.625
+  IL_328e: ldarg.0        
+  IL_328f: ldfld          RatLogic::destination
+  IL_3294: callvirt       DaggerfallWorkshop.Game.EnemySenses::TargetIsWithinYawAngle
+  IL_3299: brtrue.s       12993
+  IL_329b: ldarg.0        
+  IL_329c: call           UnityEngine.Component::get_transform
+  IL_32a1: ldarg.0        
+  IL_32a2: call           UnityEngine.Component::get_transform
+  IL_32a7: callvirt       UnityEngine.Transform::get_forward
+  IL_32ac: ldloc.0        
+  IL_32ad: ldc.r4         0.3490658402442932
+  IL_32b2: ldc.r4         0.0
+  IL_32b7: call           UnityEngine.Vector3::RotateTowards
+  IL_32bc: callvirt       UnityEngine.Transform::set_forward
+  IL_32c1: ldloc.0        
+  IL_32c2: ldarg.0        
+  IL_32c3: ldfld          RatLogic::moveSpeed
+  IL_32c8: call           UnityEngine.Vector3::op_Multiply
+  IL_32cd: stloc.1        
+  IL_32ce: ldarg.0        
+  IL_32cf: ldfld          RatLogic::controller
+  IL_32d4: ldloc.1        
+  IL_32d5: call           UnityEngine.Time::get_deltaTime
+  IL_32da: call           UnityEngine.Vector3::op_Multiply
+  IL_32df: callvirt       UnityEngine.CharacterController::Move
+  IL_32e4: pop            
+  IL_32e5: call           UnityEngine.Time::get_time
+  IL_32ea: ldarg.0        
+  IL_32eb: ldfld          RatLogic::lastChoiceTime
+  IL_32f0: ldc.r4         6.0
+  IL_32f5: add            
+  IL_32f6: ble.un.s       13059
+  IL_32f8: ldarg.0        
+  IL_32f9: call           UnityEngine.Vector3::get_zero
+  IL_32fe: stfld          RatLogic::destination
+  IL_3303: ret            
+
+---- RatLogic::ChooseDestination rva=5104
+  maxstack=4 locals_sig=token(0x11000032) size=263
+  IL_3310: ldarg.0        
+  IL_3311: call           UnityEngine.Time::get_time
+  IL_3316: stfld          RatLogic::lastChoiceTime
+  IL_331b: ldarg.0        
+  IL_331c: ldfld          RatLogic::pointsOfInterest
+  IL_3321: callvirt       ::GetEnumerator
+  IL_3326: stloc.s        local(0x0004)
+  IL_3328: br.s           13175
+  IL_332a: ldloca.s       local(0x0004)
+  IL_332c: call           ::get_Current
+  IL_3331: stloc.s        local(0x0005)
+  IL_3333: ldarg.0        
+  IL_3334: call           UnityEngine.Component::get_transform
+  IL_3339: callvirt       UnityEngine.Transform::get_position
+  IL_333e: ldloc.s        local(0x0005)
+  IL_3340: call           UnityEngine.Vector3::Distance
+  IL_3345: stloc.0        
+  IL_3346: ldloc.0        
+  IL_3347: ldc.r4         0.30000001192092896
+  IL_334c: ble.un.s       13175
+  IL_334e: ldloc.0        
+  IL_334f: ldc.r4         6.0
+  IL_3354: bge.un.s       13175
+  IL_3356: ldc.i4.s       13
+  IL_3358: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_335d: brfalse.s      13175
+  IL_335f: ldarg.0        
+  IL_3360: ldloc.s        local(0x0005)
+  IL_3362: ldloc.0        
+  IL_3363: call           RatLogic::CanReach
+  IL_3368: brfalse.s      13175
+  IL_336a: ldarg.0        
+  IL_336b: ldloc.s        local(0x0005)
+  IL_336d: stfld          RatLogic::destination
+  IL_3372: leave          13334
+  IL_3377: ldloca.s       local(0x0004)
+  IL_3379: call           ::MoveNext
+  IL_337e: brtrue.s       13098
+  IL_3380: leave.s        13200
+  IL_3382: ldloca.s       local(0x0004)
+  IL_3384: constrained.   typespec:1b00000a
+  IL_338a: callvirt       System.IDisposable::Dispose
+  IL_338f: endfinally     
+  IL_3390: ldarg.0        
+  IL_3391: call           UnityEngine.Component::get_transform
+  IL_3396: callvirt       UnityEngine.Transform::get_position
+  IL_339b: ldfld          UnityEngine.Vector3::x
+  IL_33a0: ldc.r4         -2.0
+  IL_33a5: ldc.r4         2.0
+  IL_33aa: call           UnityEngine.Random::Range
+  IL_33af: add            
+  IL_33b0: stloc.1        
+  IL_33b1: ldarg.0        
+  IL_33b2: call           UnityEngine.Component::get_transform
+  IL_33b7: callvirt       UnityEngine.Transform::get_position
+  IL_33bc: ldfld          UnityEngine.Vector3::z
+  IL_33c1: ldc.r4         -2.0
+  IL_33c6: ldc.r4         2.0
+  IL_33cb: call           UnityEngine.Random::Range
+  IL_33d0: add            
+  IL_33d1: stloc.2        
+  IL_33d2: ldloca.s       local(0x0003)
+  IL_33d4: ldloc.1        
+  IL_33d5: ldarg.0        
+  IL_33d6: call           UnityEngine.Component::get_transform
+  IL_33db: callvirt       UnityEngine.Transform::get_position
+  IL_33e0: ldfld          UnityEngine.Vector3::y
+  IL_33e5: ldloc.2        
+  IL_33e6: call           UnityEngine.Vector3::.ctor
+  IL_33eb: ldarg.0        
+  IL_33ec: call           UnityEngine.Component::get_transform
+  IL_33f1: callvirt       UnityEngine.Transform::get_position
+  IL_33f6: ldloc.3        
+  IL_33f7: call           UnityEngine.Vector3::Distance
+  IL_33fc: stloc.0        
+  IL_33fd: ldloc.0        
+  IL_33fe: ldc.r4         0.30000001192092896
+  IL_3403: ble.un.s       13334
+  IL_3405: ldarg.0        
+  IL_3406: ldloc.3        
+  IL_3407: ldloc.0        
+  IL_3408: call           RatLogic::CanReach
+  IL_340d: brfalse.s      13334
+  IL_340f: ldarg.0        
+  IL_3410: ldloc.3        
+  IL_3411: stfld          RatLogic::destination
+  IL_3416: ret            
+
+---- RatLogic::CanReach rva=5228
+  maxstack=5 locals_sig=token(0x11000033) size=183
+  IL_3434: ldarg.0        
+  IL_3435: call           UnityEngine.Component::get_transform
+  IL_343a: callvirt       UnityEngine.Transform::get_position
+  IL_343f: ldfld          UnityEngine.Vector3::y
+  IL_3444: ldarg.1        
+  IL_3445: ldfld          UnityEngine.Vector3::y
+  IL_344a: sub            
+  IL_344b: call           UnityEngine.Mathf::Abs
+  IL_3450: ldarg.0        
+  IL_3451: ldfld          RatLogic::controller
+  IL_3456: callvirt       UnityEngine.CharacterController::get_radius
+  IL_345b: ldc.r4         0.05000000074505806
+  IL_3460: add            
+  IL_3461: ble.un.s       13413
+  IL_3463: ldc.i4.0       
+  IL_3464: ret            
+  IL_3465: ldarga.s       argument(0x0001)
+  IL_3467: ldarg.1        
+  IL_3468: ldfld          UnityEngine.Vector3::x
+  IL_346d: ldarg.0        
+  IL_346e: call           UnityEngine.Component::get_transform
+  IL_3473: callvirt       UnityEngine.Transform::get_position
+  IL_3478: ldfld          UnityEngine.Vector3::y
+  IL_347d: ldarg.1        
+  IL_347e: ldfld          UnityEngine.Vector3::z
+  IL_3483: call           UnityEngine.Vector3::.ctor
+  IL_3488: ldarg.1        
+  IL_3489: call           UnityEngine.Vector3::get_down
+  IL_348e: ldarg.0        
+  IL_348f: ldfld          RatLogic::controller
+  IL_3494: callvirt       UnityEngine.CharacterController::get_radius
+  IL_3499: ldc.r4         0.05000000074505806
+  IL_349e: add            
+  IL_349f: call           UnityEngine.Physics::Raycast
+  IL_34a4: brtrue.s       13480
+  IL_34a6: ldc.i4.0       
+  IL_34a7: ret            
+  IL_34a8: ldarg.1        
+  IL_34a9: ldarg.0        
+  IL_34aa: call           UnityEngine.Component::get_transform
+  IL_34af: callvirt       UnityEngine.Transform::get_position
+  IL_34b4: call           UnityEngine.Vector3::op_Subtraction
+  IL_34b9: stloc.2        
+  IL_34ba: ldloca.s       local(0x0002)
+  IL_34bc: call           UnityEngine.Vector3::get_normalized
+  IL_34c1: stloc.0        
+  IL_34c2: ldarg.0        
+  IL_34c3: call           UnityEngine.Component::get_transform
+  IL_34c8: callvirt       UnityEngine.Transform::get_position
+  IL_34cd: ldarg.0        
+  IL_34ce: ldfld          RatLogic::controller
+  IL_34d3: callvirt       UnityEngine.CharacterController::get_radius
+  IL_34d8: ldc.r4         0.029999999329447746
+  IL_34dd: add            
+  IL_34de: ldloc.0        
+  IL_34df: ldloca.s       local(0x0001)
+  IL_34e1: ldarg.2        
+  IL_34e2: call           UnityEngine.Physics::SphereCast
+  IL_34e7: ldc.i4.0       
+  IL_34e8: ceq            
+  IL_34ea: ret            
+
+---- RatLogic::.ctor rva=52eb
+  maxstack=8 locals_sig=None size=18
+  IL_34ec: ldarg.0        
+  IL_34ed: newobj         ::.ctor
+  IL_34f2: stfld          RatLogic::pointsOfInterest
+  IL_34f7: ldarg.0        
+  IL_34f8: call           UnityEngine.MonoBehaviour::.ctor
+  IL_34fd: ret            
+==== TYPE TemperedInteriors.StaticBillboard (fields: [])
+
+---- StaticBillboard::SetMaterial rva=5300
+  maxstack=4 locals_sig=token(0x11000034) size=119
+  IL_350c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_3511: stloc.0        
+  IL_3512: ldloc.0        
+  IL_3513: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_IsReady
+  IL_3518: brtrue.s       13596
+  IL_351a: ldnull         
+  IL_351b: ret            
+  IL_351c: ldarg.0        
+  IL_351d: call           methodspec:UnityEngine.Component::GetComponent
+  IL_3522: stloc.1        
+  IL_3523: ldc.i4.2       
+  IL_3524: ldc.i4.1       
+  IL_3525: ldc.r4         0.0
+  IL_352a: ldc.r4         0.0
+  IL_352f: call           DaggerfallWorkshop.MaterialReader::CreateStandardMaterial
+  IL_3534: stloc.2        
+  IL_3535: ldloc.2        
+  IL_3536: ldarg.1        
+  IL_3537: callvirt       UnityEngine.Material::set_mainTexture
+  IL_353c: ldloc.0        
+  IL_353d: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MeshReader
+  IL_3542: ldarg.2        
+  IL_3543: callvirt       DaggerfallWorkshop.MeshReader::GetSimpleBillboardMesh
+  IL_3548: stloc.3        
+  IL_3549: ldarg.0        
+  IL_354a: call           methodspec:UnityEngine.Component::GetComponent
+  IL_354f: stloc.s        local(0x0004)
+  IL_3551: ldloc.s        local(0x0004)
+  IL_3553: callvirt       UnityEngine.MeshFilter::get_sharedMesh
+  IL_3558: stloc.s        local(0x0005)
+  IL_355a: ldloc.3        
+  IL_355b: call           UnityEngine.Object::op_Implicit
+  IL_3560: brfalse.s      13681
+  IL_3562: ldloc.s        local(0x0004)
+  IL_3564: ldloc.3        
+  IL_3565: callvirt       UnityEngine.MeshFilter::set_sharedMesh
+  IL_356a: ldloc.1        
+  IL_356b: ldloc.2        
+  IL_356c: callvirt       UnityEngine.Renderer::set_sharedMaterial
+  IL_3571: ldloc.s        local(0x0005)
+  IL_3573: call           UnityEngine.Object::op_Implicit
+  IL_3578: brfalse.s      13697
+  IL_357a: ldloc.s        local(0x0005)
+  IL_357c: call           UnityEngine.Object::Destroy
+  IL_3581: ldloc.2        
+  IL_3582: ret            
+
+---- StaticBillboard::.ctor rva=2eb6
+  maxstack=8 locals_sig=None size=7
+  IL_10b7: ldarg.0        
+  IL_10b8: call           UnityEngine.MonoBehaviour::.ctor
+  IL_10bd: ret            
+==== TYPE TemperedInteriors.Textures (fields: ['value__', 'BedEndHi', 'BedEndLow', 'BedSideHi', 'BedSideLow', 'BedTopHi', 'BedTopLow', 'WardrobeFrontHi', 'WardrobeFrontEdgeHi', 'WardrobeSideEdgeHi', 'WardrobeSideHi', 'DoorHi', 'CarpetLow', 'CarpetEdgeLow1', 'CarpetEdgeLow2', 'TapestryLow', 'Cord', 'Chain', 'Stain', 'FoodBit'])
+==== TYPE TemperedInteriors.TexturesExtension (fields: ['dict'])
+
+---- TexturesExtension::Get rva=5383
+  maxstack=8 locals_sig=None size=12
+  IL_3584: ldsfld         TexturesExtension::dict
+  IL_3589: ldarg.0        
+  IL_358a: callvirt       ::get_Item
+  IL_358f: ret            
+
+---- TexturesExtension::Load rva=5390
+  maxstack=5 locals_sig=token(0x11000035) size=180
+  IL_359c: ldc.i4.1       
+  IL_359d: stloc.0        
+  IL_359e: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_35a3: stloc.1        
+  IL_35a4: ldtoken        typedef:TemperedInteriors.Textures
+  IL_35a9: call           System.Type::GetTypeFromHandle
+  IL_35ae: call           System.Enum::GetValues
+  IL_35b3: callvirt       System.Array::GetEnumerator
+  IL_35b8: stloc.2        
+  IL_35b9: br.s           13860
+  IL_35bb: ldloc.2        
+  IL_35bc: callvirt       System.Collections.IEnumerator::get_Current
+  IL_35c1: unbox.any      typedef:TemperedInteriors.Textures
+  IL_35c6: stloc.3        
+  IL_35c7: ldloc.1        
+  IL_35c8: ldloca.s       local(0x0003)
+  IL_35ca: constrained.   typedef:TemperedInteriors.Textures
+  IL_35d0: callvirt       System.Object::ToString
+  IL_35d5: ldc.i4.0       
+  IL_35d6: newobj         ::.ctor
+  IL_35db: ldloca.s       local(0x0004)
+  IL_35dd: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::TryGetAsset
+  IL_35e2: brfalse.s      13833
+  IL_35e4: ldloc.s        local(0x0004)
+  IL_35e6: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_35eb: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_35f0: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_35f5: callvirt       UnityEngine.Texture::set_filterMode
+  IL_35fa: ldsfld         TexturesExtension::dict
+  IL_35ff: ldloc.3        
+  IL_3600: ldloc.s        local(0x0004)
+  IL_3602: callvirt       ::Add
+  IL_3607: br.s           13860
+  IL_3609: ldstr          "Unable to load texture for key '{0}'"
+  IL_360e: ldc.i4.1       
+  IL_360f: newarr         typeref:System.Object
+  IL_3614: dup            
+  IL_3615: ldc.i4.0       
+  IL_3616: ldloc.3        
+  IL_3617: box            typedef:TemperedInteriors.Textures
+  IL_361c: stelem.ref     
+  IL_361d: call           UnityEngine.Debug::LogWarningFormat
+  IL_3622: ldc.i4.0       
+  IL_3623: stloc.0        
+  IL_3624: ldloc.2        
+  IL_3625: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_362a: brtrue.s       13755
+  IL_362c: leave.s        13890
+  IL_362e: ldloc.2        
+  IL_362f: isinst         typeref:System.IDisposable
+  IL_3634: stloc.s        local(0x0005)
+  IL_3636: ldloc.s        local(0x0005)
+  IL_3638: brfalse.s      13889
+  IL_363a: ldloc.s        local(0x0005)
+  IL_363c: callvirt       System.IDisposable::Dispose
+  IL_3641: endfinally     
+  IL_3642: ldloc.0        
+  IL_3643: brfalse.s      13903
+  IL_3645: ldstr          "All textures successfully loaded"
+  IL_364a: call           UnityEngine.Debug::Log
+  IL_364f: ret            
+
+---- TexturesExtension::.cctor rva=5460
+  maxstack=8 locals_sig=None size=11
+  IL_3661: newobj         ::.ctor
+  IL_3666: stsfld         TexturesExtension::dict
+  IL_366b: ret            
+==== TYPE .Room (fields: ['Bounds', 'DoorCount'])
+
+---- Room::.ctor rva=546c
+  maxstack=8 locals_sig=None size=21
+  IL_366d: ldarg.0        
+  IL_366e: call           System.Object::.ctor
+  IL_3673: ldarg.0        
+  IL_3674: ldarg.1        
+  IL_3675: stfld          Room::Bounds
+  IL_367a: ldarg.0        
+  IL_367b: ldc.i4.1       
+  IL_367c: stfld          Room::DoorCount
+  IL_3681: ret            

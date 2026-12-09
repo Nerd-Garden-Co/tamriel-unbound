@@ -1,0 +1,1297 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE NewPotionsForApothecaries.NewPotionsForApothecariesMod (fields: ['mod'])
+
+---- NewPotionsForApothecariesMod::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         NewPotionsForApothecariesMod::mod
+  IL_025c: ldsfld         NewPotionsForApothecariesMod::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- NewPotionsForApothecariesMod::Awake rva=2072
+  maxstack=8 locals_sig=None size=17
+  IL_0273: call           NewPotionsForApothecariesMod::InitMod
+  IL_0278: ldsfld         NewPotionsForApothecariesMod::mod
+  IL_027d: ldc.i4.1       
+  IL_027e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0283: ret            
+
+---- NewPotionsForApothecariesMod::InitMod rva=2084
+  maxstack=3 locals_sig=None size=275
+  IL_0290: ldstr          "Begin mod init: NewPotionsForApothecaries"
+  IL_0295: call           UnityEngine.Debug::Log
+  IL_029a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_029f: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_02a4: newobj         PotionOfEmissary::.ctor
+  IL_02a9: ldc.i4.1       
+  IL_02aa: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_02af: pop            
+  IL_02b0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02b5: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_02ba: newobj         PotionOfRegeneration::.ctor
+  IL_02bf: ldc.i4.1       
+  IL_02c0: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_02c5: pop            
+  IL_02c6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02cb: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_02d0: newobj         PotionOfJumping::.ctor
+  IL_02d5: ldc.i4.1       
+  IL_02d6: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_02db: pop            
+  IL_02dc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02e1: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_02e6: newobj         PotionOfExorcism::.ctor
+  IL_02eb: ldc.i4.1       
+  IL_02ec: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_02f1: pop            
+  IL_02f2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02f7: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_02fc: newobj         PotionOfAcrobat::.ctor
+  IL_0301: ldc.i4.1       
+  IL_0302: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_0307: pop            
+  IL_0308: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_030d: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_0312: newobj         PotionOfHolyAura::.ctor
+  IL_0317: ldc.i4.1       
+  IL_0318: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_031d: pop            
+  IL_031e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0323: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_0328: newobj         PotionOfArcaneProtection::.ctor
+  IL_032d: ldc.i4.1       
+  IL_032e: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_0333: pop            
+  IL_0334: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0339: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_033e: newobj         PotionOfForge::.ctor
+  IL_0343: ldc.i4.1       
+  IL_0344: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_0349: pop            
+  IL_034a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_034f: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_0354: newobj         PotionOfMagicAbsorption::.ctor
+  IL_0359: ldc.i4.1       
+  IL_035a: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_035f: pop            
+  IL_0360: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0365: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_036a: newobj         PotionOfShielding::.ctor
+  IL_036f: ldc.i4.1       
+  IL_0370: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_0375: pop            
+  IL_0376: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_037b: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_0380: newobj         PotionOfMagickaRenewal::.ctor
+  IL_0385: ldc.i4.1       
+  IL_0386: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_038b: pop            
+  IL_038c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0391: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_0396: newobj         PotionOfMagickaRegeneration::.ctor
+  IL_039b: ldc.i4.1       
+  IL_039c: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_03a1: pop            
+  IL_03a2: ret            
+
+---- NewPotionsForApothecariesMod::.ctor rva=21a3
+  maxstack=8 locals_sig=None size=7
+  IL_03a4: ldarg.0        
+  IL_03a5: call           UnityEngine.MonoBehaviour::.ctor
+  IL_03aa: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfAcrobat (fields: ['EffectKey'])
+
+---- PotionOfAcrobat::SetProperties rva=21ac
+  maxstack=2 locals_sig=None size=90
+  IL_03b8: ldarg.0        
+  IL_03b9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_03be: ldsfld         PotionOfAcrobat::EffectKey
+  IL_03c3: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_03c8: ldarg.0        
+  IL_03c9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_03ce: ldc.i4.1       
+  IL_03cf: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_03d4: ldarg.0        
+  IL_03d5: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_03da: ldc.i4.1       
+  IL_03db: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_03e0: ldarg.0        
+  IL_03e1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_03e6: ldc.i4.s       16
+  IL_03e8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_03ed: ldarg.0        
+  IL_03ee: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_03f3: ldc.i4.2       
+  IL_03f4: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_03f9: ldarg.0        
+  IL_03fa: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_03ff: ldc.i4.1       
+  IL_0400: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0405: ldarg.0        
+  IL_0406: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_040b: ldc.i4.1       
+  IL_040c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0411: ret            
+
+---- PotionOfAcrobat::SetPotionProperties rva=2214
+  maxstack=6 locals_sig=token(0x11000001) size=80
+  IL_0420: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0425: ldc.i4.s       16
+  IL_0427: ldc.i4.s       16
+  IL_0429: ldc.i4.s       12
+  IL_042b: ldc.i4.s       12
+  IL_042d: ldc.i4.1       
+  IL_042e: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0433: pop            
+  IL_0434: ldstr          "climbing"
+  IL_0439: ldc.i4.s       45
+  IL_043b: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0440: ldc.i4.3       
+  IL_0441: newarr         typeref:System.Int32
+  IL_0446: dup            
+  IL_0447: ldtoken        <PrivateImplementationDetails>::8043950987F50F1D98A2271F0AA628CCEFC97F1E
+  IL_044c: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0451: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0456: stloc.0        
+  IL_0457: ldarg.0        
+  IL_0458: ldc.i4.1       
+  IL_0459: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_045e: dup            
+  IL_045f: ldc.i4.0       
+  IL_0460: ldloc.0        
+  IL_0461: stelem.ref     
+  IL_0462: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0467: ldloc.0        
+  IL_0468: ldc.i4.s       14
+  IL_046a: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_046f: ret            
+
+---- PotionOfAcrobat::.ctor rva=2270
+  maxstack=8 locals_sig=None size=7
+  IL_0471: ldarg.0        
+  IL_0472: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Climbing::.ctor
+  IL_0477: ret            
+
+---- PotionOfAcrobat::.cctor rva=2278
+  maxstack=8 locals_sig=None size=11
+  IL_0479: ldstr          "Climbing-Potion"
+  IL_047e: stsfld         PotionOfAcrobat::EffectKey
+  IL_0483: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfArcaneProtection (fields: ['EffectKey'])
+
+---- PotionOfArcaneProtection::SetProperties rva=2284
+  maxstack=2 locals_sig=None size=114
+  IL_0490: ldarg.0        
+  IL_0491: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0496: ldsfld         PotionOfArcaneProtection::EffectKey
+  IL_049b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_04a0: ldarg.0        
+  IL_04a1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04a6: ldc.i4.1       
+  IL_04a7: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_04ac: ldarg.0        
+  IL_04ad: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04b2: ldc.i4.1       
+  IL_04b3: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportChance
+  IL_04b8: ldarg.0        
+  IL_04b9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04be: ldc.i4.1       
+  IL_04bf: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ChanceFunction
+  IL_04c4: ldarg.0        
+  IL_04c5: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04ca: ldc.i4.1       
+  IL_04cb: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_04d0: ldarg.0        
+  IL_04d1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04d6: ldc.i4.s       16
+  IL_04d8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_04dd: ldarg.0        
+  IL_04de: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04e3: ldc.i4.2       
+  IL_04e4: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_04e9: ldarg.0        
+  IL_04ea: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04ef: ldc.i4.1       
+  IL_04f0: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_04f5: ldarg.0        
+  IL_04f6: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_04fb: ldc.i4.1       
+  IL_04fc: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0501: ret            
+
+---- PotionOfArcaneProtection::SetPotionProperties rva=2304
+  maxstack=6 locals_sig=token(0x11000001) size=79
+  IL_0510: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0515: ldc.i4.s       12
+  IL_0517: ldc.i4.s       12
+  IL_0519: ldc.i4.s       14
+  IL_051b: ldc.i4.s       14
+  IL_051d: ldc.i4.1       
+  IL_051e: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0523: pop            
+  IL_0524: ldstr          "spellResistance"
+  IL_0529: ldc.i4.s       60
+  IL_052b: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0530: ldc.i4.4       
+  IL_0531: newarr         typeref:System.Int32
+  IL_0536: dup            
+  IL_0537: ldtoken        <PrivateImplementationDetails>::2EE27C7D06E2F5237ABDF4A18A691FC4DFAAA2B5
+  IL_053c: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0541: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0546: stloc.0        
+  IL_0547: ldarg.0        
+  IL_0548: ldc.i4.1       
+  IL_0549: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_054e: dup            
+  IL_054f: ldc.i4.0       
+  IL_0550: ldloc.0        
+  IL_0551: stelem.ref     
+  IL_0552: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0557: ldloc.0        
+  IL_0558: ldc.i4.2       
+  IL_0559: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_055e: ret            
+
+---- PotionOfArcaneProtection::.ctor rva=235f
+  maxstack=8 locals_sig=None size=7
+  IL_0560: ldarg.0        
+  IL_0561: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.SpellResistance::.ctor
+  IL_0566: ret            
+
+---- PotionOfArcaneProtection::.cctor rva=2367
+  maxstack=8 locals_sig=None size=11
+  IL_0568: ldstr          "SpellResistance-Potion"
+  IL_056d: stsfld         PotionOfArcaneProtection::EffectKey
+  IL_0572: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfEmissary (fields: ['EffectKey'])
+
+---- PotionOfEmissary::SetProperties rva=2374
+  maxstack=2 locals_sig=None size=114
+  IL_0580: ldarg.0        
+  IL_0581: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0586: ldsfld         PotionOfEmissary::EffectKey
+  IL_058b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0590: ldarg.0        
+  IL_0591: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0596: ldc.i4.1       
+  IL_0597: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_059c: ldarg.0        
+  IL_059d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05a2: ldc.i4.1       
+  IL_05a3: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportChance
+  IL_05a8: ldarg.0        
+  IL_05a9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05ae: ldc.i4.1       
+  IL_05af: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ChanceFunction
+  IL_05b4: ldarg.0        
+  IL_05b5: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05ba: ldc.i4.1       
+  IL_05bb: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_05c0: ldarg.0        
+  IL_05c1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05c6: ldc.i4.s       16
+  IL_05c8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_05cd: ldarg.0        
+  IL_05ce: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05d3: ldc.i4.2       
+  IL_05d4: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_05d9: ldarg.0        
+  IL_05da: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05df: ldc.i4.1       
+  IL_05e0: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_05e5: ldarg.0        
+  IL_05e6: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_05eb: ldc.i4.1       
+  IL_05ec: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_05f1: ret            
+
+---- PotionOfEmissary::SetPotionProperties rva=23f4
+  maxstack=6 locals_sig=token(0x11000001) size=80
+  IL_0600: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0605: ldc.i4.s       30
+  IL_0607: ldc.i4.s       30
+  IL_0609: ldc.i4.s       25
+  IL_060b: ldc.i4.s       25
+  IL_060d: ldc.i4.1       
+  IL_060e: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0613: pop            
+  IL_0614: ldstr          "comprehendLanguages"
+  IL_0619: ldc.i4.s       50
+  IL_061b: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0620: ldc.i4.3       
+  IL_0621: newarr         typeref:System.Int32
+  IL_0626: dup            
+  IL_0627: ldtoken        <PrivateImplementationDetails>::F57432B7ED64C690057F98B4D80B407CE3053B64
+  IL_062c: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0631: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0636: stloc.0        
+  IL_0637: ldarg.0        
+  IL_0638: ldc.i4.1       
+  IL_0639: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_063e: dup            
+  IL_063f: ldc.i4.0       
+  IL_0640: ldloc.0        
+  IL_0641: stelem.ref     
+  IL_0642: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0647: ldloc.0        
+  IL_0648: ldc.i4.s       34
+  IL_064a: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_064f: ret            
+
+---- PotionOfEmissary::.ctor rva=2450
+  maxstack=8 locals_sig=None size=7
+  IL_0651: ldarg.0        
+  IL_0652: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.ComprehendLanguages::.ctor
+  IL_0657: ret            
+
+---- PotionOfEmissary::.cctor rva=2458
+  maxstack=8 locals_sig=None size=11
+  IL_0659: ldstr          "ComprehendLanguages-Potion"
+  IL_065e: stsfld         PotionOfEmissary::EffectKey
+  IL_0663: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfExorcism (fields: ['EffectKey'])
+
+---- PotionOfExorcism::SetProperties rva=2464
+  maxstack=2 locals_sig=None size=102
+  IL_0670: ldarg.0        
+  IL_0671: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0676: ldsfld         PotionOfExorcism::EffectKey
+  IL_067b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0680: ldarg.0        
+  IL_0681: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0686: ldc.i4.1       
+  IL_0687: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportChance
+  IL_068c: ldarg.0        
+  IL_068d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0692: ldc.i4.1       
+  IL_0693: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ChanceFunction
+  IL_0698: ldarg.0        
+  IL_0699: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_069e: ldc.i4.1       
+  IL_069f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_06a4: ldarg.0        
+  IL_06a5: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_06aa: ldc.i4.s       16
+  IL_06ac: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_06b1: ldarg.0        
+  IL_06b2: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_06b7: ldc.i4.2       
+  IL_06b8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_06bd: ldarg.0        
+  IL_06be: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_06c3: ldc.i4.1       
+  IL_06c4: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_06c9: ldarg.0        
+  IL_06ca: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_06cf: ldc.i4.1       
+  IL_06d0: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_06d5: ret            
+
+---- PotionOfExorcism::SetPotionProperties rva=24d8
+  maxstack=6 locals_sig=token(0x11000001) size=60
+  IL_06e4: ldstr          "Banishment"
+  IL_06e9: ldc.i4.s       75
+  IL_06eb: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_06f0: ldc.i4.3       
+  IL_06f1: newarr         typeref:System.Int32
+  IL_06f6: dup            
+  IL_06f7: ldtoken        <PrivateImplementationDetails>::3B4B9275665516F2122E5A3074DD549678475527
+  IL_06fc: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0701: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0706: stloc.0        
+  IL_0707: ldarg.0        
+  IL_0708: ldc.i4.1       
+  IL_0709: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_070e: dup            
+  IL_070f: ldc.i4.0       
+  IL_0710: ldloc.0        
+  IL_0711: stelem.ref     
+  IL_0712: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0717: ldloc.0        
+  IL_0718: ldc.i4.s       13
+  IL_071a: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_071f: ret            
+
+---- PotionOfExorcism::.ctor rva=2520
+  maxstack=8 locals_sig=None size=7
+  IL_0721: ldarg.0        
+  IL_0722: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DispelDaedra::.ctor
+  IL_0727: ret            
+
+---- PotionOfExorcism::.cctor rva=2528
+  maxstack=8 locals_sig=None size=11
+  IL_0729: ldstr          "DispelDaedra-Potion"
+  IL_072e: stsfld         PotionOfExorcism::EffectKey
+  IL_0733: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfForge (fields: ['EffectKey'])
+
+---- PotionOfForge::SetProperties rva=2534
+  maxstack=2 locals_sig=None size=90
+  IL_0740: ldarg.0        
+  IL_0741: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0746: ldsfld         PotionOfForge::EffectKey
+  IL_074b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0750: ldarg.0        
+  IL_0751: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0756: ldc.i4.1       
+  IL_0757: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_075c: ldarg.0        
+  IL_075d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0762: ldc.i4.1       
+  IL_0763: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0768: ldarg.0        
+  IL_0769: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_076e: ldc.i4.s       16
+  IL_0770: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0775: ldarg.0        
+  IL_0776: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_077b: ldc.i4.2       
+  IL_077c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0781: ldarg.0        
+  IL_0782: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0787: ldc.i4.1       
+  IL_0788: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_078d: ldarg.0        
+  IL_078e: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0793: ldc.i4.1       
+  IL_0794: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0799: ret            
+
+---- PotionOfForge::SetPotionProperties rva=259c
+  maxstack=6 locals_sig=token(0x11000001) size=80
+  IL_07a8: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_07ad: ldc.i4.s       35
+  IL_07af: ldc.i4.s       35
+  IL_07b1: ldc.i4.s       25
+  IL_07b3: ldc.i4.s       25
+  IL_07b5: ldc.i4.1       
+  IL_07b6: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_07bb: pop            
+  IL_07bc: ldstr          "exteriorAutomapBuildingTypeWeaponSmith"
+  IL_07c1: ldc.i4.s       45
+  IL_07c3: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_07c8: ldc.i4.3       
+  IL_07c9: newarr         typeref:System.Int32
+  IL_07ce: dup            
+  IL_07cf: ldtoken        <PrivateImplementationDetails>::2E6313180931538428D85049366439DB10B9B120
+  IL_07d4: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_07d9: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_07de: stloc.0        
+  IL_07df: ldarg.0        
+  IL_07e0: ldc.i4.1       
+  IL_07e1: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_07e6: dup            
+  IL_07e7: ldc.i4.0       
+  IL_07e8: ldloc.0        
+  IL_07e9: stelem.ref     
+  IL_07ea: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_07ef: ldloc.0        
+  IL_07f0: ldc.i4.s       13
+  IL_07f2: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_07f7: ret            
+
+---- PotionOfForge::.ctor rva=25f8
+  maxstack=8 locals_sig=None size=7
+  IL_07f9: ldarg.0        
+  IL_07fa: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.CreateItem::.ctor
+  IL_07ff: ret            
+
+---- PotionOfForge::.cctor rva=2600
+  maxstack=8 locals_sig=None size=11
+  IL_0801: ldstr          "CreateItem-Potion"
+  IL_0806: stsfld         PotionOfForge::EffectKey
+  IL_080b: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfHolyAura (fields: ['EffectKey'])
+
+---- PotionOfHolyAura::SetProperties rva=260c
+  maxstack=2 locals_sig=None size=102
+  IL_0818: ldarg.0        
+  IL_0819: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_081e: ldsfld         PotionOfHolyAura::EffectKey
+  IL_0823: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0828: ldarg.0        
+  IL_0829: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_082e: ldc.i4.1       
+  IL_082f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportChance
+  IL_0834: ldarg.0        
+  IL_0835: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_083a: ldc.i4.1       
+  IL_083b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ChanceFunction
+  IL_0840: ldarg.0        
+  IL_0841: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0846: ldc.i4.1       
+  IL_0847: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_084c: ldarg.0        
+  IL_084d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0852: ldc.i4.s       16
+  IL_0854: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0859: ldarg.0        
+  IL_085a: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_085f: ldc.i4.2       
+  IL_0860: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0865: ldarg.0        
+  IL_0866: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_086b: ldc.i4.1       
+  IL_086c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0871: ldarg.0        
+  IL_0872: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0877: ldc.i4.1       
+  IL_0878: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_087d: ret            
+
+---- PotionOfHolyAura::SetPotionProperties rva=2680
+  maxstack=6 locals_sig=token(0x11000001) size=60
+  IL_088c: ldstr          "Arkay"
+  IL_0891: ldc.i4.s       65
+  IL_0893: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0898: ldc.i4.4       
+  IL_0899: newarr         typeref:System.Int32
+  IL_089e: dup            
+  IL_089f: ldtoken        <PrivateImplementationDetails>::CD8109D5273012D88BBC50AFB57C9E4D00A45EA5
+  IL_08a4: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_08a9: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_08ae: stloc.0        
+  IL_08af: ldarg.0        
+  IL_08b0: ldc.i4.1       
+  IL_08b1: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_08b6: dup            
+  IL_08b7: ldc.i4.0       
+  IL_08b8: ldloc.0        
+  IL_08b9: stelem.ref     
+  IL_08ba: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_08bf: ldloc.0        
+  IL_08c0: ldc.i4.s       33
+  IL_08c2: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_08c7: ret            
+
+---- PotionOfHolyAura::.ctor rva=26c8
+  maxstack=8 locals_sig=None size=7
+  IL_08c9: ldarg.0        
+  IL_08ca: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.DispelUndead::.ctor
+  IL_08cf: ret            
+
+---- PotionOfHolyAura::.cctor rva=26d0
+  maxstack=8 locals_sig=None size=11
+  IL_08d1: ldstr          "DispelUndead-Potion"
+  IL_08d6: stsfld         PotionOfHolyAura::EffectKey
+  IL_08db: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfJumping (fields: ['EffectKey'])
+
+---- PotionOfJumping::SetProperties rva=26dc
+  maxstack=2 locals_sig=None size=90
+  IL_08e8: ldarg.0        
+  IL_08e9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_08ee: ldsfld         PotionOfJumping::EffectKey
+  IL_08f3: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_08f8: ldarg.0        
+  IL_08f9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_08fe: ldc.i4.1       
+  IL_08ff: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_0904: ldarg.0        
+  IL_0905: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_090a: ldc.i4.1       
+  IL_090b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0910: ldarg.0        
+  IL_0911: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0916: ldc.i4.s       16
+  IL_0918: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_091d: ldarg.0        
+  IL_091e: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0923: ldc.i4.2       
+  IL_0924: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0929: ldarg.0        
+  IL_092a: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_092f: ldc.i4.1       
+  IL_0930: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0935: ldarg.0        
+  IL_0936: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_093b: ldc.i4.1       
+  IL_093c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0941: ret            
+
+---- PotionOfJumping::SetPotionProperties rva=2744
+  maxstack=6 locals_sig=token(0x11000001) size=80
+  IL_0950: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0955: ldc.i4.s       13
+  IL_0957: ldc.i4.s       13
+  IL_0959: ldc.i4.s       11
+  IL_095b: ldc.i4.s       11
+  IL_095d: ldc.i4.1       
+  IL_095e: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0963: pop            
+  IL_0964: ldstr          "jumping"
+  IL_0969: ldc.i4.s       45
+  IL_096b: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0970: ldc.i4.3       
+  IL_0971: newarr         typeref:System.Int32
+  IL_0976: dup            
+  IL_0977: ldtoken        <PrivateImplementationDetails>::F2F31ACDF91C502E2160376D75382A093687E737
+  IL_097c: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0981: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0986: stloc.0        
+  IL_0987: ldarg.0        
+  IL_0988: ldc.i4.1       
+  IL_0989: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_098e: dup            
+  IL_098f: ldc.i4.0       
+  IL_0990: ldloc.0        
+  IL_0991: stelem.ref     
+  IL_0992: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0997: ldloc.0        
+  IL_0998: ldc.i4.s       14
+  IL_099a: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_099f: ret            
+
+---- PotionOfJumping::.ctor rva=27a0
+  maxstack=8 locals_sig=None size=7
+  IL_09a1: ldarg.0        
+  IL_09a2: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Jumping::.ctor
+  IL_09a7: ret            
+
+---- PotionOfJumping::.cctor rva=27a8
+  maxstack=8 locals_sig=None size=11
+  IL_09a9: ldstr          "Jumping-Potion"
+  IL_09ae: stsfld         PotionOfJumping::EffectKey
+  IL_09b3: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfMagickaRegeneration (fields: ['EffectKey'])
+
+---- PotionOfMagickaRegeneration::SetProperties rva=27b4
+  maxstack=2 locals_sig=None size=102
+  IL_09c0: ldarg.0        
+  IL_09c1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_09c6: ldsfld         PotionOfMagickaRegeneration::EffectKey
+  IL_09cb: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_09d0: ldarg.0        
+  IL_09d1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_09d6: ldc.i4.1       
+  IL_09d7: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_09dc: ldarg.0        
+  IL_09dd: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_09e2: ldc.i4.1       
+  IL_09e3: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportMagnitude
+  IL_09e8: ldarg.0        
+  IL_09e9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_09ee: ldc.i4.1       
+  IL_09ef: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_09f4: ldarg.0        
+  IL_09f5: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_09fa: ldc.i4.s       16
+  IL_09fc: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0a01: ldarg.0        
+  IL_0a02: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0a07: ldc.i4.2       
+  IL_0a08: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0a0d: ldarg.0        
+  IL_0a0e: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0a13: ldc.i4.1       
+  IL_0a14: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0a19: ldarg.0        
+  IL_0a1a: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0a1f: ldc.i4.1       
+  IL_0a20: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0a25: ret            
+
+---- PotionOfMagickaRegeneration::SetPotionProperties rva=2828
+  maxstack=6 locals_sig=token(0x11000002) size=73
+  IL_0a34: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0a39: ldc.i4.s       12
+  IL_0a3b: ldc.i4.s       12
+  IL_0a3d: ldc.i4.7       
+  IL_0a3e: ldc.i4.7       
+  IL_0a3f: ldc.i4.1       
+  IL_0a40: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0a45: stloc.0        
+  IL_0a46: ldstr          "regenerate"
+  IL_0a4b: ldc.i4.s       100
+  IL_0a4d: ldloc.0        
+  IL_0a4e: ldc.i4.5       
+  IL_0a4f: newarr         typeref:System.Int32
+  IL_0a54: dup            
+  IL_0a55: ldtoken        <PrivateImplementationDetails>::120B51096CB85D5CF043DCFABDB86064F60C5EBE
+  IL_0a5a: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0a5f: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0a64: stloc.1        
+  IL_0a65: ldarg.0        
+  IL_0a66: ldc.i4.1       
+  IL_0a67: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_0a6c: dup            
+  IL_0a6d: ldc.i4.0       
+  IL_0a6e: ldloc.1        
+  IL_0a6f: stelem.ref     
+  IL_0a70: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0a75: ldloc.1        
+  IL_0a76: ldc.i4.2       
+  IL_0a77: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_0a7c: ret            
+
+---- PotionOfMagickaRegeneration::.ctor rva=287d
+  maxstack=8 locals_sig=None size=7
+  IL_0a7e: ldarg.0        
+  IL_0a7f: call           RegenerateSpellPoints::.ctor
+  IL_0a84: ret            
+
+---- PotionOfMagickaRegeneration::.cctor rva=2885
+  maxstack=8 locals_sig=None size=11
+  IL_0a86: ldstr          "RegenerateSpellPoints-Potion"
+  IL_0a8b: stsfld         PotionOfMagickaRegeneration::EffectKey
+  IL_0a90: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfMagickaRenewal (fields: ['EffectKey'])
+
+---- PotionOfMagickaRenewal::SetProperties rva=2894
+  maxstack=2 locals_sig=None size=90
+  IL_0aa0: ldarg.0        
+  IL_0aa1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0aa6: ldsfld         PotionOfMagickaRenewal::EffectKey
+  IL_0aab: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0ab0: ldarg.0        
+  IL_0ab1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0ab6: ldc.i4.1       
+  IL_0ab7: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportMagnitude
+  IL_0abc: ldarg.0        
+  IL_0abd: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0ac2: ldc.i4.1       
+  IL_0ac3: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0ac8: ldarg.0        
+  IL_0ac9: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0ace: ldc.i4.s       16
+  IL_0ad0: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0ad5: ldarg.0        
+  IL_0ad6: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0adb: ldc.i4.2       
+  IL_0adc: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0ae1: ldarg.0        
+  IL_0ae2: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0ae7: ldc.i4.0       
+  IL_0ae8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0aed: ldarg.0        
+  IL_0aee: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0af3: ldc.i4.1       
+  IL_0af4: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0af9: ret            
+
+---- PotionOfMagickaRenewal::SetPotionProperties rva=28fc
+  maxstack=6 locals_sig=token(0x11000002) size=80
+  IL_0b08: ldloca.s       local(0x0000)
+  IL_0b0a: initobj        typeref:DaggerfallWorkshop.Game.MagicAndEffects.EffectSettings
+  IL_0b10: ldloc.0        
+  IL_0b11: ldc.i4.s       38
+  IL_0b13: ldc.i4.s       38
+  IL_0b15: ldc.i4.s       20
+  IL_0b17: ldc.i4.s       20
+  IL_0b19: ldc.i4.1       
+  IL_0b1a: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0b1f: stloc.0        
+  IL_0b20: ldstr          "magicka"
+  IL_0b25: ldc.i4.s       80
+  IL_0b27: ldloc.0        
+  IL_0b28: ldc.i4.4       
+  IL_0b29: newarr         typeref:System.Int32
+  IL_0b2e: dup            
+  IL_0b2f: ldtoken        <PrivateImplementationDetails>::33BEFD16E06B1DF8C8D5B406ABBB3933657098A6
+  IL_0b34: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0b39: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0b3e: stloc.1        
+  IL_0b3f: ldarg.0        
+  IL_0b40: ldc.i4.1       
+  IL_0b41: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_0b46: dup            
+  IL_0b47: ldc.i4.0       
+  IL_0b48: ldloc.1        
+  IL_0b49: stelem.ref     
+  IL_0b4a: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0b4f: ldloc.1        
+  IL_0b50: ldc.i4.s       14
+  IL_0b52: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_0b57: ret            
+
+---- PotionOfMagickaRenewal::.ctor rva=2958
+  maxstack=8 locals_sig=None size=7
+  IL_0b59: ldarg.0        
+  IL_0b5a: call           HealSpellPointsLogic::.ctor
+  IL_0b5f: ret            
+
+---- PotionOfMagickaRenewal::.cctor rva=2960
+  maxstack=8 locals_sig=None size=11
+  IL_0b61: ldstr          "HealSpellPointsLogic-Potion"
+  IL_0b66: stsfld         PotionOfMagickaRenewal::EffectKey
+  IL_0b6b: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfRegeneration (fields: ['EffectKey'])
+
+---- PotionOfRegeneration::SetProperties rva=296c
+  maxstack=2 locals_sig=None size=102
+  IL_0b78: ldarg.0        
+  IL_0b79: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0b7e: ldsfld         PotionOfRegeneration::EffectKey
+  IL_0b83: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0b88: ldarg.0        
+  IL_0b89: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0b8e: ldc.i4.1       
+  IL_0b8f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_0b94: ldarg.0        
+  IL_0b95: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0b9a: ldc.i4.1       
+  IL_0b9b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportMagnitude
+  IL_0ba0: ldarg.0        
+  IL_0ba1: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0ba6: ldc.i4.1       
+  IL_0ba7: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0bac: ldarg.0        
+  IL_0bad: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0bb2: ldc.i4.s       16
+  IL_0bb4: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0bb9: ldarg.0        
+  IL_0bba: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0bbf: ldc.i4.2       
+  IL_0bc0: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0bc5: ldarg.0        
+  IL_0bc6: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0bcb: ldc.i4.1       
+  IL_0bcc: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0bd1: ldarg.0        
+  IL_0bd2: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0bd7: ldc.i4.1       
+  IL_0bd8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0bdd: ret            
+
+---- PotionOfRegeneration::SetPotionProperties rva=29e0
+  maxstack=6 locals_sig=token(0x11000001) size=76
+  IL_0bec: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0bf1: ldc.i4.7       
+  IL_0bf2: ldc.i4.7       
+  IL_0bf3: ldc.i4.8       
+  IL_0bf4: ldc.i4.8       
+  IL_0bf5: ldc.i4.1       
+  IL_0bf6: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0bfb: pop            
+  IL_0bfc: ldstr          "regenerateHealth"
+  IL_0c01: ldc.i4.s       85
+  IL_0c03: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0c08: ldc.i4.3       
+  IL_0c09: newarr         typeref:System.Int32
+  IL_0c0e: dup            
+  IL_0c0f: ldtoken        <PrivateImplementationDetails>::211FB9A6E818F755470A6214DE074FA684AAF9F0
+  IL_0c14: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0c19: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0c1e: stloc.0        
+  IL_0c1f: ldarg.0        
+  IL_0c20: ldc.i4.1       
+  IL_0c21: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_0c26: dup            
+  IL_0c27: ldc.i4.0       
+  IL_0c28: ldloc.0        
+  IL_0c29: stelem.ref     
+  IL_0c2a: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0c2f: ldloc.0        
+  IL_0c30: ldc.i4.s       16
+  IL_0c32: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_0c37: ret            
+
+---- PotionOfRegeneration::.ctor rva=2a38
+  maxstack=8 locals_sig=None size=7
+  IL_0c39: ldarg.0        
+  IL_0c3a: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Regenerate::.ctor
+  IL_0c3f: ret            
+
+---- PotionOfRegeneration::.cctor rva=2a40
+  maxstack=8 locals_sig=None size=11
+  IL_0c41: ldstr          "Regenerate-Potion"
+  IL_0c46: stsfld         PotionOfRegeneration::EffectKey
+  IL_0c4b: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfShielding (fields: ['EffectKey'])
+
+---- PotionOfShielding::SetProperties rva=2a4c
+  maxstack=2 locals_sig=None size=102
+  IL_0c58: ldarg.0        
+  IL_0c59: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0c5e: ldsfld         PotionOfShielding::EffectKey
+  IL_0c63: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0c68: ldarg.0        
+  IL_0c69: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0c6e: ldc.i4.1       
+  IL_0c6f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_0c74: ldarg.0        
+  IL_0c75: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0c7a: ldc.i4.1       
+  IL_0c7b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportMagnitude
+  IL_0c80: ldarg.0        
+  IL_0c81: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0c86: ldc.i4.1       
+  IL_0c87: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0c8c: ldarg.0        
+  IL_0c8d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0c92: ldc.i4.s       16
+  IL_0c94: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0c99: ldarg.0        
+  IL_0c9a: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0c9f: ldc.i4.2       
+  IL_0ca0: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0ca5: ldarg.0        
+  IL_0ca6: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0cab: ldc.i4.1       
+  IL_0cac: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0cb1: ldarg.0        
+  IL_0cb2: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0cb7: ldc.i4.1       
+  IL_0cb8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0cbd: ret            
+
+---- PotionOfShielding::SetPotionProperties rva=2ac0
+  maxstack=6 locals_sig=token(0x11000001) size=80
+  IL_0ccc: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0cd1: ldc.i4.s       15
+  IL_0cd3: ldc.i4.s       15
+  IL_0cd5: ldc.i4.s       12
+  IL_0cd7: ldc.i4.s       12
+  IL_0cd9: ldc.i4.1       
+  IL_0cda: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0cdf: pop            
+  IL_0ce0: ldstr          "shield"
+  IL_0ce5: ldc.i4.s       70
+  IL_0ce7: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0cec: ldc.i4.4       
+  IL_0ced: newarr         typeref:System.Int32
+  IL_0cf2: dup            
+  IL_0cf3: ldtoken        <PrivateImplementationDetails>::DD9871C0F74A5754B80CB0282DF7C62935AFF17E
+  IL_0cf8: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0cfd: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0d02: stloc.0        
+  IL_0d03: ldarg.0        
+  IL_0d04: ldc.i4.1       
+  IL_0d05: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_0d0a: dup            
+  IL_0d0b: ldc.i4.0       
+  IL_0d0c: ldloc.0        
+  IL_0d0d: stelem.ref     
+  IL_0d0e: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0d13: ldloc.0        
+  IL_0d14: ldc.i4.s       16
+  IL_0d16: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_0d1b: ret            
+
+---- PotionOfShielding::.ctor rva=2b1c
+  maxstack=8 locals_sig=None size=7
+  IL_0d1d: ldarg.0        
+  IL_0d1e: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.Shield::.ctor
+  IL_0d23: ret            
+
+---- PotionOfShielding::.cctor rva=2b24
+  maxstack=8 locals_sig=None size=11
+  IL_0d25: ldstr          "Shield-Potion"
+  IL_0d2a: stsfld         PotionOfShielding::EffectKey
+  IL_0d2f: ret            
+==== TYPE NewPotionsForApothecaries.PotionOfMagicAbsorption (fields: ['EffectKey'])
+
+---- PotionOfMagicAbsorption::SetProperties rva=2b30
+  maxstack=2 locals_sig=None size=114
+  IL_0d3c: ldarg.0        
+  IL_0d3d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d42: ldsfld         PotionOfMagicAbsorption::EffectKey
+  IL_0d47: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0d4c: ldarg.0        
+  IL_0d4d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d52: ldc.i4.1       
+  IL_0d53: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_0d58: ldarg.0        
+  IL_0d59: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d5e: ldc.i4.1       
+  IL_0d5f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportChance
+  IL_0d64: ldarg.0        
+  IL_0d65: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d6a: ldc.i4.1       
+  IL_0d6b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ChanceFunction
+  IL_0d70: ldarg.0        
+  IL_0d71: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d76: ldc.i4.1       
+  IL_0d77: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0d7c: ldarg.0        
+  IL_0d7d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d82: ldc.i4.s       16
+  IL_0d84: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0d89: ldarg.0        
+  IL_0d8a: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d8f: ldc.i4.2       
+  IL_0d90: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedCraftingStations
+  IL_0d95: ldarg.0        
+  IL_0d96: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0d9b: ldc.i4.1       
+  IL_0d9c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::ShowSpellIcon
+  IL_0da1: ldarg.0        
+  IL_0da2: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0da7: ldc.i4.1       
+  IL_0da8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DisableReflectiveEnumeration
+  IL_0dad: ret            
+
+---- PotionOfMagicAbsorption::SetPotionProperties rva=2bb0
+  maxstack=6 locals_sig=token(0x11000001) size=79
+  IL_0dbc: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0dc1: ldc.i4.s       16
+  IL_0dc3: ldc.i4.s       16
+  IL_0dc5: ldc.i4.s       14
+  IL_0dc7: ldc.i4.s       14
+  IL_0dc9: ldc.i4.1       
+  IL_0dca: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetEffectMagnitude
+  IL_0dcf: pop            
+  IL_0dd0: ldstr          "spellAbsorption"
+  IL_0dd5: ldc.i4.s       60
+  IL_0dd7: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::DefaultEffectSettings
+  IL_0ddc: ldc.i4.4       
+  IL_0ddd: newarr         typeref:System.Int32
+  IL_0de2: dup            
+  IL_0de3: ldtoken        <PrivateImplementationDetails>::C9748A5366CD1BE73782318ABDAC2D11305AF11E
+  IL_0de8: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0ded: newobj         DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::.ctor
+  IL_0df2: stloc.0        
+  IL_0df3: ldarg.0        
+  IL_0df4: ldc.i4.1       
+  IL_0df5: newarr         typeref:DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe
+  IL_0dfa: dup            
+  IL_0dfb: ldc.i4.0       
+  IL_0dfc: ldloc.0        
+  IL_0dfd: stelem.ref     
+  IL_0dfe: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::AssignPotionRecipes
+  IL_0e03: ldloc.0        
+  IL_0e04: ldc.i4.2       
+  IL_0e05: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.PotionRecipe::set_TextureRecord
+  IL_0e0a: ret            
+
+---- PotionOfMagicAbsorption::.ctor rva=2c0b
+  maxstack=8 locals_sig=None size=7
+  IL_0e0c: ldarg.0        
+  IL_0e0d: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.SpellAbsorption::.ctor
+  IL_0e12: ret            
+
+---- PotionOfMagicAbsorption::.cctor rva=2c13
+  maxstack=8 locals_sig=None size=11
+  IL_0e14: ldstr          "SpellAbsorption-Potion"
+  IL_0e19: stsfld         PotionOfMagicAbsorption::EffectKey
+  IL_0e1e: ret            
+==== TYPE DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.HealSpellPointsLogic (fields: ['EffectKey'])
+
+---- HealSpellPointsLogic::SetProperties rva=2c20
+  maxstack=4 locals_sig=None size=98
+  IL_0e2c: ldarg.0        
+  IL_0e2d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0e32: ldsfld         HealSpellPointsLogic::EffectKey
+  IL_0e37: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0e3c: ldarg.0        
+  IL_0e3d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0e42: ldc.i4.1       
+  IL_0e43: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportMagnitude
+  IL_0e48: ldarg.0        
+  IL_0e49: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0e4e: ldc.i4.1       
+  IL_0e4f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0e54: ldarg.0        
+  IL_0e55: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0e5a: ldc.i4.s       16
+  IL_0e5c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0e61: ldarg.0        
+  IL_0e62: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0e67: ldc.i4.s       23
+  IL_0e69: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::MagicSkill
+  IL_0e6e: ldarg.0        
+  IL_0e6f: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0e74: ldc.r4         10.0
+  IL_0e79: ldc.r4         15.0
+  IL_0e7e: ldc.r4         0.0
+  IL_0e83: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::MakeEffectCosts
+  IL_0e88: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::MagnitudeCosts
+  IL_0e8d: ret            
+
+---- HealSpellPointsLogic::get_GroupName rva=2c8e
+  maxstack=8 locals_sig=None size=18
+  IL_0e8f: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_0e94: ldstr          "healspellpointslogic"
+  IL_0e99: ldc.i4.0       
+  IL_0e9a: ldc.i4.0       
+  IL_0e9b: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_0ea0: ret            
+
+---- HealSpellPointsLogic::MagicRound rva=2ca4
+  maxstack=5 locals_sig=token(0x11000003) size=109
+  IL_0eb0: ldarg.0        
+  IL_0eb1: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::MagicRound
+  IL_0eb6: ldarg.0        
+  IL_0eb7: ldarg.0        
+  IL_0eb8: ldfld          DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::manager
+  IL_0ebd: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::GetPeeredEntityBehaviour
+  IL_0ec2: stloc.0        
+  IL_0ec3: ldloc.0        
+  IL_0ec4: call           UnityEngine.Object::op_Implicit
+  IL_0ec9: brtrue.s       3788
+  IL_0ecb: ret            
+  IL_0ecc: ldarg.0        
+  IL_0ecd: ldarg.0        
+  IL_0ece: ldfld          DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::caster
+  IL_0ed3: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::GetMagnitude
+  IL_0ed8: stloc.1        
+  IL_0ed9: ldloc.0        
+  IL_0eda: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0edf: ldloc.1        
+  IL_0ee0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::IncreaseMagicka
+  IL_0ee5: pop            
+  IL_0ee6: ldstr          "{0} incremented {1}'s magicka by {2} points"
+  IL_0eeb: ldc.i4.3       
+  IL_0eec: newarr         typeref:System.Object
+  IL_0ef1: dup            
+  IL_0ef2: ldc.i4.0       
+  IL_0ef3: ldarg.0        
+  IL_0ef4: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::get_Key
+  IL_0ef9: stelem.ref     
+  IL_0efa: dup            
+  IL_0efb: ldc.i4.1       
+  IL_0efc: ldloc.0        
+  IL_0efd: ldflda         DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_0f02: constrained.   typeref:DaggerfallWorkshop.EntityTypes
+  IL_0f08: callvirt       System.Object::ToString
+  IL_0f0d: stelem.ref     
+  IL_0f0e: dup            
+  IL_0f0f: ldc.i4.2       
+  IL_0f10: ldloc.1        
+  IL_0f11: box            typeref:System.Int32
+  IL_0f16: stelem.ref     
+  IL_0f17: call           UnityEngine.Debug::LogFormat
+  IL_0f1c: ret            
+
+---- HealSpellPointsLogic::.ctor rva=2d1d
+  maxstack=8 locals_sig=None size=7
+  IL_0f1e: ldarg.0        
+  IL_0f1f: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::.ctor
+  IL_0f24: ret            
+
+---- HealSpellPointsLogic::.cctor rva=2d25
+  maxstack=8 locals_sig=None size=11
+  IL_0f26: ldstr          "HealSpellPointsLogic"
+  IL_0f2b: stsfld         HealSpellPointsLogic::EffectKey
+  IL_0f30: ret            
+==== TYPE DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.RegenerateSpellPoints (fields: ['EffectKey'])
+
+---- RegenerateSpellPoints::SetProperties rva=2d34
+  maxstack=4 locals_sig=None size=141
+  IL_0f40: ldarg.0        
+  IL_0f41: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f46: ldsfld         RegenerateSpellPoints::EffectKey
+  IL_0f4b: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::Key
+  IL_0f50: ldarg.0        
+  IL_0f51: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f56: ldc.i4.1       
+  IL_0f57: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportDuration
+  IL_0f5c: ldarg.0        
+  IL_0f5d: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f62: ldc.i4.1       
+  IL_0f63: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::SupportMagnitude
+  IL_0f68: ldarg.0        
+  IL_0f69: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f6e: ldc.i4.1       
+  IL_0f6f: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedTargets
+  IL_0f74: ldarg.0        
+  IL_0f75: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f7a: ldc.i4.s       16
+  IL_0f7c: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::AllowedElements
+  IL_0f81: ldarg.0        
+  IL_0f82: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f87: ldc.i4.s       23
+  IL_0f89: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::MagicSkill
+  IL_0f8e: ldarg.0        
+  IL_0f8f: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0f94: ldc.r4         80.0
+  IL_0f99: ldc.r4         15.0
+  IL_0f9e: ldc.r4         0.0
+  IL_0fa3: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::MakeEffectCosts
+  IL_0fa8: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::DurationCosts
+  IL_0fad: ldarg.0        
+  IL_0fae: ldflda         DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::properties
+  IL_0fb3: ldc.r4         20.0
+  IL_0fb8: ldc.r4         20.0
+  IL_0fbd: ldc.r4         0.0
+  IL_0fc2: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::MakeEffectCosts
+  IL_0fc7: stfld          DaggerfallWorkshop.Game.MagicAndEffects.EffectProperties::MagnitudeCosts
+  IL_0fcc: ret            
+
+---- RegenerateSpellPoints::get_GroupName rva=2dcd
+  maxstack=8 locals_sig=None size=18
+  IL_0fce: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_0fd3: ldstr          "regeneratespellpoints"
+  IL_0fd8: ldc.i4.0       
+  IL_0fd9: ldc.i4.0       
+  IL_0fda: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_0fdf: ret            
+
+---- RegenerateSpellPoints::get_SpellMakerDescription rva=2de0
+  maxstack=8 locals_sig=None size=21
+  IL_0fe1: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0fe6: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0feb: ldc.i4         1566
+  IL_0ff0: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetRSCTokens
+  IL_0ff5: ret            
+
+---- RegenerateSpellPoints::get_SpellBookDescription rva=2df6
+  maxstack=8 locals_sig=None size=21
+  IL_0ff7: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0ffc: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_1001: ldc.i4         1266
+  IL_1006: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetRSCTokens
+  IL_100b: ret            
+
+---- RegenerateSpellPoints::IsLikeKind rva=2e0c
+  maxstack=8 locals_sig=None size=10
+  IL_100d: ldarg.1        
+  IL_100e: isinst         typedef:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.RegenerateSpellPoints
+  IL_1013: ldnull         
+  IL_1014: cgt.un         
+  IL_1016: ret            
+
+---- RegenerateSpellPoints::AddState rva=2e17
+  maxstack=8 locals_sig=None size=20
+  IL_1018: ldarg.1        
+  IL_1019: dup            
+  IL_101a: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::get_RoundsRemaining
+  IL_101f: ldarg.0        
+  IL_1020: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::get_RoundsRemaining
+  IL_1025: add            
+  IL_1026: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::set_RoundsRemaining
+  IL_102b: ret            
+
+---- RegenerateSpellPoints::MagicRound rva=2e2c
+  maxstack=3 locals_sig=token(0x11000004) size=53
+  IL_1038: ldarg.0        
+  IL_1039: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::MagicRound
+  IL_103e: ldarg.0        
+  IL_103f: ldarg.0        
+  IL_1040: ldfld          DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::manager
+  IL_1045: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::GetPeeredEntityBehaviour
+  IL_104a: stloc.0        
+  IL_104b: ldloc.0        
+  IL_104c: call           UnityEngine.Object::op_Implicit
+  IL_1051: brtrue.s       4180
+  IL_1053: ret            
+  IL_1054: ldloc.0        
+  IL_1055: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_105a: ldarg.0        
+  IL_105b: ldarg.0        
+  IL_105c: ldfld          DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::caster
+  IL_1061: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::GetMagnitude
+  IL_1066: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::IncreaseMagicka
+  IL_106b: pop            
+  IL_106c: ret            
+
+---- RegenerateSpellPoints::.ctor rva=2e6d
+  maxstack=8 locals_sig=None size=7
+  IL_106e: ldarg.0        
+  IL_106f: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.IncumbentEffect::.ctor
+  IL_1074: ret            
+
+---- RegenerateSpellPoints::.cctor rva=2e75
+  maxstack=8 locals_sig=None size=11
+  IL_1076: ldstr          "RegenerateSpellPoints"
+  IL_107b: stsfld         RegenerateSpellPoints::EffectKey
+  IL_1080: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['120B51096CB85D5CF043DCFABDB86064F60C5EBE', '211FB9A6E818F755470A6214DE074FA684AAF9F0', '2E6313180931538428D85049366439DB10B9B120', '2EE27C7D06E2F5237ABDF4A18A691FC4DFAAA2B5', '33BEFD16E06B1DF8C8D5B406ABBB3933657098A6', '3B4B9275665516F2122E5A3074DD549678475527', '8043950987F50F1D98A2271F0AA628CCEFC97F1E', 'C9748A5366CD1BE73782318ABDAC2D11305AF11E', 'CD8109D5273012D88BBC50AFB57C9E4D00A45EA5', 'DD9871C0F74A5754B80CB0282DF7C62935AFF17E', 'F2F31ACDF91C502E2160376D75382A093687E737', 'F57432B7ED64C690057F98B4D80B407CE3053B64'])
+==== TYPE .__StaticArrayInitTypeSize=12 (fields: [])
+==== TYPE .__StaticArrayInitTypeSize=16 (fields: [])
+==== TYPE .__StaticArrayInitTypeSize=20 (fields: [])

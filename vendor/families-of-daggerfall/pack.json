@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "families-of-daggerfall",
+  "title": "DIEP - Families of Daggerfall",
+  "version": "1.1",
+  "author": "RosyTheRascal",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Families of Daggerfall: the people of a home carry one family name, greet by their own disposition, the windows of each building light and darken by its trade's hours, and a home entered after dark goes dark around an intruder who may be caught (Nexus 1053). The three feature switches (BreakInScript, LightsOutScript, TalkWindowScript) are the ruleset's (DIRECTIVE 47)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The three dialogue tables (Text/*.csv), link.xml and modsettings.json byte for byte, the manifest verbatim, the assembly byte for byte with its IL dump (il/, read never run): the law restated in src/systems/living/families/ and crates/tuo-living/src/families/",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/families-of-daggerfall/README.md",
+    "contact": "RosyTheRascal (DfU Lysandus Tomb Discord Server)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1053"
+  },
+  "registry": {
+    "takes": "the three dialogue tables, link.xml, modsettings.json and the manifest verbatim; the assembly byte for byte with its IL dump (il/; the bundle carries none of the nine C# the manifest names); the four laws restated off the IL - window lights by trade and hour, the family name per home and race names for the elf and beast flats, the lights-out break-in with its stealth check, the greeting bands",
+    "upstream": "RosyTheRascal",
+    "readFrom": "shipped `.zip` `Families of Daggerfall-Windows-1053-1-1-2026-06-21T14-59Z` (Nexus 1053), its `diep - families of daggerfall.dfmod` opened by tools/familiesOfDaggerfallExtract.mjs with the tree's UnityFS reader; the DLL dumped with tools/ilDump.py, read never run",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive",
+    "slice": "M2-13 (DIRECTIVE 42 d)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,4423 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "sprite-sounds",
+ "version": "1.2",
+ "law": "src/systems/spriteEmitters.js createSpriteEmitters - one law, two placers: the billboard-derived source (placed_by billboard) and the hand-placed record (placed_by rw)",
+ "record": {
+  "placed_by": "rw",
+  "emitter": "<id> (sprite-sounds.<archive>_<record>) - the envelope and clip pool it draws",
+  "at": "[x, y, z] (the dungeon/room frame the rw- runtime resolves to scene units = metres)",
+  "settings": "{ volume, minDistance, maxDistance, rolloff, loop, randomize } optional - each overrides the envelope's; a key left out keeps the envelope's"
+ },
+ "sounds": [
+  "vendor/sprite-sounds/Sound/SpriteSounds/01010_137.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/087_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10009_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_10.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_103.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_104.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_106.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_107.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_108.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_109.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_11.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_110.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_111.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_113.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_114.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_115.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_116.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_12.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_120.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_121.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_123.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_124.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_125.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_126.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_13.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_136.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_138.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_139.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_14.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_140.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_141.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_15.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_16.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_17.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_18.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_20.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_21.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_22.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_23.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_25.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_26.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_27.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_28.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_29.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_30.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_31.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_32.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_34.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_35.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_4.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_42.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_43.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_44.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_46.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_47.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_48.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_49.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_50.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_51.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_52.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_53.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_54.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_55.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_56.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_57.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_59.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_6.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_60.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_63.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_64.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_65.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_68.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_69.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_7.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_72.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_73.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_74.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_78.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_8.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_80.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_81.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_82.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_83.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_84.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_85.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_86.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_87.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_9.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_90.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_91.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_94.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_95.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/10010_99.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_10.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_11.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_12.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_28.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_29.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_4.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_6.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/100_7.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/101_12.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/176_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/176_1.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/176_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/177_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/177_1.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/177_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/177_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/177_4.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/177_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/178_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/178_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/178_4.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/179_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/179_1.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/179_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/181_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/181_1.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/181_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerCurse.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerDance.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerDream.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerEnchantment.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/182_53.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/182_59.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/183_15.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/183_17.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/184_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/184_34.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_25.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerCurse.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerDance.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerDream.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerEnchantment.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_45.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_54.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/186_59.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/190_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/190_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/195_24.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/195_30.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/195_33.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/198_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_1.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_10.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_11.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_4.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_6.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_7.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_8.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/201_9.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/202_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_11.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_12.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_13.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_14.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_15.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_16.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_17.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_18.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_22.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_23.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_24.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_26.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_35.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/206_36.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/208_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_1.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_16.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_17.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_18.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_19.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_20.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_21.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/210_6.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/211_3.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/211_33.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/211_34.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/211_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/211_6.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_0.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_2.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_4.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_5.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_6.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_8.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/212_9.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/213_8.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/213_9.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_10.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_22.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_41.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_48.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_67.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_68.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_77.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_82.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_83.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/253_84.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/334_12.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/334_14.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/334_7.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerCurse.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerDance.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerDream.ogg",
+  "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerEnchantment.ogg"
+ ],
+ "emitters": [
+  {
+   "id": "sprite-sounds.1010_137",
+   "kind": "sound-emitter",
+   "title": "Camel (01010_137)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/01010_137.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/01010_137.json"
+   ],
+   "target": "billboard archive 1010 record 137 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.87_0",
+   "kind": "sound-emitter",
+   "title": "Campfire (087_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/087_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/087_0.json"
+   ],
+   "target": "billboard archive 87 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10009_3",
+   "kind": "sound-emitter",
+   "title": "Vulture (10009_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10009_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10009_3.json"
+   ],
+   "target": "billboard archive 10009 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_0",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_0.json"
+   ],
+   "target": "billboard archive 10010 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_10",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_10)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_10.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_10.json"
+   ],
+   "target": "billboard archive 10010 record 10 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_103",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_103)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_103.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_103.json"
+   ],
+   "target": "billboard archive 10010 record 103 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_104",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_104)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_104.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_104.json"
+   ],
+   "target": "billboard archive 10010 record 104 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_106",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_106)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_106.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_106.json"
+   ],
+   "target": "billboard archive 10010 record 106 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_107",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_107)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_107.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_107.json"
+   ],
+   "target": "billboard archive 10010 record 107 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_108",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_108)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_108.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_108.json"
+   ],
+   "target": "billboard archive 10010 record 108 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_109",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_109)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_109.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_109.json"
+   ],
+   "target": "billboard archive 10010 record 109 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_11",
+   "kind": "sound-emitter",
+   "title": "Rooster (10010_11)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_11.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_11.json"
+   ],
+   "target": "billboard archive 10010 record 11 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_110",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_110)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_110.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_110.json"
+   ],
+   "target": "billboard archive 10010 record 110 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_111",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_111)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_111.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_111.json"
+   ],
+   "target": "billboard archive 10010 record 111 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_113",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_113)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_113.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_113.json"
+   ],
+   "target": "billboard archive 10010 record 113 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_114",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_114)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_114.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_114.json"
+   ],
+   "target": "billboard archive 10010 record 114 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_115",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_115)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_115.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_115.json"
+   ],
+   "target": "billboard archive 10010 record 115 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_116",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_116)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_116.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_116.json"
+   ],
+   "target": "billboard archive 10010 record 116 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_12",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_12)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_12.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_12.json"
+   ],
+   "target": "billboard archive 10010 record 12 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_120",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_120)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_120.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_120.json"
+   ],
+   "target": "billboard archive 10010 record 120 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_121",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_121)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_121.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_121.json"
+   ],
+   "target": "billboard archive 10010 record 121 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_123",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_123)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_123.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_123.json"
+   ],
+   "target": "billboard archive 10010 record 123 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_124",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_124)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_124.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_124.json"
+   ],
+   "target": "billboard archive 10010 record 124 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_125",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_125)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_125.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_125.json"
+   ],
+   "target": "billboard archive 10010 record 125 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_126",
+   "kind": "sound-emitter",
+   "title": "Goose (10010_126)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_126.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_126.json"
+   ],
+   "target": "billboard archive 10010 record 126 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_13",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_13)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_13.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_13.json"
+   ],
+   "target": "billboard archive 10010 record 13 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_136",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_136)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_136.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_136.json"
+   ],
+   "target": "billboard archive 10010 record 136 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_138",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_138)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_138.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_138.json"
+   ],
+   "target": "billboard archive 10010 record 138 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_139",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_139)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_139.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_139.json"
+   ],
+   "target": "billboard archive 10010 record 139 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_14",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_14)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_14.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_14.json"
+   ],
+   "target": "billboard archive 10010 record 14 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_140",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_140)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_140.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_140.json"
+   ],
+   "target": "billboard archive 10010 record 140 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_141",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_141)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_141.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_141.json"
+   ],
+   "target": "billboard archive 10010 record 141 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_15",
+   "kind": "sound-emitter",
+   "title": "Sheep (10010_15)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_15.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_15.json"
+   ],
+   "target": "billboard archive 10010 record 15 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_16",
+   "kind": "sound-emitter",
+   "title": "Sheep (10010_16)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_16.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_16.json"
+   ],
+   "target": "billboard archive 10010 record 16 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_17",
+   "kind": "sound-emitter",
+   "title": "Sheep (10010_17)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_17.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_17.json"
+   ],
+   "target": "billboard archive 10010 record 17 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_18",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_18)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_18.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_18.json"
+   ],
+   "target": "billboard archive 10010 record 18 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_2",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_2.json"
+   ],
+   "target": "billboard archive 10010 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_20",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_20)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_20.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_20.json"
+   ],
+   "target": "billboard archive 10010 record 20 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_21",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_21)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_21.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_21.json"
+   ],
+   "target": "billboard archive 10010 record 21 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_22",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_22)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_22.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_22.json"
+   ],
+   "target": "billboard archive 10010 record 22 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_23",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_23)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_23.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_23.json"
+   ],
+   "target": "billboard archive 10010 record 23 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_25",
+   "kind": "sound-emitter",
+   "title": "Rooster (10010_25)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_25.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_25.json"
+   ],
+   "target": "billboard archive 10010 record 25 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_26",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_26)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_26.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_26.json"
+   ],
+   "target": "billboard archive 10010 record 26 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_27",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_27)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_27.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_27.json"
+   ],
+   "target": "billboard archive 10010 record 27 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_28",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_28)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_28.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_28.json"
+   ],
+   "target": "billboard archive 10010 record 28 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_29",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_29)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_29.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_29.json"
+   ],
+   "target": "billboard archive 10010 record 29 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_3",
+   "kind": "sound-emitter",
+   "title": "Rooster (10010_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_3.json"
+   ],
+   "target": "billboard archive 10010 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_30",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_30)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_30.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_30.json"
+   ],
+   "target": "billboard archive 10010 record 30 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_31",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_31)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_31.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_31.json"
+   ],
+   "target": "billboard archive 10010 record 31 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_32",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_32)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_32.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_32.json"
+   ],
+   "target": "billboard archive 10010 record 32 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_34",
+   "kind": "sound-emitter",
+   "title": "Pig (10010_34)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_34.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_34.json"
+   ],
+   "target": "billboard archive 10010 record 34 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_35",
+   "kind": "sound-emitter",
+   "title": "Pig (10010_35)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_35.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_35.json"
+   ],
+   "target": "billboard archive 10010 record 35 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_4",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_4)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_4.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_4.json"
+   ],
+   "target": "billboard archive 10010 record 4 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_42",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_42)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_42.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_42.json"
+   ],
+   "target": "billboard archive 10010 record 42 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_43",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_43)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_43.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_43.json"
+   ],
+   "target": "billboard archive 10010 record 43 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_44",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_44)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_44.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_44.json"
+   ],
+   "target": "billboard archive 10010 record 44 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_46",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_46)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_46.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_46.json"
+   ],
+   "target": "billboard archive 10010 record 46 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_47",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_47)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_47.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_47.json"
+   ],
+   "target": "billboard archive 10010 record 47 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_48",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_48)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_48.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_48.json"
+   ],
+   "target": "billboard archive 10010 record 48 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_49",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_49)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_49.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_49.json"
+   ],
+   "target": "billboard archive 10010 record 49 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_5",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_5.json"
+   ],
+   "target": "billboard archive 10010 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_50",
+   "kind": "sound-emitter",
+   "title": "Pigeon (10010_50)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_50.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_50.json"
+   ],
+   "target": "billboard archive 10010 record 50 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_51",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_51)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_51.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_51.json"
+   ],
+   "target": "billboard archive 10010 record 51 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_52",
+   "kind": "sound-emitter",
+   "title": "Horse (10010_52)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_52.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_52.json"
+   ],
+   "target": "billboard archive 10010 record 52 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_53",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_53)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_53.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_53.json"
+   ],
+   "target": "billboard archive 10010 record 53 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_54",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_54)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_54.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_54.json"
+   ],
+   "target": "billboard archive 10010 record 54 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_55",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_55)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_55.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_55.json"
+   ],
+   "target": "billboard archive 10010 record 55 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_56",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_56)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_56.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_56.json"
+   ],
+   "target": "billboard archive 10010 record 56 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_57",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_57)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_57.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_57.json"
+   ],
+   "target": "billboard archive 10010 record 57 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_59",
+   "kind": "sound-emitter",
+   "title": "Camel (10010_59)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_59.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_59.json"
+   ],
+   "target": "billboard archive 10010 record 59 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_6",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_6)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_6.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_6.json"
+   ],
+   "target": "billboard archive 10010 record 6 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_60",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_60)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_60.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_60.json"
+   ],
+   "target": "billboard archive 10010 record 60 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_63",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_63)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_63.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_63.json"
+   ],
+   "target": "billboard archive 10010 record 63 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_64",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_64)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_64.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_64.json"
+   ],
+   "target": "billboard archive 10010 record 64 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_65",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_65)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_65.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_65.json"
+   ],
+   "target": "billboard archive 10010 record 65 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_68",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_68)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_68.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_68.json"
+   ],
+   "target": "billboard archive 10010 record 68 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_69",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_69)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_69.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_69.json"
+   ],
+   "target": "billboard archive 10010 record 69 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_7",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_7)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_7.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_7.json"
+   ],
+   "target": "billboard archive 10010 record 7 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_72",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_72)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_72.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_72.json"
+   ],
+   "target": "billboard archive 10010 record 72 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_73",
+   "kind": "sound-emitter",
+   "title": "Dog (10010_73)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_73.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_73.json"
+   ],
+   "target": "billboard archive 10010 record 73 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_74",
+   "kind": "sound-emitter",
+   "title": "Dog (10010_74)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_74.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_74.json"
+   ],
+   "target": "billboard archive 10010 record 74 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_78",
+   "kind": "sound-emitter",
+   "title": "Dog (10010_78)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_78.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_78.json"
+   ],
+   "target": "billboard archive 10010 record 78 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_8",
+   "kind": "sound-emitter",
+   "title": "Rooster (10010_8)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_8.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_8.json"
+   ],
+   "target": "billboard archive 10010 record 8 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_80",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_80)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_80.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_80.json"
+   ],
+   "target": "billboard archive 10010 record 80 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_81",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_81)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_81.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_81.json"
+   ],
+   "target": "billboard archive 10010 record 81 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_82",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_82)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_82.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_82.json"
+   ],
+   "target": "billboard archive 10010 record 82 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_83",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_83)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_83.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_83.json"
+   ],
+   "target": "billboard archive 10010 record 83 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_84",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_84)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_84.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_84.json"
+   ],
+   "target": "billboard archive 10010 record 84 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_85",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_85)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_85.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_85.json"
+   ],
+   "target": "billboard archive 10010 record 85 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_86",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_86)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_86.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_86.json"
+   ],
+   "target": "billboard archive 10010 record 86 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_87",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_87)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_87.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_87.json"
+   ],
+   "target": "billboard archive 10010 record 87 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_9",
+   "kind": "sound-emitter",
+   "title": "Chicken (10010_9)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_9.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_9.json"
+   ],
+   "target": "billboard archive 10010 record 9 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.1,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_90",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_90)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_90.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_90.json"
+   ],
+   "target": "billboard archive 10010 record 90 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_91",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_91)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_91.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_91.json"
+   ],
+   "target": "billboard archive 10010 record 91 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_94",
+   "kind": "sound-emitter",
+   "title": "Cow (10010_94)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_94.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_94.json"
+   ],
+   "target": "billboard archive 10010 record 94 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_95",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_95)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_95.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_95.json"
+   ],
+   "target": "billboard archive 10010 record 95 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.10010_99",
+   "kind": "sound-emitter",
+   "title": "Bull (10010_99)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_99.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/10010_99.json"
+   ],
+   "target": "billboard archive 10010 record 99 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_0",
+   "kind": "sound-emitter",
+   "title": "Brazier (100_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_0.json"
+   ],
+   "target": "billboard archive 100 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_10",
+   "kind": "sound-emitter",
+   "title": "Flies (100_10)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_10.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_10.json"
+   ],
+   "target": "billboard archive 100 record 10 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_11",
+   "kind": "sound-emitter",
+   "title": "Flies (100_11)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_11.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_11.json"
+   ],
+   "target": "billboard archive 100 record 11 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_12",
+   "kind": "sound-emitter",
+   "title": "Flies (100_12)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_12.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_12.json"
+   ],
+   "target": "billboard archive 100 record 12 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_28",
+   "kind": "sound-emitter",
+   "title": "Flies (100_28)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_28.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_28.json"
+   ],
+   "target": "billboard archive 100 record 28 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_29",
+   "kind": "sound-emitter",
+   "title": "Flies (100_29)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_29.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_29.json"
+   ],
+   "target": "billboard archive 100 record 29 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_4",
+   "kind": "sound-emitter",
+   "title": "Creaking & Flies (100_4)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_4.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_4.json"
+   ],
+   "target": "billboard archive 100 record 4 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_5",
+   "kind": "sound-emitter",
+   "title": "Campfire (100_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_5.json"
+   ],
+   "target": "billboard archive 100 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_6",
+   "kind": "sound-emitter",
+   "title": "Chains Rattling (100_6)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_6.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_6.json"
+   ],
+   "target": "billboard archive 100 record 6 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.100_7",
+   "kind": "sound-emitter",
+   "title": "Chains Rattling (100_7)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_7.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/100_7.json"
+   ],
+   "target": "billboard archive 100 record 7 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.101_12",
+   "kind": "sound-emitter",
+   "title": "Torch (101_12)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/101_12.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/101_12.json"
+   ],
+   "target": "billboard archive 101 record 12 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.176_0",
+   "kind": "sound-emitter",
+   "title": "Chanting Male (176_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/176_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/176_0.json"
+   ],
+   "target": "billboard archive 176 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.176_1",
+   "kind": "sound-emitter",
+   "title": "Chanting Male (176_1)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/176_1.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/176_1.json"
+   ],
+   "target": "billboard archive 176 record 1 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.176_5",
+   "kind": "sound-emitter",
+   "title": "Incanting Male (176_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/176_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/176_5.json"
+   ],
+   "target": "billboard archive 176 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.177_0",
+   "kind": "sound-emitter",
+   "title": "Pulsing Staff (177_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_0.json"
+   ],
+   "target": "billboard archive 177 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.177_1",
+   "kind": "sound-emitter",
+   "title": "Floating Orb (177_1)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_1.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_1.json"
+   ],
+   "target": "billboard archive 177 record 1 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.177_2",
+   "kind": "sound-emitter",
+   "title": "Page Turning (177_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_2.json"
+   ],
+   "target": "billboard archive 177 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.177_3",
+   "kind": "sound-emitter",
+   "title": "Magic Orb (177_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_3.json"
+   ],
+   "target": "billboard archive 177 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.177_4",
+   "kind": "sound-emitter",
+   "title": "Incanting Male (177_4)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_4.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_4.json"
+   ],
+   "target": "billboard archive 177 record 4 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.177_5",
+   "kind": "sound-emitter",
+   "title": "Blacksmith (177_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/177_5.json"
+   ],
+   "target": "billboard archive 177 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 2.0,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.178_2",
+   "kind": "sound-emitter",
+   "title": "Chanting Male (178_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/178_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/178_2.json"
+   ],
+   "target": "billboard archive 178 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.178_3",
+   "kind": "sound-emitter",
+   "title": "Chanting Male (178_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/178_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/178_3.json"
+   ],
+   "target": "billboard archive 178 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.178_4",
+   "kind": "sound-emitter",
+   "title": "King of Worms (178_4)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/178_4.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/178_4.json"
+   ],
+   "target": "billboard archive 178 record 4 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.179_0",
+   "kind": "sound-emitter",
+   "title": "Chanting Female (179_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/179_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/179_0.json"
+   ],
+   "target": "billboard archive 179 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.179_1",
+   "kind": "sound-emitter",
+   "title": "Chanting Female (179_1)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/179_1.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/179_1.json"
+   ],
+   "target": "billboard archive 179 record 1 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.179_2",
+   "kind": "sound-emitter",
+   "title": "Transforming Witch (179_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/179_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/179_2.json"
+   ],
+   "target": "billboard archive 179 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 3.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.181_0",
+   "kind": "sound-emitter",
+   "title": "Chanting Male (181_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/181_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/181_0.json"
+   ],
+   "target": "billboard archive 181 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.181_1",
+   "kind": "sound-emitter",
+   "title": "Chanting Female (181_1)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/181_1.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/181_1.json"
+   ],
+   "target": "billboard archive 181 record 1 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.181_2",
+   "kind": "sound-emitter",
+   "title": "Intoning Male (181_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/181_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/181_2.json"
+   ],
+   "target": "billboard archive 181 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.182_36",
+   "kind": "sound-emitter",
+   "title": "Snake Charmer (182_36)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerCurse.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerDance.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerDream.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_36-SnakeCharmerEnchantment.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_36.json"
+   ],
+   "target": "billboard archive 182 record 36 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": true,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 10.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.182_53",
+   "kind": "sound-emitter",
+   "title": "Bells (182_53)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_53.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_53.json"
+   ],
+   "target": "billboard archive 182 record 53 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 10.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.182_59",
+   "kind": "sound-emitter",
+   "title": "Blacksmith (182_59)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_59.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/182_59.json"
+   ],
+   "target": "billboard archive 182 record 59 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 2.0,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.183_15",
+   "kind": "sound-emitter",
+   "title": "Cackling Crone (183_15)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/183_15.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/183_15.json"
+   ],
+   "target": "billboard archive 183 record 15 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.183_17",
+   "kind": "sound-emitter",
+   "title": "Cackling Crone (183_17)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/183_17.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/183_17.json"
+   ],
+   "target": "billboard archive 183 record 17 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.184_2",
+   "kind": "sound-emitter",
+   "title": "Pen Scratching (184_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/184_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/184_2.json"
+   ],
+   "target": "billboard archive 184 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 2.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.184_34",
+   "kind": "sound-emitter",
+   "title": "Horse (184_34)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/184_34.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/184_34.json"
+   ],
+   "target": "billboard archive 184 record 34 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.186_25",
+   "kind": "sound-emitter",
+   "title": "Page Turning (186_25)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_25.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_25.json"
+   ],
+   "target": "billboard archive 186 record 25 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.186_37",
+   "kind": "sound-emitter",
+   "title": "Snake Charmer (186_37)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerCurse.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerDance.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerDream.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_37-SnakeCharmerEnchantment.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_37.json"
+   ],
+   "target": "billboard archive 186 record 37 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": true,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 10.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.186_45",
+   "kind": "sound-emitter",
+   "title": "Cackling Crone (186_45)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_45.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_45.json"
+   ],
+   "target": "billboard archive 186 record 45 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.186_54",
+   "kind": "sound-emitter",
+   "title": "Bells (186_54)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_54.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_54.json"
+   ],
+   "target": "billboard archive 186 record 54 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 10.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.186_59",
+   "kind": "sound-emitter",
+   "title": "Blacksmith (186_59)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_59.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/186_59.json"
+   ],
+   "target": "billboard archive 186 record 59 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 2.0,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.190_3",
+   "kind": "sound-emitter",
+   "title": "Torch (190_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/190_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/190_3.json"
+   ],
+   "target": "billboard archive 190 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.190_5",
+   "kind": "sound-emitter",
+   "title": "Brazier (190_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/190_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/190_5.json"
+   ],
+   "target": "billboard archive 190 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.195_24",
+   "kind": "sound-emitter",
+   "title": "Horse (195_24)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/195_24.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/195_24.json"
+   ],
+   "target": "billboard archive 195 record 24 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.195_30",
+   "kind": "sound-emitter",
+   "title": "Dripping into Water (195_30)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/195_30.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/195_30.json"
+   ],
+   "target": "billboard archive 195 record 30 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.195_33",
+   "kind": "sound-emitter",
+   "title": "Dripping (195_33)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/195_33.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/195_33.json"
+   ],
+   "target": "billboard archive 195 record 33 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.198_0",
+   "kind": "sound-emitter",
+   "title": "Dripping into Water (198_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/198_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/198_0.json"
+   ],
+   "target": "billboard archive 198 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_0",
+   "kind": "sound-emitter",
+   "title": "Horse (201_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_0.json"
+   ],
+   "target": "billboard archive 201 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_1",
+   "kind": "sound-emitter",
+   "title": "Horse (201_1)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_1.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_1.json"
+   ],
+   "target": "billboard archive 201 record 1 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_10",
+   "kind": "sound-emitter",
+   "title": "Dog Angry (201_10)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_10.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_10.json"
+   ],
+   "target": "billboard archive 201 record 10 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 3.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_11",
+   "kind": "sound-emitter",
+   "title": "Seagull (201_11)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_11.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_11.json"
+   ],
+   "target": "billboard archive 201 record 11 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_2",
+   "kind": "sound-emitter",
+   "title": "Camel (201_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_2.json"
+   ],
+   "target": "billboard archive 201 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_3",
+   "kind": "sound-emitter",
+   "title": "Cow (201_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_3.json"
+   ],
+   "target": "billboard archive 201 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_4",
+   "kind": "sound-emitter",
+   "title": "Cow (201_4)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_4.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_4.json"
+   ],
+   "target": "billboard archive 201 record 4 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_5",
+   "kind": "sound-emitter",
+   "title": "Pig (201_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_5.json"
+   ],
+   "target": "billboard archive 201 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_6",
+   "kind": "sound-emitter",
+   "title": "Pig (201_6)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_6.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_6.json"
+   ],
+   "target": "billboard archive 201 record 6 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_7",
+   "kind": "sound-emitter",
+   "title": "Cat (201_7)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_7.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_7.json"
+   ],
+   "target": "billboard archive 201 record 7 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 3.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_8",
+   "kind": "sound-emitter",
+   "title": "Cat (201_8)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_8.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_8.json"
+   ],
+   "target": "billboard archive 201 record 8 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.201_9",
+   "kind": "sound-emitter",
+   "title": "Dog (201_9)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_9.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/201_9.json"
+   ],
+   "target": "billboard archive 201 record 9 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 4.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.202_2",
+   "kind": "sound-emitter",
+   "title": "Flaming Statue (202_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/202_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/202_2.json"
+   ],
+   "target": "billboard archive 202 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_11",
+   "kind": "sound-emitter",
+   "title": "Flies & Crow (206_11)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_11.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_11.json"
+   ],
+   "target": "billboard archive 206 record 11 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_12",
+   "kind": "sound-emitter",
+   "title": "Flies (206_12)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_12.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_12.json"
+   ],
+   "target": "billboard archive 206 record 12 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_13",
+   "kind": "sound-emitter",
+   "title": "Flies (206_13)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_13.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_13.json"
+   ],
+   "target": "billboard archive 206 record 13 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_14",
+   "kind": "sound-emitter",
+   "title": "Flies (206_14)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_14.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_14.json"
+   ],
+   "target": "billboard archive 206 record 14 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_15",
+   "kind": "sound-emitter",
+   "title": "Flies (206_15)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_15.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_15.json"
+   ],
+   "target": "billboard archive 206 record 15 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_16",
+   "kind": "sound-emitter",
+   "title": "Flies & Crow (206_16)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_16.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_16.json"
+   ],
+   "target": "billboard archive 206 record 16 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_17",
+   "kind": "sound-emitter",
+   "title": "Flies (206_17)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_17.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_17.json"
+   ],
+   "target": "billboard archive 206 record 17 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_18",
+   "kind": "sound-emitter",
+   "title": "Flies (206_18)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_18.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_18.json"
+   ],
+   "target": "billboard archive 206 record 18 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_22",
+   "kind": "sound-emitter",
+   "title": "Flies (206_22)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_22.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_22.json"
+   ],
+   "target": "billboard archive 206 record 22 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_23",
+   "kind": "sound-emitter",
+   "title": "Flies (206_23)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_23.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_23.json"
+   ],
+   "target": "billboard archive 206 record 23 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_24",
+   "kind": "sound-emitter",
+   "title": "Flies (206_24)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_24.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_24.json"
+   ],
+   "target": "billboard archive 206 record 24 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_26",
+   "kind": "sound-emitter",
+   "title": "Creaking & Flies (206_26)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_26.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_26.json"
+   ],
+   "target": "billboard archive 206 record 26 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_35",
+   "kind": "sound-emitter",
+   "title": "Flies (206_35)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_35.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_35.json"
+   ],
+   "target": "billboard archive 206 record 35 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.206_36",
+   "kind": "sound-emitter",
+   "title": "Creaking (206_36)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_36.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/206_36.json"
+   ],
+   "target": "billboard archive 206 record 36 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.208_2",
+   "kind": "sound-emitter",
+   "title": "Boiling Potion (208_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/208_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/208_2.json"
+   ],
+   "target": "billboard archive 208 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 0.2,
+    "maxDistance": 3.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_0",
+   "kind": "sound-emitter",
+   "title": "Brazier (210_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_0.json"
+   ],
+   "target": "billboard archive 210 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_1",
+   "kind": "sound-emitter",
+   "title": "Campfire (210_1)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_1.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_1.json"
+   ],
+   "target": "billboard archive 210 record 1 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_16",
+   "kind": "sound-emitter",
+   "title": "Torch (210_16)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_16.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_16.json"
+   ],
+   "target": "billboard archive 210 record 16 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_17",
+   "kind": "sound-emitter",
+   "title": "Torch (210_17)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_17.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_17.json"
+   ],
+   "target": "billboard archive 210 record 17 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_18",
+   "kind": "sound-emitter",
+   "title": "Torch (210_18)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_18.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_18.json"
+   ],
+   "target": "billboard archive 210 record 18 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_19",
+   "kind": "sound-emitter",
+   "title": "Brazier (210_19)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_19.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_19.json"
+   ],
+   "target": "billboard archive 210 record 19 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_20",
+   "kind": "sound-emitter",
+   "title": "Torch (210_20)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_20.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_20.json"
+   ],
+   "target": "billboard archive 210 record 20 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_21",
+   "kind": "sound-emitter",
+   "title": "Dripping (210_21)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_21.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_21.json"
+   ],
+   "target": "billboard archive 210 record 21 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.210_6",
+   "kind": "sound-emitter",
+   "title": "Torch (210_6)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_6.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/210_6.json"
+   ],
+   "target": "billboard archive 210 record 6 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.211_3",
+   "kind": "sound-emitter",
+   "title": "Flies (211_3)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_3.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_3.json"
+   ],
+   "target": "billboard archive 211 record 3 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.211_33",
+   "kind": "sound-emitter",
+   "title": "Creaking (211_33)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_33.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_33.json"
+   ],
+   "target": "billboard archive 211 record 33 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.211_34",
+   "kind": "sound-emitter",
+   "title": "Creaking (211_34)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_34.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_34.json"
+   ],
+   "target": "billboard archive 211 record 34 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.211_5",
+   "kind": "sound-emitter",
+   "title": "Chains Rattling (211_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_5.json"
+   ],
+   "target": "billboard archive 211 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.211_6",
+   "kind": "sound-emitter",
+   "title": "Chains Rattling (211_6)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_6.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/211_6.json"
+   ],
+   "target": "billboard archive 211 record 6 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_0",
+   "kind": "sound-emitter",
+   "title": "Dripping into Water (212_0)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_0.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_0.json"
+   ],
+   "target": "billboard archive 212 record 0 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_2",
+   "kind": "sound-emitter",
+   "title": "Dripping into Water (212_2)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_2.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_2.json"
+   ],
+   "target": "billboard archive 212 record 2 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_4",
+   "kind": "sound-emitter",
+   "title": "Squeaky Sign (212_4)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_4.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_4.json"
+   ],
+   "target": "billboard archive 212 record 4 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_5",
+   "kind": "sound-emitter",
+   "title": "Squeaky Sign (212_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_5.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_5.json"
+   ],
+   "target": "billboard archive 212 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_6",
+   "kind": "sound-emitter",
+   "title": "Crow (212_6)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_6.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_6.json"
+   ],
+   "target": "billboard archive 212 record 6 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_8",
+   "kind": "sound-emitter",
+   "title": "Dripping (212_8)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_8.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_8.json"
+   ],
+   "target": "billboard archive 212 record 8 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.212_9",
+   "kind": "sound-emitter",
+   "title": "Dripping (212_9)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_9.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/212_9.json"
+   ],
+   "target": "billboard archive 212 record 9 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.213_8",
+   "kind": "sound-emitter",
+   "title": "Dripping (213_8)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/213_8.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/213_8.json"
+   ],
+   "target": "billboard archive 213 record 8 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.213_9",
+   "kind": "sound-emitter",
+   "title": "Dripping (213_9)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/213_9.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/213_9.json"
+   ],
+   "target": "billboard archive 213 record 9 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_10",
+   "kind": "sound-emitter",
+   "title": "Brazier (253_10)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_10.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_10.json"
+   ],
+   "target": "billboard archive 253 record 10 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_22",
+   "kind": "sound-emitter",
+   "title": "Campfire (253_22)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_22.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_22.json"
+   ],
+   "target": "billboard archive 253 record 22 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 0.5,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_41",
+   "kind": "sound-emitter",
+   "title": "Boiling Potion (253_41)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_41.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_41.json"
+   ],
+   "target": "billboard archive 253 record 41 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 0.2,
+    "maxDistance": 3.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_48",
+   "kind": "sound-emitter",
+   "title": "Boiling Potion (253_48)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_48.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_48.json"
+   ],
+   "target": "billboard archive 253 record 48 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.3,
+    "minDistance": 0.2,
+    "maxDistance": 3.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_67",
+   "kind": "sound-emitter",
+   "title": "Dripping (253_67)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_67.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_67.json"
+   ],
+   "target": "billboard archive 253 record 67 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_68",
+   "kind": "sound-emitter",
+   "title": "Dripping (253_68)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_68.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_68.json"
+   ],
+   "target": "billboard archive 253 record 68 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.5,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_77",
+   "kind": "sound-emitter",
+   "title": "Torch (253_77)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_77.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_77.json"
+   ],
+   "target": "billboard archive 253 record 77 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.7,
+    "minDistance": 0.5,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_82",
+   "kind": "sound-emitter",
+   "title": "Flies & Crow (253_82)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_82.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_82.json"
+   ],
+   "target": "billboard archive 253 record 82 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_83",
+   "kind": "sound-emitter",
+   "title": "Flies (253_83)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_83.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_83.json"
+   ],
+   "target": "billboard archive 253 record 83 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.253_84",
+   "kind": "sound-emitter",
+   "title": "Flies (253_84)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_84.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/253_84.json"
+   ],
+   "target": "billboard archive 253 record 84 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 5.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.334_12",
+   "kind": "sound-emitter",
+   "title": "Bells (334_12)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/334_12.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/334_12.json"
+   ],
+   "target": "billboard archive 334 record 12 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 10.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.334_14",
+   "kind": "sound-emitter",
+   "title": "Blacksmith (334_14)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/334_14.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/334_14.json"
+   ],
+   "target": "billboard archive 334 record 14 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 2.0,
+    "maxDistance": 8.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.334_7",
+   "kind": "sound-emitter",
+   "title": "Page Turning (334_7)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/334_7.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/334_7.json"
+   ],
+   "target": "billboard archive 334 record 7 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": false,
+    "loop": true,
+    "volume": 1.0,
+    "minDistance": 1.0,
+    "maxDistance": 6.0,
+    "rolloff": "logarithmic"
+   }
+  },
+  {
+   "id": "sprite-sounds.357_5",
+   "kind": "sound-emitter",
+   "title": "Snake Charmer (357_5)",
+   "law": "src/systems/spriteEmitters.js createSpriteEmitters (placed_by rw) / crates/tuo-audio-law/src/sprite_emitters.rs",
+   "assets": [
+    "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerCurse.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerDance.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerDream.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/357_5-SnakeCharmerEnchantment.ogg",
+    "vendor/sprite-sounds/Sound/SpriteSounds/357_5.json"
+   ],
+   "target": "billboard archive 357 record 5 (the procedural placer); any point (the hand placer)",
+   "settings": {
+    "isMusician": false,
+    "randomize": true,
+    "loop": true,
+    "volume": 0.8,
+    "minDistance": 1.0,
+    "maxDistance": 10.0,
+    "rolloff": "logarithmic"
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE ThiefOverhaulFixerMod.ThiefOverhaulFixer (fields: ['mod', 'openHours', 'closeHours'])
+
+---- ThiefOverhaulFixer::Init rva=2050
+  maxstack=8 locals_sig=None size=44
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         ThiefOverhaulFixer::mod
+  IL_025c: ldsfld         ThiefOverhaulFixer::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ldsfld         ThiefOverhaulFixer::mod
+  IL_0276: ldc.i4.1       
+  IL_0277: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_027c: ret            
+
+---- ThiefOverhaulFixer::Start rva=207d
+  maxstack=8 locals_sig=None size=23
+  IL_027e: ldarg.0        
+  IL_027f: ldfld          ThiefOverhaulFixer::openHours
+  IL_0284: stsfld         DaggerfallWorkshop.Game.PlayerActivate::openHours
+  IL_0289: ldarg.0        
+  IL_028a: ldfld          ThiefOverhaulFixer::closeHours
+  IL_028f: stsfld         DaggerfallWorkshop.Game.PlayerActivate::closeHours
+  IL_0294: ret            
+
+---- ThiefOverhaulFixer::.ctor rva=2095
+  maxstack=8 locals_sig=None size=55
+  IL_0296: ldarg.0        
+  IL_0297: ldc.i4.s       32
+  IL_0299: newarr         typeref:System.Byte
+  IL_029e: dup            
+  IL_029f: ldtoken        <PrivateImplementationDetails>::3F8C855CD784D603A67211C545B0FF79F5DB9C6B
+  IL_02a4: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_02a9: stfld          ThiefOverhaulFixer::openHours
+  IL_02ae: ldarg.0        
+  IL_02af: ldc.i4.s       32
+  IL_02b1: newarr         typeref:System.Byte
+  IL_02b6: dup            
+  IL_02b7: ldtoken        <PrivateImplementationDetails>::CF5DF3E49AC934F02BAFF12418AD5D98E0F77067
+  IL_02bc: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_02c1: stfld          ThiefOverhaulFixer::closeHours
+  IL_02c6: ldarg.0        
+  IL_02c7: call           UnityEngine.MonoBehaviour::.ctor
+  IL_02cc: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['3F8C855CD784D603A67211C545B0FF79F5DB9C6B', 'CF5DF3E49AC934F02BAFF12418AD5D98E0F77067'])
+==== TYPE .__StaticArrayInitTypeSize=32 (fields: [])

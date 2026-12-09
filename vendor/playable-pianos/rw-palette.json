@@ -1,0 +1,44 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "playable-pianos",
+ "version": "1.0",
+ "law": "src/systems/playablePianos.js createPianoPlayer - the click law of model 41120; a hand-placed organ is the same model placed by the rw- runtime, the same click",
+ "record": {
+  "placed_by": "rw",
+  "piano": "playable-pianos.organ",
+  "at": "[x, y, z] (the dungeon/room frame)",
+  "yaw": "degrees optional",
+  "settings": "{} (the scale is the mod's; nothing to set)"
+ },
+ "sounds": [
+  "vendor/playable-pianos/Sound/piano_0.ogg",
+  "vendor/playable-pianos/Sound/piano_1.ogg",
+  "vendor/playable-pianos/Sound/piano_2.ogg",
+  "vendor/playable-pianos/Sound/piano_3.ogg",
+  "vendor/playable-pianos/Sound/piano_4.ogg",
+  "vendor/playable-pianos/Sound/piano_5.ogg",
+  "vendor/playable-pianos/Sound/piano_6.ogg",
+  "vendor/playable-pianos/Sound/piano_7.ogg"
+ ],
+ "pianos": [
+  {
+   "id": "playable-pianos.organ",
+   "kind": "click-sound-model",
+   "title": "Pipe organ, playable (model 41120)",
+   "law": "src/systems/playablePianos.js pianoNoteAt + createPianoPlayer / crates/tuo-audio-law/src/piano.rs",
+   "assets": [
+    "vendor/playable-pianos/Sound/piano_0.ogg",
+    "vendor/playable-pianos/Sound/piano_1.ogg",
+    "vendor/playable-pianos/Sound/piano_2.ogg",
+    "vendor/playable-pianos/Sound/piano_3.ogg",
+    "vendor/playable-pianos/Sound/piano_4.ogg",
+    "vendor/playable-pianos/Sound/piano_5.ogg",
+    "vendor/playable-pianos/Sound/piano_6.ogg",
+    "vendor/playable-pianos/Sound/piano_7.ogg",
+    "vendor/playable-pianos/Sound/sounds.json"
+   ],
+   "target": "model 41120 (TEXTURE.092's pipe organ) - placed as a model, clicked within 3.2",
+   "settings": {}
+  }
+ ]
+}

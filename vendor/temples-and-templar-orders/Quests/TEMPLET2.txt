@@ -1,0 +1,518 @@
+Quest: TEMPLET2
+DisplayName: Taming of Dragonlings
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 Thank Akatosh you're here, %pcn, for
+<ce>                 there is no time like the present to
+<ce>           honour the Great Dragon. Unlike most of Tamriel,
+<ce>             we devote ourselves to preserving the divine
+<ce>          descendants, as challenging as it may be at times.
+<ce>
+<ce>             Two dragonlings have escaped from Holy Grove
+<ce>               and migrated to different locations. Our
+<ce>             attempts to pacify them to date have failed.
+<ce>
+<ce>                  Will you partake in our effort to
+<ce>                       return the dragonlings?
+
+RefuseQuest:  [1001]
+<ce>               They will surely die at the hands of the
+<ce>                fearful and ignorant, then. It saddens
+<ce>                     me that you may be no better
+<ce>                       than the heathens, %ra.
+
+AcceptQuest:  [1002]
+<ce>                    Take these two magical symbols
+<ce>                    with you. They're powerful and
+<ce>                  can pacify even an enraged dragon,
+<ce>                  but they can only be used once and
+<ce>                   their effectiveness is far from
+<ce>                  guaranteed. Each of them seems to
+<ce>                 be linked with the user's spirit or
+<ce>                  mind, respectively. If you run out
+<ce>                of symbols and at least one dragonling
+<ce>                 is still resisting pacification, you
+<ce>                  could still tame the creature with
+<ce>                     the Tame spell. You must go
+<ce>                     to _house1_ in __house1_ for
+<ce>                        the first dragonling.
+<ce>
+<ce>                 We're still searching for the other
+<ce>                  one, so we will send you a letter
+<ce>                         when we learn more.
+<ce>                  One important thing: do not misuse
+<ce>                the symbols as the enchantment inside
+<ce>                    them can have unusual effects.
+<ce>                Akatosh will protect your path, %pcn.
+
+QuestComplete:  [1004]
+<ce>                The monks stationed in Holy Grove have
+<ce>                  witnessed the two dragonlings once
+<ce>                   again and cheer for your health
+<ce>                           and your future.
+<ce>                    Akatosh blessings be upon you.
+
+RumorsDuringQuest:  [1005]
+<ce>                      Ferocious dragonlings from
+<ce>                      __questgiver_ are roaming
+<ce>                      freely in %crn once again.
+
+RumorsPostFailure:  [1006]
+<ce>                    Those dragonlings that escaped
+<ce>                      from __questgiver_ are now
+<ce>                         trophies for a bunch
+<ce>                        of lucky mercenaries.
+
+RumorsPostSuccess:  [1007]
+<ce>                   Some brave %ra actually pacified
+<ce>                       the escaped dragonlings.
+
+QuestorPostSuccess:  [1008]
+<ce>                 I will gladly answer your questions,
+<ce>              %pcn, for saving the children of Akatosh!
+
+QuestorPostFailure:  [1009]
+<ce>                 You left the poor creatures to die.
+<ce>             Akatosh is disappointed with you, my child.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ provided me with
+ the task to pacify two dragonlings
+ with either magical symbols or
+ with help of a Tame spell. The
+ first one is located in
+ _house1_, in __house1_ area.
+ The location of the second
+ creature will be provided 
+ to me in a letter. 
+ I have =timer_ days left.
+
+Message:  1011
+<ce>                     Do you want to use the magic
+<ce>                     symbol to pacify a beast? If
+<ce>                    not, you could try harnessing
+<ce>                    the power inside for personal
+<ce>                           desires, despite
+<ce>                       __questgiver_ warnings.
+
+Message:  1012
+<ce>                     You choose to use the power
+<ce>                   of the symbol for personal gain.
+<ce>                 You feel a surge of mystical energy
+<ce>                nearby that conjures a potion for you.
+<ce>                Unfortunately, a dragonling was caught
+<ce>                        in the surge and died.
+<ce>
+<ce>                    You failed to save the beast.
+
+Message:  1015
+<ce>                Your powerful mind maintains the link
+<ce>                  with the symbol and the dragonling
+<ce>                       is finally calming down.
+
+Message:  1016
+<ce>                  Your dull mind could not maintain
+<ce>                     the link with the symbol and
+<ce>                           nothing happens.
+
+Message:  1017
+<ce>                Your heroic spirit maintains the link
+<ce>                  with the symbol and the dragonling
+<ce>                       is finally calming down.
+
+Message:  1018
+<ce>               Your unworthy spirit could not maintain
+<ce>            the link with the symbol and nothing happens.
+
+Message:  1019
+<ce>               Having cast the Tame spell, you observe
+<ce>                   the dragonling's fury supplanted
+<ce>                            by drowsiness.
+
+Message:  1020
+<ce>                  Just after you finished pacifying
+<ce>                   the dragonling, an Order of the
+<ce>                  Hour templar entered the building.
+<ce>
+<ce>                 He quickly thanked you for assisting
+<ce>                 in a difficult task and assured you
+<ce>                    that a letter should be on its
+<ce>                             way to you.
+
+Message:  1021
+<ce>                 Your attempt to kill the dragonling
+<ce>               unsurprisingly made the creature panic.
+
+Message:  1022
+<ce>          Now you're a dragon slayer and __questgiver_ will
+<ce>                    not forgive you any time soon.
+
+Message:  1023
+<ce>                              Dear %pcn,
+<ce>                 Greetings from _questgiver_. We have
+<ce>                 learned that the other dragonling is
+<ce>               in __house2_ area. The fearful townsfolk
+<ce>              have hired a group of mercenaries to hunt
+<ce>                it down. Be very cautious and prepare
+<ce>                       for potential bloodshed.
+
+Message:  1024
+<ce>                A well dressed member of __questgiver_
+<ce>                approaches you and hands over a clean
+<ce>                  looking  parchment. It seems that
+<ce>                    they located the second beast.
+
+Message:  1025
+%qdt:
+ __questgiver_ provided me with
+ the location of the last creature.
+ It is a __house2_ area. A group
+ of mercenaries seems to be on 
+ the move to the same location
+ as me with a clear intent to 
+ kill a dragonling. 
+ Still =timer_ days for
+ the whole thing. 
+
+Message:  1026
+<ce>                       Get out of our way, %ra!
+<ce>                 We have a contract to kill the beast
+<ce>                     and we're getting well paid.
+<ce>
+<ce>                  [You explain that the creature is
+<ce>                    protected by __questgiver_ and
+<ce>                         where it came from]
+<ce>
+<ce>                   Heckin' bullshit, %ra! If you do
+<ce>                  not go out of the way we will kill
+<ce>                   you along with the creature and
+<ce>                 make this as "unfortunate incident".
+<ce>
+<ce>                       [You refuse to budge and
+<ce>                        the bloodbath begins!]
+
+Message:  1027
+<ce>                 The creature calmly behaves itself.
+<ce>                  You feel like your dangerous work
+<ce>                           is mostly done.
+
+Message:  1028
+%qdt:
+ I need to return to _questgiver_ 
+ in ___questgiver_ and
+ report back.
+ Only =timer_ days left. 
+
+Message:  1029
+<ce>              You choose to use the power of the symbol
+<ce>                for personal gain. You feel a surge of
+<ce>                 mystical energy nearby that conjures
+<ce>                      an enchanted item for you.
+<ce>                   Unfortunately, a dragonling was
+<ce>                    caught in the surge and died.
+<ce>
+<ce>                    You failed to save the beast.
+
+Message:  1030
+<ce>                  You choose to use the power of the
+<ce>                  symbol for personal gain. You feel
+<ce>                  a surge of mystical energy around
+<ce>                   you that transforms nearby items
+<ce>                      into piles of gold coins.
+<ce>                   Unfortunately, a dragonling was
+<ce>                    caught in the surge and died.
+<ce>
+<ce>                    You failed to save the beast.
+ 
+
+Message:  1031
+<ce>              You choose to use the power of the symbol
+<ce>                for personal gain. A brightly colored
+<ce>                  book materializes near your feet.
+<ce>                It's clearly marked as someone else's
+<ce>               property. The dragonling was unaffected
+<ce>                   by the surge of mystical energy.
+<ce>
+<ce>                    The book's previous owner will
+<ce>                       perceive you as a thief.
+
+QBN:
+Item _reward_ gold
+Item _potion_ potion
+Item _symbol2_ common_symbol
+Item _symbol3_ scarab
+Item _letter_ letter used 1023
+Item _surge1_ potion
+Item _surge2_ magic_item
+Item _surge3_ gold range 5000 to 6000
+Item _surge4_ book
+
+Person _questgiver_ group Questor
+Place _house1_ remote house2
+Place _house2_ remote house2
+
+Foe _drago_ is 1 Dragonling
+Foe _drago2_ is 1 Dragonling
+Foe _hum1_ is 3 Ranger
+Foe _hum2_ is 2 Knight
+Foe _hum3_ is 2 Mage
+Foe _hum4_ is 2 Battle_mage
+Foe _hum5_ is 2 Acrobat
+
+Clock _timer_ 00:00 0 flag 17 range 0 1
+Clock _letterc_ 01:00
+Clock _arrival_ 00:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    get item _symbol2_
+    get item _symbol3_
+    place foe _drago_ at _house1_
+    pick one of _A1_ _A2_ _A3_
+    pick one of _B1_ _B2_ _B3_ _B4_
+    pc at _house1_ set _inside1_
+    pc at _house2_ set _danger_
+
+_skill2_ task:
+    when attribute Intelligence is at least 80
+
+_skill3_ task:
+    when attribute Willpower is at least 80
+
+_inside1_ task:
+    start task _amul2_
+    start task _amul3_
+    start task _cast1_
+
+variable _A1_
+variable _A2_
+variable _A3_
+variable _B1_
+variable _B2_
+variable _B3_
+variable _B4_
+
+_injury_ task:
+    injured _drago_
+    say 1021
+    cast Shield spell on _drago_
+
+_failure_ task:
+    killed _drago_
+    say 1022
+    change repute with _questgiver_ by -3
+    end quest
+
+_injury2_ task:
+    injured _drago2_
+    say 1021
+    cast Shield spell on _drago2_
+
+_failure2_ task:
+    killed _drago2_
+    say 1022
+    change repute with _questgiver_ by -3
+    end quest
+
+_amul2_ task:
+    _symbol2_ used do _attempt2_
+
+_amul3_ task:
+    _symbol3_ used do _attempt3_
+
+_attempt2_ task:
+    prompt 1011 yes _activation2_ no _nah2_
+
+variable _activation2_
+
+_use3_ task:
+    when _activation2_ and _skill2_
+    say 1015
+    take _symbol2_ from pc
+    restrain foe _drago_
+    restrain foe _drago2_
+
+_use4_ task:
+    when _activation2_ and not _skill2_
+    say 1016
+    take _symbol2_ from pc
+
+variable _nah2_
+
+_nahh21_ task:
+    when _nah2_ and _B1_
+    say 1012
+    get item _surge1_
+    make _surge1_ permanent
+    change repute with _questgiver_ by -3
+    remove foe _drago_
+    remove foe _drago2_
+    end quest
+
+_nahh22_ task:
+    when _nah2_ and _B2_
+    say 1029
+    get item _surge2_
+    make _surge2_ permanent
+    change repute with _questgiver_ by -3
+    remove foe _drago_
+    remove foe _drago2_
+    end quest
+
+_nahh23_ task:
+    when _nah2_ and _B3_
+    say 1030
+    get item _surge3_
+    make _surge3_ permanent
+    change repute with _questgiver_ by -3
+    remove foe _drago_
+    remove foe _drago2_
+    end quest
+
+_nahh24_ task:
+    when _nah2_ and _B4_
+    say 1031
+    get item _surge4_
+    make _surge4_ permanent
+    legal repute -2
+    take _symbol2_ from pc
+
+_attempt3_ task:
+    prompt 1011 yes _activation3_ no _nah3_
+
+variable _activation3_
+
+_use5_ task:
+    when _activation3_ and _skill3_
+    say 1017
+    take _symbol3_ from pc
+    restrain foe _drago_
+    restrain foe _drago2_
+
+_use6_ task:
+    when _activation3_ and not _skill3_
+    say 1018
+    take _symbol3_ from pc
+
+variable _nah3_
+
+_nahh31_ task:
+    when _nah3_ and _B1_
+    say 1012
+    get item _surge1_
+    make _surge1_ permanent
+    change repute with _questgiver_ by -3
+    remove foe _drago_
+    remove foe _drago2_
+    end quest
+
+_nahh32_ task:
+    when _nah3_ and _B2_
+    say 1029
+    get item _surge2_
+    make _surge2_ permanent
+    change repute with _questgiver_ by -3
+    remove foe _drago_
+    remove foe _drago2_
+    end quest
+
+_nahh33_ task:
+    when _nah3_ and _B3_
+    say 1030
+    get item _surge3_
+    make _surge3_ permanent
+    change repute with _questgiver_ by -3
+    remove foe _drago_
+    remove foe _drago2_
+    end quest
+
+_nahh34_ task:
+    when _nah3_ and _B4_
+    say 1031
+    get item _surge4_
+    make _surge4_ permanent
+    legal repute -4
+    take _symbol3_ from pc
+
+_cast1_ task:
+    cast Tame spell do _calmdown1_
+
+_calmdown1_ task:
+    say 1019
+    restrain foe _drago_
+    restrain foe _drago2_
+
+_click1_ task:
+    clicked foe _drago_
+
+_success1_ task:
+    when _click1_ and _use3_
+    when _click1_ and _use5_
+    when _click1_ and _calmdown1_
+    say 1020
+    remove foe _drago_
+    start timer _letterc_
+
+_letterc_ task:
+    get item _letter_ saying 1024
+    log 1025 step 1
+    place foe _drago2_ at _house2_
+
+_danger_ task:
+    start timer _arrival_
+    unrestrain foe _drago2_
+
+_arrival_ task:
+    say 1026
+
+_team1_ task:
+    when _arrival_ and _A1_
+    create foe _hum1_ every 0 minutes 1 times with 100% success
+    create foe _hum2_ every 0 minutes 1 times with 100% success
+    create foe _hum3_ every 0 minutes 1 times with 100% success
+
+_team2_ task:
+    when _arrival_ and _A2_
+    create foe _hum1_ every 0 minutes 1 times with 100% success
+    create foe _hum2_ every 0 minutes 1 times with 100% success
+    create foe _hum4_ every 0 minutes 1 times with 100% success
+
+_team3_ task:
+    when _arrival_ and _A3_
+    create foe _hum1_ every 0 minutes 1 times with 100% success
+    create foe _hum2_ every 0 minutes 1 times with 100% success
+    create foe _hum5_ every 0 minutes 1 times with 100% success
+
+_click2_ task:
+    clicked foe _drago2_
+
+_success2_ task:
+    when _click2_ and _use3_
+    when _click2_ and _use5_
+    when _click2_ and _calmdown1_
+    say 1027
+    remove foe _drago2_
+    log 1028 step 2
+
+_victory_ task:
+    when _qgclicked_ and _success2_
+    give pc _reward_
+    give pc _potion_
+    change repute with _questgiver_ by +3
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    change repute with _questgiver_ by -2
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _success2_
+    clear _qgclicked_ _clearclick_
+

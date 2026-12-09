@@ -1,0 +1,105 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "event-grounds",
+ "version": "1",
+ "law": "src/systems/marches/eventClear.js STRUCTURE_KINDS + eventStructuresOk (MARCH-1): the eight temporary-structure WORDS a booking may stand on an event ground, 8 a kind / 20 a booking, cleared at the window's end; src/systems/events/bayGrounds.js (BAY-EVENTS) lays the Bay's grounds, tamriel-marches/data/marches.js (MARCH-2) the marches'; one law two placers",
+ "record": {
+  "placed_by": "rw",
+  "ground": "<ground id: bay-<mapId>-eg<n> (BAY-EVENTS) | <marchKey>:ground:<n> (MARCH-2)>",
+  "structure": "<one of the eight words>",
+  "at": "[x, y, z] (the ground's frame: the 2 x 2-pixel square's south-west corner is the origin, metres)",
+  "yaw": "degrees",
+  "settings": "{ per the entry }"
+ },
+ "note": "MARCH-3 (DIRECTIVE 45, MARCHES-PLAN row MARCH-3): the Raven Wright palette of the event-ground structures. Every word is drawn with art the tree already ships - the camp's tent and fire, the Arena's ring banners, DECOR-A's pedestals, the RMB Resource Pack's market stalls, the classic signpost flat the race marks with, the classic post - never a new asset (ASSET RULE). A pre-filled structure on a ground is a booking's default dressing the host reads through the same record a booking's own structures take; the clear-down drops it with them. The host that draws them is BAY-EVENTS' Left (hard); until it lands the words are data.",
+ "structures": [
+  {
+   "id": "event-grounds.tent",
+   "kind": "fixture",
+   "title": "Tent",
+   "law": "eventClear.js STRUCTURE_KINDS tent (8 a kind); drawn as the camp's tent (scenes/camps.js TENT_MODEL)",
+   "assets": ["ARENA2 ARCH3D 41606"],
+   "target": "a point on the ground's square",
+   "attach": ["floor", "point"],
+   "settings": { "yaw": { "type": "float", "min": 0, "max": 360, "default": 0 } },
+   "record": { "structure": "tent", "model": 41606 }
+  },
+  {
+   "id": "event-grounds.stall",
+   "kind": "fixture",
+   "title": "Market stall",
+   "law": "eventClear.js STRUCTURE_KINDS stall; drawn as the RMB Resource Pack's market stall (world/townStandIns.js RMBRP_STALL_FRAME over the pack's ext_city_stall meshes)",
+   "assets": ["rmb-resource-pack#ext_city_stall001", "rmb-resource-pack#ext_city_stall002", "rmb-resource-pack#ext_city_stall003", "rmb-resource-pack#ext_city_stall004", "rmb-resource-pack#ext_city_stall005", "rmb-resource-pack#ext_city_stall006", "rmb-resource-pack#ext_city_stall007"],
+   "target": "a point on the ground's square",
+   "attach": ["floor", "point"],
+   "settings": { "yaw": { "type": "float", "min": 0, "max": 360, "default": 0 }, "variant": { "type": "int", "min": 1, "max": 7, "default": 1 } },
+   "record": { "structure": "stall", "mesh": "ext_city_stall<variant>" }
+  },
+  {
+   "id": "event-grounds.banner",
+   "kind": "fixture",
+   "title": "Banner",
+   "law": "eventClear.js STRUCTURE_KINDS banner; drawn as the Arena of Daggerfall's ring banners (vendor/daggerfall-arena DFARENA.RMB props 42512-42514, DFU's tapestry range)",
+   "assets": ["ARENA2 ARCH3D 42512", "ARENA2 ARCH3D 42513", "ARENA2 ARCH3D 42514"],
+   "target": "a point on the ground's square",
+   "attach": ["floor", "point"],
+   "settings": { "yaw": { "type": "float", "min": 0, "max": 360, "default": 0 }, "variant": { "type": "int", "min": 0, "max": 2, "default": 0 } },
+   "record": { "structure": "banner", "model": "42512 + variant" }
+  },
+  {
+   "id": "event-grounds.fence",
+   "kind": "fixture",
+   "title": "Fence run",
+   "law": "eventClear.js STRUCTURE_KINDS fence; a run of the classic post (world/townStandIns.js 43733, 0.25 m square) along a line, one every `step` metres",
+   "assets": ["ARENA2 ARCH3D 43733"],
+   "target": "a line on the ground's square (from `at` to `to`)",
+   "attach": ["floor", "point"],
+   "settings": { "to": { "type": "vec3", "default": [10, 0, 0] }, "step": { "type": "float", "min": 1, "max": 8, "default": 2.4 } },
+   "record": { "structure": "fence", "model": 43733 }
+  },
+  {
+   "id": "event-grounds.bonfire",
+   "kind": "flat",
+   "title": "Bonfire",
+   "law": "eventClear.js STRUCTURE_KINDS bonfire; drawn as the camp's fire (scenes/camps.js FIRE_FLAT: the town brazier's flame, the lights archive at 12 fps, a light over it while it burns)",
+   "assets": ["ARENA2 TEXTURE.210 record 1"],
+   "target": "a point on the ground's square",
+   "attach": ["floor", "point"],
+   "settings": { "lit": { "type": "bool", "default": true } },
+   "record": { "structure": "bonfire", "archive": 210, "frames": 1 }
+  },
+  {
+   "id": "event-grounds.podium",
+   "kind": "fixture",
+   "title": "Podium",
+   "law": "eventClear.js STRUCTURE_KINDS podium; drawn as a classic pedestal (DECOR-A's fixtures: stone 74091, marble 74086, wood and marble 74082)",
+   "assets": ["ARENA2 ARCH3D 74091", "ARENA2 ARCH3D 74086", "ARENA2 ARCH3D 74082"],
+   "target": "a point on the ground's square",
+   "attach": ["floor", "point"],
+   "settings": { "yaw": { "type": "float", "min": 0, "max": 360, "default": 0 }, "variant": { "type": "enum", "choices": ["stone", "marble", "wood-marble"], "default": "stone" } },
+   "record": { "structure": "podium", "model": "74091 | 74086 | 74082 by variant" }
+  },
+  {
+   "id": "event-grounds.ring_rope",
+   "kind": "fixture",
+   "title": "Ring rope",
+   "law": "eventClear.js STRUCTURE_KINDS ring_rope; the classic post (43733) at each corner of a ring `w` by `h` metres, the rope between them the yard kit's rail (world/shipyardModel.js YARD_MESH_KIT fenceRun - a mesh over the tree's own plank texture, no file of its own)",
+   "assets": ["ARENA2 ARCH3D 43733"],
+   "target": "a rectangle on the ground's square (`at` its south-west corner)",
+   "attach": ["floor", "point"],
+   "settings": { "w": { "type": "float", "min": 4, "max": 40, "default": 12 }, "h": { "type": "float", "min": 4, "max": 40, "default": 12 }, "yaw": { "type": "float", "min": 0, "max": 360, "default": 0 } },
+   "record": { "structure": "ring_rope", "model": 43733, "kit": "YARD_MESH_KIT.fenceRun" }
+  },
+  {
+   "id": "event-grounds.signpost",
+   "kind": "flat",
+   "title": "Signpost",
+   "law": "eventClear.js STRUCTURE_KINDS signpost; drawn as the classic arrowed signpost the race courses mark with (systems/endurance/courseSchema.js SIGNPOST_ART), its text a HUD label",
+   "assets": ["ARENA2 TEXTURE.212 record 6"],
+   "target": "a point on the ground's square",
+   "attach": ["floor", "point"],
+   "settings": { "text": { "type": "string", "default": "" } },
+   "record": { "structure": "signpost", "archive": 212, "record": 6 }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+Quest: AZCULTNEW_TRAINERLING
+DisplayName: SIGIL New Encounter - Linguist Trainer 
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                     (It's been a little while).
+<ce>          Now you'll be able to communicate better
+<ce>          with those called the lower class. Sometimes
+<ce>          they're thieves, sometimes they're laborers,
+<ce>          often they're good listeners.
+<ce>                     Good luck on the road!
+
+Message:  1005
+<ce>       Not far away sat a tired singer quietly singing 
+<ce>       a beautiful serenade in honor of the heroes
+<ce>     %crn from the distant past. When he sees you,
+<ce>       the friendly singer waves to you and invites
+<ce>                  you to spend time with him.
+<ce> 
+<ce>      Perhaps the bard, bored on the road, can teach 
+<ce>        you the art of diction and confidence.
+
+Message:  1006
+<ce>      Greetings traveler! I'm a traveling musician. 
+<ce>     Now I am on my way to __town_ to help a group
+<ce>     of musicians with the festivities and I am
+<ce>         terribly tired without listeners. 
+<ce>    If you don't mind, I could tell you about the
+<ce>    best way to persuade simple-minded revelers
+<ce>      in exchange for your valuable time.
+<ce>                     Deal?
+
+Message:  1007
+<ce>                         Have a safe trip, %ra.
+<ce>            (The dissatisfied musician turns away from you).
+
+Message:  1008
+<ce>           You scoundrel! Now I'll teach you a lesson.
+
+QBN:
+
+---- Quest startup
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+
+Foe _trainer_ is 1 Bard
+Place _town_ remote city
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    create foe _trainer_ every 0 minutes 1 times with 100% success
+    restrain foe _trainer_
+
+_talking_ task:
+    say 1005
+
+_trainerclicked_ task:
+    clicked foe _trainer_
+    prompt 1006 yes _train_ no _no_
+    clear _trainerclicked_
+
+_cooldown_ task:
+    end quest
+
+_no_ task:
+    say 1007
+
+_train_ task:
+    train pc Streetwise
+    remove foe _trainer_
+
+_injury1_ task:
+    injured _trainer_
+    say 1008
+    cast Heal spell on _trainer_
+    cast Shield spell on _trainer_
+    cast Nimbleness spell on _trainer_

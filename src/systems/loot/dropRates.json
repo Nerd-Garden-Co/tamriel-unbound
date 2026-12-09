@@ -1,0 +1,37 @@
+{
+  "_header": {
+    "law": "DROPS1 (the owner, 2026-11-23): every rare-item drop rate the contests and the titled foes roll - 8% per clear for a Legendary, Aetheric and Gilded rarer, the foe and boss ladders scaled to keep the order. One table: systems/loot/dropRates.js reads this file; the Rust tuo-tables twin loads it. Plain foes (foeLootCap.js) are untouched.",
+    "authority": "ONLINE THE SERVER RULESET REPLACES THIS TABLE WHOLE (server.csv S2: ruleset_json on hello) and the service rolls every contest's spoils (S32) - the client's copy is the OFFLINE game's and the display's. Nothing here is read as the truth of an online roll.",
+    "bands": {
+      "launch": "under 500 CCU (the realm's 7-day peak): this file's numbers - the table the client ships",
+      "growing": "500 to 2,000 CCU: the service's own table, tuned by hand (the staff dial), never computed from the count",
+      "peak": "2,000 to the 6,500 CCU target: the service's own table, tuned by hand",
+      "rule": "more players never raises a rate above launch's; a band's table keeps every invariant dropRates.js tests (rates in (0,1], legendary <= 0.08, legendary > aetheric > gilded, elite < the boss cap)"
+    },
+    "factors": {
+      "legendaryScale": "0.32 = the owner's 0.08 over the old top contest's 0.25 (the Brass Remnant): the factor every flat legendary rate off the contests is scaled by (elite 0.06 -> 0.0192, a standing ship's 0.075 -> 0.024)",
+      "bossLadderScale": "4/9 = the owner's 2% cap over the old 4.5%: the factor the boss ladder's Legendary row (base, per tier, cap) is scaled by, so the order of every corpse and pile holds",
+      "aetheric": "1/30 for every set piece (was 1/3 to 1/6); gilded 1/100 for every Gilded record (was 1/50 to 1/100)"
+    },
+    "units": "every rate a share in (0, 1]; the ladder row per mille, lootRarity.js RARITY_WEIGHTS' shape"
+  },
+  "band": "launch",
+  "legendaryScale": 0.32,
+  "bossLadderScale": 0.4444444444444444,
+  "contests": {
+    "sd":      { "pieces": 3, "legendary": 0.08, "set": 0.03333333333333333, "gilded": 0.01 },
+    "gate":    { "pieces": 3, "legendary": 0.08, "set": 0.03333333333333333, "gilded": 0.01 },
+    "serpent": { "pieces": 2, "legendary": 0.08, "stoodPieces": 1, "stoodLegendary": 0.024, "set": 0.03333333333333333, "gilded": 0.01 },
+    "raid":    { "pieces": 1, "legendary": 0.055, "set": 0.03333333333333333 },
+    "staff":   { "legendary": 0.08 },
+    "rbossT1": { "pieces": 2, "legendary": 0.08, "stoodPieces": 1, "stoodLegendary": 0.024 },
+    "rbossT2": { "pieces": 2, "legendary": 0.08, "stoodPieces": 1, "stoodLegendary": 0.024 }
+  },
+  "foes": {
+    "elite": { "legendary": 0.0192 },
+    "champion": { "tierBoost": 2, "legendaryQuality": 1.25, "ladder": 0.5 }
+  },
+  "ladder": {
+    "legendary": { "base": 0.4444444444444444, "perTier": 0.5333333333333333, "cap": 20 }
+  }
+}

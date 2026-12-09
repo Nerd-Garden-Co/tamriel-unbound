@@ -1,0 +1,1364 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE RacesRedone.RacesRedone (fields: ['mod', 'rules', 'classic', 'modern', 'modernFull', 'modernHalf', 'modernNone', 'maxStat', 'agility', 'endurance', 'intelligence', 'luck', 'personality', 'speed', 'strength', 'willpower', 'male', 'dumbPlayer', 'playerEntity', 'playerRace', 'stats', 'tempInfoBox'])
+
+---- RacesRedone::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         RacesRedone::mod
+  IL_025c: ldsfld         RacesRedone::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- RacesRedone::Awake rva=2074
+  maxstack=3 locals_sig=None size=274
+  IL_0280: ldsfld         RacesRedone::mod
+  IL_0285: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_028a: ldstr          "Features"
+  IL_028f: ldstr          "Rules"
+  IL_0294: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0299: stsfld         RacesRedone::rules
+  IL_029e: ldsfld         RacesRedone::rules
+  IL_02a3: ldc.i4.0       
+  IL_02a4: ceq            
+  IL_02a6: stsfld         RacesRedone::classic
+  IL_02ab: ldsfld         RacesRedone::rules
+  IL_02b0: ldc.i4.1       
+  IL_02b1: ceq            
+  IL_02b3: stsfld         RacesRedone::modernFull
+  IL_02b8: ldsfld         RacesRedone::rules
+  IL_02bd: ldc.i4.2       
+  IL_02be: ceq            
+  IL_02c0: stsfld         RacesRedone::modernHalf
+  IL_02c5: ldsfld         RacesRedone::rules
+  IL_02ca: ldc.i4.3       
+  IL_02cb: ceq            
+  IL_02cd: stsfld         RacesRedone::modernNone
+  IL_02d2: ldsfld         RacesRedone::rules
+  IL_02d7: ldc.i4.0       
+  IL_02d8: cgt.un         
+  IL_02da: stsfld         RacesRedone::modern
+  IL_02df: ldsfld         RacesRedone::mod
+  IL_02e4: ldc.i4.1       
+  IL_02e5: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02ea: ldsfld         DaggerfallWorkshop.Game.Utility.StartGameBehaviour::OnStartGame
+  IL_02ef: ldnull         
+  IL_02f0: ldftn          RacesRedone::RacesRedone_OnStartGame
+  IL_02f6: newobj         System.EventHandler::.ctor
+  IL_02fb: call           System.Delegate::Combine
+  IL_0300: castclass      typeref:System.EventHandler
+  IL_0305: stsfld         DaggerfallWorkshop.Game.Utility.StartGameBehaviour::OnStartGame
+  IL_030a: ldstr          "[Races Redone] Classic Rules = "
+  IL_030f: ldsflda        RacesRedone::classic
+  IL_0314: call           System.Boolean::ToString
+  IL_0319: call           System.String::Concat
+  IL_031e: call           UnityEngine.Debug::Log
+  IL_0323: ldstr          "[Races Redone] Modern RulesFull = "
+  IL_0328: ldsflda        RacesRedone::modernFull
+  IL_032d: call           System.Boolean::ToString
+  IL_0332: call           System.String::Concat
+  IL_0337: call           UnityEngine.Debug::Log
+  IL_033c: ldstr          "[Races Redone] Modern RulesHalf = "
+  IL_0341: ldsflda        RacesRedone::modernHalf
+  IL_0346: call           System.Boolean::ToString
+  IL_034b: call           System.String::Concat
+  IL_0350: call           UnityEngine.Debug::Log
+  IL_0355: ldstr          "[Races Redone] Modern RulesNone = "
+  IL_035a: ldsflda        RacesRedone::modernNone
+  IL_035f: call           System.Boolean::ToString
+  IL_0364: call           System.String::Concat
+  IL_0369: call           UnityEngine.Debug::Log
+  IL_036e: ldstr          "[Races Redone] Modern Rules = "
+  IL_0373: ldsflda        RacesRedone::modern
+  IL_0378: call           System.Boolean::ToString
+  IL_037d: call           System.String::Concat
+  IL_0382: call           UnityEngine.Debug::Log
+  IL_0387: ldstr          "[Races Redone] Ready"
+  IL_038c: call           UnityEngine.Debug::Log
+  IL_0391: ret            
+
+---- RacesRedone::Start rva=2192
+  maxstack=8 locals_sig=None size=54
+  IL_0393: ldsfld         RacesRedone::modern
+  IL_0398: brfalse.s      968
+  IL_039a: ldsfld         RacesRedone::mod
+  IL_039f: ldstr          "CalculateRacialModifiers"
+  IL_03a4: ldsfld         <>c::<>9__23_0
+  IL_03a9: dup            
+  IL_03aa: brtrue.s       963
+  IL_03ac: pop            
+  IL_03ad: ldsfld         <>c::<>9
+  IL_03b2: ldftn          <>c::<Start>b__23_0
+  IL_03b8: newobj         ::.ctor
+  IL_03bd: dup            
+  IL_03be: stsfld         <>c::<>9__23_0
+  IL_03c3: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_03c8: ret            
+
+---- RacesRedone::Update rva=21cc
+  maxstack=2 locals_sig=None size=105
+  IL_03d8: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_03dd: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_IsReady
+  IL_03e2: brfalse.s      1003
+  IL_03e4: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_03e9: brfalse.s      1004
+  IL_03eb: ret            
+  IL_03ec: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03f1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_03f6: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerSubmerged
+  IL_03fb: brfalse.s      1088
+  IL_03fd: ldsfld         RacesRedone::modern
+  IL_0402: brfalse.s      1088
+  IL_0404: ldsfld         RacesRedone::playerEntity
+  IL_0409: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentBreath
+  IL_040e: ldsfld         RacesRedone::playerEntity
+  IL_0413: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxBreath
+  IL_0418: bge.s          1088
+  IL_041a: ldsfld         RacesRedone::playerEntity
+  IL_041f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_BirthRaceTemplate
+  IL_0424: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0429: ldc.i4.8       
+  IL_042a: bne.un.s       1088
+  IL_042c: ldsfld         RacesRedone::playerEntity
+  IL_0431: ldsfld         RacesRedone::playerEntity
+  IL_0436: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxBreath
+  IL_043b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentBreath
+  IL_0440: ret            
+
+---- RacesRedone::RacesRedone_OnStartGame rva=2244
+  maxstack=3 locals_sig=token(0x11000001) size=199
+  IL_0450: ldstr          "[Races Redone] Starting"
+  IL_0455: call           UnityEngine.Debug::Log
+  IL_045a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_045f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0464: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0469: stsfld         RacesRedone::playerRace
+  IL_046e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0473: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0478: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_047d: ldc.i4.0       
+  IL_047e: ceq            
+  IL_0480: stsfld         RacesRedone::male
+  IL_0485: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_048a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_048f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0494: stsfld         RacesRedone::stats
+  IL_0499: call           DaggerfallWorkshop.Game.Formulas.FormulaHelper::MaxStatValue
+  IL_049e: stsfld         RacesRedone::maxStat
+  IL_04a3: call           RacesRedone::GetAttributes
+  IL_04a8: ldsfld         RacesRedone::classic
+  IL_04ad: brfalse.s      1218
+  IL_04af: ldstr          "Races Redone applying Classic Rules"
+  IL_04b4: ldc.i4.0       
+  IL_04b5: ldnull         
+  IL_04b6: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_04bb: pop            
+  IL_04bc: call           RacesRedone::ClassicRules
+  IL_04c1: ret            
+  IL_04c2: ldsfld         RacesRedone::modern
+  IL_04c7: brfalse.s      1289
+  IL_04c9: ldstr          "full"
+  IL_04ce: stloc.0        
+  IL_04cf: ldsfld         RacesRedone::modernHalf
+  IL_04d4: brfalse.s      1246
+  IL_04d6: ldstr          "halved"
+  IL_04db: stloc.0        
+  IL_04dc: br.s           1259
+  IL_04de: ldsfld         RacesRedone::modernNone
+  IL_04e3: brfalse.s      1259
+  IL_04e5: ldstr          "no"
+  IL_04ea: stloc.0        
+  IL_04eb: ldstr          "Races Redone applying Modern Rules with "
+  IL_04f0: ldloc.0        
+  IL_04f1: ldstr          " attribute adjustments."
+  IL_04f6: call           System.String::Concat
+  IL_04fb: ldc.i4.0       
+  IL_04fc: ldnull         
+  IL_04fd: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0502: pop            
+  IL_0503: call           RacesRedone::ModernRules
+  IL_0508: ret            
+  IL_0509: ldstr          "Races Redone applying No Rules"
+  IL_050e: ldc.i4.0       
+  IL_050f: ldnull         
+  IL_0510: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0515: pop            
+  IL_0516: ret            
+
+---- RacesRedone::ClassicRules rva=2318
+  maxstack=2 locals_sig=None size=1023
+  IL_0524: ldsfld         RacesRedone::playerRace
+  IL_0529: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_052e: ldc.i4.8       
+  IL_052f: bne.un.s       1421
+  IL_0531: ldstr          "[Races Redone] Is Argonian"
+  IL_0536: call           UnityEngine.Debug::Log
+  IL_053b: ldsfld         RacesRedone::male
+  IL_0540: brfalse.s      1390
+  IL_0542: ldsfld         RacesRedone::agility
+  IL_0547: ldc.i4.s       10
+  IL_0549: add            
+  IL_054a: stsfld         RacesRedone::agility
+  IL_054f: ldsfld         RacesRedone::speed
+  IL_0554: ldc.i4.s       10
+  IL_0556: add            
+  IL_0557: stsfld         RacesRedone::speed
+  IL_055c: ldsfld         RacesRedone::endurance
+  IL_0561: ldc.i4.s       10
+  IL_0563: sub            
+  IL_0564: stsfld         RacesRedone::endurance
+  IL_0569: br             2321
+  IL_056e: ldsfld         RacesRedone::strength
+  IL_0573: ldc.i4.s       10
+  IL_0575: add            
+  IL_0576: stsfld         RacesRedone::strength
+  IL_057b: ldsfld         RacesRedone::endurance
+  IL_0580: ldc.i4.s       10
+  IL_0582: sub            
+  IL_0583: stsfld         RacesRedone::endurance
+  IL_0588: br             2321
+  IL_058d: ldsfld         RacesRedone::playerRace
+  IL_0592: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0597: ldc.i4.1       
+  IL_0598: bne.un         1568
+  IL_059d: ldstr          "[Races Redone] Is Breton"
+  IL_05a2: call           UnityEngine.Debug::Log
+  IL_05a7: ldsfld         RacesRedone::male
+  IL_05ac: brfalse.s      1511
+  IL_05ae: ldsfld         RacesRedone::intelligence
+  IL_05b3: ldc.i4.s       10
+  IL_05b5: add            
+  IL_05b6: stsfld         RacesRedone::intelligence
+  IL_05bb: ldsfld         RacesRedone::willpower
+  IL_05c0: ldc.i4.s       10
+  IL_05c2: add            
+  IL_05c3: stsfld         RacesRedone::willpower
+  IL_05c8: ldsfld         RacesRedone::strength
+  IL_05cd: ldc.i4.s       10
+  IL_05cf: sub            
+  IL_05d0: stsfld         RacesRedone::strength
+  IL_05d5: ldsfld         RacesRedone::endurance
+  IL_05da: ldc.i4.s       10
+  IL_05dc: sub            
+  IL_05dd: stsfld         RacesRedone::endurance
+  IL_05e2: br             2321
+  IL_05e7: ldsfld         RacesRedone::intelligence
+  IL_05ec: ldc.i4.s       10
+  IL_05ee: add            
+  IL_05ef: stsfld         RacesRedone::intelligence
+  IL_05f4: ldsfld         RacesRedone::willpower
+  IL_05f9: ldc.i4.s       10
+  IL_05fb: add            
+  IL_05fc: stsfld         RacesRedone::willpower
+  IL_0601: ldsfld         RacesRedone::strength
+  IL_0606: ldc.i4.s       10
+  IL_0608: sub            
+  IL_0609: stsfld         RacesRedone::strength
+  IL_060e: ldsfld         RacesRedone::endurance
+  IL_0613: ldc.i4.s       10
+  IL_0615: sub            
+  IL_0616: stsfld         RacesRedone::endurance
+  IL_061b: br             2321
+  IL_0620: ldsfld         RacesRedone::playerRace
+  IL_0625: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_062a: ldc.i4.4       
+  IL_062b: bne.un.s       1686
+  IL_062d: ldstr          "[Races Redone] Is DarkElf"
+  IL_0632: call           UnityEngine.Debug::Log
+  IL_0637: ldsfld         RacesRedone::male
+  IL_063c: brfalse.s      1655
+  IL_063e: ldsfld         RacesRedone::strength
+  IL_0643: ldc.i4.s       10
+  IL_0645: add            
+  IL_0646: stsfld         RacesRedone::strength
+  IL_064b: ldsfld         RacesRedone::intelligence
+  IL_0650: ldc.i4.s       10
+  IL_0652: add            
+  IL_0653: stsfld         RacesRedone::intelligence
+  IL_0658: ldsfld         RacesRedone::willpower
+  IL_065d: ldc.i4.s       10
+  IL_065f: sub            
+  IL_0660: stsfld         RacesRedone::willpower
+  IL_0665: ldsfld         RacesRedone::personality
+  IL_066a: ldc.i4.s       10
+  IL_066c: sub            
+  IL_066d: stsfld         RacesRedone::personality
+  IL_0672: br             2321
+  IL_0677: ldsfld         RacesRedone::intelligence
+  IL_067c: ldc.i4.s       10
+  IL_067e: add            
+  IL_067f: stsfld         RacesRedone::intelligence
+  IL_0684: ldsfld         RacesRedone::willpower
+  IL_0689: ldc.i4.s       10
+  IL_068b: sub            
+  IL_068c: stsfld         RacesRedone::willpower
+  IL_0691: br             2321
+  IL_0696: ldsfld         RacesRedone::playerRace
+  IL_069b: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_06a0: ldc.i4.5       
+  IL_06a1: bne.un         1833
+  IL_06a6: ldstr          "[Races Redone] Is HighElf"
+  IL_06ab: call           UnityEngine.Debug::Log
+  IL_06b0: ldsfld         RacesRedone::male
+  IL_06b5: brfalse.s      1776
+  IL_06b7: ldsfld         RacesRedone::intelligence
+  IL_06bc: ldc.i4.s       10
+  IL_06be: add            
+  IL_06bf: stsfld         RacesRedone::intelligence
+  IL_06c4: ldsfld         RacesRedone::willpower
+  IL_06c9: ldc.i4.s       10
+  IL_06cb: add            
+  IL_06cc: stsfld         RacesRedone::willpower
+  IL_06d1: ldsfld         RacesRedone::strength
+  IL_06d6: ldc.i4.s       10
+  IL_06d8: sub            
+  IL_06d9: stsfld         RacesRedone::strength
+  IL_06de: ldsfld         RacesRedone::endurance
+  IL_06e3: ldc.i4.s       10
+  IL_06e5: sub            
+  IL_06e6: stsfld         RacesRedone::endurance
+  IL_06eb: br             2321
+  IL_06f0: ldsfld         RacesRedone::intelligence
+  IL_06f5: ldc.i4.s       10
+  IL_06f7: add            
+  IL_06f8: stsfld         RacesRedone::intelligence
+  IL_06fd: ldsfld         RacesRedone::personality
+  IL_0702: ldc.i4.s       10
+  IL_0704: add            
+  IL_0705: stsfld         RacesRedone::personality
+  IL_070a: ldsfld         RacesRedone::strength
+  IL_070f: ldc.i4.s       10
+  IL_0711: sub            
+  IL_0712: stsfld         RacesRedone::strength
+  IL_0717: ldsfld         RacesRedone::endurance
+  IL_071c: ldc.i4.s       10
+  IL_071e: sub            
+  IL_071f: stsfld         RacesRedone::endurance
+  IL_0724: br             2321
+  IL_0729: ldsfld         RacesRedone::playerRace
+  IL_072e: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0733: ldc.i4.7       
+  IL_0734: bne.un.s       1925
+  IL_0736: ldstr          "[Races Redone] Is Khajiit"
+  IL_073b: call           UnityEngine.Debug::Log
+  IL_0740: ldsfld         RacesRedone::male
+  IL_0745: brfalse.s      1907
+  IL_0747: ldsfld         RacesRedone::endurance
+  IL_074c: ldc.i4.s       10
+  IL_074e: add            
+  IL_074f: stsfld         RacesRedone::endurance
+  IL_0754: ldsfld         RacesRedone::willpower
+  IL_0759: ldc.i4.s       10
+  IL_075b: sub            
+  IL_075c: stsfld         RacesRedone::willpower
+  IL_0761: ldsfld         RacesRedone::agility
+  IL_0766: ldc.i4.s       10
+  IL_0768: sub            
+  IL_0769: stsfld         RacesRedone::agility
+  IL_076e: br             2321
+  IL_0773: ldsfld         RacesRedone::luck
+  IL_0778: ldc.i4.s       10
+  IL_077a: add            
+  IL_077b: stsfld         RacesRedone::luck
+  IL_0780: br             2321
+  IL_0785: ldsfld         RacesRedone::playerRace
+  IL_078a: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_078f: ldc.i4.3       
+  IL_0790: bne.un.s       2056
+  IL_0792: ldstr          "[Races Redone] Is Nord"
+  IL_0797: call           UnityEngine.Debug::Log
+  IL_079c: ldsfld         RacesRedone::male
+  IL_07a1: brfalse.s      2025
+  IL_07a3: ldsfld         RacesRedone::strength
+  IL_07a8: ldc.i4.s       10
+  IL_07aa: add            
+  IL_07ab: stsfld         RacesRedone::strength
+  IL_07b0: ldsfld         RacesRedone::endurance
+  IL_07b5: ldc.i4.s       10
+  IL_07b7: add            
+  IL_07b8: stsfld         RacesRedone::endurance
+  IL_07bd: ldsfld         RacesRedone::intelligence
+  IL_07c2: ldc.i4.s       10
+  IL_07c4: sub            
+  IL_07c5: stsfld         RacesRedone::intelligence
+  IL_07ca: ldsfld         RacesRedone::willpower
+  IL_07cf: ldc.i4.s       10
+  IL_07d1: sub            
+  IL_07d2: stsfld         RacesRedone::willpower
+  IL_07d7: ldsfld         RacesRedone::agility
+  IL_07dc: ldc.i4.s       10
+  IL_07de: sub            
+  IL_07df: stsfld         RacesRedone::agility
+  IL_07e4: br             2321
+  IL_07e9: ldsfld         RacesRedone::luck
+  IL_07ee: ldc.i4.s       10
+  IL_07f0: add            
+  IL_07f1: stsfld         RacesRedone::luck
+  IL_07f6: ldsfld         RacesRedone::intelligence
+  IL_07fb: ldc.i4.s       10
+  IL_07fd: sub            
+  IL_07fe: stsfld         RacesRedone::intelligence
+  IL_0803: br             2321
+  IL_0808: ldsfld         RacesRedone::playerRace
+  IL_080d: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0812: ldc.i4.2       
+  IL_0813: bne.un         2239
+  IL_0818: ldstr          "[Races Redone] Is Redguard"
+  IL_081d: call           UnityEngine.Debug::Log
+  IL_0822: ldsfld         RacesRedone::male
+  IL_0827: brfalse.s      2159
+  IL_0829: ldsfld         RacesRedone::agility
+  IL_082e: ldc.i4.s       10
+  IL_0830: add            
+  IL_0831: stsfld         RacesRedone::agility
+  IL_0836: ldsfld         RacesRedone::luck
+  IL_083b: ldc.i4.s       10
+  IL_083d: add            
+  IL_083e: stsfld         RacesRedone::luck
+  IL_0843: ldsfld         RacesRedone::intelligence
+  IL_0848: ldc.i4.s       10
+  IL_084a: sub            
+  IL_084b: stsfld         RacesRedone::intelligence
+  IL_0850: ldsfld         RacesRedone::willpower
+  IL_0855: ldc.i4.s       10
+  IL_0857: sub            
+  IL_0858: stsfld         RacesRedone::willpower
+  IL_085d: ldsfld         RacesRedone::endurance
+  IL_0862: ldc.i4.s       10
+  IL_0864: sub            
+  IL_0865: stsfld         RacesRedone::endurance
+  IL_086a: br             2321
+  IL_086f: ldsfld         RacesRedone::speed
+  IL_0874: ldc.i4.s       10
+  IL_0876: add            
+  IL_0877: stsfld         RacesRedone::speed
+  IL_087c: ldsfld         RacesRedone::luck
+  IL_0881: ldc.i4.s       10
+  IL_0883: add            
+  IL_0884: stsfld         RacesRedone::luck
+  IL_0889: ldsfld         RacesRedone::strength
+  IL_088e: ldc.i4.s       10
+  IL_0890: sub            
+  IL_0891: stsfld         RacesRedone::strength
+  IL_0896: ldsfld         RacesRedone::intelligence
+  IL_089b: ldc.i4.s       10
+  IL_089d: sub            
+  IL_089e: stsfld         RacesRedone::intelligence
+  IL_08a3: ldsfld         RacesRedone::willpower
+  IL_08a8: ldc.i4.s       10
+  IL_08aa: sub            
+  IL_08ab: stsfld         RacesRedone::willpower
+  IL_08b0: ldsfld         RacesRedone::endurance
+  IL_08b5: ldc.i4.s       10
+  IL_08b7: sub            
+  IL_08b8: stsfld         RacesRedone::endurance
+  IL_08bd: br.s           2321
+  IL_08bf: ldsfld         RacesRedone::playerRace
+  IL_08c4: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_08c9: ldc.i4.6       
+  IL_08ca: bne.un.s       2321
+  IL_08cc: ldstr          "[Races Redone] Is WoodElf"
+  IL_08d1: call           UnityEngine.Debug::Log
+  IL_08d6: ldsfld         RacesRedone::male
+  IL_08db: brfalse.s      2321
+  IL_08dd: ldsfld         RacesRedone::agility
+  IL_08e2: ldc.i4.s       10
+  IL_08e4: add            
+  IL_08e5: stsfld         RacesRedone::agility
+  IL_08ea: ldsfld         RacesRedone::speed
+  IL_08ef: ldc.i4.s       10
+  IL_08f1: add            
+  IL_08f2: stsfld         RacesRedone::speed
+  IL_08f7: ldsfld         RacesRedone::endurance
+  IL_08fc: ldc.i4.s       10
+  IL_08fe: sub            
+  IL_08ff: stsfld         RacesRedone::endurance
+  IL_0904: ldsfld         RacesRedone::luck
+  IL_0909: ldc.i4.s       10
+  IL_090b: sub            
+  IL_090c: stsfld         RacesRedone::luck
+  IL_0911: call           RacesRedone::SetAttributes
+  IL_0916: ldsfld         RacesRedone::dumbPlayer
+  IL_091b: brfalse.s      2338
+  IL_091d: call           RacesRedone::KillDumbPlayer
+  IL_0922: ret            
+
+---- RacesRedone::ModernRules rva=2724
+  maxstack=3 locals_sig=token(0x11000002) size=993
+  IL_0930: ldc.i4.s       10
+  IL_0932: stloc.0        
+  IL_0933: ldsfld         RacesRedone::modernHalf
+  IL_0938: brfalse.s      2368
+  IL_093a: ldloc.0        
+  IL_093b: ldc.i4.2       
+  IL_093c: div            
+  IL_093d: stloc.0        
+  IL_093e: br.s           2377
+  IL_0940: ldsfld         RacesRedone::modernNone
+  IL_0945: brfalse.s      2377
+  IL_0947: ldc.i4.0       
+  IL_0948: stloc.0        
+  IL_0949: ldloc.0        
+  IL_094a: ldc.i4.2       
+  IL_094b: mul            
+  IL_094c: stloc.1        
+  IL_094d: ldstr          "[Races Redone] smallNumber = "
+  IL_0952: ldloca.s       local(0x0000)
+  IL_0954: call           System.Int32::ToString
+  IL_0959: call           System.String::Concat
+  IL_095e: call           UnityEngine.Debug::Log
+  IL_0963: ldstr          "[Races Redone] bigNumber = "
+  IL_0968: ldloca.s       local(0x0001)
+  IL_096a: call           System.Int32::ToString
+  IL_096f: call           System.String::Concat
+  IL_0974: call           UnityEngine.Debug::Log
+  IL_0979: ldsfld         RacesRedone::playerRace
+  IL_097e: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0983: ldc.i4.8       
+  IL_0984: bne.un.s       2546
+  IL_0986: ldstr          "[Races Redone] Is Argonian"
+  IL_098b: call           UnityEngine.Debug::Log
+  IL_0990: ldsfld         RacesRedone::playerEntity
+  IL_0995: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_099a: ldc.i4.4       
+  IL_099b: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ImmunityFlags
+  IL_09a0: ldsfld         RacesRedone::playerEntity
+  IL_09a5: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_09aa: ldc.i4.s       64
+  IL_09ac: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_09b1: ldsfld         RacesRedone::intelligence
+  IL_09b6: ldloc.0        
+  IL_09b7: add            
+  IL_09b8: stsfld         RacesRedone::intelligence
+  IL_09bd: ldsfld         RacesRedone::agility
+  IL_09c2: ldloc.0        
+  IL_09c3: add            
+  IL_09c4: stsfld         RacesRedone::agility
+  IL_09c9: ldsfld         RacesRedone::speed
+  IL_09ce: ldloc.0        
+  IL_09cf: add            
+  IL_09d0: stsfld         RacesRedone::speed
+  IL_09d5: ldsfld         RacesRedone::personality
+  IL_09da: ldloc.1        
+  IL_09db: sub            
+  IL_09dc: stsfld         RacesRedone::personality
+  IL_09e1: ldsfld         RacesRedone::endurance
+  IL_09e6: ldloc.0        
+  IL_09e7: sub            
+  IL_09e8: stsfld         RacesRedone::endurance
+  IL_09ed: br             3327
+  IL_09f2: ldsfld         RacesRedone::playerRace
+  IL_09f7: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_09fc: ldc.i4.1       
+  IL_09fd: bne.un.s       2669
+  IL_09ff: ldstr          "[Races Redone] Is Breton"
+  IL_0a04: call           UnityEngine.Debug::Log
+  IL_0a09: ldsfld         RacesRedone::playerEntity
+  IL_0a0e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0a13: dup            
+  IL_0a14: ldfld          DaggerfallConnect.DFCareer::SpellPointMultiplierValue
+  IL_0a19: ldc.r4         0.5
+  IL_0a1e: add            
+  IL_0a1f: stfld          DaggerfallConnect.DFCareer::SpellPointMultiplierValue
+  IL_0a24: ldsfld         RacesRedone::playerEntity
+  IL_0a29: ldsfld         RacesRedone::playerEntity
+  IL_0a2e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_0a33: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_0a38: ldsfld         RacesRedone::intelligence
+  IL_0a3d: ldloc.0        
+  IL_0a3e: add            
+  IL_0a3f: stsfld         RacesRedone::intelligence
+  IL_0a44: ldsfld         RacesRedone::willpower
+  IL_0a49: ldloc.0        
+  IL_0a4a: add            
+  IL_0a4b: stsfld         RacesRedone::willpower
+  IL_0a50: ldsfld         RacesRedone::strength
+  IL_0a55: ldloc.0        
+  IL_0a56: sub            
+  IL_0a57: stsfld         RacesRedone::strength
+  IL_0a5c: ldsfld         RacesRedone::endurance
+  IL_0a61: ldloc.0        
+  IL_0a62: sub            
+  IL_0a63: stsfld         RacesRedone::endurance
+  IL_0a68: br             3327
+  IL_0a6d: ldsfld         RacesRedone::playerRace
+  IL_0a72: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0a77: ldc.i4.4       
+  IL_0a78: bne.un.s       2773
+  IL_0a7a: ldstr          "[Races Redone] Is DarkElf"
+  IL_0a7f: call           UnityEngine.Debug::Log
+  IL_0a84: ldsfld         RacesRedone::playerEntity
+  IL_0a89: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0a8e: ldc.i4.8       
+  IL_0a8f: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_0a94: ldsfld         RacesRedone::strength
+  IL_0a99: ldloc.0        
+  IL_0a9a: add            
+  IL_0a9b: stsfld         RacesRedone::strength
+  IL_0aa0: ldsfld         RacesRedone::intelligence
+  IL_0aa5: ldloc.0        
+  IL_0aa6: add            
+  IL_0aa7: stsfld         RacesRedone::intelligence
+  IL_0aac: ldsfld         RacesRedone::speed
+  IL_0ab1: ldloc.0        
+  IL_0ab2: add            
+  IL_0ab3: stsfld         RacesRedone::speed
+  IL_0ab8: ldsfld         RacesRedone::willpower
+  IL_0abd: ldloc.1        
+  IL_0abe: sub            
+  IL_0abf: stsfld         RacesRedone::willpower
+  IL_0ac4: ldsfld         RacesRedone::personality
+  IL_0ac9: ldloc.0        
+  IL_0aca: sub            
+  IL_0acb: stsfld         RacesRedone::personality
+  IL_0ad0: br             3327
+  IL_0ad5: ldsfld         RacesRedone::playerRace
+  IL_0ada: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0adf: ldc.i4.5       
+  IL_0ae0: bne.un         2925
+  IL_0ae5: ldstr          "[Races Redone] Is HighElf"
+  IL_0aea: call           UnityEngine.Debug::Log
+  IL_0aef: ldsfld         RacesRedone::playerEntity
+  IL_0af4: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0af9: ldc.i4.s       64
+  IL_0afb: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_0b00: ldsfld         RacesRedone::playerEntity
+  IL_0b05: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0b0a: ldc.i4.s       58
+  IL_0b0c: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::LowToleranceFlags
+  IL_0b11: ldsfld         RacesRedone::playerEntity
+  IL_0b16: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0b1b: dup            
+  IL_0b1c: ldfld          DaggerfallConnect.DFCareer::SpellPointMultiplierValue
+  IL_0b21: ldc.r4         1.0
+  IL_0b26: add            
+  IL_0b27: stfld          DaggerfallConnect.DFCareer::SpellPointMultiplierValue
+  IL_0b2c: ldsfld         RacesRedone::intelligence
+  IL_0b31: ldloc.0        
+  IL_0b32: add            
+  IL_0b33: stsfld         RacesRedone::intelligence
+  IL_0b38: ldsfld         RacesRedone::willpower
+  IL_0b3d: ldloc.0        
+  IL_0b3e: add            
+  IL_0b3f: stsfld         RacesRedone::willpower
+  IL_0b44: ldsfld         RacesRedone::agility
+  IL_0b49: ldloc.0        
+  IL_0b4a: add            
+  IL_0b4b: stsfld         RacesRedone::agility
+  IL_0b50: ldsfld         RacesRedone::strength
+  IL_0b55: ldloc.1        
+  IL_0b56: sub            
+  IL_0b57: stsfld         RacesRedone::strength
+  IL_0b5c: ldsfld         RacesRedone::endurance
+  IL_0b61: ldloc.0        
+  IL_0b62: sub            
+  IL_0b63: stsfld         RacesRedone::endurance
+  IL_0b68: br             3327
+  IL_0b6d: ldsfld         RacesRedone::playerRace
+  IL_0b72: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0b77: ldc.i4.7       
+  IL_0b78: bne.un.s       3045
+  IL_0b7a: ldstr          "[Races Redone] Is Khajiit"
+  IL_0b7f: call           UnityEngine.Debug::Log
+  IL_0b84: ldsfld         RacesRedone::playerEntity
+  IL_0b89: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0b8e: ldc.i4.1       
+  IL_0b8f: stfld          DaggerfallConnect.DFCareer::AcuteHearing
+  IL_0b94: ldsfld         RacesRedone::playerEntity
+  IL_0b99: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0b9e: ldc.i4.1       
+  IL_0b9f: stfld          DaggerfallConnect.DFCareer::Athleticism
+  IL_0ba4: ldsfld         RacesRedone::endurance
+  IL_0ba9: ldloc.0        
+  IL_0baa: add            
+  IL_0bab: stsfld         RacesRedone::endurance
+  IL_0bb0: ldsfld         RacesRedone::intelligence
+  IL_0bb5: ldloc.0        
+  IL_0bb6: add            
+  IL_0bb7: stsfld         RacesRedone::intelligence
+  IL_0bbc: ldsfld         RacesRedone::agility
+  IL_0bc1: ldloc.0        
+  IL_0bc2: add            
+  IL_0bc3: stsfld         RacesRedone::agility
+  IL_0bc8: ldsfld         RacesRedone::willpower
+  IL_0bcd: ldloc.1        
+  IL_0bce: sub            
+  IL_0bcf: stsfld         RacesRedone::willpower
+  IL_0bd4: ldsfld         RacesRedone::personality
+  IL_0bd9: ldloc.0        
+  IL_0bda: sub            
+  IL_0bdb: stsfld         RacesRedone::personality
+  IL_0be0: br             3327
+  IL_0be5: ldsfld         RacesRedone::playerRace
+  IL_0bea: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0bef: ldc.i4.3       
+  IL_0bf0: bne.un.s       3121
+  IL_0bf2: ldstr          "[Races Redone] Is Nord"
+  IL_0bf7: call           UnityEngine.Debug::Log
+  IL_0bfc: ldsfld         RacesRedone::endurance
+  IL_0c01: ldloc.1        
+  IL_0c02: add            
+  IL_0c03: stsfld         RacesRedone::endurance
+  IL_0c08: ldsfld         RacesRedone::strength
+  IL_0c0d: ldloc.0        
+  IL_0c0e: add            
+  IL_0c0f: stsfld         RacesRedone::strength
+  IL_0c14: ldsfld         RacesRedone::intelligence
+  IL_0c19: ldloc.1        
+  IL_0c1a: sub            
+  IL_0c1b: stsfld         RacesRedone::intelligence
+  IL_0c20: ldsfld         RacesRedone::willpower
+  IL_0c25: ldloc.0        
+  IL_0c26: sub            
+  IL_0c27: stsfld         RacesRedone::willpower
+  IL_0c2c: br             3327
+  IL_0c31: ldsfld         RacesRedone::playerRace
+  IL_0c36: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0c3b: ldc.i4.2       
+  IL_0c3c: bne.un.s       3239
+  IL_0c3e: ldstr          "[Races Redone] Is Redguard"
+  IL_0c43: call           UnityEngine.Debug::Log
+  IL_0c48: ldsfld         RacesRedone::playerEntity
+  IL_0c4d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0c52: ldc.i4.s       68
+  IL_0c54: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_0c59: ldsfld         RacesRedone::playerEntity
+  IL_0c5e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0c63: ldc.i4.1       
+  IL_0c64: stfld          DaggerfallConnect.DFCareer::AdrenalineRush
+  IL_0c69: ldsfld         RacesRedone::endurance
+  IL_0c6e: ldloc.0        
+  IL_0c6f: add            
+  IL_0c70: stsfld         RacesRedone::endurance
+  IL_0c75: ldsfld         RacesRedone::agility
+  IL_0c7a: ldloc.0        
+  IL_0c7b: add            
+  IL_0c7c: stsfld         RacesRedone::agility
+  IL_0c81: ldsfld         RacesRedone::speed
+  IL_0c86: ldloc.0        
+  IL_0c87: add            
+  IL_0c88: stsfld         RacesRedone::speed
+  IL_0c8d: ldsfld         RacesRedone::intelligence
+  IL_0c92: ldloc.1        
+  IL_0c93: sub            
+  IL_0c94: stsfld         RacesRedone::intelligence
+  IL_0c99: ldsfld         RacesRedone::willpower
+  IL_0c9e: ldloc.0        
+  IL_0c9f: sub            
+  IL_0ca0: stsfld         RacesRedone::willpower
+  IL_0ca5: br.s           3327
+  IL_0ca7: ldsfld         RacesRedone::playerRace
+  IL_0cac: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0cb1: ldc.i4.6       
+  IL_0cb2: bne.un.s       3327
+  IL_0cb4: ldstr          "[Races Redone] Is WoodElf"
+  IL_0cb9: call           UnityEngine.Debug::Log
+  IL_0cbe: ldsfld         RacesRedone::playerEntity
+  IL_0cc3: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0cc8: ldc.i4.s       64
+  IL_0cca: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_0ccf: ldsfld         RacesRedone::agility
+  IL_0cd4: ldloc.1        
+  IL_0cd5: add            
+  IL_0cd6: stsfld         RacesRedone::agility
+  IL_0cdb: ldsfld         RacesRedone::speed
+  IL_0ce0: ldloc.0        
+  IL_0ce1: add            
+  IL_0ce2: stsfld         RacesRedone::speed
+  IL_0ce7: ldsfld         RacesRedone::endurance
+  IL_0cec: ldloc.0        
+  IL_0ced: sub            
+  IL_0cee: stsfld         RacesRedone::endurance
+  IL_0cf3: ldsfld         RacesRedone::strength
+  IL_0cf8: ldloc.1        
+  IL_0cf9: sub            
+  IL_0cfa: stsfld         RacesRedone::strength
+  IL_0cff: call           RacesRedone::SetAttributes
+  IL_0d04: ldsfld         RacesRedone::dumbPlayer
+  IL_0d09: brfalse.s      3344
+  IL_0d0b: call           RacesRedone::KillDumbPlayer
+  IL_0d10: ret            
+
+---- RacesRedone::GetAttributes rva=2b14
+  maxstack=1 locals_sig=None size=161
+  IL_0d20: ldsfld         RacesRedone::playerEntity
+  IL_0d25: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d2a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentAgility
+  IL_0d2f: stsfld         RacesRedone::agility
+  IL_0d34: ldsfld         RacesRedone::playerEntity
+  IL_0d39: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d3e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentEndurance
+  IL_0d43: stsfld         RacesRedone::endurance
+  IL_0d48: ldsfld         RacesRedone::playerEntity
+  IL_0d4d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d52: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentIntelligence
+  IL_0d57: stsfld         RacesRedone::intelligence
+  IL_0d5c: ldsfld         RacesRedone::playerEntity
+  IL_0d61: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d66: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentLuck
+  IL_0d6b: stsfld         RacesRedone::luck
+  IL_0d70: ldsfld         RacesRedone::playerEntity
+  IL_0d75: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d7a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentPersonality
+  IL_0d7f: stsfld         RacesRedone::personality
+  IL_0d84: ldsfld         RacesRedone::playerEntity
+  IL_0d89: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d8e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentSpeed
+  IL_0d93: stsfld         RacesRedone::speed
+  IL_0d98: ldsfld         RacesRedone::playerEntity
+  IL_0d9d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0da2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentStrength
+  IL_0da7: stsfld         RacesRedone::strength
+  IL_0dac: ldsfld         RacesRedone::playerEntity
+  IL_0db1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0db6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentWillpower
+  IL_0dbb: stsfld         RacesRedone::willpower
+  IL_0dc0: ret            
+
+---- RacesRedone::SetAttributes rva=2bc4
+  maxstack=4 locals_sig=None size=540
+  IL_0dd0: ldsfld         RacesRedone::agility
+  IL_0dd5: ldsfld         RacesRedone::maxStat
+  IL_0dda: bgt.s          3632
+  IL_0ddc: ldsfld         RacesRedone::endurance
+  IL_0de1: ldsfld         RacesRedone::maxStat
+  IL_0de6: bgt.s          3632
+  IL_0de8: ldsfld         RacesRedone::intelligence
+  IL_0ded: ldsfld         RacesRedone::maxStat
+  IL_0df2: bgt.s          3632
+  IL_0df4: ldsfld         RacesRedone::luck
+  IL_0df9: ldsfld         RacesRedone::maxStat
+  IL_0dfe: bgt.s          3632
+  IL_0e00: ldsfld         RacesRedone::personality
+  IL_0e05: ldsfld         RacesRedone::maxStat
+  IL_0e0a: bgt.s          3632
+  IL_0e0c: ldsfld         RacesRedone::speed
+  IL_0e11: ldsfld         RacesRedone::maxStat
+  IL_0e16: bgt.s          3632
+  IL_0e18: ldsfld         RacesRedone::strength
+  IL_0e1d: ldsfld         RacesRedone::maxStat
+  IL_0e22: bgt.s          3632
+  IL_0e24: ldsfld         RacesRedone::willpower
+  IL_0e29: ldsfld         RacesRedone::maxStat
+  IL_0e2e: ble.s          3659
+  IL_0e30: ldc.i4.2       
+  IL_0e31: newarr         typeref:System.String
+  IL_0e36: dup            
+  IL_0e37: ldc.i4.0       
+  IL_0e38: ldstr          "Your racial modifiers have increased one or"
+  IL_0e3d: stelem.ref     
+  IL_0e3e: dup            
+  IL_0e3f: ldc.i4.1       
+  IL_0e40: ldstr          "more Attribute over the maximum limit. It will be reduced."
+  IL_0e45: stelem.ref     
+  IL_0e46: call           RacesRedone::StatusPopup
+  IL_0e4b: ldsfld         RacesRedone::agility
+  IL_0e50: ldsfld         RacesRedone::maxStat
+  IL_0e55: ble.s          3681
+  IL_0e57: ldsfld         RacesRedone::maxStat
+  IL_0e5c: stsfld         RacesRedone::agility
+  IL_0e61: ldsfld         RacesRedone::endurance
+  IL_0e66: ldsfld         RacesRedone::maxStat
+  IL_0e6b: ble.s          3703
+  IL_0e6d: ldsfld         RacesRedone::maxStat
+  IL_0e72: stsfld         RacesRedone::endurance
+  IL_0e77: ldsfld         RacesRedone::intelligence
+  IL_0e7c: ldsfld         RacesRedone::maxStat
+  IL_0e81: ble.s          3725
+  IL_0e83: ldsfld         RacesRedone::maxStat
+  IL_0e88: stsfld         RacesRedone::intelligence
+  IL_0e8d: ldsfld         RacesRedone::luck
+  IL_0e92: ldsfld         RacesRedone::maxStat
+  IL_0e97: ble.s          3747
+  IL_0e99: ldsfld         RacesRedone::maxStat
+  IL_0e9e: stsfld         RacesRedone::luck
+  IL_0ea3: ldsfld         RacesRedone::personality
+  IL_0ea8: ldsfld         RacesRedone::maxStat
+  IL_0ead: ble.s          3769
+  IL_0eaf: ldsfld         RacesRedone::maxStat
+  IL_0eb4: stsfld         RacesRedone::personality
+  IL_0eb9: ldsfld         RacesRedone::speed
+  IL_0ebe: ldsfld         RacesRedone::maxStat
+  IL_0ec3: ble.s          3791
+  IL_0ec5: ldsfld         RacesRedone::maxStat
+  IL_0eca: stsfld         RacesRedone::speed
+  IL_0ecf: ldsfld         RacesRedone::strength
+  IL_0ed4: ldsfld         RacesRedone::maxStat
+  IL_0ed9: ble.s          3813
+  IL_0edb: ldsfld         RacesRedone::maxStat
+  IL_0ee0: stsfld         RacesRedone::strength
+  IL_0ee5: ldsfld         RacesRedone::willpower
+  IL_0eea: ldsfld         RacesRedone::maxStat
+  IL_0eef: ble.s          3835
+  IL_0ef1: ldsfld         RacesRedone::maxStat
+  IL_0ef6: stsfld         RacesRedone::willpower
+  IL_0efb: ldsfld         RacesRedone::agility
+  IL_0f00: ldc.i4.0       
+  IL_0f01: bgt.s          3849
+  IL_0f03: ldc.i4.1       
+  IL_0f04: stsfld         RacesRedone::dumbPlayer
+  IL_0f09: ldsfld         RacesRedone::endurance
+  IL_0f0e: ldc.i4.0       
+  IL_0f0f: bgt.s          3863
+  IL_0f11: ldc.i4.1       
+  IL_0f12: stsfld         RacesRedone::dumbPlayer
+  IL_0f17: ldsfld         RacesRedone::intelligence
+  IL_0f1c: ldc.i4.0       
+  IL_0f1d: bgt.s          3877
+  IL_0f1f: ldc.i4.1       
+  IL_0f20: stsfld         RacesRedone::dumbPlayer
+  IL_0f25: ldsfld         RacesRedone::luck
+  IL_0f2a: ldc.i4.0       
+  IL_0f2b: bgt.s          3891
+  IL_0f2d: ldc.i4.1       
+  IL_0f2e: stsfld         RacesRedone::dumbPlayer
+  IL_0f33: ldsfld         RacesRedone::personality
+  IL_0f38: ldc.i4.0       
+  IL_0f39: bgt.s          3905
+  IL_0f3b: ldc.i4.1       
+  IL_0f3c: stsfld         RacesRedone::dumbPlayer
+  IL_0f41: ldsfld         RacesRedone::speed
+  IL_0f46: ldc.i4.0       
+  IL_0f47: bgt.s          3919
+  IL_0f49: ldc.i4.1       
+  IL_0f4a: stsfld         RacesRedone::dumbPlayer
+  IL_0f4f: ldsfld         RacesRedone::strength
+  IL_0f54: ldc.i4.0       
+  IL_0f55: bgt.s          3933
+  IL_0f57: ldc.i4.1       
+  IL_0f58: stsfld         RacesRedone::dumbPlayer
+  IL_0f5d: ldsfld         RacesRedone::willpower
+  IL_0f62: ldc.i4.0       
+  IL_0f63: bgt.s          3947
+  IL_0f65: ldc.i4.1       
+  IL_0f66: stsfld         RacesRedone::dumbPlayer
+  IL_0f6b: ldsfld         RacesRedone::stats
+  IL_0f70: ldc.i4.3       
+  IL_0f71: ldsfld         RacesRedone::agility
+  IL_0f76: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0f7b: ldsfld         RacesRedone::stats
+  IL_0f80: ldc.i4.4       
+  IL_0f81: ldsfld         RacesRedone::endurance
+  IL_0f86: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0f8b: ldsfld         RacesRedone::stats
+  IL_0f90: ldc.i4.1       
+  IL_0f91: ldsfld         RacesRedone::intelligence
+  IL_0f96: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0f9b: ldsfld         RacesRedone::stats
+  IL_0fa0: ldc.i4.7       
+  IL_0fa1: ldsfld         RacesRedone::luck
+  IL_0fa6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0fab: ldsfld         RacesRedone::stats
+  IL_0fb0: ldc.i4.5       
+  IL_0fb1: ldsfld         RacesRedone::personality
+  IL_0fb6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0fbb: ldsfld         RacesRedone::stats
+  IL_0fc0: ldc.i4.6       
+  IL_0fc1: ldsfld         RacesRedone::speed
+  IL_0fc6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0fcb: ldsfld         RacesRedone::stats
+  IL_0fd0: ldc.i4.0       
+  IL_0fd1: ldsfld         RacesRedone::strength
+  IL_0fd6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0fdb: ldsfld         RacesRedone::stats
+  IL_0fe0: ldc.i4.2       
+  IL_0fe1: ldsfld         RacesRedone::willpower
+  IL_0fe6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::SetPermanentStatValue
+  IL_0feb: ret            
+
+---- RacesRedone::KillDumbPlayer rva=2dec
+  maxstack=8 locals_sig=None size=51
+  IL_0fed: ldstr          "[Races Redone] KillDumbPlayer dumbPlayer = "
+  IL_0ff2: ldsflda        RacesRedone::dumbPlayer
+  IL_0ff7: call           System.Boolean::ToString
+  IL_0ffc: call           System.String::Concat
+  IL_1001: call           UnityEngine.Debug::Log
+  IL_1006: ldc.i4.0       
+  IL_1007: stsfld         RacesRedone::dumbPlayer
+  IL_100c: ldc.i4.1       
+  IL_100d: newarr         typeref:System.String
+  IL_1012: dup            
+  IL_1013: ldc.i4.0       
+  IL_1014: ldstr          "Your racial modifiers have reduced an Attribute to 0, which kills you."
+  IL_1019: stelem.ref     
+  IL_101a: call           RacesRedone::StatusPopup
+  IL_101f: ret            
+
+---- RacesRedone::RacesRedone_DamageMod rva=2e20
+  maxstack=2 locals_sig=token(0x11000003) size=332
+  IL_102c: ldc.i4.0       
+  IL_102d: stloc.0        
+  IL_102e: ldarg.1        
+  IL_102f: brtrue.s       4176
+  IL_1031: ldarg.2        
+  IL_1032: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1037: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_103c: ldc.i4.7       
+  IL_103d: bne.un         4470
+  IL_1042: ldarg.0        
+  IL_1043: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1048: ldc.i4.2       
+  IL_1049: div            
+  IL_104a: stloc.0        
+  IL_104b: br             4470
+  IL_1050: ldarg.1        
+  IL_1051: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_1056: ldc.i4.s       28
+  IL_1058: bne.un.s       4273
+  IL_105a: ldarg.2        
+  IL_105b: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1060: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_1065: ldc.i4.8       
+  IL_1066: bne.un.s       4214
+  IL_1068: ldarg.0        
+  IL_1069: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_106e: ldc.i4.2       
+  IL_106f: div            
+  IL_1070: stloc.0        
+  IL_1071: br             4470
+  IL_1076: ldarg.2        
+  IL_1077: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_107c: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_1081: ldc.i4.4       
+  IL_1082: bne.un.s       4242
+  IL_1084: ldarg.0        
+  IL_1085: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_108a: ldc.i4.3       
+  IL_108b: div            
+  IL_108c: stloc.0        
+  IL_108d: br             4470
+  IL_1092: ldarg.2        
+  IL_1093: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1098: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_109d: ldc.i4.7       
+  IL_109e: bne.un         4470
+  IL_10a3: ldarg.0        
+  IL_10a4: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_10a9: ldc.i4.4       
+  IL_10aa: div            
+  IL_10ab: stloc.0        
+  IL_10ac: br             4470
+  IL_10b1: ldarg.1        
+  IL_10b2: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_10b7: ldc.i4.s       29
+  IL_10b9: bne.un.s       4342
+  IL_10bb: ldarg.2        
+  IL_10bc: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_10c1: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_10c6: ldc.i4.4       
+  IL_10c7: bne.un.s       4311
+  IL_10c9: ldarg.0        
+  IL_10ca: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_10cf: ldc.i4.4       
+  IL_10d0: div            
+  IL_10d1: stloc.0        
+  IL_10d2: br             4470
+  IL_10d7: ldarg.2        
+  IL_10d8: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_10dd: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_10e2: ldc.i4.2       
+  IL_10e3: bne.un         4470
+  IL_10e8: ldarg.0        
+  IL_10e9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_10ee: ldc.i4.3       
+  IL_10ef: div            
+  IL_10f0: stloc.0        
+  IL_10f1: br             4470
+  IL_10f6: ldarg.1        
+  IL_10f7: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_10fc: ldc.i4.s       31
+  IL_10fe: bne.un.s       4377
+  IL_1100: ldarg.2        
+  IL_1101: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1106: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_110b: ldc.i4.3       
+  IL_110c: bne.un.s       4470
+  IL_110e: ldarg.0        
+  IL_110f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1114: ldc.i4.3       
+  IL_1115: div            
+  IL_1116: stloc.0        
+  IL_1117: br.s           4470
+  IL_1119: ldarg.1        
+  IL_111a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_111f: ldc.i4.s       32
+  IL_1121: bne.un.s       4412
+  IL_1123: ldarg.2        
+  IL_1124: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1129: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_112e: ldc.i4.3       
+  IL_112f: bne.un.s       4470
+  IL_1131: ldarg.0        
+  IL_1132: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1137: ldc.i4.3       
+  IL_1138: div            
+  IL_1139: stloc.0        
+  IL_113a: br.s           4470
+  IL_113c: ldarg.1        
+  IL_113d: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_1142: ldc.i4.s       33
+  IL_1144: bne.un.s       4470
+  IL_1146: ldarg.2        
+  IL_1147: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_114c: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_1151: ldc.i4.6       
+  IL_1152: bne.un.s       4447
+  IL_1154: ldarg.0        
+  IL_1155: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_115a: ldc.i4.3       
+  IL_115b: div            
+  IL_115c: stloc.0        
+  IL_115d: br.s           4470
+  IL_115f: ldarg.2        
+  IL_1160: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1165: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_116a: ldc.i4.4       
+  IL_116b: bne.un.s       4470
+  IL_116d: ldarg.0        
+  IL_116e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1173: ldc.i4.4       
+  IL_1174: div            
+  IL_1175: stloc.0        
+  IL_1176: ldloc.0        
+  IL_1177: ret            
+
+---- RacesRedone::RacesRedone_ToHitMod rva=2f78
+  maxstack=2 locals_sig=token(0x11000003) size=332
+  IL_1184: ldc.i4.0       
+  IL_1185: stloc.0        
+  IL_1186: ldarg.1        
+  IL_1187: brtrue.s       4520
+  IL_1189: ldarg.2        
+  IL_118a: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_118f: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_1194: ldc.i4.7       
+  IL_1195: bne.un         4814
+  IL_119a: ldarg.0        
+  IL_119b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_11a0: ldc.i4.2       
+  IL_11a1: div            
+  IL_11a2: stloc.0        
+  IL_11a3: br             4814
+  IL_11a8: ldarg.1        
+  IL_11a9: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_11ae: ldc.i4.s       28
+  IL_11b0: bne.un.s       4617
+  IL_11b2: ldarg.2        
+  IL_11b3: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_11b8: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_11bd: ldc.i4.8       
+  IL_11be: bne.un.s       4558
+  IL_11c0: ldarg.0        
+  IL_11c1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_11c6: ldc.i4.2       
+  IL_11c7: div            
+  IL_11c8: stloc.0        
+  IL_11c9: br             4814
+  IL_11ce: ldarg.2        
+  IL_11cf: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_11d4: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_11d9: ldc.i4.4       
+  IL_11da: bne.un.s       4586
+  IL_11dc: ldarg.0        
+  IL_11dd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_11e2: ldc.i4.3       
+  IL_11e3: div            
+  IL_11e4: stloc.0        
+  IL_11e5: br             4814
+  IL_11ea: ldarg.2        
+  IL_11eb: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_11f0: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_11f5: ldc.i4.7       
+  IL_11f6: bne.un         4814
+  IL_11fb: ldarg.0        
+  IL_11fc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1201: ldc.i4.4       
+  IL_1202: div            
+  IL_1203: stloc.0        
+  IL_1204: br             4814
+  IL_1209: ldarg.1        
+  IL_120a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_120f: ldc.i4.s       29
+  IL_1211: bne.un.s       4686
+  IL_1213: ldarg.2        
+  IL_1214: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1219: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_121e: ldc.i4.4       
+  IL_121f: bne.un.s       4655
+  IL_1221: ldarg.0        
+  IL_1222: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1227: ldc.i4.4       
+  IL_1228: div            
+  IL_1229: stloc.0        
+  IL_122a: br             4814
+  IL_122f: ldarg.2        
+  IL_1230: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1235: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_123a: ldc.i4.2       
+  IL_123b: bne.un         4814
+  IL_1240: ldarg.0        
+  IL_1241: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_1246: ldc.i4.3       
+  IL_1247: div            
+  IL_1248: stloc.0        
+  IL_1249: br             4814
+  IL_124e: ldarg.1        
+  IL_124f: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_1254: ldc.i4.s       31
+  IL_1256: bne.un.s       4721
+  IL_1258: ldarg.2        
+  IL_1259: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_125e: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_1263: ldc.i4.3       
+  IL_1264: bne.un.s       4814
+  IL_1266: ldarg.0        
+  IL_1267: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_126c: ldc.i4.3       
+  IL_126d: div            
+  IL_126e: stloc.0        
+  IL_126f: br.s           4814
+  IL_1271: ldarg.1        
+  IL_1272: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_1277: ldc.i4.s       32
+  IL_1279: bne.un.s       4756
+  IL_127b: ldarg.2        
+  IL_127c: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_1281: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_1286: ldc.i4.3       
+  IL_1287: bne.un.s       4814
+  IL_1289: ldarg.0        
+  IL_128a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_128f: ldc.i4.3       
+  IL_1290: div            
+  IL_1291: stloc.0        
+  IL_1292: br.s           4814
+  IL_1294: ldarg.1        
+  IL_1295: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillIDAsShort
+  IL_129a: ldc.i4.s       33
+  IL_129c: bne.un.s       4814
+  IL_129e: ldarg.2        
+  IL_129f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_12a4: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_12a9: ldc.i4.6       
+  IL_12aa: bne.un.s       4791
+  IL_12ac: ldarg.0        
+  IL_12ad: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_12b2: ldc.i4.3       
+  IL_12b3: div            
+  IL_12b4: stloc.0        
+  IL_12b5: br.s           4814
+  IL_12b7: ldarg.2        
+  IL_12b8: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_12bd: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_12c2: ldc.i4.4       
+  IL_12c3: bne.un.s       4814
+  IL_12c5: ldarg.0        
+  IL_12c6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_12cb: ldc.i4.4       
+  IL_12cc: div            
+  IL_12cd: stloc.0        
+  IL_12ce: ldloc.0        
+  IL_12cf: ret            
+
+---- RacesRedone::StatusPopup rva=30d0
+  maxstack=4 locals_sig=None size=95
+  IL_12dc: ldsfld         RacesRedone::tempInfoBox
+  IL_12e1: brtrue.s       4895
+  IL_12e3: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_12e8: ldnull         
+  IL_12e9: ldc.i4.0       
+  IL_12ea: ldc.i4.m1      
+  IL_12eb: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_12f0: stsfld         RacesRedone::tempInfoBox
+  IL_12f5: ldsfld         RacesRedone::tempInfoBox
+  IL_12fa: ldc.i4.1       
+  IL_12fb: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_1300: ldsfld         RacesRedone::tempInfoBox
+  IL_1305: ldc.i4.1       
+  IL_1306: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_130b: ldsfld         RacesRedone::tempInfoBox
+  IL_1310: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_1315: call           UnityEngine.Color::get_clear
+  IL_131a: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_131f: ldsfld         RacesRedone::tempInfoBox
+  IL_1324: ldarg.0        
+  IL_1325: ldnull         
+  IL_1326: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_132b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1330: ldsfld         RacesRedone::tempInfoBox
+  IL_1335: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_133a: ret            
+
+---- RacesRedone::.ctor rva=313b
+  maxstack=8 locals_sig=None size=7
+  IL_133c: ldarg.0        
+  IL_133d: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1342: ret            
+
+---- RacesRedone::.cctor rva=3143
+  maxstack=8 locals_sig=None size=59
+  IL_1344: ldc.i4.1       
+  IL_1345: stsfld         RacesRedone::rules
+  IL_134a: ldc.i4.0       
+  IL_134b: stsfld         RacesRedone::classic
+  IL_1350: ldc.i4.0       
+  IL_1351: stsfld         RacesRedone::modern
+  IL_1356: ldc.i4.0       
+  IL_1357: stsfld         RacesRedone::modernFull
+  IL_135c: ldc.i4.0       
+  IL_135d: stsfld         RacesRedone::modernHalf
+  IL_1362: ldc.i4.0       
+  IL_1363: stsfld         RacesRedone::modernNone
+  IL_1368: ldc.i4.s       100
+  IL_136a: stsfld         RacesRedone::maxStat
+  IL_136f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1374: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1379: stsfld         RacesRedone::playerEntity
+  IL_137e: ret            
+==== TYPE .<>c (fields: ['<>9', '<>9__23_0'])
+
+---- <>c::.cctor rva=317f
+  maxstack=8 locals_sig=None size=11
+  IL_1380: newobj         <>c::.ctor
+  IL_1385: stsfld         <>c::<>9
+  IL_138a: ret            
+
+---- <>c::.ctor rva=318b
+  maxstack=8 locals_sig=None size=7
+  IL_138c: ldarg.0        
+  IL_138d: call           System.Object::.ctor
+  IL_1392: ret            
+
+---- <>c::<Start>b__23_0 rva=3194
+  maxstack=4 locals_sig=token(0x11000004) size=94
+  IL_13a0: ldloca.s       local(0x0000)
+  IL_13a2: initobj        typeref:ToHitAndDamageMods
+  IL_13a8: ldloca.s       local(0x0000)
+  IL_13aa: ldarg.1        
+  IL_13ab: ldarg.2        
+  IL_13ac: ldarg.3        
+  IL_13ad: call           RacesRedone::RacesRedone_DamageMod
+  IL_13b2: stfld          ToHitAndDamageMods::damageMod
+  IL_13b7: ldloca.s       local(0x0000)
+  IL_13b9: ldarg.1        
+  IL_13ba: ldarg.2        
+  IL_13bb: ldarg.3        
+  IL_13bc: call           RacesRedone::RacesRedone_ToHitMod
+  IL_13c1: stfld          ToHitAndDamageMods::toHitMod
+  IL_13c6: ldstr          "[Races Redone] Racial Modifier Damage = "
+  IL_13cb: ldloca.s       local(0x0000)
+  IL_13cd: ldflda         ToHitAndDamageMods::damageMod
+  IL_13d2: call           System.Int32::ToString
+  IL_13d7: call           System.String::Concat
+  IL_13dc: call           UnityEngine.Debug::Log
+  IL_13e1: ldstr          "[Races Redone] Racial Modifier ToHit = "
+  IL_13e6: ldloca.s       local(0x0000)
+  IL_13e8: ldflda         ToHitAndDamageMods::toHitMod
+  IL_13ed: call           System.Int32::ToString
+  IL_13f2: call           System.String::Concat
+  IL_13f7: call           UnityEngine.Debug::Log
+  IL_13fc: ldloc.0        
+  IL_13fd: ret            

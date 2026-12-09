@@ -1,0 +1,51 @@
+Quest: BUENC001
+DisplayName: Basic Urban Encounters Delay
+
+QRC:
+  
+
+QBN:
+
+Clock _delay_ 00:02 00:05 
+
+--	Quest start-up:
+	start timer _delay_
+	cast Recall spell do _teleportcheck_ 
+
+_delay_ task:
+	start quest BUENC000
+	end quest
+
+_teleportcheck_ task:
+	start quest BUENC000
+	end quest
+
+_exitscity_ task:
+	when pc exits city
+	start quest BUENC000
+	end quest
+
+_exitssvillage_ task:
+	when pc exits village
+	start quest BUENC000
+	end quest
+	
+_exitshamlet_ task:
+	when pc exits hamlet
+	start quest BUENC000
+	end quest
+
+_exitstemplehome_ task:
+	when pc exits templehome
+	start quest BUENC000
+	end quest
+
+_exitswealthyhome_ task:
+	when pc exits wealthyhome
+	start quest BUENC000
+	end quest
+
+_exitstavernhome_ task:
+	when pc exits tavernhome
+	start quest BUENC000
+	end quest

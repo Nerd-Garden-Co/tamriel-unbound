@@ -1,0 +1,65 @@
+Quest: AZCULTEXITFARM_CULTSUMMONER
+    DisplayName: SIGIL New Cults - Summoned Daedra (Near Homes) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Two cultists tried to bind a daedra lord with 
+<ce> help of human sacrifice before your eyes.
+<ce> Such dark ritual can be performed only outside of 
+<ce> big settlements in %crn. 
+<ce>
+<ce> Ritual goes as intended by warlocks, but after 
+<ce> foolishly disagreeing with creature of Oblivion
+<ce> Daedra Lord attacks supplicants.
+
+QBN:
+Foe _team1_ is 2 Battle_mage
+Foe _team2_ is Daedra_lord
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+    cast Shield spell on _team1_
+    cast Shield spell on _team1_
+    cast Shield spell on _team1_
+    create foe _team1_ every 0 minutes 1 times with 100% success
+    create foe _team2_ every 0 minutes 1 times with 100% success
+
+_talking_ task:
+    say 1020
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _team1_ infighting true
+    change foe _team1_ team 2
+    change foe _team2_ infighting true
+    change foe _team2_ team 3
+    clear _teamfight_
+
+_cooldown_ task:
+    end quest
+
+_injury2_ task:
+    injured _team2_ 
+    cast Hand_of_Decay spell on _team2_
+    cast Hand_of_Decay spell on _team2_
+    clear _injury2_

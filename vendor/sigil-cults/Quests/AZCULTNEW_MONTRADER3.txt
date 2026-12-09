@@ -1,0 +1,124 @@
+Quest: AZCULTNEW_MONTRADER3
+DisplayName: SIGIL New Encounter - Monster Trader 3
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                    Nice doing business with you!
+                                     <--->
+<ce>                I thought you'd buy my potions, hehe.
+                                     <--->
+<ce>                   It's time to get out of here...
+
+Message:  1020
+<ce>        Hello! Can you help me out? I'm in dire need of money!
+<ce>      You gotta need something. I've got unusual potions stolen
+<ce>     from my previous masters lab for a cheap price of 550 coins.
+<ce>
+<ce>             So is there a deal or not, fine looking %ra?
+
+Message:  1023
+<ce>          The creature d snorts unhappily and loses interest
+<ce>                          in your presence.
+
+Message:  1024
+<ce>                   Help yourself first, %ra. Haha!
+
+Message:  1025
+<ce>       You notice a peaceful imp hovering nearby. The creature
+<ce>          looks at you in surprise. As it notices your coin
+<ce>         sack, it seems to relax. The creature shouts at you
+<ce>                   and turns out to be a merchant!
+
+Message:  1026
+<ce>                     You're going to regret this!
+
+QBN:
+
+Foe _seller1_ is 1 Imp
+Item _it1_ potion key 4815872
+Item _it2_ potion key 240081
+Item _it3_ potion key 228890
+Item _it4_ potion key 220192
+Item _it5_ potion key 221871
+
+---- Quest startup
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    pick one of _A1_ _A2_ _A3_ _A4_
+    create foe _seller1_ every 0 minutes 1 times with 100% success
+    restrain foe _seller1_
+
+_talking_ task:
+    say 1025
+
+_sellerclicked_ task:
+    clicked foe _seller1_
+    prompt 1020 yes _give_ no _no_
+    clear _sellerclicked_
+
+variable _wares_
+variable _A1_
+variable _A2_
+variable _A3_
+variable _A4_
+
+_no_ task:
+    say 1023
+
+_give_ task:
+    pay 550 money do _wares_ otherwise do _poor_
+
+_poor_ task:
+    say 1024
+
+_cooldown_ task:
+    remove foe _seller1_
+    end quest
+
+_selection1_ task:
+    when _wares_ and _A1_
+    give pc _it1_
+    give pc _it2_
+
+_selection2_ task:
+    when _wares_ and _A2_
+    give pc _it1_
+    give pc _it3_
+
+_selection3_ task:
+    when _wares_ and _A3_
+    give pc _it1_
+    give pc _it4_
+
+_selection4_ task:
+    when _wares_ and _A4_
+    give pc _it1_
+    give pc _it5_
+
+_injury1_ task:
+    injured _seller1_
+    say 1026
+    cast Shield spell on _seller1_
+    cast Feet_of_Notorgo spell on _seller1_
+
+_sellerkilled_ task:
+    killed _seller1_
+    end quest

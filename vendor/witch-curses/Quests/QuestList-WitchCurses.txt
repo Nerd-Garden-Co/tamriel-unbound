@@ -1,0 +1,20 @@
+-- Witch Curses quest list
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar (social: N=any, M=male, F=female)
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+WITCH000, Witches, N, 20, 0, curse of the vampire for 2500 gold
+WITCH001, Witches, N, 20, 0, curse of the werewolf for 2500 gold
+WITCH002, Witches, N, 20, 0, curse of the wereboar for 2500 gold
+WITCH003, Witches, N, 10, 0, a cure for night curses for 5000 gold
+WITCH004, Witches, N, 0, 0, acquire 10 werewolf blood within 2 months for 500 gold
+WITCH005, Witches, N, 0, 0, acquire 10 wereboar tusks withinin 2 months for 600 gold
+WITCH006, Witches, N, 10, 0, acquire 10 ectoplasm within 2 months for 1200 gold
+WITCH007, Witches, N, 15, 0, acquire 10 wraith essence within 2 months for 1600 gold
+WITCH008, Witches, N, 20, 0, acquire 5 lich dust within 2 months for 2000 gold

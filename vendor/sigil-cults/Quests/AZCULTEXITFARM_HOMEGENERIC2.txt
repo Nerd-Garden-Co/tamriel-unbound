@@ -1,0 +1,96 @@
+Quest: AZCULTEXITFARM_HOMEGENERIC2
+    DisplayName: SIGIL Generic Home Exit Ecnounter 2
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+<ce> You have been able to slay every single one of 
+<ce> combatants and got _item_ as a trophy. 
+
+Message:  1020
+<ce> As you pass by, two groups of giants
+<ce> along with a single orc warlord each try to 
+<ce> claim _item_ possessing magical properties
+<ce> by using an excessive amount of brute force. 
+
+QBN:
+Item _item_ magic_item
+Foe _gr11_ is Giant
+Foe _gr12_ is Giant
+Foe _gr21_ is Giant
+Foe _gr22_ is Giant
+Foe _gr3_ is 1 Orc_warlord
+
+Clock _cooldown_ 00:18
+Clock _talk_ 00:00
+
+--	Quest start-up:
+    start timer _cooldown_
+    start timer _talk_
+    create foe _gr11_ every 0 minutes 1 times with 100% success
+    create foe _gr12_ every 0 minutes 1 times with 100% success
+    create foe _gr21_ every 0 minutes 1 times with 100% success
+    create foe _gr22_ every 0 minutes 1 times with 100% success
+    create foe _gr3_ every 0 minutes 1 times with 100% success
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _gr11_ infighting true
+    change foe _gr12_ infighting true
+    change foe _gr21_ infighting true
+    change foe _gr22_ infighting true
+    change foe _gr3_ infighting true
+    change foe _gr11_ team 0
+    change foe _gr12_ team 0
+    change foe _gr21_ team 3
+    change foe _gr22_ team 3
+    change foe _gr3_ team 4
+    clear _teamfight1_
+
+_kill11a_ task:
+    killed _gr11_
+
+_kill11b_ task:
+    killed _gr12_
+
+_kill11_ task:
+    when _kill11a_ and _kill11b_
+
+_kill21a_ task:
+    killed _gr21_
+
+_kill21b_ task:
+    killed _gr22_
+
+_kill12_ task:
+    when _kill21a_ and _kill21b_
+
+_kill3_ task:
+    killed _gr3_
+
+_itemhere_ task:
+    when _kill11_ and _kill12_ and _kill3_
+    give pc _item_
+
+_injury11_ task:
+    injured _gr3_
+    cast Nimbleness spell on _gr3_
+    cast Troll's_Blood spell on _gr3_
+
+_talk_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest

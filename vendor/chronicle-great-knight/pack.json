@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "chronicle-great-knight",
+  "title": "Chronicle of the Great Knight",
+  "version": "1.03",
+  "author": "Jehuty",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": false,
+    "description": "A short campaign around the Great Knight, begun on every new character and opened at level 12. Off until the quest foes table carries the Enemy Expansion's Dire Ghoul and Blood Spider: its third chapter cannot parse without them."
+  },
+  "online": "player",
+  "credits": {
+    "what": "15 quests and 1 quest list, verbatim out of `Mods/chronicle of the great knight.dfmod`",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Jehuty (Jay_H; Nexus Jayh2971)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/493"
+  },
+  "registry": {
+    "takes": "the 15 quests and 1 quest list, verbatim and the shipped readme; off by default - JH_CGK3a/JH_CGK3b name Dire_Ghoul and Blood_Spider, which the port's Quests-Foes table does not carry",
+    "upstream": "Jehuty (Jay_H)",
+    "readFrom": "shipped `Chronicle of the Great Knight-493-1-03-1736967515.zip`, text assets out of `Mods/chronicle of the great knight.dfmod`",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-Q1",
+    "sourceRecord": "-"
+  }
+}

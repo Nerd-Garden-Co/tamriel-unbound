@@ -1,0 +1,158 @@
+Quest: URBANSORCENCOUNTER0
+DisplayName: Basic Urban Encounters - Sorcerers
+
+QRC:
+
+Message:  1017
+<ce> Some scowling Sorcerers are brewing trouble
+<ce> for the %ct of %cn!
+<--->
+<ce> A few Sorcerers have wandered into %cn
+<ce> and that can only mean trouble for the citizens!
+<--->
+<ce> The tension in the air becomes palpable as
+<ce> as some evil looking Sorcerers wander in to
+<ce> the %ct.
+<--->
+<ce> The sudden appearance of a few Sorcerers has put
+<ce> the %ct on high alert!
+
+Message:  1020
+<ce> A wounded Sorcerer desperately summons some magical allies!
+
+QBN:
+
+Foe _2sorcerer_ is 2 Sorcerer
+Foe _3sorcerer_ is 3 Sorcerer
+Foe _2imp_ is 2 Imp
+Foe _1gargoyle_ is Gargoyle
+Foe _1fireatroarch_ is Fire_atronach
+Foe _1fleshatronach_ is Flesh_atronach
+Foe _1iceatronach_ is Ice_atronach
+Foe _1ironatronach_ is Iron_atronach
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _2sorcerers_ _3sorcerers_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _2sorcerer_ infighting true
+    change foe _2sorcerer_ team 16
+    change foe _3sorcerer_ infighting true
+    change foe _3sorcerer_ team 16
+    change foe _2imp_ infighting true
+    change foe _2imp_ team 16
+    change foe _1gargoyle_ infighting true
+    change foe _1gargoyle_ team 16
+    change foe _1fireatroarch_ infighting true
+    change foe _1fireatroarch_ team 16
+    change foe _1fleshatronach_ infighting true
+    change foe _1fleshatronach_ team 16
+    change foe _1iceatronach_ infighting true
+    change foe _1iceatronach_ team 16
+    change foe _1ironatronach_ infighting true
+    change foe _1ironatronach_ team 16
+    clear _infighting_
+
+_2sorcerers_ task:
+    create foe _2sorcerer_ every 0 minutes 1 times with 100% success
+
+_3sorcerers_ task:
+    create foe _3sorcerer_ every 0 minutes 1 times with 100% success
+
+_injure2sorcerers_ task:
+    injured _2sorcerer_
+    pick one of _summon_ _dontsummon_
+
+_injure3sorcerers_ task:
+    injured _3sorcerer_
+    pick one of _summon_ _dontsummon_
+
+_summon_ task:
+    say 1020
+    pick one of _2imps_ _1gargoyles_ _1fireatronachs_ _1fleshatronachs_ _1iceatronachs_ _1ironatronachs_
+
+variable _dontsummon_
+variable _timeout_
+
+_2imps_ task:
+	create foe _2imp_ every 0 minutes 1 times with 100% success
+
+_1gargoyles_ task:
+	create foe _1gargoyle_ every 0 minutes 1 times with 100% success
+
+_1fireatronachs_ task:
+	create foe _1fireatroarch_ every 0 minutes 1 times with 100% success
+
+_1fleshatronachs_ task:
+	create foe _1fleshatronach_ every 0 minutes 1 times with 100% success
+
+_1iceatronachs_ task:
+	create foe _1iceatronach_ every 0 minutes 1 times with 100% success
+
+_1ironatronachs_ task:
+	create foe _1ironatronach_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

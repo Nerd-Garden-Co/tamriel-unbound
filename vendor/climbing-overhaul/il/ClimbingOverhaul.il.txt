@@ -1,0 +1,3099 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE ClimbingOverhaul.ClimbingBalance (fields: ['MinimumSkill', 'MaximumSkill', 'FirstBalanceAnchorSkill', 'InitialClimbBaseChance', 'AirborneGraspBaseChance', 'ContinueClimbBaseChance', 'RegainHoldBaseChance', 'KhajiitEffectiveSkillBonus', 'EnhancedClimbingEffectiveSkillBonus', 'MaximumLuckSuccessBonus', 'MaximumContinueClimbSuccessChance', 'MaximumRegainHoldSuccessChance', 'CleanRangeMultiplier', 'SlipChanceMultiplier', 'RegainHoldChanceMultiplier', 'WallJumpRegrabChanceMultiplier', 'WallJumpHeightMultiplier', 'WallJumpGripCostMultiplier', 'GripExhaustionFatiguePenaltyFraction', 'WallJumpVerticalImpulseMultiplier', 'InitialClimbDelayMultiplier', 'StationaryDrainFraction', 'MovementDistanceEpsilon', 'MaximumTrackedDistancePerFixedUpdate', 'EnduranceSkills', 'CleanRangeWorldUnits', 'ProbabilitySkills', 'SlipChancePercent', 'RegainHoldChancePercent', 'FatiguePercentAnchors', 'FreshAttemptGripAnchors'])
+
+---- ClimbingBalance::GetLiveClimbingSkill rva=2050
+  maxstack=8 locals_sig=None size=27
+  IL_0251: ldarg.0        
+  IL_0252: brtrue.s       598
+  IL_0254: ldc.i4.1       
+  IL_0255: ret            
+  IL_0256: ldarg.0        
+  IL_0257: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_025c: ldc.i4.s       18
+  IL_025e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0263: ldc.i4.1       
+  IL_0264: ldc.i4.s       100
+  IL_0266: call           UnityEngine.Mathf::Clamp
+  IL_026b: ret            
+
+---- ClimbingBalance::GetModifiedProbabilitySkill rva=206c
+  maxstack=3 locals_sig=token(0x11000001) size=50
+  IL_0278: ldarg.0        
+  IL_0279: call           ClimbingBalance::GetLiveClimbingSkill
+  IL_027e: stloc.0        
+  IL_027f: ldarg.0        
+  IL_0280: brfalse.s      656
+  IL_0282: ldarg.0        
+  IL_0283: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_0288: ldc.i4.7       
+  IL_0289: bne.un.s       656
+  IL_028b: ldloc.0        
+  IL_028c: ldc.i4.s       15
+  IL_028e: add            
+  IL_028f: stloc.0        
+  IL_0290: ldarg.0        
+  IL_0291: brfalse.s      672
+  IL_0293: ldarg.0        
+  IL_0294: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsEnhancedClimbing
+  IL_0299: brfalse.s      672
+  IL_029b: ldloc.0        
+  IL_029c: ldc.i4.s       20
+  IL_029e: add            
+  IL_029f: stloc.0        
+  IL_02a0: ldloc.0        
+  IL_02a1: ldc.i4.1       
+  IL_02a2: ldc.i4.s       100
+  IL_02a4: call           UnityEngine.Mathf::Clamp
+  IL_02a9: ret            
+
+---- ClimbingBalance::ApplyLuckSuccessBonus rva=20ac
+  maxstack=4 locals_sig=token(0x11000002) size=64
+  IL_02b8: ldarg.0        
+  IL_02b9: brtrue.s       709
+  IL_02bb: ldarg.1        
+  IL_02bc: ldc.i4.0       
+  IL_02bd: ldc.i4.s       100
+  IL_02bf: call           UnityEngine.Mathf::Clamp
+  IL_02c4: ret            
+  IL_02c5: ldarg.0        
+  IL_02c6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_02cb: ldc.i4.7       
+  IL_02cc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_02d1: stloc.0        
+  IL_02d2: ldc.r4         0.0
+  IL_02d7: ldc.r4         10.0
+  IL_02dc: ldloc.0        
+  IL_02dd: conv.r4        
+  IL_02de: ldc.r4         0.009999999776482582
+  IL_02e3: mul            
+  IL_02e4: call           UnityEngine.Mathf::Lerp
+  IL_02e9: stloc.1        
+  IL_02ea: ldarg.1        
+  IL_02eb: conv.r4        
+  IL_02ec: ldloc.1        
+  IL_02ed: add            
+  IL_02ee: conv.i4        
+  IL_02ef: ldc.i4.0       
+  IL_02f0: ldc.i4.s       100
+  IL_02f2: call           UnityEngine.Mathf::Clamp
+  IL_02f7: ret            
+
+---- ClimbingBalance::GetFreshAttemptGrip rva=20f8
+  maxstack=8 locals_sig=None size=54
+  IL_02f9: ldarg.0        
+  IL_02fa: brfalse.s      773
+  IL_02fc: ldarg.0        
+  IL_02fd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_0302: ldc.i4.0       
+  IL_0303: bgt.s          779
+  IL_0305: ldc.r4         0.0
+  IL_030a: ret            
+  IL_030b: ldarg.0        
+  IL_030c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentFatigue
+  IL_0311: conv.r4        
+  IL_0312: ldarg.0        
+  IL_0313: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_0318: conv.r4        
+  IL_0319: div            
+  IL_031a: call           UnityEngine.Mathf::Clamp01
+  IL_031f: ldsfld         ClimbingBalance::FatiguePercentAnchors
+  IL_0324: ldsfld         ClimbingBalance::FreshAttemptGripAnchors
+  IL_0329: call           ClimbingBalance::InterpolateAnchors
+  IL_032e: ret            
+
+---- ClimbingBalance::GetGripExhaustionFatiguePenalty rva=212f
+  maxstack=8 locals_sig=None size=26
+  IL_0330: ldarg.0        
+  IL_0331: ldc.i4.0       
+  IL_0332: bgt.s          822
+  IL_0334: ldc.i4.0       
+  IL_0335: ret            
+  IL_0336: ldarg.0        
+  IL_0337: conv.r4        
+  IL_0338: ldc.r4         0.05000000074505806
+  IL_033d: mul            
+  IL_033e: call           UnityEngine.Mathf::RoundToInt
+  IL_0343: ldc.i4.1       
+  IL_0344: call           UnityEngine.Mathf::Max
+  IL_0349: ret            
+
+---- ClimbingBalance::GetCleanRangeWorldUnits rva=214a
+  maxstack=8 locals_sig=None size=30
+  IL_034b: ldarg.0        
+  IL_034c: ldc.i4.s       10
+  IL_034e: call           UnityEngine.Mathf::Max
+  IL_0353: ldsfld         ClimbingBalance::EnduranceSkills
+  IL_0358: ldsfld         ClimbingBalance::CleanRangeWorldUnits
+  IL_035d: call           ClimbingBalance::InterpolateAnchors
+  IL_0362: ldc.r4         2.0
+  IL_0367: mul            
+  IL_0368: ret            
+
+---- ClimbingBalance::GetContinueClimbSuccessChance rva=216c
+  maxstack=3 locals_sig=token(0x11000003) size=51
+  IL_0378: ldarg.0        
+  IL_0379: ldc.i4.s       10
+  IL_037b: call           UnityEngine.Mathf::Max
+  IL_0380: ldsfld         ClimbingBalance::ProbabilitySkills
+  IL_0385: ldsfld         ClimbingBalance::SlipChancePercent
+  IL_038a: call           ClimbingBalance::InterpolateAnchors
+  IL_038f: ldc.r4         1.25
+  IL_0394: mul            
+  IL_0395: stloc.0        
+  IL_0396: ldc.r4         100.0
+  IL_039b: ldloc.0        
+  IL_039c: sub            
+  IL_039d: call           UnityEngine.Mathf::RoundToInt
+  IL_03a2: ldc.i4.0       
+  IL_03a3: ldc.i4.s       100
+  IL_03a5: call           UnityEngine.Mathf::Clamp
+  IL_03aa: ret            
+
+---- ClimbingBalance::GetRegainHoldSuccessChance rva=21ab
+  maxstack=8 locals_sig=None size=43
+  IL_03ac: ldarg.0        
+  IL_03ad: ldc.i4.s       10
+  IL_03af: call           UnityEngine.Mathf::Max
+  IL_03b4: ldsfld         ClimbingBalance::ProbabilitySkills
+  IL_03b9: ldsfld         ClimbingBalance::RegainHoldChancePercent
+  IL_03be: call           ClimbingBalance::InterpolateAnchors
+  IL_03c3: ldc.r4         1.0
+  IL_03c8: mul            
+  IL_03c9: call           UnityEngine.Mathf::RoundToInt
+  IL_03ce: ldc.i4.0       
+  IL_03cf: ldc.i4.s       100
+  IL_03d1: call           UnityEngine.Mathf::Clamp
+  IL_03d6: ret            
+
+---- ClimbingBalance::GetClimbingSpeedMultiplier rva=21d8
+  maxstack=3 locals_sig=token(0x11000001) size=25
+  IL_03e4: ldarg.0        
+  IL_03e5: ldc.i4.1       
+  IL_03e6: ldc.i4.s       100
+  IL_03e8: call           UnityEngine.Mathf::Clamp
+  IL_03ed: stloc.0        
+  IL_03ee: ldc.r4         0.75
+  IL_03f3: ldc.r4         0.004999999888241291
+  IL_03f8: ldloc.0        
+  IL_03f9: conv.r4        
+  IL_03fa: mul            
+  IL_03fb: add            
+  IL_03fc: ret            
+
+---- ClimbingBalance::GetInitialClimbTimerBonus rva=21fd
+  maxstack=8 locals_sig=None size=50
+  IL_03fe: ldsfld         ClimbingBalance::InitialClimbDelayMultiplier
+  IL_0403: ldc.r4         0.0
+  IL_0408: ble.s          1046
+  IL_040a: ldsfld         ClimbingBalance::InitialClimbDelayMultiplier
+  IL_040f: ldc.r4         1.0
+  IL_0414: blt.un.s       1052
+  IL_0416: ldc.r4         0.0
+  IL_041b: ret            
+  IL_041c: ldarg.0        
+  IL_041d: ldc.r4         1.0
+  IL_0422: ldsfld         ClimbingBalance::InitialClimbDelayMultiplier
+  IL_0427: div            
+  IL_0428: ldc.r4         1.0
+  IL_042d: sub            
+  IL_042e: mul            
+  IL_042f: ret            
+
+---- ClimbingBalance::CalculateWallJumpRegrabChance rva=2230
+  maxstack=8 locals_sig=None size=28
+  IL_0431: ldarg.0        
+  IL_0432: ldarg.1        
+  IL_0433: call           ClimbingBalance::CalculateVanilla111ClimbingChance
+  IL_0438: conv.r4        
+  IL_0439: ldc.r4         1.25
+  IL_043e: mul            
+  IL_043f: call           UnityEngine.Mathf::RoundToInt
+  IL_0444: ldc.i4.0       
+  IL_0445: ldc.i4.s       100
+  IL_0447: call           UnityEngine.Mathf::Clamp
+  IL_044c: ret            
+
+---- ClimbingBalance::CalculateChance rva=2250
+  maxstack=4 locals_sig=token(0x11000004) size=131
+  IL_045c: ldarg.0        
+  IL_045d: call           ClimbingBalance::GetModifiedProbabilitySkill
+  IL_0462: stloc.0        
+  IL_0463: ldarg.1        
+  IL_0464: ldc.i4.s       40
+  IL_0466: bgt.s          1140
+  IL_0468: ldarg.1        
+  IL_0469: ldc.i4.s       20
+  IL_046b: beq.s          1219
+  IL_046d: ldarg.1        
+  IL_046e: ldc.i4.s       40
+  IL_0470: beq.s          1239
+  IL_0472: br.s           1239
+  IL_0474: ldarg.1        
+  IL_0475: ldc.i4.s       50
+  IL_0477: beq.s          1152
+  IL_0479: ldarg.1        
+  IL_047a: ldc.i4.s       70
+  IL_047c: beq.s          1239
+  IL_047e: br.s           1239
+  IL_0480: ldarg.0        
+  IL_0481: ldloc.0        
+  IL_0482: call           ClimbingBalance::GetContinueClimbSuccessChance
+  IL_0487: call           ClimbingBalance::ApplyLuckSuccessBonus
+  IL_048c: ldc.i4.s       99
+  IL_048e: call           UnityEngine.Mathf::Min
+  IL_0493: stloc.1        
+  IL_0494: ldc.r4         100.0
+  IL_0499: ldloc.1        
+  IL_049a: conv.r4        
+  IL_049b: sub            
+  IL_049c: ldarg.2        
+  IL_049d: ldc.r4         0.5
+  IL_04a2: ldc.r4         2.0
+  IL_04a7: call           UnityEngine.Mathf::Clamp
+  IL_04ac: mul            
+  IL_04ad: stloc.2        
+  IL_04ae: ldc.r4         100.0
+  IL_04b3: ldloc.2        
+  IL_04b4: sub            
+  IL_04b5: call           UnityEngine.Mathf::RoundToInt
+  IL_04ba: ldc.i4.1       
+  IL_04bb: ldc.i4.s       99
+  IL_04bd: call           UnityEngine.Mathf::Clamp
+  IL_04c2: ret            
+  IL_04c3: ldarg.0        
+  IL_04c4: ldloc.0        
+  IL_04c5: call           ClimbingBalance::GetRegainHoldSuccessChance
+  IL_04ca: call           ClimbingBalance::ApplyLuckSuccessBonus
+  IL_04cf: ldc.i4.s       99
+  IL_04d1: call           UnityEngine.Mathf::Min
+  IL_04d6: ret            
+  IL_04d7: ldarg.0        
+  IL_04d8: ldarg.1        
+  IL_04d9: call           ClimbingBalance::CalculateVanilla111ClimbingChance
+  IL_04de: ret            
+
+---- ClimbingBalance::CalculateVanilla111ClimbingChance rva=22e0
+  maxstack=4 locals_sig=token(0x11000004) size=116
+  IL_04ec: ldarg.0        
+  IL_04ed: brtrue.s       1265
+  IL_04ef: ldarg.1        
+  IL_04f0: ret            
+  IL_04f1: ldarg.0        
+  IL_04f2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_04f7: ldc.i4.s       18
+  IL_04f9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_04fe: stloc.0        
+  IL_04ff: ldarg.0        
+  IL_0500: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0505: ldc.i4.7       
+  IL_0506: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_050b: stloc.1        
+  IL_050c: ldarg.0        
+  IL_050d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_0512: ldc.i4.7       
+  IL_0513: bne.un.s       1306
+  IL_0515: ldloc.0        
+  IL_0516: ldc.i4.s       30
+  IL_0518: add            
+  IL_0519: stloc.0        
+  IL_051a: ldarg.0        
+  IL_051b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsEnhancedClimbing
+  IL_0520: brfalse.s      1318
+  IL_0522: ldloc.0        
+  IL_0523: ldc.i4.2       
+  IL_0524: mul            
+  IL_0525: stloc.0        
+  IL_0526: ldloc.0        
+  IL_0527: ldc.i4.5       
+  IL_0528: ldc.i4.s       95
+  IL_052a: call           UnityEngine.Mathf::Clamp
+  IL_052f: stloc.0        
+  IL_0530: ldc.r4         0.0
+  IL_0535: ldc.r4         10.0
+  IL_053a: ldloc.1        
+  IL_053b: conv.r4        
+  IL_053c: ldc.r4         0.009999999776482582
+  IL_0541: mul            
+  IL_0542: call           UnityEngine.Mathf::Lerp
+  IL_0547: stloc.2        
+  IL_0548: ldarg.1        
+  IL_0549: conv.r4        
+  IL_054a: ldc.r4         100.0
+  IL_054f: ldloc.0        
+  IL_0550: conv.r4        
+  IL_0551: ldc.r4         0.009999999776482582
+  IL_0556: mul            
+  IL_0557: call           UnityEngine.Mathf::Lerp
+  IL_055c: ldloc.2        
+  IL_055d: add            
+  IL_055e: conv.i4        
+  IL_055f: ret            
+
+---- ClimbingBalance::InterpolateAnchors rva=2360
+  maxstack=3 locals_sig=token(0x11000004) size=107
+  IL_056c: ldarg.1        
+  IL_056d: brfalse.s      1406
+  IL_056f: ldarg.2        
+  IL_0570: brfalse.s      1406
+  IL_0572: ldarg.1        
+  IL_0573: ldlen          
+  IL_0574: brfalse.s      1406
+  IL_0576: ldarg.1        
+  IL_0577: ldlen          
+  IL_0578: conv.i4        
+  IL_0579: ldarg.2        
+  IL_057a: ldlen          
+  IL_057b: conv.i4        
+  IL_057c: beq.s          1412
+  IL_057e: ldc.r4         0.0
+  IL_0583: ret            
+  IL_0584: ldarg.0        
+  IL_0585: ldarg.1        
+  IL_0586: ldc.i4.0       
+  IL_0587: ldelem.i4      
+  IL_0588: bgt.s          1422
+  IL_058a: ldarg.2        
+  IL_058b: ldc.i4.0       
+  IL_058c: ldelem.r4      
+  IL_058d: ret            
+  IL_058e: ldarg.1        
+  IL_058f: ldlen          
+  IL_0590: conv.i4        
+  IL_0591: ldc.i4.1       
+  IL_0592: sub            
+  IL_0593: stloc.0        
+  IL_0594: ldarg.0        
+  IL_0595: ldarg.1        
+  IL_0596: ldloc.0        
+  IL_0597: ldelem.i4      
+  IL_0598: blt.s          1438
+  IL_059a: ldarg.2        
+  IL_059b: ldloc.0        
+  IL_059c: ldelem.r4      
+  IL_059d: ret            
+  IL_059e: ldc.i4.1       
+  IL_059f: stloc.1        
+  IL_05a0: br.s           1485
+  IL_05a2: ldarg.0        
+  IL_05a3: ldarg.1        
+  IL_05a4: ldloc.1        
+  IL_05a5: ldelem.i4      
+  IL_05a6: bgt.s          1481
+  IL_05a8: ldarg.1        
+  IL_05a9: ldloc.1        
+  IL_05aa: ldc.i4.1       
+  IL_05ab: sub            
+  IL_05ac: ldelem.i4      
+  IL_05ad: conv.r4        
+  IL_05ae: ldarg.1        
+  IL_05af: ldloc.1        
+  IL_05b0: ldelem.i4      
+  IL_05b1: conv.r4        
+  IL_05b2: ldarg.0        
+  IL_05b3: conv.r4        
+  IL_05b4: call           UnityEngine.Mathf::InverseLerp
+  IL_05b9: stloc.2        
+  IL_05ba: ldarg.2        
+  IL_05bb: ldloc.1        
+  IL_05bc: ldc.i4.1       
+  IL_05bd: sub            
+  IL_05be: ldelem.r4      
+  IL_05bf: ldarg.2        
+  IL_05c0: ldloc.1        
+  IL_05c1: ldelem.r4      
+  IL_05c2: ldloc.2        
+  IL_05c3: call           UnityEngine.Mathf::Lerp
+  IL_05c8: ret            
+  IL_05c9: ldloc.1        
+  IL_05ca: ldc.i4.1       
+  IL_05cb: add            
+  IL_05cc: stloc.1        
+  IL_05cd: ldloc.1        
+  IL_05ce: ldarg.1        
+  IL_05cf: ldlen          
+  IL_05d0: conv.i4        
+  IL_05d1: blt.s          1442
+  IL_05d3: ldarg.2        
+  IL_05d4: ldloc.0        
+  IL_05d5: ldelem.r4      
+  IL_05d6: ret            
+
+---- ClimbingBalance::InterpolateAnchors rva=23d8
+  maxstack=3 locals_sig=token(0x11000004) size=104
+  IL_05e4: ldarg.1        
+  IL_05e5: brfalse.s      1526
+  IL_05e7: ldarg.2        
+  IL_05e8: brfalse.s      1526
+  IL_05ea: ldarg.1        
+  IL_05eb: ldlen          
+  IL_05ec: brfalse.s      1526
+  IL_05ee: ldarg.1        
+  IL_05ef: ldlen          
+  IL_05f0: conv.i4        
+  IL_05f1: ldarg.2        
+  IL_05f2: ldlen          
+  IL_05f3: conv.i4        
+  IL_05f4: beq.s          1532
+  IL_05f6: ldc.r4         0.0
+  IL_05fb: ret            
+  IL_05fc: ldarg.0        
+  IL_05fd: ldarg.1        
+  IL_05fe: ldc.i4.0       
+  IL_05ff: ldelem.r4      
+  IL_0600: bgt.un.s       1542
+  IL_0602: ldarg.2        
+  IL_0603: ldc.i4.0       
+  IL_0604: ldelem.r4      
+  IL_0605: ret            
+  IL_0606: ldarg.1        
+  IL_0607: ldlen          
+  IL_0608: conv.i4        
+  IL_0609: ldc.i4.1       
+  IL_060a: sub            
+  IL_060b: stloc.0        
+  IL_060c: ldarg.0        
+  IL_060d: ldarg.1        
+  IL_060e: ldloc.0        
+  IL_060f: ldelem.r4      
+  IL_0610: blt.un.s       1558
+  IL_0612: ldarg.2        
+  IL_0613: ldloc.0        
+  IL_0614: ldelem.r4      
+  IL_0615: ret            
+  IL_0616: ldc.i4.1       
+  IL_0617: stloc.1        
+  IL_0618: br.s           1602
+  IL_061a: ldarg.0        
+  IL_061b: ldarg.1        
+  IL_061c: ldloc.1        
+  IL_061d: ldelem.r4      
+  IL_061e: bgt.s          1598
+  IL_0620: ldarg.1        
+  IL_0621: ldloc.1        
+  IL_0622: ldc.i4.1       
+  IL_0623: sub            
+  IL_0624: ldelem.r4      
+  IL_0625: ldarg.1        
+  IL_0626: ldloc.1        
+  IL_0627: ldelem.r4      
+  IL_0628: ldarg.0        
+  IL_0629: call           UnityEngine.Mathf::InverseLerp
+  IL_062e: stloc.2        
+  IL_062f: ldarg.2        
+  IL_0630: ldloc.1        
+  IL_0631: ldc.i4.1       
+  IL_0632: sub            
+  IL_0633: ldelem.r4      
+  IL_0634: ldarg.2        
+  IL_0635: ldloc.1        
+  IL_0636: ldelem.r4      
+  IL_0637: ldloc.2        
+  IL_0638: call           UnityEngine.Mathf::Lerp
+  IL_063d: ret            
+  IL_063e: ldloc.1        
+  IL_063f: ldc.i4.1       
+  IL_0640: add            
+  IL_0641: stloc.1        
+  IL_0642: ldloc.1        
+  IL_0643: ldarg.1        
+  IL_0644: ldlen          
+  IL_0645: conv.i4        
+  IL_0646: blt.s          1562
+  IL_0648: ldarg.2        
+  IL_0649: ldloc.0        
+  IL_064a: ldelem.r4      
+  IL_064b: ret            
+
+---- ClimbingBalance::.cctor rva=244c
+  maxstack=3 locals_sig=None size=185
+  IL_0658: ldc.r4         1.350000023841858
+  IL_065d: call           UnityEngine.Mathf::Sqrt
+  IL_0662: stsfld         ClimbingBalance::WallJumpVerticalImpulseMultiplier
+  IL_0667: ldc.r4         0.6000000238418579
+  IL_066c: stsfld         ClimbingBalance::InitialClimbDelayMultiplier
+  IL_0671: ldc.i4.s       11
+  IL_0673: newarr         typeref:System.Int32
+  IL_0678: dup            
+  IL_0679: ldtoken        <PrivateImplementationDetails>::61E01EF4BC63C5810D96A596F26D3875E3459772
+  IL_067e: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0683: stsfld         ClimbingBalance::EnduranceSkills
+  IL_0688: ldc.i4.s       11
+  IL_068a: newarr         typeref:System.Single
+  IL_068f: dup            
+  IL_0690: ldtoken        <PrivateImplementationDetails>::EA6C93D706094E52EB19E77E36D9BFBBAF9427AD
+  IL_0695: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_069a: stsfld         ClimbingBalance::CleanRangeWorldUnits
+  IL_069f: ldc.i4.s       11
+  IL_06a1: newarr         typeref:System.Int32
+  IL_06a6: dup            
+  IL_06a7: ldtoken        <PrivateImplementationDetails>::725D11BA6C5D47E0A4C52D98E41F6667D8716A8E
+  IL_06ac: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_06b1: stsfld         ClimbingBalance::ProbabilitySkills
+  IL_06b6: ldc.i4.s       11
+  IL_06b8: newarr         typeref:System.Single
+  IL_06bd: dup            
+  IL_06be: ldtoken        <PrivateImplementationDetails>::33C9D0D94B119C174B753C07910054F77DDC893D
+  IL_06c3: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_06c8: stsfld         ClimbingBalance::SlipChancePercent
+  IL_06cd: ldc.i4.s       11
+  IL_06cf: newarr         typeref:System.Single
+  IL_06d4: dup            
+  IL_06d5: ldtoken        <PrivateImplementationDetails>::6EE7443FEDAE685F1AB44837DC0009F69C7F14BD
+  IL_06da: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_06df: stsfld         ClimbingBalance::RegainHoldChancePercent
+  IL_06e4: ldc.i4.6       
+  IL_06e5: newarr         typeref:System.Single
+  IL_06ea: dup            
+  IL_06eb: ldtoken        <PrivateImplementationDetails>::199C1B484176CD907A527884E42045E71861F4CF
+  IL_06f0: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_06f5: stsfld         ClimbingBalance::FatiguePercentAnchors
+  IL_06fa: ldc.i4.6       
+  IL_06fb: newarr         typeref:System.Single
+  IL_0700: dup            
+  IL_0701: ldtoken        <PrivateImplementationDetails>::0657D21C3AF7576FF6D25B603EBB62B631BA7AA1
+  IL_0706: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_070b: stsfld         ClimbingBalance::FreshAttemptGripAnchors
+  IL_0710: ret            
+==== TYPE ClimbingOverhaul.GripMeterPlacement (fields: ['value__', 'TopCenter', 'BottomCenter'])
+==== TYPE ClimbingOverhaul.ClimbingGripHud (fields: ['DisplayScale', 'EdgeInsetFraction', 'FrameWidth', 'FrameHeight', 'FillLeft', 'FillTop', 'FillWidth', 'FillHeight', 'PercentageGap', 'framePanel', 'fillPanel', 'percentageLabel', 'HighGripColor', 'MediumGripColor', 'LowGripColor', '<Placement>k__BackingField'])
+
+---- ClimbingGripHud::get_Placement rva=2511
+  maxstack=8 locals_sig=None size=7
+  IL_0712: ldarg.0        
+  IL_0713: ldfld          ClimbingGripHud::<Placement>k__BackingField
+  IL_0718: ret            
+
+---- ClimbingGripHud::set_Placement rva=2519
+  maxstack=8 locals_sig=None size=8
+  IL_071a: ldarg.0        
+  IL_071b: ldarg.1        
+  IL_071c: stfld          ClimbingGripHud::<Placement>k__BackingField
+  IL_0721: ret            
+
+---- ClimbingGripHud::Scaled rva=2522
+  maxstack=8 locals_sig=None size=4
+  IL_0723: ldarg.0        
+  IL_0724: ldc.i4.4       
+  IL_0725: mul            
+  IL_0726: ret            
+
+---- ClimbingGripHud::.ctor rva=2528
+  maxstack=5 locals_sig=None size=501
+  IL_0734: ldarg.0        
+  IL_0735: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_073a: stfld          ClimbingGripHud::framePanel
+  IL_073f: ldarg.0        
+  IL_0740: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_0745: stfld          ClimbingGripHud::fillPanel
+  IL_074a: ldarg.0        
+  IL_074b: ldnull         
+  IL_074c: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_0751: stfld          ClimbingGripHud::percentageLabel
+  IL_0756: ldarg.0        
+  IL_0757: call           DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_075c: ldarg.0        
+  IL_075d: ldarg.2        
+  IL_075e: call           ClimbingGripHud::set_Placement
+  IL_0763: ldarg.0        
+  IL_0764: ldstr          "Climbing Grip Meter"
+  IL_0769: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Name
+  IL_076e: ldarg.0        
+  IL_076f: ldc.i4.s       51
+  IL_0771: call           ClimbingGripHud::Scaled
+  IL_0776: conv.r4        
+  IL_0777: ldc.i4.s       12
+  IL_0779: call           ClimbingGripHud::Scaled
+  IL_077e: conv.r4        
+  IL_077f: newobj         UnityEngine.Vector2::.ctor
+  IL_0784: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_0789: ldarg.0        
+  IL_078a: call           UnityEngine.Vector2::get_zero
+  IL_078f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_0794: ldarg.0        
+  IL_0795: ldc.i4.2       
+  IL_0796: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_079b: ldarg.0        
+  IL_079c: ldc.i4.0       
+  IL_079d: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_07a2: ldarg.0        
+  IL_07a3: ldfld          ClimbingGripHud::framePanel
+  IL_07a8: call           UnityEngine.Vector2::get_zero
+  IL_07ad: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_07b2: ldarg.0        
+  IL_07b3: ldfld          ClimbingGripHud::framePanel
+  IL_07b8: ldc.i4.s       51
+  IL_07ba: call           ClimbingGripHud::Scaled
+  IL_07bf: conv.r4        
+  IL_07c0: ldc.i4.s       12
+  IL_07c2: call           ClimbingGripHud::Scaled
+  IL_07c7: conv.r4        
+  IL_07c8: newobj         UnityEngine.Vector2::.ctor
+  IL_07cd: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_07d2: ldarg.1        
+  IL_07d3: ldnull         
+  IL_07d4: call           UnityEngine.Object::op_Inequality
+  IL_07d9: brfalse.s      2051
+  IL_07db: ldarg.1        
+  IL_07dc: ldc.i4.0       
+  IL_07dd: callvirt       UnityEngine.Texture::set_filterMode
+  IL_07e2: ldarg.1        
+  IL_07e3: ldc.i4.1       
+  IL_07e4: callvirt       UnityEngine.Texture::set_wrapMode
+  IL_07e9: ldarg.0        
+  IL_07ea: ldfld          ClimbingGripHud::framePanel
+  IL_07ef: ldarg.1        
+  IL_07f0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTexture
+  IL_07f5: ldarg.0        
+  IL_07f6: ldfld          ClimbingGripHud::framePanel
+  IL_07fb: ldc.i4.1       
+  IL_07fc: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTextureLayout
+  IL_0801: br.s           2083
+  IL_0803: ldarg.0        
+  IL_0804: ldfld          ClimbingGripHud::framePanel
+  IL_0809: ldc.i4.s       48
+  IL_080b: ldc.i4.s       48
+  IL_080d: ldc.i4.s       48
+  IL_080f: ldc.i4         255
+  IL_0814: newobj         UnityEngine.Color32::.ctor
+  IL_0819: call           UnityEngine.Color32::op_Implicit
+  IL_081e: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0823: ldarg.0        
+  IL_0824: call           DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_0829: ldarg.0        
+  IL_082a: ldfld          ClimbingGripHud::framePanel
+  IL_082f: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_0834: ldarg.0        
+  IL_0835: ldfld          ClimbingGripHud::fillPanel
+  IL_083a: ldc.i4.1       
+  IL_083b: call           ClimbingGripHud::Scaled
+  IL_0840: conv.r4        
+  IL_0841: ldc.i4.2       
+  IL_0842: call           ClimbingGripHud::Scaled
+  IL_0847: conv.r4        
+  IL_0848: newobj         UnityEngine.Vector2::.ctor
+  IL_084d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_0852: ldarg.0        
+  IL_0853: ldfld          ClimbingGripHud::fillPanel
+  IL_0858: ldc.i4.s       48
+  IL_085a: call           ClimbingGripHud::Scaled
+  IL_085f: conv.r4        
+  IL_0860: ldc.i4.8       
+  IL_0861: call           ClimbingGripHud::Scaled
+  IL_0866: conv.r4        
+  IL_0867: newobj         UnityEngine.Vector2::.ctor
+  IL_086c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_0871: ldarg.0        
+  IL_0872: ldfld          ClimbingGripHud::fillPanel
+  IL_0877: ldsfld         ClimbingGripHud::HighGripColor
+  IL_087c: call           UnityEngine.Color32::op_Implicit
+  IL_0881: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0886: ldarg.0        
+  IL_0887: call           DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_088c: ldarg.0        
+  IL_088d: ldfld          ClimbingGripHud::fillPanel
+  IL_0892: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_0897: ldarg.0        
+  IL_0898: ldfld          ClimbingGripHud::percentageLabel
+  IL_089d: ldc.i4.s       51
+  IL_089f: call           ClimbingGripHud::Scaled
+  IL_08a4: ldc.i4.4       
+  IL_08a5: add            
+  IL_08a6: conv.r4        
+  IL_08a7: ldc.i4.s       12
+  IL_08a9: call           ClimbingGripHud::Scaled
+  IL_08ae: conv.r4        
+  IL_08af: ldc.r4         8.0
+  IL_08b4: sub            
+  IL_08b5: ldc.r4         0.5
+  IL_08ba: mul            
+  IL_08bb: call           UnityEngine.Mathf::Round
+  IL_08c0: newobj         UnityEngine.Vector2::.ctor
+  IL_08c5: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_08ca: ldarg.0        
+  IL_08cb: ldfld          ClimbingGripHud::percentageLabel
+  IL_08d0: call           UnityEngine.Color::get_white
+  IL_08d5: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextColor
+  IL_08da: ldarg.0        
+  IL_08db: ldfld          ClimbingGripHud::percentageLabel
+  IL_08e0: ldc.r4         1.0
+  IL_08e5: ldc.r4         1.0
+  IL_08ea: newobj         UnityEngine.Vector2::.ctor
+  IL_08ef: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_08f4: ldarg.0        
+  IL_08f5: ldfld          ClimbingGripHud::percentageLabel
+  IL_08fa: ldstr          "100%"
+  IL_08ff: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_0904: ldarg.0        
+  IL_0905: ldfld          ClimbingGripHud::percentageLabel
+  IL_090a: ldc.i4.0       
+  IL_090b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0910: ldarg.0        
+  IL_0911: call           DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_0916: ldarg.0        
+  IL_0917: ldfld          ClimbingGripHud::percentageLabel
+  IL_091c: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_0921: ldarg.0        
+  IL_0922: ldc.i4.0       
+  IL_0923: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0928: ret            
+
+---- ClimbingGripHud::SetParentHeight rva=272c
+  maxstack=3 locals_sig=token(0x11000005) size=100
+  IL_0938: ldc.r4         0.0
+  IL_093d: ldarg.1        
+  IL_093e: call           UnityEngine.Mathf::Max
+  IL_0943: starg.s        argument(0x0001)
+  IL_0945: ldarg.1        
+  IL_0946: ldc.r4         0.10000000149011612
+  IL_094b: mul            
+  IL_094c: call           UnityEngine.Mathf::Round
+  IL_0951: stloc.0        
+  IL_0952: ldarg.0        
+  IL_0953: call           ClimbingGripHud::get_Placement
+  IL_0958: brfalse.s      2421
+  IL_095a: ldc.r4         0.0
+  IL_095f: ldarg.1        
+  IL_0960: ldloc.0        
+  IL_0961: sub            
+  IL_0962: ldarg.0        
+  IL_0963: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_0968: ldfld          UnityEngine.Vector2::y
+  IL_096d: sub            
+  IL_096e: call           UnityEngine.Mathf::Max
+  IL_0973: br.s           2422
+  IL_0975: ldloc.0        
+  IL_0976: stloc.1        
+  IL_0977: ldarg.0        
+  IL_0978: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Position
+  IL_097d: ldfld          UnityEngine.Vector2::y
+  IL_0982: ldloc.1        
+  IL_0983: call           UnityEngine.Mathf::Approximately
+  IL_0988: brtrue.s       2459
+  IL_098a: ldarg.0        
+  IL_098b: ldc.r4         0.0
+  IL_0990: ldloc.1        
+  IL_0991: newobj         UnityEngine.Vector2::.ctor
+  IL_0996: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_099b: ret            
+
+---- ClimbingGripHud::SetGrip rva=279c
+  maxstack=4 locals_sig=token(0x11000001) size=253
+  IL_09a8: ldarg.1        
+  IL_09a9: call           UnityEngine.Mathf::Clamp01
+  IL_09ae: starg.s        argument(0x0001)
+  IL_09b0: ldarg.0        
+  IL_09b1: ldarg.2        
+  IL_09b2: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_09b7: ldarg.0        
+  IL_09b8: ldfld          ClimbingGripHud::percentageLabel
+  IL_09bd: ldarg.2        
+  IL_09be: ldarg.3        
+  IL_09bf: and            
+  IL_09c0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_09c5: ldarg.0        
+  IL_09c6: ldfld          ClimbingGripHud::percentageLabel
+  IL_09cb: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Enabled
+  IL_09d0: brfalse.s      2552
+  IL_09d2: ldarg.0        
+  IL_09d3: ldfld          ClimbingGripHud::percentageLabel
+  IL_09d8: ldstr          "{0}%"
+  IL_09dd: ldarg.1        
+  IL_09de: ldc.r4         100.0
+  IL_09e3: mul            
+  IL_09e4: call           UnityEngine.Mathf::RoundToInt
+  IL_09e9: box            typeref:System.Int32
+  IL_09ee: call           System.String::Format
+  IL_09f3: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_09f8: ldarg.1        
+  IL_09f9: ldc.r4         0.0
+  IL_09fe: bgt.un.s       2564
+  IL_0a00: ldc.i4.0       
+  IL_0a01: stloc.0        
+  IL_0a02: br.s           2598
+  IL_0a04: ldarg.1        
+  IL_0a05: ldc.r4         1.0
+  IL_0a0a: blt.un.s       2577
+  IL_0a0c: ldc.i4.s       48
+  IL_0a0e: stloc.0        
+  IL_0a0f: br.s           2598
+  IL_0a11: ldc.r4         48.0
+  IL_0a16: ldarg.1        
+  IL_0a17: mul            
+  IL_0a18: call           UnityEngine.Mathf::RoundToInt
+  IL_0a1d: ldc.i4.1       
+  IL_0a1e: ldc.i4.s       47
+  IL_0a20: call           UnityEngine.Mathf::Clamp
+  IL_0a25: stloc.0        
+  IL_0a26: ldarg.0        
+  IL_0a27: ldfld          ClimbingGripHud::fillPanel
+  IL_0a2c: ldloc.0        
+  IL_0a2d: ldc.i4.0       
+  IL_0a2e: cgt            
+  IL_0a30: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Enabled
+  IL_0a35: ldarg.0        
+  IL_0a36: ldfld          ClimbingGripHud::fillPanel
+  IL_0a3b: ldloc.0        
+  IL_0a3c: call           ClimbingGripHud::Scaled
+  IL_0a41: conv.r4        
+  IL_0a42: ldc.i4.8       
+  IL_0a43: call           ClimbingGripHud::Scaled
+  IL_0a48: conv.r4        
+  IL_0a49: newobj         UnityEngine.Vector2::.ctor
+  IL_0a4e: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_0a53: ldarg.1        
+  IL_0a54: ldc.r4         0.33000001311302185
+  IL_0a59: bgt.un.s       2673
+  IL_0a5b: ldarg.0        
+  IL_0a5c: ldfld          ClimbingGripHud::fillPanel
+  IL_0a61: ldsfld         ClimbingGripHud::LowGripColor
+  IL_0a66: call           UnityEngine.Color32::op_Implicit
+  IL_0a6b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0a70: ret            
+  IL_0a71: ldarg.1        
+  IL_0a72: ldc.r4         0.6600000262260437
+  IL_0a77: bgt.un.s       2703
+  IL_0a79: ldarg.0        
+  IL_0a7a: ldfld          ClimbingGripHud::fillPanel
+  IL_0a7f: ldsfld         ClimbingGripHud::MediumGripColor
+  IL_0a84: call           UnityEngine.Color32::op_Implicit
+  IL_0a89: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0a8e: ret            
+  IL_0a8f: ldarg.0        
+  IL_0a90: ldfld          ClimbingGripHud::fillPanel
+  IL_0a95: ldsfld         ClimbingGripHud::HighGripColor
+  IL_0a9a: call           UnityEngine.Color32::op_Implicit
+  IL_0a9f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0aa4: ret            
+
+---- ClimbingGripHud::.cctor rva=28a8
+  maxstack=4 locals_sig=None size=76
+  IL_0ab4: ldc.i4.s       72
+  IL_0ab6: ldc.i4         200
+  IL_0abb: ldc.i4.s       96
+  IL_0abd: ldc.i4         255
+  IL_0ac2: newobj         UnityEngine.Color32::.ctor
+  IL_0ac7: stsfld         ClimbingGripHud::HighGripColor
+  IL_0acc: ldc.i4         232
+  IL_0ad1: ldc.i4         190
+  IL_0ad6: ldc.i4.s       52
+  IL_0ad8: ldc.i4         255
+  IL_0add: newobj         UnityEngine.Color32::.ctor
+  IL_0ae2: stsfld         ClimbingGripHud::MediumGripColor
+  IL_0ae7: ldc.i4         196
+  IL_0aec: ldc.i4.s       48
+  IL_0aee: ldc.i4.s       36
+  IL_0af0: ldc.i4         255
+  IL_0af5: newobj         UnityEngine.Color32::.ctor
+  IL_0afa: stsfld         ClimbingGripHud::LowGripColor
+  IL_0aff: ret            
+==== TYPE ClimbingOverhaul.ClimbingOverhaulRuntime (fields: ['HarmonyId', 'LogPrefix', 'CommandName', 'DefaultGripMeterPlacement', 'GameplaySettingsSection', 'HudSettingsSection', 'instance', 'harmony', 'patchesInstalled', 'initialized', 'runtimeReady', 'loadInProgress', 'reportedLargePositionDelta', 'wallJumpRegrabPending', 'finiteGripEnabled', 'requestedFiniteGripEnabled', 'gripDrainSettingMultiplier', 'slipChanceSettingMultiplier', 'fatigueAttritionEnabled', 'enhancedWallJumpEnabled', 'responsiveEntryEnabled', 'requestedResponsiveEntryEnabled', 'showGripMeter', 'showGripPercentage', 'ownerMod', 'climbingMotor', 'playerMotor', 'speedChanger', 'levitateMotor', 'controller', 'gripMeterTexture', 'episodeState', 'grip', 'previousIsClimbing', 'previousIsSlipping', 'positionInitialized', 'lastPosition', 'gripHud', 'attachedHud'])
+
+---- ClimbingOverhaulRuntime::get_RuntimeReady rva=2900
+  maxstack=8 locals_sig=None size=25
+  IL_0b01: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b06: call           UnityEngine.Object::op_Implicit
+  IL_0b0b: brfalse.s      2840
+  IL_0b0d: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b12: ldfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0b17: ret            
+  IL_0b18: ldc.i4.0       
+  IL_0b19: ret            
+
+---- ClimbingOverhaulRuntime::get_GripExhausted rva=291a
+  maxstack=8 locals_sig=None size=40
+  IL_0b1b: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b20: call           UnityEngine.Object::op_Implicit
+  IL_0b25: brfalse.s      2881
+  IL_0b27: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b2c: ldfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_0b31: brfalse.s      2881
+  IL_0b33: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b38: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_0b3d: ldc.i4.3       
+  IL_0b3e: ceq            
+  IL_0b40: ret            
+  IL_0b41: ldc.i4.0       
+  IL_0b42: ret            
+
+---- ClimbingOverhaulRuntime::get_WallJumpRegrabPending rva=2943
+  maxstack=8 locals_sig=None size=25
+  IL_0b44: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b49: call           UnityEngine.Object::op_Implicit
+  IL_0b4e: brfalse.s      2907
+  IL_0b50: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b55: ldfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_0b5a: ret            
+  IL_0b5b: ldc.i4.0       
+  IL_0b5c: ret            
+
+---- ClimbingOverhaulRuntime::get_EnhancedWallJumpEnabled rva=295d
+  maxstack=8 locals_sig=None size=25
+  IL_0b5e: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b63: call           UnityEngine.Object::op_Implicit
+  IL_0b68: brfalse.s      2933
+  IL_0b6a: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b6f: ldfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_0b74: ret            
+  IL_0b75: ldc.i4.0       
+  IL_0b76: ret            
+
+---- ClimbingOverhaulRuntime::get_ResponsiveEntryEnabled rva=2977
+  maxstack=8 locals_sig=None size=25
+  IL_0b78: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b7d: call           UnityEngine.Object::op_Implicit
+  IL_0b82: brfalse.s      2959
+  IL_0b84: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0b89: ldfld          ClimbingOverhaulRuntime::responsiveEntryEnabled
+  IL_0b8e: ret            
+  IL_0b8f: ldc.i4.0       
+  IL_0b90: ret            
+
+---- ClimbingOverhaulRuntime::get_WallJumpLaunchActive rva=2994
+  maxstack=2 locals_sig=None size=69
+  IL_0ba0: call           ClimbingOverhaulRuntime::get_EnhancedWallJumpEnabled
+  IL_0ba5: brfalse.s      3043
+  IL_0ba7: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0bac: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0bb1: call           UnityEngine.Object::op_Implicit
+  IL_0bb6: brfalse.s      3043
+  IL_0bb8: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0bbd: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0bc2: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_WallEject
+  IL_0bc7: brfalse.s      3043
+  IL_0bc9: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_0bce: ldnull         
+  IL_0bcf: call           UnityEngine.Object::op_Inequality
+  IL_0bd4: brfalse.s      3043
+  IL_0bd6: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_0bdb: ldc.i4.s       10
+  IL_0bdd: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_0be2: ret            
+  IL_0be3: ldc.i4.0       
+  IL_0be4: ret            
+
+---- ClimbingOverhaulRuntime::get_SaveDataType rva=29e5
+  maxstack=8 locals_sig=None size=11
+  IL_0be6: ldtoken        typedef:ClimbingOverhaul.ClimbingOverhaulSaveData
+  IL_0beb: call           System.Type::GetTypeFromHandle
+  IL_0bf0: ret            
+
+---- ClimbingOverhaulRuntime::Init rva=29f4
+  maxstack=5 locals_sig=token(0x11000006) size=144
+  IL_0c00: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0c05: call           UnityEngine.Object::op_Implicit
+  IL_0c0a: brfalse.s      3097
+  IL_0c0c: ldarg.0        
+  IL_0c0d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0c12: ldc.i4.1       
+  IL_0c13: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0c18: ret            
+  IL_0c19: ldstr          "Climbing Overhaul"
+  IL_0c1e: newobj         UnityEngine.GameObject::.ctor
+  IL_0c23: stloc.0        
+  IL_0c24: ldloc.0        
+  IL_0c25: call           UnityEngine.Object::DontDestroyOnLoad
+  IL_0c2a: ldloc.0        
+  IL_0c2b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0c30: stsfld         ClimbingOverhaulRuntime::instance
+  IL_0c35: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0c3a: ldarg.0        
+  IL_0c3b: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0c40: callvirt       ClimbingOverhaulRuntime::Initialize
+  IL_0c45: ldarg.0        
+  IL_0c46: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0c4b: ldc.i4.1       
+  IL_0c4c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0c51: leave.s        3215
+  IL_0c53: stloc.1        
+  IL_0c54: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0c59: ldc.i4.0       
+  IL_0c5a: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0c5f: ldarg.0        
+  IL_0c60: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0c65: ldc.i4.0       
+  IL_0c66: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0c6b: ldstr          "{0} initialization failed: {1}"
+  IL_0c70: ldc.i4.2       
+  IL_0c71: newarr         typeref:System.Object
+  IL_0c76: dup            
+  IL_0c77: ldc.i4.0       
+  IL_0c78: ldstr          "[ClimbingOverhaul]"
+  IL_0c7d: stelem.ref     
+  IL_0c7e: dup            
+  IL_0c7f: ldc.i4.1       
+  IL_0c80: ldloc.1        
+  IL_0c81: stelem.ref     
+  IL_0c82: call           UnityEngine.Debug::LogErrorFormat
+  IL_0c87: ldloc.0        
+  IL_0c88: call           UnityEngine.Object::Destroy
+  IL_0c8d: leave.s        3215
+  IL_0c8f: ret            
+
+---- ClimbingOverhaulRuntime::Initialize rva=2aa0
+  maxstack=5 locals_sig=token(0x11000007) size=226
+  IL_0cac: ldarg.0        
+  IL_0cad: ldfld          ClimbingOverhaulRuntime::initialized
+  IL_0cb2: brfalse.s      3253
+  IL_0cb4: ret            
+  IL_0cb5: ldarg.1        
+  IL_0cb6: brtrue.s       3267
+  IL_0cb8: ldstr          "mod"
+  IL_0cbd: newobj         System.ArgumentNullException::.ctor
+  IL_0cc2: throw          
+  IL_0cc3: ldarg.0        
+  IL_0cc4: ldarg.1        
+  IL_0cc5: stfld          ClimbingOverhaulRuntime::ownerMod
+  IL_0cca: ldarg.0        
+  IL_0ccb: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_0cd0: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_0cd5: dup            
+  IL_0cd6: brtrue.s       3299
+  IL_0cd8: pop            
+  IL_0cd9: ldstr          "dfu.climbing-overhaul"
+  IL_0cde: newobj         HarmonyLib.Harmony::.ctor
+  IL_0ce3: stsfld         ClimbingOverhaulRuntime::harmony
+  IL_0ce8: ldarg.1        
+  IL_0ce9: ldarg.0        
+  IL_0cea: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_SaveDataInterface
+  IL_0cef: ldarg.0        
+  IL_0cf0: ldarg.1        
+  IL_0cf1: ldstr          "meter.png"
+  IL_0cf6: ldc.i4.0       
+  IL_0cf7: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_0cfc: stfld          ClimbingOverhaulRuntime::gripMeterTexture
+  IL_0d01: ldarg.1        
+  IL_0d02: ldnull         
+  IL_0d03: ldftn          ClimbingOverhaulRuntime::LoadSettings
+  IL_0d09: newobj         ::.ctor
+  IL_0d0e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0d13: ldarg.1        
+  IL_0d14: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_0d19: leave.s        3397
+  IL_0d1b: stloc.0        
+  IL_0d1c: ldarg.0        
+  IL_0d1d: call           ClimbingOverhaulRuntime::ResetSettingsToDefaults
+  IL_0d22: ldstr          "{0} settings could not be loaded; authored defaults will be used: {1}"
+  IL_0d27: ldc.i4.2       
+  IL_0d28: newarr         typeref:System.Object
+  IL_0d2d: dup            
+  IL_0d2e: ldc.i4.0       
+  IL_0d2f: ldstr          "[ClimbingOverhaul]"
+  IL_0d34: stelem.ref     
+  IL_0d35: dup            
+  IL_0d36: ldc.i4.1       
+  IL_0d37: ldloc.0        
+  IL_0d38: callvirt       System.Exception::get_Message
+  IL_0d3d: stelem.ref     
+  IL_0d3e: call           UnityEngine.Debug::LogErrorFormat
+  IL_0d43: leave.s        3397
+  IL_0d45: ldarg.1        
+  IL_0d46: ldstr          "CalculateClimbingChance"
+  IL_0d4b: ldnull         
+  IL_0d4c: ldftn          ClimbingOverhaulRuntime::CalculateClimbingChanceOverride
+  IL_0d52: newobj         ::.ctor
+  IL_0d57: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_0d5c: call           ClimbingOverhaulRuntime::RegisterConsoleCommand
+  IL_0d61: ldarg.0        
+  IL_0d62: call           ClimbingOverhaulRuntime::SubscribeEvents
+  IL_0d67: ldarg.0        
+  IL_0d68: ldc.i4.1       
+  IL_0d69: stfld          ClimbingOverhaulRuntime::initialized
+  IL_0d6e: ldarg.0        
+  IL_0d6f: ldc.i4.0       
+  IL_0d70: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0d75: ldstr          "{0} initialized. CalculateClimbingChance is a single-owner DFU formula override; load-order compatibility with other climbing-formula mods is not guaranteed."
+  IL_0d7a: ldc.i4.1       
+  IL_0d7b: newarr         typeref:System.Object
+  IL_0d80: dup            
+  IL_0d81: ldc.i4.0       
+  IL_0d82: ldstr          "[ClimbingOverhaul]"
+  IL_0d87: stelem.ref     
+  IL_0d88: call           UnityEngine.Debug::LogFormat
+  IL_0d8d: ret            
+
+---- ClimbingOverhaulRuntime::Start rva=2ba0
+  maxstack=8 locals_sig=None size=14
+  IL_0da1: ldc.i4.0       
+  IL_0da2: newobj         <Start>d__55::.ctor
+  IL_0da7: dup            
+  IL_0da8: ldarg.0        
+  IL_0da9: stfld          <Start>d__55::<>4__this
+  IL_0dae: ret            
+
+---- ClimbingOverhaulRuntime::OnEnable rva=2baf
+  maxstack=8 locals_sig=None size=30
+  IL_0db0: ldarg.0        
+  IL_0db1: ldfld          ClimbingOverhaulRuntime::initialized
+  IL_0db6: brfalse.s      3533
+  IL_0db8: ldarg.0        
+  IL_0db9: ldsfld         ClimbingOverhaulRuntime::patchesInstalled
+  IL_0dbe: brfalse.s      3527
+  IL_0dc0: call           ClimbingOverhaulRuntime::AllPatchTargetsOwned
+  IL_0dc5: br.s           3528
+  IL_0dc7: ldc.i4.0       
+  IL_0dc8: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0dcd: ret            
+
+---- ClimbingOverhaulRuntime::OnDisable rva=2bce
+  maxstack=8 locals_sig=None size=20
+  IL_0dcf: ldarg.0        
+  IL_0dd0: ldc.i4.0       
+  IL_0dd1: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0dd6: ldarg.0        
+  IL_0dd7: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_0ddc: ldarg.0        
+  IL_0ddd: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_0de2: ret            
+
+---- ClimbingOverhaulRuntime::OnDestroy rva=2be4
+  maxstack=2 locals_sig=None size=128
+  IL_0df0: ldarg.0        
+  IL_0df1: ldc.i4.0       
+  IL_0df2: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0df7: ldarg.0        
+  IL_0df8: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_0dfd: ldarg.0        
+  IL_0dfe: call           ClimbingOverhaulRuntime::DetachHud
+  IL_0e03: ldarg.0        
+  IL_0e04: ldfld          ClimbingOverhaulRuntime::initialized
+  IL_0e09: brfalse.s      3601
+  IL_0e0b: ldarg.0        
+  IL_0e0c: call           ClimbingOverhaulRuntime::UnsubscribeEvents
+  IL_0e11: ldarg.0        
+  IL_0e12: ldfld          ClimbingOverhaulRuntime::ownerMod
+  IL_0e17: brfalse.s      3621
+  IL_0e19: ldarg.0        
+  IL_0e1a: ldfld          ClimbingOverhaulRuntime::ownerMod
+  IL_0e1f: ldnull         
+  IL_0e20: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0e25: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_0e2a: brfalse.s      3643
+  IL_0e2c: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_0e31: ldstr          "dfu.climbing-overhaul"
+  IL_0e36: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_0e3b: ldarg.0        
+  IL_0e3c: ldc.i4.0       
+  IL_0e3d: stfld          ClimbingOverhaulRuntime::initialized
+  IL_0e42: ldc.i4.0       
+  IL_0e43: stsfld         ClimbingOverhaulRuntime::patchesInstalled
+  IL_0e48: ldnull         
+  IL_0e49: stsfld         ClimbingOverhaulRuntime::harmony
+  IL_0e4e: ldarg.0        
+  IL_0e4f: ldnull         
+  IL_0e50: stfld          ClimbingOverhaulRuntime::gripMeterTexture
+  IL_0e55: ldarg.0        
+  IL_0e56: ldnull         
+  IL_0e57: stfld          ClimbingOverhaulRuntime::ownerMod
+  IL_0e5c: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_0e61: ldarg.0        
+  IL_0e62: call           UnityEngine.Object::op_Equality
+  IL_0e67: brfalse.s      3695
+  IL_0e69: ldnull         
+  IL_0e6a: stsfld         ClimbingOverhaulRuntime::instance
+  IL_0e6f: ret            
+
+---- ClimbingOverhaulRuntime::Update rva=2c70
+  maxstack=8 locals_sig=None size=13
+  IL_0e71: ldarg.0        
+  IL_0e72: call           ClimbingOverhaulRuntime::EnsureHudAttached
+  IL_0e77: ldarg.0        
+  IL_0e78: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_0e7d: ret            
+
+---- ClimbingOverhaulRuntime::FixedUpdate rva=2c80
+  maxstack=4 locals_sig=token(0x11000008) size=580
+  IL_0e8c: ldarg.0        
+  IL_0e8d: ldfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_0e92: brfalse.s      3748
+  IL_0e94: ldarg.0        
+  IL_0e95: ldfld          ClimbingOverhaulRuntime::loadInProgress
+  IL_0e9a: brtrue.s       3748
+  IL_0e9c: ldarg.0        
+  IL_0e9d: call           ClimbingOverhaulRuntime::AcquirePlayerComponents
+  IL_0ea2: brtrue.s       3755
+  IL_0ea4: ldarg.0        
+  IL_0ea5: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_0eaa: ret            
+  IL_0eab: ldarg.0        
+  IL_0eac: call           ClimbingOverhaulRuntime::ApplyDeferredSettingsIfSafe
+  IL_0eb1: ldarg.0        
+  IL_0eb2: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0eb7: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_0ebc: stloc.0        
+  IL_0ebd: ldarg.0        
+  IL_0ebe: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0ec3: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsSlipping
+  IL_0ec8: stloc.1        
+  IL_0ec9: ldarg.0        
+  IL_0eca: ldfld          ClimbingOverhaulRuntime::playerMotor
+  IL_0ecf: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsGrounded
+  IL_0ed4: stloc.2        
+  IL_0ed5: ldarg.0        
+  IL_0ed6: ldfld          ClimbingOverhaulRuntime::controller
+  IL_0edb: callvirt       UnityEngine.Component::get_transform
+  IL_0ee0: callvirt       UnityEngine.Transform::get_position
+  IL_0ee5: stloc.3        
+  IL_0ee6: ldarg.0        
+  IL_0ee7: ldfld          ClimbingOverhaulRuntime::positionInitialized
+  IL_0eec: brtrue.s       3856
+  IL_0eee: ldarg.0        
+  IL_0eef: ldloc.3        
+  IL_0ef0: ldloc.0        
+  IL_0ef1: ldloc.1        
+  IL_0ef2: call           ClimbingOverhaulRuntime::InitializePositionSample
+  IL_0ef7: ldloc.0        
+  IL_0ef8: brfalse.s      3849
+  IL_0efa: ldarg.0        
+  IL_0efb: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_0f00: brtrue.s       3849
+  IL_0f02: ldarg.0        
+  IL_0f03: ldloc.1        
+  IL_0f04: call           ClimbingOverhaulRuntime::BeginEpisode
+  IL_0f09: ldarg.0        
+  IL_0f0a: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_0f0f: ret            
+  IL_0f10: ldarg.0        
+  IL_0f11: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_0f16: ldc.i4.3       
+  IL_0f17: bne.un.s       3938
+  IL_0f19: ldloc.0        
+  IL_0f1a: brfalse.s      3880
+  IL_0f1c: ldarg.0        
+  IL_0f1d: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0f22: ldc.i4.0       
+  IL_0f23: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::StopClimbing
+  IL_0f28: ldloc.2        
+  IL_0f29: brfalse.s      3902
+  IL_0f2b: ldarg.0        
+  IL_0f2c: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0f31: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_0f36: brtrue.s       3902
+  IL_0f38: ldarg.0        
+  IL_0f39: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_0f3e: ldarg.0        
+  IL_0f3f: ldloc.3        
+  IL_0f40: ldarg.0        
+  IL_0f41: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0f46: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_0f4b: ldarg.0        
+  IL_0f4c: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_0f51: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsSlipping
+  IL_0f56: call           ClimbingOverhaulRuntime::RecordState
+  IL_0f5b: ldarg.0        
+  IL_0f5c: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_0f61: ret            
+  IL_0f62: ldarg.0        
+  IL_0f63: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_0f68: brtrue.s       3972
+  IL_0f6a: ldloc.0        
+  IL_0f6b: brfalse.s      3956
+  IL_0f6d: ldarg.0        
+  IL_0f6e: ldloc.1        
+  IL_0f6f: call           ClimbingOverhaulRuntime::BeginEpisode
+  IL_0f74: ldarg.0        
+  IL_0f75: ldloc.3        
+  IL_0f76: ldloc.0        
+  IL_0f77: ldloc.1        
+  IL_0f78: call           ClimbingOverhaulRuntime::RecordState
+  IL_0f7d: ldarg.0        
+  IL_0f7e: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_0f83: ret            
+  IL_0f84: ldloc.0        
+  IL_0f85: brfalse        4106
+  IL_0f8a: ldarg.0        
+  IL_0f8b: ldfld          ClimbingOverhaulRuntime::previousIsClimbing
+  IL_0f90: brtrue.s       3997
+  IL_0f92: ldarg.0        
+  IL_0f93: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_0f98: ldc.i4.2       
+  IL_0f99: ceq            
+  IL_0f9b: br.s           3998
+  IL_0f9d: ldc.i4.0       
+  IL_0f9e: ldarg.0        
+  IL_0f9f: ldfld          ClimbingOverhaulRuntime::previousIsClimbing
+  IL_0fa4: brfalse.s      4020
+  IL_0fa6: ldarg.0        
+  IL_0fa7: ldfld          ClimbingOverhaulRuntime::previousIsSlipping
+  IL_0fac: brfalse.s      4020
+  IL_0fae: ldloc.1        
+  IL_0faf: ldc.i4.0       
+  IL_0fb0: ceq            
+  IL_0fb2: br.s           4021
+  IL_0fb4: ldc.i4.0       
+  IL_0fb5: stloc.s        local(0x0004)
+  IL_0fb7: dup            
+  IL_0fb8: ldloc.s        local(0x0004)
+  IL_0fba: or             
+  IL_0fbb: stloc.s        local(0x0005)
+  IL_0fbd: brfalse.s      4053
+  IL_0fbf: ldarg.0        
+  IL_0fc0: ldfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_0fc5: brfalse.s      4046
+  IL_0fc7: ldarg.0        
+  IL_0fc8: ldloc.3        
+  IL_0fc9: call           ClimbingOverhaulRuntime::DrainWallJumpGrip
+  IL_0fce: ldarg.0        
+  IL_0fcf: ldc.i4.0       
+  IL_0fd0: stfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_0fd5: ldarg.0        
+  IL_0fd6: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_0fdb: ldc.i4.3       
+  IL_0fdc: beq            4268
+  IL_0fe1: ldloc.1        
+  IL_0fe2: brfalse.s      4080
+  IL_0fe4: ldarg.0        
+  IL_0fe5: ldc.i4.2       
+  IL_0fe6: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_0feb: br             4268
+  IL_0ff0: ldarg.0        
+  IL_0ff1: ldc.i4.1       
+  IL_0ff2: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_0ff7: ldloc.s        local(0x0005)
+  IL_0ff9: brtrue         4268
+  IL_0ffe: ldarg.0        
+  IL_0fff: ldloc.3        
+  IL_1000: call           ClimbingOverhaulRuntime::DrainGrip
+  IL_1005: br             4268
+  IL_100a: ldarg.0        
+  IL_100b: ldfld          ClimbingOverhaulRuntime::previousIsClimbing
+  IL_1010: brfalse.s      4232
+  IL_1012: ldarg.0        
+  IL_1013: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1018: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_WallEject
+  IL_101d: brfalse.s      4193
+  IL_101f: ldarg.0        
+  IL_1020: ldfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_1025: brfalse.s      4193
+  IL_1027: ldarg.0        
+  IL_1028: ldc.i4.2       
+  IL_1029: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_102e: ldarg.0        
+  IL_102f: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1034: ldnull         
+  IL_1035: call           UnityEngine.Object::op_Inequality
+  IL_103a: brfalse.s      4170
+  IL_103c: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1041: ldc.i4.s       10
+  IL_1043: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_1048: br.s           4171
+  IL_104a: ldc.i4.0       
+  IL_104b: stfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_1050: ldarg.0        
+  IL_1051: ldfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_1056: brfalse.s      4268
+  IL_1058: ldarg.0        
+  IL_1059: ldloc.3        
+  IL_105a: call           ClimbingOverhaulRuntime::DrainWallJumpGrip
+  IL_105f: br.s           4268
+  IL_1061: ldarg.0        
+  IL_1062: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1067: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_WallEject
+  IL_106c: brtrue.s       4215
+  IL_106e: ldarg.0        
+  IL_106f: ldloc.2        
+  IL_1070: call           ClimbingOverhaulRuntime::ShouldEndEpisode
+  IL_1075: brfalse.s      4223
+  IL_1077: ldarg.0        
+  IL_1078: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_107d: br.s           4268
+  IL_107f: ldarg.0        
+  IL_1080: ldc.i4.2       
+  IL_1081: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_1086: br.s           4268
+  IL_1088: ldarg.0        
+  IL_1089: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_108e: ldc.i4.2       
+  IL_108f: bne.un.s       4268
+  IL_1091: ldarg.0        
+  IL_1092: ldfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_1097: brfalse.s      4259
+  IL_1099: ldloc.2        
+  IL_109a: brtrue.s       4259
+  IL_109c: ldarg.0        
+  IL_109d: ldloc.3        
+  IL_109e: call           ClimbingOverhaulRuntime::DrainWallJumpGrip
+  IL_10a3: ldloc.2        
+  IL_10a4: brfalse.s      4268
+  IL_10a6: ldarg.0        
+  IL_10a7: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_10ac: ldarg.0        
+  IL_10ad: ldloc.3        
+  IL_10ae: ldarg.0        
+  IL_10af: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_10b4: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_10b9: ldarg.0        
+  IL_10ba: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_10bf: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsSlipping
+  IL_10c4: call           ClimbingOverhaulRuntime::RecordState
+  IL_10c9: ldarg.0        
+  IL_10ca: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_10cf: ret            
+
+---- ClimbingOverhaulRuntime::BeginEpisode rva=2ed0
+  maxstack=2 locals_sig=token(0x11000009) size=133
+  IL_10dc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_10e1: ldnull         
+  IL_10e2: call           UnityEngine.Object::op_Inequality
+  IL_10e7: brtrue.s       4332
+  IL_10e9: ldnull         
+  IL_10ea: br.s           4342
+  IL_10ec: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_10f1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_10f6: stloc.0        
+  IL_10f7: ldarg.0        
+  IL_10f8: ldarg.0        
+  IL_10f9: ldfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_10fe: brfalse.s      4360
+  IL_1100: ldarg.0        
+  IL_1101: ldfld          ClimbingOverhaulRuntime::fatigueAttritionEnabled
+  IL_1106: brtrue.s       4367
+  IL_1108: ldc.r4         1.0
+  IL_110d: br.s           4373
+  IL_110f: ldloc.0        
+  IL_1110: call           ClimbingBalance::GetFreshAttemptGrip
+  IL_1115: stfld          ClimbingOverhaulRuntime::grip
+  IL_111a: ldarg.0        
+  IL_111b: ldfld          ClimbingOverhaulRuntime::grip
+  IL_1120: ldc.r4         0.0
+  IL_1125: bgt.un.s       4435
+  IL_1127: ldarg.0        
+  IL_1128: ldc.r4         0.0
+  IL_112d: stfld          ClimbingOverhaulRuntime::grip
+  IL_1132: ldarg.0        
+  IL_1133: ldc.i4.3       
+  IL_1134: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_1139: ldarg.0        
+  IL_113a: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_113f: call           UnityEngine.Object::op_Implicit
+  IL_1144: brfalse.s      4434
+  IL_1146: ldarg.0        
+  IL_1147: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_114c: ldc.i4.0       
+  IL_114d: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::StopClimbing
+  IL_1152: ret            
+  IL_1153: ldarg.0        
+  IL_1154: ldarg.1        
+  IL_1155: brtrue.s       4442
+  IL_1157: ldc.i4.1       
+  IL_1158: br.s           4443
+  IL_115a: ldc.i4.2       
+  IL_115b: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_1160: ret            
+
+---- ClimbingOverhaulRuntime::DrainGrip rva=2f61
+  maxstack=8 locals_sig=None size=14
+  IL_1162: ldarg.0        
+  IL_1163: ldarg.1        
+  IL_1164: ldc.i4.1       
+  IL_1165: ldc.r4         1.0
+  IL_116a: call           ClimbingOverhaulRuntime::DrainGripForTravel
+  IL_116f: ret            
+
+---- ClimbingOverhaulRuntime::DrainWallJumpGrip rva=2f70
+  maxstack=8 locals_sig=None size=14
+  IL_1171: ldarg.0        
+  IL_1172: ldarg.1        
+  IL_1173: ldc.i4.0       
+  IL_1174: ldc.r4         1.100000023841858
+  IL_1179: call           ClimbingOverhaulRuntime::DrainGripForTravel
+  IL_117e: ret            
+
+---- ClimbingOverhaulRuntime::DrainGripForTravel rva=2f80
+  maxstack=5 locals_sig=token(0x1100000A) size=223
+  IL_118c: ldarg.0        
+  IL_118d: ldfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_1192: brtrue.s       4501
+  IL_1194: ret            
+  IL_1195: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_119a: ldnull         
+  IL_119b: call           UnityEngine.Object::op_Inequality
+  IL_11a0: brtrue.s       4517
+  IL_11a2: ldnull         
+  IL_11a3: br.s           4527
+  IL_11a5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11aa: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_11af: call           ClimbingBalance::GetLiveClimbingSkill
+  IL_11b4: stloc.0        
+  IL_11b5: ldloc.0        
+  IL_11b6: call           ClimbingBalance::GetCleanRangeWorldUnits
+  IL_11bb: stloc.1        
+  IL_11bc: ldloc.1        
+  IL_11bd: ldc.r4         0.0
+  IL_11c2: bgt.un.s       4549
+  IL_11c4: ret            
+  IL_11c5: ldarg.0        
+  IL_11c6: ldfld          ClimbingOverhaulRuntime::lastPosition
+  IL_11cb: ldarg.1        
+  IL_11cc: call           UnityEngine.Vector3::Distance
+  IL_11d1: stloc.2        
+  IL_11d2: ldloc.2        
+  IL_11d3: ldc.r4         1.0
+  IL_11d8: ble.un.s       4626
+  IL_11da: ldc.r4         0.0
+  IL_11df: stloc.3        
+  IL_11e0: ldarg.0        
+  IL_11e1: ldfld          ClimbingOverhaulRuntime::reportedLargePositionDelta
+  IL_11e6: brtrue.s       4696
+  IL_11e8: ldarg.0        
+  IL_11e9: ldc.i4.1       
+  IL_11ea: stfld          ClimbingOverhaulRuntime::reportedLargePositionDelta
+  IL_11ef: ldstr          "{0} ignored an implausible {1:F3}-unit climbing position delta; this protects grip from transitions or origin rebasing."
+  IL_11f4: ldc.i4.2       
+  IL_11f5: newarr         typeref:System.Object
+  IL_11fa: dup            
+  IL_11fb: ldc.i4.0       
+  IL_11fc: ldstr          "[ClimbingOverhaul]"
+  IL_1201: stelem.ref     
+  IL_1202: dup            
+  IL_1203: ldc.i4.1       
+  IL_1204: ldloc.2        
+  IL_1205: box            typeref:System.Single
+  IL_120a: stelem.ref     
+  IL_120b: call           UnityEngine.Debug::LogWarningFormat
+  IL_1210: br.s           4696
+  IL_1212: ldloc.2        
+  IL_1213: ldc.r4         0.0010000000474974513
+  IL_1218: ble.un.s       4638
+  IL_121a: ldloc.2        
+  IL_121b: stloc.3        
+  IL_121c: br.s           4696
+  IL_121e: ldarg.2        
+  IL_121f: brtrue.s       4649
+  IL_1221: ldc.r4         0.0
+  IL_1226: stloc.3        
+  IL_1227: br.s           4696
+  IL_1229: ldc.r4         0.0
+  IL_122e: ldarg.0        
+  IL_122f: ldfld          ClimbingOverhaulRuntime::playerMotor
+  IL_1234: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_Speed
+  IL_1239: ldc.r4         3.0
+  IL_123e: div            
+  IL_123f: call           UnityEngine.Mathf::Max
+  IL_1244: ldloc.0        
+  IL_1245: call           ClimbingBalance::GetClimbingSpeedMultiplier
+  IL_124a: mul            
+  IL_124b: call           UnityEngine.Time::get_fixedDeltaTime
+  IL_1250: mul            
+  IL_1251: ldc.r4         0.25
+  IL_1256: mul            
+  IL_1257: stloc.3        
+  IL_1258: ldarg.0        
+  IL_1259: ldloc.3        
+  IL_125a: ldloc.1        
+  IL_125b: div            
+  IL_125c: ldarg.3        
+  IL_125d: mul            
+  IL_125e: ldarg.0        
+  IL_125f: ldfld          ClimbingOverhaulRuntime::gripDrainSettingMultiplier
+  IL_1264: mul            
+  IL_1265: call           ClimbingOverhaulRuntime::SpendGrip
+  IL_126a: ret            
+
+---- ClimbingOverhaulRuntime::SpendGrip rva=306c
+  maxstack=3 locals_sig=None size=109
+  IL_1278: ldarg.0        
+  IL_1279: ldfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_127e: brfalse.s      4753
+  IL_1280: ldarg.1        
+  IL_1281: ldc.r4         0.0
+  IL_1286: ble.s          4753
+  IL_1288: ldarg.0        
+  IL_1289: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_128e: ldc.i4.3       
+  IL_128f: bne.un.s       4754
+  IL_1291: ret            
+  IL_1292: ldarg.0        
+  IL_1293: ldarg.0        
+  IL_1294: ldfld          ClimbingOverhaulRuntime::grip
+  IL_1299: ldarg.1        
+  IL_129a: sub            
+  IL_129b: call           UnityEngine.Mathf::Clamp01
+  IL_12a0: stfld          ClimbingOverhaulRuntime::grip
+  IL_12a5: ldarg.0        
+  IL_12a6: ldfld          ClimbingOverhaulRuntime::grip
+  IL_12ab: ldc.r4         0.0
+  IL_12b0: ble.un.s       4787
+  IL_12b2: ret            
+  IL_12b3: ldarg.0        
+  IL_12b4: ldc.r4         0.0
+  IL_12b9: stfld          ClimbingOverhaulRuntime::grip
+  IL_12be: ldarg.0        
+  IL_12bf: ldc.i4.3       
+  IL_12c0: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_12c5: ldarg.0        
+  IL_12c6: call           ClimbingOverhaulRuntime::ApplyGripExhaustionFatiguePenalty
+  IL_12cb: ldarg.0        
+  IL_12cc: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_12d1: call           UnityEngine.Object::op_Implicit
+  IL_12d6: brfalse.s      4836
+  IL_12d8: ldarg.0        
+  IL_12d9: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_12de: ldc.i4.0       
+  IL_12df: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::StopClimbing
+  IL_12e4: ret            
+
+---- ClimbingOverhaulRuntime::ApplyGripExhaustionFatiguePenalty rva=30e8
+  maxstack=3 locals_sig=token(0x1100000B) size=74
+  IL_12f4: ldarg.0        
+  IL_12f5: ldfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_12fa: brfalse.s      4868
+  IL_12fc: ldarg.0        
+  IL_12fd: ldfld          ClimbingOverhaulRuntime::fatigueAttritionEnabled
+  IL_1302: brtrue.s       4869
+  IL_1304: ret            
+  IL_1305: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_130a: ldnull         
+  IL_130b: call           UnityEngine.Object::op_Inequality
+  IL_1310: brtrue.s       4885
+  IL_1312: ldnull         
+  IL_1313: br.s           4895
+  IL_1315: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_131a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_131f: stloc.0        
+  IL_1320: ldloc.0        
+  IL_1321: brtrue.s       4900
+  IL_1323: ret            
+  IL_1324: ldloc.0        
+  IL_1325: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_132a: call           ClimbingBalance::GetGripExhaustionFatiguePenalty
+  IL_132f: stloc.1        
+  IL_1330: ldloc.1        
+  IL_1331: ldc.i4.0       
+  IL_1332: ble.s          4925
+  IL_1334: ldloc.0        
+  IL_1335: ldloc.1        
+  IL_1336: ldc.i4.0       
+  IL_1337: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::DecreaseFatigue
+  IL_133c: pop            
+  IL_133d: ret            
+
+---- ClimbingOverhaulRuntime::ShouldEndEpisode rva=3140
+  maxstack=2 locals_sig=None size=153
+  IL_134c: ldarg.1        
+  IL_134d: brtrue.s       4956
+  IL_134f: ldarg.0        
+  IL_1350: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1355: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_ClimbQuitMoveUnderToHang
+  IL_135a: brfalse.s      4958
+  IL_135c: ldc.i4.1       
+  IL_135d: ret            
+  IL_135e: ldarg.0        
+  IL_135f: ldfld          ClimbingOverhaulRuntime::levitateMotor
+  IL_1364: call           UnityEngine.Object::op_Implicit
+  IL_1369: brfalse.s      4986
+  IL_136b: ldarg.0        
+  IL_136c: ldfld          ClimbingOverhaulRuntime::levitateMotor
+  IL_1371: callvirt       DaggerfallWorkshop.Game.LevitateMotor::get_IsLevitating
+  IL_1376: brfalse.s      4986
+  IL_1378: ldc.i4.1       
+  IL_1379: ret            
+  IL_137a: ldarg.0        
+  IL_137b: ldfld          ClimbingOverhaulRuntime::playerMotor
+  IL_1380: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsRiding
+  IL_1385: brtrue.s       5012
+  IL_1387: ldarg.0        
+  IL_1388: ldfld          ClimbingOverhaulRuntime::playerMotor
+  IL_138d: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsSwimming
+  IL_1392: brfalse.s      5014
+  IL_1394: ldc.i4.1       
+  IL_1395: ret            
+  IL_1396: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_139b: ldnull         
+  IL_139c: call           UnityEngine.Object::op_Inequality
+  IL_13a1: brfalse.s      5064
+  IL_13a3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13a8: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_13ad: ldnull         
+  IL_13ae: call           UnityEngine.Object::op_Inequality
+  IL_13b3: brfalse.s      5064
+  IL_13b5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13ba: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_13bf: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_13c4: brtrue.s       5064
+  IL_13c6: ldc.i4.1       
+  IL_13c7: ret            
+  IL_13c8: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_13cd: callvirt       DaggerfallWorkshop.SettingsManager::get_AdvancedClimbing
+  IL_13d2: brtrue.s       5091
+  IL_13d4: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_13d9: ldc.i4.2       
+  IL_13da: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_13df: ldc.i4.0       
+  IL_13e0: ceq            
+  IL_13e2: ret            
+  IL_13e3: ldc.i4.0       
+  IL_13e4: ret            
+
+---- ClimbingOverhaulRuntime::AcquirePlayerComponents rva=31e8
+  maxstack=2 locals_sig=token(0x1100000C) size=232
+  IL_13f4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13f9: stloc.0        
+  IL_13fa: ldloc.0        
+  IL_13fb: ldnull         
+  IL_13fc: call           UnityEngine.Object::op_Equality
+  IL_1401: brtrue.s       5145
+  IL_1403: ldloc.0        
+  IL_1404: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_1409: ldnull         
+  IL_140a: call           UnityEngine.Object::op_Equality
+  IL_140f: brtrue.s       5145
+  IL_1411: ldloc.0        
+  IL_1412: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1417: brtrue.s       5147
+  IL_1419: ldc.i4.0       
+  IL_141a: ret            
+  IL_141b: ldarg.0        
+  IL_141c: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1421: call           UnityEngine.Object::op_Implicit
+  IL_1426: brtrue.s       5172
+  IL_1428: ldarg.0        
+  IL_1429: ldloc.0        
+  IL_142a: callvirt       DaggerfallWorkshop.Game.GameManager::get_ClimbingMotor
+  IL_142f: stfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1434: ldarg.0        
+  IL_1435: ldfld          ClimbingOverhaulRuntime::playerMotor
+  IL_143a: call           UnityEngine.Object::op_Implicit
+  IL_143f: brtrue.s       5197
+  IL_1441: ldarg.0        
+  IL_1442: ldloc.0        
+  IL_1443: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_1448: stfld          ClimbingOverhaulRuntime::playerMotor
+  IL_144d: ldarg.0        
+  IL_144e: ldfld          ClimbingOverhaulRuntime::speedChanger
+  IL_1453: call           UnityEngine.Object::op_Implicit
+  IL_1458: brtrue.s       5227
+  IL_145a: ldarg.0        
+  IL_145b: ldloc.0        
+  IL_145c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_1461: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1466: stfld          ClimbingOverhaulRuntime::speedChanger
+  IL_146b: ldarg.0        
+  IL_146c: ldfld          ClimbingOverhaulRuntime::levitateMotor
+  IL_1471: call           UnityEngine.Object::op_Implicit
+  IL_1476: brtrue.s       5257
+  IL_1478: ldarg.0        
+  IL_1479: ldloc.0        
+  IL_147a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_147f: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1484: stfld          ClimbingOverhaulRuntime::levitateMotor
+  IL_1489: ldarg.0        
+  IL_148a: ldfld          ClimbingOverhaulRuntime::controller
+  IL_148f: call           UnityEngine.Object::op_Implicit
+  IL_1494: brtrue.s       5287
+  IL_1496: ldarg.0        
+  IL_1497: ldloc.0        
+  IL_1498: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_149d: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_14a2: stfld          ClimbingOverhaulRuntime::controller
+  IL_14a7: ldarg.0        
+  IL_14a8: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_14ad: call           UnityEngine.Object::op_Implicit
+  IL_14b2: brfalse.s      5338
+  IL_14b4: ldarg.0        
+  IL_14b5: ldfld          ClimbingOverhaulRuntime::playerMotor
+  IL_14ba: call           UnityEngine.Object::op_Implicit
+  IL_14bf: brfalse.s      5338
+  IL_14c1: ldarg.0        
+  IL_14c2: ldfld          ClimbingOverhaulRuntime::speedChanger
+  IL_14c7: call           UnityEngine.Object::op_Implicit
+  IL_14cc: brfalse.s      5338
+  IL_14ce: ldarg.0        
+  IL_14cf: ldfld          ClimbingOverhaulRuntime::controller
+  IL_14d4: call           UnityEngine.Object::op_Implicit
+  IL_14d9: ret            
+  IL_14da: ldc.i4.0       
+  IL_14db: ret            
+
+---- ClimbingOverhaulRuntime::ClearPlayerComponents rva=32dc
+  maxstack=8 locals_sig=None size=36
+  IL_14dd: ldarg.0        
+  IL_14de: ldnull         
+  IL_14df: stfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_14e4: ldarg.0        
+  IL_14e5: ldnull         
+  IL_14e6: stfld          ClimbingOverhaulRuntime::playerMotor
+  IL_14eb: ldarg.0        
+  IL_14ec: ldnull         
+  IL_14ed: stfld          ClimbingOverhaulRuntime::speedChanger
+  IL_14f2: ldarg.0        
+  IL_14f3: ldnull         
+  IL_14f4: stfld          ClimbingOverhaulRuntime::levitateMotor
+  IL_14f9: ldarg.0        
+  IL_14fa: ldnull         
+  IL_14fb: stfld          ClimbingOverhaulRuntime::controller
+  IL_1500: ret            
+
+---- ClimbingOverhaulRuntime::InitializePositionSample rva=3301
+  maxstack=8 locals_sig=None size=29
+  IL_1502: ldarg.0        
+  IL_1503: ldc.i4.1       
+  IL_1504: stfld          ClimbingOverhaulRuntime::positionInitialized
+  IL_1509: ldarg.0        
+  IL_150a: ldarg.1        
+  IL_150b: stfld          ClimbingOverhaulRuntime::lastPosition
+  IL_1510: ldarg.0        
+  IL_1511: ldarg.2        
+  IL_1512: stfld          ClimbingOverhaulRuntime::previousIsClimbing
+  IL_1517: ldarg.0        
+  IL_1518: ldarg.3        
+  IL_1519: stfld          ClimbingOverhaulRuntime::previousIsSlipping
+  IL_151e: ret            
+
+---- ClimbingOverhaulRuntime::RecordState rva=331f
+  maxstack=8 locals_sig=None size=29
+  IL_1520: ldarg.0        
+  IL_1521: ldc.i4.1       
+  IL_1522: stfld          ClimbingOverhaulRuntime::positionInitialized
+  IL_1527: ldarg.0        
+  IL_1528: ldarg.1        
+  IL_1529: stfld          ClimbingOverhaulRuntime::lastPosition
+  IL_152e: ldarg.0        
+  IL_152f: ldarg.2        
+  IL_1530: stfld          ClimbingOverhaulRuntime::previousIsClimbing
+  IL_1535: ldarg.0        
+  IL_1536: ldarg.3        
+  IL_1537: stfld          ClimbingOverhaulRuntime::previousIsSlipping
+  IL_153c: ret            
+
+---- ClimbingOverhaulRuntime::ResetEpisode rva=3340
+  maxstack=2 locals_sig=None size=64
+  IL_154c: ldarg.0        
+  IL_154d: ldc.i4.0       
+  IL_154e: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_1553: ldarg.0        
+  IL_1554: ldc.r4         1.0
+  IL_1559: stfld          ClimbingOverhaulRuntime::grip
+  IL_155e: ldarg.0        
+  IL_155f: ldc.i4.0       
+  IL_1560: stfld          ClimbingOverhaulRuntime::previousIsClimbing
+  IL_1565: ldarg.0        
+  IL_1566: ldc.i4.0       
+  IL_1567: stfld          ClimbingOverhaulRuntime::previousIsSlipping
+  IL_156c: ldarg.0        
+  IL_156d: ldc.i4.0       
+  IL_156e: stfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_1573: ldarg.0        
+  IL_1574: ldc.i4.0       
+  IL_1575: stfld          ClimbingOverhaulRuntime::positionInitialized
+  IL_157a: ldarg.0        
+  IL_157b: call           UnityEngine.Vector3::get_zero
+  IL_1580: stfld          ClimbingOverhaulRuntime::lastPosition
+  IL_1585: ldarg.0        
+  IL_1586: call           ClimbingOverhaulRuntime::ApplyDeferredSettingsIfSafe
+  IL_158b: ret            
+
+---- ClimbingOverhaulRuntime::EnsureHudAttached rva=338c
+  maxstack=3 locals_sig=token(0x1100000D) size=105
+  IL_1598: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_159d: ldnull         
+  IL_159e: call           UnityEngine.Object::op_Inequality
+  IL_15a3: brtrue.s       5544
+  IL_15a5: ldnull         
+  IL_15a6: br.s           5554
+  IL_15a8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_15ad: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_15b2: stloc.0        
+  IL_15b3: ldloc.0        
+  IL_15b4: ldarg.0        
+  IL_15b5: ldfld          ClimbingOverhaulRuntime::attachedHud
+  IL_15ba: bne.un.s       5565
+  IL_15bc: ret            
+  IL_15bd: ldarg.0        
+  IL_15be: call           ClimbingOverhaulRuntime::DetachHud
+  IL_15c3: ldloc.0        
+  IL_15c4: brtrue.s       5575
+  IL_15c6: ret            
+  IL_15c7: ldarg.0        
+  IL_15c8: ldarg.0        
+  IL_15c9: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_15ce: dup            
+  IL_15cf: brtrue.s       5598
+  IL_15d1: pop            
+  IL_15d2: ldarg.0        
+  IL_15d3: ldfld          ClimbingOverhaulRuntime::gripMeterTexture
+  IL_15d8: ldc.i4.1       
+  IL_15d9: newobj         ClimbingGripHud::.ctor
+  IL_15de: stfld          ClimbingOverhaulRuntime::gripHud
+  IL_15e3: ldloc.0        
+  IL_15e4: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_15e9: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_15ee: ldarg.0        
+  IL_15ef: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_15f4: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_15f9: ldarg.0        
+  IL_15fa: ldloc.0        
+  IL_15fb: stfld          ClimbingOverhaulRuntime::attachedHud
+  IL_1600: ret            
+
+---- ClimbingOverhaulRuntime::DetachHud rva=3401
+  maxstack=8 locals_sig=None size=51
+  IL_1602: ldarg.0        
+  IL_1603: ldfld          ClimbingOverhaulRuntime::attachedHud
+  IL_1608: brfalse.s      5677
+  IL_160a: ldarg.0        
+  IL_160b: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_1610: brfalse.s      5677
+  IL_1612: ldarg.0        
+  IL_1613: ldfld          ClimbingOverhaulRuntime::attachedHud
+  IL_1618: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_161d: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_1622: ldarg.0        
+  IL_1623: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_1628: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Remove
+  IL_162d: ldarg.0        
+  IL_162e: ldnull         
+  IL_162f: stfld          ClimbingOverhaulRuntime::attachedHud
+  IL_1634: ret            
+
+---- ClimbingOverhaulRuntime::UpdateHud rva=3438
+  maxstack=4 locals_sig=token(0x1100000E) size=136
+  IL_1644: ldarg.0        
+  IL_1645: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_164a: brtrue.s       5709
+  IL_164c: ret            
+  IL_164d: ldarg.0        
+  IL_164e: ldfld          ClimbingOverhaulRuntime::attachedHud
+  IL_1653: brtrue.s       5724
+  IL_1655: ldc.r4         0.0
+  IL_165a: br.s           5741
+  IL_165c: ldarg.0        
+  IL_165d: ldfld          ClimbingOverhaulRuntime::attachedHud
+  IL_1662: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_1667: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_InteriorHeight
+  IL_166c: conv.r4        
+  IL_166d: stloc.0        
+  IL_166e: ldarg.0        
+  IL_166f: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_1674: ldloc.0        
+  IL_1675: callvirt       ClimbingGripHud::SetParentHeight
+  IL_167a: ldarg.0        
+  IL_167b: ldfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_1680: brfalse.s      5809
+  IL_1682: ldarg.0        
+  IL_1683: ldfld          ClimbingOverhaulRuntime::loadInProgress
+  IL_1688: brtrue.s       5809
+  IL_168a: ldarg.0        
+  IL_168b: ldfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_1690: brfalse.s      5809
+  IL_1692: ldarg.0        
+  IL_1693: ldfld          ClimbingOverhaulRuntime::showGripMeter
+  IL_1698: brfalse.s      5809
+  IL_169a: ldarg.0        
+  IL_169b: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_16a0: ldc.i4.1       
+  IL_16a1: beq.s          5806
+  IL_16a3: ldarg.0        
+  IL_16a4: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_16a9: ldc.i4.2       
+  IL_16aa: ceq            
+  IL_16ac: br.s           5810
+  IL_16ae: ldc.i4.1       
+  IL_16af: br.s           5810
+  IL_16b1: ldc.i4.0       
+  IL_16b2: stloc.1        
+  IL_16b3: ldarg.0        
+  IL_16b4: ldfld          ClimbingOverhaulRuntime::gripHud
+  IL_16b9: ldarg.0        
+  IL_16ba: ldfld          ClimbingOverhaulRuntime::grip
+  IL_16bf: ldloc.1        
+  IL_16c0: ldarg.0        
+  IL_16c1: ldfld          ClimbingOverhaulRuntime::showGripPercentage
+  IL_16c6: callvirt       ClimbingGripHud::SetGrip
+  IL_16cb: ret            
+
+---- ClimbingOverhaulRuntime::CalculateClimbingChanceOverride rva=34cc
+  maxstack=3 locals_sig=token(0x11000003) size=82
+  IL_16d8: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_16dd: brtrue.s       5863
+  IL_16df: ldarg.0        
+  IL_16e0: ldarg.1        
+  IL_16e1: call           ClimbingBalance::CalculateVanilla111ClimbingChance
+  IL_16e6: ret            
+  IL_16e7: call           ClimbingOverhaulRuntime::get_EnhancedWallJumpEnabled
+  IL_16ec: brfalse.s      5890
+  IL_16ee: ldarg.1        
+  IL_16ef: ldc.i4.s       40
+  IL_16f1: bne.un.s       5890
+  IL_16f3: call           ClimbingOverhaulRuntime::get_WallJumpRegrabPending
+  IL_16f8: brfalse.s      5890
+  IL_16fa: ldarg.0        
+  IL_16fb: ldarg.1        
+  IL_16fc: call           ClimbingBalance::CalculateWallJumpRegrabChance
+  IL_1701: ret            
+  IL_1702: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_1707: ldnull         
+  IL_1708: call           UnityEngine.Object::op_Inequality
+  IL_170d: brtrue.s       5910
+  IL_170f: ldc.r4         1.0
+  IL_1714: br.s           5920
+  IL_1716: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_171b: ldfld          ClimbingOverhaulRuntime::slipChanceSettingMultiplier
+  IL_1720: stloc.0        
+  IL_1721: ldarg.0        
+  IL_1722: ldarg.1        
+  IL_1723: ldloc.0        
+  IL_1724: call           ClimbingBalance::CalculateChance
+  IL_1729: ret            
+
+---- ClimbingOverhaulRuntime::LoadSettings rva=352a
+  maxstack=8 locals_sig=None size=25
+  IL_172b: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_1730: call           UnityEngine.Object::op_Implicit
+  IL_1735: brfalse.s      5955
+  IL_1737: ldsfld         ClimbingOverhaulRuntime::instance
+  IL_173c: ldarg.0        
+  IL_173d: ldarg.1        
+  IL_173e: callvirt       ClimbingOverhaulRuntime::ApplySettings
+  IL_1743: ret            
+
+---- ClimbingOverhaulRuntime::ApplySettings rva=3544
+  maxstack=5 locals_sig=token(0x1100000F) size=550
+  IL_1750: ldarg.1        
+  IL_1751: brtrue.s       5996
+  IL_1753: ldstr          "{0} received null mod settings; current values were retained."
+  IL_1758: ldc.i4.1       
+  IL_1759: newarr         typeref:System.Object
+  IL_175e: dup            
+  IL_175f: ldc.i4.0       
+  IL_1760: ldstr          "[ClimbingOverhaul]"
+  IL_1765: stelem.ref     
+  IL_1766: call           UnityEngine.Debug::LogErrorFormat
+  IL_176b: ret            
+  IL_176c: ldarg.0        
+  IL_176d: ldfld          ClimbingOverhaulRuntime::requestedFiniteGripEnabled
+  IL_1772: stloc.0        
+  IL_1773: ldarg.0        
+  IL_1774: ldfld          ClimbingOverhaulRuntime::gripDrainSettingMultiplier
+  IL_1779: stloc.1        
+  IL_177a: ldarg.0        
+  IL_177b: ldfld          ClimbingOverhaulRuntime::slipChanceSettingMultiplier
+  IL_1780: stloc.2        
+  IL_1781: ldarg.0        
+  IL_1782: ldfld          ClimbingOverhaulRuntime::fatigueAttritionEnabled
+  IL_1787: stloc.3        
+  IL_1788: ldarg.0        
+  IL_1789: ldfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_178e: stloc.s        local(0x0004)
+  IL_1790: ldarg.0        
+  IL_1791: ldfld          ClimbingOverhaulRuntime::requestedResponsiveEntryEnabled
+  IL_1796: stloc.s        local(0x0005)
+  IL_1798: ldarg.0        
+  IL_1799: ldfld          ClimbingOverhaulRuntime::showGripMeter
+  IL_179e: stloc.s        local(0x0006)
+  IL_17a0: ldarg.0        
+  IL_17a1: ldfld          ClimbingOverhaulRuntime::showGripPercentage
+  IL_17a6: stloc.s        local(0x0007)
+  IL_17a8: ldarga.s       argument(0x0002)
+  IL_17aa: ldstr          "Gameplay"
+  IL_17af: ldstr          "FiniteGrip"
+  IL_17b4: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_17b9: brfalse.s      6092
+  IL_17bb: ldarg.1        
+  IL_17bc: ldstr          "Gameplay"
+  IL_17c1: ldstr          "FiniteGrip"
+  IL_17c6: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_17cb: stloc.0        
+  IL_17cc: ldarga.s       argument(0x0002)
+  IL_17ce: ldstr          "Gameplay"
+  IL_17d3: ldstr          "GripDrain"
+  IL_17d8: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_17dd: brfalse.s      6147
+  IL_17df: ldarg.1        
+  IL_17e0: ldstr          "Gameplay"
+  IL_17e5: ldstr          "GripDrain"
+  IL_17ea: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_17ef: ldc.i4.s       50
+  IL_17f1: ldc.i4         200
+  IL_17f6: call           UnityEngine.Mathf::Clamp
+  IL_17fb: conv.r4        
+  IL_17fc: ldc.r4         0.009999999776482582
+  IL_1801: mul            
+  IL_1802: stloc.1        
+  IL_1803: ldarga.s       argument(0x0002)
+  IL_1805: ldstr          "Gameplay"
+  IL_180a: ldstr          "SlipChance"
+  IL_180f: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_1814: brfalse.s      6202
+  IL_1816: ldarg.1        
+  IL_1817: ldstr          "Gameplay"
+  IL_181c: ldstr          "SlipChance"
+  IL_1821: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_1826: ldc.i4.s       50
+  IL_1828: ldc.i4         200
+  IL_182d: call           UnityEngine.Mathf::Clamp
+  IL_1832: conv.r4        
+  IL_1833: ldc.r4         0.009999999776482582
+  IL_1838: mul            
+  IL_1839: stloc.2        
+  IL_183a: ldarga.s       argument(0x0002)
+  IL_183c: ldstr          "Gameplay"
+  IL_1841: ldstr          "FatigueAttrition"
+  IL_1846: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_184b: brfalse.s      6238
+  IL_184d: ldarg.1        
+  IL_184e: ldstr          "Gameplay"
+  IL_1853: ldstr          "FatigueAttrition"
+  IL_1858: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_185d: stloc.3        
+  IL_185e: ldarga.s       argument(0x0002)
+  IL_1860: ldstr          "Gameplay"
+  IL_1865: ldstr          "EnhancedWallJump"
+  IL_186a: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_186f: brfalse.s      6275
+  IL_1871: ldarg.1        
+  IL_1872: ldstr          "Gameplay"
+  IL_1877: ldstr          "EnhancedWallJump"
+  IL_187c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_1881: stloc.s        local(0x0004)
+  IL_1883: ldarga.s       argument(0x0002)
+  IL_1885: ldstr          "Gameplay"
+  IL_188a: ldstr          "ResponsiveClimbingEntry"
+  IL_188f: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_1894: brfalse.s      6312
+  IL_1896: ldarg.1        
+  IL_1897: ldstr          "Gameplay"
+  IL_189c: ldstr          "ResponsiveClimbingEntry"
+  IL_18a1: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_18a6: stloc.s        local(0x0005)
+  IL_18a8: ldarga.s       argument(0x0002)
+  IL_18aa: ldstr          "Hud"
+  IL_18af: ldstr          "ShowGripMeter"
+  IL_18b4: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_18b9: brfalse.s      6349
+  IL_18bb: ldarg.1        
+  IL_18bc: ldstr          "Hud"
+  IL_18c1: ldstr          "ShowGripMeter"
+  IL_18c6: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_18cb: stloc.s        local(0x0006)
+  IL_18cd: ldarga.s       argument(0x0002)
+  IL_18cf: ldstr          "Hud"
+  IL_18d4: ldstr          "ShowGripPercentage"
+  IL_18d9: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_18de: brfalse.s      6386
+  IL_18e0: ldarg.1        
+  IL_18e1: ldstr          "Hud"
+  IL_18e6: ldstr          "ShowGripPercentage"
+  IL_18eb: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_18f0: stloc.s        local(0x0007)
+  IL_18f2: leave.s        6426
+  IL_18f4: stloc.s        local(0x0008)
+  IL_18f6: ldstr          "{0} rejected a settings update and retained the previous values: {1}"
+  IL_18fb: ldc.i4.2       
+  IL_18fc: newarr         typeref:System.Object
+  IL_1901: dup            
+  IL_1902: ldc.i4.0       
+  IL_1903: ldstr          "[ClimbingOverhaul]"
+  IL_1908: stelem.ref     
+  IL_1909: dup            
+  IL_190a: ldc.i4.1       
+  IL_190b: ldloc.s        local(0x0008)
+  IL_190d: callvirt       System.Exception::get_Message
+  IL_1912: stelem.ref     
+  IL_1913: call           UnityEngine.Debug::LogErrorFormat
+  IL_1918: leave.s        6517
+  IL_191a: ldarg.0        
+  IL_191b: ldloc.0        
+  IL_191c: stfld          ClimbingOverhaulRuntime::requestedFiniteGripEnabled
+  IL_1921: ldarg.0        
+  IL_1922: ldloc.1        
+  IL_1923: stfld          ClimbingOverhaulRuntime::gripDrainSettingMultiplier
+  IL_1928: ldarg.0        
+  IL_1929: ldloc.2        
+  IL_192a: stfld          ClimbingOverhaulRuntime::slipChanceSettingMultiplier
+  IL_192f: ldarg.0        
+  IL_1930: ldloc.3        
+  IL_1931: stfld          ClimbingOverhaulRuntime::fatigueAttritionEnabled
+  IL_1936: ldarg.0        
+  IL_1937: ldfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_193c: brfalse.s      6473
+  IL_193e: ldloc.s        local(0x0004)
+  IL_1940: brtrue.s       6473
+  IL_1942: ldarg.0        
+  IL_1943: ldc.i4.0       
+  IL_1944: stfld          ClimbingOverhaulRuntime::wallJumpRegrabPending
+  IL_1949: ldarg.0        
+  IL_194a: ldloc.s        local(0x0004)
+  IL_194c: stfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_1951: ldarg.0        
+  IL_1952: ldloc.s        local(0x0005)
+  IL_1954: stfld          ClimbingOverhaulRuntime::requestedResponsiveEntryEnabled
+  IL_1959: ldarg.0        
+  IL_195a: ldloc.s        local(0x0006)
+  IL_195c: stfld          ClimbingOverhaulRuntime::showGripMeter
+  IL_1961: ldarg.0        
+  IL_1962: ldloc.s        local(0x0007)
+  IL_1964: stfld          ClimbingOverhaulRuntime::showGripPercentage
+  IL_1969: ldarg.0        
+  IL_196a: call           ClimbingOverhaulRuntime::ApplyDeferredSettingsIfSafe
+  IL_196f: ldarg.0        
+  IL_1970: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1975: ret            
+
+---- ClimbingOverhaulRuntime::ResetSettingsToDefaults rva=3794
+  maxstack=2 locals_sig=None size=79
+  IL_19a0: ldarg.0        
+  IL_19a1: ldc.i4.1       
+  IL_19a2: stfld          ClimbingOverhaulRuntime::requestedFiniteGripEnabled
+  IL_19a7: ldarg.0        
+  IL_19a8: ldc.i4.1       
+  IL_19a9: stfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_19ae: ldarg.0        
+  IL_19af: ldc.r4         1.0
+  IL_19b4: stfld          ClimbingOverhaulRuntime::gripDrainSettingMultiplier
+  IL_19b9: ldarg.0        
+  IL_19ba: ldc.r4         1.0
+  IL_19bf: stfld          ClimbingOverhaulRuntime::slipChanceSettingMultiplier
+  IL_19c4: ldarg.0        
+  IL_19c5: ldc.i4.1       
+  IL_19c6: stfld          ClimbingOverhaulRuntime::fatigueAttritionEnabled
+  IL_19cb: ldarg.0        
+  IL_19cc: ldc.i4.1       
+  IL_19cd: stfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_19d2: ldarg.0        
+  IL_19d3: ldc.i4.1       
+  IL_19d4: stfld          ClimbingOverhaulRuntime::requestedResponsiveEntryEnabled
+  IL_19d9: ldarg.0        
+  IL_19da: ldc.i4.1       
+  IL_19db: stfld          ClimbingOverhaulRuntime::responsiveEntryEnabled
+  IL_19e0: ldarg.0        
+  IL_19e1: ldc.i4.1       
+  IL_19e2: stfld          ClimbingOverhaulRuntime::showGripMeter
+  IL_19e7: ldarg.0        
+  IL_19e8: ldc.i4.0       
+  IL_19e9: stfld          ClimbingOverhaulRuntime::showGripPercentage
+  IL_19ee: ret            
+
+---- ClimbingOverhaulRuntime::ApplyDeferredSettingsIfSafe rva=37f0
+  maxstack=2 locals_sig=token(0x11000010) size=104
+  IL_19fc: ldarg.0        
+  IL_19fd: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1a02: call           UnityEngine.Object::op_Implicit
+  IL_1a07: brfalse.s      6678
+  IL_1a09: ldarg.0        
+  IL_1a0a: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1a0f: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_1a14: br.s           6679
+  IL_1a16: ldc.i4.0       
+  IL_1a17: stloc.0        
+  IL_1a18: ldarg.0        
+  IL_1a19: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_1a1e: brtrue.s       6703
+  IL_1a20: ldloc.0        
+  IL_1a21: brtrue.s       6703
+  IL_1a23: ldarg.0        
+  IL_1a24: ldarg.0        
+  IL_1a25: ldfld          ClimbingOverhaulRuntime::requestedFiniteGripEnabled
+  IL_1a2a: stfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_1a2f: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1a34: stloc.1        
+  IL_1a35: ldloc.1        
+  IL_1a36: ldnull         
+  IL_1a37: call           UnityEngine.Object::op_Inequality
+  IL_1a3c: brfalse.s      6727
+  IL_1a3e: ldloc.1        
+  IL_1a3f: ldc.i4.2       
+  IL_1a40: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_1a45: br.s           6728
+  IL_1a47: ldc.i4.0       
+  IL_1a48: stloc.2        
+  IL_1a49: ldarg.0        
+  IL_1a4a: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_1a4f: brtrue.s       6755
+  IL_1a51: ldloc.0        
+  IL_1a52: brtrue.s       6755
+  IL_1a54: ldloc.2        
+  IL_1a55: brtrue.s       6755
+  IL_1a57: ldarg.0        
+  IL_1a58: ldarg.0        
+  IL_1a59: ldfld          ClimbingOverhaulRuntime::requestedResponsiveEntryEnabled
+  IL_1a5e: stfld          ClimbingOverhaulRuntime::responsiveEntryEnabled
+  IL_1a63: ret            
+
+---- ClimbingOverhaulRuntime::RegisterConsoleCommand rva=3864
+  maxstack=5 locals_sig=None size=78
+  IL_1a70: ldstr          "climbskill"
+  IL_1a75: call           Wenzil.Console.ConsoleCommandsDatabase::HasCommand
+  IL_1a7a: brfalse.s      6813
+  IL_1a7c: ldstr          "{0} did not replace existing console command '{1}'."
+  IL_1a81: ldc.i4.2       
+  IL_1a82: newarr         typeref:System.Object
+  IL_1a87: dup            
+  IL_1a88: ldc.i4.0       
+  IL_1a89: ldstr          "[ClimbingOverhaul]"
+  IL_1a8e: stelem.ref     
+  IL_1a8f: dup            
+  IL_1a90: ldc.i4.1       
+  IL_1a91: ldstr          "climbskill"
+  IL_1a96: stelem.ref     
+  IL_1a97: call           UnityEngine.Debug::LogWarningFormat
+  IL_1a9c: ret            
+  IL_1a9d: ldstr          "climbskill"
+  IL_1aa2: ldstr          "Set the player's permanent Climbing skill."
+  IL_1aa7: ldstr          "climbskill <1-100>"
+  IL_1aac: ldnull         
+  IL_1aad: ldftn          ClimbingOverhaulRuntime::ExecuteClimbSkillCommand
+  IL_1ab3: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_1ab8: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_1abd: ret            
+
+---- ClimbingOverhaulRuntime::ExecuteClimbSkillCommand rva=38c0
+  maxstack=3 locals_sig=token(0x11000011) size=141
+  IL_1acc: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_1ad1: brtrue.s       6873
+  IL_1ad3: ldstr          "Climbing Overhaul is not ready."
+  IL_1ad8: ret            
+  IL_1ad9: ldarg.0        
+  IL_1ada: brfalse.s      6882
+  IL_1adc: ldarg.0        
+  IL_1add: ldlen          
+  IL_1ade: conv.i4        
+  IL_1adf: ldc.i4.1       
+  IL_1ae0: beq.s          6888
+  IL_1ae2: ldstr          "Usage: climbskill <1-100>"
+  IL_1ae7: ret            
+  IL_1ae8: ldarg.0        
+  IL_1ae9: ldc.i4.0       
+  IL_1aea: ldelem.ref     
+  IL_1aeb: ldloca.s       local(0x0000)
+  IL_1aed: call           System.Int32::TryParse
+  IL_1af2: brfalse.s      6909
+  IL_1af4: ldloc.0        
+  IL_1af5: ldc.i4.1       
+  IL_1af6: blt.s          6909
+  IL_1af8: ldloc.0        
+  IL_1af9: ldc.i4.s       100
+  IL_1afb: ble.s          6915
+  IL_1afd: ldstr          "Invalid climbing skill. Enter one integer from 1 through 100."
+  IL_1b02: ret            
+  IL_1b03: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1b08: stloc.1        
+  IL_1b09: ldloc.1        
+  IL_1b0a: ldnull         
+  IL_1b0b: call           UnityEngine.Object::op_Inequality
+  IL_1b10: brtrue.s       6933
+  IL_1b12: ldnull         
+  IL_1b13: br.s           6939
+  IL_1b15: ldloc.1        
+  IL_1b16: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1b1b: stloc.2        
+  IL_1b1c: ldloc.2        
+  IL_1b1d: brtrue.s       6949
+  IL_1b1f: ldstr          "Player entity is not available."
+  IL_1b24: ret            
+  IL_1b25: ldloc.2        
+  IL_1b26: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1b2b: ldc.i4.s       18
+  IL_1b2d: ldloc.0        
+  IL_1b2e: conv.i2        
+  IL_1b2f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::SetPermanentSkillValue
+  IL_1b34: ldloc.2        
+  IL_1b35: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1b3a: ldc.i4.s       18
+  IL_1b3c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1b41: stloc.3        
+  IL_1b42: ldstr          "Permanent climbing skill set to {0}. Live climbing skill is {1}."
+  IL_1b47: ldloc.0        
+  IL_1b48: box            typeref:System.Int32
+  IL_1b4d: ldloc.3        
+  IL_1b4e: box            typeref:System.Int32
+  IL_1b53: call           System.String::Format
+  IL_1b58: ret            
+
+---- ClimbingOverhaulRuntime::NewSaveData rva=3959
+  maxstack=8 locals_sig=None size=6
+  IL_1b5a: newobj         ClimbingOverhaulSaveData::.ctor
+  IL_1b5f: ret            
+
+---- ClimbingOverhaulRuntime::GetSaveData rva=3960
+  maxstack=3 locals_sig=token(0x11000012) size=103
+  IL_1b6c: ldarg.0        
+  IL_1b6d: ldfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_1b72: brfalse.s      7086
+  IL_1b74: ldarg.0        
+  IL_1b75: ldfld          ClimbingOverhaulRuntime::loadInProgress
+  IL_1b7a: brtrue.s       7086
+  IL_1b7c: ldarg.0        
+  IL_1b7d: call           ClimbingOverhaulRuntime::AcquirePlayerComponents
+  IL_1b82: brfalse.s      7086
+  IL_1b84: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_1b89: callvirt       DaggerfallWorkshop.SettingsManager::get_AdvancedClimbing
+  IL_1b8e: brfalse.s      7086
+  IL_1b90: ldarg.0        
+  IL_1b91: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_1b96: brfalse.s      7086
+  IL_1b98: ldarg.0        
+  IL_1b99: ldfld          ClimbingOverhaulRuntime::episodeState
+  IL_1b9e: ldc.i4.3       
+  IL_1b9f: beq.s          7086
+  IL_1ba1: ldarg.0        
+  IL_1ba2: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1ba7: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_1bac: br.s           7087
+  IL_1bae: ldc.i4.0       
+  IL_1baf: stloc.0        
+  IL_1bb0: newobj         ClimbingOverhaulSaveData::.ctor
+  IL_1bb5: dup            
+  IL_1bb6: ldloc.0        
+  IL_1bb7: stfld          ClimbingOverhaulSaveData::ActiveClimb
+  IL_1bbc: dup            
+  IL_1bbd: ldloc.0        
+  IL_1bbe: brtrue.s       7111
+  IL_1bc0: ldc.r4         1.0
+  IL_1bc5: br.s           7117
+  IL_1bc7: ldarg.0        
+  IL_1bc8: ldfld          ClimbingOverhaulRuntime::grip
+  IL_1bcd: stfld          ClimbingOverhaulSaveData::Grip
+  IL_1bd2: ret            
+
+---- ClimbingOverhaulRuntime::RestoreSaveData rva=39d4
+  maxstack=4 locals_sig=token(0x11000013) size=190
+  IL_1be0: ldarg.1        
+  IL_1be1: isinst         typedef:ClimbingOverhaul.ClimbingOverhaulSaveData
+  IL_1be6: stloc.0        
+  IL_1be7: ldarg.0        
+  IL_1be8: call           ClimbingOverhaulRuntime::AcquirePlayerComponents
+  IL_1bed: brfalse.s      7164
+  IL_1bef: ldarg.0        
+  IL_1bf0: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1bf5: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_1bfa: brtrue.s       7177
+  IL_1bfc: ldarg.0        
+  IL_1bfd: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_1c02: ldarg.0        
+  IL_1c03: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1c08: ret            
+  IL_1c09: ldc.r4         1.0
+  IL_1c0e: stloc.1        
+  IL_1c0f: ldloc.0        
+  IL_1c10: brfalse.s      7245
+  IL_1c12: ldloc.0        
+  IL_1c13: ldfld          ClimbingOverhaulSaveData::ActiveClimb
+  IL_1c18: brfalse.s      7245
+  IL_1c1a: ldloc.0        
+  IL_1c1b: ldfld          ClimbingOverhaulSaveData::Grip
+  IL_1c20: call           System.Single::IsNaN
+  IL_1c25: brtrue.s       7245
+  IL_1c27: ldloc.0        
+  IL_1c28: ldfld          ClimbingOverhaulSaveData::Grip
+  IL_1c2d: call           System.Single::IsInfinity
+  IL_1c32: brtrue.s       7245
+  IL_1c34: ldloc.0        
+  IL_1c35: ldfld          ClimbingOverhaulSaveData::Grip
+  IL_1c3a: ldc.r4         0.0
+  IL_1c3f: ble.un.s       7245
+  IL_1c41: ldloc.0        
+  IL_1c42: ldfld          ClimbingOverhaulSaveData::Grip
+  IL_1c47: call           UnityEngine.Mathf::Clamp01
+  IL_1c4c: stloc.1        
+  IL_1c4d: ldarg.0        
+  IL_1c4e: ldloc.1        
+  IL_1c4f: stfld          ClimbingOverhaulRuntime::grip
+  IL_1c54: ldarg.0        
+  IL_1c55: ldarg.0        
+  IL_1c56: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1c5b: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsSlipping
+  IL_1c60: brtrue.s       7269
+  IL_1c62: ldc.i4.1       
+  IL_1c63: br.s           7270
+  IL_1c65: ldc.i4.2       
+  IL_1c66: stfld          ClimbingOverhaulRuntime::episodeState
+  IL_1c6b: ldarg.0        
+  IL_1c6c: ldarg.0        
+  IL_1c6d: ldfld          ClimbingOverhaulRuntime::controller
+  IL_1c72: callvirt       UnityEngine.Component::get_transform
+  IL_1c77: callvirt       UnityEngine.Transform::get_position
+  IL_1c7c: ldarg.0        
+  IL_1c7d: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1c82: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_1c87: ldarg.0        
+  IL_1c88: ldfld          ClimbingOverhaulRuntime::climbingMotor
+  IL_1c8d: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsSlipping
+  IL_1c92: call           ClimbingOverhaulRuntime::InitializePositionSample
+  IL_1c97: ldarg.0        
+  IL_1c98: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1c9d: ret            
+
+---- ClimbingOverhaulRuntime::SubscribeEvents rva=3aa0
+  maxstack=3 locals_sig=None size=152
+  IL_1cac: ldarg.0        
+  IL_1cad: ldftn          ClimbingOverhaulRuntime::HandleStartLoad
+  IL_1cb3: newobj         OnStartLoadEventHandler::.ctor
+  IL_1cb8: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnStartLoad
+  IL_1cbd: ldarg.0        
+  IL_1cbe: ldftn          ClimbingOverhaulRuntime::HandleLoadComplete
+  IL_1cc4: newobj         OnLoadEventHandler::.ctor
+  IL_1cc9: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnLoad
+  IL_1cce: ldarg.0        
+  IL_1ccf: ldftn          ClimbingOverhaulRuntime::HandleNewGame
+  IL_1cd5: newobj         OnNewGameEventHandler::.ctor
+  IL_1cda: call           DaggerfallWorkshop.Game.Utility.StartGameBehaviour::add_OnNewGame
+  IL_1cdf: ldsfld         DaggerfallWorkshop.Game.PlayerDeath::OnPlayerDeath
+  IL_1ce4: ldarg.0        
+  IL_1ce5: ldftn          ClimbingOverhaulRuntime::HandlePlayerDeath
+  IL_1ceb: newobj         System.EventHandler::.ctor
+  IL_1cf0: call           System.Delegate::Combine
+  IL_1cf5: castclass      typeref:System.EventHandler
+  IL_1cfa: stsfld         DaggerfallWorkshop.Game.PlayerDeath::OnPlayerDeath
+  IL_1cff: ldarg.0        
+  IL_1d00: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1d06: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_1d0b: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionInterior
+  IL_1d10: ldarg.0        
+  IL_1d11: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1d17: newobj         OnTransitionExteriorEventHandler::.ctor
+  IL_1d1c: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionExterior
+  IL_1d21: ldarg.0        
+  IL_1d22: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1d28: newobj         OnTransitionDungeonInteriorEventHandler::.ctor
+  IL_1d2d: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonInterior
+  IL_1d32: ldarg.0        
+  IL_1d33: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1d39: newobj         OnTransitionDungeonExteriorEventHandler::.ctor
+  IL_1d3e: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonExterior
+  IL_1d43: ret            
+
+---- ClimbingOverhaulRuntime::UnsubscribeEvents rva=3b44
+  maxstack=3 locals_sig=None size=152
+  IL_1d50: ldarg.0        
+  IL_1d51: ldftn          ClimbingOverhaulRuntime::HandleStartLoad
+  IL_1d57: newobj         OnStartLoadEventHandler::.ctor
+  IL_1d5c: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::remove_OnStartLoad
+  IL_1d61: ldarg.0        
+  IL_1d62: ldftn          ClimbingOverhaulRuntime::HandleLoadComplete
+  IL_1d68: newobj         OnLoadEventHandler::.ctor
+  IL_1d6d: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::remove_OnLoad
+  IL_1d72: ldarg.0        
+  IL_1d73: ldftn          ClimbingOverhaulRuntime::HandleNewGame
+  IL_1d79: newobj         OnNewGameEventHandler::.ctor
+  IL_1d7e: call           DaggerfallWorkshop.Game.Utility.StartGameBehaviour::remove_OnNewGame
+  IL_1d83: ldsfld         DaggerfallWorkshop.Game.PlayerDeath::OnPlayerDeath
+  IL_1d88: ldarg.0        
+  IL_1d89: ldftn          ClimbingOverhaulRuntime::HandlePlayerDeath
+  IL_1d8f: newobj         System.EventHandler::.ctor
+  IL_1d94: call           System.Delegate::Remove
+  IL_1d99: castclass      typeref:System.EventHandler
+  IL_1d9e: stsfld         DaggerfallWorkshop.Game.PlayerDeath::OnPlayerDeath
+  IL_1da3: ldarg.0        
+  IL_1da4: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1daa: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_1daf: call           DaggerfallWorkshop.Game.PlayerEnterExit::remove_OnTransitionInterior
+  IL_1db4: ldarg.0        
+  IL_1db5: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1dbb: newobj         OnTransitionExteriorEventHandler::.ctor
+  IL_1dc0: call           DaggerfallWorkshop.Game.PlayerEnterExit::remove_OnTransitionExterior
+  IL_1dc5: ldarg.0        
+  IL_1dc6: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1dcc: newobj         OnTransitionDungeonInteriorEventHandler::.ctor
+  IL_1dd1: call           DaggerfallWorkshop.Game.PlayerEnterExit::remove_OnTransitionDungeonInterior
+  IL_1dd6: ldarg.0        
+  IL_1dd7: ldftn          ClimbingOverhaulRuntime::HandleTransition
+  IL_1ddd: newobj         OnTransitionDungeonExteriorEventHandler::.ctor
+  IL_1de2: call           DaggerfallWorkshop.Game.PlayerEnterExit::remove_OnTransitionDungeonExterior
+  IL_1de7: ret            
+
+---- ClimbingOverhaulRuntime::HandleStartLoad rva=3be8
+  maxstack=8 locals_sig=None size=26
+  IL_1de9: ldarg.0        
+  IL_1dea: ldc.i4.1       
+  IL_1deb: stfld          ClimbingOverhaulRuntime::loadInProgress
+  IL_1df0: ldarg.0        
+  IL_1df1: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_1df6: ldarg.0        
+  IL_1df7: call           ClimbingOverhaulRuntime::ClearPlayerComponents
+  IL_1dfc: ldarg.0        
+  IL_1dfd: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1e02: ret            
+
+---- ClimbingOverhaulRuntime::HandleLoadComplete rva=3c03
+  maxstack=8 locals_sig=None size=14
+  IL_1e04: ldarg.0        
+  IL_1e05: ldc.i4.0       
+  IL_1e06: stfld          ClimbingOverhaulRuntime::loadInProgress
+  IL_1e0b: ldarg.0        
+  IL_1e0c: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1e11: ret            
+
+---- ClimbingOverhaulRuntime::HandleNewGame rva=3c12
+  maxstack=8 locals_sig=None size=26
+  IL_1e13: ldarg.0        
+  IL_1e14: ldc.i4.0       
+  IL_1e15: stfld          ClimbingOverhaulRuntime::loadInProgress
+  IL_1e1a: ldarg.0        
+  IL_1e1b: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_1e20: ldarg.0        
+  IL_1e21: call           ClimbingOverhaulRuntime::ClearPlayerComponents
+  IL_1e26: ldarg.0        
+  IL_1e27: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1e2c: ret            
+
+---- ClimbingOverhaulRuntime::HandlePlayerDeath rva=3c2d
+  maxstack=8 locals_sig=None size=13
+  IL_1e2e: ldarg.0        
+  IL_1e2f: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_1e34: ldarg.0        
+  IL_1e35: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1e3a: ret            
+
+---- ClimbingOverhaulRuntime::HandleTransition rva=3c3b
+  maxstack=8 locals_sig=None size=13
+  IL_1e3c: ldarg.0        
+  IL_1e3d: call           ClimbingOverhaulRuntime::ResetEpisode
+  IL_1e42: ldarg.0        
+  IL_1e43: call           ClimbingOverhaulRuntime::UpdateHud
+  IL_1e48: ret            
+
+---- ClimbingOverhaulRuntime::EnsurePatchesInstalled rva=3c4c
+  maxstack=2 locals_sig=None size=115
+  IL_1e58: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_1e5d: dup            
+  IL_1e5e: brtrue.s       7787
+  IL_1e60: pop            
+  IL_1e61: ldstr          "dfu.climbing-overhaul"
+  IL_1e66: newobj         HarmonyLib.Harmony::.ctor
+  IL_1e6b: stsfld         ClimbingOverhaulRuntime::harmony
+  IL_1e70: call           ClimbingOverhaulRuntime::AllPatchTargetsOwned
+  IL_1e75: brtrue.s       7839
+  IL_1e77: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_1e7c: ldstr          "dfu.climbing-overhaul"
+  IL_1e81: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_1e86: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_1e8b: ldtoken        typedef:ClimbingOverhaul.ClimbingOverhaulRuntime
+  IL_1e90: call           System.Type::GetTypeFromHandle
+  IL_1e95: callvirt       System.Type::get_Assembly
+  IL_1e9a: callvirt       HarmonyLib.Harmony::PatchAll
+  IL_1e9f: call           ClimbingOverhaulRuntime::AllPatchTargetsOwned
+  IL_1ea4: stsfld         ClimbingOverhaulRuntime::patchesInstalled
+  IL_1ea9: ldsfld         ClimbingOverhaulRuntime::patchesInstalled
+  IL_1eae: brtrue.s       7882
+  IL_1eb0: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_1eb5: ldstr          "dfu.climbing-overhaul"
+  IL_1eba: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_1ebf: ldstr          "Harmony did not retain all Climbing Overhaul patches."
+  IL_1ec4: newobj         System.InvalidOperationException::.ctor
+  IL_1ec9: throw          
+  IL_1eca: ret            
+
+---- ClimbingOverhaulRuntime::AllPatchTargetsOwned rva=3ccc
+  maxstack=6 locals_sig=token(0x11000014) size=188
+  IL_1ed8: ldtoken        typeref:DaggerfallWorkshop.Game.ClimbingMotor
+  IL_1edd: call           System.Type::GetTypeFromHandle
+  IL_1ee2: ldstr          "ClimbingCheck"
+  IL_1ee7: ldsfld         System.Type::EmptyTypes
+  IL_1eec: ldnull         
+  IL_1eed: call           HarmonyLib.AccessTools::DeclaredMethod
+  IL_1ef2: stloc.0        
+  IL_1ef3: ldtoken        typeref:DaggerfallWorkshop.Game.PlayerSpeedChanger
+  IL_1ef8: call           System.Type::GetTypeFromHandle
+  IL_1efd: ldstr          "GetClimbingSpeed"
+  IL_1f02: ldc.i4.1       
+  IL_1f03: newarr         typeref:System.Type
+  IL_1f08: dup            
+  IL_1f09: ldc.i4.0       
+  IL_1f0a: ldtoken        typeref:System.Single
+  IL_1f0f: call           System.Type::GetTypeFromHandle
+  IL_1f14: stelem.ref     
+  IL_1f15: ldnull         
+  IL_1f16: call           HarmonyLib.AccessTools::DeclaredMethod
+  IL_1f1b: stloc.1        
+  IL_1f1c: ldtoken        typeref:DaggerfallWorkshop.Game.AcrobatMotor
+  IL_1f21: call           System.Type::GetTypeFromHandle
+  IL_1f26: ldstr          "HandleJumpInput"
+  IL_1f2b: ldc.i4.1       
+  IL_1f2c: newarr         typeref:System.Type
+  IL_1f31: dup            
+  IL_1f32: ldc.i4.0       
+  IL_1f33: ldtoken        typeref:UnityEngine.Vector3
+  IL_1f38: call           System.Type::GetTypeFromHandle
+  IL_1f3d: callvirt       System.Type::MakeByRefType
+  IL_1f42: stelem.ref     
+  IL_1f43: ldnull         
+  IL_1f44: call           HarmonyLib.AccessTools::DeclaredMethod
+  IL_1f49: stloc.2        
+  IL_1f4a: ldtoken        typeref:DaggerfallWorkshop.Game.ClimbingMotor
+  IL_1f4f: call           System.Type::GetTypeFromHandle
+  IL_1f54: ldstr          "ClimbingSkillCheck"
+  IL_1f59: ldc.i4.1       
+  IL_1f5a: newarr         typeref:System.Type
+  IL_1f5f: dup            
+  IL_1f60: ldc.i4.0       
+  IL_1f61: ldtoken        typeref:System.Int32
+  IL_1f66: call           System.Type::GetTypeFromHandle
+  IL_1f6b: stelem.ref     
+  IL_1f6c: ldnull         
+  IL_1f6d: call           HarmonyLib.AccessTools::DeclaredMethod
+  IL_1f72: stloc.3        
+  IL_1f73: ldloc.0        
+  IL_1f74: call           ClimbingOverhaulRuntime::OwnsPatch
+  IL_1f79: brfalse.s      8082
+  IL_1f7b: ldloc.1        
+  IL_1f7c: call           ClimbingOverhaulRuntime::OwnsPatch
+  IL_1f81: brfalse.s      8082
+  IL_1f83: ldloc.2        
+  IL_1f84: call           ClimbingOverhaulRuntime::OwnsPatch
+  IL_1f89: brfalse.s      8082
+  IL_1f8b: ldloc.3        
+  IL_1f8c: call           ClimbingOverhaulRuntime::OwnsPatch
+  IL_1f91: ret            
+  IL_1f92: ldc.i4.0       
+  IL_1f93: ret            
+
+---- ClimbingOverhaulRuntime::OwnsPatch rva=3d94
+  maxstack=2 locals_sig=token(0x11000015) size=41
+  IL_1fa0: ldarg.0        
+  IL_1fa1: ldnull         
+  IL_1fa2: call           System.Reflection.MethodBase::op_Inequality
+  IL_1fa7: brtrue.s       8108
+  IL_1fa9: ldnull         
+  IL_1faa: br.s           8114
+  IL_1fac: ldarg.0        
+  IL_1fad: call           HarmonyLib.Harmony::GetPatchInfo
+  IL_1fb2: stloc.0        
+  IL_1fb3: ldloc.0        
+  IL_1fb4: brfalse.s      8135
+  IL_1fb6: ldloc.0        
+  IL_1fb7: callvirt       HarmonyLib.Patches::get_Owners
+  IL_1fbc: ldstr          "dfu.climbing-overhaul"
+  IL_1fc1: callvirt       ::Contains
+  IL_1fc6: ret            
+  IL_1fc7: ldc.i4.0       
+  IL_1fc8: ret            
+
+---- ClimbingOverhaulRuntime::HasClimbingMovementInput rva=3dcc
+  maxstack=2 locals_sig=token(0x11000016) size=54
+  IL_1fd8: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1fdd: stloc.0        
+  IL_1fde: ldloc.0        
+  IL_1fdf: ldnull         
+  IL_1fe0: call           UnityEngine.Object::op_Inequality
+  IL_1fe5: brfalse.s      8204
+  IL_1fe7: ldloc.0        
+  IL_1fe8: ldc.i4.2       
+  IL_1fe9: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_1fee: brtrue.s       8202
+  IL_1ff0: ldloc.0        
+  IL_1ff1: ldc.i4.3       
+  IL_1ff2: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_1ff7: brtrue.s       8202
+  IL_1ff9: ldloc.0        
+  IL_1ffa: ldc.i4.5       
+  IL_1ffb: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_2000: brtrue.s       8202
+  IL_2002: ldloc.0        
+  IL_2003: ldc.i4.7       
+  IL_2004: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_2009: ret            
+  IL_200a: ldc.i4.1       
+  IL_200b: ret            
+  IL_200c: ldc.i4.0       
+  IL_200d: ret            
+
+---- ClimbingOverhaulRuntime::.ctor rva=3e10
+  maxstack=2 locals_sig=None size=89
+  IL_201c: ldarg.0        
+  IL_201d: ldc.i4.1       
+  IL_201e: stfld          ClimbingOverhaulRuntime::finiteGripEnabled
+  IL_2023: ldarg.0        
+  IL_2024: ldc.i4.1       
+  IL_2025: stfld          ClimbingOverhaulRuntime::requestedFiniteGripEnabled
+  IL_202a: ldarg.0        
+  IL_202b: ldc.r4         1.0
+  IL_2030: stfld          ClimbingOverhaulRuntime::gripDrainSettingMultiplier
+  IL_2035: ldarg.0        
+  IL_2036: ldc.r4         1.0
+  IL_203b: stfld          ClimbingOverhaulRuntime::slipChanceSettingMultiplier
+  IL_2040: ldarg.0        
+  IL_2041: ldc.i4.1       
+  IL_2042: stfld          ClimbingOverhaulRuntime::fatigueAttritionEnabled
+  IL_2047: ldarg.0        
+  IL_2048: ldc.i4.1       
+  IL_2049: stfld          ClimbingOverhaulRuntime::enhancedWallJumpEnabled
+  IL_204e: ldarg.0        
+  IL_204f: ldc.i4.1       
+  IL_2050: stfld          ClimbingOverhaulRuntime::responsiveEntryEnabled
+  IL_2055: ldarg.0        
+  IL_2056: ldc.i4.1       
+  IL_2057: stfld          ClimbingOverhaulRuntime::requestedResponsiveEntryEnabled
+  IL_205c: ldarg.0        
+  IL_205d: ldc.i4.1       
+  IL_205e: stfld          ClimbingOverhaulRuntime::showGripMeter
+  IL_2063: ldarg.0        
+  IL_2064: ldc.r4         1.0
+  IL_2069: stfld          ClimbingOverhaulRuntime::grip
+  IL_206e: ldarg.0        
+  IL_206f: call           UnityEngine.MonoBehaviour::.ctor
+  IL_2074: ret            
+==== TYPE ClimbingOverhaul.ClimbingOverhaulSaveData (fields: ['ActiveClimb', 'Grip'])
+
+---- ClimbingOverhaulSaveData::.ctor rva=3e75
+  maxstack=8 locals_sig=None size=18
+  IL_2076: ldarg.0        
+  IL_2077: ldc.r4         1.0
+  IL_207c: stfld          ClimbingOverhaulSaveData::Grip
+  IL_2081: ldarg.0        
+  IL_2082: call           System.Object::.ctor
+  IL_2087: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['0657D21C3AF7576FF6D25B603EBB62B631BA7AA1', '199C1B484176CD907A527884E42045E71861F4CF', '33C9D0D94B119C174B753C07910054F77DDC893D', '61E01EF4BC63C5810D96A596F26D3875E3459772', '6EE7443FEDAE685F1AB44837DC0009F69C7F14BD', '725D11BA6C5D47E0A4C52D98E41F6667D8716A8E', 'EA6C93D706094E52EB19E77E36D9BFBBAF9427AD'])
+==== TYPE .EpisodeState (fields: ['value__', 'Inactive', 'Attached', 'Recoverable', 'ExhaustedFreefall'])
+==== TYPE .ClimbingSpeedPatch (fields: [])
+
+---- ClimbingSpeedPatch::Postfix rva=3e88
+  maxstack=3 locals_sig=token(0x11000017) size=50
+  IL_2094: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_2099: brtrue.s       8348
+  IL_209b: ret            
+  IL_209c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_20a1: stloc.0        
+  IL_20a2: ldloc.0        
+  IL_20a3: ldnull         
+  IL_20a4: call           UnityEngine.Object::op_Inequality
+  IL_20a9: brtrue.s       8366
+  IL_20ab: ldnull         
+  IL_20ac: br.s           8372
+  IL_20ae: ldloc.0        
+  IL_20af: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_20b4: call           ClimbingBalance::GetLiveClimbingSkill
+  IL_20b9: stloc.1        
+  IL_20ba: ldarg.0        
+  IL_20bb: ldarg.0        
+  IL_20bc: ldind.r4       
+  IL_20bd: ldloc.1        
+  IL_20be: call           ClimbingBalance::GetClimbingSpeedMultiplier
+  IL_20c3: mul            
+  IL_20c4: stind.r4       
+  IL_20c5: ret            
+==== TYPE .WallJumpHeightPatch (fields: [])
+
+---- WallJumpHeightPatch::Postfix rva=3ec6
+  maxstack=8 locals_sig=None size=44
+  IL_20c7: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_20cc: brfalse.s      8418
+  IL_20ce: call           ClimbingOverhaulRuntime::get_WallJumpLaunchActive
+  IL_20d3: brfalse.s      8418
+  IL_20d5: ldarg.0        
+  IL_20d6: ldfld          UnityEngine.Vector3::y
+  IL_20db: ldc.r4         0.0
+  IL_20e0: bgt.un.s       8419
+  IL_20e2: ret            
+  IL_20e3: ldarg.0        
+  IL_20e4: ldflda         UnityEngine.Vector3::y
+  IL_20e9: dup            
+  IL_20ea: ldind.r4       
+  IL_20eb: ldsfld         ClimbingBalance::WallJumpVerticalImpulseMultiplier
+  IL_20f0: mul            
+  IL_20f1: stind.r4       
+  IL_20f2: ret            
+==== TYPE .ContinueClimbCheckPatch (fields: [])
+
+---- ContinueClimbCheckPatch::Prefix rva=3ef3
+  maxstack=8 locals_sig=None size=20
+  IL_20f4: ldarg.2        
+  IL_20f5: ldarg.1        
+  IL_20f6: ldind.u1       
+  IL_20f7: stind.i1       
+  IL_20f8: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_20fd: brfalse.s      8455
+  IL_20ff: ldarg.0        
+  IL_2100: ldc.i4.s       50
+  IL_2102: bne.un.s       8455
+  IL_2104: ldarg.1        
+  IL_2105: ldc.i4.0       
+  IL_2106: stind.i1       
+  IL_2107: ret            
+
+---- ContinueClimbCheckPatch::Finalizer rva=3f08
+  maxstack=8 locals_sig=None size=17
+  IL_2109: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_210e: brfalse.s      8472
+  IL_2110: ldarg.0        
+  IL_2111: ldc.i4.s       50
+  IL_2113: bne.un.s       8472
+  IL_2115: ldarg.3        
+  IL_2116: ldarg.1        
+  IL_2117: stind.i1       
+  IL_2118: ldarg.2        
+  IL_2119: ret            
+==== TYPE .ClimbingCheckPatch (fields: [])
+
+---- ClimbingCheckPatch::Prefix rva=3f1a
+  maxstack=8 locals_sig=None size=49
+  IL_211b: ldarg.2        
+  IL_211c: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_2121: ldarg.1        
+  IL_2122: ldind.u1       
+  IL_2123: and            
+  IL_2124: stind.i1       
+  IL_2125: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_212a: brfalse.s      8522
+  IL_212c: call           ClimbingOverhaulRuntime::get_GripExhausted
+  IL_2131: brfalse.s      8522
+  IL_2133: ldarg.2        
+  IL_2134: ldc.i4.0       
+  IL_2135: stind.i1       
+  IL_2136: ldarg.1        
+  IL_2137: ldc.i4.0       
+  IL_2138: stind.i1       
+  IL_2139: ldarg.0        
+  IL_213a: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_213f: brfalse.s      8520
+  IL_2141: ldarg.0        
+  IL_2142: ldc.i4.0       
+  IL_2143: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::StopClimbing
+  IL_2148: ldc.i4.0       
+  IL_2149: ret            
+  IL_214a: ldc.i4.1       
+  IL_214b: ret            
+
+---- ClimbingCheckPatch::Postfix rva=3f4c
+  maxstack=3 locals_sig=None size=131
+  IL_2158: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_215d: brfalse.s      8625
+  IL_215f: call           ClimbingOverhaulRuntime::get_ResponsiveEntryEnabled
+  IL_2164: brfalse.s      8625
+  IL_2166: call           ClimbingOverhaulRuntime::get_GripExhausted
+  IL_216b: brtrue.s       8625
+  IL_216d: ldarg.0        
+  IL_216e: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_2173: brtrue.s       8625
+  IL_2175: ldarg.s        argument(0x0004)
+  IL_2177: ldnull         
+  IL_2178: call           UnityEngine.Object::op_Inequality
+  IL_217d: brfalse.s      8625
+  IL_217f: ldarg.s        argument(0x0004)
+  IL_2181: callvirt       DaggerfallWorkshop.Game.AcrobatMotor::get_Falling
+  IL_2186: brtrue.s       8625
+  IL_2188: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_218d: ldnull         
+  IL_218e: call           UnityEngine.Object::op_Inequality
+  IL_2193: brfalse.s      8625
+  IL_2195: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_219a: ldc.i4.2       
+  IL_219b: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_21a0: brfalse.s      8625
+  IL_21a2: ldarg.3        
+  IL_21a3: ldarg.3        
+  IL_21a4: ldind.r4       
+  IL_21a5: call           UnityEngine.Time::get_deltaTime
+  IL_21aa: call           ClimbingBalance::GetInitialClimbTimerBonus
+  IL_21af: add            
+  IL_21b0: stind.r4       
+  IL_21b1: call           ClimbingOverhaulRuntime::get_RuntimeReady
+  IL_21b6: ldarg.1        
+  IL_21b7: and            
+  IL_21b8: brfalse.s      8666
+  IL_21ba: ldarg.2        
+  IL_21bb: ldind.u1       
+  IL_21bc: brtrue.s       8666
+  IL_21be: ldarg.0        
+  IL_21bf: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_21c4: brfalse.s      8666
+  IL_21c6: call           ClimbingOverhaulRuntime::HasClimbingMovementInput
+  IL_21cb: brtrue.s       8666
+  IL_21cd: ldarg.2        
+  IL_21ce: ldarg.0        
+  IL_21cf: ldc.i4.s       20
+  IL_21d1: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::ClimbingSkillCheck
+  IL_21d6: ldc.i4.0       
+  IL_21d7: ceq            
+  IL_21d9: stind.i1       
+  IL_21da: ret            
+==== TYPE .<Start>d__55 (fields: ['<>1__state', '<>2__current', '<>4__this'])
+
+---- <Start>d__55::.ctor rva=3fdb
+  maxstack=8 locals_sig=None size=14
+  IL_21dc: ldarg.0        
+  IL_21dd: call           System.Object::.ctor
+  IL_21e2: ldarg.0        
+  IL_21e3: ldarg.1        
+  IL_21e4: stfld          <Start>d__55::<>1__state
+  IL_21e9: ret            
+
+---- <Start>d__55::System.IDisposable.Dispose rva=3fea
+  maxstack=8 locals_sig=None size=1
+  IL_21eb: ret            
+
+---- <Start>d__55::MoveNext rva=3fec
+  maxstack=5 locals_sig=token(0x11000018) size=151
+  IL_21f8: ldarg.0        
+  IL_21f9: ldfld          <Start>d__55::<>1__state
+  IL_21fe: stloc.0        
+  IL_21ff: ldarg.0        
+  IL_2200: ldfld          <Start>d__55::<>4__this
+  IL_2205: stloc.1        
+  IL_2206: ldloc.0        
+  IL_2207: brfalse.s      8719
+  IL_2209: ldloc.0        
+  IL_220a: ldc.i4.1       
+  IL_220b: beq.s          8742
+  IL_220d: ldc.i4.0       
+  IL_220e: ret            
+  IL_220f: ldarg.0        
+  IL_2210: ldc.i4.m1      
+  IL_2211: stfld          <Start>d__55::<>1__state
+  IL_2216: ldarg.0        
+  IL_2217: ldnull         
+  IL_2218: stfld          <Start>d__55::<>2__current
+  IL_221d: ldarg.0        
+  IL_221e: ldc.i4.1       
+  IL_221f: stfld          <Start>d__55::<>1__state
+  IL_2224: ldc.i4.1       
+  IL_2225: ret            
+  IL_2226: ldarg.0        
+  IL_2227: ldc.i4.m1      
+  IL_2228: stfld          <Start>d__55::<>1__state
+  IL_222d: ldloc.1        
+  IL_222e: ldfld          ClimbingOverhaulRuntime::initialized
+  IL_2233: brtrue.s       8759
+  IL_2235: ldc.i4.0       
+  IL_2236: ret            
+  IL_2237: nop            
+  IL_2238: call           ClimbingOverhaulRuntime::EnsurePatchesInstalled
+  IL_223d: ldloc.1        
+  IL_223e: ldloc.1        
+  IL_223f: call           UnityEngine.Behaviour::get_enabled
+  IL_2244: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_2249: leave.s        8845
+  IL_224b: stloc.2        
+  IL_224c: ldloc.1        
+  IL_224d: ldc.i4.0       
+  IL_224e: stfld          ClimbingOverhaulRuntime::runtimeReady
+  IL_2253: ldc.i4.0       
+  IL_2254: stsfld         ClimbingOverhaulRuntime::patchesInstalled
+  IL_2259: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_225e: brfalse.s      8815
+  IL_2260: ldsfld         ClimbingOverhaulRuntime::harmony
+  IL_2265: ldstr          "dfu.climbing-overhaul"
+  IL_226a: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_226f: ldstr          "{0} deferred Harmony installation failed: {1}"
+  IL_2274: ldc.i4.2       
+  IL_2275: newarr         typeref:System.Object
+  IL_227a: dup            
+  IL_227b: ldc.i4.0       
+  IL_227c: ldstr          "[ClimbingOverhaul]"
+  IL_2281: stelem.ref     
+  IL_2282: dup            
+  IL_2283: ldc.i4.1       
+  IL_2284: ldloc.2        
+  IL_2285: stelem.ref     
+  IL_2286: call           UnityEngine.Debug::LogErrorFormat
+  IL_228b: leave.s        8845
+  IL_228d: ldc.i4.0       
+  IL_228e: ret            
+
+---- <Start>d__55::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=40a0
+  maxstack=8 locals_sig=None size=7
+  IL_22a1: ldarg.0        
+  IL_22a2: ldfld          <Start>d__55::<>2__current
+  IL_22a7: ret            
+
+---- <Start>d__55::System.Collections.IEnumerator.Reset rva=40a8
+  maxstack=8 locals_sig=None size=6
+  IL_22a9: newobj         System.NotSupportedException::.ctor
+  IL_22ae: throw          
+
+---- <Start>d__55::System.Collections.IEnumerator.get_Current rva=40af
+  maxstack=8 locals_sig=None size=7
+  IL_22b0: ldarg.0        
+  IL_22b1: ldfld          <Start>d__55::<>2__current
+  IL_22b6: ret            
+==== TYPE .__StaticArrayInitTypeSize=24 (fields: [])
+==== TYPE .__StaticArrayInitTypeSize=44 (fields: [])

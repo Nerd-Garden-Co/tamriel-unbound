@@ -1,0 +1,19 @@
+{
+  "format": "tuo-rw-palette",
+  "pack": "red-brick-replacer",
+  "version": "1.0.1",
+  "law": "src/world/dungeon/redBrickReplacer.js redBrickSwap (placed_by rw: the record's own verdict stands in place of the model's action test)",
+  "record": {
+    "placed_by": "rw",
+    "kit": "<id>",
+    "model": "<the hand-placed model's `${bi}:${position}` key>",
+    "settings": "{ \"look\": \"stars|lava|grey-bricks|bricked-up|classic\" }"
+  },
+  "note": "Every picture is Daggerfall's own (ARENA2 TEXTURE.094/351/354/355/356); the pack ships no art. A placed marker swaps the model's red brick (94/0) for the look the record names, whatever its action; the lava look animates at two frames a second.",
+  "kits": [
+    { "id": "red-brick-replacer.teleporter-stars", "kind": "texture-set", "title": "Teleporter wall - stars (TEXTURE.355 record 0)", "law": "redBrickSwap teleporter Stars", "assets": ["arena2:TEXTURE.355#0"], "attach": ["wall"], "settings": { "look": "stars" } },
+    { "id": "red-brick-replacer.teleporter-lava", "kind": "texture-set", "title": "Teleporter wall - lava (TEXTURE.356 record 0, 2 fps)", "law": "redBrickSwap teleporter Lava", "assets": ["arena2:TEXTURE.356#0"], "attach": ["wall"], "settings": { "look": "lava", "fps": 2 } },
+    { "id": "red-brick-replacer.wall-grey-bricks", "kind": "texture-set", "title": "Plain red brick wall - grey bricks (TEXTURE.351 record 1)", "law": "redBrickSwap wall Grey Bricks", "assets": ["arena2:TEXTURE.351#1"], "attach": ["wall"], "settings": { "look": "grey-bricks" } },
+    { "id": "red-brick-replacer.wall-bricked-up", "kind": "texture-set", "title": "Plain red brick wall - bricked up exit (TEXTURE.354 record 0)", "law": "redBrickSwap wall Bricked Up Exit", "assets": ["arena2:TEXTURE.354#0"], "attach": ["wall"], "settings": { "look": "bricked-up" } }
+  ]
+}

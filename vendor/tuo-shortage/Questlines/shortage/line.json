@@ -1,0 +1,31 @@
+{
+  "format": "tuo-storyline",
+  "version": 1,
+  "id": "shortage",
+  "group": "ketch",
+  "tier": 1,
+  "title": "A Short Larder",
+  "lead": "A place is short of supplies and will pay the captain who brings them.",
+  "giver": "A factor with work, in a tavern",
+  "opens": { "level": 1 },
+  "steps": [
+    { "quest": "SHORT01", "title": "Bring the Supplies" }
+  ],
+  "sheets": {
+    "SHORT01": {
+      "quest": "SHORT01", "tier": 1,
+      "objectives": [
+        { "id": "hear", "text": "Hear the factor out at _tavern_ in __tavern_", "open": { "task": "_asked_" }, "done": { "task": "_told_" }, "mark": "_tavern_" },
+        { "id": "bring", "text": "Sell the supplies the place is short of to its buyer", "open": { "task": "_told_" }, "done": { "task": "_sold_" } }
+      ],
+      "success": "sold",
+      "outcomes": [
+        { "id": "sold", "text": "The stores are filled, and the factor's purse was waiting.", "on": { "task": "_sold_" }, "pay": "standard" },
+        { "id": "late", "text": "The place found its supplies elsewhere.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    }
+  },
+  "offers": [ { "kind": "giver", "at": "tavern" } ],
+  "rewards": {},
+  "service": null
+}

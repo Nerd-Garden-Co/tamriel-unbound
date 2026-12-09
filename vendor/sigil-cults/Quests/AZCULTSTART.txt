@@ -1,0 +1,115 @@
+Quest: AZCULTSTART
+DisplayName: SIGIL Main Activator Hub 
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+
+QBN:
+ 
+---- Quest startup
+	cast Teleport-Effect effect do _magiccheck_
+
+----------**Failsafe in case of Recall spell effect**---
+_magiccheck_ task:
+    start quest AZCULTRECALLCHECK
+    end quest
+
+----------**Detects if player exited city**---
+_exitsCity_ task:
+    when pc exits city
+	start quest AZCULTEXITCITYMAINHUBEXITCITY
+    end quest
+
+---------**Detect if player exited hamlet**----
+_exitsHamlet_ task:
+	when pc exits hamlet
+	start quest AZCULTEXITCITYMAINHUBEXITHAMLET
+	end quest
+
+---------**Detect if player exited village**----
+_exitsvillage_ task:
+	when pc exits village
+	start quest AZCULTEXITCITYMAINHUBEXITCITY
+	end quest
+
+---------**Detect if player exited wealthyhome**----
+_exitswealthyhome_ task:
+	when pc exits wealthyhome
+	start quest AZCULTEXITCITYMAINHUBEXITHAMLET
+	end quest
+
+---------**Detect if player exited farmhome**----
+_exitsfarmhome_ task:
+	when pc exits farmhome
+	start quest AZCULTACTIVATOREXITFARMHOMESMAIN
+	end quest
+
+---------**Detect if player exited templehome**----
+_exitstemplehome_ task:
+	when pc exits templehome
+	start quest AZCULTACTIVATOREXITFARMHOMESMAIN
+	end quest
+	
+---------**Detect if player exited poorhome**----
+_exitspoorhome_ task:
+	when pc exits poorhome
+	start quest AZCULTACTIVATOREXITPOORHOMESMAIN
+	end quest
+
+---------**Detect if player exited tavernhome**----
+_exitstavernhome_ task:
+	when pc exits tavernhome
+	start quest AZCULTACTIVATOREXITPOORHOMESMAIN
+	end quest
+
+---------**Detect if player exited cult**----
+_exitscult_ task:
+	when pc exits cult
+	start quest AZCULTACTIVATOREXITPOORHOMESMAIN
+	end quest
+
+---------**Detect if player exited coven**----
+_exitcoven_ task:
+	when pc exits coven
+	start quest AZCULTACTIVATOREXITFARMHOMESMAIN
+	end quest
+
+---------**Detect if player exited graveyard**----
+_exitsGraveyard_ task:
+    when pc exits graveyard
+    start quest AZCULTMAINHUBEXITGRAVEYARD
+    end quest
+
+----------**Detects if player exited ruins**---
+_exitsRuins_ task:
+    when pc exits ruin
+	start quest AZCULTEXITDEXTERIORSMAINHUBEXITRUINS
+    end quest
+
+----------**Detects if player exited labyrinths**---
+_exitsLabyr_ task:
+    when pc exits labyrinth
+	start quest AZCULTEXITDEXTERIORSMAINHUBEXITLAB
+    end quest
+   
+----------**Detects if player exited keeps**---
+_exitsKeep_ task:
+    when pc exits keep
+	start quest AZCULTEXITDEXTERIORSMAINHUBEXITLAB
+    end quest
+

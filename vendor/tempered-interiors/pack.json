@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "tempered-interiors",
+  "title": "Tempered Interiors",
+  "version": "0.81",
+  "author": "DunnyOfPenwick",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Building interiors match their quality (DunnyOfPenwick's Tempered Interiors, read off its script): poor houses and taverns get stains, scraps, rats and bare lamps, fine ones a better bed, door, wardrobe and lights. Takes effect on the next building entered."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The quality dressing of building interiors (MB-L1): the furniture, carpet, tapestry, door and lamp swaps by quality, the stains, food scraps, droppings and rats of a poor home, the lamps' hangers and the cellar's gloom - the script's law restated off its IL, its nineteen textures carried as the bundle holds them.",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/tempered-interiors/README.md",
+    "contact": "DunnyOfPenwick (dfworkshop.net)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/392"
+  },
+  "registry": {
+    "takes": "the manifest verbatim, the compiled script byte for byte and its IL dump (il/, the port's law - the bundle carries no C# source), the nineteen textures as PNG",
+    "upstream": "DunnyOfPenwick",
+    "readFrom": "shipped `.zip` `Tempered-Interiors-392-0-81-1667669910`, its one file `Mods/tempered-interiors.dfmod`; the rules off the DLL's IL (tools/ilDump.py)",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-L1",
+    "sourceRecord": "-"
+  }
+}

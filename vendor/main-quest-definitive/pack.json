@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "main-quest-definitive",
+  "title": "Main Quest Definitive Edition",
+  "version": "1.25",
+  "author": "Jehuty (Jay_H)",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "Main Quest Definitive Edition: the 23 main-quest scripts and _BRISIEN replaced by Jehuty's fixed and expanded edition, merged with The Tale Continues' three edited chapters (S0000001, S0000004, S0000020). Off = DFU's own main quest."
+  },
+  "online": "player",
+  "credits": {
+    "what": "23 main-quest scripts (S0000001-S0000999) and _BRISIEN, verbatim out of the loose Quests/ folder; S0000001, S0000004 and S0000020 as The Tale Continues 1.21 (the same author) edits them",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Jehuty (Nexus Jayh2971)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/915"
+  },
+  "registry": {
+    "takes": "the 24 loose main-quest scripts, verbatim; three of them The Tale Continues' edition (MB-Q4 merge, README.md)",
+    "upstream": "Jehuty (Jay_H)",
+    "readFrom": "shipped `Main Quest Definitive Edition-915-1-25-1742246509.zip` (loose `Quests/`), the three edited files from `The Tale Continues-913-1-21-1736266621.zip` (loose `Quests/`)",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-Q4",
+    "sourceRecord": "-"
+  }
+}

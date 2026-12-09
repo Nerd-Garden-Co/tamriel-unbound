@@ -1,0 +1,352 @@
+Quest: URBANASSAENCOUNTER
+DisplayName: Basic Urban Encounters - Friendly Assassins
+
+QRC:
+
+Message:  1017
+<ce> A dark clad group of travelers are making
+<ce> the populace of %cn somewhat uneasy!
+<--->
+<ce> The law abiding citizens of %cn are unsettled
+<ce> by the presence of some very unsavoury characters!
+<--->
+<ce> A suspicious gang of adventurers of grim aspect indeed
+<ce> are traveling through %cn, putting the 
+<ce> peace loving citizens very much on edge!
+
+Message:  1018
+%qdt
+Met a group of killers for hire in %cn,
+they sold me a very fine _weapon_ for only 100 gold.
+
+Message:  1019
+<ce> Well met, stranger! Say, want someone bumped off at a
+<ce> knock down price? No!
+<ce> Oh well, won't cause ya any trouble friend.
+<ce> ---
+<ce> Hey, We're running a little short on funds. I don't suppose
+<ce> you'd like to buy a very fine _weapon_ from me
+<ce> at a knock down price?
+<--->
+<ce> Hey, I'm sure I know ya ... aren't you %pcn?
+<ce> That's it, I never forget a name or a face.
+<ce> You 'ave quite the reputation as a freebooter, so you'll
+<ce> get no bother from us.
+<ce> ---
+<ce> We're a bit strapped for cash at the moment, I don't suppose
+<ce> I can sell you a truly excellent _weapon_ at
+<ce> a bargain of bargains price? I wouldn't ask if we didn't
+<ce> need the funds, but we're desperate and have plenty of weapons.
+
+Message:  1020
+<ce> Killin' is easy for us, fool.
+<ce> Give us 200 gold an' ya get to live a while longer!
+<--->
+<ce> It's dangerous game you're playing, %ra.
+<ce> Hand over 200 gold an' ya won't get cut up!
+<--->
+<ce> Only a fool or an 'ero would take us on alone.
+<ce> Which ever ya are, give us 200 gold an' you're free t' go!
+
+Message:  1021
+<ce> That's great, you're really helping us out!
+<ce> Let's say 100 gold coins for this magnificent
+<ce> _weapon_?
+<--->
+<ce> Ah, music to my ears.
+<ce> How about 100 gold coins for this marvellous
+<ce> _weapon_?
+<--->
+<ce> You're a life saver, %pcn.
+<ce> How about 100 gold coins for this beautiful
+<ce> _weapon_?
+
+Message:  1022
+<ce> What! You can't even spare 100 gold!
+<ce> Well ain't that a pickle!
+<ce> The way our luck is going we won't even make it
+<ce> to the next town.
+<ce> Oh well, we'll be moving on soon.
+<ce> May your travels be luckier than ours.
+
+Message:  1023
+<ce> You are a life saver, %pcf.
+<ce> Thank you for the 100 gold, and here's the
+<ce> _weapon_.
+<ce> ---
+<ce> Oh well. Best be off soon.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Pleasure doing business with you, %pcf.
+<ce> I'll take my 100 gold and you take your
+<ce> _weapon_.
+<ce> ---
+<ce> Gotta be going soon. Maybe we'll meet again.
+<ce> May your adventures prove profitable, %pcf.
+
+Message:  1024
+<ce> You're as stupid as you look, %ra!
+<ce> If ya won't hand over the gold, we'll just take it
+<ce> from your cold dead corpse!
+
+Message:  1025
+<ce> Glad you turned out to be someone who can be
+<ce> reasoned with, %pcf. It's good to know that there
+<ce> are still some civil people here in %reg.
+<ce> ---
+<ce> Now you've 'anded over the 200 gold we'll leave
+<ce> ya to continue your business. Happy dealings, friend.
+
+Message:  1026
+<ce> Hey, what ya trying to pull?
+<ce> Ya don't even 'ave 200 gold!
+<ce> You've annoyed me now, so we'll just take
+<ce> everything you own from your corpse!
+
+Message:  1027
+<ce> Hey, what are ya trying to pull?
+<ce> You don't even 'ave 100 gold!
+<ce> Oh, I can't be mad at someone who is as
+<ce> poor as I am.
+<ce> The way our luck is going we won't even make it
+<ce> t' the next town.
+<ce> Oh well, we'll be off soon.
+<ce> May your travels be luckier than ours.
+
+QBN:
+
+Foe _5assassin_ is 5 Assassin
+Foe _3assassin_ is 3 Assassin
+Foe _4assassin_ is 4 Assassin
+Foe _5nightblade_ is 5 Nightblade
+Foe _3nightblade_ is 3 Nightblade
+Foe _4nightblade_ is 4 Nightblade
+
+Item _weapon_ weapon
+
+Clock _leave1_ 00:03
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+	say 1017
+    restrain foe _5assassin_
+    restrain foe _3assassin_
+    restrain foe _4assassin_
+    restrain foe _5nightblade_
+    restrain foe _3nightblade_
+    restrain foe _4nightblade_
+    start timer _timeout_
+	pick one of _5assassins_ _3assassins_ _4assassins_ _5nightblades_ _3nightblades_ _4nightblades_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_5assassins_ task:
+	create foe _5assassin_ every 0 minutes 1 times with 100% success
+
+_3assassins_ task:
+	create foe _3assassin_ every 0 minutes 1 times with 100% success
+
+_4assassins_ task:
+	create foe _4assassin_ every 0 minutes 1 times with 100% success
+
+_5nightblades_ task:
+	create foe _5nightblade_ every 0 minutes 1 times with 100% success
+
+_3nightblades_ task:
+	create foe _3nightblade_ every 0 minutes 1 times with 100% success
+
+_4nightblades_ task:
+	create foe _4nightblade_ every 0 minutes 1 times with 100% success
+
+_click5assassin_ task:
+    clicked foe _5assassin_
+
+_click5nightblade_ task:
+    clicked foe _5nightblade_
+
+_click3assassin_ task:
+    clicked foe _3assassin_
+
+_click3nightblade_ task:
+    clicked foe _3nightblade_
+
+_click4assassin_ task:
+    clicked foe _4assassin_
+
+_click4nightblade_ task:
+    clicked foe _4nightblade_
+
+_talk2assassin_ task:
+    when _click5assassin_ and not _injure5assassin_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk2nightblade_ task:
+    when _click5nightblade_ and not _injure5nightblade_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3assassin_ task:
+    when _click3assassin_ and not _injure3assassin_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3nightblade_ task:
+    when _click3nightblade_ and not _injure3nightblade_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4assassin_ task:
+    when _click4assassin_ and not _injure4assassin_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4nightblade_ task:
+    when _click4nightblade_ and not _injure4nightblade_
+    prompt 1019 yes _help_ no _donthelp_
+
+_injure5assassin_ task:
+    injured _5assassin_
+
+_robbery5assassin_ task:
+    when _injure5assassin_ and not _click5assassin_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure5nightblade_ task:
+    injured _5nightblade_
+
+_robbery5nightblade_ task:
+    when _injure5nightblade_ and not _click5nightblade_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure3assassin_ task:
+    injured _3assassin_
+
+_robbery3assassin_ task:
+    when _injure3assassin_ and not _click3assassin_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure3nightblade_ task:
+    injured _3nightblade_
+
+_robbery3nightblade_ task:
+    when _injure3nightblade_ and not _click3nightblade_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure4assassin_ task:
+    injured _4assassin_
+
+_robbery4assassin_ task:
+    when _injure4assassin_ and not _click4assassin_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure4nightblade_ task:
+    injured _4nightblade_
+
+_robbery4nightblade_ task:
+    when _injure4nightblade_ and not _click4nightblade_
+    prompt 1020 yes _rob_ no _attack_
+
+_help_ task:
+    prompt 1021 yes _pay_ no _donthelp_
+
+_donthelp_ task:
+	say 1022
+	start timer _leave1_
+
+_pay_ task:
+	pay 100 money do _saledone_ otherwise do _pcpoor1_
+
+_rob_ task:
+	pay 200 money do _leave2_ otherwise do _pcpoor2_
+
+_saledone_ task:
+    say 1023
+    get item _weapon_
+    make _weapon_ permanent
+    log 1018 step 0
+    start timer _leave1_
+
+_pcpoor1_ task:
+    say 1027
+	start timer _leave1_
+
+_leave1_ task:
+	remove foe _5assassin_
+	remove foe _5nightblade_
+	remove foe _3assassin_
+	remove foe _4assassin_
+	remove foe _3nightblade_
+	remove foe _4nightblade_
+    end quest
+
+_attack_ task:
+	say 1024
+
+_leave2_ task:
+    say 1025
+	remove foe _5assassin_
+	remove foe _5nightblade_
+	remove foe _3assassin_
+	remove foe _4assassin_
+	remove foe _3nightblade_
+	remove foe _4nightblade_
+    end quest
+
+_pcpoor2_ task:
+	say 1026
+
+_failsafe_ task:
+    when _timeout_
+    end quest

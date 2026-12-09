@@ -1,0 +1,50 @@
+Quest: AZCULTNEW_GENERIC1
+DisplayName: SIGIL New Generic Event 1 - Minotaur and Goblin
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:20
+
+Foe _ambush1_ is 1 Goblin
+Foe _ambush2_ is 1 Minotaur
+
+---- Quest startup
+
+    setvar _chancecheck_
+
+_cooldown_ task:
+    end quest
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _ambush1_ infighting true
+    change foe _ambush2_ infighting true
+    change foe _ambush1_ team 0
+    change foe _ambush2_ team 0
+    clear _teamfight_
+
+_chancecheck_ task:
+    create foe _ambush1_ every 0 minutes 1 times with 100% success
+    create foe _ambush2_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_injury1_ task:
+    injured _ambush2_
+    cast Shock spell on _ambush2_

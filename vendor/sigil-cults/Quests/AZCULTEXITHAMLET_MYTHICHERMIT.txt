@@ -1,0 +1,125 @@
+Quest: AZCULTEXITHAMLET_MYTHICHERMIT
+    DisplayName: SIGIL Hermit with Animal Host - Mythic (Near Hamlet)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You notice a hermit who is covered in dirt and accompanied 
+<ce> by a small host of different animals. Hermit in question 
+<ce> does not seem to respond to your presence in any visible way.
+<ce> Animals also are indifferent towards anybody other then
+<ce> hermit. 
+
+Message:  1021
+<ce> You have been able to find two magical potions in hermits backpack.
+<ce> _item1_ bottle is covered in green moss.
+    <---> 
+<ce> You have been able to find two magical potions in hermits backpack.
+<ce> _item1_ bottle is covered in a thick layer of dirt. 
+
+QBN:
+Foe _herm_ is 1 Druid
+Foe _an1_ is 1 Grizzley_bear
+Foe _an2_ is 1 Sabretooth_tiger
+Foe _an3_ is 1 Harpy
+Item _item1_ potion
+Item _item2_ potion
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:01
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    create foe _herm_ every 0 minutes 1 times with 100% success
+    restrain foe _herm_
+    create foe _an1_ every 0 minutes 1 times with 100% success
+    restrain foe _an1_
+    create foe _an2_ every 0 minutes 1 times with 100% success
+    restrain foe _an2_
+    create foe _an3_ every 0 minutes 1 times with 100% success
+    restrain foe _an3_
+
+_talking_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest
+
+_injury1_ task:
+    injured _herm_
+    change foe _herm_ infighting true
+    change foe _herm_ team 0
+    change foe _an1_ infighting true
+    change foe _an1_ team 0
+    change foe _an2_ infighting true
+    change foe _an2_ team 0
+    change foe _an3_ infighting true
+    change foe _an3_ team 0
+    cast Orc_Strength spell on _herm_
+    cast Feet_of_Notorgo spell on _herm_
+    cast Heal spell on _herm_
+    cast Shield spell on _herm_
+
+_injury21_ task:
+    injured _an1_
+    change foe _herm_ infighting true
+    change foe _herm_ team 0
+    change foe _an1_ infighting true
+    change foe _an1_ team 0
+    change foe _an2_ infighting true
+    change foe _an2_ team 0
+    change foe _an3_ infighting true
+    change foe _an3_ team 0
+    cast Orc_Strength spell on _an1_
+
+_injury22_ task:
+    injured _an2_
+    change foe _herm_ infighting true
+    change foe _herm_ team 0
+    change foe _an1_ infighting true
+    change foe _an1_ team 0
+    change foe _an2_ infighting true
+    change foe _an2_ team 0
+    change foe _an3_ infighting true
+    change foe _an3_ team 0
+    cast Feet_of_Notorgo spell on _an2_
+
+_injury3_ task:
+    injured _an3_
+    change foe _herm_ infighting true
+    change foe _herm_ team 0
+    change foe _an1_ infighting true
+    change foe _an1_ team 0
+    change foe _an2_ infighting true
+    change foe _an2_ team 0
+    change foe _an3_ infighting true
+    change foe _an3_ team 0
+    cast Shield spell on _an3_
+
+_kill1_ task:
+    killed _herm_
+    say 1021
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    cast Orc_Strength spell on _an1_
+    cast Orc_Strength spell on _an2_
+    cast Orc_Strength spell on _an3_
+

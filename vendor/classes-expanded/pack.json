@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "classes-expanded",
+  "title": "Classes Expanded",
+  "version": "1.8",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "character",
+  "switch": { "default": false, "description": "Sixteen more classes on the character creation list - Shadowblade, Druid, Wizard, Witch, Cultist, Pilgrim, Agent, Swashbuckler, Scout, Witchhunter, Crusader, Cleric, Bountyhunter, Necromancer, Pugilist, Courtesan - each with its description, background questions and history (Nexus 462). Buffed past the default classes: off unless chosen." },
+  "online": "player",
+  "credits": {
+    "what": "The seventeen CLASS18-34.CFG career files, the sixteen BIOG18-33T0.TXT question files and the bundle's two string-table csvs (the descriptions 2118-2133, the histories 4135-4149, the sixteen class names) verbatim out of the shipped zip",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/462"
+  },
+  "registry": {
+    "takes": "the 17 career files (`GameFiles/arena2/CLASS18-34.CFG` - CLASS34 is the author's filler for DFU's custom-class slot and is not listed) and 16 question files (`BIOGs/BIOG18-33T0.TXT`) byte for byte, the bundle's manifest, its two csvs (`Text/ClassesExpanded_RSC.csv` 31 Internal_RSC records, `Text/ClassesExpanded_Strings.csv` 16 Internal_Strings rows) verbatim and the IL of its 7 KB string extender (`il/`)",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Classes Expanded-462-1-8-1775412639` (Nexus 462); the CFGs and BIOGs copied, `Mods/classes expanded.dfmod` read with the tree's UnityFS reader; the DLL dumped with `tools/ilDump.py`, never run",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-C (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

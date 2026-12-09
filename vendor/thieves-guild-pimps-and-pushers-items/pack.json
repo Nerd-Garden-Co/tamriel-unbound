@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "thieves-guild-pimps-and-pushers-items",
+  "title": "Thieves Guild Pimps And Pushers (items)",
+  "version": "2.0",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "loot",
+  "switch": {
+    "default": true,
+    "description": "The eight drugs (Indulcet, Sursum, Quaesto Vil, Aegrotat, Skooma, Moon Sugar, Tobacco, Incense of Mara): each fortifies an attribute for an hour, may addict (a drain disease the willpower sets the length of), turns up in shops, homes, crypts and on corpses, and - the six illegal ones - draws a witness, a smuggling charge at the counter and the court (Nexus 716). The quests are the thieves-guild-pimps-and-pushers pack's."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The eight item rows (ItemTemplates.json), the eight drug pictures 1560-1567 and the DrugSpellIcons sheet with its json (out of the bundle at their own size), the ScreenFx noise texture, the manifest and the DLL's IL dump; the law is restated in src/systems/drugs/ and crates/tuo-entity/src/items/drugs/",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/716"
+  },
+  "registry": {
+    "takes": "the templates, the eight UseItem laws (tolerance, addiction, the HUD lines, the screen-effect envelopes), the Update's fortify and addiction bundles, the witness, trade and court laws and the three loot hooks, read off the IL; the ScreenFx shader has no text in the bundle (only its noise picture) and is a renderer's todo",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Thieves Guild Pimps And Pushers-716-2-0-1774467278.zip` (Nexus 716), the bundle `thieves guild pimps and pushers.dfmod` read with the tree's UnityFS reader",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-I2 (the quests MB-Q3)",
+    "sourceRecord": "-"
+  }
+}

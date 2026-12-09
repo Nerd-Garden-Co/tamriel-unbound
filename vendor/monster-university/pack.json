@@ -1,0 +1,36 @@
+{
+    "format": "tuo-pack",
+    "name": "monster-university",
+    "title": "Monster University",
+    "version": "1.0.0",
+    "author": "DunnyOfPenwick",
+    "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "kind": "data",
+    "group": "character",
+    "switch": {
+        "default": false,
+        "requires": ["first-person-lighting"],
+        "description": "DunnyOfPenwick's enemy overhaul, read off its DLL: advanced vision logic (an enemy sees by how bright, how far, how fast and how well-blended its target is, not merely whether it is inside a cone), per-enemy senses (its own sight acuity, two fields of view, hearing and sight radius), armour that makes its wearer audible, career-specific stats and skills for the eighteen human classes, a weapon and armour chooser that equips the best a career may wear, and magic combat logic for casters. The bundle declares first-person-lighting a required peer: the lighting MU asks it for is what the vision law measures with, and without it every reading falls back to flat grey."
+    },
+    "online": "player",
+    "features": [
+        { "name": "Senses", "default": true, "section": "Features", "description": "Per-enemy sight acuity, fields of view, hearing and sight radius out of the mod's own table." },
+        { "name": "Vision", "default": true, "section": "Features", "description": "The advanced vision logic: brightness, distance, motion across the eye and contrast against the background." },
+        { "name": "Hearing", "default": true, "section": "Features", "description": "Armour and gait make noise; Stealth quietens it; static geometry deafens." },
+        { "name": "Stats", "default": true, "section": "Features", "description": "Career-specific base stats for the eighteen human classes, scaled by level and bell-curved." },
+        { "name": "Skills", "default": true, "section": "Features", "description": "Primary/major/minor/misc skill tiers for class enemies; a level-scaled sweep for monsters." },
+        { "name": "Equipment", "default": true, "section": "Features", "description": "Enemies equip the best weapon and armour their career allows, and are given one of their best melee skill if they carry none." },
+        { "name": "Spells", "default": true, "section": "Features", "description": "Magic combat logic: the spellbook rebuilt from the careers' schools, the five bundles the mod builds, a lich's one more spell." },
+        { "name": "Motor", "default": true, "section": "Features", "description": "The caster's motor: scored area casts, surrender and escape, wards before a fight, its own light, heals for friends and itself, levitate over a drop; and the Sorcerer and Bard repainted so they can cast." },
+        { "name": "Concealment", "default": true, "section": "Features", "description": "The concealed look: an invisible foe vanishes, a shade is dark glass, a blending one glows faintly (the ghost shader and aura light are a renderer gap)." }
+    ],
+    "credits": {
+        "what": "Monster University (MB-L4): enemy senses, stats, skills, equipment and magic combat logic, the law restated off the mod's compiled DLL (il/Monster-University.il.txt). The mod ships no art, no sound and no settings file - only the manifest and the DLL - so nothing of its own is drawn or played and the per-feature switches above are the port's own, named after the DLL's feature classes.",
+        "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/monster-university/README.md"
+    },
+    "registry": {
+        "upstream": "Nexus mod 728, archive 41-Monster-University-728-1-0-0-1716829478",
+        "read_from": "the compiled DLL's IL (the nine C# sources its manifest names do not ship)",
+        "port": "src/characters/ai/mu/, crates/tuo-characters/src/ai/mu/"
+    }
+}

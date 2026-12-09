@@ -1,0 +1,219 @@
+-- Quest: Red Lantern Guild Quest REDLA010
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA010
+DisplayName: Rescue a Fellow Member
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                %pcf, one of our more delectable members
+<ce>                 seems to have got themselves kidnapped.
+<ce>                  _member_ was snatched from right under
+<ce>                  our noses and we need someone to to
+<ce>                    rescue %g2. Sounds like it might
+<ce>                  be right up your alley so to speak.
+<ce>                          Are you interested?
+                                     <--->
+<ce>                    One of our members seems to have
+<ce>                  got careless and has been kidnapped.
+<ce>                        _member_ is %g3 name.
+<ce>                  We need someone to play the hero and
+<ce>                       rescue %g2. Interested?
+
+RefuseQuest:  [1001]
+<ce>                What? No sympathy for an innocent victim?
+<ce>                    What kind of an attitude is that?
+<ce>              Hope it's not you that needs rescuing next time!
+
+AcceptQuest:  [1002]
+<ce>                      You will? Excellent news!
+<ce>                I assume you've heard of House Sanguine?
+<ce>                They are a particularly pernicious cult
+<ce>                of orgiasts that use and abuse any that
+<ce>             fall into their Sanguine worshiping clutches.
+<ce>               _member_ has been taken by one such cult
+<ce>              that currently base themselves in ___coven_.
+<ce>                        Go there and find %g2.
+<ce> 
+<ce>             If you haven't returned in =2coven_ days, we
+<ce>                 will assume that you have failed, and
+<ce>                  someone will be sent in your place.
+<ce>              If we can find anyone else willing to try it.
+<ce>                   The best of luck for your journey.
+<ce>                       I have faith in you %pcn.
+
+QuestFail:  [1003]
+<ce>                    You have failed to rescue _member_
+<ce>                       from House Sanguine in time.
+<ce>                    _member_ is no longer with us and
+<ce>                    the cult responsible has moved on.
+
+QuestComplete:  [1004]
+<ce>                Good to see you, _member_. I'm glad that
+<ce>                 you are safe and well, thanks to your
+<ce>                             rescuer, %pcn.
+<ce> 
+<ce>                            Well done, %pcf.
+<ce>                You have done a fine and honorable thing
+<ce>                this day, my friend, and the Red Lantern
+<ce>                          will not forget it.
+
+RumorsDuringQuest:  [1005]
+Poor _member_. Kidnapped by House Sanguine. I'd say there's little hope for %g2.
+<--->
+House Sanguine are moving into %reg and no one seems able to stop them.
+<--->
+House Sanguine is such an evil cult. They do unspeakable things to their unfortunate victims.
+<--->
+The very name House Sanguine makes me shudder. A cult of sorcerers and spellswords dedicated to that vile Prince of debauchery himself.
+
+RumorsPostfailure:  [1006]
+_member_ perished to House Sanguine in ___coven_. Thanks to the fool the Red Lantern sent to rescue %g2.
+<--->
+The presence and influence of House Sanguine is only getting stronger. Who knows who they'll kidnap and corrupt next.
+
+RumorsPostsuccess:  [1007]
+The Red Lantern are celebrating the heroism of the great %ra who rescued a fellow member, _member_, from House Sanguine.
+<--->
+_member_ has begun writing poetry about the brave %ra who rescued %g2 from House Sanguine.
+
+QuestorPostsuccess:  [1008]
+Greetings, %pct. You'll be happy to know that _member_ is doing well and the activities of House Sanguine has diminished in these parts.
+
+QuestorPostfailure:  [1009]
+What a fiasco that House Sanguine affair was. I imagine you want it behind you, but some will never forget.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _qgiver_ of __qgiver_
+ in ___qgiver_ has given me a quest
+ to rescue a fellow member called _member_
+ from ___coven_, where %g1 has been captured
+ and imprisoned by a cell of House Sanguine cultists.
+ I have =2coven_ days to return her before someone
+ else is sent to try where I have failed.
+
+Message:  1011
+<ce>                     You dare to intrude on the cult
+<ce>                          of House Sanguine?
+<ce>                    Then you must pay with your life!
+
+Message:  1012
+<ce>                     You dare disrupt the revelries of 
+<ce>                        the disciples of Sangiune?
+<ce>                            Then you must die!
+
+Message:  1013
+<ce>               You dare attack a high priestess of Sanguine?
+<ce>                            You have gall %ra!
+<ce>                              It amuses me.
+<ce>                    Even though you kill our disciples
+<ce>                        and many of our cultists,
+<ce>                           you deserve honor.
+<ce>                  You may take this morsel named _member_,
+<ce>                           that, we grant you.
+<ce>
+<ce>            (the high priestess disappears before your very eyes)
+
+Message:  1014
+<ce>                    You have just slain the last of 
+<ce>                         Sanguine's disciples.
+
+Message:  1015
+<ce>                 You're %pcf! From the Red Lantern!
+<ce>                             Thank %god!
+<ce>                            I'm _member_,
+<ce>                     let's get out of here now!
+<ce>                 These crazy cultists are... crazy!
+
+Message:  1016
+<ce>                         _member_ leaves you,
+<ce>                  intent on finding their own way home.
+
+Message:  1017
+%qdt:
+ _qgiver_ of __qgiver_
+ in ___qgiver_ has given me a reward
+ for rescuing fellow member _member_
+ from ___coven_, where %g1'd been captured
+ and imprisoned by a cell of House Sanguine cultists.
+ My reward was _reward_ gold.
+
+QBN:
+
+Item _reward_ gold
+
+Person _qgiver_ group Questor
+Person _member_ faction The_Prostitutes
+Person _priest_ faction Sanguine remote
+
+Place _coven_ remote dungeon7
+
+Clock _2coven_ 20.00:00 28.00:00
+
+Foe _foe1_ is 4 Sorcerer
+Foe _foe2_ is Spellsword
+Foe _foe3_ is Daedra_seducer
+
+--	Quest start-up:
+	start timer _2coven_ 
+	reveal _coven_ 
+	log 1010 step 0 
+	place npc _member_ at _coven_
+	place foe _foe1_ at _coven_ 
+	place foe _foe3_ at _coven_ 
+	pc at _coven_ set _inside_ 
+	change foe _foe1_ team 0
+	restrain foe _foe3_
+
+variable _2coven_
+
+variable _inside_
+
+_wheninside_ task:
+	when _inside_
+	create foe _foe2_ every 40 minutes 100 times with 15% success
+	change foe _foe2_ team 0
+
+_woundedfoe1_ task:
+	injured _foe1_ saying 1012
+
+_woundedfoe2_ task:
+	injured _foe2_ saying 1011
+
+_woundedpriestess_ task:
+	injured _foe3_ saying 1013
+	remove foe _foe3_ 
+	change repute with _priest_ by +5
+
+_killeddesciples_ task:
+	killed 4 _foe1_ 
+	say 1014
+
+_memberclicked_ task:
+	clicked npc _member_ 
+	hide npc _member_ 
+	say 1015 
+	add _member_ face 
+
+_qgclicked_ task:
+	clicked npc _qgiver_ 
+
+_success_ task:
+	when _qgclicked_ and _memberclicked_ 
+	give pc _reward_ 
+	remove log step 0
+	log 1017 step 1
+	end quest 
+
+_partialsuccess_ task:
+	when _memberclicked_ and _2coven_ 
+	say 1016
+	remove log step 0
+	end quest
+
+_failure_ task:
+	when _2coven_ and not _memberclicked_
+	say 1003 
+	remove log step 0
+	end quest

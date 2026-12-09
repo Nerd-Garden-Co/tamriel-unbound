@@ -1,0 +1,472 @@
+Quest: R0C11Y27
+DisplayName: The Mad Butcher
+
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> I am desperately trying to solidify my
+<ce> unsteady relations with _ally_,
+<ce> but I find that my position as a strong and
+<ce> capable ruler is being questioned because of
+<ce> my inability to rein in a madman. My people
+<ce> call this maniac the Butcher of ____qgiver_.
+<ce> Try as they may, my guards and constabulary
+<ce> are helpless against him. They have no clues
+<ce> to his identity whatsoever. I know you have
+<ce> some resources and rather untraditional contacts.
+<ce> Will you try and help me in this matter,
+<ce> for the good of all ____qgiver_ -- 
+<ce> and a substantial sum of gold?
+
+RefuseQuest:  [1001]
+<ce> Not an uncommon response. Then I have
+<ce> little choice, but to call on some of
+<ce> my less savoury contacts for help --
+<ce> an option I was hoping to avoid.
+
+AcceptQuest:  [1002]
+<ce> Thank %god for that anyway.
+<ce> I am planning on meeting with _ally_
+<ce> in =total_ days, and if this situation
+<ce> is not resolved by then, my position will be
+<ce> compromised. Not to mention the potential riot
+<ce> situation developing here in ___qgiver_ as the
+<ce> murders continue. The only other person I've
+<ce> unofficially hired on this is _contact_,
+<ce> a local scholar who has been analyzing some
+<ce> of the letters I've been sent. Go to
+<ce> _alchemiststore_ to talk to %g2 first,
+<ce> and check on %g3 progress. 
+<ce> And not a word of this to _ally_, if you happen
+<ce> to come across %g2 in ___qgiver_. I need %g2 to
+<ce> believe that the situation is not out of control.
+
+QuestFail:  [1003]
+<ce>                       The ____qgiver_ Butcher is still
+<ce>                at large. I have no time for chatting,
+<ce>                            nor should you.
+
+QuestComplete:  [1004]
+<ce> ___qgiver_ is at peace again, %pcf,
+<ce> thanks to you. Here is the _reward_
+<ce> gold I promised -- gladly will
+<ce> I give it for the end of that
+<ce> maniac. %god truly blessed us
+<ce> when you came to ____qgiver_.
+
+RumorsDuringQuest:  [1005]
+It isn't safe to walk the streets of ___qgiver_ anymore. Not with the Butcher of ____qgiver_.
+<--->
+I hear the Butcher of ____qgiver_ isn't a man at all, but a daedra come to punish us all.
+<--->
+The last victim of the ____qgiver_ Butcher was found scattered in pieces over ___qgiver_.
+<--->
+Some folks are wondering if the Butcher of ____qgiver_ might be a vampire or a werewolf.
+
+RumorsPostfailure:  [1006]
+The killings stopped without us needing a mob. Guess the Butcher moved on.
+<--->
+_qgiver_'s just lucky the Butcher of ____qgiver_ decided to move on. Panic was setting in.
+<--->
+_qgiver_ is still anxious. You'd think the Butcher's absence would relieve %g2.
+<--->
+The Butcher disappeared just as suddenly as he came to ___qgiver_.
+<--->
+Some say the Butcher's still here, waiting for the stars to be right again.
+
+RumorsPostsuccess:  [1007]
+It's strange that _qgiver_ won't tell anyone what the Butcher's name was.
+<--->
+The (ruler's title) tells us the name of slain criminals, but not in the case of the Butcher.
+
+QuestorPostsuccess:  [1008]
+Well, of course, I remember you. The whole Butcher business. How are you?
+<--->
+Hullo again, %pcf. Now that the Butcher is behind us, how can I help you?
+
+QuestorPostfailure:  [1009]
+The ____qgiver_ Butcher business is over, but there's still a lot of work to be done. I really haven't the time nor the interest in talking with you right now.
+
+QuestLogEntry:  [1010]
+<ce> %pcn? I'm _contact_. I was just on my way to
+<ce> _cousinhouse_ to meet someone who might be
+<ce> able to shed some light on this situation. A distant
+<ce> cousin of _qgiver_, a =cousin_ named
+<ce> _cousin_, has been receiving letters that %g1 says
+<ce> I ought to see and compare to the ones _qgiver_ received. 
+<ce> That is all I know. Since I'm so busy here, why don't you
+<ce> run over to _cousinhouse_ and see if _cousin_
+<ce> will stop being so mysterious.
+
+Message:  1011
+<ce> _qgiver_, the last
+ one was So Tasty, I eveN toke a bite. Yor
+ WHole family looks juicy too -- may be the
+<ce> Butcher will visit
+ you nexxt. Butcher to make the meat tHen a
+ litle Moor to setle the scoor.
+ 
+<ce> Gracishly yors,
+<ce> The Butchr of ____qgiver_
+
+Message:  1012
+ _qgiver_, catsh me if you CAN
+ Cant you find me may be Im DEAD
+ What do you no abut deth any how
+ 
+<ce> Yor freind,
+<ce> The Butchr of ____qgiver_
+
+Message:  1013
+ _contact_,
+ 
+ I received a letter recently which I at first
+ considered to be merely a sick joke and very
+ nearly threw out. When the Butcher killings
+ began, I reconsidered. With your expertise,
+ could you possibly look at this letter and see
+ if the handwriting is the same as in the letters
+ my cousin _qgiver_ has been
+ receiving?
+ 
+ _cousinchild_ and I will be here,
+ waiting for you. I would prefer not to go into
+ more detail in written form, as the subject is
+ rather embarrassing and not for discussion with
+ any but close friends.
+ 
+<ce> Yours truly,
+<ce> _cousin_
+<ce> _cousinhouse_
+
+Message:  1014
+_cousin_,
+ 
+ Thot you'd never be geting leters from
+ the DEAD dind you? The %rt iz
+ gogning to lern all I lernd abut deth from
+ the PIT. Hope yor readi too start lookin
+ ovr yor sholder, cuz Imm BACKAND I GOT A
+ kniF!
+  
+<ce> _butchername_
+
+Message:  1015
+<ce> %pcf, I trust? _cousin_. I believe
+<ce> _contact_ wanted you to find me, yes?
+<ce> I'll be honest with you -- I wanted to speak
+<ce> with an old friend of the family about this
+<ce> incident, not, with all due respect, a mercenary.
+<ce> In all probability, the name of the Butcher of
+<ce> ____qgiver_ is _butchername_, a poor
+<ce> sick cousin of the %rt's and mine
+<ce> who was sent to an asylum years ago. For the sake
+<ce> of the family, it is essential that this be kept
+<ce> as quiet as possible, and that allies like _ally_
+<ce> be steered away from learning the truth. 
+<ce> _butchername_ needs to be silenced before %g1
+<ce> decides to write to someone other than my cousin and me.
+<ce> I've already found and bribed the courier who brought
+<ce> me the letter, and I think I know where _butchername_
+<ce> is living. If you're really serious about catching that
+<ce> maniac, __butcherhouse_ is where you ought to go next.
+
+Message:  1016
+<ce> My big cousin _butchername_ came by, and %g1 said
+<ce> %g1 wanted to see my mother. I don't think she liked that,
+<ce> because she screamed a lot. _butchername_ 
+<ce> her away, and told me to come to %g3 house in a little
+<ce> bit after he was finished visiting with my mother, but I
+<ce> don't want to go 'cause everyone knows _butcherhouse_
+<ce> is haunted.
+
+Message:  1017
+_qgiver_,
+ Em turning in m kniF, for I no you
+ wont never ketsh me. But I will tel you
+ and you alon that the MAD slasher of ___qgiver_
+ the ____qgiver_ Butchr is _butchername_
+ 
+ Culdnt you guess, cusin? YOU PUT ME IN A
+ HOL TO ROT! A STEAMING PIT FILLD WITH
+ THE BLACK BODYS OV YOUR OWN KIN!!
+ How kn you lif with yorself knowin what you
+ did too yor cusins to be %rt ...
+ _butchername_ hopes too see you in
+ OBLIVION, _qgiver_ wher I will
+ put you in a dark hol n you can eat yor
+ chilren too surviv. Sumday yor freinds
+ will know, yes, I hop they will. And then
+ they will rip you n thro you down to me,
+ and you will screm and screm, but not lik
+ me, you will be DED!
+ 
+<ce> Gracishly yors,
+<ce> _butchername_
+<ce> The ____qgiver_ Butchr
+
+Message:  1018
+%oth! The Butcher of ____qgiver_ is 
+_qgiver_'s cousin? I heard that there were
+suspicious circumstances behind the %rt's ascendancy.
+This will be investigated fully, mark my words. You are a true 
+patriot to bring this to my attention, %pcf. 
+Here, please accept this _reward2_ as a gift for your service.
+
+Message:  1020
+%qdt:
+  I am on the trail of the Butcher of ____qgiver_.
+  _qgiver_ wants the Butcher caught in
+  =total_ days before an important meeting with
+  _ally_ of ___ally_. 
+  My only contact is a scholar named _contact_ 
+  who has the letters the Butcher sent _qgiver_.
+  _contact_ is working out of _alchemiststore_.
+
+Message:  1021
+%qdat:
+  _contact_ has sent me to _cousinhouse_
+   to meet with a cousin of _qgiver_
+   named _cousin_, who might have some
+   information about the Butcher.
+
+Message:  1022
+%qdat:
+ I was too late. The Butcher of ____qgiver_ 
+ got to _contact_ before I arrived. 
+ One of the letters I found in _alchemiststore_
+ was from someone named _cousin_ who
+ wanted to meet with _contact_ about 
+ letter that might be from the Butcher. 
+ This _cousin_ lives at _cousinhouse_, 
+ so that's where I'm off to next. 
+ And this time, I'll need to be there earlier.
+
+Message:  1023
+%qdat:
+ _cousin_ told me about someone who
+ might be the Butcher, a secret cousin of %g2 
+ and the %rt's. 
+ Seems to be more to this than %g1 is saying, 
+ but I am off to _butcherhouse_ to see
+
+Message:  1024
+%qdat:
+ _cousin_ was missing when I got to %g3 place, 
+ and I fear the worst. I talked to %g3 child who
+ told me that a cousin came to visit _cousin_
+ and took %g2 to _butcherhouse_. 
+ I guess that's my next stop.
+
+Message:  1025
+_contact_ is quite a learned scholar over in _alchemiststore_, %di of here.
+<--->
+_contact_ is sometimes _qgiver_'s tutor on certain matters of the human mind.
+
+Message:  1026
+_contact_ is an old fool who's going to get in trouble one day pursuing the Butcher.
+<--->
+_contact_'s a sage at _alchemiststore_, dangerously involved in the Butcher business.
+
+Message:  1027
+%qdat:
+ _cousin_ was dead when I arrived at
+ _butcherhouse_ and there is no sign of
+ _butchername_. I'm too late, 
+ My only recourse now is to get the Butcher's letter
+ I found to _ally_ and expose
+ the actions of _qgiver_.
+
+Message:  1028
+<ce> You are too late, The Butcher has fled!
+<ce> Your most beneficial recourse now is to find
+<ce> _ally_ and give %g2 this letter.
+
+Message:  1040
+_butchername_?  You'll probably find %g2 over at _butcherhouse_.
+<--->
+Don't know much about _butchername_. Keeps to himself mostly.
+<--->
+_butchername_ is that nice young man who lives in _butcherhouse_.
+
+Message:  1041
+Well, he seems normal enough, but I've heard a few stories about him that makes me think otherwise.
+                                     <--->
+He's nice, but a little weird, you know? Might not be playing with a full deck.
+
+Message:  1042
+_ally_? You'll probably find %g2 over at _allyhouse_.
+<--->
+Don't know much about _ally_, %g1 only just arrived here in town.
+<--->
+_ally_ is that haughty man staying in _allyhouse_.
+
+Message:  1043
+Well, he certainly seems to be a man of influence from what I here.
+                                     <--->
+He's in town right now. Got some important meeting with _qgiver_ apparently.
+
+Message:  1050
+<ce> You must run away if you want to live. 
+<ce> I know my cousin _cousin_ ... sent ... 
+<ce> _qgiver_ ... my knife 
+<ce> here it is nice do you like?!
+
+
+QBN:
+Item _I.00_ letter used 1011
+Item _I.01_ letter used 1012
+Item _I.02_ letter used 1013
+Item _I.03_ letter used 1014
+Item _I.04_ dead_body
+Item _I.05_ dead_body
+Item _I.06_ letter used 1017
+Item _reward_ gold
+Item _reward2_ gem
+
+Person _qgiver_ group Questor
+Person _contact_ face 1 group Librarian local anyInfo 1025 rumors 1026
+Person _cousin_ face 1 faction The_Merchants female local
+Person _cousinchild_ face 1 faction Children female local
+Person _butchername_ face 101 group Group_6.0 male local anyInfo 1040 rumors 1041
+Person _ally_ face 1 faction The_Merchants male local anyInfo 1042 rumors 1043
+
+Place _alchemiststore_ local apothecary
+Place _cousinhouse_ local house4
+Place _butcherhouse_ local house1
+Place _allyhouse_ local house4
+
+Clock _1stparton_ 00:30 15:00
+Clock _2ndparton_ 00:10 01.00:00
+Clock _3rdparton_ 00:10 01.00:00
+Clock _total_ 2.12:00 3.12:00
+
+Foe _murderer_ is Nightblade
+
+--	Quest start-up:
+	add dialog for location _alchemiststore_ person _contact_ 
+	add dialog for person _ally_
+	dialog link for location _butcherhouse_ person _butchername_ 
+	dialog link for location _cousinhouse_ person _cousin_ 
+	dialog link for location _allyhouse_ 
+	start timer _total_ 
+	start timer _1stparton_ 
+	log 1020 step 0 
+	say AcceptQuest 
+	place npc _contact_ at _alchemiststore_ 
+	place npc _butchername_ at _butcherhouse_ 
+	place npc _cousin_ at _cousinhouse_ 
+	place npc _ally_ at _allyhouse_
+	have _I.04_ set _deadbody_
+	have _I.05_ set _deadbody2_
+
+_S.00_ task:
+	killed 1 _murderer_ 
+
+_1stparton_ task:
+	start timer _2ndparton_ 
+	start task _S.06_ 
+
+_2ndparton_ task:
+	start timer _3rdparton_ 
+	start task _S.07_ 
+
+_3rdparton_ task:
+	start task _S.19_ 
+
+_S.06_ task:
+	_I.02_ used do _S.14_ 
+	place item _I.04_ at _alchemiststore_ 
+	place item _I.02_ at _alchemiststore_ 
+	place item _I.01_ at _alchemiststore_ 
+	place item _I.00_ at _alchemiststore_ 
+	hide npc _contact_ 
+
+_S.07_ task:
+	_I.03_ used do _S.11_ 
+	place item _I.03_ at _cousinhouse_ 
+	hide npc _cousin_ 
+	place npc _cousinchild_ at _cousinhouse_
+
+_childclicked_ task:
+	clicked npc _cousinchild_ 
+	add dialog for location _butcherhouse_ 
+	log 1024 step 1 
+	say 1016
+
+_deadbody_ task:
+	take _I.04_ from pc
+--added deadbody task. otherwise body would clog inventory
+
+_deadbody2_ task:
+	take _I.05_ from pc
+--added deadbody task. otherwise body would clog inventory
+
+_qgclicked_ task:
+	clicked npc _qgiver_ 
+
+_clearclick_ task:
+	when _qgclicked_ and not _S.00_
+	clear _qgclicked_ _clearclick_
+
+_pcgetsgold_ task:
+	when _qgclicked_ and _S.00_ 
+	give pc _reward_ 
+	unset _qgclicked_ 
+	end quest 
+
+_S.11_ task:
+	add dialog for person _butchername_ 
+	log 1024 step 2 
+
+_S.12_ task:
+	clicked npc _cousin_ 
+	add dialog for location _butcherhouse_ 
+	log 1023 step 2 
+	get item _I.03_ 
+	say 1015 
+
+_S.13_ task:
+	clicked npc _contact_ 
+	add dialog for location _cousinhouse_ person _cousin_ 
+	log 1021 step 1 
+	get item _I.02_ 
+	say 1010 
+
+_S.14_ task:
+	add dialog for person _cousin_ 
+	log 1022 step 1 
+
+_S.16_ task:
+	hide npc _butchername_ 
+	place item _I.05_ at _butcherhouse_ 
+	place item _I.06_ at _butcherhouse_
+	place foe _murderer_ at _butcherhouse_ 
+
+_S.17_ task:
+	pc at _butcherhouse_ set _S.16_ 
+	when _S.12_ or _S.11_ 
+
+_S.18_ task:
+	injured _murderer_ saying 1050 
+
+_S.19_ task:
+	remove foe _murderer_
+
+_S.20_ task:
+	when _S.19_
+	_I.06_ used do _S.21_ 
+
+_S.21_ task:
+	say 1028
+	log 1027 step 3
+
+_clickally_ task:
+	toting _I.06_ and _ally_ clicked saying 1018
+	get item _reward2_
+	make _reward2_ permanent
+	change repute with _ally_ by +10
+
+_total_ task:
+	end quest 

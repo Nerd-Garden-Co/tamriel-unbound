@@ -1,0 +1,64 @@
+Quest: AZCULTEXITGRAVE_FLESHCONSTR
+    DisplayName: SIGIL Flesh Construct Event (Near Graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Disgusting atronach created from dead bodies along 
+<ce> with deranged magician wade through your direction 
+<ce> preparing to eviscerate yet another victim.
+
+QBN:
+
+Foe _en1_ is 1 Flesh_atronach
+Foe _en2_ is 1 Mage
+
+Clock _cooldown_ 00:20
+Clock _spawn_ 00:00
+
+---- Quest startup
+say 1020
+start timer _cooldown_
+start timer _spawn_
+
+_spawn_ task:
+create foe _en1_ every 0 minutes 1 times with 100% success
+create foe _en2_ every 0 minutes 1 times with 100% success
+
+_cooldown_ task:
+    end quest
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _en1_ infighting true
+    change foe _en2_ infighting true
+    change foe _en1_ team 0
+    change foe _en2_ team 0
+    clear _teamfight_
+
+_injury1_ task:
+    injured _en1_
+    cast Spell_Resistance spell on _en1_
+
+_injury2_ task:
+    injured _en2_
+    cast Orc_Strength spell on _en2_
+    cast Free_Action spell on _en2_
+    cast Feet_of_Notorgo spell on _en2_
+    clear _injury2_
+

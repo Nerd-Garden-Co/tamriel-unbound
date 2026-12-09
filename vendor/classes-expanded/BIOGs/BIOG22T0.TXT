@@ -1,0 +1,263 @@
+1.	What thieving skill have you been studying
+	the longest?
+a.	Dodging
+	#4400
+	20 +6
+b.	Stealth
+	#4401
+	16 +6
+c.	Backstabbing
+	#4402
+	19 +6
+d.	Lockpicking
+	#4404
+	13 +6
+e.	Pickpocketing
+	#4405
+	15 +6
+f.	Climbing
+	#4406
+	18 +6
+g.	Critical-Striking
+	#4407
+	34 +6
+h.	Running
+	#4408
+	21 +6
+i.	Jumping
+	#4409
+	3 +6
+
+2.	What school of magic have you been
+	studying the longest?
+a.	Destruction
+	#4410
+	22 +6
+b.	Restoration
+	#4411
+	23 +6
+c.	Illusion
+	#4412
+	24 +6
+d.	Alteration
+	#4413
+	25 +6
+e.	Thaumaturgy
+	#4414
+	26 +6
+f.	Mysticism
+	#4415
+	27 +6
+
+3.	Where is your expertise in combat?
+a.	Short Blade Weapons
+	#4416
+	28 +6
+	IT 3 4 2
+b.	Hand-to-Hand Combat
+	#4417
+	30 +6
+	IT 2 1 2
+c.	Blunt Weapons
+	#4419
+	32 +6
+	IT 3 13 2
+d.	Archery
+	#4420
+	33 +6
+	IT 3 16 2
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+	IT 3 18 0
+e.	Long Blade Weapons
+	#4205
+	29 +6
+	IT 3 8 2
+
+4.	As a child, your nickname was ___.
+a.	Rabbit
+	#4421
+	3 +6
+b.	Guppy
+	#4422
+	17 +6
+c.	Quicksilver
+	#4423
+	21 +6
+d.	Scrapper
+	#4424
+	30 +6
+e.	Monkey
+	#4425
+	18 +6
+
+5.	You are friendlier than most with the ___.
+a.	savage Harpies
+	#4428
+	5 +12
+b.	simple Giants
+	#4429
+	6 +12
+c.	glorious Dragons
+	#4430
+	7 +12
+d.	immodest Nymphs
+	#4431
+	8 +12
+e.	infernal Daedra
+	#4432
+	9 +6
+f.	bucolic Spriggans
+	#4433
+	10 +12
+g.	primitive Centaurs
+	#4434
+	11 +12
+h.	mischievous Imps
+	#4435
+	12 +12
+i.	barbarous Orcs
+	#4177
+	4 +12
+
+6.	As you grew older, you received additional
+	magical training in ___.
+a.	The School of Destruction
+	#4436
+	22 +6
+b.	The School of Restoration
+	#4437
+	23 +6
+c.	The School of Illusion
+	#4438
+	24 +6
+d.	The School of Alteration
+	#4439
+	25 +6
+e.	The School of Thaumaturgy
+	#4440
+	26 +6
+f.	The School of Mysticism
+	#4441
+	27 +6
+
+7.	In between formal study, you spent your
+	time ___.
+a.	socializing with Aristocrats
+	1 +6
+	r3 +5
+	r0 -5
+b.	learning Streetsmarts
+	2 +6
+	r0 +2
+	r4 +3
+	r3 -5
+c.	practicing Acrobatics
+	3 +2
+	20 +2
+	18 +2
+d.	Trespassing
+	16 +6
+e.	learning Economics
+	14 +6
+f.	Swimming
+	17 +6
+g.	Sparring
+	34 +6
+
+8.	Of all disagreeable types, you have the
+	most personal hatred for ___.
+a.	condescending Scholars
+	#4227
+	r2 -5
+b.	greedy Merchants
+	#4443
+	r1 -5
+c.	stupid Peasants
+	#4444
+	r0 -5
+d.	power-mad Robber Barons
+	#4445
+	r3 -5
+e.	immoral Assassins
+	#4446
+	r4 -5
+
+9.	What motivates you into a life of
+	adventure?
+a.	Riches
+	GP +500
+b.	Fame
+	r4 +10
+	r2 +10
+c.	Knowledge
+	IT 7 0 0
+d.	Fun
+	1 +3
+	2 +3
+e.	Helping Others
+	r0 +10
+
+10.	What Daedra Prince, if any, do you worship?
+a.	None
+	r2 +5
+b.	All
+	rf17 +5
+c.	Mephala, the Webspinner
+	rf15 +10
+d.	Sheogorath, Lord of the Never-There
+	rf9 +10
+e.	Hircine, Lord of the Hunt
+	rf4 +10
+f.	Sanguine, Lord of Revelry
+	rf5 +10
+g.	Clavicus Vile, Prince of Trickery and Bargains
+	rf1 +10
+h.	Mehrunes Dagon, Prince of Disaster and Destruction
+	rf2 +10
+i.	Molag Bal, Harvester of Souls
+	rf3 +10
+j.	Nocturnal, Mistress of Shadows and Night
+	rf14 +10
+
+11.	In gratitude for services rendered, the
+	Emperor gave you ___.
+a.	over 200 Gold Pieces
+	#4172
+	GP +250
+b.	an Ebony Dagger
+	#4173
+	IT 3 0 7
+c.	a Book
+	#4174
+	IT 7 0 0
+d.	a Ruby
+	#4175
+	IT 14 0 0
+e.	an Elven Flail
+	#4195
+	IT 3 12 3
+f.	a Suit of Armor
+	#4196
+	IT 2 0 1
+	IT 2 2 1
+	IT 2 3 1
+	IT 2 4 1
+
+12.	You have the most trouble ___.
+a.	Resisting Poisons
+	RP -10
+b.	staying Awake and Alert
+	FT -5
+c.	getting Along with Others
+	RR -5
+d.	avoiding Diseases
+	RD -5
+e.	Resisting Magic
+	MR -5
+f.	Fighting without Magic
+	TH -5
+

@@ -1,0 +1,142 @@
+{
+  "format": "tuo-course",
+  "version": 1,
+  "id": "wayrest-riverside-loop",
+  "name": "Wayrest Riverside Loop",
+  "placed_by": "rw",
+  "frame": "daggerfall",
+  "tier": "ld",
+  "format_kind": "endurance",
+  "permadeath": false,
+  "points": [
+    {
+      "x": 859,
+      "y": 244,
+      "kind": "start",
+      "name": "Wayrest",
+      "ground": "road",
+      "terrain": "road",
+      "heat_c": 18,
+      "grade_deg": 0
+    },
+    {
+      "x": 861,
+      "y": 246,
+      "kind": "through"
+    },
+    {
+      "x": 863,
+      "y": 246,
+      "kind": "through"
+    },
+    {
+      "x": 865,
+      "y": 248,
+      "kind": "through"
+    },
+    {
+      "x": 872,
+      "y": 248,
+      "kind": "through"
+    },
+    {
+      "x": 873,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 874,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 875,
+      "y": 250,
+      "kind": "through"
+    },
+    {
+      "x": 876,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 877,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 878,
+      "y": 248,
+      "kind": "through"
+    },
+    {
+      "x": 878,
+      "y": 246,
+      "kind": "through",
+      "name": "Tamway Field"
+    },
+    {
+      "x": 878,
+      "y": 246,
+      "kind": "gate",
+      "hold_min": 0,
+      "name": "gate 1"
+    },
+    {
+      "x": 878,
+      "y": 248,
+      "kind": "through"
+    },
+    {
+      "x": 877,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 876,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 875,
+      "y": 250,
+      "kind": "through"
+    },
+    {
+      "x": 874,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 873,
+      "y": 249,
+      "kind": "through"
+    },
+    {
+      "x": 872,
+      "y": 248,
+      "kind": "through"
+    },
+    {
+      "x": 865,
+      "y": 248,
+      "kind": "through"
+    },
+    {
+      "x": 863,
+      "y": 246,
+      "kind": "through"
+    },
+    {
+      "x": 861,
+      "y": 246,
+      "kind": "through"
+    },
+    {
+      "x": 859,
+      "y": 244,
+      "kind": "finish",
+      "name": "Wayrest"
+    }
+  ]
+}

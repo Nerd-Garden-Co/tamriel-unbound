@@ -1,0 +1,153 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 5 of 8 - the confrontation. Started by the line's runner: Idrenn's
+-- letter, then the Scions' Herald of Ruin in a remote dungeon they call the Furnace, with what their rite has already
+-- called through (a Fire Daedra and a Daedroth - DFU's own foes, as a Mages Guild quest places them). The Herald
+-- carries a shard the Scions SAY is of the Razor; the line never says so itself (rumour against fact, the bundle's
+-- lore the design notes section 5). Slay him, take the shard, bring it to Idrenn (`toting`, as DFU's deliveries).
+Quest: QLOT05
+DisplayName: The Herald of Ruin
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        The Herald has gone to ground. Idrenn Saule has
+<ce>                      stopped waiting.
+
+QuestComplete:  [1004]
+<ce>        "For the Herald," Idrenn says, and counts _gold_
+<ce>                   gold into your hand.
+
+QuestLogEntry:  [1010]
+%qdt:
+ Idrenn Saule's hard letters were answered: the
+ Order knows who leads the Scions of the Razor
+ at the Seal. Their Herald of Ruin, =herald_,
+ keeps a place in __furnace_ the Scions call the
+ Furnace. I am to fell him, take whatever he
+ carries, and bring it to Idrenn at _temple_ in
+ __temple_.
+
+Message:  1011
+%pcn,
+
+     My Order answered. Late, and badly, but it
+ answered. The Scions at the Seal take their
+ orders from one they call the Herald of Ruin.
+ He holds a place in __furnace_. The Order calls
+ what he keeps there a Furnace, and will not say
+ why.
+
+     Fell him. Bring me what he carries. Do not
+ touch it with a bare hand.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>       A temple runner, and behind her a Wardkeeper you
+<ce>        have not seen before, who says nothing and gives
+<ce>                    you a letter.
+
+Message:  1013
+<ce>       =herald_, Herald of Ruin of the Scions, is dead.
+<ce>       The things his rite called through turn on the
+<ce>                 room as if lost without him.
+
+Message:  1014
+Idrenn Saule? They say her Order finally wrote back.
+<--->
+The Herald of Ruin? A Scion who talks as if the Prince answers him.
+<--->
+They say the deep places near the Seal breathe out hot air now, like a forge.
+
+Message:  1015
+<ce>       The air is a forge's. Something was called through
+<ce>       here and did not go back. On the wall, in ash, a
+<ce>         razor the height of a man. The Furnace.
+
+Message:  1016
+<ce>       In the Herald's fist: a sliver of black metal,
+<ce>       wrapped in the same cloth the sigils come in. It
+<ce>       hums. The Scions call it a shard of the Razor.
+<ce>       Whether it is, no one living in the Bay can say.
+
+Message:  1017
+<ce>       A sliver of black metal in coven-cloth, humming
+<ce>       faintly. The Scions call it a shard of the Razor.
+
+Message:  1018
+%qdt:
+ The Herald of Ruin is dead, and I carry what he
+ carried: a black shard the Scions say is of the
+ Razor. Idrenn Saule is waiting for it at _temple_
+ in __temple_.
+
+Message:  1020
+<ce>       Idrenn takes the shard in tongs and holds it to
+<ce>       her candle. The flame bends TOWARD it. "Whatever
+<ce>        it is," she says, "it is the key they meant to
+<ce>        open the door with. And it is written on. Give
+<ce>        me a night with it and the Order's oldest book,
+<ce>           and tomorrow I will tell you what it says."
+
+-- Symbols used in the QRC file:
+--
+--               %pcn occurs 1 time.
+--               %qdt occurs 2 times.
+--             _gold_ occurs 1 time.
+--           _temple_ occurs 2 times.
+--          __temple_ occurs 2 times.
+--         __furnace_ occurs 2 times.
+--           =herald_ occurs 3 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _shard_ trinket used 1017
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+
+Place _temple_ remote temple
+Place _furnace_ remote dungeon
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+Foe _herald_ is Battle_mage
+Foe _bound_ is Fire_daedra
+Foe _bound2_ is Daedroth
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	place npc _idrenn_ at _temple_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	reveal _furnace_
+	give item _shard_ to _herald_
+	place foe _herald_ at _furnace_
+	place foe _bound_ at _furnace_
+	place foe _bound2_ at _furnace_
+	pc at _furnace_ set _atfurnace_ saying 1015
+	have _shard_ set _hasshard_
+	start timer _wait_
+
+variable _atfurnace_
+
+_slain_ task:
+	killed 1 _herald_ saying 1013
+
+_hasshard_ task:
+	say 1016
+	log 1018 step 1
+
+_handed_ task:
+	toting _shard_ and _idrenn_ clicked
+	say 1020
+	outcome _felled_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

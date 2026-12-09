@@ -1,0 +1,152 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP012
+-- Written for Daggerfall Unity by Harbinger451
+Quest: TGPAP012
+DisplayName: Sell Five Samples of Quaesto Vil
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> The demand for Quaesto Vil is quite high at
+<ce> the moment, %pcn. If ya can source
+<ce> us five samples of this fine drug, we'll
+<ce> compensate ya more than adequately.
+<ce> Do we 'ave a deal?
+
+RefuseQuest:  [1001]
+<ce> No skin off my nose, %pcn.
+<ce> Too much like hard work for ya, eh?
+
+AcceptQuest:  [1002]
+<ce> I don't care 'ow ya get these five samples
+<ce> of Quaesto Vil, but be sure ya get 'em back here
+<ce> before =deadline_ days have gone.
+<ce> I'll pay ya 900 gold, which is more
+<ce> than fair.
+
+QuestFail:  [1003]
+<ce> You have failed to get the five samples
+<ce> of Quaesto Vil back to _questgiver_ at
+<ce> ___questgiver_ in time!
+<ce> 
+<ce> You have gone down in the estimation
+<ce> of the Thieves Guild.
+
+QuestComplete:  [1004]
+<ce> Well done, %pcn.
+<ce> You give me the five samples of Quaesto Vil
+<ce> and I give you the 900 gold as promised. 
+<ce> Simple as that.
+
+RumorsDuringQuest:  [1005]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Quaesto Vil improves your willpower ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+You can only get Skooma from the Wharf Rats ... they quickly filled that gap in the market cause the Thieves Guild refuse to touch it!
+
+RumorsPostfailure:  [1006]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Quaesto Vil improves your willpower ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+You can only get Skooma from the Wharf Rats ... they quickly filled that gap in the market cause the Thieves Guild refuse to touch it!
+
+RumorsPostsuccess:  [1007]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Quaesto Vil improves your willpower ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+You can only get Skooma from the Wharf Rats ... they quickly filled that gap in the market cause the Thieves Guild refuse to touch it!
+
+QuestorPostsuccess:  [1008]
+Oh it's you, %pcf? Drug procurer extraordinaire, that's you!
+
+QuestorPostfailure:  [1009]
+What is it, %pcf? Gonna try an' sell me more drugs you haven't got?
+
+QuestLogEntry:  [1010]
+%qdt
+_questgiver_ of ==questgiver_ 
+at ___questgiver_
+has asked me to aquire five samples of the drug
+Quaesto Vil before =deadline_ days have passed.
+I will be paid 900 gold for all five of them.
+
+Message:  1011
+%qdt
+_questgiver_ of ==questgiver_ 
+at ___questgiver_
+paid me 900 gold for five samples
+of the drug Quaesto Vil.
+
+Message:  1012
+<ce> Ya don't 'ave the five samples of
+<ce> Quaesto Vil yet, now do you?! So come back when
+<ce> ya 'ave all five an' stop wastin' me time.
+
+Message:  1013
+<ce> You have the five samples of Quaesto Vil
+<ce> that _questgiver_ of ==questgiver_ 
+<ce> at ___questgiver_ requires.
+
+
+QBN:
+
+Person _questgiver_ group Questor
+
+Clock _deadline_ 56.00:00
+Clock _delay1_ 00:02
+
+Item _reward_ gold range 900 to 900
+
+--	Quest start-up:
+	log 1010 step 0
+	start timer _deadline_
+	start timer _delay1_
+
+variable _deadline_
+
+_questgiverclicked_ task:
+	clicked npc _questgiver_
+
+_delay1_ task:
+	clear _questgiverclicked_
+
+_gotitem_ task:
+	player possesses 5 items class 0 subclass 562
+
+_notify_ task:
+	when _gotitem_
+	say 1013
+
+_success_ task:
+	when _questgiverclicked_ and _gotitem_
+	player handsover 5 items class 0 subclass 562
+	give pc _reward_
+    remove log step 0
+	log 1011 step 1
+	clear _questgiverclicked_
+	end quest
+
+_failure_ task:
+	when _questgiverclicked_ and not _gotitem_
+	say 1012
+	clear _questgiverclicked_
+
+_timeout_ task:
+	when _deadline_ and not _success_
+	say 1003
+    remove log step 0
+	end quest

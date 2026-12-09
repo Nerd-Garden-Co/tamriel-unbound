@@ -1,0 +1,156 @@
+Quest: BUENC003
+DisplayName: Basic Urban Encounters By Night
+
+QRC:
+  
+
+QBN:
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+Clock _delay_ 0:02
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_ 
+    pick one of _zero_ _zero_ _zero_ _one_ _one_ _one_ _two_ _two_ _three_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+
+_teleportcheck_ task:
+	end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest
+
+_zero_ task:
+    end quest
+
+_one_ task:
+    pick one of _humans_ _humans_ _vermin_ _orcs_ _undead_ _werecreatures_
+
+_two_ task:
+    pick one of _humans_ _humans_ _vermin_ _orcs_ _undead_ _werecreatures_ _monsters_ _magics_
+
+_three_ task:
+    pick one of _humans_ _humans_ _vermin_ _undead_ _werecreatures_ _monsters_ _magics_ _daedra_
+
+_humans_ task:
+    pick one of _thieves0_ _assassins0_ _bandits0_ _mercenaries0_ _sorcerers0_ _rangers_
+
+variable _thieves0_ 
+
+_thief0encounter_ task:
+    when _thieves0_ and not _prevented_
+    start quest URBANTHIEENCOUNTER0
+
+variable _assassins0_ 
+
+_assassin0encounter_ task:
+    when _assassins0_ and not _prevented_
+    start quest URBANASSAENCOUNTER0
+
+variable _bandits0_ 
+
+_bandit0encounter_ task:
+    when _bandits0_ and not _prevented_
+    start quest URBANBANDENCOUNTER0
+
+variable _mercenaries0_ 
+
+_mercenaryencounter_ task:
+    when _mercenaries0_ and not _prevented_
+    start quest URBANMERCENCOUNTER0
+
+variable _rangers_ 
+
+_rangerencounter_ task:
+    when _rangers_ and not _prevented_
+    start quest URBANRANGENCOUNTER
+
+variable _sorcerers0_ 
+
+_sorcereroencounter_ task:
+    when _sorcerers0_ and not _prevented_
+    start quest URBANSORCENCOUNTER0
+
+variable _vermin_ 
+
+_verminencounter_ task:
+    when _vermin_ and not _prevented_
+    start quest URBANVERMENCOUNTER
+
+variable _orcs_ 
+
+_orcencounter_ task:
+    when _orcs_ and not _prevented_
+    start quest URBANORCSENCOUNTER
+
+variable _undead_ 
+
+_undeadencounter_ task:
+    when _undead_ and not _prevented_
+    start quest URBANUNDEENCOUNTER
+
+variable _monsters_ 
+
+_monsterencounter_ task:
+    when _monsters_ and not _prevented_
+    start quest URBANMONSENCOUNTER
+
+variable _werecreatures_ 
+
+_werecreatureencounter_ task:
+    when _werecreatures_ and not _prevented_
+    start quest URBANWEREENCOUNTER
+
+variable _magics_ 
+
+_magicalencounter_ task:
+    when _magics_ and not _prevented_
+    start quest URBANMAGIENCOUNTER
+
+variable _daedra_ 
+
+_daedraencounter_ task:
+    when _daedra_ and not _prevented_
+    start quest URBANDAEDENCOUNTER
+
+_delay_ task:
+    end quest

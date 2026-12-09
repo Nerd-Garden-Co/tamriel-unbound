@@ -1,0 +1,115 @@
+Quest: AZCULTNEW_MONTRADER1
+DisplayName: SIGIL New Encounter - Monster Trader 1
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>              Sheesh... Take care, fancy lookin' friend.
+                                     <--->
+<ce>                      Shure. Time to jaw' away.
+                                     <--->
+<ce>                Mhm... Thank you for your coins, shir.
+
+Message:  1020
+<ce>               Talking. Mudcrab. Trader. Read my lips.
+<ce>                 Ehr. Mouthparts? Read my mouthparts?
+<ce>             Shomethin ain't right. Hmm. But never mind.
+<ce>                 Jush one-a life's little myshteries.
+<ce>
+<ce>               So. You gonna buy shomethin I can offer
+<ce>           for 300 coins? Or sit here jawin' all day, %ra."
+
+Message:  1023
+<ce>                         Shure... Take care.
+
+Message:  1024
+<ce>                        Inshufficient gold...
+
+Message:  1025
+<ce>             You notice creature resembling crab of some
+<ce>                  sort covered in deep layer of mud.
+<ce>                To your surprise, the creature is not
+<ce>          aggressive and whisperingly beckons you to trade.
+
+QBN:
+
+Foe _seller1_ is 1 Mudcrab
+Item _it1_ item class 4 subclass 24
+Item _it2_ potion key 4870452
+Item _it3_ potion
+Item _it4_ magic_item
+Item _it5_ religious
+
+---- Quest startup
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    pick one of _A1_ _A2_ _A3_ _A4_
+    create foe _seller1_ every 0 minutes 1 times with 100% success
+    restrain foe _seller1_
+
+_talking_ task:
+    say 1025
+
+_sellerclicked_ task:
+    clicked foe _seller1_
+    prompt 1020 yes _give_ no _no_
+    clear _sellerclicked_
+
+variable _wares_
+variable _A1_
+variable _A2_
+variable _A3_
+variable _A4_
+
+_no_ task:
+    say 1023
+
+_give_ task:
+    pay 300 money do _wares_ otherwise do _poor_
+
+_poor_ task:
+    say 1024
+
+_cooldown_ task:
+    remove foe _seller1_
+    end quest
+
+_selection1_ task:
+    when _wares_ and _A1_
+    give pc _it1_
+
+_selection2_ task:
+    when _wares_ and _A2_
+    give pc _it2_
+    give pc _it3_
+
+_selection3_ task:
+    when _wares_ and _A3_
+    give pc _it4_
+
+_selection4_ task:
+    when _wares_ and _A4_
+    give pc _it5_
+
+_sellerkilled_ task:
+    killed _seller1_
+    end quest
+
+

@@ -1,0 +1,195 @@
+Quest: AZCULTEXITCITY_MYTHICTCHEST
+    DisplayName: SIGIL Abandoned Chest - Mythic (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You notice a rather large chest half-buried in the earth out of a sudden. 
+<ce> Massive lock with inscribed runes is the only thing that separates your
+<ce> pockets and bounty inside from each other. 
+<ce> But if you fail to disarm a chest anything bad can happen, before you 
+<ce> will grab bounty and leave.
+<ce> Do you attempt to pick the safe?
+
+Message:  1021
+<ce> Your skill in picking locks allow you to bypass defense 
+<ce> mechanisms. Loot inside now belongs to you. 
+
+Message:  1022
+<ce> You failed to disarm a chest lock and 
+<ce> hear a rather loud sound.
+<ce> Something bad is about to happen. 
+
+Message:  1023
+<ce> You decide to leave locked chest in same 
+<ce> place where you have found it.  
+
+Message:  1024 
+<ce> Couple of harpies descend from a sky to
+<ce> your complete surprise.
+
+Message:  1025
+<ce> Pair of Daedroths are materialized behind
+<ce> your back out of sudden.
+
+Message:  1026
+<ce> You feel disgusting smell of rotten flesh 
+<ce> behind your back.
+
+Message:  1027
+<ce> You feel a wave of cold inside your body. Seems
+<ce> like undead creatures are nearby.
+
+Message:  1028 
+<ce> After destroying summoned creatures chest is now
+<ce> opened and treasury is ready to be collected. 
+
+
+QBN:
+Foe _sum1_ is 2 Harpy
+Foe _sum2_ is 2 Daedroth
+Foe _sum3_ is 2 Flesh_atronach
+Foe _sum4_ is 2 Wraith
+Item _item1_ gold range 1000 to 3000
+Item _item2_ potion
+
+Clock _timer1_ 00:00
+Clock _timer2_ 00:1
+Clock _cooldown_ 00:15
+
+-- Quest start-up:
+    prompt 1020 yes _chance_ no _nah_
+
+_chance_ task:
+    start timer _timer1_
+
+_nah_ task:
+    say 1023
+    end quest
+
+_skill1_ task:
+    when skill Lockpicking is at least 20
+
+_skill2_ task:
+    when skill Lockpicking is at least 30
+
+variable _timer1_
+
+_junction1_ task:
+    when _timer1_ and _skill1_ and not _skill2_ 
+    pick one of _disarm_ _nodisarm_
+
+_junction2_ task:
+    when _timer1_ and _skill2_
+    pick one of _disarm_ _disarm_ _nodisarm_
+
+_junction3_ task:
+    when _timer1_ and not _skill1_
+    pick one of _nodisarm_ _nodisarm_ _nodisarm_ _disarm_
+
+_nodisarm_ task:
+    say 1022
+    start timer _timer2_
+    start timer _cooldown_
+    pick one of _A1_ _A2_ _A3_ _A4_
+
+_cooldown_ task:
+    end quest
+
+variable _timer2_
+variable _A1_
+variable _A2_
+variable _A3_
+variable _A4_
+
+_disarm_ task:
+    say 1021
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    end quest
+
+_spawn1_ task:
+    when _A1_ and _timer2_
+    say 1024
+    create foe _sum1_ every 0 minutes 1 times with 100% success
+
+_spawn2_ task:
+    when _A2_ and _timer2_
+    say 1025
+    create foe _sum2_ every 0 minutes 1 times with 100% success
+
+_spawn3_ task:
+    when _A3_ and _timer2_
+    say 1026
+    create foe _sum3_ every 0 minutes 1 times with 100% success
+
+_spawn4_ task:
+    when _A4_ and _timer2_
+    say 1027
+    create foe _sum4_ every 0 minutes 1 times with 100% success
+
+_kill1_ task:
+    killed 2 _sum1_
+
+_kill2_ task:
+    killed 2 _sum2_
+
+_kill3_ task:
+    killed 2 _sum3_
+
+_kill4_ task:
+    killed 2 _sum4_
+
+_outcome1_ task:
+    when _kill1_
+    say 1028
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    end quest
+
+_outcome2_ task:
+    when _kill2_
+    say 1028
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    end quest
+
+_outcome3_ task:
+    when _kill3_
+    say 1028
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    end quest
+
+_outcome4_ task:
+    when _kill4_
+    say 1028
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    end quest
+

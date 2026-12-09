@@ -1,0 +1,852 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "come-sail-away",
+ "version": "2.1.3",
+ "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+ "record": {
+  "placed_by": "rw",
+  "fixture": "<id>",
+  "prefab": "the prefab the entry names (a hull number 112410-112414 in Models/prefabs.json, else a key of Models/extras/prefabs.json)",
+  "at": "[x, y, z] (the harbour or room frame the rw- runtime resolves to scene units = metres)",
+  "rot": "number optional (degrees about up)",
+  "settings": "{ per the entry's settings schema } optional"
+ },
+ "note": "DIRECTIVE 41 / M2-7: the mod's own things a handcrafted harbour or interior can hold - the five hulls as moored dressing, the deck props, the lanterns and the crew flats the bundle carries as prefabs (Models/prefabs.json, Models/extras/prefabs.json; the crew and the lanterns are Daggerfall's own flats on the mod's helpers). Not placeable: WakeObject, OarEffect, RudderEffect (a boat's own particles), CurrentObject (the waves' current plane), the trigger boxes 112400-112406, the loose boat* variant prefabs (the same hulls as 112410-112414). The sailing law never takes a placed hull for a Boat.",
+ "models": [
+  "vendor/come-sail-away/Models/prefabs.json",
+  "vendor/come-sail-away/Models/meshes.json",
+  "vendor/come-sail-away/Models/meshes.bin",
+  "vendor/come-sail-away/Models/materials.json",
+  "vendor/come-sail-away/Models/animation.json",
+  "vendor/come-sail-away/Models/rigging.json",
+  "vendor/come-sail-away/Models/extras/prefabs.json",
+  "vendor/come-sail-away/Models/extras/meshes.json",
+  "vendor/come-sail-away/Models/extras/meshes.bin",
+  "vendor/come-sail-away/Models/extras/materials.json",
+  "vendor/come-sail-away/Models/extras/animation.json"
+ ],
+ "textures": [
+  "vendor/come-sail-away/Textures/112395_0-0.png"
+ ],
+ "fixtures": [
+  {
+   "id": "come-sail-away.hull-112410",
+   "kind": "fixture",
+   "title": "Rowboat (moored, 112410)",
+   "description": "the Rowboat (hull 0) moored - the dinghy",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/prefabs.json",
+    "vendor/come-sail-away/Models/meshes.json",
+    "vendor/come-sail-away/Models/meshes.bin",
+    "vendor/come-sail-away/Models/materials.json"
+   ],
+   "record": {
+    "prefab": 112410,
+    "kind": "hull"
+   },
+   "target": "a water point in a harbour + yaw (the hull floats at the sea's top; its nodes read as a placed boat's do)",
+   "attach": [
+    "point"
+   ],
+   "preview": "vendor/come-sail-away/Textures/112395_0-0.png",
+   "settings": {
+    "lights": {
+     "type": "bool",
+     "default": false
+    },
+    "sails": {
+     "type": "enum",
+     "choices": [
+      "stowed",
+      "set"
+     ],
+     "default": "stowed"
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.hull-112411",
+   "kind": "fixture",
+   "title": "Large Boat (moored, 112411)",
+   "description": "the Large Boat (hull 1) moored - the old skiff; `variant` picks one of her seven sail plans",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/prefabs.json",
+    "vendor/come-sail-away/Models/meshes.json",
+    "vendor/come-sail-away/Models/meshes.bin",
+    "vendor/come-sail-away/Models/materials.json"
+   ],
+   "record": {
+    "prefab": 112411,
+    "kind": "hull"
+   },
+   "target": "a water point in a harbour + yaw (the hull floats at the sea's top; its nodes read as a placed boat's do)",
+   "attach": [
+    "point"
+   ],
+   "preview": "vendor/come-sail-away/Textures/112395_0-0.png",
+   "settings": {
+    "lights": {
+     "type": "bool",
+     "default": false
+    },
+    "sails": {
+     "type": "enum",
+     "choices": [
+      "stowed",
+      "set"
+     ],
+     "default": "stowed"
+    },
+    "variant": {
+     "type": "int",
+     "min": 0,
+     "max": 6,
+     "default": 0
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.hull-112412",
+   "kind": "fixture",
+   "title": "Small Ship (moored, 112412)",
+   "description": "the Small Ship (hull 2) moored - the mod's galleon",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/prefabs.json",
+    "vendor/come-sail-away/Models/meshes.json",
+    "vendor/come-sail-away/Models/meshes.bin",
+    "vendor/come-sail-away/Models/materials.json"
+   ],
+   "record": {
+    "prefab": 112412,
+    "kind": "hull"
+   },
+   "target": "a water point in a harbour + yaw (the hull floats at the sea's top; its nodes read as a placed boat's do)",
+   "attach": [
+    "point"
+   ],
+   "preview": "vendor/come-sail-away/Textures/112395_0-0.png",
+   "settings": {
+    "lights": {
+     "type": "bool",
+     "default": false
+    },
+    "sails": {
+     "type": "enum",
+     "choices": [
+      "stowed",
+      "set"
+     ],
+     "default": "stowed"
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.hull-112413",
+   "kind": "fixture",
+   "title": "Large Galley (moored, 112413)",
+   "description": "the Large Galley (hull 3) moored - the trireme, oars shipped",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/prefabs.json",
+    "vendor/come-sail-away/Models/meshes.json",
+    "vendor/come-sail-away/Models/meshes.bin",
+    "vendor/come-sail-away/Models/materials.json"
+   ],
+   "record": {
+    "prefab": 112413,
+    "kind": "hull"
+   },
+   "target": "a water point in a harbour + yaw (the hull floats at the sea's top; its nodes read as a placed boat's do)",
+   "attach": [
+    "point"
+   ],
+   "preview": "vendor/come-sail-away/Textures/112395_0-0.png",
+   "settings": {
+    "lights": {
+     "type": "bool",
+     "default": false
+    },
+    "sails": {
+     "type": "enum",
+     "choices": [
+      "stowed",
+      "set"
+     ],
+     "default": "stowed"
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.hull-112414",
+   "kind": "fixture",
+   "title": "Carrack (moored, 112414)",
+   "description": "the Carrack (hull 4) moored",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/prefabs.json",
+    "vendor/come-sail-away/Models/meshes.json",
+    "vendor/come-sail-away/Models/meshes.bin",
+    "vendor/come-sail-away/Models/materials.json"
+   ],
+   "record": {
+    "prefab": 112414,
+    "kind": "hull"
+   },
+   "target": "a water point in a harbour + yaw (the hull floats at the sea's top; its nodes read as a placed boat's do)",
+   "attach": [
+    "point"
+   ],
+   "preview": "vendor/come-sail-away/Textures/112395_0-0.png",
+   "settings": {
+    "lights": {
+     "type": "bool",
+     "default": false
+    },
+    "sails": {
+     "type": "enum",
+     "choices": [
+      "stowed",
+      "set"
+     ],
+     "default": "stowed"
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.small-ballista",
+   "kind": "fixture",
+   "title": "Small Ballista",
+   "description": "the mod's deck ballista (SmallBallista + BallistaPivot, an Animator) - the engine silhouette NAVAL-B listed as an asset gap",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin",
+    "vendor/come-sail-away/Models/extras/materials.json"
+   ],
+   "record": {
+    "prefab": "small ballista",
+    "kind": "prop",
+    "mesh": "SmallBallista"
+   },
+   "target": "a deck or quay point + yaw",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.furniture-hammock",
+   "kind": "fixture",
+   "title": "Hammock",
+   "description": "a slung hammock",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin",
+    "vendor/come-sail-away/Models/extras/materials.json"
+   ],
+   "record": {
+    "prefab": "furniture/hammock",
+    "kind": "prop",
+    "mesh": "Hammock"
+   },
+   "target": "a point under two hooks + yaw",
+   "attach": [
+    "point",
+    "ceiling"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.furniture-stove",
+   "kind": "fixture",
+   "title": "Stove",
+   "description": "the galley stove and its pipe",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin",
+    "vendor/come-sail-away/Models/extras/materials.json"
+   ],
+   "record": {
+    "prefab": "furniture/stove",
+    "kind": "prop",
+    "mesh": "Stove"
+   },
+   "target": "a floor point + yaw",
+   "attach": [
+    "floor"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.flagobject",
+   "kind": "fixture",
+   "title": "Flag",
+   "description": "the ensign and its streamer (a cube with the FlagMaterial and a particle streamer)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin",
+    "vendor/come-sail-away/Models/extras/materials.json"
+   ],
+   "record": {
+    "prefab": "flagobject",
+    "kind": "prop",
+    "mesh": null
+   },
+   "target": "the top of a pole + yaw",
+   "attach": [
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.lights-lanternhanging",
+   "kind": "light",
+   "title": "lanternhanging",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 27 flat on its own hook, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 27",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "lights/lanternhanging",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     27
+    ],
+    "mesh": null
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhanginglong",
+   "kind": "light",
+   "title": "lanternhanginglong",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 25 flat on its own hook, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 25",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "lights/lanternhanginglong",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     25
+    ],
+    "mesh": null
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhangingmedium",
+   "kind": "light",
+   "title": "lanternhangingmedium",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 25 flat on its own hook, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 25",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "lights/lanternhangingmedium",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     25
+    ],
+    "mesh": null
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhangingshort",
+   "kind": "light",
+   "title": "lanternhangingshort",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 26 flat on its own hook, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 26",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "lights/lanternhangingshort",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     26
+    ],
+    "mesh": null
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhook",
+   "kind": "light",
+   "title": "lanternhook",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 27 flat on its LanternHook mesh, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 27",
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin"
+   ],
+   "record": {
+    "prefab": "lights/lanternhook",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     27
+    ],
+    "mesh": "LanternHook"
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhookstandplank",
+   "kind": "light",
+   "title": "lanternhookstandplank",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 27 flat on its LanternHookStand mesh, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 27",
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin"
+   ],
+   "record": {
+    "prefab": "lights/lanternhookstandplank",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     27
+    ],
+    "mesh": "LanternHookStand"
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhookstandpoleshort",
+   "kind": "light",
+   "title": "lanternhookstandpoleshort",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 27 flat on its LanternHookStandOld mesh, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 27",
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin"
+   ],
+   "record": {
+    "prefab": "lights/lanternhookstandpoleshort",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     27
+    ],
+    "mesh": "LanternHookStandOld"
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.lights-lanternhookstandpoletall",
+   "kind": "light",
+   "title": "lanternhookstandpoletall",
+   "description": "the mod's lantern: Daggerfall's TEXTURE.210 record 27 flat on its LanternHookStandOldTall mesh, lit with the mod's light settings (AddBillboardLight)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.210 record 27",
+    "vendor/come-sail-away/Models/extras/prefabs.json",
+    "vendor/come-sail-away/Models/extras/meshes.json",
+    "vendor/come-sail-away/Models/extras/meshes.bin"
+   ],
+   "record": {
+    "prefab": "lights/lanternhookstandpoletall",
+    "kind": "lantern",
+    "billboard": [
+     210,
+     27
+    ],
+    "mesh": "LanternHookStandOldTall"
+   },
+   "target": "a hook, stand or pole point",
+   "attach": [
+    "point",
+    "wall",
+    "ceiling"
+   ],
+   "settings": {
+    "lit": {
+     "type": "bool",
+     "default": true
+    }
+   }
+  },
+  {
+   "id": "come-sail-away.crew-boatswain",
+   "kind": "flat",
+   "title": "boatswain",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 35 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 35",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/boatswain",
+    "kind": "crew",
+    "billboard": [
+     182,
+     35
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-cook",
+   "kind": "flat",
+   "title": "cook",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 8 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 8",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/cook",
+    "kind": "crew",
+    "billboard": [
+     182,
+     8
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-coxswain",
+   "kind": "flat",
+   "title": "coxswain",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.346 record 6 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.346 record 6",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/coxswain",
+    "kind": "crew",
+    "billboard": [
+     346,
+     6
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-master-at-arms",
+   "kind": "flat",
+   "title": "master-at-arms",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.183 record 4 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.183 record 4",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/master-at-arms",
+    "kind": "crew",
+    "billboard": [
+     183,
+     4
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-officer",
+   "kind": "flat",
+   "title": "officer",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 25 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 25",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/officer",
+    "kind": "crew",
+    "billboard": [
+     182,
+     25
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-purser",
+   "kind": "flat",
+   "title": "purser",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 17 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 17",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/purser",
+    "kind": "crew",
+    "billboard": [
+     182,
+     17
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-quartermaster",
+   "kind": "flat",
+   "title": "quartermaster",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 20 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 20",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/quartermaster",
+    "kind": "crew",
+    "billboard": [
+     182,
+     20
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-rowersitting",
+   "kind": "flat",
+   "title": "rowersitting",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 30 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 30",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/rowersitting",
+    "kind": "crew",
+    "billboard": [
+     182,
+     30
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-rowerstanding1",
+   "kind": "flat",
+   "title": "rowerstanding1",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 57 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 57",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/rowerstanding1",
+    "kind": "crew",
+    "billboard": [
+     182,
+     57
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-rowerstanding2",
+   "kind": "flat",
+   "title": "rowerstanding2",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 58 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 58",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/rowerstanding2",
+    "kind": "crew",
+    "billboard": [
+     182,
+     58
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  },
+  {
+   "id": "come-sail-away.crew-surgeon",
+   "kind": "flat",
+   "title": "surgeon",
+   "description": "a crew flat as the mod stands one: Daggerfall's TEXTURE.182 record 19 on its helper, stood on the point by half its height (SetupBillboardHelper)",
+   "law": "src/systems/comeSailAway/csaPlaced.js csaPlacedRecords - a hand-placed hull, prop, lantern or crew flat is a DRESSING instance the sailing pool stands at its pose from the vendored prefab (placed_by rw): a hull so placed is scenery - never a Boat the helm takes, never saved as one, never packed; the Rust twin crates/tuo-sailing/src/placed.rs",
+   "assets": [
+    "ARENA2 TEXTURE.182 record 19",
+    "vendor/come-sail-away/Models/extras/prefabs.json"
+   ],
+   "record": {
+    "prefab": "crew/surgeon",
+    "kind": "crew",
+    "billboard": [
+     182,
+     19
+    ]
+   },
+   "target": "a deck or quay point (the flat faces the player)",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {}
+  }
+ ]
+}

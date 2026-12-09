@@ -1,0 +1,85 @@
+{
+  "$id": "tuo-bench-scenario-v1",
+  "title": "TUO bench scenario, v1",
+  "description": "One repro as data: the boot's URL doors and the director steps that follow. Every field lands on a door or a director command that already exists (src/dev/bench/compile.js); a field not named here is refused, never dropped.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bench", "id", "place"],
+  "$defs": {
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "vec2i": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+    "word": { "type": "string", "minLength": 1, "maxLength": 80 }
+  },
+  "properties": {
+    "bench": { "const": 1, "description": "the format's version" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 64 },
+    "title": { "type": "string", "maxLength": 200 },
+    "notes": { "type": "string", "maxLength": 2000 },
+    "seed": { "type": "integer", "minimum": 1, "description": "session.seed; omit for the browser's own Math.random (seed 0)" },
+    "place": {
+      "type": "object", "additionalProperties": false, "required": ["host"],
+      "properties": {
+        "host": { "type": "string", "enum": ["world", "dungeon", "exterior", "interior"] },
+        "region": { "$ref": "#/$defs/word" },
+        "loc": { "$ref": "#/$defs/word" },
+        "dungeon": { "$ref": "#/$defs/word", "description": "the dungeon host's ?dungeon=<name> (default Privateer's Hold)" },
+        "spawn": { "type": "string", "enum": ["random"] }
+      }
+    },
+    "camera": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["walk", "fly"] },
+        "poseAbs": {
+          "type": "object", "additionalProperties": false, "required": ["pixel", "pos", "yaw", "pitch"],
+          "properties": { "pixel": { "$ref": "#/$defs/vec2i" }, "pos": { "$ref": "#/$defs/vec3" }, "yaw": { "type": "number" }, "pitch": { "type": "number" } }
+        }
+      }
+    },
+    "time": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "tod": { "type": "string", "pattern": "^([01]?[0-9]|2[0-3]):[0-5][0-9]$" },
+        "timescale": { "type": "number", "exclusiveMinimum": 0 },
+        "still": { "type": "boolean" }
+      }
+    },
+    "weather": { "$ref": "#/$defs/word" },
+    "wseed": { "type": "integer", "minimum": 1 },
+    "season": { "type": "string", "enum": ["winter", "rain", "summer"], "description": "the three words scenes/shared.js seasonOverride reads" },
+    "character": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "class": { "type": "integer", "minimum": 0, "maximum": 17 }, "test": { "$ref": "#/$defs/word" } }
+    },
+    "kit": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "spell": { "type": "integer", "minimum": 0 }, "weapon": { "$ref": "#/$defs/word" } }
+    },
+    "items": { "type": "array", "items": { "type": "object" }, "description": "each an actor.give's params, or { index } for actor.equip" },
+    "foes": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "none": { "type": "boolean" }, "spawn": { "type": "array", "items": { "type": "object" }, "description": "each an actor.spawn's params" } }
+    },
+    "features": { "type": "object", "description": "feature doors (door: value), session-only; the compiler holds the list of doors it will write" },
+    "clock": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "fixed": { "type": "number", "exclusiveMinimum": 0, "maximum": 1000 } }
+    },
+    "overlays": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "fps": { "type": "boolean" }, "fpsdebug": { "type": "boolean" } }
+    },
+    "steps": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["call"], "properties": { "call": { "type": "string", "minLength": 3 }, "params": { "type": "object" } } }
+    },
+    "online": { "type": "boolean" },
+    "vary": {
+      "type": "object", "additionalProperties": false, "required": ["field", "values"],
+      "properties": {
+        "field": { "type": "string", "enum": ["character.test", "character.class", "weather", "season", "time.tod", "place.loc"] },
+        "values": { "type": "array", "minItems": 2, "items": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "integer" }] } }
+      }
+    }
+  }
+}

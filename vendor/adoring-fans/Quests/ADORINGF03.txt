@@ -1,0 +1,855 @@
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: ADORINGF03
+DisplayName: An Adoring Fan
+
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> By Azura, by Azura, by Azura!
+<ce> It's %pcn!
+<ce> I can't believe it's you! 
+<ce> Standing here! 
+<ce> Next to me!
+<ce> Wow! 
+<ce> You're the greatest of heroes! 
+<ce> %cn is full of praise for you!
+<ce> I saw you fight once! 
+<ce> You're the best! 
+<ce> Can I... Can I follow you around? 
+<ce> I won't get in the way!
+<--->
+<ce> Wait! Wait, wait, wait!
+<ce> It's you, isn't it!
+<ce> %pcn!
+<ce> You're my favorite adventurer!
+<ce> A real hero in these parts!
+<ce> I've heard so much about you!
+<ce> I'm your number one fan!
+<ce> Please ... please say I can follow you!
+<ce> Pretty please?
+<ce> I'm begging you?
+<ce> You won't even notice I'm there!
+<--->
+<ce> Oh my %god!
+<ce> It's ... It's %pcn, isn't it!
+<ce> Quick! Quick, somebody!
+<ce> Get an artist!
+<ce> They can do some quick sketches ...
+<ce> some preliminary drawings for a portrait!
+<ce> A portrait of me, _qgiver_,
+<ce> with the great hero, %pcn!
+<ce> I'll be able to prove to everyone I met you!
+<ce> Or! Or, better still ...
+<ce> Please, please, please ...
+<ce> Can I follow you, %hnr?
+<ce> I admire you so much!
+<ce> I'll be your side-kick ... or squire!
+<ce> Anything! Just let me come with you!
+
+RefuseQuest:  [1001]
+<ce> Aw gee!
+<ce> You sure? 
+<ce> Okay, well, I'll be hanging around here if you need
+<ce> someone to worship the ground you walk on.
+<ce> Bye!
+<--->
+<ce> I'm not going to lie ...
+<ce> I'm devastated!
+<ce> I'll just stay here and live my miserable life then ...
+<ce> here, all alone, pining after you!
+
+AcceptQuest:  [1002]
+<ce> Golly, you're the best!
+<ce> I'm going to follow you and watch you and
+<ce> worship the ground you walk on!
+<ce> Let's go!
+
+QuestFail:   [1003]
+<ce> (_qgiver_)
+<ce> That's it!
+<ce> It breaks my heart, but aw gee!
+<ce> Your criminal activities have become too
+<ce> dark for me to be a party to!
+<ce> You're not the hero I thought you were!
+<ce> Good bye, %pcn.
+<ce> I can follow you no longer!
+
+QuestLogEntry:  [1010]
+%qdt
+I met _qgiver_ in __qgiver_ 
+of ___qgiver_. They're my biggest fan
+apparently. I agreed to let them follow me.
+I hope I don't regret my decision.
+
+Message:  1011
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> Don't die on me, %hnr!
+<ce> My life will have no meaning ...
+<ce> so I'll do all I can to sooth your pain
+<ce> and tend your wounds!
+<--->
+<ce> (_qgiver_)
+<ce> Oh %god! %pcn!
+<ce> You can't die ... what will I do
+<ce> with my life?!
+<ce> Let's see if I can fix you up a little!
+<--->
+<ce> (_qgiver_)
+<ce> May the divines forbid you should
+<ce> die right here, %hnr!
+<ce> Rest assured I'd build a shrine
+<ce> to your eternal memory ...
+<ce> but let me try tending your wounds first!
+<--->
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> You're in real bad shape, %hnr!
+<ce> Let me tend your wounds.
+
+Message:  1012
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> You look ready to drop!
+<ce> Remember you're a hero, %hnr.
+<ce> Hero's will not stop, ever!
+<ce> Until their quest is done!
+<--->
+<ce> (_qgiver_)
+<ce> You look really tired, %hnr.
+<ce> You've got to power through it!
+<ce> Keep going, for just a bit longer!
+<ce> You can sleep when you're dead!
+<--->
+<ce> (_qgiver_)
+<ce> You're looking a bit rough, %hnr.
+<ce> We got places to go, people to meet!
+<ce> Don't you dare give up now!
+<ce> Come on! Let's go-go-go!
+<--->
+<ce> (_qgiver_)
+<ce> You look as rough as I feel.
+<ce> Pull yourself together %ra?
+<ce> We gotta keep going!
+<ce> Let's DO THIS!
+
+Message:  1013
+<ce> (_qgiver_)
+<ce> Far be it from me to criticise your choices, %hnr.
+<ce> But is a life of crime really the life
+<ce> for a hero such as you?
+<ce> I heard someone whisper you are %ltn!
+<--->
+<ce> (_qgiver_)
+<ce> Your criminal infamy is making me uneasy.
+<ce> Here in %reg they are saying
+<ce> you are %ltn!
+<ce> It's not very heroic, now is it?
+<--->
+<ce> (_qgiver_)
+<ce> If you must break the law, can you at least
+<ce> do it more carefully and not be seen
+<ce> doing it. Your reputation is everything!
+<ce> And round here they are saying you are %ltn.
+<--->
+<ce> (_qgiver_)
+<ce> From what I've heard, your reputation in these
+<ce> parts is that you are %ltn!
+<ce> It's hardly fitting for a hero such as you.
+
+Message:  1014
+<ce> (_qgiver_)
+<ce> Woah!
+<ce> %oth!
+<ce> This is all WAY too much for me!
+<ce> I'll find you when you're more yourself!
+<--->
+<ce> (_qgiver_)
+<ce> Calm down, calm down!
+<ce> Please! No hurt me.
+<ce> I can see you're having one of your turns!
+<ce> I'll come back when it's all over!
+<--->
+<ce> (_qgiver_)
+<ce> There, there. Easy, easy!
+<ce> Me your friend!
+<ce> Good Lycan ... I'll return when
+<ce> you're feeling more ... human.
+
+Message:  1015
+<ce> (_qgiver_)
+<ce> Woah! I'm glad that's over and you're
+<ce> back to normal ... you are back to normal,
+<ce> aren't you, %hnr?
+<--->
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> That was scary!
+<ce> The things I've seen, %hnr!
+<ce> But at least you're yourself once more.
+<--->
+<ce> (_qgiver_)
+<ce> I thought you were gonna eat me for
+<ce> a minute there ... thank %god
+<ce> that's over ... at least, 
+<ce> for now, anyway.
+
+Message:  1016
+<ce> (_qgiver_)
+<ce> I'll clean your boots while you sleep, shall I!
+<ce> Luckily, I've got plenty of spittle!
+<--->
+<ce> (_qgiver_)
+<ce> I'll just curl up at your feet, shall I!
+<ce> Like the faithful little dog that I am!
+<--->
+<ce> (_qgiver_)
+<ce> Yay! I get to sleep with my favorite person...
+<ce> Oh! Sorry! Yes %hnr, of course.
+<ce> I'll just sleep on the floor over here then!
+<ce> Out of the way ... not bothering anyone!
+<--->
+<ce> (_qgiver_)
+<ce> Ahh, finally! A rest.
+<ce> My feet are killing me!
+<--->
+<ce> (_qgiver_)
+<ce> I could sleep like a log!
+<ce> Sweet, sweet sleep!
+
+Message:  1017
+<ce> (_qgiver_)
+<ce> Yawn!
+<ce> I hope you slept better than I did, %hnr?
+<ce> Just couldn't get comfortable.
+<--->
+<ce> (_qgiver_)
+<ce> We're getting up already!
+<ce> %oth!
+<ce> I just nodded off!
+<--->
+<ce> (_qgiver_)
+<ce> Another day, another gold piece!
+<ce> Let's do this!
+<--->
+<ce> (_qgiver_)
+<ce> Buuurrp!
+<ce> Ugh!
+<ce> Why is morning breath so disgusting?
+<--->
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> I feel like death warmed up!
+
+Message:  1018
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> I hate waiting!
+<--->
+<ce> (_qgiver_)
+<ce> %god! I'm bored.
+<ce> How about a joke?
+<ce> %jok
+<ce> Get it? Do you get it? Do you?
+<ce> No? Me neither.
+<--->
+<ce> (_qgiver_)
+<ce> Golly, my legs are going stiff!
+<ce> Are we waiting here much longer, %hnr?
+<ce> I'll do some running on the spot then ...
+<ce> and maybe some jumping up and down.
+<ce> Might as well do some training while we're,
+<ce> you know, just standing here.
+<--->
+<ce> (_qgiver_)
+<ce> Here's a joke for ya ...
+<ce> %jok
+<ce> Babum-shhh!
+
+Message:  1019
+<ce> (_qgiver_)
+<ce> They're oppressing us!
+<ce> They're oppressing us!
+<--->
+<ce> (_qgiver_)
+<ce> City Watch brutality!
+<ce> City Watch brutality!
+<--->
+<ce> (_qgiver_)
+<ce> Don't let the bastards get you down, %pcn!
+<ce> I'll be waiting for you when you get out!
+
+Message:  1020
+<ce> (_qgiver_)
+<ce> Wait! What?!
+<ce> You're a vampire!
+<ce> I'm getting as far from you as I can!
+<--->
+<ce> (_qgiver_)
+<ce> You're no hero ...
+<ce> you're a blood-sucking vampire!
+<ce> I can't do this, I can follow
+<ce> you no longer!
+<--->
+<ce> (_qgiver_)
+<ce> Woah! You're a Vampire!
+<ce> Please don't kill me!
+<ce> And to think, I was a fan of
+<ce> a no good, bloodsucker!
+<ce> Not any more, you monster!
+<ce> I'm gone!
+
+Message:  1021
+<ce> (_qgiver_)
+<ce> Smells like death round here!
+<ce> I'm getting a bad feeling about this!
+<--->
+<ce> (_qgiver_)
+<ce> Ugh! What's that rotting putrid smell?
+<ce> Is it me or is it you?
+<--->
+<ce> (_qgiver_)
+<ce> I suddenly got the creeps!
+<ce> Maybe we should turn round.
+<--->
+<ce> (_qgiver_)
+<ce> Please don't tell me we're actually going
+<ce> to visit that graveyard and ...
+<ce> you know, enter the crypt!
+<ce> All you ever find is some old boots and
+<ce> a few rusty weapons!
+<ce> I mean! Is it ever worth it, %hnr?
+
+Message:  1022
+<ce> (_qgiver_)
+<ce> Ughhhh!!!
+<ce> Something cold and clammy just brushed my face!
+<--->
+<ce> (_qgiver_)
+<ce> %oth ... it's spooky here!
+<ce> I really don't like it!
+<ce> Let's leave!
+<--->
+<ce> (_qgiver_)
+<ce> Brrrrrh ... I just got a chill down my spine!
+<ce> Like the cold hand of death just reached
+<ce> out and touched me on the shoulder!
+<--->
+<ce> (_qgiver_)
+<ce> %god! I hate graveyards!
+<ce> They remind me of my mortality!
+<ce> Just think ... we'll all end up dead and
+<ce> buried in a place just like this!
+
+Message:  1023
+<ce> (_qgiver_)
+<ce> Seriously?
+<ce> You're gonna head into this %ct?
+<ce> I hope the quest, or whatever it is
+<ce> that brings us here, is worth it!
+<--->
+<ce> (_qgiver_)
+<ce> There aren't gonna be spiders in this
+<ce> %ct are there?
+<ce> I hate spiders!
+<--->
+<ce> (_qgiver_)
+<ce> This %ct looks like it might have spiders!
+<ce> GIANT spiders!
+<ce> Lots of them!
+<ce> Or even worse, scorpions!
+<ce> GIANT scorpions!
+<ce> Let's just skip this one.
+<ce> Please!
+<--->
+<ce> (_qgiver_)
+<ce> Oh look! A %ct.
+<ce> I bet it's dangerous in there!
+<ce> Imagine getting trapped in a place like that!
+<ce> We're not entering it, are we?
+<ce> Are we, %hnr?!
+<--->
+<ce> (_qgiver_)
+<ce> There was me, innocently enjoying the countryside,
+<ce> and then you bring us to this dreadful %ct!
+<ce> Talk about killing the mood, %hnr!
+<--->
+<ce> (_qgiver_)
+<ce> Oooh! I don't like the look of that %ct!
+<ce> That's not where we're going is it?
+<ce> We are just passing by, aren't we?
+<--->
+<ce> (_qgiver_)
+<ce> So this is %cn.
+<ce> I always wondered what it would look like.
+<ce> Well, now that we've seen it, can we go?
+<ce> %hnr?
+<--->
+<ce> (_qgiver_)
+<ce> I've heard a lot said about %cn.
+<ce> If even only half of it is true,
+<ce> I've learned enough to not want to go there.
+
+Message:  1024
+<ce> (_qgiver_)
+<ce> Ugh!
+<ce> This %ct gives me the heebie-jeebies!
+<--->
+<ce> (_qgiver_)
+<ce> Oh my gods, what was that!
+<ce> Oh!
+<ce> Wait.
+<ce> It's nothing!
+<ce> It was nothing.
+<ce> Panic over.
+<--->
+<ce> (_qgiver_)
+<ce> I keep hearing a strange noise.
+<ce> Can you hear it?
+<ce> It's like a hundred or so warriors in a distant
+<ce> and deep hall somewhere all shouting
+<ce> "Hurrraaaagh" at the same time.
+<ce> It's the weirdest thing!
+<--->
+<ce> (_qgiver_)
+<ce> I swear, if I hear another chain clank,
+<ce> I'll have a nervous breakdown!
+<--->
+<ce> (_qgiver_)
+<ce> Pssst!
+<ce> %pcf!
+<ce> Someone's following us, I'm sure of it.
+<ce> Can you hear that?!
+<ce> Footsteps following us!
+<ce> Oh wait ... it's an echo.
+<ce> Hahaha, our own footsteps echoing!
+<ce> Phew! That's a relief.
+<--->
+<ce> (_qgiver_)
+<ce> There's a strange smell in here.
+<ce> Can you smell that?
+<ce> (sniffs armpit)
+<ce> Oh, it's me!
+<--->
+<ce> (_qgiver_)
+<ce> SPIDER!!!
+<ce> Oh, wait!
+<ce> It's just my shadow!
+<--->
+<ce> (_qgiver_)
+<ce> Drip, drip, drip!
+<ce> If I hear another drip drop,
+<ce> I swear I'll go mad!
+<--->
+<ce> (_qgiver_)
+<ce> %oth!
+<ce> It'd be so easy to get lost in this %ct!
+<ce> It's like a ginormous maze in here!
+<ce> But we're not lost, are we %hnr?
+<ce> You do know where we're going?
+<ce> You will be able to get us out again?
+<ce> Won't you? %hnr?
+
+Message:  1025
+<ce> (_qgiver_)
+<ce> Oh, thank %god!
+<ce> A %ct with actual walls.
+<ce> I feel safer already.
+<--->
+<ce> (_qgiver_)
+<ce> So this is %cn!
+<ce> Nice thick walls ...
+<ce> makes me feel all safe and secure.
+<--->
+<ce> (_qgiver_)
+<ce> Well, will you look at that!
+<ce> Civilisation at last.
+<--->
+<ce> (_qgiver_)
+<ce> I hear that %nt is the
+<ce> place to be in %cn.
+<ce> We should check it out!
+<--->
+<ce> (_qgiver_)
+<ce> I hope there are some good taverns
+<ce> here in %cn.
+<ce> I need a drink so bad!
+
+Message:  1026
+<ce> (_qgiver_)
+<ce> Ugh, I think I stepped in something.
+<--->
+<ce> (_qgiver_)
+<ce> Hahaha! You trod in something!
+<--->
+<ce> (_qgiver_)
+<ce> Ugh! That smell of manure is a little
+<ce> overpowering isn't it, %hnr!
+<--->
+<ce> (_qgiver_)
+<ce> Oh, a farm!
+<ce> How rustic!
+<ce> It's so wholesome and bucolic ...
+<ce> it makes me want to retch!
+<--->
+<ce> (_qgiver_)
+<ce> Not another farm!
+<ce> Sheesh! Farmers, eh?
+<ce> They're always so hearty and full of rude health,
+<ce> but do they have to be so... in your face about it?
+
+Message:  1027
+<ce> (_qgiver_)
+<ce> I hear that %nt is the
+<ce> place to be in %cn.
+<ce> We should stay there!
+<--->
+<ce> (_qgiver_)
+<ce> I hope there's a decent tavern
+<ce> in this %ct.
+<--->
+<ce> (_qgiver_)
+<ce> Ah! It's places like this that make
+<ce> traveling the roads worthwhile!
+<--->
+<ce> (_qgiver_)
+<ce> Oh, %cn.
+<ce> Doesn't this %ct have
+<ce> a world famous tavern?
+<ce> I think it's called The Goat and ... something?
+<ce> Or is it The King's ... something or other?
+<ce> No! It's %nt!
+<ce> That's it.
+<--->
+<ce> (_qgiver_)
+<ce> Does it strike you as weird that
+<ce> %cn doesn't have a
+<ce> tavern named %cn?
+<ce> It does me.
+<ce> Keeps me awake at night.
+
+Message:  1028
+<ce> (_qgiver_)
+<ce> So, this is %cbd.
+<ce> Lets see what drinks they have on offer.
+<--->
+<ce> (_qgiver_)
+<ce> Ooh, ooh! Shall we sit here?
+<ce> No, what about here?
+<ce> Or how about over there?
+<ce> What? Stand right here?
+<ce> Oh okay, %hnr.
+<ce> You're the boss.
+<--->
+<ce> (_qgiver_)
+<ce> I got a joke for you.
+<ce> %jok
+<ce> Hahaha ... priceless!
+<--->
+<ce> (_qgiver_)
+<ce> Hey! Hey, hey, hey!
+<ce> This is the great hero %pcn!
+<ce> And I'm %g3 bestest friend _qgiver_ ...
+<ce> who wants to buy us a couple of drinks?
+<--->
+<ce> (_qgiver_)
+<ce> Hmmm. The clientele seem a bit dodgy in here,
+<ce> better keep one hand on your purse and
+<ce> the other on your weapon!
+<--->
+<ce> (_qgiver_)
+<ce> Innkeeper!
+<ce> Can I have a straw with my beer?
+<ce> What? You don't have straws?
+<ce> Wow. The service in here is terrible.
+<--->
+<ce> (_qgiver_)
+<ce> Pssst!
+<ce> That innkeeper looks a bit shady ...
+<ce> make sure you check your change after
+<ce> you've paid.
+<--->
+<ce> (_qgiver_)
+<ce> What's this place called?
+<ce> %cbd?
+<ce> That's a funny name for a tavern, isn't it?
+<ce> Bit of an odd juxtaposition, if truth be told.
+<ce> The mind boggles.
+
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _initialdelay_ 01:00
+Clock _healthcooloff_ 24:00
+Clock _fatiguecooloff_ 24:00
+Clock _criminalcooloff_ 48:00
+Clock _sleepcooloff_ 24:00
+Clock _waiting_ 1:00
+Clock _loiteringcooloff_ 24:00
+Clock _graveyarddelay_ 0:30 1:00
+Clock _graveyardcooloff_ 2.00:00
+Clock _dungeondelay_ 2:00 4:00
+Clock _dungeoncooloff_ 7.00:00
+Clock _citycooloff_ 4.00:00
+Clock _farmcooloff_ 4.00:00
+Clock _tavernhomecooloff_ 4.00:00
+Clock _taverndelay_ 00:01
+Clock _taverncooloff_ 24:00
+
+-- Quest start-up:
+	hide npc _qgiver_
+	add _qgiver_ face
+	log 1010 step 0
+	start timer _initialdelay_
+	pc at any tavern set _tavern_
+
+variable _initialdelay_
+variable _tavern_
+
+_lowhealth_ task:
+	player health is less than 10%
+
+_lowfatigue_ task:
+	player fatigue is less than 10%
+
+_minorcriminal_ task:
+	player legal repute is lower than -10
+
+_majorcriminal_ task:
+	player legal repute is lower than -40
+
+_beastform_ task:
+	player current-state is in beast form
+
+_resting_ task:
+	player current-state is resting
+
+_loitering_ task:
+	player current-state is loitering
+
+_getarrested_ task:
+	player current-state is arrested
+
+_vampire_ task:
+	player current-state is vampire
+
+_healthboost_ task:
+	when _lowhealth_ and _initialdelay_
+	say 1011
+	increase player health by 33%
+	start timer _healthcooloff_
+
+_healthcooloff_ task:
+	clear _healthboost_
+	clear _healthcooloff_
+
+_fatigueboost_ task:
+	when _lowfatigue_ and _initialdelay_
+	say 1012
+	increase player fatigue by 44%
+	start timer _fatiguecooloff_
+
+_fatiguecooloff_ task:
+	clear _fatigueboost_
+	clear _fatiguecooloff_
+
+_minorcriminalplea_ task:
+	when _minorcriminal_ and _initialdelay_ and not _majorcriminal_
+	say 1013
+	start timer _criminalcooloff_
+
+_criminalcooloff_ task:
+	clear _minorcriminalplea_
+	clear _criminalcooloff_
+
+_majorcriminalplea_ task:
+	when _majorcriminal_ and _initialdelay_
+	say 1003
+	drop _qgiver_ face
+	end quest
+	
+_whenbeastform_ task:
+	when _beastform_
+	drop _qgiver_ face
+	say 1014
+	setvar _lycanthropy_
+	clear _notbeastform_
+
+variable _lycanthropy_
+
+_notbeastform_ task:
+	when _lycanthropy_ and not _beastform_
+	add _qgiver_ face
+	say 1015
+	clear _whenbeastform_
+	clear _lycanthropy_
+
+_whenresting_ task:
+	when _resting_ and _initialdelay_
+	say 1016
+	setvar _sleeping_
+
+variable _sleeping_
+
+_wakingup_ task:
+	when _sleeping_ and not _resting_
+	say 1017
+	start timer _sleepcooloff_
+
+_sleepcooloff_ task:
+	clear _whenresting_
+	clear _sleeping_
+	clear _wakingup_
+	clear _sleepcooloff_
+
+_whenloitering_ task:
+	when _loitering_ and _initialdelay_
+	start timer _waiting_
+	start timer _loiteringcooloff_
+
+_waiting_ task:
+	say 1018
+
+_loiteringcooloff_ task:
+	clear _whenloitering_
+	clear _waiting_
+	clear _loiteringcooloff_
+
+_whenarrested_ task:
+	when _getarrested_ and not _majorcriminal_
+	say 1019
+
+_isvampire_ task:
+	when _vampire_ and _initialdelay_
+	say 1020
+	drop _qgiver_ face
+	end quest
+
+_entersgraveyard_ task:
+	when pc enters graveyard
+	clear _exitsgraveyard_
+
+_exitsgraveyard_ task:
+	when pc exits graveyard
+	clear _entersgraveyard_
+
+_ingraveyard_ task:
+	when _entersgraveyard_ and not _graveyarddelay_
+	say 1021
+	start timer _graveyarddelay_
+	start timer _graveyardcooloff_
+
+variable _graveyarddelay_
+
+_graveyardcomment_ task:
+	when _entersgraveyard_ and _graveyarddelay_
+	say 1022
+
+_graveyardcooloff_ task:
+	clear _ingraveyard_
+	clear _graveyarddelay_
+	clear _graveyardcomment_
+	clear _graveyardcooloff_
+
+_entersdungeon_ task:
+	when pc enters keep
+	when pc enters labyrinth
+	when pc enters ruin
+	when pc enters coven
+	clear _exitsdungeon_
+
+_exitsdungeon_ task:
+	when pc exits keep
+	when pc exits labyrinth
+	when pc exits ruin
+	when pc exits coven
+	clear _entersdungeon_
+
+_indungeon_ task:
+	when _entersdungeon_ and not _dungeondelay_
+	say 1023
+	start timer _dungeondelay_
+	start timer _dungeoncooloff_
+
+variable _dungeondelay_
+
+_dungeoncomment_ task:
+	when _entersdungeon_ and _dungeondelay_
+	say 1024
+
+_dungeoncooloff_ task:
+	clear _indungeon_
+	clear _dungeondelay_
+	clear _dungeoncomment_
+	clear _dungeoncooloff_
+
+_enterscity_ task:
+	when pc enters city
+	clear _exitscity_
+
+_exitscity_ task:
+	when pc exits city 
+	clear _enterscity_
+
+_incity_ task:
+	when _enterscity_ and _initialdelay_
+	say 1025
+	start timer _citycooloff_
+
+_citycooloff_ task:
+	clear _incity_
+	clear _citycooloff_
+
+_entersfarm_ task:
+	when pc enters farmhome 
+	clear _exitsfarm_
+
+_exitsfarm_ task:
+	when pc exits farmhome
+	clear _entersfarm_
+
+_infarm_ task:
+	when _entersfarm_
+	say 1026
+	start timer _farmcooloff_
+
+_farmcooloff_ task:
+	clear _infarm_
+	clear _farmcooloff_
+
+_enterstavernhome_ task:
+	when pc enters tavernhome
+	clear _exitstavernhome_
+
+_exitstavernhome_ task:
+	when pc exits tavernhome
+	clear _enterstavernhome_
+
+_intavernhome_ task:
+	when _enterstavernhome_
+	say 1027
+	start timer _tavernhomecooloff_
+
+_tavernhomecooloff_ task:
+	clear _intavernhome_
+	clear _tavernhomecooloff_
+
+_intavern_ task:
+	when _tavern_ and _initialdelay_
+	start timer _taverndelay_
+	start timer _taverncooloff_
+
+variable _taverndelay_
+
+_taverncomment_ task:
+	when _tavern_ and _taverndelay_
+	say 1028
+
+_taverncooloff_ task:
+	clear _intavern_
+	clear _taverndelay_
+	clear _taverncomment_
+	clear _taverncooloff_

@@ -1,0 +1,252 @@
+Quest: AZCULTEXITFARM_HOMEPOORGOOD3
+    DisplayName: SIGIL Good Generic Event for Poor Homes 3
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Group of battle mages presumably coming from __town_ Mage's Guild 
+<ce> lured a group of orcs pillaging %crn undefended settlements into 
+<ce> the deadly trap with your indirect help.
+
+Message:  1021
+<ce> The ambush was a success!
+<--->
+<ce> You helped us a lot.
+<--->
+<ce> Glad you're on our side, %ra.
+
+QBN:
+
+Place _town_ remote magery
+Foe _ally11_ is Battle_mage
+Foe _ally12_ is Mage
+Foe _ally13_ is Spellsword
+Foe _ally14_ is Battle_mage
+Foe _ally15_ is Spellsword
+Foe _ally16_ is Nightblade
+Foe _ene11_ is Orc
+Foe _ene12_ is Orc
+Foe _ene13_ is Orc
+Foe _ene14_ is Orc_shaman
+Foe _ene15_ is Orc
+Foe _ene16_ is Orc_sergeant
+Foe _ene17_ is Orc
+Foe _ene18_ is Orc
+
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:02
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+    create foe _ene11_ every 0 minutes 1 times with 100% success
+    create foe _ene12_ every 0 minutes 1 times with 100% success
+    create foe _ene13_ every 0 minutes 1 times with 100% success
+    create foe _ene14_ every 0 minutes 1 times with 100% success
+    create foe _ene15_ every 0 minutes 1 times with 100% success
+    create foe _ene16_ every 0 minutes 1 times with 100% success
+    create foe _ene17_ every 0 minutes 1 times with 100% success
+    create foe _ene18_ every 0 minutes 1 times with 100% success
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _ene11_ infighting true
+    change foe _ene12_ infighting true
+    change foe _ene13_ infighting true
+    change foe _ene14_ infighting true
+    change foe _ene15_ infighting true
+    change foe _ene16_ infighting true
+    change foe _ene17_ infighting true
+    change foe _ene18_ infighting true
+    change foe _ene11_ team 0
+    change foe _ene12_ team 0
+    change foe _ene13_ team 0
+    change foe _ene14_ team 0
+    change foe _ene15_ team 0
+    change foe _ene16_ team 0
+    change foe _ene17_ team 0
+    change foe _ene18_ team 0
+    clear _teamfight1_
+
+_talking_ task:
+    say 1020
+    start task _teamfight2_
+    create foe _ally11_ every 0 minutes 1 times with 100% success
+    create foe _ally12_ every 0 minutes 1 times with 100% success
+    create foe _ally13_ every 0 minutes 1 times with 100% success
+    create foe _ally14_ every 0 minutes 1 times with 100% success
+    create foe _ally15_ every 0 minutes 1 times with 100% success
+    create foe _ally16_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _ally11_ infighting true
+    change foe _ally12_ infighting true
+    change foe _ally13_ infighting true
+    change foe _ally14_ infighting true
+    change foe _ally15_ infighting true
+    change foe _ally16_ infighting true
+    change foe _ally11_ team 1
+    change foe _ally12_ team 1
+    change foe _ally13_ team 1
+    change foe _ally14_ team 1
+    change foe _ally15_ team 1
+    change foe _ally16_ team 1
+    clear _teamfight2_
+
+_click1_ task:
+    clicked foe _ally11_
+
+_click2_ task:
+    clicked foe _ally12_
+
+_click3_ task:
+    clicked foe _ally13_
+
+_click4_ task:
+    clicked foe _ally14_
+
+_click5_ task:
+    clicked foe _ally15_
+
+_click6_ task:
+    clicked foe _ally16_
+
+_killen1_ task:
+    killed 1 _ene11_ 
+
+_killen2_ task:
+    killed 1 _ene12_
+
+_killen3_ task:
+    killed 1 _ene13_
+
+_killen4_ task:
+    killed 1 _ene14_
+
+_killen5_ task:
+    killed 1 _ene15_
+
+_killen6_ task:
+    killed 1 _ene16_
+
+_killen7_ task:
+    killed 1 _ene17_
+
+_killen8_ task:
+    killed 1 _ene18_
+
+_pac_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_
+    restrain foe _ally11_
+    restrain foe _ally12_
+    restrain foe _ally13_
+    restrain foe _ally14_
+    restrain foe _ally15_
+    restrain foe _ally16_ 
+
+_talk1_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_ and _click1_ 
+    say 1021
+    clear _talk1_
+
+_talk2_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_ and _click2_
+    say 1021
+    clear _talk2_
+
+_talk3_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_ and _click3_
+    say 1021
+    clear _talk3_
+
+_talk4_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_ and _click4_
+    say 1021
+    clear _talk4_
+
+_talk5_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_ and _click5_
+    say 1021
+    clear _talk5_
+
+_talk6_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _killen6_ and _killen7_ and _killen8_ and _click6_
+    say 1021
+    clear _talk6_
+
+_injury11_ task:
+    injured _ally11_
+    cast Heal spell on _ally11_
+    cast Nimbleness spell on _ally11_
+    cast Feet_of_Notorgo spell on _ally11_
+    cast Feet_of_Notorgo spell on _ally11_
+    clear _injury11_
+
+_injury12_ task:
+    injured _ally15_
+    cast Heal spell on _ally15_
+    cast Nimbleness spell on _ally15_
+    cast Feet_of_Notorgo spell on _ally15_
+    cast Feet_of_Notorgo spell on _ally15_
+    clear _injury12_
+
+_injury13_ task:
+    injured _ally13_
+    cast Heal spell on _ally13_
+    cast Nimbleness spell on _ally13_
+    cast Feet_of_Notorgo spell on _ally13_
+    cast Feet_of_Notorgo spell on _ally13_
+    clear _injury13_
+
+_injury14_ task:
+    injured _ally16_
+    cast Heal spell on _ally16_
+    cast Nimbleness spell on _ally16_
+    cast Feet_of_Notorgo spell on _ally16_
+    cast Feet_of_Notorgo spell on _ally16_
+    clear _injury14_
+
+_injury15_ task:
+    injured _ally12_
+    cast Heal spell on _ally12_
+    cast Shield spell on _ally12_
+    cast Shield spell on _ally12_
+    cast Feet_of_Notorgo spell on _ally12_
+    clear _injury15_
+
+_injury16_ task:
+    injured _ally14_
+    cast Heal spell on _ally14_
+    cast Nimbleness spell on _ally14_
+    cast Feet_of_Notorgo spell on _ally14_
+    cast Feet_of_Notorgo spell on _ally14_
+    clear _injury16_
+
+_injury23_ task:
+    injured _ene16_
+    cast Orc_Strength spell on _ene16_
+
+_injury24_ task:
+    injured _ene14_
+    cast Feet_of_Notorgo spell on _ene14_
+    cast Resist_Shock spell on _ene14_
+
+_cooldown_ task:
+    end quest

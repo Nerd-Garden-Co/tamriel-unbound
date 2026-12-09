@@ -1,0 +1,1401 @@
+-- THE TUTORIAL
+-- QUESTLINE - every page of systems/tutorialCatalogue.js (71), in the catalogue's order, as the journal's ten steps
+-- filed where they apply: the start's dungeon, the first town, the first tavern, shop, bank, guild and temple, the
+-- road out, the first level, the first night, and the online pages last. Begun for every new
+-- character at the starts' hand-off (scenes/quest/questBridge.js GAME_START_QUESTS), never protected: Abandon on the
+-- Quests tab sets it aside and Reclaim takes it up again (quest/machine.js). Keys are named as they ship
+-- (systems/inputActions.js DEFAULT_BINDINGS); a rebound key is found under Settings > Controls, as every page says.
+-- TUTOR3 (owner 2026-11-23: "Put an NPC in the starting Dungeon for now - we can give it a text-based quest system
+-- that goes through how to play while the voice gets recorded"): THE GUIDE - Oswin Greyquill (starts/tutorGuide.js),
+-- one person placed at the dungeon every start wakes in, who, clicked, says the lessons below in the catalogue's
+-- order: the first click the welcome, each later click the first lesson not yet said, each said (_sNN_) once, by one
+-- `say`; nothing he teaches pops up unasked. Past the last word a click asks again (1081). Every `say` of his carries a VOICE
+-- hook, `-- VOICE: <message id> <speaker> <cue>`, the message id being the key a recording is filed under.
+-- The coverage sheet beside this file (_TUTOR_TUO.coverage.json) maps each page to the messages that carry it, and
+-- test/systems/starts/tutor2_questline.test.js holds it to the catalogue; tutor3_guide.test.js walks the guide. A
+-- `say` ends its task's tick (Quest.cs QuestBreak), so each popup is its task's last word.
+Quest: _TUTOR_TUO
+DisplayName: Learning the Land
+-- Message panels
+QRC:
+
+QuestLogEntry:  [1010]
+%qdt:
+ I am new to this land and I have resolved to learn
+ its ways as I go. The lessons will come to me where
+ they apply, and I will keep each one here. If I
+ tire of them, the Quests tab of the menu lets me
+ abandon this undertaking, and reclaim it from the
+ same tab when I am ready for more.
+
+Message:  1011
+%qdt:
+ THE BASICS. W, A, S and D move me and the mouse
+ looks; Left Shift runs, Space jumps and C crouches.
+ I can jump at a ledge to climb it, or hold forward
+ against a wall. Y frees the cursor and frees it
+ again to look. Left Alt holds the mode wheel for
+ Steal, Grab, Info and Talk; E or a left click uses
+ what my crosshair rests on, and the words under it
+ say what will happen. The three bars are health,
+ fatigue and magicka; the compass points to the
+ quest I track; the hotbar holds items and spells.
+ F6 is my pack, F5 my character, L my quests, M the
+ map, I where I am and the date. Escape opens the
+ menu, where the System tab saves and loads; F9
+ quicksaves and F11 loads it. What you see, hear and
+ hold is set under Settings, and keys are changed
+ under Settings > Controls.
+
+Message:  1012
+%qdt:
+ THE DARK PLACES. Dungeons are big and easy to get
+ lost in: M shows the parts I have walked, drag
+ moves it, scroll zooms it and a right click sets a
+ waypoint. I look for levers and hidden doors and
+ leave the way I came in. Coffins, shelves, graves,
+ chests and crates can be searched for gold, for
+ nothing, or for something best left asleep. A torch
+ or lantern in my off hand lights the dark: O lights
+ or douses it, G drops it, X throws a torch, and a
+ two-handed weapon puts it out. P takes everything
+ from a body or a pile and J opens the pile. An
+ item's colour is its rarity, Common, Magic, Rare or
+ Legendary, and the rarer the better. F6 opens my
+ pack: I put a thing on my body to wear it, wear
+ armour wherever I can, use a weapon I am skilled
+ with and sell what I need not carry. My wallet
+ counts my gold and holds letters of credit,
+ Deadlands Embers and Welkynd Shards, and online my
+ account's silver. The keys 1 and 2 use what I set
+ on the hotbar, 3 casts its spell, 4 uses my off
+ hand and 5 to 0 the rest; I point at a thing in my
+ pack and choose its slot. Some enchanted items work
+ while worn; others I use with U, and each use wears
+ the item, so I keep it repaired.
+
+Message:  1013
+%qdt:
+ FIGHTING, MAGIC AND MYSELF. Z draws my weapon and
+ the right mouse button swings it, the swing
+ following the mouse; H swaps hands, and some
+ weapons carry a technique on a key of its own (see
+ Controls) that costs fatigue and waits to cool. To
+ miss a lot is low skill or a weak weapon, and I can
+ always run. If I die online I wake at the nearest
+ temple, town or graveyard a tenth of my carried
+ gold poorer, banked gold safe; offline an Enduring
+ family puts me back on my feet a little older, a
+ Bloodline family buries me and my heir goes on,
+ and with Project Legacy off I load a save.
+ Backspace opens my spellbook, where I pick a spell
+ and cast it with the swing button; Q casts the
+ last spell again and the backquote key cancels it.
+ The Mages Guild sells spells and lets me make my
+ own from up to three effects, each with a duration,
+ a chance and a magnitude, then a target and an
+ element, the stronger the dearer to make and to
+ cast. Summoners at the Mages Guild, some temples
+ and the witch covens call a Daedra Prince for a
+ fee on the Prince's own days; do what is asked and
+ an artifact is mine. F5 shows my attributes, my
+ skills and my standing with every faction. Skills
+ rise as I use them, and when my main skills have
+ risen enough I gain a level and spend its points on
+ my attributes. R rests me to recover or waits for
+ an hour, say a shop's opening, never with enemies
+ near; outdoors is risky and an inn room is safer.
+ Guilds, temples, orders and regions remember what I
+ do: quests raise my standing, crimes lower it, bad
+ standing slowly mends, and good standing buys
+ better prices and higher ranks. Bites and filth
+ bring disease that worsens with time; temples,
+ potions and spells cure it. Vampirism and
+ lycanthropy are curses: a vampire here does not
+ burn in the sun, only weakens by day and
+ strengthens by night.
+
+Message:  1014
+%qdt:
+ THE TOWN. I ask people for directions, news or
+ work; my tone, their mood and my name change what
+ they say, and asked twice about a building they may
+ mark it on my map. Each shop buys its own goods, a
+ pawnbroker almost anything, a smith weapons and
+ armour and repairs; my Mercantile sets the price
+ and most shops close at night. Banks keep my gold,
+ write weightless letters of credit, lend, and sell
+ houses and ships, each region's bank with its own
+ account. A guild gives its services and its quests;
+ I rank up by raising the skills it prizes and
+ working for it, and I may hold one temple, one
+ knightly order and as many guilds as will take me;
+ online a review stops at rank 7, ranks 8 and 9
+ being chapter chairs. Taverns sell food, drink and
+ rooms, the safest sleep there is, and the regulars
+ have news and work. At a card table I play Texas
+ Hold'em, Iliac Hand or The King's Gambit against
+ the locals, the first two against other players
+ too, and online one table plays for real gold; the
+ cards I win go in my Card Binder under Menu >
+ Holdings > Collections. The King's Gambit is a
+ battle of armies and kings on a board across the
+ table: I pick a regular, stake, build my army,
+ then each turn move, strike and drink potions, and
+ fell the other king while guarding my own. Offline
+ a bank sells houses; online I may buy up to three
+ empty houses at their doors and choose who may
+ enter, a safe bed, a store and a place to decorate.
+ Online a town's notice board carries player
+ notices, work orders, the market, player stalls
+ and guild news. Theft, trespass and striking the
+ innocent are crimes: a guard who stops me takes a
+ fine, sends me to court or is resisted; murder and
+ treason banish me from the region for 30 days, and
+ the region's temple sells a pardon.
+
+Message:  1015
+%qdt:
+ QUESTS. L and the menu's Quests tab keep every
+ quest I hold; I read them closely, for they say who
+ to find and where. Many run on a clock, and turning
+ down work costs nothing outside the main story. A
+ tracked quest shows at the top right with its goal
+ on my compass and map, and Settings > Features sets
+ how exact the marks are. A bounty board lists four
+ hunts: I take one, kill the quarry and return for
+ gold, an item and standing in the region. N opens
+ my notebook, my own notes and the record of the
+ quests I have finished.
+
+Message:  1016
+%qdt:
+ THE ROAD. V opens the map of the whole land: I
+ pick a place and the journey takes days of the
+ land's time and a moment of mine, choosing my pace,
+ my means and whether I camp or take inns; online a
+ journey over land is walked on the roads instead.
+ The Overworld button at the map's foot opens the
+ land itself, where a click on a town rides the road
+ there and a click on open ground goes straight, and
+ I may stop anywhere; K follows the road ahead.
+ Carriage drivers wait outside the gates of walled
+ cities and carry me to another town for a daily
+ fare and the inns between. Every town's stable
+ sells horses: T picks how I travel, on foot, in the
+ saddle or by cart; the comma key mounts and
+ dismounts, a horse walks and gallops under Left
+ Shift, trampling a townsman is a crime, and the
+ period key calls my horse and wagon to me. Wagon
+ yards sell carts and wagons for cargo, the Open
+ Wagon and the Caravan wanting two horses, and a
+ wagon left on a town road is dragged out by the
+ watch after ten minutes, cargo and all. A portal
+ stone sends me to any place on the map through a
+ portal that stands thirty seconds, online for
+ anyone near me too, once a stone and never
+ indoors, in a dungeon or near enemies. With the
+ right tool I gather herbs, ore, wood, fish and game
+ by looking at the thing and choosing an action, the
+ Up arrow cycling them. Online, gathering, crafting
+ and selling raise my professions, kept with my
+ Stores on their own page (see Controls). I need
+ food, water, warmth and sleep: the icons at the
+ screen's left edge show what I lack, or on Boons
+ what I have earned. Survival is Off, Boons, Casual
+ or Hard under Settings > Features: on Boons a need
+ met is a bonus, on Hard a need unmet hurts and
+ sickens.
+
+Message:  1017
+%qdt:
+ THE SEA AND THE TRIALS. A port's shipyard by the
+ water sells ships: a rowboat comes as parts to use
+ by any water, a bigger ship is laid up where I
+ bought her and brought round from the yard's Your
+ fleet page. At the helm End raises and lowers the
+ sail, the Down arrow and its partner (see Controls)
+ set how much, and the quote key leaves the helm.
+ The shipmaster buys and sells, repairs and refits
+ any ship of mine in port, the crew hall hires new
+ sailors each day, and the shipwright answers from
+ the helm in a port's harbour. Each port has a
+ lighthouse lit from dusk to dawn: the keeper or the
+ tower's door climbs me to the gallery and its hatch
+ brings me down. At sea I turn side-on, hold the
+ swing button to aim a broadside and let go to fire,
+ damage a ship until she strikes, then board her
+ and take her cargo; piracy is a crime. The arena
+ stands in the province's capital: the Herald at the
+ gate puts me in the fight, recruiters take me onto
+ a team, the bookmaker takes bets, the ladder has
+ ten tiers paying up to 10,000 gold, one loss ends
+ a run and potions are barred. Online, Dagon's
+ Breach opens every two hours for ten minutes under
+ a red sky, marked on the map a quarter hour before;
+ I walk through to fight the boss with everyone,
+ and everyone takes their own loot: gold, gear, a
+ Deadlands Ember and perhaps a piece of Ruhn's
+ Regalia. Online there is one Abyss Dungeon at a
+ time near a city in the busiest region, found by
+ its column of light or the city's tavern talk; the
+ Rift at its end leads to the Shattered Hour and
+ the Brass Remnant, and in there I have one life.
+ Black holes in the seabed under purple mist lead
+ down to flooded dungeons, where I watch my breath.
+
+Message:  1018
+%qdt:
+ GEAR AND KIN. Online a Materials Bag from any
+ general store, one to a player, carries 300 kg of
+ crafting materials without weighing me down. The
+ Reforge at the Mages Guild rerolls one bonus on a
+ Magic or Rare item for Welkynd Shards and gold and
+ can take a gem out of its socket; salvage turns
+ unwanted gear into Shards. A weapon has one to
+ three sockets by its size and armour one; setting
+ a gem is free and adds its bonus. Items of one
+ sigil form a set: 2, 4 or 6 pieces worn give set
+ bonuses that grow with my Renown and my weakest
+ piece, online only and never in a duel, and the
+ Sigil Broker sells pieces for Deadlands Embers. I
+ may befriend someone, court them in talk and marry
+ at their town's temple, and children may follow;
+ an Enduring family stands me up after death, a
+ Bloodline family buries me and my heir goes on,
+ and the numpad's divide key opens the family tree.
+ An elite foe that kills me or escapes may return
+ as a revenant, named, stronger and better armed;
+ beaten, it kneels, and I choose to kill or spare
+ it. A spared revenant swears to follow me: I may
+ hold six, with three at my side, kept under Menu >
+ Holdings.
+
+Message:  1019
+%qdt:
+ THE REALM, AND THE LAST WORD. Online everyone
+ shares one world, one clock, one sky and one set of
+ events, and the menu does not stop time. Enter
+ opens chat, its tabs choosing who hears me: World,
+ Region, Local, and Party or Guild when I belong to
+ one. Looking at a player, F befriends, invites,
+ trades or inspects them, and with nobody before me
+ it opens my friends. In a trade each of us puts up
+ our offer and nothing moves until both accept. A
+ duel is challenged from a player's Inspect card and
+ touches no real health; nobody dies and no law is
+ broken. In the Wrothgarian Mountains players may
+ fight each other, the monsters are harder and the
+ loot better, and to die there is to drop my bag and
+ cart and let my killer take one thing I wore. The
+ realm keeps my guild standing: quests raise it at
+ most 15 a real day each, days turning at midnight
+ UTC, the rest following later; reviews promote me
+ to rank 7, and ranks 8 and 9 are chapter chairs won
+ by Merit at each Sunday's Turning, as the notice
+ board explains. Players found guilds with a shared
+ vault and a chat of their own, and a guild may
+ claim a palace town as its seat if it can hold it
+ against sieges. Every day raiders strike a town
+ somewhere, and driving them off raises my standing;
+ caravans walk the roads to be attacked, guarded or
+ traded with.
+ 
+ Two things grow as I play. EXPERIENCE is mine: a
+ skill rises as I use it, my level rises with my
+ main skills, and each level's points go on my
+ attributes. That is how my character grows,
+ offline and online alike, and it lives in my save.
+ RENOWN is my name in the online realm: a level of
+ its own from 1 to 50, earned only by deeds done
+ online, a foe slain, a quest finished, a town
+ defended, and more for each friend fighting beside
+ me. The realm keeps it, not my save, so it is never
+ lost and never faked, and it stands in a box beside
+ my name. Each Renown adds a little health and
+ magicka while I am online and nothing when I play
+ alone; it never touches my experience, and my
+ experience never touches it.
+
+Message:  1020
+<ce> Well met. I am Oswin Greyquill, and I have
+<ce> walked every road of Tamriel. These halls are
+<ce> dark, so keep a torch lit: O lights one or puts
+<ce> it out.
+<ce>
+<ce> You are new to this land, and its lessons will
+<ce> find you where they apply - the first ones
+<ce> here, the rest in the towns, on the roads and
+<ce> at sea. Click on me whenever you like and I will
+<ce> tell you the next one. Each is kept in your
+<ce> journal under Learning the Land, beside the
+<ce> quests you take, and the book under Menu >
+<ce> Tutorials holds every page for reading again.
+<ce>
+<ce> If you would rather learn by doing, open the
+<ce> Quests tab of the menu and abandon this
+<ce> undertaking; reclaim it from the same tab
+<ce> whenever you like, and it goes on from where
+<ce> it stood.
+
+Message:  1021
+<ce> Moving around. W, A, S and D move you and the
+<ce> mouse looks. Hold Left Shift to run, Space jumps
+<ce> and C crouches. Jump at a ledge to climb up, or
+<ce> hold forward against a wall to climb it. Y frees
+<ce> the cursor; press it again to look around once
+<ce> more. The perspective key switches between first
+<ce> and third person (see Settings > Controls - every
+<ce> key here is changed there).
+
+Message:  1022
+<ce> Using things. Look at a door, chest, lever or
+<ce> person and press E, or click: the words under
+<ce> your crosshair say what will happen. Hold
+<ce> Left Alt for the mode wheel - Steal, Grab, Info
+<ce> and Talk. Info tells you what a building is from
+<ce> a distance.
+
+Message:  1023
+<ce> The screen. The three bars are health, fatigue
+<ce> and magicka. The compass points to the quest you
+<ce> are tracking, and the hotbar at the bottom holds
+<ce> items and spells.
+<ce>
+<ce> F6 opens your pack, F5 your character, L your
+<ce> quests and M the map. I shows where you are and
+<ce> the date.
+
+Message:  1024
+<ce> The menu. Escape opens it; saving, loading and
+<ce> settings are on its System tab. F9 quicksaves
+<ce> and F11 loads it - save often. Settings holds
+<ce> what you see, hear and hold - the game's own
+<ce> content is not a switch - and
+<ce> Settings > Controls holds every key.
+<ce>
+<ce> Online, the game keeps running while the menu
+<ce> is open.
+
+Message:  1030
+<ce> You stand in a dungeon. They are big and easy
+<ce> to get lost in: press M for a map of the parts
+<ce> you have explored. Drag to move it and scroll to
+<ce> zoom; a right click adds a waypoint. Look for
+<ce> levers and hidden doors, and leave the way you
+<ce> came in.
+
+Message:  1031
+<ce> Search coffins, shelves, gravestones, chests and
+<ce> crates: you might find gold, find nothing, or
+<ce> wake something up.
+<ce>
+<ce> Hold a torch or lantern in your off hand to see
+<ce> in the dark. O lights it or puts it out, G drops
+<ce> it and X throws a torch. Drawing a two-handed
+<ce> weapon puts your torch out.
+
+Message:  1032
+<ce> Loot. P takes everything from a body or a pile;
+<ce> J opens the full loot window. An item's colour
+<ce> shows how rare it is - Common, Magic, Rare or
+<ce> Legendary - and rarer items carry more and
+<ce> better bonuses.
+<ce>
+<ce> F6 opens your pack. Put items on your character
+<ce> to equip them: wear armour everywhere you can and
+<ce> use a weapon you are skilled with. Carrying too
+<ce> much slows you down, so sell what you don't need.
+<ce> Your wallet counts your gold and holds letters of
+<ce> credit, Deadlands Embers and Welkynd Shards -
+<ce> online, your account's silver too.
+
+Message:  1033
+<ce> The hotbar. 1 and 2 use your consumables, 3
+<ce> casts your hotbar spell and 4 uses your off hand;
+<ce> 5 to 0 use the rest. To fill a slot, point at an
+<ce> item in your pack and choose a slot.
+<ce>
+<ce> Some enchanted items work while you wear them.
+<ce> Others have to be used: press U and pick one.
+<ce> Using a power wears the item down, so keep it
+<ce> repaired.
+
+Message:  1034
+<ce> Fighting. Z draws your weapon and the right mouse
+<ce> button attacks; how you move the mouse sets the
+<ce> swing. H swaps hands, or picks the lead when both
+<ce> hands fight. Some weapons have a technique on a
+<ce> key of its own (see Controls), at a cost in
+<ce> fatigue and a cooldown. Missing a lot means low
+<ce> skill or a weapon too weak for the target. You
+<ce> can always run.
+<ce>
+<ce> If you die: online you wake at the nearest
+<ce> temple, town or graveyard and lose a tenth of the
+<ce> gold you carry - banked gold is safe. Offline it
+<ce> depends on your family: an Enduring family gets
+<ce> back up a little older, in a Bloodline family
+<ce> death is permanent and your heir takes over, and
+<ce> with Project Legacy off you load a save.
+
+Message:  1035
+<ce> Magic. Backspace opens your spellbook: pick a
+<ce> spell, then aim and cast it with the swing
+<ce> button. Q casts your last spell again and the
+<ce> backquote key cancels it. The Mages Guild sells
+<ce> spells and lets you make your own - up to three
+<ce> effects with a duration, a chance and a
+<ce> magnitude, then a target and an element. A
+<ce> stronger spell costs more gold to make and more
+<ce> magicka to cast.
+
+Message:  1036
+<ce> Yourself. F5 shows your attributes, skills and
+<ce> standing with each faction. Skills improve as you
+<ce> use them, and when your main skills have gone up
+<ce> enough you level up and spend the new points on
+<ce> attributes.
+<ce>
+<ce> R lets you rest to recover, or wait until a set
+<ce> time, like a shop's opening - never with enemies
+<ce> nearby. Sleeping outdoors is risky; an inn room
+<ce> is safer. Guilds, temples, orders and regions
+<ce> remember what you do. Bites and filthy places can
+<ce> make you sick, and diseases get worse with time:
+<ce> temples, potions and spells cure them. Vampirism
+<ce> and lycanthropy are curses.
+
+Message:  1040
+<ce> A town. Ask people for directions, news or work:
+<ce> your tone, their mood and your reputation change
+<ce> what they tell you, and asked about a building
+<ce> more than once they may mark it on your map.
+<ce>
+<ce> Each shop buys certain goods - pawnbrokers almost
+<ce> anything, smiths weapons and armour, and they do
+<ce> repairs. Prices depend on your Mercantile skill
+<ce> and most shops close at night. Banks keep your
+<ce> gold safe and write letters of credit, which
+<ce> weigh nothing. And mind the law: stealing,
+<ce> trespassing and attacking innocents are crimes.
+
+Message:  1041
+<ce> A tavern. Taverns sell food, drink and rooms - a
+<ce> rented room is the safest place to sleep, and the
+<ce> regulars are good for news and work. At the card
+<ce> table you can play Texas Hold'em, Iliac Hand or
+<ce> The King's Gambit against the locals, the first
+<ce> two against other players too; online, one table
+<ce> plays for real gold. Cards you collect go in your
+<ce> Card Binder under Menu > Holdings > Collections.
+<ce>
+<ce> The King's Gambit is a battle of armies and
+<ce> kings on a board across the table: choose a
+<ce> regular, put down your stake and build your army;
+<ce> each turn move your pieces, strike and drink
+<ce> potions, and fell the other king while guarding
+<ce> your own.
+
+Message:  1042
+<ce> A shop. Each shop buys certain goods. Pawnbrokers
+<ce> take almost anything; smiths buy weapons and
+<ce> armour and do repairs. Prices depend on your
+<ce> Mercantile skill, and most shops close at night.
+<ce>
+<ce> Online, a general store sells a Materials Bag,
+<ce> one per player: it carries up to 300 kg of
+<ce> crafting materials without weighing you down.
+
+Message:  1043
+<ce> A bank. Banks keep your gold safe and write
+<ce> letters of credit, which weigh nothing. They also
+<ce> give loans and sell houses and ships, and each
+<ce> region's bank has its own accounts.
+<ce>
+<ce> Offline, this is where houses are bought. Online
+<ce> you can buy up to three empty houses at their
+<ce> front doors and choose who can come in. A house
+<ce> is a safe place to sleep, store your things and
+<ce> decorate.
+
+Message:  1044
+<ce> A guild. Join one for its services and its
+<ce> quests. To rank up, raise the skills it cares
+<ce> about and keep working for it. You can join one
+<ce> temple and one knightly order, and as many guilds
+<ce> as will take you. Online, a review stops at rank
+<ce> 7: ranks 8 and 9 are chapter chairs.
+<ce>
+<ce> The Mages Guild sells spells, opens the spellmaker
+<ce> and keeps the Reforge, which rerolls one bonus on
+<ce> a Magic or Rare item for Welkynd Shards and gold
+<ce> and can take a gem out of a socket; salvage there
+<ce> turns gear you don't want into Shards. Its
+<ce> summoners, like some temples and the witch
+<ce> covens, can call a Daedra Prince for a fee on
+<ce> certain days - do what the Prince asks and an
+<ce> artifact is yours.
+
+Message:  1045
+<ce> A temple. Temples cure disease, and the region's
+<ce> temple sells pardons for a banishment. Join one
+<ce> for its services and quests - you may hold one
+<ce> temple at a time. Some temples keep a summoner
+<ce> who can call a Daedra Prince for a fee on the
+<ce> Prince's own day.
+
+Message:  1046
+<ce> Town life. Online, the town's notice board has
+<ce> player notices, work orders, the market, player
+<ce> stalls and guild news.
+<ce>
+<ce> When a guard stops you for a crime, you can pay
+<ce> the fine, go to court or resist. Murder and
+<ce> treason get you banished from the region for 30
+<ce> days; the region's temple sells pardons. Guilds,
+<ce> temples, knightly orders and regions remember what
+<ce> you do: quests raise your standing and crimes
+<ce> lower it, bad standing slowly recovers, and better
+<ce> standing gets you better prices and higher ranks.
+
+Message:  1047
+<ce> Quests. L and the menu's Quests tab keep track of
+<ce> your quests - read them closely, they tell you who
+<ce> to find and where. Many have a time limit, and
+<ce> turning down work costs nothing except in the main
+<ce> story. A tracked quest shows in the top right with
+<ce> its goal on your compass and map; Settings >
+<ce> Features sets how exact the markers are.
+<ce>
+<ce> Bounty boards list four hunts: take one, kill the
+<ce> targets and come back for gold, an item and
+<ce> standing in the region. N opens your notebook -
+<ce> your own notes and the record of the quests you
+<ce> have finished.
+
+Message:  1048
+<ce> The road. V opens the map of the whole land: pick
+<ce> a place to travel there. The trip takes days of
+<ce> game time but only a moment for you, and you
+<ce> choose how fast to go, how to travel and whether
+<ce> to camp or stay at inns. Online, trips over land
+<ce> are walked on the roads instead. The Overworld
+<ce> button at the bottom of the map opens the land
+<ce> itself: click a town to go by road, click open
+<ce> ground to go straight there, and stop anywhere.
+<ce> K follows the road ahead.
+<ce>
+<ce> Carriage drivers wait outside the gates of walled
+<ce> cities and ride you to another town for a daily
+<ce> fare plus inns along the way. Every town's stable
+<ce> sells horses: T picks how you travel, the comma
+<ce> key gets on and off, Left Shift gallops (don't
+<ce> trample people in town - it is a crime) and the
+<ce> period key calls your horse and wagon to you.
+<ce> Wagon yards sell carts and wagons for cargo; the
+<ce> Open Wagon and the Caravan need two horses, and
+<ce> a wagon left on a town road is dragged out after
+<ce> ten minutes, cargo and all. A portal stone takes
+<ce> you to any place on the map through a portal
+<ce> that stands 30 seconds - online anyone nearby can
+<ce> follow - once per stone, never indoors, in a
+<ce> dungeon or near enemies.
+
+Message:  1049
+<ce> The wild. With the right tool you can gather
+<ce> herbs, ore, wood, fish and game: look at something
+<ce> you can gather and pick an action - the Up arrow
+<ce> cycles through them. Online, gathering, crafting
+<ce> and selling level up your professions, kept on
+<ce> their own page with your Stores (see Controls).
+<ce>
+<ce> You need food, water, warmth and sleep. Icons at
+<ce> the screen's left edge show what you are short on,
+<ce> and on Boons what you have earned. Survival can be
+<ce> Off, Boons, Casual or Hard under Settings >
+<ce> Features: on Boons, needs met give bonuses; on
+<ce> Hard, needs can hurt you and make you sick.
+
+Message:  1050
+<ce> You have gone up a level. Press F5 to open your
+<ce> character sheet and spend your new points on
+<ce> attributes. Your skills rise as you use them, and
+<ce> your level follows your main skills - this is your
+<ce> experience, and it is yours offline and online
+<ce> alike.
+
+Message:  1051
+<ce> Night. R lets you rest to recover or wait until a
+<ce> set time, but never with enemies nearby. Sleeping
+<ce> outdoors is risky: an inn room, or a house of your
+<ce> own, is safer. Keep a torch or lantern in your
+<ce> off hand (O lights it) and mind your warmth - the
+<ce> icons at the screen's left edge say what you lack.
+
+Message:  1060
+<ce> The sea. Shipyards in port towns sell ships. A
+<ce> rowboat comes as parts: use them by any water. A
+<ce> bigger ship is laid up where you bought her -
+<ce> bring her round from the shipyard's Your fleet
+<ce> page. At the helm, End raises or lowers the sail,
+<ce> the Down arrow and its partner (see Controls) set
+<ce> how much, and the quote key leaves the helm. The
+<ce> shipmaster sells ships and buys yours, and repairs
+<ce> and refits any ship of yours in port; the crew
+<ce> hall hires new sailors each day, and you can reach
+<ce> the shipwright from the helm in a port's harbour.
+<ce>
+<ce> Every port has a lighthouse, lit from dusk to
+<ce> dawn: talk to the keeper or use the tower's door
+<ce> to climb to the gallery, and the hatch there to
+<ce> climb down. At sea, turn side-on to a ship, hold
+<ce> the swing button to aim a broadside and let go to
+<ce> fire. Damage her until she surrenders, then board
+<ce> her and take her cargo. Piracy is a crime.
+
+Message:  1061
+<ce> The trials. The arena is in the province's
+<ce> capital: talk to the Herald at the gate to fight,
+<ce> the recruiters let you join a team and the
+<ce> bookmaker takes bets. The ladder has ten tiers
+<ce> and pays up to 10,000 gold; one loss ends your
+<ce> run, and potions aren't allowed.
+<ce>
+<ce> Online, Dagon's Breach opens every two hours for
+<ce> ten minutes: the sky turns red and the map marks
+<ce> it about fifteen minutes before. Walk through to
+<ce> fight the boss with everyone else; everyone gets
+<ce> their own loot - gold, gear, a Deadlands Ember and
+<ce> maybe a piece of Ruhn's Regalia. Online there is
+<ce> one Abyss Dungeon at a time, near a city in the
+<ce> busiest region: look for the column of light or
+<ce> listen to the city's tavern talk. The Rift at the
+<ce> end leads to the Shattered Hour and the Brass
+<ce> Remnant, and you only get one life in there.
+<ce> Black holes in the seabed, under purple mist,
+<ce> lead down to flooded dungeons - watch your breath.
+
+Message:  1062
+<ce> Gear. Online, a Materials Bag from a general
+<ce> store carries up to 300 kg of crafting materials
+<ce> without weighing you down - one per player. The
+<ce> Reforge at the Mages Guild rerolls one bonus on a
+<ce> Magic or Rare item for Welkynd Shards and gold,
+<ce> and can take a gem out of a socket; salvage turns
+<ce> gear you don't want into Shards. Weapons have one
+<ce> to three sockets by size and armour one: setting
+<ce> a gem is free and adds its bonus.
+<ce>
+<ce> Items with the same sigil form a set. Wear 2, 4
+<ce> or 6 pieces for set bonuses, which grow with your
+<ce> Renown and your weakest piece. Sets only work
+<ce> online and never in duels; the Sigil Broker sells
+<ce> set pieces for Deadlands Embers.
+
+Message:  1063
+<ce> Kin. Become friends with someone, court them in
+<ce> conversation and marry at their town's temple;
+<ce> you may have children. In an Enduring family you
+<ce> get back up after death; in a Bloodline family
+<ce> death is permanent and your heir takes over. The
+<ce> numpad's divide key opens your family tree.
+<ce>
+<ce> When an elite enemy kills you or gets away, it
+<ce> can come back as a revenant - named, stronger and
+<ce> better armed. Beat it and it kneels; then you
+<ce> choose whether to kill it or spare it. Spare it
+<ce> and it swears to follow you: you can have six,
+<ce> with three at your side, managed under Menu >
+<ce> Holdings.
+
+Message:  1070
+<ce> Online. Everyone shares the same world, time,
+<ce> weather and events, and the game doesn't pause
+<ce> when you open the menu. Enter opens chat; its
+<ce> tabs pick who hears you - World, Region, Local,
+<ce> and Party or Guild if you are in one.
+
+Message:  1071
+<ce> Other players. Look at a player and press F to
+<ce> add them as a friend, invite them to your party,
+<ce> trade or inspect them; with nobody in front of
+<ce> you it opens your friends list. In a trade you
+<ce> each put up what you are offering, and nothing
+<ce> changes hands until you both accept. Challenge a
+<ce> player to a duel from their Inspect card: a duel
+<ce> doesn't touch your real health, nobody dies and
+<ce> nobody breaks the law.
+
+Message:  1072
+<ce> The realm. Players can fight each other in the
+<ce> Wrothgarian Mountains, where monsters are tougher
+<ce> and loot is better; die there and you drop what
+<ce> is in your bag and cart, and your killer can take
+<ce> one item you were wearing. Online the realm keeps
+<ce> your guild standing: quests raise it at most 15 a
+<ce> real day each (days turn at midnight UTC), the
+<ce> rest following later; reviews promote you to rank
+<ce> 7, and ranks 8 and 9 are chapter chairs won by
+<ce> Merit at each Sunday's Turning - a notice board
+<ce> explains chapters.
+<ce>
+<ce> Players can start guilds with a shared vault and
+<ce> guild chat; a guild can claim a palace town as its
+<ce> seat, but has to hold it against sieges. Every
+<ce> day, raiders attack a town somewhere - drive them
+<ce> off to raise your standing. Caravans travel the
+<ce> roads, and you can attack, guard or trade with
+<ce> them.
+
+Message:  1080
+<ce> The last word: two things grow as you play.
+<ce>
+<ce> EXPERIENCE is your character's own. A skill rises
+<ce> as you use it; when your main skills have risen
+<ce> enough you gain a level, and you spend the level's
+<ce> points on your attributes. That is how every
+<ce> character grows, offline and online alike, and it
+<ce> is saved with the character.
+<ce>
+<ce> RENOWN is your name in the online realm: a level
+<ce> of its own, 1 to 50, earned only by deeds done
+<ce> online - a foe slain, a quest finished, a town
+<ce> defended - and more for each friend fighting at
+<ce> your side. The realm keeps it, not your save, so
+<ce> it is never lost and never faked, and it stands
+<ce> in a box beside your name for all to see. Each
+<ce> Renown adds a little health and magicka while you
+<ce> are online, and nothing when you play alone.
+<ce> Renown never touches your experience, and your
+<ce> experience never touches your Renown. Go well.
+
+Message:  1081
+<ce> That is every lesson I have, friend. Your
+<ce> journal keeps them all under Learning the Land -
+<ce> L opens it - and the book under Menu > Tutorials
+<ce> holds every page: the basics, the dark places,
+<ce> fighting and magic, the town, quests, the road,
+<ce> the sea and the trials, gear and kin, the realm,
+<ce> and the last word on Renown and Experience. Ask
+<ce> me again and I will say so again.
+
+-- Symbols used in the QRC file:
+--
+--              %qdt occurs 10 times.
+
+QBN:
+-- THE GUIDE (TUTOR3): Oswin Greyquill, the one person who stands in every start's dungeon (starts/tutorGuide.js:
+-- his faction and his row). Clicked, he says the first lesson below not yet said; one a door or clock has said he skips.
+Person _guide_ named Oswin_Greyquill male
+
+-- THE TORCH (owner: the start dungeon's guide hands every new character a torch, the first item he gives): DFU's own
+-- Torch template, the class/template form, so it is a plain torch the line's end or abandonment never takes back.
+Item _torch_ item class 9 template 247
+
+-- WHERE HE STANDS: a Place a start - the Bay's Privateer's Hold (DFU's own row), a province's the start's own site
+-- (starts/startPlaces.js; a world that cannot name one leaves it pending, quest/place.js). The start-up's `pc at` finds
+-- the one the player woke in, and _placed_ keeps him to one stand. The commission in hand (_STARTHD) wakes in none.
+Place _iliacbay_ permanent PirateerHold1
+Place _skyrim_ permanent StartSiteSkyrim
+Place _morrowind_ permanent StartSiteMorrowind
+Place _imperial_ permanent StartSiteImperial
+Place _blackmarsh_ permanent StartSiteBlackMarsh
+Place _elsweyr_ permanent StartSiteElsweyr
+Place _valenwood_ permanent StartSiteValenwood
+Place _sumurset_ permanent StartSiteSumurset
+
+-- The welcome's own minute: the torch is handed then where he stands (a click hands it sooner); the welcome itself waits
+-- for the first click. The basics' clocks still pace the journal's steps as DFU's pages were.
+Clock _b0_ 00:01
+Clock _b1_ 00:02
+Clock _b2_ 00:02
+Clock _b3_ 00:02
+Clock _b4_ 00:02
+-- The dungeon's pages, paced the same way once the player stands in one.
+Clock _c1_ 00:02
+Clock _c2_ 00:02
+Clock _c3_ 00:02
+Clock _c4_ 00:02
+Clock _c5_ 00:02
+Clock _c6_ 00:02
+-- The town's two closing pages.
+Clock _t1_ 00:03
+Clock _t2_ 00:03
+-- The road's second page.
+Clock _r1_ 00:03
+-- The pages with no door of their own: the sea, the trials, gear, kin and the realm, an hour apart after the town.
+Clock _s1_ 01:00
+Clock _s2_ 01:00
+Clock _s3_ 01:00
+Clock _s4_ 01:00
+Clock _o1_ 01:00
+Clock _o2_ 00:30
+Clock _o3_ 00:30
+Clock _o4_ 00:30
+-- The guide's last half hour: past the last word he answers "ask again" until the line ends.
+Clock _last_ 00:30
+
+--	Quest start-up: the journal's first step, the doors the rest wait on, the stand the player woke at, the welcome's clock
+	log 1010 step 0
+	pc at any dungeon set _indungeon_
+	pc at any tavern set _intavern_
+	pc at any shop set _inshop_
+	pc at any bank set _inbank_
+	pc at any guildhall set _inguild_
+	pc at any temple set _intemple_
+	pc at _iliacbay_ set _atiliacbay_
+	pc at _skyrim_ set _atskyrim_
+	pc at _morrowind_ set _atmorrowind_
+	pc at _imperial_ set _atimperial_
+	pc at _blackmarsh_ set _atblackmarsh_
+	pc at _elsweyr_ set _atelsweyr_
+	pc at _valenwood_ set _atvalenwood_
+	pc at _sumurset_ set _atsumurset_
+	start timer _b0_
+	start task _again_
+
+-- THE STAND: he is placed once, at the start the player woke in (place.js: a Place the player stands in mounts him live)
+variable _placed_
+variable _atiliacbay_
+_giliacbay_ task:
+	when _atiliacbay_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _iliacbay_
+
+variable _atskyrim_
+_gskyrim_ task:
+	when _atskyrim_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _skyrim_
+
+variable _atmorrowind_
+_gmorrowind_ task:
+	when _atmorrowind_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _morrowind_
+
+variable _atimperial_
+_gimperial_ task:
+	when _atimperial_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _imperial_
+
+variable _atblackmarsh_
+_gblackmarsh_ task:
+	when _atblackmarsh_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _blackmarsh_
+
+variable _atelsweyr_
+_gelsweyr_ task:
+	when _atelsweyr_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _elsweyr_
+
+variable _atvalenwood_
+_gvalenwood_ task:
+	when _atvalenwood_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _valenwood_
+
+variable _atsumurset_
+_gsumurset_ task:
+	when _atsumurset_ and not _placed_
+	setvar _placed_
+	place npc _guide_ at _sumurset_
+
+-- ASK AGAIN: past the last word every click is answered - the list, and where every lesson is kept. A `say` never
+-- repeats (Say.cs: once, never rearmed), so the answer rides the click's own `say`, which shows on every click heard.
+-- The task stands triggered from the start-up (a triggered task evaluates no click: _click_ hears them all); once the
+-- last word is said _rearm_ clears it, and clears it again after every answer, and cleared it hears the next click
+-- first - declared before _click_, and the machine rearms the person's click after the task that heard it.
+_again_ task:
+	-- VOICE: 1081 Oswin ask-again
+	clicked npc _guide_ say 1081
+
+_rearm_ task:
+	when _again_ and _s80_
+	clear _again_ _rearm_
+
+-- THE CLICK: true from the tick it is heard until the lesson that answers it clears it (ClickedNpc stays true once
+-- its task has triggered); the machine rearms the person's click after this task, so a click is one click.
+_click_ task:
+	clicked npc _guide_
+
+-- THE BASICS (welcome, movement, interacting, hud, menu): the welcome a minute in, then two minutes between pages
+_b0_ task:
+	setvar _w20_
+	start timer _b1_
+
+-- handed burning with his first word, the welcome (a click or a minute in), so no one stands long in the start's dark;
+-- only where he stands, so a start that wakes nowhere near him is handed nothing
+_hand_ task:
+	when _w20_ and _placed_ or _click_
+	hand pc _torch_ lit
+
+_b1_ task:
+	setvar _w21_
+	start timer _b2_
+
+_b2_ task:
+	setvar _w22_
+	start timer _b3_
+
+_b3_ task:
+	setvar _w23_
+	start timer _b4_
+
+_b4_ task:
+	log 1011 step 1
+	setvar _basics_
+	setvar _w24_
+
+variable _basics_
+
+-- THE DARK PLACES (dungeons, automap, searchables, torches, loot, inventory, wallet, quickslots, magic-items), then
+-- FIGHTING, MAGIC AND YOURSELF (combat, death, spellbook, spellmaker, daedra-summoning, character-sheet, level-up,
+-- rest, reputation, afflictions): at the first dungeon door - the start's own, for a start that wakes in one
+variable _indungeon_
+
+_cave_ task:
+	when _basics_ and _indungeon_
+	log 1012 step 2
+	start timer _c1_
+	setvar _w30_
+
+_c1_ task:
+	setvar _w31_
+	start timer _c2_
+
+_c2_ task:
+	setvar _w32_
+	start timer _c3_
+
+_c3_ task:
+	setvar _w33_
+	start timer _c4_
+
+_c4_ task:
+	log 1013 step 3
+	setvar _w34_
+	start timer _c5_
+
+_c5_ task:
+	setvar _w35_
+	start timer _c6_
+
+_c6_ task:
+	setvar _w36_
+
+-- THE TOWN (talk, shops, bank, guilds, tavern, tavern-cards, kings-gambit, holdings, notice-board, crime) and
+-- QUESTS (quests, quest-guide, bounties, notebook): at the first town's edge, then its doors as they are opened
+_city_ task:
+	when pc enters city
+	start task _town_
+
+_hamlet_ task:
+	when pc enters hamlet
+	start task _town_
+
+_village_ task:
+	when pc enters village
+	start task _town_
+
+_town_ task:
+	log 1014 step 4
+	log 1015 step 5
+	start timer _t1_
+	start timer _s1_
+	setvar _w40_
+
+_t1_ task:
+	setvar _w46_
+	start timer _t2_
+
+_t2_ task:
+	setvar _townsaid_
+	setvar _w47_
+
+variable _townsaid_
+variable _intavern_
+variable _inshop_
+variable _inbank_
+variable _inguild_
+variable _intemple_
+
+_tavern_ task:
+	when _intavern_
+	setvar _w41_
+
+_shop_ task:
+	when _inshop_
+	setvar _w42_
+
+_bank_ task:
+	when _inbank_
+	setvar _w43_
+
+_guild_ task:
+	when _inguild_
+	setvar _w44_
+
+_temple_ task:
+	when _intemple_
+	setvar _w45_
+
+-- THE ROAD (travel-map, travel-view, carriages, horse, wagon, portal-stone, foraging, professions, survival): the
+-- first time the player walks out of any place's bounds
+_road_ task:
+	when pc exits anywhere
+	log 1016 step 6
+	start timer _r1_
+	setvar _w48_
+
+_r1_ task:
+	setvar _w49_
+
+-- THE FIRST LEVEL (level-up) and THE FIRST NIGHT (rest, torches, survival): where they happen
+_level_ task:
+	level 2 completed
+	setvar _w50_
+
+_night_ task:
+	daily from 21:00 to 23:59
+	setvar _w51_
+
+-- THE SEA AND THE TRIALS, GEAR AND KIN, THE REALM: an hour apart after the town, each with its journal step
+_s1_ task:
+	log 1017 step 7
+	start timer _s2_
+	setvar _w60_
+
+_s2_ task:
+	setvar _w61_
+	start timer _s3_
+
+_s3_ task:
+	log 1018 step 8
+	start timer _s4_
+	setvar _w62_
+
+_s4_ task:
+	setvar _w63_
+	start timer _o1_
+
+_o1_ task:
+	log 1019 step 9
+	start timer _o2_
+	setvar _w70_
+
+_o2_ task:
+	setvar _w71_
+	start timer _o3_
+
+_o3_ task:
+	setvar _w72_
+	start timer _o4_
+
+-- THE LAST WORD: renown vs experience, wanted by its clock; said (by clock or click), the line's last half hour begins
+_o4_ task:
+	setvar _w80_
+
+_fin_ task:
+	when _s80_
+	start timer _last_
+
+-- THE END: half an hour past the last word the line ends - its ten steps go to the notebook's record
+_last_ task:
+	end quest
+
+-- THE LESSONS, one `say` each, in the catalogue's order, said only when Oswin is asked (no lesson
+-- pops up on its own): a click is answered by the first unsaid lesson, which clears it; said (_sNN_) once. A door or a
+-- clock still sets its want (_wNN_) and files the journal's step, so the notes are there to read without a box.
+-- Each `say` carries its VOICE hook (starts/tutorGuide.js VOICE_HOOK_RE).
+variable _w20_
+variable _s20_
+_L20_ task:
+	when _click_ and not _s20_
+	setvar _s20_
+	clear _click_
+	-- VOICE: 1020 Oswin welcome
+	say 1020
+
+variable _w21_
+variable _s21_
+_L21_ task:
+	when _click_ and not _s21_
+	setvar _s21_
+	clear _click_
+	-- VOICE: 1021 Oswin movement
+	say 1021
+
+variable _w22_
+variable _s22_
+_L22_ task:
+	when _click_ and not _s22_
+	setvar _s22_
+	clear _click_
+	-- VOICE: 1022 Oswin interacting
+	say 1022
+
+variable _w23_
+variable _s23_
+_L23_ task:
+	when _click_ and not _s23_
+	setvar _s23_
+	clear _click_
+	-- VOICE: 1023 Oswin hud
+	say 1023
+
+variable _w24_
+variable _s24_
+_L24_ task:
+	when _click_ and not _s24_
+	setvar _s24_
+	clear _click_
+	-- VOICE: 1024 Oswin menu
+	say 1024
+
+variable _w30_
+variable _s30_
+_L30_ task:
+	when _click_ and not _s30_
+	setvar _s30_
+	clear _click_
+	-- VOICE: 1030 Oswin dungeons
+	say 1030
+
+variable _w31_
+variable _s31_
+_L31_ task:
+	when _click_ and not _s31_
+	setvar _s31_
+	clear _click_
+	-- VOICE: 1031 Oswin searchables-torches
+	say 1031
+
+variable _w32_
+variable _s32_
+_L32_ task:
+	when _click_ and not _s32_
+	setvar _s32_
+	clear _click_
+	-- VOICE: 1032 Oswin inventory-loot
+	say 1032
+
+variable _w33_
+variable _s33_
+_L33_ task:
+	when _click_ and not _s33_
+	setvar _s33_
+	clear _click_
+	-- VOICE: 1033 Oswin magic-items
+	say 1033
+
+variable _w34_
+variable _s34_
+_L34_ task:
+	when _click_ and not _s34_
+	setvar _s34_
+	clear _click_
+	-- VOICE: 1034 Oswin combat-death
+	say 1034
+
+variable _w35_
+variable _s35_
+_L35_ task:
+	when _click_ and not _s35_
+	setvar _s35_
+	clear _click_
+	-- VOICE: 1035 Oswin spellbook
+	say 1035
+
+variable _w36_
+variable _s36_
+_L36_ task:
+	when _click_ and not _s36_
+	setvar _s36_
+	clear _click_
+	-- VOICE: 1036 Oswin character-rest
+	say 1036
+
+variable _w40_
+variable _s40_
+_L40_ task:
+	when _click_ and not _s40_
+	setvar _s40_
+	clear _click_
+	-- VOICE: 1040 Oswin town
+	say 1040
+
+variable _w41_
+variable _s41_
+_L41_ task:
+	when _click_ and not _s41_
+	setvar _s41_
+	clear _click_
+	-- VOICE: 1041 Oswin tavern
+	say 1041
+
+variable _w42_
+variable _s42_
+_L42_ task:
+	when _click_ and not _s42_
+	setvar _s42_
+	clear _click_
+	-- VOICE: 1042 Oswin shops
+	say 1042
+
+variable _w43_
+variable _s43_
+_L43_ task:
+	when _click_ and not _s43_
+	setvar _s43_
+	clear _click_
+	-- VOICE: 1043 Oswin bank
+	say 1043
+
+variable _w44_
+variable _s44_
+_L44_ task:
+	when _click_ and not _s44_
+	setvar _s44_
+	clear _click_
+	-- VOICE: 1044 Oswin guilds
+	say 1044
+
+variable _w45_
+variable _s45_
+_L45_ task:
+	when _click_ and not _s45_
+	setvar _s45_
+	clear _click_
+	-- VOICE: 1045 Oswin temple
+	say 1045
+
+variable _w46_
+variable _s46_
+_L46_ task:
+	when _click_ and not _s46_
+	setvar _s46_
+	clear _click_
+	-- VOICE: 1046 Oswin reputation-crime
+	say 1046
+
+variable _w47_
+variable _s47_
+_L47_ task:
+	when _click_ and not _s47_
+	setvar _s47_
+	clear _click_
+	-- VOICE: 1047 Oswin quests
+	say 1047
+
+variable _w48_
+variable _s48_
+_L48_ task:
+	when _click_ and not _s48_
+	setvar _s48_
+	clear _click_
+	-- VOICE: 1048 Oswin travel
+	say 1048
+
+variable _w49_
+variable _s49_
+_L49_ task:
+	when _click_ and not _s49_
+	setvar _s49_
+	clear _click_
+	-- VOICE: 1049 Oswin foraging-survival
+	say 1049
+
+variable _w50_
+variable _s50_
+_L50_ task:
+	when _click_ and not _s50_
+	setvar _s50_
+	clear _click_
+	-- VOICE: 1050 Oswin level-up
+	say 1050
+
+variable _w51_
+variable _s51_
+_L51_ task:
+	when _click_ and not _s51_
+	setvar _s51_
+	clear _click_
+	-- VOICE: 1051 Oswin first-night
+	say 1051
+
+variable _w60_
+variable _s60_
+_L60_ task:
+	when _click_ and not _s60_
+	setvar _s60_
+	clear _click_
+	-- VOICE: 1060 Oswin ships
+	say 1060
+
+variable _w61_
+variable _s61_
+_L61_ task:
+	when _click_ and not _s61_
+	setvar _s61_
+	clear _click_
+	-- VOICE: 1061 Oswin trials
+	say 1061
+
+variable _w62_
+variable _s62_
+_L62_ task:
+	when _click_ and not _s62_
+	setvar _s62_
+	clear _click_
+	-- VOICE: 1062 Oswin materials-reforge
+	say 1062
+
+variable _w63_
+variable _s63_
+_L63_ task:
+	when _click_ and not _s63_
+	setvar _s63_
+	clear _click_
+	-- VOICE: 1063 Oswin legacy-kin
+	say 1063
+
+variable _w70_
+variable _s70_
+_L70_ task:
+	when _click_ and not _s70_
+	setvar _s70_
+	clear _click_
+	-- VOICE: 1070 Oswin online-chat
+	say 1070
+
+variable _w71_
+variable _s71_
+_L71_ task:
+	when _click_ and not _s71_
+	setvar _s71_
+	clear _click_
+	-- VOICE: 1071 Oswin party-trade-duel
+	say 1071
+
+variable _w72_
+variable _s72_
+_L72_ task:
+	when _click_ and not _s72_
+	setvar _s72_
+	clear _click_
+	-- VOICE: 1072 Oswin realm
+	say 1072
+
+variable _w80_
+variable _s80_
+_L80_ task:
+	when _click_ and not _s80_
+	setvar _s80_
+	clear _click_
+	-- VOICE: 1080 Oswin renown-vs-experience
+	say 1080

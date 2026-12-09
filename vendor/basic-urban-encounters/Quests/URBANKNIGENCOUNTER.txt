@@ -1,0 +1,244 @@
+Quest: URBANKNIGENCOUNTER
+DisplayName: Basic Urban Encounters - Friendly Knights
+
+QRC:
+
+Message:  1017
+<ce> A group of brave monster hunters appear to be
+<ce> grabbing some much needed rest and recuperation
+<ce> in town. The residents of %cn
+<ce> seem to feel safer because of it.
+<--->
+<ce> A party of loyal %reg knights seem to be
+<ce> enjoying some down time in the quiet %ct of
+<ce> %cn!
+<--->
+<ce> A band of %reg knights have traveled to the
+<ce> %ct of %cn and seem to be staying.
+<ce> The citizens are uneasy about what it might mean.
+
+Message:  1019
+<ce> We've been hunting a vicious band of monsters that
+<ce> have been rampaging through this area, but we need some 
+<ce> rest and to stock up on supplies.
+<ce> It's tiring work you know.
+<--->
+<ce> A pack of marauding monsters has been evading us for days.
+<ce> We could survive out in the wilderness no longer - 
+<ce> we had to come to town for supplies and a proper bed
+<ce> in which to get a decent night's sleep for a change.
+<--->
+<ce> What do you want? Can't you see we're busy monster hunting.
+<ce> There's a particularly pernicious pack of them round here.
+<ce> Somewhere! We just came to town to stock up our supplies
+<ce> and rest... then it's back to the chase.
+
+Message:  1020
+<ce> The sounds of panic erupt in the streets
+<ce> of %cn! And some of the uproar, is
+<ce> most definitely of the monstrous variety!
+<--->
+<ce> A group of rampaging monsters has found it's way to
+<ce> %cn and is causing chaos in the streets!
+<--->
+<ce> The untamed wilds of %reg have intruded
+<ce> into the calm and civil streets of %cn!
+<--->
+<ce> Some monstrous creatures have found their way
+<ce> to the quiet streets of %cn!
+
+QBN:
+
+Foe _3knight_ is 3 Knight
+Foe _4knight_ is 4 Knight
+Foe _3battlemage_ is 3 Battle_mage
+Foe _4battlemage_ is 4 Battle_mage
+Foe _2giant_ is 2 Giant
+Foe _2dragonling_ is 2 Dragonling
+Foe _2harpy_ is 2 Harpy
+Foe _2spriggan_ is 2 Spriggan
+Foe _3nymph_ is 3 Nymph
+Foe _4centaur_ is 4 Centaur
+
+Clock _wait_ 00:02 00:05
+Clock _timeout_ 03:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    restrain foe _3knight_
+    restrain foe _4knight_
+    restrain foe _3battlemage_
+    restrain foe _4battlemage_
+    start timer _timeout_
+	pick one of _3knights _4knights_ _3battlemages_ _4battlemages_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+
+_3knights task:
+	create foe _3knight_ every 0 minutes 1 times with 100% success
+
+_4knights_ task:
+	create foe _4knight_ every 0 minutes 1 times with 100% success
+
+_3battlemages_ task:
+	create foe _3battlemage_ every 0 minutes 1 times with 100% success
+
+_4battlemages_ task:
+	create foe _4battlemage_ every 0 minutes 1 times with 100% success
+
+_click3knight_ task:
+    clicked foe _3knight_
+
+_click4knight_ task:
+    clicked foe _4knight_
+
+_click3battlemage_ task:
+    clicked foe _3battlemage_
+
+_click4battlemage_ task:
+    clicked foe _4battlemage_
+
+_clickknights_ task:
+    when _click3knight_ or _click4knight_ or _click3battlemage_ or _click4battlemage_
+
+_wound3knight_ task:
+    injured _3knight_
+
+_wound4knight_ task:
+    injured _4knight_
+
+_wound3battlemage_ task:
+    injured _3battlemage_
+
+_wound4battlemage_ task:
+    injured _4battlemage_
+
+_woundknights_ task:
+    when _wound3knight_ or _wound4knight_ or _wound3battlemage_ or _wound4battlemage_
+
+_talkknights_ task:
+    when _clickknights_ and not _woundknights_
+    say 1019
+    start timer _wait_
+
+variable _wait_
+variable _2giants_
+variable _2dragonlings_
+variable _2harpies_
+variable _2spriggans_
+variable _3nymphs_
+variable _4centaurs_
+
+_desert_ task:
+    climate base desert
+
+_desertencounter_ task:
+    when _desert_ and _wait_
+    say 1020
+    pick one of _2dragonlings_ _2harpies_ _3nymphs_ _4centaurs_
+
+_mountain_ task:
+    climate base mountain
+
+_mountainencounter_ task:
+    when _mountain_ and _wait_
+    say 1020
+    pick one of _2giants_ _2dragonlings_ _2harpies_ _2spriggans_ _3nymphs_ _4centaurs_
+
+_temperate_ task:
+    climate base temperate
+
+_temperateencounter_ task:
+    when _temperate_ and _wait_
+    say 1020
+    pick one of _2giants_ _2dragonlings_ _2harpies_ _2spriggans_ _3nymphs_ _4centaurs_
+
+_swamp_ task:
+    climate base swamp
+
+_swampencounter_ task:
+    when _swamp_ and _wait_
+    say 1020
+    pick one of _2dragonlings_ _2harpies_ _2spriggans_ _3nymphs_ _4centaurs_
+
+_2giantsattack_ task:
+    when _2giants_
+   	create foe _2giant_ every 0 minutes 1 times with 100% success
+
+_2dragonlingsattack_ task:
+    when _2dragonlings_
+   	create foe _2dragonling_ every 0 minutes 1 times with 100% success
+
+_2harpiesattack_ task:
+    when _2harpies_
+   	create foe _2harpy_ every 0 minutes 1 times with 100% success
+
+_2spriggansattack_ task:
+    when _2spriggans_
+   	create foe _2spriggan_ every 0 minutes 1 times with 100% success
+
+_3nymphsattack_ task:
+    when _3nymphs_
+   	create foe _3nymph_ every 0 minutes 1 times with 100% success
+
+_4centaursattack_ task:
+    when _4centaurs_
+   	create foe _4centaur_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

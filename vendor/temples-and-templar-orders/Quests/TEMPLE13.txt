@@ -1,0 +1,299 @@
+Quest: TEMPLE13
+DisplayName: Induced Madness
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                %pcn, I hope you will help us with an
+<ce>        important case that requires our prompt intervention.
+<ce>         The authorities of %crn called on us to eliminate a
+<ce>            Daedra cult. We sent a detachment of templars
+<ce>             from ___questgiver_ to carry out the order,
+<ce>            but something went very wrong and the cultists
+<ce>               managed to corrupt their minds, somehow.
+<ce>                The detachment ceased to obey orders,
+<ce>               went to __village_ and locked themselves
+<ce>                in a house. Their sanity deteriorates
+<ce>            every hour and soon there will be a disaster.
+<ce>                   Only special spells dealing with
+<ce>             the unholy presence of daedras or undead can
+<ce>                  save our templars from damnation.
+<ce>
+<ce>            Are you ready to help us hush up the scandal?
+
+RefuseQuest:  [1001]
+<ce>       We will try to find another person while time is running
+<ce>              out and the catastrophe draws near, %pcn.
+                                     <--->
+<ce>                   Then don't waste our time, %pcn.
+                                     <--->
+<ce>              We had hope for the help of an experienced
+<ce>                        agent like you, %pcn.
+
+AcceptQuest:  [1002]
+<ce>              Excellent! Before going to __village_, you
+<ce>           should learn a Mystical spell that banishes the
+<ce>          Daedra or the undead. Otherwise, you will have no
+<ce>          choice but to kill our templars, assuming that the
+<ce>            authorities don't execute them first. We have
+<ce>         negotiated with a squad of the %crn militia to wait
+<ce>           for an "agent" from the __questgiver_, which is
+<ce>           you. Meet the soldiers at _village_ for further
+<ce>            instructions. And remember that preserving our
+<ce>               reputation is your primary task, but do
+<ce>                    what you can for the templars.
+<ce>
+<ce>                              Good luck!
+
+QuestComplete:  [1004]
+<ce>     You solved our problem, and most importantly, you saved the
+<ce>    Templar soldiers. The %crn government will deal with malignant
+<ce>        criminals without our help, and your job is well done.
+<ce>       Please accept our reward and gratitude from the clergy.
+
+RumorsDuringQuest:  [1005]
+<ce>      A detachment of guards has recently arrived in the area of
+<ce>    the __village_. Looks like heads are about to fly to me, %ra.
+
+QuestorPostSuccess:  [1008]
+<ce>               It is an honor for me to see you, %pcn.
+<ce>                  What are you interested in today?
+
+QuestorPostFailure:  [1009]
+<ce>         Despite your wrongdoing, I am still glad to welcome
+<ce>                     you, %pcn. What do you need?
+
+QuestLogEntry:  [1010]
+%qdt::
+ I need to go into __village_ 
+ to meet up with a squad
+ of %crn soldiers in the
+ _village_ to deal with
+ uncontrollable templars. 
+ The clergy from __questgiver_ 
+ also advised me to learn Banish
+ Daedra spell or Holy Touch spell
+ to have the best chance of 
+ saving the templars' lives and
+ souls. My time is
+limited to =timer_ days.
+
+Message:  1011
+<ce>            Ohh, you must be the agent from __questgiver_.
+<ce>             Let's get down to business right away. We're
+<ce>            preparing an ambush from the wilderness nearby
+<ce>            as a last resort. The lives of your tormented
+<ce>               brothers are in your hands, for now. Our
+<ce>            scout will lure the templars out of _village_
+<ce>             in one hour, then you will have your chance.
+<ce>                  Work quickly when the time comes.
+<ce>
+<ce>              If you can disenchant the Templars, great.
+<ce>           If you kill them and relieve us of the headache,
+<ce>            that's great as well. How to solve the problem
+<ce>          depends only on you. But if your plan fails, then
+<ce>           we will kill the temple agents to make sure the
+<ce>            Law of %crn is preserved, no matter the cost.
+
+Message:  1016
+%qdt:
+ I need to report back
+ to _questgiver_ in __questgiver_ 
+ located in ___questgiver_ 
+ with news of the saved
+ Templars in =timer_ days.
+
+Message:  1013
+<ce>                 Your absence from your mission will
+<ce>                        have its consequences.
+
+Message:  1014
+<ce>                You hear a scout running in _village_
+<ce>           and figures in armor walking outside the house.
+
+Message:  1015
+<ce>            The templars have come to their senses and are
+<ce>            shocked at the damage they have caused in the
+<ce>             meantime. They will be fine in a few hours.
+<ce>             Your job here is done. Time to head back to
+<ce>               ___questgiver_ for reward and debriefing
+<ce>                          in __questgiver_.
+
+Message:  1017
+<ce>           The soldiers have run out of patience and seized
+<ce>               the opportunity to launch their ambush.
+
+Message:  1018
+<ce>           A pity that it came to this. Daedra worshippers
+<ce>             can be unpredictable adversaries. You should
+<ce>           return, agent. Your work here is finished. Pass
+<ce>                 on my condolences to __questgiver_.
+
+Message:  1019
+%qdt:
+ I need to report back
+ to _questgiver_ in __questgiver_ 
+ located in ___questgiver_ 
+ with news of the
+ killed Templars
+ in =timer_ days.
+
+Message:  1020
+<ce>                We have lost many good people, but the
+<ce>                  problem has been resolved. Here's
+<ce>                  your reward, %pcn. I will arrange
+<ce>                        the memorial service.
+
+QBN:
+Place _village_ remote house6
+Person _questgiver_ group Questor male
+
+Foe _law_ is 4 Knight
+Foe _temp1_ is 2 Battle_mage
+Foe _temp2_ is 2 Archer
+
+Item _reward1_ gold range 585 to 825
+Item _reward2_ potion key 4937012
+Item _reward3_ gold range 220 to 330
+Item _reward4_ item class 14 subclass 4
+
+Clock _timer_ 15.00:00 17.00:00
+Clock _wait_ 01:00
+Clock _fail_ 00:10
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    pc at _village_ set _inside1_
+
+variable _inside1_
+variable _activ_
+variable _pac1_
+variable _pac2_
+variable _A_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _law_ infighting true
+    change foe _temp1_ infighting true
+    change foe _temp2_ infighting true
+    change foe _law_ team 1
+    change foe _temp1_ team 0
+    change foe _temp2_ team 0
+    clear _teamfight_
+
+_timer_ task:
+    say 1013
+    change repute with _questgiver_ by -2
+    end quest
+
+_exposition_ task:
+    when _inside1_
+    say 1011
+    start timer _wait_
+
+_spell1_ task:
+    cast Dispel-Daedra effect do _pac1_
+
+_spell2_ task:
+    cast Dispel-Undead effect do _pac2_
+
+_wait_ task:
+    say 1014
+    setvar _spell1_
+    setvar _spell2_
+    create foe _temp1_ every 0 minutes 1 times with 100% success
+    create foe _temp2_ every 0 minutes 1 times with 100% success
+    setvar _activ_
+    setvar _A_
+    start timer _fail_
+
+_pacify1_ task:
+    when _activ_ and _pac1_
+    remove foe _temp1_
+    remove foe _temp2_
+    say 1015
+    log 1016 step 1
+    remove log step 0
+    stop timer _fail_
+
+_pacify2_ task:
+    when _activ_ and _pac2_
+    remove foe _temp1_
+    remove foe _temp2_
+    say 1015
+    log 1016 step 1
+    remove log step 0
+    stop timer _fail_
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_kill1_ task:
+    killed 2 _temp1_
+
+_kill2_ task:
+    killed 2 _temp2_
+
+_killfast_ task:
+    when _activ_ and _kill1_ and _kill2_ and _A_ and not _pac1_ and not _pac2_
+    say 1018
+    log 1019 step 2
+    remove log step 0
+    stop timer _fail_
+
+_fail_ task:
+    say 1017
+    unset _A_
+    create foe _law_ every 0 minutes 1 times with 100% success
+
+_killbad_ task:
+    when _activ_ and _kill1_ and _kill2_ and not _A_
+    say 1018
+    log 1019 step 2
+    remove log step 0
+
+_lawinjured_ task:
+    injured _law_
+    cast Balyna's_Balm spell on _law_
+    cast Orc_Strength spell on _law_
+    cast Shield spell on _law_
+    clear _lawinjured_
+
+_victory1_ task:
+    when _qgclicked_ and _pacify1_
+    give pc _reward1_
+    give pc _reward2_
+    change repute with _questgiver_ by +2
+    legal repute +2
+    end quest
+
+_victory2_ task:
+    when _qgclicked_ and _pacify2_
+    give pc _reward1_
+    give pc _reward2_
+    change repute with _questgiver_ by +2
+    legal repute +2
+    end quest
+
+_semivictory_ task:
+    when _qgclicked_ and _killfast_
+    say 1020
+    get item _reward3_
+    make _reward3_ permanent
+    get item _reward4_
+    make _reward4_ permanent
+    legal repute +1
+    end quest
+
+_semivictory2_ task:
+    when _qgclicked_ and _killbad_
+    say 1020
+    get item _reward3_
+    make _reward3_ permanent
+    legal repute +1
+    end quest
+
+_clearclick1_ task:
+    when _qgclicked_ and not _wait_
+    clear _qgclicked_ _clearclick1_

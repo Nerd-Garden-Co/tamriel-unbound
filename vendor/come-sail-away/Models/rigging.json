@@ -1,0 +1,1209 @@
+{
+ "format": "tuo-csa-rigging",
+ "contract": "docs/naval-rigging.md (src/systems/naval/v2/rigging.js)",
+ "frame": "+z forward (the bow), +y up, +x starboard, metres, the hull prefab's root the origin - positions as the port instances the prefab",
+ "note": "The contract name each EXISTING part of the mod's hulls answers to, with the node path that is it. A part the model has not got is under `missing` (never invented); a mast past the contract's three under `unnamed`; the crew billboards the legacy read mistakes for masts under `notParts`. Written by tools/comeSailAwayRigging.mjs off Models/prefabs.json.",
+ "hulls": {
+  "112410": {
+   "hull": "Rowboat",
+   "prefab": 112410,
+   "nodes": 39,
+   "parts": {},
+   "unnamed": [],
+   "notParts": [],
+   "missing": [
+    {
+     "kind": "stay",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "shroud",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "ratline",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "sheet",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "halyard",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "bowsprit",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "flag",
+     "why": "this hull carries no FlagObject"
+    },
+    {
+     "kind": "mast",
+     "why": "no mast mesh in the prefab"
+    }
+   ],
+   "coverage": 0,
+   "legacy": {
+    "has": [],
+    "unknown": 39
+   }
+  },
+  "112411": {
+   "hull": "Large Boat",
+   "prefab": 112411,
+   "nodes": 330,
+   "parts": {
+    "Mast_Main": {
+     "node": "112411/OldSkiffHull/SkiffMast",
+     "legacy": "SkiffMast",
+     "kind": "mast",
+     "z": 1.337,
+     "height": 0.185
+    }
+   },
+   "unnamed": [],
+   "notParts": [],
+   "missing": [
+    {
+     "kind": "stay",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "shroud",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "ratline",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "sheet",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "halyard",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "bowsprit",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "flag",
+     "why": "this hull carries no FlagObject"
+    }
+   ],
+   "coverage": 0.083,
+   "legacy": {
+    "has": [
+     "mast",
+     "sail"
+    ],
+    "unknown": 91
+   },
+   "variants": {
+    "0": {
+     "hull": "Large Boat plan 0",
+     "prefab": 112411,
+     "nodes": 16,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/0/SkiffMast",
+       "legacy": "SkiffMast",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Lateen_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/0/SkiffLateenBoom/SkiffLargeLateenSail",
+       "legacy": "SkiffLargeLateenSail",
+       "kind": "sail",
+       "sail": "lateen",
+       "mast": "main",
+       "index": 1,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/0/SkiffMast",
+       "active": true
+      },
+      "Boom_Main": {
+       "node": "112411/OldSkiffHull/Variants/0/SkiffLateenBoom",
+       "legacy": "SkiffLateenBoom",
+       "kind": "boom",
+       "mast": "main",
+       "index": 1,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/0/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 6.048,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.333,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 10
+     }
+    },
+    "1": {
+     "hull": "Large Boat plan 1",
+     "prefab": 112411,
+     "nodes": 24,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/1/SkiffMast",
+       "legacy": "SkiffMast",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Gaff_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/1/SkiffSmallGaffBoom/SkiffSmallGaffSail2",
+       "legacy": "SkiffSmallGaffSail2",
+       "kind": "sail",
+       "sail": "gaff",
+       "mast": "main",
+       "index": 1,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/1/SkiffMast",
+       "active": true
+      },
+      "Boom_Main": {
+       "node": "112411/OldSkiffHull/Variants/1/SkiffSmallGaffBoom",
+       "legacy": "SkiffSmallGaffBoom",
+       "kind": "boom",
+       "mast": "main",
+       "index": 1,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Sail_Stay_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/1/SkiffSmallStaySail",
+       "legacy": "SkiffSmallStaySail",
+       "kind": "sail",
+       "sail": "stay",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/1/SkiffMast",
+       "active": true
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/1/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 6.048,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.333,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 15
+     }
+    },
+    "2": {
+     "hull": "Large Boat plan 2",
+     "prefab": 112411,
+     "nodes": 36,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/2/SkiffMast",
+       "legacy": "SkiffMast",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Gaff_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/2/SkiffSmallGaffBoom/SkiffSmallGaffSail2",
+       "legacy": "SkiffSmallGaffSail2",
+       "kind": "sail",
+       "sail": "gaff",
+       "mast": "main",
+       "index": 1,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/2/SkiffMast",
+       "active": true
+      },
+      "Boom_Main": {
+       "node": "112411/OldSkiffHull/Variants/2/SkiffSmallGaffBoom",
+       "legacy": "SkiffSmallGaffBoom",
+       "kind": "boom",
+       "mast": "main",
+       "index": 1,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Sail_Square_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/2/SkiffLargeSquareBoom/SkiffLargeSquareSail",
+       "legacy": "SkiffLargeSquareSail",
+       "kind": "sail",
+       "sail": "square",
+       "mast": "main",
+       "index": 1,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/2/SkiffMast",
+       "active": true
+      },
+      "Yard_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/2/SkiffLargeSquareBoom",
+       "legacy": "SkiffLargeSquareBoom",
+       "kind": "yard",
+       "mast": "main",
+       "index": 1,
+       "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+      },
+      "Sail_Stay_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/2/SkiffSmallStaySail",
+       "legacy": "SkiffSmallStaySail",
+       "kind": "sail",
+       "sail": "stay",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/2/SkiffMast",
+       "active": true
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/2/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 6.048,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.417,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 23
+     }
+    },
+    "3": {
+     "hull": "Large Boat plan 3",
+     "prefab": 112411,
+     "nodes": 28,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/3/SkiffLargeMast",
+       "legacy": "SkiffLargeMast",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Square_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/3/SkiffSmallSquareBoom/SkiffSmallSquareSail",
+       "legacy": "SkiffSmallSquareSail",
+       "kind": "sail",
+       "sail": "square",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/3/SkiffLargeMast",
+       "active": true
+      },
+      "Yard_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/3/SkiffSmallSquareBoom",
+       "legacy": "SkiffSmallSquareBoom",
+       "kind": "yard",
+       "mast": "main",
+       "index": 1,
+       "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+      },
+      "Sail_Lateen_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/3/SkiffLateenBoom/SkiffLargeLateenSail",
+       "legacy": "SkiffLargeLateenSail",
+       "kind": "sail",
+       "sail": "lateen",
+       "mast": "main",
+       "index": 1,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/3/SkiffLargeMast",
+       "active": true
+      },
+      "Boom_Main": {
+       "node": "112411/OldSkiffHull/Variants/3/SkiffLateenBoom",
+       "legacy": "SkiffLateenBoom",
+       "kind": "boom",
+       "mast": "main",
+       "index": 1,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/3/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 9.427,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.417,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 18
+     }
+    },
+    "4": {
+     "hull": "Large Boat plan 4",
+     "prefab": 112411,
+     "nodes": 31,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/4/SkiffLargeMast (1)",
+       "legacy": "SkiffLargeMast (1)",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Stay_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/4/SkiffLargeStaySail (1)",
+       "legacy": "SkiffLargeStaySail (1)",
+       "kind": "sail",
+       "sail": "stay",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/4/SkiffLargeMast (1)",
+       "active": true
+      },
+      "Sail_Gaff_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/4/SkiffSmallGaffBoom (1)/SkiffSmallGaffSail1",
+       "legacy": "SkiffSmallGaffSail1",
+       "kind": "sail",
+       "sail": "gaff",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/4/SkiffLargeMast (1)",
+       "active": true
+      },
+      "Boom_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/4/SkiffSmallGaffBoom (1)",
+       "legacy": "SkiffSmallGaffBoom (1)",
+       "kind": "boom",
+       "mast": "main",
+       "index": 1,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Sail_Gaff_Main_2": {
+       "node": "112411/OldSkiffHull/Variants/4/SkiffSmallGaffBoom (1)/SkiffSmallGaffSail2",
+       "legacy": "SkiffSmallGaffSail2",
+       "kind": "sail",
+       "sail": "gaff",
+       "mast": "main",
+       "index": 2,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/4/SkiffLargeMast (1)",
+       "active": true
+      },
+      "Boom_Main_2": {
+       "node": "112411/OldSkiffHull/Variants/4/SkiffSmallGaffBoom (1)",
+       "legacy": "SkiffSmallGaffBoom (1)",
+       "kind": "boom",
+       "mast": "main",
+       "index": 2,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/4/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 9.427,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.333,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 19
+     }
+    },
+    "5": {
+     "hull": "Large Boat plan 5",
+     "prefab": 112411,
+     "nodes": 37,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/5/SkiffLargeMast",
+       "legacy": "SkiffLargeMast",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Gaff_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/5/SkiffLargeGaffBoom/SkiffLargeGaffSail",
+       "legacy": "SkiffLargeGaffSail",
+       "kind": "sail",
+       "sail": "gaff",
+       "mast": "main",
+       "index": 1,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/5/SkiffLargeMast",
+       "active": true
+      },
+      "Boom_Main": {
+       "node": "112411/OldSkiffHull/Variants/5/SkiffLargeGaffBoom",
+       "legacy": "SkiffLargeGaffBoom",
+       "kind": "boom",
+       "mast": "main",
+       "index": 1,
+       "note": "the fore-and-aft sail's spar"
+      },
+      "Sail_Square_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/5/SkiffSmallSquareBoom/SkiffSmallSquareSail",
+       "legacy": "SkiffSmallSquareSail",
+       "kind": "sail",
+       "sail": "square",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/5/SkiffLargeMast",
+       "active": true
+      },
+      "Yard_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/5/SkiffSmallSquareBoom",
+       "legacy": "SkiffSmallSquareBoom",
+       "kind": "yard",
+       "mast": "main",
+       "index": 1,
+       "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+      },
+      "Sail_Stay_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/5/SkiffSmallStaySail",
+       "legacy": "SkiffSmallStaySail",
+       "kind": "sail",
+       "sail": "stay",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/5/SkiffLargeMast",
+       "active": true
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/5/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 9.427,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.417,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 24
+     }
+    },
+    "6": {
+     "hull": "Large Boat plan 6",
+     "prefab": 112411,
+     "nodes": 28,
+     "parts": {
+      "Mast_Main": {
+       "node": "112411/OldSkiffHull/Variants/6/SkiffLargeMast",
+       "legacy": "SkiffLargeMast",
+       "kind": "mast",
+       "z": 1.337,
+       "height": 0.185
+      },
+      "Sail_Square_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/6/SkiffSmallSquareBoom/SkiffSmallSquareSail",
+       "legacy": "SkiffSmallSquareSail",
+       "kind": "sail",
+       "sail": "square",
+       "mast": "main",
+       "index": 1,
+       "height": 0.1,
+       "z": 0,
+       "mastNode": "112411/OldSkiffHull/Variants/6/SkiffLargeMast",
+       "active": true
+      },
+      "Yard_Main_1": {
+       "node": "112411/OldSkiffHull/Variants/6/SkiffSmallSquareBoom",
+       "legacy": "SkiffSmallSquareBoom",
+       "kind": "yard",
+       "mast": "main",
+       "index": 1,
+       "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+      },
+      "Sail_Square_Main_2": {
+       "node": "112411/OldSkiffHull/Variants/6/SkiffLargeSquareBoom/SkiffLargeSquareSail",
+       "legacy": "SkiffLargeSquareSail",
+       "kind": "sail",
+       "sail": "square",
+       "mast": "main",
+       "index": 2,
+       "height": 0.185,
+       "z": 1.337,
+       "mastNode": "112411/OldSkiffHull/Variants/6/SkiffLargeMast",
+       "active": true
+      },
+      "Yard_Main_2": {
+       "node": "112411/OldSkiffHull/Variants/6/SkiffLargeSquareBoom",
+       "legacy": "SkiffLargeSquareBoom",
+       "kind": "yard",
+       "mast": "main",
+       "index": 2,
+       "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+      },
+      "Flag_1": {
+       "node": "112411/OldSkiffHull/Variants/6/FlagObject",
+       "legacy": "FlagObject",
+       "kind": "flag",
+       "height": 9.427,
+       "z": 1.292
+      }
+     },
+     "unnamed": [],
+     "notParts": [],
+     "missing": [
+      {
+       "kind": "stay",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "shroud",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "ratline",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "sheet",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "halyard",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      },
+      {
+       "kind": "bowsprit",
+       "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+      }
+     ],
+     "coverage": 0.333,
+     "legacy": {
+      "has": [
+       "flag",
+       "mast",
+       "sail"
+      ],
+      "unknown": 18
+     }
+    }
+   }
+  },
+  "112412": {
+   "hull": "Small Ship",
+   "prefab": 112412,
+   "nodes": 124,
+   "parts": {
+    "Mast_Fore": {
+     "node": "112412/GalleonHull/GalleonMast",
+     "legacy": "GalleonMast",
+     "kind": "mast",
+     "z": 7.375,
+     "height": 6.839
+    },
+    "Mast_Main": {
+     "node": "112412/GalleonHull/GalleonMast2",
+     "legacy": "GalleonMast2",
+     "kind": "mast",
+     "z": -5.812,
+     "height": 6.815
+    },
+    "Sail_Lateen_Fore_1": {
+     "node": "112412/GalleonHull/WindyPivot/GalleonLateenBoom/GalleonLargeLateenSail",
+     "legacy": "GalleonLargeLateenSail",
+     "kind": "sail",
+     "sail": "lateen",
+     "mast": "fore",
+     "index": 1,
+     "height": 23.27,
+     "z": 13.402,
+     "mastNode": "112412/GalleonHull/GalleonMast",
+     "active": true
+    },
+    "Boom_Fore": {
+     "node": "112412/GalleonHull/WindyPivot/GalleonLateenBoom",
+     "legacy": "GalleonLateenBoom",
+     "kind": "boom",
+     "mast": "fore",
+     "index": 1,
+     "note": "the fore-and-aft sail's spar"
+    },
+    "Sail_Lateen_Main_1": {
+     "node": "112412/GalleonHull/GalleonLateenBoom2/GalleonLargeLateen2Sail",
+     "legacy": "GalleonLargeLateen2Sail",
+     "kind": "sail",
+     "sail": "lateen",
+     "mast": "main",
+     "index": 1,
+     "height": 6.815,
+     "z": -5.812,
+     "mastNode": "112412/GalleonHull/GalleonMast2",
+     "active": true
+    },
+    "Boom_Main": {
+     "node": "112412/GalleonHull/GalleonLateenBoom2",
+     "legacy": "GalleonLateenBoom2",
+     "kind": "boom",
+     "mast": "main",
+     "index": 1,
+     "note": "the fore-and-aft sail's spar"
+    },
+    "Flag_1": {
+     "node": "112412/GalleonHull/FlagObject",
+     "legacy": "FlagObject",
+     "kind": "flag",
+     "height": 24.636,
+     "z": -5.957
+    }
+   },
+   "unnamed": [],
+   "notParts": [
+    {
+     "node": "112412/GalleonHull/Master-At-Arms",
+     "why": "a crew billboard whose name carries \"Mast\" - no part of the rig"
+    },
+    {
+     "node": "112412/GalleonHull/Quartermaster",
+     "why": "a crew billboard whose name carries \"Mast\" - no part of the rig"
+    }
+   ],
+   "missing": [
+    {
+     "kind": "stay",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "shroud",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "ratline",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "sheet",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "halyard",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "bowsprit",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    }
+   ],
+   "coverage": 0.333,
+   "legacy": {
+    "has": [
+     "flag",
+     "mast",
+     "sail"
+    ],
+    "unknown": 111
+   }
+  },
+  "112413": {
+   "hull": "Large Galley",
+   "prefab": 112413,
+   "nodes": 501,
+   "parts": {
+    "Mast_Main": {
+     "node": "112413/TriremeHull/T'avaTriremeMast",
+     "legacy": "T'avaTriremeMast",
+     "kind": "mast",
+     "z": 14.359,
+     "height": 6.477
+    },
+    "Sail_Square_Main_1": {
+     "node": "112413/TriremeHull/T'avaTriremeLargeSquareBoom/T'avaTriremeLargeSquareSail",
+     "legacy": "T'avaTriremeLargeSquareSail",
+     "kind": "sail",
+     "sail": "square",
+     "mast": "main",
+     "index": 1,
+     "height": 6.477,
+     "z": 14.359,
+     "mastNode": "112413/TriremeHull/T'avaTriremeMast",
+     "active": true
+    },
+    "Yard_Main_1": {
+     "node": "112413/TriremeHull/T'avaTriremeLargeSquareBoom",
+     "legacy": "T'avaTriremeLargeSquareBoom",
+     "kind": "yard",
+     "mast": "main",
+     "index": 1,
+     "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+    },
+    "Flag_1": {
+     "node": "112413/TriremeHull/FlagObject",
+     "legacy": "FlagObject",
+     "kind": "flag",
+     "height": 37.942,
+     "z": 14.222
+    }
+   },
+   "unnamed": [],
+   "notParts": [
+    {
+     "node": "112413/TriremeHull/Master-At-Arms",
+     "why": "a crew billboard whose name carries \"Mast\" - no part of the rig"
+    },
+    {
+     "node": "112413/TriremeHull/Quartermaster",
+     "why": "a crew billboard whose name carries \"Mast\" - no part of the rig"
+    }
+   ],
+   "missing": [
+    {
+     "kind": "stay",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "shroud",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "ratline",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "sheet",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "halyard",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "bowsprit",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    }
+   ],
+   "coverage": 0.333,
+   "legacy": {
+    "has": [
+     "flag",
+     "mast",
+     "sail"
+    ],
+    "unknown": 493
+   }
+  },
+  "112414": {
+   "hull": "Carrack",
+   "prefab": 112414,
+   "nodes": 146,
+   "parts": {
+    "Mast_Fore": {
+     "node": "112414/CarrackHull/CarrackMast",
+     "legacy": "CarrackMast",
+     "kind": "mast",
+     "z": 13.273,
+     "height": 9.26
+    },
+    "Mast_Main": {
+     "node": "112414/CarrackHull/CarrackMast1",
+     "legacy": "CarrackMast1",
+     "kind": "mast",
+     "z": -3.082,
+     "height": 3.648
+    },
+    "Mast_Mizzen": {
+     "node": "112414/CarrackHull/CarrackMast2",
+     "legacy": "CarrackMast2",
+     "kind": "mast",
+     "z": -13.501,
+     "height": 6.862
+    },
+    "Sail_Square_Fore_1": {
+     "node": "112414/CarrackHull/CarrackSmallSquareBoom/CarrackSmallSquareSail",
+     "legacy": "CarrackSmallSquareSail",
+     "kind": "sail",
+     "sail": "square",
+     "mast": "fore",
+     "index": 1,
+     "height": 18.86,
+     "z": 31.571,
+     "mastNode": "112414/CarrackHull/CarrackMast",
+     "active": true
+    },
+    "Yard_Fore_1": {
+     "node": "112414/CarrackHull/CarrackSmallSquareBoom",
+     "legacy": "CarrackSmallSquareBoom",
+     "kind": "yard",
+     "mast": "fore",
+     "index": 1,
+     "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+    },
+    "Sail_Square_Fore_2": {
+     "node": "112414/CarrackHull/CarrackLargeSquareBoom/CarrackLargeSquareSail",
+     "legacy": "CarrackLargeSquareSail",
+     "kind": "sail",
+     "sail": "square",
+     "mast": "fore",
+     "index": 2,
+     "height": 39.127,
+     "z": 15.748,
+     "mastNode": "112414/CarrackHull/CarrackMast",
+     "active": true
+    },
+    "Yard_Fore_2": {
+     "node": "112414/CarrackHull/CarrackLargeSquareBoom",
+     "legacy": "CarrackLargeSquareBoom",
+     "kind": "yard",
+     "mast": "fore",
+     "index": 2,
+     "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+    },
+    "Sail_Square_Main_1": {
+     "node": "112414/CarrackHull/CarrackLargeSquareBoom1/CarrackLargeSquareSail1",
+     "legacy": "CarrackLargeSquareSail1",
+     "kind": "sail",
+     "sail": "square",
+     "mast": "main",
+     "index": 1,
+     "height": 3.648,
+     "z": -3.082,
+     "mastNode": "112414/CarrackHull/CarrackMast1",
+     "active": true
+    },
+    "Yard_Main_1": {
+     "node": "112414/CarrackHull/CarrackLargeSquareBoom1",
+     "legacy": "CarrackLargeSquareBoom1",
+     "kind": "yard",
+     "mast": "main",
+     "index": 1,
+     "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+    },
+    "Sail_Square_Main_2": {
+     "node": "112414/CarrackHull/CarrackMediumSquareBoom/CarrackMediumSquareSail",
+     "legacy": "CarrackMediumSquareSail",
+     "kind": "sail",
+     "sail": "square",
+     "mast": "main",
+     "index": 2,
+     "height": 45.046,
+     "z": -3.626,
+     "mastNode": "112414/CarrackHull/CarrackMast1",
+     "active": true
+    },
+    "Yard_Main_2": {
+     "node": "112414/CarrackHull/CarrackMediumSquareBoom",
+     "legacy": "CarrackMediumSquareBoom",
+     "kind": "yard",
+     "mast": "main",
+     "index": 2,
+     "note": "the spar a square sail hangs from, pivoting at the mast and braced to the wind - the contract's yard, under the mod's word Boom"
+    },
+    "Sail_Lateen_Mizzen_1": {
+     "node": "112414/CarrackHull/CarrackMediumLateenBoom/CarrackMediumLateenSail",
+     "legacy": "CarrackMediumLateenSail",
+     "kind": "sail",
+     "sail": "lateen",
+     "mast": "mizzen",
+     "index": 1,
+     "height": 6.862,
+     "z": -13.501,
+     "mastNode": "112414/CarrackHull/CarrackMast2",
+     "active": true
+    },
+    "Boom_Mizzen": {
+     "node": "112414/CarrackHull/CarrackMediumLateenBoom",
+     "legacy": "CarrackMediumLateenBoom",
+     "kind": "boom",
+     "mast": "mizzen",
+     "index": 1,
+     "note": "the fore-and-aft sail's spar"
+    }
+   },
+   "unnamed": [
+    {
+     "node": "112414/CarrackHull/CarrackMast3",
+     "legacy": "CarrackMast3",
+     "kind": "mast",
+     "z": -21.521,
+     "why": "the contract names three masts and a bowsprit; this hull steps more"
+    },
+    {
+     "node": "112414/CarrackHull/CarrackMast4",
+     "legacy": "CarrackMast4",
+     "kind": "mast",
+     "z": -27.268,
+     "why": "the contract names three masts and a bowsprit; this hull steps more"
+    },
+    {
+     "node": "112414/CarrackHull/CarrackMediumLateenBoom1/CarrackMediumLateenSail1",
+     "legacy": "CarrackMediumLateenSail1",
+     "kind": "sail",
+     "sail": "Lateen",
+     "z": -21.521,
+     "height": 9.942,
+     "mastNode": "112414/CarrackHull/CarrackMast3",
+     "why": "its mast is one the contract has no word for"
+    },
+    {
+     "node": "112414/CarrackHull/CarrackMediumLateenBoom2/CarrackMediumLateenSail2",
+     "legacy": "CarrackMediumLateenSail2",
+     "kind": "sail",
+     "sail": "Lateen",
+     "z": -27.268,
+     "height": 9.942,
+     "mastNode": "112414/CarrackHull/CarrackMast4",
+     "why": "its mast is one the contract has no word for"
+    }
+   ],
+   "notParts": [],
+   "missing": [
+    {
+     "kind": "stay",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "shroud",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "ratline",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "sheet",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "halyard",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "bowsprit",
+     "why": "no node of the model is one - the mod draws its standing and running rigging as part of the hull mesh or not at all"
+    },
+    {
+     "kind": "flag",
+     "why": "this hull carries no FlagObject"
+    }
+   ],
+   "coverage": 0.333,
+   "legacy": {
+    "has": [
+     "mast",
+     "sail"
+    ],
+    "unknown": 113
+   }
+  }
+ }
+}

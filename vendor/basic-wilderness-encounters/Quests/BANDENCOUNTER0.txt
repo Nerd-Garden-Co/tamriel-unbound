@@ -1,0 +1,102 @@
+Quest: BANDENCOUNTER0
+DisplayName: Basic Wilderness Encounters - Enemy Bandits
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+QBN:
+
+Foe _2barbarian_ is 2 Barbarian
+Foe _3barbarian_ is 3 Barbarian
+Foe _4barbarian_ is 4 Barbarian
+Foe _2rogue_ is 2 Rogue
+Foe _3rogue_ is 3 Rogue
+Foe _4rogue_ is 4 Rogue
+Foe _2roguerider_ is 2 Rogue_Rider
+Foe _3roguerider_ is 3 Rogue_Rider
+Foe _4roguerider_ is 4 Rogue_Rider
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+	say 1017
+    start timer _timeout_
+	pick one of _2barbarians_ _3barbarians_ _4barbarians_ _2barbarians_ _3barbarians_ _4barbarians_ _2rogues_ _3rogues_ _4rogues_ _2rogues_ _3rogues_ _4rogues_ _2rogueriders_ _3rogueriders_ _4rogueriders_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+variable _timeout_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _2barbarian_ infighting true
+    change foe _2barbarian_ team 20
+    change foe _3barbarian_ infighting true
+    change foe _3barbarian_ team 20
+    change foe _4barbarian_ infighting true
+    change foe _4barbarian_ team 20
+    change foe _2rogue_ infighting true
+    change foe _2rogue_ team 20
+    change foe _3rogue_ infighting true
+    change foe _3rogue_ team 20
+    change foe _4rogue_ infighting true
+    change foe _4rogue_ team 20
+    change foe _2roguerider_ infighting true
+    change foe _2roguerider_ team 20
+    change foe _3roguerider_ infighting true
+    change foe _3roguerider_ team 20
+    change foe _4roguerider_ infighting true
+    change foe _4roguerider_ team 20
+    clear _infighting_
+
+_2barbarians_ task:
+	create foe _2barbarian_ every 0 minutes 1 times with 100% success
+
+_3barbarians_ task:
+	create foe _3barbarian_ every 0 minutes 1 times with 100% success
+
+_4barbarians_ task:
+	create foe _4barbarian_ every 0 minutes 1 times with 100% success
+
+_2rogues_ task:
+	create foe _2rogue_ every 0 minutes 1 times with 100% success
+
+_3rogues_ task:
+	create foe _3rogue_ every 0 minutes 1 times with 100% success
+
+_4rogues_ task:
+	create foe _4rogue_ every 0 minutes 1 times with 100% success
+
+_2rogueriders_ task:
+	create foe _2roguerider_ every 0 minutes 1 times with 100% success
+
+_3rogueriders_ task:
+	create foe _3roguerider_ every 0 minutes 1 times with 100% success
+
+_4rogueriders_ task:
+	create foe _4roguerider_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

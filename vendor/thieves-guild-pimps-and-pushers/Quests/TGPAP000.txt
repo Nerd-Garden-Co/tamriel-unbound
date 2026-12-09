@@ -1,0 +1,312 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP000
+-- Written for Daggerfall Unity by Harbinger451
+Quest: TGPAP000
+DisplayName: A Prostitute's Dues
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> The tavern prostitutes 'ere in %reg
+<ce> are all members o' the guild.
+<ce> They bring quite a bit o' gold our way
+<ce> and we like t' take care o' our own.
+<ce> There's one who's behind in her dues cause
+<ce> some lowlife stole her takings. Wanna sort it?
+
+RefuseQuest:  [1001]
+<ce> What? You said no?
+<ce> You missunderstandin' the situation, %pcf?.
+<ce> Oh, nevermind. Get out of my sight.
+
+AcceptQuest:  [1002]
+<ce> Go see _prostitute_ at _tavern_
+<ce> here in __tavern_ an' find out all you
+<ce> can about the scum that robbed %g2.
+<ce> No one steals from us and lives to tell about it,
+<ce> if you get my meanin', %pcn.
+<ce> Get _prostitute_'s earnings back to her then collect
+<ce> what she owes us. I'll give you =traveltime_ days t'
+<ce> get the dues back 'ere.
+
+QuestFail:  [1003]
+<ce> you have failed to get the owed dues back to
+<ce> _qgiver_ of the Thieves Guild in time.
+<ce>
+<ce> You have gone down in the estimation of
+<ce> the Thieves Guild.
+
+QuestComplete:  [1004]
+<ce> I 'ear you managed t' retrieve the
+<ce> stolen money, %pcn. Well done.
+<ce> Now, with _prostitute_'s dues paid
+<ce> we can all rest easy.
+<ce> Here's your reward for a jub well done.
+
+
+RumorsDuringQuest:  [1005]
+I hear =robber_ has been a bit flush lately, I wonder who %g1 stole it from.
+<--->
+I hear that prostitute, _prostitute_, had %g2 takings stolen. Occupational hazard I would have thought.
+<--->
+There must be something in the air, the prostitutes are busier than ever.
+
+RumorsPostsuccess:  [1007]
+_prostitute_ finally got %g2 takings back from =robber_ then. What a scumbag %g1 was!
+<--->
+_prostitute_ has been distracted lately. Fallen hard for %g2 attractive saviour, apparently.
+<--->
+I don't know what the Empire's been putting in the oats lately, but the prostitutes are doing a roaring trade.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. Ya did a good job with collectin' _prostitute_'s dues.
+<--->
+_prostitute_ won't stop singin' your praises, %pcf. You'd think you saved their life or somethin'.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to collect the dues owed by a prostitute
+called _prostitute_ in _tavern_
+of __tavern_. The dues and all %g3 takings were
+stolen and I must retrieve them.
+I have =traveltime_ days to get the thief, give
+_prostitute_ %g3 money back and get the
+owed dues back to _qgiver_.
+
+Message:  1011
+<ce> You from the Thieves Guild?
+<ce> Look! I'm sorry! I can't pay my dues, I've been robbed!
+<ce> What? Oh, I see ... you're here to help me get my money back?
+<ce> I'm pretty certain that it was _client_ who
+<ce> took my takings, %g1 was the last client I had before
+<ce> I noticed my 2000 gold was missing. Or %g1 must at least
+<ce> know something.
+<ce> No, I don't know where %g1's at, but %g1 must be
+<ce> in town somewhere! Ask around.
+
+Message:  1012
+_client_? No, never heard of %g2.
+<--->
+I've heard of _client_. Lives somewhere in town, I believe.
+<--->
+Yes, I know _client_, but I'm not sure I'm willing to tell you more than that.
+<--->
+Try __client_, that's where _client_ lives.
+
+Message:  1013
+%qdt
+I'm trying to collect the dues owed by a prostitute
+called _prostitute_ in _tavern_. 
+The dues and all %g3 takings totaling 2000 gold
+were stolen and I must retrieve them.
+_prostitute_ told me %g1 suspects _client_
+so I must find %g2 and find out what %g1 knows.
+I have =traveltime_ days to get the thief, give
+_prostitute_ %g3 money back and get the
+owed dues back to _qgiver_.
+
+Message:  1014
+<ce> No! Absolutely not!
+<ce> I did not steal anything from _prostitute_!
+<ce> Why would I, %g1 was nothing but nice to me.
+<ce> I think I know who did take %g2 gold though.
+<ce> A hooded stranger befriended me and gave me the
+<ce> fee to pay for _prostitute_'s time ...  
+<ce> I thought they were being generous, but thinking
+<ce> about it, I was probably the distraction
+<ce> for their thievery.
+<ce> Their name?
+<ce> I think they said it was =robber_.
+<ce> They seem to hang out at _tavern2_ 
+<ce> most of the time, try find them there.
+
+Message:  1015
+%qdt
+I'm trying to collect the dues owed by a prostitute
+called _prostitute_ in _tavern_. 
+The dues and all %g3 takings totaling 2000 gold
+were stolen and I must retrieve them.
+_prostitute_ told me %g1 suspects _client_.
+I spoke with this client and %g1 thinks a hooded thief
+called =robber_ is reponsible. This thief
+is based at _tavern2_ apparently.
+I have =traveltime_ days to confront the thief, give
+_prostitute_ %g3 money back and get the
+owed dues back to _qgiver_.
+
+Message:  1016
+<ce> What? You're from the Thieves Guild!
+<ce> Oooh, I'm scared ... NOT!
+<ce> Yeah, I took _prostitute_'s money, and
+<ce> I'm not giving it back either,
+<ce> so get lost loser!
+
+Message:  1017
+<ce> Whoa?! Whoa!
+<ce> Don't kill me! Here, take that floozy's
+<ce> money back, I didn't want it anyway.
+<ce> I didn't know the Thieves Guild took these
+<ce> things so seriously. Sheesh!
+
+Message:  1018
+<ce> Oooh! We've got a live one here!
+
+Message:  1019
+%qdt
+I'm trying to collect the dues owed by a prostitute
+called _prostitute_ in _tavern_. 
+The dues and all %g3 takings totaling 2000 gold
+were stolen, but I managed to retrieve them.
+I have =traveltime_ days to give _prostitute_ 
+%g3 money back and get the owed dues back to
+_qgiver_ of the Thieves Guild.
+
+Message:  1020
+<ce> You got my money back?!
+<ce> Thank you so much, %pcn.
+<ce> That's such a weight off my mind.
+<ce> Here's my 200 in dues as owed.
+<ce> Thank you ever so much, again.
+
+Message:  1021
+%qdt
+I managed to collect the dues owed by a prostitute
+called _prostitute_ in _tavern_. 
+The dues and all %g3 takings totaling 2000 gold
+were stolen, but I managed to retrieve them
+and return %g3 money then get the owed dues back to
+_qgiver_ of the Thieves Guild.
+I was rewarded _reward_ gold pieces.
+
+Message:  1022
+<ce> You don't have all my money!
+<ce> What did you do? Spend it?
+<ce> Well, I'm not paying my dues ...
+<ce> come back when you have my money,
+<ce> or you can pay what's owed to the
+<ce> Thieves Guild for me. You can do
+<ce> that for me at least.
+
+Message:  1023
+<ce> Where's _prostitute_'s dues?
+<ce> You couldn't even perform this simple task?
+<ce> Not good enough, %pcn!
+<ce> NOT GOOD ENOUGH!
+<ce> Get out of my sight!
+
+QBN:
+
+Person _qgiver_ group Questor
+Person _prostitute_ faction The_Prostitutes
+Person _client_ group Resident1 local anyInfo 1012
+
+Place _tavern_ local tavern
+Place _tavern2_ local tavern
+
+Clock _traveltime_ 4.00:00
+
+Item _reward_ gold range 200 to 400
+Item _booty_ gold range 2000 to 2000 
+Item _dues_ gold range 200 to 200 
+
+Foe _robber_ is Thief
+
+-- Quest start-up:
+	start timer _traveltime_
+	log 1010 step 0
+	place npc _prostitute_ at _tavern_
+
+variable _traveltime_ 
+
+_qgiverclicked_ task:
+    clicked npc _qgiver_
+
+_prostituteclicked_ task:
+	clicked npc _prostitute_
+
+_clickprostitute_ task:
+	when _prostituteclicked_
+	say 1011
+	dialog link for person _client_
+	remove log step 0
+    log 1013 step 1
+    clear _prostituteclicked_
+
+_clientclicked_ task:
+    clicked npc _client_
+
+_clickclient_ task:
+    when _clientclicked_
+    say 1014
+    place foe _robber_ at _tavern2_
+    restrain foe _robber_
+    give item _booty_ to _robber_
+    remove log step 1
+    log 1015 step 2
+
+_robberclicked_ task:
+    clicked foe _robber_
+
+_clickrobber_ task:
+    when _robberclicked_
+    say 1016
+
+_woundedrobber_ task:
+    injured _robber_
+    pick one of _surrender_ _fight_ _fight_
+
+_surrender_ task:
+    say 1017
+    get item _booty_
+    remove foe _robber_
+    remove log step 2 
+    log 1019 step 3
+
+_fight_ task:
+    say 1018
+    remove log step 2 
+    log 1019 step 3
+
+_returnbooty_ task:
+    when _prostituteclicked_ and _woundedrobber_
+    pay 2000 money do _pcpaid_ otherwise do _pcpoor_
+    clear _prostituteclicked_
+
+_pcpaid_ task:
+    say 1020
+    get item _dues_
+    clear _qgiverclicked_
+
+_pcpoor_ task:
+    say 1022
+    clear _returnbooty_
+
+_success_ task:
+    when _qgiverclicked_ and _pcpaid_
+    pay 200 money do _pcpaid1_ otherwise do _pcpoor1_
+
+_pcpaid1_ task:
+    give pc _reward_
+    remove log step 3
+    log 1021 step 4
+    end quest
+
+_pcpoor1_ task:
+    say 1023
+    change repute with _qgiver_ by -3
+	remove log step 0
+	remove log step 1
+	remove log step 2
+	remove log step 3
+	end quest
+
+_outoftime_ task:
+    when _traveltime_ and not _success_
+    say 1003
+    make _booty_ permanent
+    make _dues_ permanent
+	remove log step 0
+	remove log step 1
+	remove log step 2
+	remove log step 3
+	end quest

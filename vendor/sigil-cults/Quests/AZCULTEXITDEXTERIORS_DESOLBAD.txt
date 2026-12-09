@@ -1,0 +1,67 @@
+Quest: AZCULTEXITDEXTERIORS_DESOLBAD
+    DisplayName: SIGIL Desolation Event Vampire Spawn (Near Ruins) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> The vampire, languishing from lack of blood, is 
+<ce> advancing towards you with vile intentions.
+
+Message:  1021
+<ce> The vampire and small retinue of skeletons are
+<ce> advancing towards you with vile intentions.
+
+QBN:
+
+Clock _cooldown_ 00:22
+
+Foe _monster_ is Vampire
+Foe _monster2_ is 2 Skeletal_Soldier	
+
+---- Quest startup
+setvar _chancecheck_
+
+_cooldown_ task:
+	end quest
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _monster_ infighting true
+    change foe _monster_ team 0
+    change foe _monster2_ infighting true
+    change foe _monster2_ team 0
+    clear _teamfight_
+
+_chancecheck_ task:
+    pick one of _spawn1_ _spawn1_ _spawn1_ _spawn2_ _spawn2_ 
+
+_spawn1_ task:
+    say 1020
+	create foe _monster_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_spawn2_ task:
+    say 1021
+	create foe _monster_ every 0 minutes 1 times with 100% success
+    create foe _monster2_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_injury1_ task:
+    injured _monster_
+    cast Heal spell on _monster_
+    cast Feet_of_Notorgo spell on _monster_

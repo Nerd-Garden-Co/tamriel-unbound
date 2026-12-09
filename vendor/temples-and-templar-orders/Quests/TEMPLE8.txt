@@ -1,0 +1,127 @@
+Quest: TEMPLE8
+DisplayName: Pilgrimage to the Holy Site
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>          The time has come to renew your faith and loyalty
+<ce>            to __questgiver_. You must travel through %crn
+<ce>          to a sacred place for all who value our teachings.
+<ce>
+<ce>              Will you commit yourself to this journey?
+
+RefuseQuest:  [1001]
+<ce>             Perhaps our clergy's decision to accept you,
+<ce>                         %pcn, was a mistake
+
+AcceptQuest:  [1002]
+<ce>             Great, my child! Your destination is _site_.
+<ce>      You will find a high priest performing memorable services
+<ce>       for the common folk, spreading our teachings and healing
+<ce>          bodies as well as the souls of those desperate for
+<ce>          guidance. Visit this place, talk to the pastor and
+<ce>                  return back to me in =timer_ days.
+
+QuestFail:  [1003]
+<ce>                  The temple expected you to return
+<ce>                      to ___questgiver_ by now.
+
+QuestComplete:  [1004]
+<ce>                Continue your service and you will be
+<ce>                   well respected in __questgiver_.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I need to travel to _site_, located
+ in __site_, and talk to the local
+ pastor for guidance. 
+ I have =timer_ days for the 
+ whole pilgrimage. 
+
+Message:  1011
+<ce>                  Hmmm, tell me your name, my child.
+<ce>
+<ce>                    [You tell _pastor_ your name.]
+<ce>
+<ce>            Very well, %pcn. A lot of travelers come to me
+<ce>            from different parts of %crn for all sorts of
+<ce>              advice to me. You seem to also be in need
+<ce>                             of guidance.
+<ce>               Come closer and tell me about your past.
+<ce>
+<ce>                 [After your story, _pastor_ nods and
+<ce>                 shortly thereafter performs a ritual
+<ce>                 of blessing. Your spirit feels much
+<ce>                 better and now you are free to go.]
+
+Message:  1012
+<ce>             It seems like you're well-traveled and your
+<ce>              eyes shine with holy passion. Do you want
+<ce>           a bracer as a reward for completing pilgrimage?
+
+Message:  1013
+%qdt:
+ Now my destination lies back in
+ __questgiver_. I need to talk 
+ with _questgiver_ about
+ my travel.
+ =timer_ days are still left. 
+
+QBN:
+Item _reward1_ bracer
+Item _reward2_ ring
+Item _reward3_ gem
+
+Person _questgiver_ group Questor male
+Person _pastor_ faction Generic_Temple male
+
+Place _site_ remote temple
+
+Clock _timer_ 00:00 0 flag 17 range 0 3
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _pastor_ at _site_
+
+_pastorlect1_ task:
+    clicked npc _pastor_
+    say 1011
+    log 1013 step 1
+    hide npc _pastor_
+    pick one of _A1_ _A2_
+
+_victory_ task:
+    when _pastorlect1_ and _qgclicked_
+    prompt 1012 yes _rew1_ no _rew2_
+
+variable _rew1_
+variable _rew2_
+
+_rewa1_ task:
+    when _victory_ and _rew1_
+    give pc _reward1_
+    end quest
+
+variable _A1_
+variable _A2_
+
+_rewa2_ task:
+    when _victory_ and _rew2_ and _A1_
+    give pc _reward2_
+    end quest
+
+_rewa3_ task:
+    when _victory_ and _rew2_ and _A2_
+    give pc _reward3_
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _pastorlect1_
+    clear _qgclicked_ _clearclick_

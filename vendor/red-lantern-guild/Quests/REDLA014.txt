@@ -1,0 +1,600 @@
+-- Quest: Red Lantern Guild Quest REDLA014
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA014
+DisplayName: Compromise a Turbulent Cleric
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                There's a very vocal cleric agitating for
+<ce>               the closure of our beloved Red Lantern bawdy
+<ce>              house. Seems to think we are a den of iniquity
+<ce>             or something. We need to diminish their influence.
+<ce>                 Do you think you can help us with that?
+                                     <--->
+<ce>             We are having a problem with a turbulent cleric
+<ce>             who disapproves of our Red Lantern bawdy house.
+<ce>               They are agitating for the closure of it!
+<ce>                     I know? It's hard to believe.
+<ce>                  Perhaps you can help us lessen their
+<ce>                         influence somewhat?
+
+RefuseQuest:  [1001]
+<ce>                  That's not the sort of attitude we are
+<ce>                looking for, %pcn. How very disappointing.
+                                     <--->
+<ce>                   I was just trying to do you a favor.
+<ce>             You get paid you know! Or are you just work shy!
+
+AcceptQuest:  [1002]
+<ce>               The cleric is called _cleric_ and is based
+<ce>                        somewhere here in town.
+<ce>             Ask around and see if you can find out anything
+<ce>            about %g2. You know, see if %g1 has any dirty
+<ce>              little secrets that can be used to maybe shut
+<ce>             %g2 up. Or find any weaknesses we can exploit.
+<ce>            Maybe try to seduce %g2, that might give us some
+<ce>             leverage we can use. I don't know. Just see what 
+<ce>                     you can find. Use your initiative.
+<ce> 
+<ce>               I'll expect you back here in =deadline_ days.
+<ce>                  Hopefully you'll find something worth
+<ce>                            rewarding you for.
+
+QuestFail:  [1003]
+<ce>                     You have run out of time to bring
+<ce>                        any compromising evidence
+<ce>                             on _cleric_ to
+<ce>                         _qgiver_ in __qgiver_
+<ce>                             of ___qgiver_.
+
+QuestComplete:  [1004]
+<ce> Fantastic job, %pcf!
+<--->
+<ce> Good work, %pcf!
+<--->
+<ce> Well done, %pcf!
+<--->
+<ce> That couldn't have gone better, %pcf!
+<--->
+<ce> Good show, %pcf!
+<--->
+<ce> You certainly got the goods, %pcf... 
+<ce> and you know how to use 'em!
+<--->
+<ce> You're full of surprises, ain't ya %pcf!
+<--->
+<ce> Damn, but you're good %pcf!
+<--->
+<ce> You're the greatest, %pcf.
+<ce> I think I could fall for you.
+<--->
+<ce> You're quite the catch, %pcf.
+<ce> I wish I could make you mine!
+
+RumorsDuringQuest:  [1005]
+I hear _cleric_ is causing a big fuss over the Red Lantern bawdy house in town. Someone needs to put a stop to %g2.
+<--->
+That sanctimonious cleric, _cleric_, has been banging on about the degradation of our city again, %g1 needs to be brought down a peg or two.
+<--->
+I'm telling you, the cleric _cleric_ is getting a wider audience by the day. Someone needs to shut %g2 him up.
+<--->
+_cleric_ is such a wise cleric. I think %g1's right about the Red Lantern... that bawdy house is pulling us all down into the gutter.
+
+RumorsPostfailure:  [1006]
+That sanctimonious blowhard, _cleric_, is growing in influence. More's the pity.
+<--->
+_cleric_ is such a righteous toad. How anyone can be taken in by %g3 is beyond me.
+<--->
+They say that _cleric_ has the ear of the %rt of %reg now. Someone needs to stop %g2 before things get out of hand.
+<--->
+_cleric_ is such a wonderful cleric. I think %g1's right about the Red Lantern... I guess the bawdy houses' days are numbered.
+
+RumorsPostsuccess:  [1007]
+That sanctimonious blowhard, _cleric_, soon changed %g3 tune. Thank %god.
+<--->
+_cleric_ has mysteriously gone silent on the subject of the Red Lantern. I wonder what they have on %g2?
+<--->
+They say that _cleric_ has changed %g3 mind on the Red Lantern matter. It's about time %g1 lightened up a bit.
+<--->
+_cleric_ has gone quiet on the supposed Red Lantern problem. I wonder what changed %g3 mind.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. You did us a great favor dealing with that turbulent cleric. I can't thank you enough.
+
+QuestorPostfailure:  [1009]
+Oh look, it's %pcf. Our days might be numbered after that fiasco with the agitating cleric. You may have ended us.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to collect compromising information on
+_cleric_. I need to find what I can, 
+and return before =deadline_ days is out.
+
+Message:  1011
+%qdt:
+I managed to seduce _cleric_, but that
+is not enough to compromise %g2. I need
+more tangible evidence to present to
+_qgiver_ in the Red Lantern.
+I have =deadline_ days left to do this.
+
+Message:  1012
+<ce>                   Yes my child, how can I help you?
+<ce>               What? You admire my work. How gratifying.
+<ce>                     You admire me personally too!
+<ce>                  Are you trying to seduce me, child?
+                                     <--->
+<ce>             So, you'd like to find out more about my work.
+<ce>                   You really love what I'm doing!
+<ce>                 You want to know everything about me!
+<ce>                My child! Are you trying to seduce me?
+
+Message:  1013
+<ce>                      That's music to my ears, %pcf.
+<ce>                   Now, let's get a little closer and I
+<ce>                     can teach you some inner truths.
+                                     <--->
+<ce>                             That's my %pcf.
+<ce>                     Now make love to me like you've
+<ce>                    never made love to anyone before.
+
+Message:  1014
+<ce>                       What?! Oh, I do apologise!
+<ce>                You're just interested in my teachings?
+<ce>                Well, my teachings are well attested to.
+<ce>             Here's a missive to the citizens of this town.
+<ce>                 Spread it's words to everyone you know.
+                                     <--->
+<ce>              Please forgive me! I thought... oh, never mind.
+<ce>                You're just interested in my teachings?
+<ce>                Well, my teachings are well attested to.
+<ce>             Here's a missive to the citizens of this town.
+<ce>                 Spread it's words to everyone you know.
+
+Message:  1015
+<ce>                     Let's get this show on the road!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                        I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                       Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                      By %god that was amazing, %pcf.
+<ce>                       I can barely stop blushing!
+                                     <--->
+<ce>                          Let's get down to it!
+<ce>                                  ...
+<ce>                          Don't hold back, %pcf.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By %god that was incredible, %pcf.
+                                     <--->
+<ce>                               Splendid!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                        That was SO good, %pcf.
+                                     <--->
+<ce>                        Right then, lets do the do.
+<ce>                        Time is fleeting, afterall.
+<ce>                                  ...
+<ce>                           Quick, Touch me.
+<ce>                           Oh, that's good.
+<ce>                                  ...
+<ce>                      Caress me. Yeah, that's right.
+<ce>                                  ...
+<ce>                          There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                               Oooh! Aaah!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                         That was the best ever!
+
+Message:  1016
+I hear _cleric_ is causing a big fuss over the Red Lantern bawdy house in town. Someone needs to put a sock in it for %g2.
+<--->
+That sanctimonious cleric has been banging on about the degradation of our city again, they needs to be brought down a peg or two.
+<--->
+I'm telling you, that cleric is getting a wider audience by the day. Someone needs to shut them up.
+<--->
+_cleric_ can often be found drinking and cavorting in the taverns at night they say. But that's probably just a malicious rumor.
+<--->
+That hypocrite cleric, preaches against promiscuity, but I hear at night they're often to be found at _tavern_ in the company of prostitutes.
+<--->
+A cleric, you say. Try _temple_.
+<--->
+_cleric_ can often be found at _temple_ during the day. Very devout and righteous apparently.
+<--->
+_cleric_ lives at _house_ I think. Very rarely there, though.
+<--->
+I hear _cleric_ has a not so secret lover in town. A dancer!
+<--->
+Yes, I know _cleric_. Lives with _lover1_ at _house_, they are lovers apparently, but going through a bit of a rough patch at the moment.
+<--->
+You should talk to the prostitute _lover2_ in _tavern_, %g1 has quite the tale to tell about _cleric_.
+
+Message:  1017
+<ce>                         Well I'm flattered, %pcf.
+<ce>                       But you really aren't my type.
+<ce>                   You should concern yourself more with
+<ce>                     the decaying morals of this city
+<ce>                       than you do with your libido.
+<ce>                      Here, read this missive. You may
+<ce>                              find it useful.
+
+Message:  1018
+Citizens of %cn --
+ 
+ The Red Lantern bawdy house is
+ the weight that drags this city down
+ into a sea of degradation and filth.
+ This house is the shackle that
+ binds us and prevents our rise to a
+ city of enlightenment and virtue.
+ I ask that the good people of %cn
+ shun this den of iniquity, this
+ playground of the promiscuous, this
+ preserve of the perverse. We must
+ demand that the elders, officials
+ and lords of our fair city act and
+ close down this abode of abomination.
+ 
+ Rampant promiscuity will be the death
+ of our great city and its people, and
+ the Red Lantern bawdy house lies
+ at the core of it all.
+ 
+ Yours, ever faithful
+<ce>                            _cleric_
+
+Message:  1019
+My dear _lover1_ --
+ 
+ Please forgive me, I know I have betrayed
+ you numerous times, but I am a weak
+ and feeble fool. Please know, I love you
+ way more than that cheap floozy whose
+ name you hear me call in my sleep.
+ I am a worthless sinner, whose addicted
+ to the pleasures of a prostitute's flesh.
+ _lover2_ represents a purely physical lust. 
+ Shallow and fleeting. My love for you
+ is deep and everlasting.
+ You are my one and only true obsession.
+ 
+ Your devoted lover,
+<ce>                            _cleric_
+
+Message:  1020
+My darling _lover2_ --
+ 
+ I cannot forget our daliance together.
+ I cannot live without your touch.
+ The thought of being intimate with you
+ sets me ablaze with passion. Despite
+ my covorting with other prostitutes,
+ please believe me when I say that
+ you are my most favorite by far.
+ I eagerly submit to your will and
+ slavishly crave your wonderful
+ body. Please say you'll take me as
+ your sex slave.
+ 
+ Your miserable suplicant,
+<ce>                            _cleric_
+
+Message:  1021
+<ce>                     What? You're from the Red Lantern?
+<ce>                          Well this is a pickle!
+<ce>                    You want me to stop agitating for the
+<ce>                     the closure of the bawdy houses or
+<ce>                        you'll expose our dalliance?
+<ce>                      Ha! It's your word against mine.
+<ce>                      Who do you think they'll believe?
+<ce>                  A respectable cleric or a cheap prostitute?
+<ce>                       Be on your way. It'll take more
+<ce>                           than that to stop me!
+
+Message:  1022
+<ce>                      Please, don't talk to me about
+<ce>                 _cleric_! That hypocrite is nothing more
+<ce>                      than a good for nothing cheater!
+<ce>                         Proof! Do I have proof?
+<ce>                   Damn right I have proof! Here, look at
+<ce>                     this letter %g1 wrote me. It's worth
+<ce>                        nothing to me. _cleric_ makes
+<ce>                 a big show of standing against promiscuity
+<ce>                   when %g1's the most promiscuous person
+<ce>                       I know! Bring %g2 down, %pcf!
+
+Message:  1023
+%qdt:
+I found compromising evidence against
+the agitating cleric _cleric_ 
+and presented it to _qgiver_ 
+in __qgiver_ of ___qgiver_.
+I was rewarded with _reward_ gold.
+
+Message:  1024
+<ce>                         Oh yes. I know _cleric_.
+<ce>                     Has been bothering me for months.
+<ce>                   At first %g1 was just another client,
+<ce>                but soon %g1 became a creepy little stalker.
+<ce>                 Always following me around, thinking our
+<ce>                  relationship, if you can call it that,
+<ce>                 was more than it is. Gave me a letter.
+<ce>                   It's quite the read I can tell you.
+<ce>                                What?
+<ce>                         Do I still have it?
+<ce>                           I certainly do!
+<ce>                     Here, read it. It's a blast!
+
+Message:  1026
+<ce>                        (You now have enough evidence
+<ce>                           to compromise _cleric_.
+<ce>                        Take both letters to _qgiver_
+<ce>                          of __qgiver_ in ___qgiver_.)
+
+Message:  1027
+<ce>                       (Although this is good evidence
+<ce>                           to compromise _cleric_.
+<ce>                        You need more before you can
+<ce>                            take it to _qgiver_.)
+
+Message:  1028
+%qdt:
+I managed to seduce _cleric_, but that
+is not enough to compromise %g2. I need
+more tangible evidence to present to
+_qgiver_ in the Red Lantern.
+I have =deadline_ days left to do this.
+Unfortunately, I think I caught something nasty
+from that loathsome cleric!
+
+Message:  1029
+<ce>                        Oh, this is perfect, %pcf?
+<ce>                    Well done. We can certainly silence
+<ce>                       _cleric_ with these letters.
+<ce>                    Here's your reward. Spend it wisely.
+                                     <--->
+<ce>                  By the gods, %pcf, these give us a tight
+<ce>                            hold over _cleric_!
+<ce>                         You've done a great job!
+<ce>                            Here's your reward.
+
+QBN:
+
+Item _missive_ letter used 1018
+Item _letter1_ letter used 1019
+Item _letter2_ letter used 1020
+Item _reward_ gold
+
+Person _qgiver_ group Questor
+Person _cleric_ faction Generic_Temple local anyInfo 1016
+Person _lover1_ faction Dancers
+Person _lover2_ faction The_Prostitutes
+
+Place _temple_ local temple
+Place _tavern_ local tavern
+Place _house_ local house1
+
+Clock _deadline_ 07.00:00
+
+-- Quest start-up:
+	start timer _deadline_
+	log 1010 step 0
+	dialog link for person _cleric_
+	have _letter1_ set _haveletter1_
+	have _letter2_ set _haveletter2_
+
+variable _haveletter1_
+
+variable _haveletter2_
+
+_setup1_ task:
+	daily from 06:02 to 12:00
+	pc at _house_ set _setup4_ 
+	pc at _tavern_ set _setup7_
+
+_setup2_ task:
+	daily from 12:02 to 23:59
+	pc at _temple_ set _setup5_ 
+	pc at _tavern_ set _setup7_
+	pc at _house_ set _setup8_
+
+_setup3_ task:
+	daily from 00:02 to 06:00
+	pc at _tavern_ set _setup6_ 
+	pc at _house_ set _setup8_
+
+_setup4_ task:
+	place npc _cleric_ at _house_
+	hide npc _lover1_
+
+_setup5_ task:
+	place npc _cleric_ at _temple_ 
+
+_setup6_ task:
+	place npc _cleric_ at _tavern_
+	hide npc _lover2_
+
+_setup7_ task:
+	place npc _lover2_ at _tavern_
+	hide npc _cleric_
+
+_setup8_ task:
+	place npc _lover1_ at _house_
+	hide npc _cleric_
+    
+_clickedqgiver_ task:
+	clicked npc _qgiver_
+
+_clericclicked_ task:
+	clicked npc _cleric_
+
+_clickcleric1_ task:
+	when _clericclicked_
+	prompt 1012 yes _tryseduction_ no _noseduction_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 70
+
+_strong_ task:
+	when attribute Personality is at least 80
+
+_verystrong_ task:
+	when attribute Personality is at least 90
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+variable _tryseduction_
+
+_chance1_ task:
+	when _tryseduction_ and _worstchance_
+	pick one of _seduction_ _seductionfail_
+
+_chance2_ task:
+	when _tryseduction_ and _evenchance_
+	pick one of _seduction_ _seduction_ _seductionfail_
+
+_chance3_ task:
+	when _tryseduction_ and _goodchance_
+	pick one of _seduction_ _seduction_ _seduction_ _seductionfail_
+
+_chance4_ task:
+	when _tryseduction_ and _bestchance_
+	pick one of _seduction_ _seduction_ _seduction_ _seduction_ _seductionfail_
+
+_seduction_ task:
+	say 1013
+	pick one of _sex1_ _sex1_
+
+_sex1_ task:
+	say 1015
+    train pc Etiquette
+	pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+	pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+	pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+	pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+	make pc ill with Witches'_Pox
+	remove log step 0
+	log 1028 step 1
+
+_leprosy_ task:
+	make pc ill with Leprosy
+	remove log step 0
+	log 1028 step 1
+
+_plague_ task:
+	make pc ill with Plague
+	remove log step 0
+	log 1028 step 1
+
+_pcclear_ task:
+	remove log step 0
+	log 1011 step 1
+
+_confront_ task:
+	when _sex1_
+	say 1021
+
+_lover1clicked_ task:
+	clicked npc _lover1_
+
+_getletter1_ task:
+	when _lover1clicked_
+	say 1022
+	get item _letter1_
+
+_lover2clicked_ task:
+	clicked npc _lover2_
+
+_getletter2_ task:
+	when _lover2clicked_
+	say 1024
+	get item _letter2_
+
+_nearlygotthegoods1_ task:
+	when _getletter1_ and not _getletter2_
+
+_nearlygotthegoods2_ task:
+	when _getletter2_ and not _getletter1_
+
+_nearlygotthegoods3_ task:
+	when _nearlygotthegoods1_ or _nearlygotthegoods2_
+	say 1027
+	clear _clickedqgiver_
+
+_gotthegoods_ task:
+	when _haveletter2_ and _haveletter1_
+	say 1026
+
+_getreward_ task:
+    when _clickedqgiver_ and _gotthegoods_
+	say 1029
+    give pc _reward_
+    remove log step 0
+    remove log step 1
+    log 1023 step 2
+    end quest
+
+_noseduction_ task:
+	say 1014
+	get item _missive_
+
+_deadline_ task:
+    say 1003
+    remove log step 0
+    remove log step 1
+    end quest
+
+_seductionfail_ task:
+	say 1017
+	get item _missive_

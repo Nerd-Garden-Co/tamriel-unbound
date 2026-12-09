@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "games-and-gambling",
+  "title": "Games And Gambling",
+  "version": "1.2",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "Harbinger451's twelve wager quests from commoners and nobles: coin toss, dice, cups, guess-the-hand, arm-wrestling, knife throw, push-ups, slap, candle, board game, jokes - and the debt collectors (Nexus 422)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "12 quests and the QuestList-GamesAndGambling table, verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/422"
+  },
+  "registry": {
+    "takes": "the 12 GAMES000-011 quests and QuestList-GamesAndGambling.txt, verbatim; the readme beside them",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip Games And Gambling-422-1-2-1701014300 (sha256 f6389347fafcff37...), QuestPacks/Harbinger451/GamesAndGambling Quests/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

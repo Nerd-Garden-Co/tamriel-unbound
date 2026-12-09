@@ -1,0 +1,70 @@
+Quest: AZCULTEXITGRAVE_GROUPOFPRAYERS
+    DisplayName: SIGIL Group of Prayers - Tresspassing Travellers (Near Graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You hear chanting and ringing of bells, but no
+<ce> response from praying monk. 
+<--->
+<ce> You get no response from meditating monk.
+<--->
+<ce> You hear about heroic deeds of the unknown prophet 
+<ce> from the distant past with no real response. 
+<---> 
+<ce> You get no reponse from collected monk reading
+<ce> dusty book. 
+ 
+
+Message:  1022
+<ce> Group of monks made this calm part of %crn wilds
+<ce> as their temporary site of worship. You do not know
+<ce> to whom do they pray, but monks do not seem interested
+<ce> in interacting with outsiders. 
+
+QBN: 
+
+Foe _monkgr_ is 3 Monk
+
+Clock _cooldown_ 00:25
+Clock _talking_ 00:00
+
+---- Quest startup
+start timer _talking_
+start timer _cooldown_
+create foe _monkgr_ every 0 minutes 1 times with 100% success
+restrain foe _monkgr_
+
+_talking_ task:
+    say 1022 
+
+_cooldown_ task:
+    remove foe _monkgr_
+    end quest
+
+_click1_ task:
+    clicked foe _monkgr_
+    say 1020 
+    clear _click1_
+
+_injury1_ task:
+    injured _monkgr_
+    cast Heal spell on _monkgr_
+    cast Feet_of_Notorgo spell on _monkgr_
+    change foe _monkgr_ infighting true
+    change foe _monkgr_ team 0

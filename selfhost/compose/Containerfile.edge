@@ -1,0 +1,30 @@
+# The edge: nginx with TLS, the built browser client, and every service behind the one origin the client was built for.
+FROM docker.io/library/node:24-alpine AS client
+ARG TUO_DOMAIN
+ARG TUO_CHANNEL
+ARG TUO_BACKUP=0
+WORKDIR /build
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+# The client is built for THIS origin and plays on the Go backend alone (src/net/builtServices.js): the gateway at
+# /ws, the account service at the origin itself (the client adds /v1/...), the channel the gateway admits. The
+# backup's names are baked only into a backup build (TUO_BACKUP=1), and are read only while `cloudflare-backup` is
+# lifted.
+ENV VITE_TUO_GATEWAY_URL=wss://${TUO_DOMAIN}/ws \
+    VITE_TUO_ACCOUNT_URL=https://${TUO_DOMAIN} \
+    VITE_TUO_CHANNEL=${TUO_CHANNEL}
+# prebuild + vite only: npm's postbuild is `git checkout` (no git or .git in this image)
+RUN if [ "$TUO_BACKUP" = 1 ]; then \
+        export VITE_TUO_RELAY="wss://${TUO_DOMAIN}/relay" VITE_TUO_ACCOUNT="https://${TUO_DOMAIN}/account" \
+               VITE_TUO_VOICE="https://${TUO_DOMAIN}/voice"; \
+    fi; \
+    node scripts/buildTag.mjs && npx vite build
+
+FROM docker.io/library/nginx:1.27-alpine
+RUN apk add --no-cache wget && mkdir -p /etc/nginx/tuo-backup.d /etc/nginx/tuo-backup.available
+COPY selfhost/compose/nginx.conf /etc/nginx/templates/default.conf.template
+COPY selfhost/compose/nginx.backup.conf /etc/nginx/tuo-backup.available/backup.conf
+COPY selfhost/compose/scripts/edge-backup.sh /docker-entrypoint.d/40-tuo-backup.sh
+RUN chmod 0755 /docker-entrypoint.d/40-tuo-backup.sh
+COPY --from=client /build/dist /usr/share/nginx/html

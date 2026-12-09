@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "battle-creatures",
+  "title": "Jay_H's Battle Creatures",
+  "version": "1.00",
+  "author": "Jay_H",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "Jay_H's Battle Creatures: a night merchant at inns sells imp, gargoyle and daedra summoning gems; low, mid and high battle creatures (Nexus 196)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "7 quests and the QuestList-BC table, verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "Jay_H (Nexus Jayh2971)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/196"
+  },
+  "registry": {
+    "takes": "the 7 quests (battlecreaturesinit, impgem, garggem, daedgem, lowlevelbc, midlevelbc, highlevelbc) and QuestList-BC.txt, verbatim",
+    "upstream": "Jay_H",
+    "readFrom": "shipped .zip Jay_H's Battle Creatures-196-1-00-1622441677 (sha256 71e297b8b819ce01...), QuestPacks/BattleCreatures/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,340 @@
+Quest: TEMPLE10
+DisplayName: Persistent Ghost
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>               %pcn, __questgiver_ got a haunted house
+<ce>           problem in __house1_. One of our priests already
+<ce>         tried to banish the ghost, but the immaterial being
+<ce>         reappeared shortly after each exorcism. Our scholars
+<ce>            believe that investigating events prior to the
+<ce>                  haunting may be the best solution.
+<ce>
+<ce>                         Can we count you in?
+
+RefuseQuest:  [1001]
+<ce>                    Better to be honest about your
+<ce>                      preferences and abilities.
+
+AcceptQuest:  [1002]
+<ce>               Awesome! First, you must calm the ghost
+<ce>             down by any means you deem necessary. I can
+<ce>             recommend casting the Wisdom spell in _mage_
+<ce>           for distant communion, but the choice is yours.
+<ce>           After you deal with the ghost, return to me and
+<ce>           report your findings. __questgiver_ council will
+<ce>             provide you with the final task afterwards.
+<ce>                   Good luck and %god be with you!
+
+QuestComplete:  [1004]
+<ce>         Your work has satisfied the needs of __questgiver_.
+<ce>           Whether your choices satisfy your conscience is
+<ce>                          another question.
+
+RumorsDuringQuest:  [1005]
+ _house1_ in __house1_ is haunted and the current owners cannot do a damn thing about the ghost, it seems.
+
+RumorsPostFailure:  [1006]
+ _house1_ in __house1_ was abandoned by the owners and nobody is willing to take the place. Even thieves and burglars are avoiding it.
+
+QuestorPostSuccess:  [1008]
+<ce>          %pcn, my child! What do you want to hear from me?
+
+QuestorPostFailure:  [1009]
+<ce>              You did a poor job with that ghost in the
+<ce>                       last investigation, %ra
+
+QuestLogEntry:  [1010]
+%qdt:
+ I need to calm the ghost in _house1_, 
+ located in __house1_. How I do this is
+ up to me. I probably need to cast a Wisdom
+ spell in _mage_ for distant pacification. 
+ Alternatively, I could find a special
+ item relevant to the ghost's past life.
+ My time is limited to =timer_ days.
+
+Message:  1011
+<ce>             For some reason, touching the weird looking
+<ce>            symbol you found in this residence calmed the
+<ce>         ghost down. Time for a real investigation to begin.
+
+Message:  1012
+<ce>          You sense that the distant communion has made the
+<ce>            previously furious ghost more willing to talk.
+<ce>               Time for a real investigation to begin.
+
+Message:  1013
+<ce>            The restless spirit's hold over the residence
+<ce>                   grows tighter with each strike.
+<ce>            Maybe persuasion really is the best solution!
+
+Message:  1014
+<ce>              You have slain the ghost, but this is only
+<ce>               a temporary solution and the spirit will
+<ce>                          return eventually.
+<ce>                   Consider your task as a failure.
+
+Message:  1015
+<ce>              The pacified ghost talks freely, but it's
+<ce>            difficult to know where one sentence ends and
+<ce>           another begins. Listening carefully, you notice
+<ce>          remarks about a cursed item that does not allow a
+<ce>         spirit to leave the physical world. You also notice
+<ce>           a name, _suspect_, along with the words “nearby
+<ce>                   stranger” and “reckless binder.”
+
+Message:  1016
+%qdt:
+ I need to report back to
+ _questgiver_ in __questgiver_
+ with information that I got 
+ from a pacified ghost. 
+
+Message:  1017
+<ce>         [You report your findings to the Temple Missionary,
+<ce>              who consults with fellow priests for a few
+<ce>                     minutes, then turns to you.]
+<ce>
+<ce>        %pcn, _suspect_ is the name of a local artist who also
+<ce>          dabbles in magical arts. We know about %g2 from a
+<ce>         bookseller who provided %g2 with arcane tomes. Talk
+<ce>          to %g2 and free the spirit from the physical world
+<ce>             by whatever means necessary. Your suspect is
+<ce>          currently in _house2_. When you complete the task,
+<ce>                         find me in _temple_.
+
+Message:  1018
+<ce>                              Dear %ra,
+<ce>           Forgive me for this letter and all the problems
+<ce>        I caused to __questgiver_, but this cursed item is of
+<ce>         paramount importance to my arcane project. If you're
+<ce>            on your way to my residence, then I beg you to
+<ce>        listen to my words when we actually meet in the flesh.
+<ce>
+<ce>                              _suspect_.
+
+Message:  1019
+<ce>            An old postman walks straight to you and gives
+<ce>            you a dusty parchment without saying anything.
+
+Message:  1020
+%qdt:
+ I got a strange letter from _suspect_, 
+ where %g1 begs me not to judge %g2 
+ too quickly. My destination is _house2_.
+ Hmmm, still =timer_ days to go.
+
+Message:  1021
+<ce>               You found a potion by a lucky accident!
+
+Message:  1022
+<ce>             You found a dungeon map by a lucky accident!
+
+Message:  1023
+<ce>             Hello, %pcn! Let me set the record straight
+<ce>        with you: my last arcane project had strong ties with
+<ce>     necromantic knowledge and required a cursed item to perform
+<ce>     a ritual, but I had mostly good intentions with the project.
+<ce>      I lost my child a half year ago and all this time my only
+<ce>         wish is to hear the voice of my angel one more time.
+<ce>
+<ce>     Unfortunately, the ritual failed its purpose and a different
+<ce>     spirit was bound to physical reality. You can let me dispel
+<ce>      this cursed item so that I can free the spirit and try the
+<ce>      ritual again. Or... umm, I won't stop you if you choose to
+<ce>               destroy the cursed item and turn me in,
+<ce>                     but I beg you not to do so.
+<ce>
+<ce>              [Do you want to destroy the cursed item or
+<ce>                trust _suspect_ to use it peacefully?]
+
+Message:  1024
+<ce>          [You destroy the cursed item swiftly. _suspect_'s
+<ce>                     head lowers in resignation.]
+<ce>
+<ce>         I will still have my memories and my devoted heart.
+<ce>           If you see fit to have me punished, then I will
+<ce>                               be here.
+
+Message:  1025
+<ce>              [You pick up the cursed item for a moment
+<ce>                    and then hand it back to %g2.]
+<ce>
+<ce>              Ohhh, thank you! Take this as a sign of my
+<ce>                    appreciation. %god bless you.
+
+Message:  1026
+%qdt:
+ Time to visit _questgiver_ 
+ in _temple_ and tell everything
+ that I want to tell. 
+
+Message:  1027
+<ce>                Ohh, my child! It is me, _questgiver_,
+<ce>             and I wanted to let you know that the ghost
+<ce>             is no longer a problem. Good work. Only one
+<ce>                         thing is bugging me…
+<ce>              Is _suspect_ performing dangerous rituals?
+
+Message:  1028
+<ce>            I will trust you on this matter. We will deal
+<ce>                        with _suspect_ later.
+
+Message:  1029
+<ce>             I will trust you on this matter. Seems like
+<ce>                     _suspect_ is not a criminal.
+
+QBN:
+Item _reward_ gold
+Item _clue_ common_symbol
+Item _letter_ letter used 1018
+Item _surprise_ potion
+Item _surprise2_ random_map
+Item _gift_ magic_item
+
+Person _questgiver_ group Questor male
+Person _suspect_ faction The_Dark_Brotherhood
+Place _house1_ local house
+Place _house2_ local house1
+Place _temple_ local temple
+Place _mage_ local magery
+
+Clock _timer_ 2.00:00
+Clock _timer2_ 00:04
+
+Foe _ghost_ is Ghost
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    pc at _house1_ set _inside1_
+    pc at _house2_ set _inside2_
+    pc at _temple_ set _inside3_
+    pc at _mage_ set _inside4_
+    place foe _ghost_ at _house1_
+    place item _clue_ at _house1_
+    pick one of _A1_ _A2_
+
+_skill1_ task:
+    when attribute Luck is at least 75
+
+_inside1_ task:
+    _clue_ used do _calmdown_
+
+_calmdown_ task:
+    say 1011
+    restrain foe _ghost_
+
+_inside4_ task:
+    cast Wisdom spell do _calmdown2_
+
+_calmdown2_ task:
+    say 1012
+    restrain foe _ghost_
+
+_injured_ task:
+    injured _ghost_
+    say 1013
+    cast Orc_Strength spell on _ghost_
+
+_deadgh_ task:
+    killed _ghost_
+    say 1014
+    end quest
+
+_click1_ task:
+    clicked foe _ghost_
+
+_facts1_ task:
+    when _click1_ and _calmdown_ or _click1_ and _calmdown2_
+    say 1015
+    log 1016 step 1
+    remove foe _ghost_
+
+_junction1_ task:
+    when _qgclicked_ and _facts1_
+    say 1017
+    place npc _suspect_ at _house2_
+    start timer _timer2_
+
+_timer2_ task:
+    give pc _letter_ notify 1019
+    log 1020 step 2
+
+variable _A1_
+variable _A2_
+variable _inside2_
+
+_check1_ task:
+    when _inside2_ and _skill1_ and _A1_
+    say 1021
+    get item _surprise_
+    make _surprise_ permanent
+
+_check2_ task:
+    when _inside2_ and _skill1_ and _A2_
+    say 1022
+    get item _surprise2_
+    make _surprise2_ permanent
+
+_junction2_ task:
+    clicked npc _suspect_
+    prompt 1023 yes _J1_ no _J2_
+
+variable _J1_
+variable _J2_
+
+_solution1_ task:
+    when _junction1_ and _J1_
+    say 1024
+    legal repute +2
+    change repute with _questgiver_ by +1
+    log 1026 step 3
+    hide npc _suspect_
+
+_solution2_ task:
+    when _junction1_ and _J2_
+    say 1025
+    get item _gift_
+    make _gift_ permanent
+    legal repute -1
+    change repute with _questgiver_ by -1
+    log 1026 step 4
+    hide npc _suspect_
+
+variable _inside3_
+
+_result_ task:
+    when _inside3_ and _solution1_ or _inside3_ and _solution2_
+    prompt 1027 yes _N1_ no _N2_
+
+variable _N1_
+variable _N2_
+
+_result1_ task:
+    when _N1_ and _result_
+    say 1028
+    give pc _reward_
+    change repute with _questgiver_ by +1
+    legal repute +1
+    end quest
+
+_result2_ task:
+    when _N2_ and _result_
+    say 1029
+    give pc _reward_
+    change repute with _suspect_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _facts1_
+    clear _qgclicked_ _clearclick_
+

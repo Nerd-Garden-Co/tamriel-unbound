@@ -1,0 +1,305 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST015
+DisplayName: Deliver Dibella's Embrace
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                       Blessings upon you, %pcn.
+<ce>                       I need you to deliver the
+<ce>                    rite of sacred sex to __house_
+<ce>                       within =traveltime_ days.
+<ce>                     You will receive a temple fee
+<ce>                 of _gold_ gold pieces when you return.
+<ce>                        Can you do that for me?
+                                     <--->
+<ce>                Thank Dibella for the likes of you, %pcn.
+<ce>                       I need you to deliver the
+<ce>                    rite of sacred sex to __house_
+<ce>                       within =traveltime_ days.
+<ce>                     You will receive a temple fee
+<ce>                 of _gold_ gold pieces when you return.
+<ce>             I will be eternally grateful if you can do this!
+                                     <--->
+<ce>                   May Dibella watch over you, %pcn.
+<ce>                 You have =traveltime_ days to deliver
+<ce>                   the rite of sacred sex to __house_.
+<ce>                I'll make sure you receive a temple fee
+<ce>                 of _gold_ gold pieces on your return.
+<ce>                    Please be as swift as you can!
+
+RefuseQuest:  [1001]
+<ce>                    Confound it! I shall have to find
+<ce>                       some other temple servant
+<ce>                     to perform this important task.
+                                     <--->
+<ce>                                 %oth!
+<ce>                   It's getting more difficult to find
+<ce>                        reliable help these days.
+<ce>             The standard of devotee is not what it used to be!
+                                     <--->
+<ce>                                 %oth!
+<ce>            It's just not right that you pick and choose like this!
+<ce>             You should be grateful I give you a choice at all!
+
+AcceptQuest:  [1002]
+<ce>                  Go to _priest_ at _house_ in __house_
+<ce>                    and give them Dibella's Embrace.
+<ce>           Some of our clerics spend all their time in the field,
+<ce>               tending to the needs of those in their care.
+<ce>          But they need to feel cared for too, so make it good, %lev. 
+<ce>               _priest_ has gone without for far too long.
+                                     <--->
+<ce>        Go and give Dibella's Embrace to _priest_ of _house_ in __house_.
+<ce>             Many of our clerics are so wrapped up in their care of
+<ce>              the needy that they forget to see to their own needs. 
+<ce>        So make it count, %lev. _priest_ is one of our most worthy souls.
+
+QuestFail:  [1003]
+<ce>                   Dibella is disappointed in you %lev!
+<ce>                    And I am too. You failed yourself.
+<ce>                            You failed me!
+<ce>                      And you failed this temple!
+                                     <--->
+<ce>                  I heard you failed in your task, %lev!
+<ce>                        I'm disappointed in you.
+<ce>                   In future, put Dibella's grace before
+<ce>                     your own personal predilections.
+                                     <--->
+<ce>                  The rumour is you turned down _priest_!
+<ce>                     That's very disappointing, %lev.
+<ce>                   Your personal predilections should have
+<ce>                  nothing to do with the rites of Dibella.
+
+QuestComplete:  [1004]
+<ce> Fantastic job, %pcf!
+<--->
+<ce> Good work, %pcf!
+<--->
+<ce> Well done, %pcf!
+<--->
+<ce> That couldn't have gone better, %pcf!
+<--->
+<ce> Good show, %pcf!
+<--->
+<ce> You certainly got the goods, %pcf... 
+<ce> and you know how to use 'em!
+<--->
+<ce> You're full of surprises, ain't ya %pcf!
+<--->
+<ce> Damn, but you're good %pcf!
+<--->
+<ce> You're the greatest, %pcf.
+<ce> I think I could fall for you.
+<--->
+<ce> You're quite the catch, %pcf.
+<ce> I wish I could make you mine!
+
+RumorsDuringQuest:  [1005]
+They say that _priest_ has gone so long without it, they've forgotten what a certain part of their anatomy is for.
+<--->
+_priest_ has been doing a lot of moping about lately... I think the loneliness is getting to them.
+
+RumorsPostfailure:  [1006]
+_qgiver_ has been cursing the name %pcn.
+
+RumorsPostsuccess:  [1007]
+_priest_ seems very pleased with %g3 gift from _qgiver_.
+
+QuestorPostsuccess:  [1008]
+_priest_ sends %g3 regards, %pcf. What can I do for you?
+
+QuestorPostfailure:  [1009]
+How can I help you %pcn. I hope you are here to make up for your failure with _priest_.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _qgiver_ of __qgiver_ in ___qgiver_
+ has given me the task of performing sacred sex for
+ _priest_ in _house_ of  __house_. 
+ I must do so within =traveltime_ days
+ then return for my temple fee.
+
+Message:  1011
+<ce>                                 %oth!
+<ce>                     Please tell me you are from
+<ce>                       _qgiver_ in __qgiver_?
+<ce>                   You're certainly more attractive
+<ce>                 than the devotee's they usually send!
+                                     <--->
+<ce>                     Well hello there, my lovely!
+<ce>                    Dibella shines her light on me,
+<ce>                   if you are indeed sent to me from
+<ce>                        _qgiver_ in __qgiver_!
+<ce>                          Please say you are?
+                                     <--->
+<ce>             My, but you're a sight for sore eyes, aren't you!
+<ce>          Please tell me you were sent by _qgiver_ in __qgiver_!
+<ce>                I have a dire need for Dibella's Embrace.
+
+Message:  1012
+<ce>                     Then guide me in our devotion.
+<ce>                                  ...
+<ce>                      Yes, I feel Dibella's embrace.
+<ce>                         And her arms around me.
+<ce>                    Her love does indeed overwhelm me.
+<ce>                                  ...
+<ce>                          Now let me touch you.
+<ce>                         And yes, you touch me.
+<ce>                          My word, that's good.
+<ce>                      Caress me. Yes, that's right.
+<ce>                                  ...
+<ce>                           There. Yes, there!
+<ce>                                  ...
+<ce>                               Yes, YES!
+<ce>                           Kiss me! Love me!
+<ce>                         Use me as I use you!
+<ce>                                  ...
+<ce>                             Mmmmh! Ooooh!
+<ce>                                Aaaaaah!
+<ce>                                  ...
+<ce>                 By Dibella and all the divines, %pcf.
+<ce>                That was the most ... pious experience
+<ce>                             I've ever had!
+                                     <--->
+<ce>                     Then guide me in our devotion.
+<ce>                                  ...
+<ce>                      Yes, I feel Dibella's embrace.
+<ce>                    Yes-yes, I feel her arms around me.
+<ce>               Yes-yes-yes, her love does indeed overwhelm me.
+<ce>                                  ...
+<ce>                 My, but there's something about you, %pcf.
+<ce>                      I can barely contain myself!
+<ce>                                  ...
+<ce>                      Take me. Oh my! You know how.
+<ce>                       Love me. Yes, that's right.
+<ce>                                  ...
+<ce>                          Caress me! Feel me!
+<ce>                     Bend me to your will and whim!
+<ce>                                  ...
+<ce>                        Keep going! Don't stop!
+<ce>                                  ...
+<ce>                       Ooooh, goodness gracious!
+<ce>                                 YES!
+<ce>                                  ...
+<ce>                  Praises to the Lady of Beauty herself,
+<ce>                  you certainly have a gift, my friend!
+
+Message:   1013
+<ce>                            Oh! My mistake.
+<ce>                           Please forgive me.
+<ce>                I'll just have to stay alone and unloved.
+                                     <--->
+<ce>                           By Dibella's grace!
+<ce>                  I knew you were too good looking to
+<ce>                        be sent by the temple!
+<ce>                  They tend to keep the nubile ones for
+<ce>                              themselves.
+                                     <--->
+<ce>                                 %oth!
+<ce>                   I just can't seem to catch a break!
+<ce>                Oh well, there's nothing I can do I suppose.
+
+Message:   1014
+<ce>                    That was a good job well done, %pcf.
+<ce>               You should return to _qgiver_ for your reward.
+                                     <--->
+<ce>                        Thank you so much, %pcf.
+<ce>               I really needed that, it was most edifying.
+<ce>              Now go and return to _qgiver_ for your reward.
+                                     <--->
+<ce>                                 %oth!
+<ce>                 My, but your a gifted one aren't you, %pcf!
+<ce>               You should return to _qgiver_ to claim your fee.
+
+Message:   1015
+<ce>                         Why are you still here?
+                                     <--->
+<ce>                Are you hanging around just to torment me?
+                                     <--->
+<ce>                                 %oth!
+<ce>                          Can I get no peace!
+
+Message:  1016
+%qdt:
+ I performed the sacred sex rite for
+ _priest_ in _house_ of  __house_. 
+ They were very grateful. I earned
+ _gold_ gold pieces from the House of Dibella.
+
+Message:  1017
+<ce>                      Dibella's favor upon you %lev.
+<ce>                         Thank you for giving
+<ce>                    _priest_ some well deserved care.
+<ce>                      By Dibella's grace you can now
+<ce>                        be given a temple fee of
+<ce>                          _gold_ gold pieces.
+                                     <--->
+<ce>                  You've done great service to the temple
+<ce>                by giving _priest_ some well deserved care.
+<ce>                     You truly do deserve your fee of
+<ce>                           _gold_ gold pieces.
+                                     <--->
+<ce>            Well done, %lev. I hear you fulfilled your obligation
+<ce>            with due diligence. _priest_ was singing your praises
+<ce>                    apparently, so you've earned your fee of
+<ce>                           _gold_ gold pieces.
+
+QBN:
+Item _gold_ gold
+
+Person _qgiver_ group Questor
+Person _priest_ faction The_House_of_Dibella
+
+Place _house_ remote house2
+
+Clock _traveltime_ 00:00 0 flag 1 range 1 2
+
+-- Quest start-up:
+	start timer _traveltime_ 
+	log 1010 step 0 
+	place npc _priest_ at _house_
+
+_traveltime_ task:
+	change repute with _qgiver_ by -2
+	remove log step 0
+	end quest
+
+_priestclicked_ task:
+	clicked npc _priest_
+
+_meetpriest_ task:
+	when _priestclicked_
+	prompt 1011 yes _carryon_ no _changemind_
+
+_carryon_ task:
+	say 1012 
+
+_changemind_ task:
+	say 1013
+
+_afterglow_ task:
+	when _carryon_ and _priestclicked_
+    train pc Etiquette
+	say 1014
+
+_disappointed_ task:
+	when _changemind_ and _priestclicked_
+	say 1015
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_success_ task:
+	when _carryon_ and _qgiverclicked_
+	say 1017
+	give pc _gold_
+	remove log step 0
+	log 1016 step 1
+	end quest
+
+_failure_ task:
+	when _changemind_ and _qgiverclicked_
+	say 1003 
+	remove log step 0
+	end quest 

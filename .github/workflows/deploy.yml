@@ -1,0 +1,94 @@
+name: Publish the website
+
+# Pages carries the website only: the landing page, the terms and the privacy policy. The browser game is served from
+# the game's own origin by the server (the backend's tuo-web image, the client of a release tag), never from Pages, so
+# the site's Play link goes there. The run-completed trigger on [Verify] never fired (verify.yml is workflow_call-only),
+# so the site verifies and publishes on the push itself.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    uses: ./.github/workflows/verify.yml
+    with:
+      build: false
+
+  deploy:
+    needs: [verify]
+    if: needs.verify.result == 'success'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout public client only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The build plays on the Go box alone: without the channel's gateway and account service it would bake the
+      # placeholder host (src/net/online.js DEFAULT_GATEWAY), so it stops here. The Cloudflare backup's names
+      # (VITE_TUO_RELAY / VITE_TUO_ACCOUNT / VITE_TUO_VOICE) are never baked by CI.
+      # A Cloudflare platform host is the failover's, never a channel's endpoint: a desktop build bakes the pair and dials it.
+      - name: The channel's Go endpoints
+        shell: bash
+        env:
+          GO_GATEWAY: ${{ vars.TUO_GATEWAY_URL_PROD }}
+          GO_ACCOUNT: ${{ vars.TUO_ACCOUNT_URL_PROD }}
+        run: |
+          [[ "$GO_GATEWAY" =~ ^wss://[^/[:space:]]+(/[^[:space:]]*)?$ ]] || { echo "::error::the channel's gateway variable is not a wss:// URL"; exit 1; }
+          [[ "$GO_ACCOUNT" =~ ^https://[^/[:space:]]+(/[^[:space:]]*)?$ ]] || { echo "::error::the channel's account variable is not an https:// URL"; exit 1; }
+          for v in "$GO_GATEWAY" "$GO_ACCOUNT"; do
+            h=$(printf '%s' "${v#*://}" | tr '[:upper:]' '[:lower:]'); h=${h%%/*}; h=${h##*@}; h=${h%%:*}
+            if [[ "$h" =~ (^|\.)(workers\.dev|pages\.dev|r2\.dev|r2\.cloudflarestorage\.com)\.?$ ]]; then echo "::error::the channel's endpoints must not name a Cloudflare platform host"; exit 1; fi
+          done
+      - run: npm run build
+        env:
+          VITE_TUO_CHANNEL: prod
+          VITE_TUO_GATEWAY_URL: ${{ vars.TUO_GATEWAY_URL_PROD }}
+          VITE_TUO_ACCOUNT_URL: ${{ vars.TUO_ACCOUNT_URL_PROD }}
+      # The game (play/, its bundle and art) and the labs stay off Pages. Play goes to the game's origin, the prod account
+      # service's: one host serves the game, /v1/ and /ws.
+      - name: The website, not the game
+        shell: bash
+        env:
+          GAME_ORIGIN: ${{ vars.TUO_ACCOUNT_URL_PROD }}
+        run: |
+          set -euo pipefail
+          [[ "$GAME_ORIGIN" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?$ ]] || { echo "::error::the prod account variable is not a bare https:// origin"; exit 1; }
+          rm -rf site
+          mkdir -p site/play
+          cp dist/index.html dist/LICENSE.txt dist/THIRD-PARTY-LICENSES.txt site/
+          cp -R dist/terms dist/privacy dist/fonts site/
+          cat > site/play/index.html <<EOF
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>Tamriel Unbound</title>
+          <meta http-equiv="refresh" content="0; url=$GAME_ORIGIN/play/">
+          <link rel="canonical" href="$GAME_ORIGIN/play/">
+          <p><a href="$GAME_ORIGIN/play/">Play Tamriel Unbound</a></p>
+          EOF
+          if [ -n "$(find site -name '*.js' -o -name assets -o -name art)" ]; then echo "::error::a part of the game reached the website"; exit 1; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

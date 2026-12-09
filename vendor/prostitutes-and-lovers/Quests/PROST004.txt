@@ -1,0 +1,210 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST004
+DisplayName: Filthy Fun Freebie
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                  Interested in some good, filthy fun?
+                                     <--->
+<ce>               Want to do something you can be ashamed of?
+                                     <--->
+<ce>                Want to get down and dirty, sweet-cheeks?
+                                     <--->
+<ce>                Fancy a bit of slap and tickle, my love?
+                                     <--->
+<ce>            I'm a professional when it comes to sweet, sweet love.
+<ce>                        Wanna buy me and try me?
+
+RefuseQuest:  [1001]
+<ce>                        You're missing out, %ra.
+                                     <--->
+<ce>                   You'll regret it. Maybe not today.
+<ce>                 Maybe not tomorrow. But sometime soon,
+<ce>			and for the rest of your life.
+                                     <--->
+<ce>                      Ah well, I can always dream.
+                                     <--->
+<ce>                     Your loss... and mine I think.
+                                     <--->
+<ce>          You clearly do not recognize a good time when you see it.
+
+AcceptQuest:  [1002]
+<ce>                     I knew it the moment I saw you.
+<ce>                 That %pct is something special, I thought.
+<ce>                So special, I'm not even going to charge you.
+                                     <--->
+<ce>                How fantastic, I knew you'd be up for it.
+<ce>                    For you, %pcf, this one is free.
+                                     <--->
+<ce>                       I'm so glad you said yes?
+<ce>            I won't take your money, %pcf. It's on the house!
+                                     <--->
+<ce>           I've heard nothing but good things about you, %pcf.
+<ce>          So good, in fact, I'm not going to charge you a penny!
+
+QuestFail:  [1003]
+<ce>                 I didn't have you pegged as a prude, %pcf.
+<ce>                   Hope you change your mind sometime.
+                                    <--->
+<ce>                You didn't strike me as the shy type, %pcf.
+<ce>             Oh well, if you change your mind. I'm right here.
+                                    <--->
+<ce>                       What? You don't fancy me?
+<ce>                         then forget I asked.
+                                    <--->
+<ce>                     What? You're turning me down?
+<ce>            You clearly don't know a good thing when you see it.
+
+QuestComplete:  [1004]
+<ce>               You certainly seemed to enjoy yourself, %pcf.
+<ce>                   I know I did, you wicked so-and-so.
+                                     <--->
+<ce>              Well, that seemed to get a load off your mind.
+<ce>                     You know where to find me, %pcf.
+                                     <--->
+<ce>                    Come again anytime you like, %pcf.
+<ce>                        I'm always here for you.
+                                     <--->
+<ce>          I do believe that was the best sex I've ever had, %pcf.
+<ce>               You certainly seem to know what you're doing.
+
+RumorsPostsuccess:  [1007]
+Some swashbuckling %ra has been breaking all the prostitutes hearts. _qgiver_'s in a swoon over it.
+<--->
+A client has left _qgiver_ in a tizzy of love and lust. Apparently %g1's not even charging the lucky devil.
+<--->
+_qgiver_ is giving it away free to some hot young %ra. Some people have all the luck.
+
+QuestorPostsuccess:  [1008]
+Greetings, %pcf. You certainly enjoyed our little assignation earlier. As did I.
+<--->
+I can't stop thinking about you, %pcf. I think I enjoyed you even more than you did me.
+<--->
+Hey, %pcf, I've spread the word among the other prostitutes, Now they all want some.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ 
+of ___qgiver_ wants to give me a freebie.
+
+Message:  1011
+%qdt:
+I had a delicious dalliance with _qgiver_ in __qgiver_ 
+of ___qgiver_. They didn't charge me a single coin.
+Unfortunately, my nether regions now appear to be sporting a strange rash.
+
+Message:  1012
+<ce>                        Enough of the small talk.
+<ce>                      Let's make sweet, sweet love.
+                                     <--->
+<ce>                        Kiss me, %pcf, I'm yours.
+                                     <--->
+<ce>                 Now, let's get to the fooling around.
+                                     <--->
+<ce>                        Make your move, %pcf.
+<ce>                 I can wait for your touch no longer.
+
+Message:  1013
+<ce>                    That's what I like to hear, %pcf. 
+<ce>               Our delicious dalliance can wait no longer!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                        I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                       Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Sanguine that was amazing, %pcf.
+<ce>                       I can barely stop blushing!
+                                     <--->
+<ce>                             Excellent news!
+<ce>                                  ...
+<ce>                 Don't hold back, %pcf. Time to get this
+<ce>                         pleasure party going.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                  By Sanguine that was incredible, %pcf.
+
+Message:  1014
+%qdt:
+I had a delicious dalliance with _qgiver_ in __qgiver_ 
+of ___qgiver_. They didn't charge me a single coin.
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _lovewindow_ 05:00
+
+-- Quest start-up:
+    start timer _lovewindow_
+    prompt 1012 yes _pcgame_ no _pcprude_ 
+    log 1010 step 0 
+
+_lovewindow_ task:
+    remove log step 0
+    end quest
+
+_pcgame_ task:
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1014 step 1
+    end quest
+
+_pcprude_ task:
+    say 1003
+    remove log step 0
+    end quest

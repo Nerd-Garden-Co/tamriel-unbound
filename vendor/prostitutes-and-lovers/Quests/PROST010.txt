@@ -1,0 +1,228 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST010
+DisplayName: Make Love to a Noble
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                        Well hello, sweet thing!
+<ce>                 You look like you'd be up for anything?
+                                     <--->
+<ce>                    My, but you're a good looking %ra!
+<ce>             We would compliment each other quite well I think?
+                                     <--->
+<ce>               You look like a good time waiting to happen.
+<ce>               Would you like to share a good time with me?
+                                     <--->
+<ce>                     You're young, fit and healthy.
+<ce>               I bet you can handle what I've got in mind?
+
+RefuseQuest:  [1001]
+<ce>                I'm always here, if you change your mind.
+                                     <--->
+<ce>                     No? How impertinent! You do know
+<ce>                I could have you dragged through the streets
+<ce>                      like the mangey dog you are?
+                                     <--->
+<ce>                   You'll regret it. Maybe not today.
+<ce>                     Maybe not tomorrow. But soon
+<ce>			and for the rest of your life.
+                                     <--->
+<ce>                 I'm not going to lie. I'm disappointed.
+
+AcceptQuest:  [1002]
+<ce>                     I knew it the moment I saw you.
+<ce>                 That %pct is something special, I thought.
+                                     <--->
+<ce>                 How fantastic, I knew you'd be up for it.
+<ce>                      I'm so pleased we could talk.
+                                     <--->
+<ce>                       Wait! What? You said yes?
+<ce>                     How delightful. You honor me.
+                                     <--->
+<ce>                       I'm so glad you said yes?
+<ce>             I have to admit, my heart skipped a beat there.
+
+QuestFail:  [1003]
+<ce>                         Well, of all the nerve?
+<ce>           You're lucky I stoop so low as to even talk to you!
+                                     <--->
+<ce>                     %oth! You're turning me down!
+<ce>            Someone of my standing? I am shocked and stunned!
+                                     <--->
+<ce>              A mangey dog like you, %pcf? Turning ME down?
+<ce>             I should have you dragged through the streets!
+                                     <--->
+<ce>                        What? You don't fancy me?
+<ce>                       How dare you turn me down!
+
+QuestComplete:  [1004]
+<ce>                         That was amazing, %pcf.
+<ce>                     Please visit me again, and soon.
+                                     <--->
+<ce>                 Well, that was quite the coupling, %pcf.
+<ce>                       You know where to find me.
+                                     <--->
+<ce>               I am impressed with your performance, %pcf.
+<ce>                  I await your return with bated breath.
+                                     <--->
+<ce>               Well that certainly brightened my day, %pcf.
+<ce>                        You really are the best.
+
+RumorsPostsuccess:  [1007]
+_qgiver_'s fallen for an attractive commoner. It'll be a scandal, you mark my words.
+<--->
+_qgiver_ is looking for a particular %ra freebooter. Rocked %g3 world it seems. The shame of it all.
+<--->
+_qgiver_'s been mooning about lately, %g1's fallen head-over-heals for some swashbuckling %ra.
+<--->
+A new lover has left _qgiver_ breathless and in a tizzy of love and lust. Seems %g1 doesn't know where to turn.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I've missed you something awful, my heart breaks when you're not around.
+<--->
+I can't stop singing your praises, %pcf. I think I'm in love with you.
+<--->
+Hey, %pcf, I've been telling anyone who'll listen how good you are in the arts of love. Now they all want some.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ 
+of ___qgiver_ wants to make love.
+
+Message:  1011
+%qdt:
+I had a delicious dalliance  with _qgiver_
+in __qgiver_ of ___qgiver_.
+Though I now have a less than delicious weeping sore.
+
+Message:  1012
+<ce>            Now, lets have low down sex like the common people do?
+                                     <--->
+<ce>                 But I don't want to talk. Let's make love.
+                                     <--->
+<ce>           Enough of the small talk. Let's make sweet, sweet love.
+                                     <--->
+<ce>                        Kiss me, %pcf, I'm yours.
+
+Message:  1013
+<ce>                        Great! Lets get down to
+<ce>                         some serious pleasure.
+<ce>                                  ...
+<ce>                        Touch me. Oh, that's good.
+<ce>                       Caress me. Yes, that's right.
+<ce>                                  ...
+<ce>                           There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                                 Ooooh!
+<ce>                                  ...
+<ce>                    By the gods, %pcf. That was good!
+<ce>                         You do not disappoint.
+                                     <--->
+<ce>                      Fantastic! Let us begin with
+<ce>                         some serious delights.
+<ce>                                  ...
+<ce>                      Take me. Oh, yes! You know how.
+<ce>                     Rock me, baby. Yes, that's right.
+<ce>                                  ...
+<ce>                            Harder! Faster!
+<ce>                                  ...
+<ce>                         Keep going! Don't stop!
+<ce>                                  ...
+<ce>                               Ooooh, YES!
+<ce>                                  ...
+<ce>                           By %god %g2self,
+<ce>                     but you are so good at it, %pcf!
+                                     <--->
+<ce>                             Splendid news!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                           Aw, aw ahh-wooo!
+<ce>                                  ...
+<ce>                      %oth, that was so good, %pcf.
+
+Message:  1014
+%qdt:
+I had a delicious dalliance  with _qgiver_
+in __qgiver_ of ___qgiver_.
+
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _lovewindow_ 05:00
+
+-- Quest start-up:
+    start timer _lovewindow_
+    prompt 1012 yes _pcgame_ no _pcprude_ 
+    log 1010 step 0 
+
+_lovewindow_ task:
+    remove log step 0
+    change repute with _qgiver_ by -5 
+    end quest
+
+_pcgame_ task:
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1013
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1013
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1013
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1013
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1014 step 1
+    end quest
+
+_pcprude_ task:
+    say 1003
+    remove log step 0
+    end quest
+

@@ -1,0 +1,296 @@
+Quest: URBANMAGEENCOUNTER
+DisplayName: Basic Urban Encounters - Friendly Mages
+
+QRC:
+
+Message:  1017
+<ce> A group of magic users traveling through
+<ce> %reg are spending some time in
+<ce> %cn.
+<--->
+<ce> A band of adventurous magic users are spending
+<ce> some quiet time in %cn 
+<ce> between their more dangerous endeavors.
+<--->
+<ce> After their wild adventures some magic users
+<ce> are taking advantage of the amenities in
+<ce> %cn.
+<--->
+<ce> Some magic using adventurers have stopped off in
+<ce> %cn during their epic journey across %reg.
+
+Message:  1018
+%qdt
+ Met a magic user in %cn, they sold me
+ a very fine enchanted _item_ 
+ for only 300 gold.
+
+Message:  1019
+<ce> Well met, stranger! Nice to see a friendly face for a
+<ce> change. Boy, have we been having some adventures!
+<ce> ---
+<ce> Say, I'm running a little short on funds. I don't suppose
+<ce> you'd like to trade some coin for very fine magic item?
+<--->
+<ce> Hey, friend, I'm in desperate need of some coin, I don't
+<ce> suppose you'd be interested in exchanging a few gold pieces
+<ce> for an extremely useful magic item I have?
+<--->
+<ce> Hey, I'm sure I know you ... aren't you %n?
+<ce> %pcn! That's it!
+<ce> I never forget a name or a face.
+<ce> ---
+<ce> Listen, I'm a bit strapped for cash at the moment, I don't
+<ce> suppose I can sell you a truly magical _item_
+<ce> at a bargain price? I wouldn't ask if I didn't
+<ce> need the funds, but I'm desperate.
+
+Message:  1020
+<ce> That's great, you're really helping me out!
+<ce> Let's say 300 gold coins for this magnificent
+<ce> _item_?
+<--->
+<ce> Ah, music to my ears.
+<ce> How about 300 gold coins for this marvellous
+<ce> _item_?
+<--->
+<ce> You're a life saver, %pcn.
+<ce> How about 300 gold coins for this beautiful
+<ce> _item_?
+
+Message:  1021
+<ce> %oth!
+<ce> Oh well, it's a shame you can't spare it, but if you
+<ce> can't, you can't. I guess I'll be moving on soon
+<ce> anyways. Good luck in your adventures, %pcn.
+<--->
+<ce> That's fine! It's fine!
+<ce> I'll just stay poor shall I?
+<ce> Oh, nevermind! I didn't want to sell it anyways.
+<ce> A pox on your household, %pcn!
+
+Message:  1022
+<ce> You are a true hero, %pcf.
+<ce> Thank you for the 300 gold, and here's the
+<ce> _item_.
+<ce> ---
+<ce> Oh well. Best be off soon.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Pleasure doing business with you, %pcf.
+<ce> I'll take my 300 gold and you take your
+<ce> _item_.
+<ce> ---
+<ce> Gotta be going soon. Maybe we'll meet again sometime.
+<ce> It's good to know that there are still some 
+<ce> civilised people in the world.
+
+Message:  1023
+<ce> Hey, what are you trying to pull?
+<ce> You don't even have 300 gold!
+<ce> %oth!
+<ce> Oh well, I can't be angry with someone as poor
+<ce> as I am, %pcf.
+<ce> Anyhow, got to be going soon.
+<ce> May your adventures prove profitable, friend.
+<--->
+<ce> What! You don't even have 300 gold!
+<ce> %oth!
+<ce> Luck is just not with me these days.
+<ce> Guess I'll be moving on then.
+<ce> May luck bless YOU at least, %pcf. 
+
+QBN:
+
+Foe _2mage_ is 2 Mage
+Foe _3mage_ is 3 Mage
+Foe _4mage_ is 4 Mage
+Foe _2spellsword_ is 2 Spellsword
+Foe _3spellsword_ is 3 Spellsword
+Foe _4spellsword_ is 4 Spellsword
+
+Item _item_ magic_item
+
+Clock _leave1_ 00:03
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    restrain foe _2mage_
+    restrain foe _3mage_
+    restrain foe _4mage_
+    restrain foe _2spellsword_
+    restrain foe _3spellsword_
+    restrain foe _4spellsword_
+    say 1017
+    start timer _timeout_
+	pick one of _2mages_ _3mages_ _4mages_ _2spellswords_ _3spellswords_ _4spellswords_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_2mages_ task:
+	create foe _2mage_ every 0 minutes 1 times with 100% success
+
+_3mages_ task:
+	create foe _3mage_ every 0 minutes 1 times with 100% success
+
+_4mages_ task:
+	create foe _4mage_ every 0 minutes 1 times with 100% success
+
+_2spellswords_ task:
+	create foe _2spellsword_ every 0 minutes 1 times with 100% success
+
+_3spellswords_ task:
+	create foe _3spellsword_ every 0 minutes 1 times with 100% success
+
+_4spellswords_ task:
+	create foe _4spellsword_ every 0 minutes 1 times with 100% success
+
+_injure2mage_ task:
+    injured _2mage_
+
+_injure2spellsword_ task:
+    injured _2spellsword_
+
+_injure3mage_ task:
+    injured _3mage_
+
+_injure3spellsword_ task:
+    injured _3spellsword_
+
+_injure4mage_ task:
+    injured _4mage_
+
+_injure4spellsword_ task:
+    injured _4spellsword_
+
+_click2mage_ task:
+    clicked foe _2mage_
+
+_click2spellsword_ task:
+    clicked foe _2spellsword_
+
+_click3mage_ task:
+    clicked foe _3mage_
+
+_click3spellsword_ task:
+    clicked foe _3spellsword_
+
+_click4mage_ task:
+    clicked foe _4mage_
+
+_click4spellsword_ task:
+    clicked foe _4spellsword_
+
+_talk2mage_ task:
+    when _click2mage_ and not _injure2mage_
+    prompt 1019 yes _sale_ no _nosale_
+
+_talk2spellsword_ task:
+    when _click2spellsword_ and not _injure2spellsword_
+    prompt 1019 yes _sale_ no _nosale_
+
+_talk3mage_ task:
+    when _click3mage_ and not _injure3mage_
+    prompt 1019 yes _sale_ no _nosale_
+
+_talk3spellsword_ task:
+    when _click3spellsword_ and not _injure3spellsword_
+    prompt 1019 yes _sale_ no _nosale_
+
+_talk4mage_ task:
+    when _click4mage_ and not _injure4mage_
+    prompt 1019 yes _sale_ no _nosale_
+
+_talk4spellsword_ task:
+    when _click4spellsword_ and not _injure4spellsword_
+    prompt 1019 yes _sale_ no _nosale_
+
+_sale_ task:
+    prompt 1020 yes _pay_ no _nosale_
+
+_nosale_ task:
+    say 1021
+    start timer _leave1_
+
+_pay_ task:
+	pay 300 money do _saledone_ otherwise do _pcpoor1_
+
+_saledone_ task:
+    say 1022
+    get item _item_
+    make _item_ permanent
+	log 1018 step 0
+    start timer _leave1_
+
+_pcpoor1_ task:
+    say 1023
+	start timer _leave1_
+
+_leave1_ task:
+	remove foe _2mage_
+	remove foe _2spellsword_
+	remove foe _3mage_
+	remove foe _4mage_
+	remove foe _3spellsword_
+	remove foe _4spellsword_
+    end quest
+
+_failsafe_ task:
+    when _timeout_
+    end quest

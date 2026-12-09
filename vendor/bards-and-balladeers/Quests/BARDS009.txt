@@ -1,0 +1,551 @@
+-- Quest: Bards And Balladeers Quest BARDS009
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 27
+Quest: BARDS009
+DisplayName: Find A Legendary Lost Ballad
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a bard of some renown travelling through %reg.
+<ce> Apparently they're obsessed with some legendary lost ballad,
+<ce> and is looking for adventurers to find it for them.
+<ce> Sounds like something you might be interested in?
+<--->
+<ce> A bard of some renown is doing the rounds in %reg
+<ce> at the moment. Determined to find a legendary lost ballad...
+<ce> Is willing to pay anyone who finds it. Would that interest you?
+<--->
+<ce> There's a famous bard in %reg.
+<ce> Very entertaining, by all accounts.
+<ce> Wants our help.
+<ce> Is offering a substantial reward for some lost parchment apparently.
+<ce> Perhaps you could find it for them?
+<--->
+<ce> There's a bard of some renown working their way across %reg.
+<ce> Hugely popular. They make a bundle apparently.
+<ce> Offering a large amount of gold for a lost song, they say.
+<ce> Might that interest you?
+<--->
+<ce> Heard there's a famous bard touring the taverns in %reg.
+<ce> Is offering a substantial reward for some lost something!
+<ce> Is hiring adventurers, they say.
+<ce> Might be of interest to you?
+<--->
+<ce> Went to see a bard of some renown the otherday.
+<ce> They're touring the taverns of %reg!
+<ce> Apparently is looking for some legendary missing ballad.
+<ce> Is willing to pay for it, if you're interested?
+
+RefuseQuest:  [1001]
+<ce> Yeah, you're right, %pcn.
+<ce> Sounds like a waste of time.
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> Performing artists beneath you, eh?
+<--->
+<ce> I don't blame you, travelling all that way
+<ce> just to be sent on a fools errand.
+<--->
+<ce> Probably for the best, %pcn.
+<ce> They'll only be full of themselves anyway!
+<ce> Sending you on some wild goose chase.
+
+AcceptQuest:  [1002]
+<ce> So this bard is called _bard_,
+<ce> %g1'll be at _tavern_ in __tavern_  
+<ce> for the next =traveltime_ days.
+<ce> I'm a big fan, but they seem distracted by a lyric sheet for
+<ce> some legendary ballad that went missing in the region.
+<ce> Go talk to %g2, %g1'll tell you all you need to know.
+<--->
+<ce> _bard_ is a truly wonderfull balledeer, but
+<ce> %g1 seems to be distracted by this quest to find a legendary lost ballad.
+<ce> They'll be at _tavern_ in __tavern_ for =traveltime_ days.
+<ce> Go see %g2, please! You might be able to help. 
+<--->
+<ce> Try _tavern_ in __tavern_, this bard will
+<ce> will be there for =traveltime_ days. %g1's called 
+<ce> _bard_ and is usually a sensation, but by
+<ce> all accounts distracted by this quest to find a lost ballad.
+<ce> Someone of your talents should be able to
+<ce> find it, surely. Go talk to %g2.
+<--->
+<ce> _bard_, I'm sure you've heard of %g2,
+<ce> will be in _tavern_ in __tavern_ for =traveltime_ days.
+<ce> Such a wonderful bard, it's a shame they're distracted
+<ce> by this hunt of a lost ballad nonsense! 
+<ce> You seem to go around helping people!
+<ce> Why don't you help someone who matters for a change?
+<ce> _bard_ is an artiste, for the sake of art... do something!
+
+QuestFail:  [1003]
+<ce> %oth!
+<ce> I'll never get my hands on that precious ballad!"
+<--->
+<ce> You failed me, %pcn!
+<ce> That ballad's lyric sheet is the rarest there is!
+<ce> I'll never see it.
+<--->
+<ce> Damn and blast it, %pcn!,
+<ce> I trusted you and you failed me!
+<ce> It is still lost! As am I!
+<--->
+<ce> Woe! Woe! Woe is me!
+<ce> I am confounded once again!
+<ce> What has become of it?
+
+QuestComplete:  [1004]
+<ce> Praises be upon you, %pcn! You got the ballad!
+<ce> Thank you ever so much!
+<ce> Here's your well deserved reward.
+<--->
+<ce> %oth!
+<ce> Bless you, %pcn!
+<ce> You've found what was missing
+<ce> and deserve this reward ten-fold!
+<--->
+<ce> Praise you, %pcf.
+<ce> This meagre reward is but a trifle compared
+<ce> to my inestimable esteem and gratitude!
+<--->
+<ce> All thanks be upon you, %pcn!
+<ce> If I had my way, your place among the divines
+<ce> would be guaranteed indeed!
+
+RumorsDuringQuest:  [1005]
+They say the bard _bard_ is determined to find some ancient lost ballad.
+<--->
+These bards are so temperamental. _bard_ broke down mid song and started babbling about some lost ballad.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+<--->
+Did you hear about the renown bard, _bard_? Offering a substantial reward for some legendary ballad lost years ago.
+<--->
+Barding can be a lucrative pastime. But not as lucrative as collecting rare ballad lyric sheets, now that IS a very cut-throat business.
+<--->
+They say _bard_ will pay a bundle for some scrappy lost sheet of paper. These bards?! So temperamental!
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ says
+there's a famous bard called _bard_ in
+_tavern_ of __tavern_ for the next =traveltime_ days.
+The bard is apparently willing to pay a large amount of
+gold for some missing ballad sheet. I should look in to it.
+
+Message:  1011
+%qdt:
+I met with the bard _bard_ in _tavern_ of __tavern_.
+They want me to find a missing ballad sheet and will pay
+_reward_ gold pieces for it. My only lead is that a scholar
+called _plotter_ might have a clue as to where it is.
+The scholar is known to frequent a library in __library_.
+I should head there and ask around.
+
+Message:  1012
+<ce> So you think you can find the legendary lost ballad?
+<ce> It's said to have been written by The Fey.
+<ce> I hope you can find it, for many have tried and many have failed!
+<ce> I can give you _gold_ gold pieces upfront to help with your costs.
+<ce> Are you interested?
+
+Message:  1013
+<ce> Excellent! The only clue I have to give you is that a certain 
+<ce> scholar, _plotter_, has an idea where it may be found.
+<ce> An odd one, this scholar... kind of sinister looking apparently.
+<ce> Scared off the last adventurer I sent.
+<ce> You can find %g2 in __library_, but that's all I've been able to find out.
+
+Message:  1014
+<ce> You won't help me?.
+<ce> Then why are you bothering me?
+<ce> Be gone, fool!
+<--->
+<ce> %oth!
+<ce> Stop wasting my time, fool!
+
+Message:  1015
+_plotter_? Never heard of %g2.
+<--->
+_plotter_? That name gives me chills... that's all I have to say.
+<--->
+_plotter_ is a scary type. One of the Dark Brotherhood I believe.
+<--->
+_plotter_? They say %g1's a Spymaster of some sort.
+<--->
+_plotter_? I believe %g1's often in _library_. Always avidly reading.
+<--->
+_plotter_? Oh yes, frequents _library_ in __library_. Try there.
+
+Message:  1016
+<ce> It would be so easy to kill you, %ra!
+<ce> Ha ha! I'm just messing with you.
+<ce> Yes. I know something of this ballad written by The Fey.
+<ce> One of a few I believe.
+<ce> I know it was lost in a labyrinth somewhere in %reg.
+<ce> And I know the only person who knows for sure where it is,
+<ce> is The Fey herself. An ancient and elusive being that
+<ce> has hidden herself away of late. She has used many names
+<ce> throughout history, but I believe the name she goes by
+<ce> now is _fey_.
+<ce> Find _fey_ and you will find the ballad.
+
+Message:  1017
+<ce> (Ballad Number Nineteen)
+<ce>
+ Lilies that fester smell worse than weed
+ I starve though from thy hand I feed
+ O Mara, thy cruel law I must heed
+ Follow, dear, the path I lead
+ From the blade of lust my soul doth bleed
+ To thee, fair Mara, thy mercy I plead
+ Eat good food and drink fine mead
+ Thou may find thou gets what thou need
+ Come water of Rains Hand, come with speed
+ Thou noblest specie, thou finest breed
+ Love is my religion, but sorrow my creed
+ Take me as thine, for love not for greed
+ Rain is aplenty in the month of First Seed
+ Strong like an ox, and swift as a steed
+ Your pride I swear I would never mislead
+ Foul laws of men doth true love impede
+ Your beauty and grace none can exceed.
+
+Message:  1018
+<ce> (Ballad Number Twenty)
+<ce>
+ By Mara, I think my love rare
+ Flying like strong falcons high in the air
+ Like truth, I would see thy body bare
+ I kiss your lips and your neck so fair
+ Love makes us reckless, without care
+ Such boldness of passion do I dare
+ And how, my love, doth thou fare?
+ Sunshine in Mid Year shines your hair
+ He was her stallion, she his mare
+ Together, they walk down to the square
+ You never have seen a prettier pair!
+ O goddess Mara, acknowledge my prayer!
+ Bathed in sunlight, sunlight to wear
+ On moonlight and stars, lovers do swear
+ My love to thee I do sadly declare
+ To a spring dawn, I would not compare
+ My life is in agony, I am filled with despair
+ I remember that melancholy affair
+ My darling love, let the buyer beware.
+
+Message:  1019
+<ce> The Fey? I thought she was a myth. Supposedly wrote the first ballads. I have no idea who _fey_ is.
+<--->
+<ce> The Fey is some sort of ancient spiritual being. The original balladeer. I doubt she uses the name _fey_.
+<--->
+<ce> You're looking for The Fey... well, good luck with that.
+<--->
+<ce> From what I heard, after a string of heart breaks, she withdrew from the world to live a quiet life of obscurity somewhere.
+<--->
+<ce> The Fey? She's a supernatural entity! Could be anywhere... could be everywhere!
+<--->
+<ce> The Fey? That's a tricky one. No idea. But who is _fey_?
+<--->
+<ce> The Fey? Sometimes she is here and sometimes she is there. She is both in one place and in many. She has many names.
+<--->
+<ce> From what I heard, she lives a quiet life somewhere in the countryside under an assumed name. Yes, _fey_ might well be it.
+<--->
+<ce> I heard The Fey is where you least expect her... whatever that means. Now stop bothering me.
+<--->
+<ce> The Fey? You're not the first person to ask that. What's with this sudden fascination with The Fey?
+<--->
+<ce> From what I heard, the place to look is __house_. Who'd have thought? The Fey living right under our noses!
+<--->
+<ce> Funny you should ask, someone told me not too long ago that she's at _house_ in __house_. Of course, I didn't believe them.
+
+Message:  1020
+<ce> I heard you were looking for me, as are others.
+<ce> But, I'm glad it was you that found me, %pcn.
+<ce> You're seeking a very special ballad sheet that was lost long ago.
+<ce> I penned it myself for a lover, like the ballad, now lost.
+<ce> He had it on him when he was slain on some foolish quest for treasure.
+<ce> That quest took him to ___dungeon_, I assume the ballad is there, somewhere.
+<ce> I know you seek it for a third party, but I would like it returned to me...
+<ce> for sentimental reasons.
+<ce> Bring it to me here, and I will reward you beyond what
+<ce> _bard_ could ever dream of giving.
+<--->
+<ce> You've found me, %pcf. Only the worthy can.
+<ce> The ballad you seek is very special to my heart,
+<ce> as are all those I penned. It was given to someone very dear to me.
+<ce> This person took it with them, when they went to slay some great beast.
+<ce> They themselves were slain instead. It was in ___dungeon_ they met their fate.
+<ce> In all likelyhood, the ballad is still there, where my love fell many, many
+<ce> moons ago. If you find it, please bring it to me here as a keepsake.
+<ce> A reminder of a love lost. One of many I have lost through the ages.
+<ce> I will reward you greatly if you do this.
+<--->
+<ce> I have a penchant for heroic types, %pcn. That is why I let you find me here.
+<ce> I know what it is you seek. A ballad I penned long ago for a love long lost.
+<ce> My love was lost in ___dungeon_ many years gone. The ballad, he always kept close.
+<ce> It must still be there, never perishing. Alas, the same cannot be said
+<ce> for the mortal I loved. If you find it, can you bring it to me here?
+<ce> I'll reward you with fame and fortune, more than that vacuous dilettante
+<ce> _bard_ could ever hope to give you.
+
+Message:  1021
+%qdt:
+I spoke to The Fey and she told me the 
+lost ballad is in ___dungeon_.
+She would like the ballad returned to her at 
+_house_ in __house_.
+Do I betray _bard_ in 
+_tavern_ of __tavern_?
+I have =traveltime_ days to retrieve the ballad and make up my mind.
+
+Message:  1022
+<ce> You have found the lost ballad
+<ce> you were looking for.
+
+Message:  1023
+<ce> Please tell me you've got it, %pcn?
+<ce> I've been searching such a long time!
+<ce> I need that priceless piece of paper!
+<ce> Tell me you have it? TELL ME!
+
+Message:  1024
+%qdt:
+I retrieved the lost ballad sheet from 
+___dungeon_ and gave it to
+_bard_ in _tavern_ of __tavern_.
+They rewarded me generously with _reward_ gold pieces.
+
+Message:  1025
+%qdt:
+I retrieved the lost ballad sheet from 
+___dungeon_, but didn't give it to 
+_bard_ or The Fey.
+I decided to keep it for myself...
+but the writing magically disappeared.
+
+Message:  1026
+%qdt:
+I retrieved the lost ballad sheet from 
+___dungeon_, but didn't give it to 
+_bard_ in _tavern_ of __tavern_.
+I decided to return it to The Fey.
+She apparently rewarded me with fame and fortune,
+but all I know is she gave me _feyreward_ gold pieces.
+
+Message:  1027
+I hear the bard _bard_ is cock-a-hoop that %g1's found some old ballad. Take's all sorts I suppose.
+<--->
+Hey, aren't you the adventurer that found that lost ballad for _bard_.
+<--->
+That bard, _bard_, is acting like %g1's found the Oghma Infinium or something. It's just a piece of paper.
+
+Message:  1028
+I hear that bard, _bard_, is fuming that %g1 can't find some lost ballad. I don't see what the big deal is. Just write another one.
+<--->
+The famous bard _bard_ is still sure some lost ballad is in the region, somewhere. Will stop at nothing!
+<--->
+It's such a shame about _bard_, %g1 had it all. Now %g1's giving it all away on some fruitless search for a worthless piece of paper.
+
+Message:  1029
+You're that %pcn. What a hero! Well done for returning what was lost.
+<--->
+You returned what was lost. May the divines bless you.
+<--->
+That which was lost has been found. The Fey blesses you, %pcn.
+
+Message: 1030
+<ce> Found the lost ballad for _bard_, have you?!
+<ce> Offered quite the tempting reward.
+<ce> A reward I will claim for myself!
+<--->
+<ce> Blast you %pcn!
+<ce> That stupid bard's reward will be mine!
+<--->
+<ce> Now that you've done all the hard work, %pcn!
+<ce> I will claim that idiot bard's reward!
+
+QuestTimeLapse:   [1045]
+<ce> You have failed to get the lost ballad
+<ce> to either _bard_ or The Fey in time.
+
+QBN:
+
+Item _gold_ gold range 100 to 200
+Item _song1_ letter used 1017
+Item _song2_ letter used 1018
+Item _song3_ letter used 1017
+Item _song4_ letter used 1018
+Item _reward_ gold range 800 to 1600
+Item _feyreward_ gold range 2000 to 3200
+
+Person _qgiver_ group Questor
+Person _bard_ faction The_Bards
+Person _plotter_ faction Dark_Plotters anyInfo 1015
+Person _fey_ faction The_Fey female anyInfo 1019
+Person _scholar_ group Librarian
+Person _cleric_ group Cleric
+Person _spellcaster_ group Spellcaster
+
+
+Place _tavern_ remote tavern
+Place _library_ remote library
+Place _house_ remote house6
+Place _dungeon_ remote dungeon
+
+Clock _traveltime_ 48.00:00 52.00:00
+
+Foe _foe_ is Rogue 
+
+-- Quest start-up:
+	place npc _bard_ at _tavern_
+	place npc _plotter_ at _library_
+	place npc _fey_ at _house_
+	dialog link for location _library_ person _plotter_
+	dialog link for location _house_ person _fey_ 
+	start timer _traveltime_
+	log 1010 step 0
+
+_bard1clicked_ task:
+	clicked npc _bard_
+
+_bard1talk1_ task:
+	when _bard1clicked_
+	prompt 1012 yes _lead_ no _backout_
+
+_lead_ task:
+	get item _gold_ saying 1013
+	add dialog for person _plotter_
+	remove log step 0
+	log 1011 step 1
+
+_backout_ task:
+	say 1014
+	remove log step 0
+	end quest	
+
+_scholarclicked_ task:
+	clicked npc _plotter_
+
+_scholartalk_ task:
+	when _scholarclicked_
+	say 1016
+	add dialog for person _fey_
+
+_feyclicked_ task:
+	clicked npc _fey_
+
+_feytalk_ task:
+	when _feyclicked_
+	say 1020
+	remove log step 1
+	log 1021 step 2
+	reveal _dungeon_
+	pick one of _ballad1_ _ballad2_
+
+_ballad1_ task:
+	place item _song1_ at _dungeon_
+
+_ballad2_ task:
+	place item _song2_ at _dungeon_
+
+_find1_ task:
+	clicked item _song1_
+	say 1022
+
+_find2_ task:
+	clicked item _song2_
+	say 1022
+
+_foeattack_ task:
+	when _find1_ or _find2_
+	create foe _foe_ every 120 minutes 6 times with 50% success
+
+_foetalk_ task:
+	injured _foe_ saying 1030
+
+_feysong1_ task:
+	toting _song1_ and _fey_ clicked
+	change repute with _fey_ by +10
+	change repute with _scholar_ by +10
+	change repute with _cleric_ by +10
+	change repute with _spellcaster_ by +10
+	legal repute +10
+	give pc _feyreward_
+	remove log step 2
+	log 1026 step 3
+	rumor mill 1028
+	rumor mill 1029
+	end quest
+
+_feysong2_ task:
+	toting _song2_ and _fey_ clicked
+	change repute with _fey_ by +10
+	change repute with _scholar_ by +10
+	change repute with _cleric_ by +10
+	change repute with _spellcaster_ by +10
+	legal repute +10
+	give pc _feyreward_
+	remove log step 2
+	log 1026 step 3
+	rumor mill 1028
+	rumor mill 1029
+	end quest
+
+_bard1song1_ task:
+	toting _song1_ and _bard_ clicked
+	prompt 1023 yes _success1bard_ no _failure1bard_
+
+_success1bard_ task:
+	change repute with _bard_ by +5
+	change repute with _fey_ by -5
+	give pc _reward_
+	remove log step 2
+	log 1024 step 3
+	rumor mill 1027
+	end quest
+
+_failure1bard_ task:
+	change repute with _fey_ by -5
+	get item _song3_
+	make _song3_ permanent
+	say 1003
+	remove log step 2
+	log 1025 step 3
+	rumor mill 1028
+	end quest
+
+_bard1song2_ task:
+	toting _song2_ and _bard_ clicked
+	prompt 1023 yes _success2bard_ no _failure2bard_
+
+_success2bard_ task:
+	change repute with _bard_ by +5
+	change repute with _fey_ by -5
+	give pc _reward_
+	remove log step 2
+	log 1024 step 3
+	rumor mill 1027
+	end quest
+
+_failure2bard_ task:
+	change repute with _fey_ by -5
+	get item _song4_
+	make _song4_ permanent
+	say 1003
+	remove log step 2
+	log 1025 step 3
+	rumor mill 1028
+	end quest
+
+_traveltime_ task:
+	change repute with _bard_ by -5
+	change repute with _fey_ by -5
+	make _song1_ permanent
+	make _song2_ permanent
+	remove log step 0
+	remove log step 1
+	end quest

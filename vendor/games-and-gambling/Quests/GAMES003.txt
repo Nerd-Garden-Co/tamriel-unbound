@@ -1,0 +1,488 @@
+-- Quest: C:\QUESTS\WORKING\GAMES003.Qbn.
+-- StartsBy: NPC
+-- Questee: anyone
+-- Questor: peasant
+-- Repute: 0
+-- QuestId: 82
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 34
+Quest: GAMES003
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>            You look like you might be up for a little wager?
+                                     <--->
+<ce>             Can I interest you in a little bet, young %ra?
+                                     <--->
+<ce>               How would you feel about a game of chance?
+                                     <--->
+<ce>             Would a game of chance interest you, my friend?
+                                     <--->
+<ce>                You look like you might chance your luck.
+<ce>                Care to make a wager with me, my friend?
+
+RefuseQuest:  [1001]
+<ce>                    Then stop wasting my time, %ra.
+                                     <--->
+<ce>            Then move along so I can reel the next sucker in.
+                                     <--->
+<ce>                Didn't think you would say yes anyway.
+<ce>                         Now begone with you.
+                                     <--->
+<ce>                        Yeah, yeah, whatever!
+<ce>                I ain't got time for the likes of you.
+
+AcceptQuest:  [1002]
+<ce>                    The cup and ball game gives you a 
+<ce>                     one in three chance of winning,
+<ce>                 but let us agree the wager amount first.
+                                     <--->
+<ce>            I'll wager some gold on whether you can find the ball.
+<ce>             There are three cups, one of which hides the ball.
+<ce>                 But, first we must decide how much to bet.
+                                     <--->
+<ce>               Three cups and one ball is a tried and tested
+<ce>                       game of chance. But first,
+<ce>                   let us decide on the amount to bet!
+                                     <--->
+<ce>              The fate of this single small ball will show us
+<ce>                the difference between winning and loosing.
+<ce>               Only these three small cups stand in your way.
+<ce>                  Now, let us agree on the wager amount!
+
+QuestFail:  [1003]
+<ce>                          Ha! I won, you lost!
+<ce>                       Better luck next time, %pcn.
+<ce>                          I'll enjoy your gold.
+                                     <--->
+<ce>                                 %oth!
+<ce>                             Bad luck, %pcn.
+<ce>                     I'm on a winning streak today!
+<ce>                Now I have your gold, where's the next fool?
+                                     <--->
+<ce>                          I won this one, %pcf.
+<ce>                    But your luck will change one day.
+<ce>                         Thank you for the gold!
+                                     <--->
+<ce>                            Bad luck, %pcf.
+<ce>                     Your luck will change one day,
+<ce>                        As, I'm sure, will mine.
+<ce>                  In the mean time, I've got your gold.
+
+QuestComplete:  [1004]
+<ce>                                 %oth!
+<ce>                  You're luckier than you look, %pcn.
+<ce>                            Enjoy your gold.
+                                     <--->
+<ce>                            By %god %g2self!
+<ce>            My luck will change one day, you mark my words!
+                                     <--->
+<ce>                         You win this one, %pcf.
+<ce>                    But your luck will change one day.
+                                     <--->
+<ce>                        Damn and blast you, %pcf.
+<ce>                     Your luck will change one day,
+<ce>                     and I hope I'm there to see it.
+
+RumorsPostfailure:  [1006]
+I hear some %ra lost a tidy bit of money to _qgiver_. These rubes never learn.
+<--->
+A wandering %ra agreed a wager with _qgiver_. Needless to say, they lost.
+
+RumorsPostsuccess:  [1007]
+I hear some %ra beat _qgiver_ at %g3 own game. Luck is a fickle mistress.
+<--->
+A wandering %ra took a tidy bit of money from _qgiver_ in a wager. It's about time their luck ran out.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I hope you enjoyed your winnings.
+<--->
+You beat me fare and square in that three cups one ball bet so I'm not bitter at all, %pcf.
+
+QuestorPostfailure:  [1009]
+Are you still sulking, %pcf. I beat you fare and square.
+<--->
+You're not still sore about me winning that three cups one ball bet are you?
+
+QuestLogEntry:  [1010]
+%qdt
+I made a small wager on the ball and cup game
+with _qgiver_ in __qgiver_ of ___qgiver_.
+
+Message:  1011
+<ce>                     How does 135 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1012
+<ce>                     How does 146 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1013
+<ce>                     How does 157 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1014
+<ce>                        What? Too rich for you?
+<ce>                Then move along and stop wasting my time!
+
+Message:  1015
+<ce>                     Here are three upturned cups... 
+<ce>                  I hide the ball under one... like so!
+<ce>                                   ---
+<ce>                 Then I move the cups around... like so!
+<ce>                Keep your eye on the one hiding the ball!
+<ce>               As I move them around and move them around!
+<ce>                      In, out and all about they go!
+<ce>                                   ---
+<ce>                     Now... which cup hides the ball?
+
+Message:  1016
+<ce>                     Here are three upturned cups... 
+<ce>                  I hide the ball under one... like so!
+<ce>                                   ---
+<ce>                 Then I move the cups around... like so!
+<ce>                Keep your eye on the one hiding the ball!
+<ce>               As I move them around and move them around!
+<ce>                      In, out and all about they go!
+<ce>                                   ---
+<ce>                     Now... which cup hides the ball?
+
+Message:  1017
+<ce>                     Here are three upturned cups... 
+<ce>                  I hide the ball under one... like so!
+<ce>                                   ---
+<ce>                 Then I move the cups around... like so!
+<ce>                Keep your eye on the one hiding the ball!
+<ce>               As I move them around and move them around!
+<ce>                      In, out and all about they go!
+<ce>                                   ---
+<ce>                     Now... which cup hides the ball?
+
+Message:  1018
+<ce>                        Ha! You lose and I win!
+<ce>                            Yes! Yes! YES!
+<ce>                       Cough up the gold, loser!
+
+Message:  1019
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+135 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1020
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+146 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1021
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+157 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1022
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 135 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1023
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 146 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get  what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1024
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 157 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1025
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 135 gold coins I owed for our wager
+on a game of Three Cups and One Ball.
+
+Message:  1026
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 146 gold coins I owed for our wager
+on a game of Three Cups and One Ball.
+
+Message:  1027
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 157 gold coins I owed for our wager
+on a game of Three Cups and One Ball.
+
+Message:  1028
+_qgiver_ is fuming that some lowlife %ra named %pcf refused to honor a wager. Wait, was that you?
+
+Message:  1029
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ paid me
+the 135 gold coins %g1 owed for our wager
+on a game of Three Cups and One Ball.
+
+Message:  1030
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ paid me
+the 146 gold coins %g1 owed for our wager
+on a game of Three Cups and One Ball.
+
+Message:  1031
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ paid me
+the 157 gold coins %g1 owed for our wager
+on a game of Three Cups and One Ball.
+
+Message:  1032
+<ce>        I've forcibly collected the money that's owed to _qgiver_
+<ce>           so will now leave you bruised, but in one piece.
+
+Message:  1033
+<ce>         You still do not have the money that's owed to _qgiver_
+<ce>         so I'll teach you a lesson you won't easily forget!
+
+Message:  1034
+<ce>                      You lucky bastard!
+<ce>                          You win!
+
+QBN:
+
+Item _gold1_ gold range 135 to 135
+Item _gold2_ gold range 146 to 146
+Item _gold3_ gold range 157 to 157
+
+Person _qgiver_ group Questor
+
+Clock _paywindow_ 12:00
+
+Foe _rogue_ is Rogue
+
+-- Quest start-up:
+	pick one of _amount1_ _amount2_ _amount3_
+	log 1010 step 0 
+
+_amount1_ task:
+	prompt 1011 yes _play1_ no _quit_
+
+_amount2_ task:
+	prompt 1012 yes _play2_ no _quit_
+
+_amount3_ task:
+	prompt 1013 yes _play3_ no _quit_
+
+_quit_ task:
+	say 1014
+	remove log step 0
+	change repute with _qgiver_ by -5
+	end quest
+
+_unlucky_ task:
+	when attribute Luck is at least 0
+
+_evenluck_ task:
+	when attribute Luck is at least 40
+
+_lucky_ task:
+	when attribute Luck is at least 60
+
+_verylucky_ task:
+	when attribute Luck is at least 80
+
+_worstchance_ task:
+	when _unlucky_ not _evenluck_
+
+_evenchance_ task:
+	when _evenluck_ not _lucky_
+
+_goodchance_ task:
+	when _lucky_ not _verylucky_
+
+_bestchance_ task:
+	when _verylucky_
+
+_play1_ task:
+	say 1015
+
+_play2_ task:
+	say 1016
+
+_play3_ task:
+	say 1017
+
+_play1worst_ task:
+	when _play1_ and _worstchance_
+	pick one of _win1_ _lose1_ _lose1_ _lose1_
+
+_play1even_ task:
+	when _play1_ and _evenchance_
+	pick one of _win1_ _lose1_ _lose1_
+
+_play1good_ task:
+	when _play1_ and _goodchance_
+	pick one of _win1_ _lose1_
+
+_play1best_ task:
+	when _play1_ and _bestchance_
+	pick one of _win1_ _win1_ _lose1_
+
+_play2worst_ task:
+	when _play2_ and _worstchance_
+	pick one of _win2_ _lose2_ _lose2_ _lose2_
+
+_play2even_ task:
+	when _play2_ and _evenchance_
+	pick one of _win2_ _lose2_ _lose2_
+
+_play2good_ task:
+	when _play2_ and _goodchance_
+	pick one of _win2_ _lose2_
+
+_play2best_ task:
+	when _play2_ and _bestchance_
+	pick one of _win2_ _win2_ _lose2_
+
+_play3worst_ task:
+	when _play3_ and _worstchance_
+	pick one of _win3_ _lose3_ _lose3_ _lose3_
+
+_play3even_ task:
+	when _play3_ and _evenchance_
+	pick one of _win3_ _lose3_ _lose3_
+
+_play3good_ task:
+	when _play3_ and _goodchance_
+	pick one of _win3_ _lose3_
+
+_play3best_ task:
+	when _play3_ and _bestchance_
+	pick one of _win3_ _win3_ _lose3_
+
+_win1_ task:
+	say 1034
+	give pc _gold1_
+	remove log step 0
+	log 1029 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_win2_ task:
+	say 1034
+	give pc _gold2_
+	remove log step 0
+	log 1030 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_win3_ task:
+	say 1034
+	give pc _gold3_
+	remove log step 0
+	log 1031 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_lose1_ task:
+	remove log step 0
+	log 1019 step 1
+
+_lose2_ task:
+	remove log step 0
+	log 1020 step 1
+
+_lose3_ task:
+	remove log step 0
+	log 1021 step 1
+
+_pcpay1_ task:
+	when _qgiverclicked_ and _lose1_
+	say 1018
+	pay 135 money do _pcpaid1_ otherwise do _pcpoor1_
+
+_pcpaid1_ task:
+	say 1003
+	change repute with _qgiver_ by +7
+	clear _pcpay1_
+	remove log step 1
+	log 1025 step 2
+	end quest
+
+_pcpay2_ task:
+	when _qgiverclicked_ and _lose2_
+	say 1018
+	pay 146 money do _pcpaid2_ otherwise do _pcpoor2_
+
+_pcpaid2_ task:
+	say 1003
+	change repute with _qgiver_ by +7
+	clear _pcpay2_
+	remove log step 1
+	log 1026 step 2
+	end quest
+
+_pcpay3_ task:
+	when _qgiverclicked_ and _lose3_
+	say 1018
+	pay 157 money do _pcpaid3_ otherwise do _pcpoor3_
+
+_pcpaid3_ task:
+	say 1003
+	change repute with _qgiver_ by +7
+	clear _pcpay3_
+	remove log step 1
+	log 1027 step 2
+	end quest
+
+_pcpoor1_ task:
+	say 1022
+	start timer _paywindow_ 
+
+_pcpoor2_ task:
+	say 1023
+	start timer _paywindow_ 
+
+_pcpoor3_ task:
+	say 1024
+	start timer _paywindow_ 
+
+_paywindow_ task:
+	create foe _rogue_ every 0 minutes 1 times with 100% success
+
+_injurerogue_ task:
+	injured _rogue_ 
+	
+_payrogue125_ task:
+	when _injurerogue_ and _pcpoor1_
+    pay 125 money do _roguepaid_ otherwise do _attack_
+
+_payrogue146_ task:
+	when _injurerogue_ and _pcpoor2_
+    pay 146 money do _roguepaid_ otherwise do _attack_
+
+_payrogue157_ task:
+	when _injurerogue_ and _pcpoor3_
+    pay 157 money do _roguepaid_ otherwise do _attack_
+
+_roguepaid_ task:
+	say 1032
+	remove foe _rogue_
+	remove log step 1
+	end quest
+
+_attack_ task:
+	say 1033
+	rumor mill 1028
+	change repute with _qgiver_ by -15
+	remove log step 1
+	end quest

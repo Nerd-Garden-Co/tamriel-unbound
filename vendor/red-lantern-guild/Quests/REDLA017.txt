@@ -1,0 +1,326 @@
+-- Quest: Red Lantern Guild Quest REDLA017
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA017
+DisplayName: Help the Blades Eliminate a Daedric Cult
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>               We've received word from the Blades that they
+<ce>                 need someone to carry out a particularly
+<ce>                    sensitive mission. They've aked for
+<ce>                          you by name, %pcn.
+<ce>               The Blades are great admirers of your work
+<ce>                  against House Sanguine apparently.
+<ce>                They'd like to know if you can help them
+<ce>                 take down a Daedric cult of somesort?
+
+RefuseQuest:  [1001]
+<ce>                            Really, %pcn?
+<ce>                      Turning down the Blades!
+<ce>                 That's a bold move if ever I saw one!
+
+AcceptQuest:  [1002]
+<ce>                    A Blades contact called _agent_
+<ce>                     is at _tavern_ in __tavern_.
+<ce>               Go there and see what they want from you.
+<ce>                  This agent is a =agent_, apparently,
+<ce>                and you must greet them with the phrase,
+<ce>                      "The owl hoots at sunset".
+<ce>                     The correct response will be,
+<ce>                    "But she screeches at midnight".
+<ce>                            Got it? Good.
+<ce>                       Oh well, good luck %pcf.
+
+QuestFail:  [1003]
+<ce>                   You have failed to destroy the Daedric
+<ce>                              cult in time.
+<ce>                     They have moved on from ___coven_.
+
+QuestComplete:  [1004]
+<ce>                             Well done %pcf!
+<ce>               You took down that Daedric cult and no mistake!
+<ce>                    You really are a %ra of many talents.
+<ce>                      Here's your well earned reward.
+<ce>                  I'm sure that we, the Blades, will be in
+<ce>                 touch again. You're much too good an asset
+<ce>                           to leave idle long.
+
+RumorsDuringQuest:  [1005]
+The daedra stars have been shining bright lately. Not a good omen for the future.
+<--->
+Various sensitives up and down %reg are foretelling doom apparently.
+<--->
+They say that a particular daedric cult is on the rise... I wonder which one.
+<--->
+Farm yields are down this year.
+<--->
+They say that plagues are more common now. It's the influence of the daedra.
+<--->
+Daedric cults are two a penny these days. Doesn't bode well.
+<--->
+Strange things are afoot. Even stranger than usual, I should say.
+
+RumorsPostfailure:  [1006]
+Crops failing! Pestilence on the rise! Disease rampant! Who knows where it will end.
+<--->
+Can nobody stop these daedric cults. We're doomed... DOOMED!
+
+RumorsPostsuccess:  [1007]
+The daedra stars glowed softer last night.
+<--->
+___coven_ has quieted. It was a hotbed of daedra worship not long ago.
+
+QuestorPostsuccess:  [1008]
+Greetings, %pct. You handled that daedric cult for the Blades no problem then.
+
+QuestorPostfailure:  [1009]
+Ah, %pcn. That little job for the Blades didn't quite go as planned then.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I need to contact a Blades agent called
+ _agent_, %g1's a =agent_ in _tavern_
+ at __tavern_. I must greet them with 
+ "The owl hoots at sunset" and get the
+ reply "But she screeches at midnight".
+ They want my help with eliminating a
+ daedric cult of some description.
+
+Message:  1011
+%qdt:
+ _agent_ in _tavern_ at
+ __tavern_ has told me that
+ I should go meet an undercover agent
+ that has discovered where a certain daedric
+ cult is based. This undercover agent is
+ operating as a witch called _witch_,
+ and %g1 can be located at ___graveyard_
+ for the next =deadline1_ days.
+
+Message:  1012
+<ce>                        "The owl hoots at sunset."
+<ce>                      But she screeches at midnight.
+<ce> 
+<ce>             I've heard a lot about you %pcn, but don't worry,
+<ce>                  it wasn't all bad. Haha, just kidding.
+<ce>                 Now, on a more serious note, the powers that
+<ce>               be have become aware of a dangerous daedric cult
+<ce>                  that's bent on becoming the dominant force
+<ce>                         for evil here in %reg.
+<ce> 
+<ce>                 One of our undercover operatives has got
+<ce>                a lead on this cult's whereabouts. I need you
+<ce>               to go meet this operative, a witch called
+<ce>                     _witch_ who'll be at ___graveyard_ 
+<ce>                      for the next =deadline1_ days, and
+<ce>                  find the cult's location. Then, well - you
+<ce>                   know - destroy it. When you've done that,
+<ce>                      come back here and I'll have a very
+<ce>                           nice reward for you.
+
+Message:  1013
+<ce>                            Yes, I am _witch_,
+<ce>                  You must be %pcn. There isn't much time.
+<ce>                     The cultists have been tracking me.
+<ce>                You'll find their base at ___coven_, but they'll
+<ce>                  only be there for the next =deadline2_ days.
+<ce>                    You should know, this cult is devoted to
+<ce>                         the daedra prince ==daedra_.
+<ce>            In fact, the High Priest will take the form of said prince.
+<ce>               I'll say good day then, and you should be off too,
+<ce>                    the cultists of ==daedra_ are closing in.
+<ce>
+<ce>                   (_witch_ teleports away without delay)
+
+Message:  1014
+%qdt:
+ _witch_ at ___graveyard_ told me
+ the cult I'm after is a coven of ==daedra_
+ and that they'll be at ___coven_
+ for the next =deadline2_ days.
+ Once I've destroyed this daedric cult
+ I must report to _agent_ in
+ _tavern_ at __tavern_
+ to get my reward.
+
+Message:  1015
+<ce>                  The coven of ==daedra_ sends it's regards
+<ce>                   you pitiful agent of a flailing Empire.
+
+Message:  1016
+<ce>                          INTRUDER! INTRUDER!
+<ce>                             ALARM! ALARM!
+
+Message:  1017
+<ce>                     You dare disrupt the rituals of 
+<ce>                        the disciples of ==daedra_?
+<ce>                            Then you must die!
+
+Message:  1018
+<ce>                You dare approach a High Priest of ==daedra_?
+<ce>                            You have gall %ra!
+<ce>                              It amuses me.
+<ce>                     You have faired well against my
+<ce>                         cultists and disciples.
+<ce>                       For that, you deserve honor.
+<ce>                  But let's see how you fair against the
+<ce>                          minions of Oblivion.
+<ce>
+<ce>             (the High Priest disappears before your very eyes)
+
+Message:  1019
+<ce>                      You have successfully destroyed
+<ce>                          the coven of ==daedra_.
+<ce>                      You should report your success to
+<ce>                           _agent_ in _tavern_ at
+<ce>                      __tavern_ to collect your reward.
+
+Message:  1020
+%qdt:
+ I've destroyed the coven of ==daedra_
+ in ___coven_. I must now report my
+ success to _agent_ 
+ in _tavern_ at __tavern_ so
+ I can claim my reward.
+
+Message:  1021
+<ce>                      You have failed to meet _witch_ in
+<ce>                   time. Your quest is over before it began.
+
+Message:  1022
+%qdt:
+ I've destroyed the coven of ==daedra_
+ in ___coven_. The Blades agent
+ _agent_ in _tavern_ 
+ at __tavern_ rewarded me
+ with _reward_ gold.
+
+Message:  1023
+<ce>                        Stop waisting time here,
+<ce>                       go see what the Blades want!
+
+QBN:
+
+Item _reward_ gold
+
+Person _daedra_ face 1 factiontype Daedra remote
+Person _witch_ faction The_Glenmoril_Witches female
+Person _ruler_ group Noble remote
+Person _local_ group Resident1 remote
+Person _agent_ faction The_Blades
+Person _questgiver_ group Questor
+
+Place _tavern_ remote tavern
+Place _graveyard_ remote dungeon18
+Place _coven_ remote dungeon7
+
+Clock _deadline1_ 10.00:00
+Clock _deadline2_ 20.00:00
+
+Foe _foe2_ is Nightblade
+Foe _desciples_ is 4 Sorcerer
+Foe _foe4_ is 2 Daedroth
+Foe _foe5_ is 3 Nightblade
+
+--	Quest start-up:
+	log 1010 step 0 
+	pc at _coven_ set _insidecoven_ 
+	place npc _witch_ at _graveyard_
+    place npc _daedra_ at _coven_
+	place npc _agent_ at _tavern_ 
+	place foe _desciples_ at _coven_
+
+variable _insidecoven_
+variable _deadline1_
+variable _deadline2_
+
+_clickedagent_ task:
+	clicked npc _agent_
+
+_agentintro_ task:
+	when _clickedagent_
+	start timer _deadline1_ 
+	reveal _graveyard_ 
+	say 1012
+	remove log step 0
+	log 1011 step 1
+
+_clickedwitch_ task:
+	clicked npc _witch_ say 1013
+	start timer _deadline2_ 
+	remove log step 1
+	log 1014 step 2
+	reveal _coven_ 
+	hide npc _witch_ 
+	create foe _foe5_ every 2 minutes 2 times with 100% success
+
+_woundedfoe5_ task:
+	injured _foe5_ saying 1015
+
+_covenentered_ task:
+    when _insidecoven_
+	create foe _foe2_ every 30 minutes 50 times with 10% success
+   
+_woundedfoe2_ task:
+    injured _foe2_ saying 1016
+	create foe _foe5_ every 2 minutes 1 times with 100% success
+
+_woundeddesciples_ task:
+    injured _desciples_ saying 1017
+
+_killeddesciples_ task:
+	killed 1 _desciples_
+
+_clickeddaedra_ task:
+	clicked npc _daedra_
+
+_kissoff_ task:
+	when _clickeddaedra_ or _killeddesciples_
+	say 1018
+    hide npc _daedra_
+	create foe _foe4_ every 00 minutes 1 times with 100% success
+	clear _clickedagent_
+
+_killeddaedroth_ task:
+    killed 2 _foe4_
+    say 1019
+	remove log step 2
+	log 1020 step 3
+
+_failed1_ task:
+	when _deadline1_ and not _clickedwitch_
+	say 1021
+	change repute with _agent_ by -5
+	change repute with _ruler_ by -2
+	change repute with _local_ by -2
+    change repute with _questgiver_ by -2
+	change repute with _daedra_ by +2
+	remove log step 1
+	end quest
+
+_failed2_ task:
+	when _deadline2_ and not _killeddaedroth_
+	say 1003
+	change repute with _agent_ by -5
+	change repute with _ruler_ by -2
+	change repute with _local_ by -2
+    change repute with _questgiver_ by +3
+	change repute with _daedra_ by +2
+	remove log step 2
+	end quest
+
+_success_ task:
+	when _clickedagent_ and _killeddaedroth_
+	give pc _reward_ 
+	change repute with _agent_ by +5
+	change repute with _ruler_ by +5
+	change repute with _local_ by +5
+	change repute with _daedra_ by +10
+	remove log step 3
+	log 1022 step 4
+	end quest 
+
+_clickedqgiver_ task:
+    clicked npc _questgiver_
+    say 1023

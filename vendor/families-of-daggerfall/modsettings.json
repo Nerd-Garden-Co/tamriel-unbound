@@ -1,0 +1,34 @@
+{
+    "Version": "1.0",
+    "Sections": [
+        {
+            "Name": "MyModSettings",
+            "Description": "Settings for my custom mod features",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "BreakInScript",
+                    "Description": "Enables the break-in script functionality",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "LightsOutScript",
+                    "Description": "Enables the window light schedule functionality",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "TalkWindowScript",
+                    "Description": "Enables custom NPC's w/ family names, disable if using other NPC mods.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        }
+    ]
+}

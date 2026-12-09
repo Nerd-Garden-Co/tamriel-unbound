@@ -1,0 +1,87 @@
+Quest: AZCULTEXITCITY_IASUMMON
+    DisplayName: SIGIL New Cults - Summoned Iron Golem (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1026
+<ce> Scroll to summon Iron Golem.
+<ce> One time use!
+
+Message:  1027
+<ce> Iron Golem is destroyed!
+
+Message:  1028
+<ce> Scroll of summoning turns to dust!
+
+Message:  1029
+<ce> Iron Golem is materialized nearby and ready 
+<ce> to crush your enemies!
+<ce> Working time of construct is limited to one hour.
+
+Message:  1030
+<ce>  Working time has expired and Iron Golem 
+<ce>  rendered unusable.
+
+QBN:
+
+Item _contract_ letter used 1026
+Foe _f1_ is 1 Iron_Golem	
+
+Clock _end_ 20.00:00
+Clock _end2_ 00:01
+Clock _endsummon_ 01:00
+
+--	Quest start-up:
+    get item _contract_
+    _contract_ used do _contractused_
+    start timer _end_
+
+_end_ task:
+    end quest saying 1028
+
+_contractused_ task:
+    say 1029
+    create foe _f1_ every 0 minutes 1 times with 100% success
+    start timer _endsummon_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _f1_ infighting true
+    change foe _f1_ team 1
+    clear _teamfight_
+
+_injured_ task:
+    injured _f1_
+    cast Orc_Strength spell on _f1_
+    cast Heal spell on _f1_
+    cast Spell_Reflection spell on _f1_
+    cast Feet_of_Notorgo spell on _f1_
+    clear _injured_
+
+_killed_ task:
+    killed _f1_
+    say 1027
+    end quest
+
+_endsummon_ task:
+    say 1030
+    remove foe _f1_
+    start timer _end2_
+
+_end2_ task:
+    end quest saying 1028

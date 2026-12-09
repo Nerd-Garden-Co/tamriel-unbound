@@ -1,0 +1,19 @@
+{
+  "format": "tuo-rw-palette",
+  "pack": "horrible-hordes",
+  "version": "1.0.1",
+  "law": "src/systems/dungeon/horribleHordes.js hordeFor (placed_by rw: the record's anchor and leader id stand in place of a laid foe's, the roll the record's or the dungeon's)",
+  "record": {
+    "placed_by": "rw",
+    "kit": "<id>",
+    "at": "[x, y, z] (room frame)",
+    "yaw": "<radians, the leader's facing - the company stands a tenth of a unit along it>",
+    "settings": "{ \"leader\": <mobile id>, \"roll\": <0..20 or null for the dungeon's own roll> }"
+  },
+  "note": "No art of its own: the company is Daggerfall's own rats, bats, orcs, shamans, sergeants and skeletal warriors (the DEX ids 256/260/266/388 stay held with dex). A placed anchor is one horde; the NPC-flat veto still applies to it.",
+  "kits": [
+    { "id": "horrible-hordes.vermin", "kind": "foe", "title": "Vermin horde (a rat or giant bat leader; the roll's quarter in its kind)", "law": "hordeFor addVermin (ids 0, 3)", "assets": ["arena2:TEXTURE.255", "arena2:TEXTURE.258"], "attach": ["floor"], "settings": { "leader": 0, "roll": null } },
+    { "id": "horrible-hordes.orcs", "kind": "foe", "title": "Orc warband (a sergeant, shaman or warlord leader; a shaman and a sergeant at the high rolls, up to eight orcs)", "law": "hordeFor addOrcs (ids 12, 21, 24)", "assets": ["arena2:TEXTURE.262", "arena2:TEXTURE.267", "arena2:TEXTURE.276", "arena2:TEXTURE.279"], "attach": ["floor"], "settings": { "leader": 12, "roll": null } },
+    { "id": "horrible-hordes.skeletons", "kind": "foe", "title": "Lich's dead (a lich or ancient lich leader; up to eight skeletal warriors)", "law": "hordeFor addSkeletons (ids 32, 33)", "assets": ["arena2:TEXTURE.270", "arena2:TEXTURE.287", "arena2:TEXTURE.288"], "attach": ["floor"], "settings": { "leader": 32, "roll": null } }
+  ]
+}

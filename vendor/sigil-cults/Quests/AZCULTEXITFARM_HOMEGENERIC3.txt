@@ -1,0 +1,118 @@
+Quest: AZCULTEXITFARM_HOMEGENERIC3
+    DisplayName: SIGIL Generic Home Exit Ecnounter 3
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1011
+<ce>   %oth. I was trying not to attract attention.
+<ce>   Listen, do you have any healing magic?
+<ce>   I just got out of a really bad hunt and
+<ce>   I'm not sure how far I can make it.
+<ce>   I'll pay you for a healing spell.
+
+Message:  1012
+<ce>  The adventurer's face washes with relief.
+<ce>  
+<ce>  Oh! Yeah, I needed that! Thank you,
+<ce>  buddy! I'll be fine from now. Wow!
+
+Message:  1013
+<ce>  Seeing no help from you, the adventurer limps away.
+
+Message:  1014
+<ce>   %oth. I was trying not to attract attention.
+<ce>   Listen, do you have any healing magic?
+<ce>   I just got out of a really bad hunt and
+<ce>   I'm not sure how far I can make it.
+<ce>   I'll pay you for a healing spell.
+<ce>  
+<ce>  Your advanced medical knowledge is a worthy
+<ce>  substitute, and the sutures you provide
+<ce>  are very effective. The adventurer's
+<ce>  face washes with relief.
+<ce>  
+<ce>  Oh! Yeah, I needed that! Thank you,
+<ce>  buddy! I'll be fine from now. Wow!
+
+Message:  1015
+<ce> [Arrgghh...] A wounded adventurer nearby tries
+<ce>   to keep out of sight.
+
+QBN:
+
+Clock _timer_ 00:10
+Clock _talk_ 00:01
+
+Foe _hu1_ is Warrior
+
+Item _reward_ gold range 200 to 250
+
+--	Quest start-up:
+    start timer _timer_
+    start timer _talk_
+    create foe _hu1_ every 0 minutes 1 times with 100% success
+    restrain foe _hu1_
+
+_talk_ task:
+    say 1015
+
+_skilled_ task:
+    when skill Medical is at least 55
+
+_begin_ task:
+    clicked foe _hu1_
+
+_bypass_ task:
+    when _skilled_ and _begin_
+    say 1014
+    get item _reward_
+    make _reward_ permanent
+    remove foe _hu1_
+    end quest
+
+_explain_ task:
+    when _begin_ and not _skilled_
+    say 1011
+    cast Heal-Health effect do _victory_
+
+_kill1_ task:
+    killed 1 _hu1_
+    stop timer _timer_
+    end quest
+
+_injured_ task:
+    injured _hu1_
+    cast Hand_of_Decay spell on _hu1_
+    clear _injured_
+
+_victory_ task:
+    say 1012
+    get item _reward_
+    make _reward_ permanent
+    remove foe _hu1_
+    end quest
+
+_ignore_ task:
+    when _timer_ and _begin_
+    say 1013
+    remove foe _hu1_
+    end quest
+
+_timer_ task:
+    remove foe _hu1_
+    end quest

@@ -1,0 +1,288 @@
+-- Edited by Harbinger451
+-- StartsBy: NPC
+-- Questee: member
+-- Questor: thief
+-- Repute: 0
+Quest: O0B00Y11
+DisplayName: Antique Ivory
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                     %pcf, a simple game.  An item
+<ce>                     in a house that needs lifting.
+<ce>                           Are you up for it?
+
+RefuseQuest:  [1001]
+<ce>                  You'll go far in the Thieves Guild
+<ce>                  with that attitude.  Sure you will.
+
+AcceptQuest:  [1002]
+<ce>                    That's the spirit.  As I said,
+<ce>                     nothing complicated about this
+<ce>                     job.  A client wants to get a
+<ce>                    hold of a certain antique ivory
+<ce>                     piece which currently resides
+<ce>                     in _target_ here in __target_.
+<ce>                     You have two days to bring it
+<ce>                      to me, for a finder's fee of
+<ce>                    _reward_ gold.  It's heavily guarded
+<ce>                  during the day, but minimally at night...
+<ce>                     and please, don't kill anyone,
+<ce>                      we can do without that kind
+<ce>                             of attention.
+
+QuestFail:  [1003]
+<ce>                      The _heist_?  Where is it?
+
+QuestComplete:  [1004]
+<ce>                  Excellent work, %pcf.  Just the way
+<ce>                  I like these jobs to go, no fuss, no
+<ce>                  muss.  Here's the _reward_ gold, and
+<ce>                  congratulations on a job well done.
+
+RumorsDuringQuest:  [1005]
+_dummy_ has hired on a lot of extra guards at _target_ for some reason.
+
+RumorsPostfailure:  [1006]
+Did you hear about the bungled break-in at _target_?
+
+RumorsPostsuccess:  [1007]
+Someone broke in to _target_ and got away with _dummy_'s precious antique ivory, right under the noses of all those guards!
+
+QuestorPostsuccess:  [1008]
+What can I do for you, my catburgling friend?
+
+QuestorPostfailure:  [1009]
+I can't seem to forget the botch you made of that simple heist.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I have two days to steal a piece
+ of antique ivory from _target_
+ here in __target_.  I am to
+ deliver it to _questgiver_ at
+ __questgiver_ for _reward_ gold.
+
+
+Message:  1011
+_target_ is swarming with hired guards these days.  I don't know why.
+
+Message:  1020
+%qdt:
+ I successfully stole a piece
+ of antique ivory from _target_
+ in __target_.  after having
+ delivered it to _questgiver_ at
+ __questgiver_ in ___questgiver_, 
+ I got _reward_ gold as a reward.
+
+Message:  1021
+%qdt:
+ My burglary did not go smoothly.
+ _questgiver_ told me to get out
+ of town with the ivory.  I am to
+ deliver it to _contact_ who
+ will meet me in _safehouse_
+ in __safehouse_.
+
+Message:  1022
+%qdt:
+ Although my burglary did not go 
+ smoothly, _questgiver_ told me to
+ get out of town with the ivory and 
+ deliver it to _contact_ who
+ met me in _safehouse_
+ at __safehouse_. I managed to
+ do this and mitigated the botching
+ of the job somewhat.
+
+Message:  1040
+<ce> This looks like the piece of ivory
+<ce> _questgiver_ sent you to steal.
+<ce> You also find a nice stash of _stash_ gold
+<ce> which you pocket without hesitation.
+
+Message:  1050
+<ce>                    %pcf, what are you doing here?
+<ce>                    I don't know how you could botch
+<ce>                     such a simple job, but if you
+<ce>                  don't get yourself and that blasted
+<ce>                   ivory out of town, we're all going
+<ce>                  to end up in the slammer, or worse.
+<ce>                  I don't give a damn about your skin,
+<ce>                 but the Thieves Guild has a reputation
+<ce>                 to uphold, and we promised our client
+<ce>                 that item.  Get over to __safehouse_.
+<ce>                 _contact_ will meet you in _safehouse_
+<ce>                     there.  Don't screw up again.
+
+Message:  1051
+<ce>                   Well, if it isn't %pcn, the Inept
+<ce>                   Catburglar?  At least you managed
+<ce>                  to get through with the item.  Says
+<ce>                   something about your brawn, if not
+<ce>                   your brains.  You didn't actually
+<ce>                   expect to still get paid, did you?
+
+Message:  1052
+<ce>                  You're smarter than you look.  Now
+<ce>                   run along before we decide to turn
+<ce>                    you over to the __target_ guard.
+
+Message:  1053
+<ce>                 Then we're just going to have to take
+<ce>                         it off your dead body.
+
+Message:  1060
+<ce>                  %oth, you're a feisty one, aintcha?
+<ce>                  Better get outta here before I have
+<ce>                           to really hurt ya.
+
+Message:  1061
+<ce>                     This %ra scum killed =guards_!
+
+Message:  1062
+<ce>                   Don't move, or I'll cut you down
+<ce>                  where you stand!  Give us the ivory
+<ce>                        you stole from _target_
+<ce>                          and I'll let you go.
+
+Message:  1063
+<ce>                  We know how to deal with murdering
+<ce>                     scum like you.  =posse_, just
+<ce>                    be careful not to get any blood
+<ce>                    on _dummy_'s ivory when you cut
+<ce>                           this %ra's throat.
+
+
+QBN:
+Item _heist_ ivory
+Item _reward_ gold
+Item _stash_ gold range 250 to 500
+
+Person _questgiver_ face 44 group Questor
+Person _contact_ face 1 group Local_3.0 remote
+Person _dummy_ face 209 group Resident1 local
+
+Place _target_ local house1 anyInfo 1011 rumors 1011
+Place _safehouse_ remote house3
+
+Clock _timedend_ 00:00 0 flag 1 range 0 2
+Clock _timedwindow_ 2.00:00 0 flag 1 range 0 1
+
+Foe _guard_ is Rogue
+Foe _guards_ is 3 Rogue
+Foe _posse_ is 3 Archer
+
+--	Quest start-up:
+	place item _heist_ at _target_ 
+	dialog link for location _safehouse_ person _contact_ 
+	start timer _timedwindow_ 
+	start timer _timedend_ 
+	log 1010 step 0 
+	pc at _target_ set _inside_ 
+	place npc _contact_ at _safehouse_ 
+
+_timedend_ task:
+	end quest 
+
+variable _timedwindow_
+variable _inside_
+
+until _inside_ performed:
+	clear _nightguard_ _dayguards_ 
+
+_injureguard_ task:
+	injured _guard_ 
+
+_injureguards_ task:
+	injured _guards_ 
+
+_injured_ task:
+	when _injureguard_ or _injureguards_ 
+	say 1060 
+
+_daytime_ task:
+	daily from 05:30 to 19:00 
+
+_dayguards_ task:
+	when _daytime_ and _inside_ 
+	create foe _guards_ every 0 minutes 1 times with 100% success 
+
+_nightguard_ task:
+	when not _daytime_ and _inside_ 
+	create foe _guard_ every 0 minutes 1 times with 100% success 
+
+_gotgoods_ task:
+	toting _heist_ and _questgiver_ clicked 
+
+_killed_ task:
+	killed 1 _guards_ 
+	killed 1 _posse_ 
+	say 1061 
+
+_success_ task:
+	when not _injured_ and _gotgoods_ and not _timedwindow_ 
+	give pc _reward_ 
+	remove log step 0 
+	log 1020 step 1
+	end quest
+
+_qgtalk_ task:
+	clicked npc _questgiver_
+
+_clearclick_ task:
+	when _qgtalk_ and not _gotgoods_
+	say 1003
+	clear _clearclick_ _qgtalk_
+
+_botched1_ task:
+	when _injured_ and _gotgoods_ 
+	create foe _posse_ every 60 minutes 20 times with 50% success 
+	log 1021 step 1 
+	get item _heist_ 
+	say 1050 
+
+_botched2_ task:
+	when _gotgoods_ and _timedwindow_ 
+	create foe _posse_ every 60 minutes 20 times with 50% success 
+	log 1021 step 1 
+	get item _heist_ 
+	say 1050 
+
+_partialsuccess_ task:
+	toting _heist_ and _contact_ clicked 
+	say 1051 
+	change repute with _questgiver_ by +2 
+	remove log step 0
+	remove log step 1
+	log 1022 step 2
+	end quest
+
+_injureposse_ task:
+	injured _posse_ 
+	have _heist_ set _havegoods_ 
+
+_yes_ task:
+	give item _heist_ to _posse_ 
+	say 1052 
+	restrain foe _posse_ 
+	clear _botched1_ _gotgoods_ 
+
+_no_ task:
+	say 1053 
+
+_nomercy_ task:
+	when _injureposse_ and _killed_ 
+	say 1063 
+
+_ultimatum_ task:
+	when _injureposse_ and not _killed_ and _havegoods_ 
+	prompt 1062 yes _yes_ no _no_ 
+
+variable _havegoods_
+
+_getgoods_ task:
+	clicked item _heist_
+	get item _stash_ saying 1040

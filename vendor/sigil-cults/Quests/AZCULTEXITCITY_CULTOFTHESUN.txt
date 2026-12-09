@@ -1,0 +1,136 @@
+Quest: AZCULTEXITCITY_CULTOFTHESUN
+    DisplayName: SIGIL New Cults - Cult of the Sun (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+<ce> Robed figure approaches you and gives a
+<ce> sealed container with sun sigil on top of it.
+<ce> Seems like this is promised courier with a gift for you.
+
+Message: 1020
+<ce> Hello. My name is _priest_ and I'm a member
+<ce> of Cult of the Sun. Our previous role to provide
+<ce> healing services and charity is now severely hindered
+<ce> by _temple_, who cannot accept our beliefs and raising
+<ce> popularity among the common folk.
+<ce> Even more: they hunt us down! 
+<ce> Seems like _temple_ mercenaries are on their way to kill me. 
+<ce> If you can help me survive this encounter, later on, Cult 
+<ce> of the Sun will provide you with gifts.
+
+Message:  1021
+<ce> Seems like _priest_ got an ally.
+<ce> For opposing will of _temple_ you 
+<ce> will be dead soon, %ra. 
+
+Message:  1022
+<ce> Heavens bless you, %ra! My life is 
+<ce> saved because of your support.
+<ce> After some time courier from cult hideout 
+<ce> will bring gift for you.
+<ce> Farewell, I need to move quickly. 
+
+
+QBN:
+Item _money_ gold range 500 to 1000
+Item _item_ magic_item
+Person _priest_ faction The_Order_of_the_Lamp
+Place _temple_ remote temple
+Foe _sun_ is Acrobat
+Foe _merc11_ is Monk
+Foe _merc12_ is Archer
+Foe _merc22_ is Spellsword
+
+Clock _cooldown_ 00:25
+Clock _ambush_ 00:03
+Clock _gift_ 01:00
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _cooldown_
+    start timer _talking_
+    create foe _sun_ every 0 minutes 1 times with 100% success
+    start timer _ambush_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _sun_ infighting true
+    change foe _sun_ team 1
+    clear _teamfight_
+
+_talking_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest
+
+_injury1_ task:
+    injured _sun_
+    cast Feet_of_Notorgo spell on _sun_
+    cast Heal spell on _sun_
+    clear _injury1_
+
+_injury2_ task:
+    injured _merc22_
+    cast Nimbleness spell on _merc22_
+    say 1021
+
+_injury3_ task:
+    injured _merc11_
+    cast Spell_Absorption spell on _merc11_
+    cast Troll's_Blood spell on _merc11_
+
+_ambush_ task:
+    start task _teamfight2_
+    create foe _merc11_ every 0 minutes 1 times with 100% success
+    create foe _merc12_ every 0 minutes 1 times with 100% success
+    create foe _merc22_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _merc11_ infighting true
+    change foe _merc11_ team 0
+    change foe _merc12_ infighting true
+    change foe _merc12_ team 0
+    change foe _merc22_ infighting true
+    change foe _merc22_ team 0
+    clear _teamfight2_
+
+_kill1_ task:
+    killed _merc11_
+
+_kill3_ task:
+    killed _merc12_
+
+_kill4_ task:
+    killed _merc22_
+
+_killsun_ task:
+    killed _sun_
+    end quest
+
+_success_ task:
+    when _kill1_ and _kill3_ and _kill4_
+    say 1022
+    stop timer _cooldown_
+    remove foe _sun_
+    start timer _gift_
+
+_gift_ task:
+    give pc _money_
+    give pc _item_
+    end quest
+

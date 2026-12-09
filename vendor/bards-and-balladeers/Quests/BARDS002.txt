@@ -1,0 +1,728 @@
+-- Quest: Bards And Balladeers Quest BARDS002
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: BARDS002
+DisplayName: A Bard's Lost Treasure
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a bard of some renown travelling through %reg.
+<ce> In a spot of bother. It's not often you get to see someone
+<ce> famous. You should go see them?
+<--->
+<ce> A bard of some renown is doing the rounds in %reg
+<ce> at the moment. Supposed to be a true maestro...
+<ce> If you're interested?
+<--->
+<ce> I hear there's a famous bard in %reg.
+<ce> Very entertaining, by all accounts.
+<ce> In a spot of bother apparently. You should help them?
+<--->
+<ce> There's a bard of some renown working their way across %reg.
+<ce> Hugely popular. They make a bundle apparently.
+<ce> You should find out what their secret is?
+<--->
+<ce> Heard there's a famous bard touring the taverns in %reg.
+<ce> Not on their usual form apparently!
+<ce> Seems to be distracted by something, they say.
+<ce> You have to wonder what it is?
+<--->
+<ce> Went to see a bard of some renown the otherday.
+<ce> They're touring the taverns of %reg!
+<ce> Didn't seem to be on form though.
+<ce> Their soul probably tormented by something.
+<ce> These artistic types are like that, don't you think?
+
+RefuseQuest:  [1001]
+<ce> Yeah, you're right, %ra.
+<ce> I'm sure their talent is overblown anyway.
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> I was just making conversation.
+<ce> No need to be so rude about it!
+<--->
+<ce> The performing arts beneath you, eh?
+<--->
+<ce> I don't blame you, travelling all that way
+<ce> just to see someone blow their own horn.
+<--->
+<ce> I should have known better than to waste my breath on the likes of you.
+<ce> You're not interesting enough to be a lover of the great ballads!
+<--->
+<ce> Probably for the best, %ra.
+<ce> They'll only be full of themselves anyway!
+<ce> You know what these bardic types are like.
+
+AcceptQuest:  [1002]
+<ce> So this bard is called _bard1_,
+<ce> %g1'll be at _tavern1_ in __tavern1_
+<ce> for the next =traveltime_ days.
+<ce> I'm a big fan, but something is troubling %g2, I'm sure.
+<ce> If you can find out what it is,
+<ce> the world of music will be forever grateful.
+<--->
+<ce> _bard1_ is a truly wonderfull balledeer, but
+<ce> %g1 seems to be struggling with something.
+<ce> They'll be at _tavern1_ in __tavern1_ for =traveltime_ days.
+<ce> Go see %g2, please! You might be able to help. 
+<--->
+<ce> Try _tavern1_ in __tavern1_, this bard will
+<ce> will be there for =traveltime_ days. %g1's called 
+<ce> _bard1_ and is usually a sensation, but by
+<ce> all accounts there's something wrong.
+<ce> Someone of your talents should be able to
+<ce> find out what it is troubling %g2 and hopefully
+<ce> may even be able to do something about it. 
+<--->
+<ce> _bard1_, I'm sure you've heard of %g2,
+<ce> will be in _tavern1_ in __tavern1_ for =traveltime_ days.
+<ce> Such a wonderful bard, it's a shame they seem to be off
+<ce> their game these days. Somethings wrong, I'm telling you! 
+<ce> You seem to go around helping people!
+<ce> Why don't you help someone who matters for a change?
+<ce> _bard1_ is an artiste, for the sake of art... do something!
+
+QuestFail:  [1003]
+<ce> %oth!
+<ce> I'll never get my mojo back!"
+<--->
+<ce> You failed me, %pcn!
+<ce> That original copy was my muse!
+<ce> I'll never be on form again.
+<--->
+<ce> Damn and blast it, %pcn!,
+<ce> I trusted you and you failed me!
+<ce> I am lost!
+<--->
+<ce> Woe! Woe! Woe is me!
+<ce> I am undone!
+<ce> What is to become of me?
+
+QuestComplete:  [1004]
+<ce> _bard1_ slaps you on the back,
+<ce> "Well done, %pcn! You got me the ballad back.
+<ce> Thank you ever so much!
+<ce> Here's your well deserved reward."
+<--->
+<ce> %oth!
+<ce> Good job, %pcn!
+<ce> You've saved my career
+<ce> and deserve this reward ten-fold!
+<--->
+<ce> Thank you, %pcf.
+<ce> This meagre reward is but a trifle compared
+<ce> to my inestimable esteem and gratitude!
+<--->
+<ce> Well done, %pcn!
+<ce> If I had my way, your place among the divines
+<ce> would be guaranteed indeed!
+
+RumorsDuringQuest:  [1005]
+They say the great bard _bard1_ is losing it apparently.
+<--->
+These bards are so temperamental. _bard1_ broke down mid ballad the other day.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+<--->
+Did you hear about the renown bard, _bard1_? Having trouble with a rival bard apparently.
+<--->
+Barding can be a lucrative pastime. Quite a stressful life though, it's a very cut-throat business.
+<--->
+They say _bard2_ stole a rare written ballad from _bard1_. These bards?! So competitive!
+
+RumorsPostfailure:  [1006]
+I hear that bard, _bard1_, is just getting worse. Oh, how the mighty have fallen.
+<--->
+The famous bard _bard1_ has well and truly lost it. The talent seemes to have deserted %g2.
+<--->
+It's such a shame about _bard1_, %g1 had it all. The world at %g3 fingertips. Now %g1's lost it all.
+
+RumorsPostsuccess:  [1007]
+I hear the bard _bard1_ is back on form. Whatever was bothering %g2 seems to have resolved itself.
+<--->
+The bard _bard1_ just keeps going from strength to strength. Their sudden success after such a dip is quite uncanny.
+<--->
+Everyone is full of how good a bard _bard1_ is. Raking it in, they say.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard you helped the bard _bard1_ after all. Good for you!
+<--->
+I hear _bard1_ is back on form. Thank you for helping them, %pcf. Well done!
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. You weren't able to help _bard1_ then. Such a shame.
+<--->
+I heard you were unable to help that bard _bard1_. Oh well, better luck next time.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ says
+there's a famous bard called _bard1_ in
+_tavern1_ of __tavern1_ for the next =traveltime_ days.
+The bard is having somekind of trouble. I should investigate.
+
+Message:  1011
+%qdt:
+I filled in for the bard _bard1_ in _tavern1_ of __tavern1_
+and it went really well. I earned _gold1_ gold pieces.
+Now they want me to find a stolen lyric sheet.
+They suspect that a rival bard, _bard2_, is the thief.
+Who can be found in _tavern2_ of __tavern2_.
+
+Message:  1012
+%qdt:
+I filled in for the bard _bard1_ in _tavern1_ of __tavern1_
+It went moderately well. I earned _gold2_ gold pieces.
+Now they want me to find a stolen lyric sheet.
+They suspect that a rival bard, _bard2_, is the thief.
+Who can be found in _tavern2_ of __tavern2_.
+
+Message:  1013
+%qdt:
+I filled in for the bard _bard1_ in _tavern1_ of __tavern1_
+At least I didn't embarrass myself. I earned _gold3_ gold pieces.
+Now they want me to find a stolen lyric sheet.
+They suspect that a rival bard, _bard2_, is the thief.
+Who can be found in _tavern2_ of __tavern2_.
+
+Message:  1014
+%qdt:
+I filled in for the bard _bard1_ in _tavern1_ of __tavern1_
+It was a disaster. I earned zero gold pieces.
+Now they want me to find a stolen lyric sheet.
+They suspect that a rival bard, _bard2_, is the thief.
+Who can be found in _tavern2_ of __tavern2_.
+
+Message:  1015
+<ce> %oth!
+<ce> I'm supposed to perform a ballad right now!
+<ce> I don't think I can do it! I'm too distracted!
+<ce> What to do?! What to do?!
+<ce> I've lost my mojo, you see!
+<ce> Please, can you help me?
+<ce> Will you fill in for me for this one song?
+<ce> Can you perform it while I get myself together? 
+
+Message:  1016
+<ce> _bard1_ quickly hands you some lyrics and you give them a quick read.
+<ce> You clear your throat as the tavern becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> _bard1_ quickly hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the tavern.
+<ce> You start to sing...
+<--->
+<ce> _bard1_ quickly hands you some lyrics and you give them a quick read.
+<ce> The tavern becomes quiet as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> _bard1_ quickly hands you some lyrics and you give them a quick read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1017
+<ce> (Ballad Number Seventeen)
+<ce>
+ All follow this, and come to dust
+ Her face was fair and round her bust
+ No law against love can be just
+ If thou likes, thou may call it lust
+ I despair about doing what I must
+ The sword in the scabbard doth rust
+ There is no love where there is no trust
+ To the bright sky winged birds do thrust
+ Perhaps my song fills thee with disgust
+ To be strong, my love, thou must adjust
+ See thee that knight, strong and robust?
+ Fill me with a wanderlust.
+
+Message:  1018
+<ce> (Ballad Number Eighteen)
+<ce>
+ While I think on thee, dear friend
+ The beginning comes closest to the end
+ The river is deepest at its widest bend
+ Neither borrow, love, nor lend!
+ Love of body and soul do blend
+ With pain, I feel my heart doth mend
+ The fool this ballad sour hath penned
+ Nights of bliss with thee I spend
+ To thee, all my cares I send
+ The past uncouth, the future unkenned
+ Your honor, know thee I will defend
+ This passion I feel should not offend
+ To Oblivion, my spirit doth
+ descend I fear, my love, thou doth condescend
+ The villian the knight shall apprehend
+ Love, can this thou comprehend?
+ On thy kind heart, I shall depend
+ O'er proud %cn, the stars suspend
+ My finest garments shall I rend.
+
+Message:  1019
+<ce> You stammered some of the words and the tavern patrons are not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rotten tomatoes flying your way.
+<ce> ----
+<ce> _bard1_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A rotten tomato flies past your ear.
+<ce> ----
+<ce> _bard1_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons errupt in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<ce> ----
+<ce> _bard1_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> After some laughs from the patrons in the tavern they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The audience laugh even more.
+<ce> ----
+<ce> _bard1_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of the audience take the phrase up as a chant.
+<ce> ----
+<ce> _bard1_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1020
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the patrons of the tavern to throw you a few coins.
+<ce> ----
+<ce> _bard1_ shakes your hand with a sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way
+<ce> from the patrons of the tavern.
+<ce> ----
+<ce> _bard1_ shakes your hand with an sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins.
+<ce> ----
+<ce> _bard1_ shakes your hand with an sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1021
+<ce> You get a warm enough reception from the tavern's patrons.
+<ce> They applaud your efforts and you get a good few coins tossed your way.
+<ce> ----
+<ce> _bard1_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> You get a decent round of applause from the patrons at the tavern
+<ce> and they throw a respectable amount of coin to show their appreciation.
+<ce> ----
+<ce> _bard1_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> You get a warm round of applause from the patrons of the tavern
+<ce> and a decent amount of coin in appreciation.
+<ce> ----
+<ce> _bard1_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1022
+<ce> You get a standing ovation from the patrons in the tavern and you
+<ce> earn a very respectable amount of coin from the appreciative audience.
+<ce> ----
+<ce> _bard1_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. You proved yourself more than up to the challenge.
+<ce> In fact, such courage makes me think perhaps you can help me with another task?"
+<--->
+<ce> The patrons in the tavern cheer your performance and give you a
+<ce> riotous round of applause. You earn a good amount of coin in tips.
+<ce> ----
+<ce> _bard1_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. You proved yourself more than up to the challenge.
+<ce> In fact, such courage makes me think perhaps you can help me with another task?"
+<--->
+<ce> The patrons of the tavern errupt in shouts of praise.
+<ce> You get a standing ovation and earn a large purse-full of coins.
+<ce> ----
+<ce> _bard1_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. You proved yourself more than up to the challenge.
+<ce> In fact, such courage makes me think perhaps you can help me with another task?"
+<--->
+<ce> The patrons in the tavern stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", and you get a deafoning round of applause.
+<ce> Some of the audience take up your name as a chant.
+<ce> You earn a sack-full of coins in tips and appreciation.
+<ce> ----
+<ce> _bard1_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. You proved yourself more than up to the challenge.
+<ce> In fact, such courage makes me think perhaps you can help me with another task?"
+<--->
+<ce> The tavern patrons errupt in a chorus of adulation.
+<ce> "Bravo!" "Well done!" "Genius!" "Fantastic!"
+<ce> You are weighed down by the coins you've earned.
+<ce> ----
+<ce> _bard1_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. You proved yourself more than up to the challenge.
+<ce> In fact, such courage makes me think perhaps you can help me with another task?"
+
+Message:  1023
+<ce> %oth! What am I to do?
+<ce> Forgive me! I know it was unreasonable of me to ask
+<ce> that of you. But perhaps you can help me some other way?
+
+Message:  1024
+<ce> I understand. Why would you help me?
+<ce> My career is over. Woe is me!
+<ce> I'm doomed to poverty and, worst of all, obscurity!
+
+Message:  1025
+<ce> A certain item was stolen from me. An item dear to my heart.
+<ce> It's my muse, of sorts. A very rare lyric sheet for a ballad
+<ce> that was penned by the original composer. It inspires me to greatness.
+<ce> Without it, I feel bereft and entirely uninspired.
+<ce> I suspect a rival bard took it. One _bard2_.
+<ce> Last I heard, %g1 was staying at _tavern2_ in __tavern2_.
+<ce> If you could return it to me, I would be eternally grateful.
+
+Message:  1026
+%qdt:
+Bard _bard1_ in _tavern1_ of __tavern1_
+wants me to find a stolen lyric sheet.
+They suspect that the thief is a rival bard, _bard2_.
+Who can be found in _tavern2_ of __tavern2_.
+
+Message:  1027
+<ce> A certain item was stolen from me. An item dear to my heart.
+<ce> It's my muse, of sorts. A very rare lyric sheet for a ballad
+<ce> that was penned by the original composer. It inspires me to greatness.
+<ce> Without it, I feel bereft and entirely uninspired.
+<ce> I suspect a rival bard took it. One _bard2_.
+<ce> Last I heard, %g1 was staying at _tavern2_ in __tavern2_.
+<ce> If you could return it to me, I would be eternally grateful.
+<ce> Don't forget the tips for your performance.
+
+Message:  1028
+<ce> I understand. Why would you help me?
+<ce> My career is over. Woe is me!
+<ce> I'm doomed to poverty and, worst of all, obscurity!
+<ce> What do you care, though?
+<ce> You've got those tips from your performance!
+<ce> You're doing better than I am.
+
+Message:  1029
+<ce> Don't tell me, you're from that idiot _bard1_!
+<ce> You're about the third person who's accused me
+<ce> of stealing that stupid lyric sheet!
+<ce> You know there are countless copies of that ballad?
+<ce> All purported to be the original but none of them are.
+<ce> _bard1_ is delusional! Fixated on it! Convinced it inspires %g2!
+<ce> The fool is convinced I took it, but I didn't! Why would I?
+<ce> I can guess who did steal it, though.
+<ce> The same reprobate that's been spreading the rumours fingering me.
+<ce> Look for _thief_! No idea where they are. Ask around.
+<ce> They're not shy. You'll find them. Give %g2 a thump from me!
+
+Message:  1030
+_thief_? Never heard of %g2.
+<--->
+_thief_ is a no good thief. Always in trouble. That's all I know.
+<--->
+I haven't seen _thief_ in some time. Could be anywhere.
+<--->
+_thief_? They say %g1's in hiding somewhere. Don't know more than that.
+<--->
+Left town some time back. Could be anywhere now.
+<--->
+_thief_? I believe %g1's hold up in __house_. Laying low apparently.
+<--->
+Last I heard, they were in __house_.
+<--->
+Oh yes. _thief_ stole something from some famous bard. Fled to __house_ last I heard. It was getting a little too hot for %g2.
+<--->
+_thief_ has a relative in __house_ apparently. Try there.
+<--->
+_thief_? They're in _house_, I believe.
+<--->
+That low down thief? Yeh, I know where they are. Go to _house_ in __house_.
+
+Message:  1031
+<ce> Yeh! I got the lyric sheet!
+<ce> Supposed to be special. An orginal!
+<ce> Well, it ain't! Been nothin' but trouble for me!
+<ce> I'm beginnin' to think it's cursed, or somet'!
+<ce> That bard I stole it from, been sending people after it
+<ce> like it's worth somet'. Well I couldn't get anythin' for it.
+<ce> Here, take it. I'm sick of the sight of it!
+<ce> Nothing but trouble!
+
+Message:  1032
+%qdt:
+I retrieved the stolen lyric sheet from _thief_
+and returned it to _bard1_ in _tavern1_ of __tavern1_.
+They rewarded me generously with _reward_ gold pieces.
+
+QuestTimeLapse:   [1045]
+<ce> You have failed to get the stolen
+<ce> lyric sheet to _bard1_ in time.
+
+QBN:
+
+Item _gold1_ gold range 51 to 100
+Item _gold2_ gold range 16 to 50
+Item _gold3_ gold range 1 to 15
+Item _song1_ book key 798760917
+Item _song2_ letter used 1018
+Item _reward_ gold range 800 to 1600
+
+Person _qgiver_ group Questor
+Person _bard1_ faction The_Bards
+Person _bard2_ faction The_Bards
+Person _thief_ faction The_Thieves_Guild anyInfo 1030
+Person _commoner_ group Resident1
+Person _innkeeper_ group Innkeeper
+
+Place _tavern1_ remote tavern
+Place _tavern2_ remote tavern
+Place _house_ remote house2
+
+Clock _traveltime_ 38.00:00 42.00:00
+
+-- Quest start-up:
+	place npc _bard1_ at _tavern1_
+	place npc _bard2_ at _tavern2_
+	place npc _thief_ at _house_
+	make _song1_ permanent
+	dialog link for location _house_ person _thief_ 
+	start timer _traveltime_
+	log 1010 step 0
+
+_bard1clicked_ task:
+	clicked npc _bard1_
+
+_bard1talk1_ task:
+	when _bard1clicked_ and not _perform_ or _backout_
+	prompt 1015 yes _perform_ no _backout_
+	clear _bard1clicked_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 50
+
+_strong_ task:
+	when attribute Personality is at least 65
+
+_verystrong_ task:
+	when attribute Personality is at least 80
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_perform_ task:
+	say 1016
+	get item _song1_
+
+_ballad1worst_ task:
+	when _perform_ and _worstchance_
+	say 1017
+	pick one of _disaster_ _disaster_ _fairlywell_ _fairlywell_
+	
+_ballad1even_ task:
+	when _perform_ and _evenchance_
+	say 1017
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad1good_ task:
+	when _perform_ and _goodchance_
+	say 1017
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad1best_ task:
+	when _perform_ and _bestchance_
+	say 1017
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+
+_disaster_ task:
+	prompt 1019 yes _mission1_ no _backout1_
+
+_fairlywell_ task:
+	prompt 1020 yes _mission2_ no _backout2_
+
+_moderatelywell_ task:
+	prompt 1021 yes _mission3_ no _backout3_
+
+_reallywell_ task:
+	prompt 1022 yes _mission4_ no _backout4_
+
+_backout_ task:
+	prompt 1023 yes _mission5_ no _backout5_
+	
+_mission1_ task:
+	say 1025
+	change repute with _bard1_ by +1
+	remove log step 0
+	log 1014 step 1
+	change repute with _innkeeper_ by -1
+
+_mission2_ task:
+	change repute with _bard1_ by +2
+	get item _gold3_ saying 1027
+	remove log step 0
+	log 1013 step 1
+
+_mission3_ task:
+	change repute with _bard1_ by +3
+	get item _gold2_ saying 1027
+	remove log step 0
+	log 1012 step 1
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+
+_mission4_ task:
+	change repute with _bard1_ by +4
+	get item _gold1_ saying 1027
+	remove log step 0
+	log 1011 step 1
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+
+_mission5_ task:
+	say 1025
+	remove log step 0
+	log 1026 step 1
+
+_backout1_ task:
+	say 1024
+	change repute with _bard1_ by +1
+	remove log step 0
+	change repute with _innkeeper_ by -1
+	end quest
+
+_backout2_ task:
+	say 1028
+	change repute with _bard1_ by +2
+	get item _gold3_
+	remove log step 0
+	end quest
+
+_backout3_ task:
+	say 1028
+	change repute with _bard1_ by +3
+	get item _gold2_
+	remove log step 0
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +2
+	end quest
+
+_backout4_ task:
+	say 1028
+	change repute with _bard1_ by +4
+	get item _gold1_
+	remove log step 0
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	end quest
+
+_backout5_ task:
+	say 1024
+	remove log step 0
+	end quest
+
+_bard2clicked_ task:
+	clicked npc _bard2_
+
+_bard2talk_ task:
+	when _bard2clicked_
+	say 1029
+	add dialog for person _thief_
+
+_thiefclicked_ task:
+	clicked npc _thief_
+
+_thieftalk_ task:
+	when _thiefclicked_
+	say 1031
+	get item _song2_
+
+_bard1talk2_ task:
+	toting _song2_ and _bard1_ clicked
+	change repute with _bard1_ by +5
+	give pc _reward_
+	remove log step 1
+	log 1032 step 2
+	end quest
+
+_failure1_ task:
+	when _bard1clicked_ and _mission1_ and not _thieftalk_
+	change repute with _bard1_ by -5
+	say 1003
+	remove log step 1
+	end quest
+
+_failure2_ task:
+	when _bard1clicked_ and _mission2_ and not _thieftalk_
+	change repute with _bard1_ by -5
+	say 1003
+	remove log step 1
+	end quest
+
+_failure3_ task:
+	when _bard1clicked_ and _mission3_ and not _thieftalk_
+	change repute with _bard1_ by -5
+	say 1003
+	remove log step 1
+	end quest
+
+_failure4_ task:
+	when _bard1clicked_ and _mission4_ and not _thieftalk_
+	change repute with _bard1_ by -5
+	say 1003
+	remove log step 1
+	end quest
+
+_failure5_ task:
+	when _bard1clicked_ and _mission5_ and not _thieftalk_
+	change repute with _bard1_ by -5
+	say 1003
+	remove log step 1
+	end quest
+
+_traveltime_ task:
+	change repute with _bard1_ by -5
+	remove log step 0
+	remove log step 1
+	end quest

@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "witch-curses",
+  "title": "Witch Curses: Vampirism And Lycanthropy",
+  "version": "1.3",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "Harbinger451's Witch Curses: buy vampirism or lycanthropy from a coven (2,500 gp at rep 20), a cure at rep 10 (5,000 gp), and five night-creature fetch quests. Needs Quest Actions Extension (Nexus 690)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "9 quests and the QuestList-WitchCurses table, verbatim out of the shipped archive; NOT its edited vanilla Q0C* witch quests (MB-Q4's merge) nor their backups",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/690"
+  },
+  "registry": {
+    "takes": "the 9 WITCH000-008 quests and QuestList-WitchCurses.txt, verbatim; the readme beside them; the ten edited Q0C* vanilla quests and their backups are left in the archive for MB-Q4",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip Witch Curses-690-1-3-1762360726 (sha256 09bd14468e542cb0...), QuestPacks/Harbinger451/WitchCurses Quests/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

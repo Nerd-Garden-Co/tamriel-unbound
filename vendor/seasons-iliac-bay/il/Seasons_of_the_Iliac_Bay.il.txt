@@ -1,0 +1,3969 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .SeasonHelper (fields: ['mod', 'cachedStreamingWorld', 'batchesBeingRemapped', 'currentSeason', 'generatedAtlasMaterials', 'generatedAtlasTextures', 'pendingTerrainBatches', 'NoInstalledSeason', 'BillboardScale', 'BillboardNameRegex', 'refreshNatureBatchesAfterTravel', 'materialDictField', 'vanillaAtlasByArchive', 'seasonalAtlasByKey', 'installedSeason', 'ExcludedRecordsByPrefix', 'TerrainPositionJitterFraction'])
+
+---- SeasonHelper::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         SeasonHelper::mod
+  IL_025c: ldsfld         SeasonHelper::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- SeasonHelper::InitMod rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- SeasonHelper::Awake rva=2074
+  maxstack=2 locals_sig=None size=118
+  IL_0280: ldstr          "Begin mod init: 4 Seasons initialized"
+  IL_0285: call           UnityEngine.Debug::Log
+  IL_028a: ldarg.0        
+  IL_028b: ldftn          SeasonHelper::OnDaggerfallTerrainInstantiated
+  IL_0291: newobj         OnInstantiateTerrainEventHandler::.ctor
+  IL_0296: call           DaggerfallWorkshop.DaggerfallTerrain::add_OnInstantiateTerrain
+  IL_029b: ldarg.0        
+  IL_029c: ldftn          SeasonHelper::OnNewMonth
+  IL_02a2: newobj         OnNewMonthEventHandler::.ctor
+  IL_02a7: call           DaggerfallWorkshop.WorldTime::add_OnNewMonth
+  IL_02ac: ldarg.0        
+  IL_02ad: ldftn          SeasonHelper::SaveLoadManager_OnLoad
+  IL_02b3: newobj         OnLoadEventHandler::.ctor
+  IL_02b8: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnLoad
+  IL_02bd: ldarg.0        
+  IL_02be: ldftn          SeasonHelper::OnLocationGameObjectUpdated
+  IL_02c4: newobj         OnUpdateLocationGameObjectEventHandler::.ctor
+  IL_02c9: call           DaggerfallWorkshop.StreamingWorld::add_OnUpdateLocationGameObject
+  IL_02ce: ldarg.0        
+  IL_02cf: ldftn          SeasonHelper::DaggerfallTravelPopUp_OnPostFastTravel
+  IL_02d5: newobj         OnOnPostFastTravelEventHandler::.ctor
+  IL_02da: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTravelPopUp::add_OnPostFastTravel
+  IL_02df: ldarg.0        
+  IL_02e0: ldftn          SeasonHelper::StreamingWorld_OnUpdateTerrainsEnd
+  IL_02e6: newobj         OnUpdateTerrainsEndEventHandler::.ctor
+  IL_02eb: call           DaggerfallWorkshop.StreamingWorld::add_OnUpdateTerrainsEnd
+  IL_02f0: call           SeasonHelper::InitMod
+  IL_02f5: ret            
+
+---- SeasonHelper::Start rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- SeasonHelper::Update rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- SeasonHelper::DaggerfallTravelPopUp_OnPostFastTravel rva=20f6
+  maxstack=8 locals_sig=None size=15
+  IL_02f7: ldarg.0        
+  IL_02f8: ldc.i4.1       
+  IL_02f9: call           SeasonHelper::ApplyCurrentSeason
+  IL_02fe: ldarg.0        
+  IL_02ff: ldc.i4.1       
+  IL_0300: stfld          SeasonHelper::refreshNatureBatchesAfterTravel
+  IL_0305: ret            
+
+---- SeasonHelper::StreamingWorld_OnUpdateTerrainsEnd rva=2106
+  maxstack=8 locals_sig=None size=23
+  IL_0307: ldarg.0        
+  IL_0308: ldfld          SeasonHelper::refreshNatureBatchesAfterTravel
+  IL_030d: brtrue.s       784
+  IL_030f: ret            
+  IL_0310: ldarg.0        
+  IL_0311: ldc.i4.0       
+  IL_0312: stfld          SeasonHelper::refreshNatureBatchesAfterTravel
+  IL_0317: ldarg.0        
+  IL_0318: call           SeasonHelper::RefreshLoadedNatureBatches
+  IL_031d: ret            
+
+---- SeasonHelper::OnNewMonth rva=211e
+  maxstack=8 locals_sig=None size=8
+  IL_031f: ldarg.0        
+  IL_0320: ldc.i4.0       
+  IL_0321: call           SeasonHelper::ApplyCurrentSeason
+  IL_0326: ret            
+
+---- SeasonHelper::SaveLoadManager_OnLoad rva=2127
+  maxstack=8 locals_sig=None size=21
+  IL_0328: ldarg.0        
+  IL_0329: ldc.i4.1       
+  IL_032a: call           SeasonHelper::ApplyCurrentSeason
+  IL_032f: ldarg.0        
+  IL_0330: ldarg.0        
+  IL_0331: call           SeasonHelper::RefreshSeasonAfterLoad
+  IL_0336: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_033b: pop            
+  IL_033c: ret            
+
+---- SeasonHelper::RefreshSeasonAfterLoad rva=213d
+  maxstack=8 locals_sig=None size=14
+  IL_033e: ldc.i4.0       
+  IL_033f: newobj         <RefreshSeasonAfterLoad>d__25::.ctor
+  IL_0344: dup            
+  IL_0345: ldarg.0        
+  IL_0346: stfld          <RefreshSeasonAfterLoad>d__25::<>4__this
+  IL_034b: ret            
+
+---- SeasonHelper::ApplyCurrentSeason rva=214c
+  maxstack=2 locals_sig=token(0x11000001) size=44
+  IL_0358: call           SeasonHelper::GetCurrentSeason
+  IL_035d: stloc.0        
+  IL_035e: ldarg.1        
+  IL_035f: brfalse.s      876
+  IL_0361: ldarg.0        
+  IL_0362: ldsfld         SeasonHelper::NoInstalledSeason
+  IL_0367: stfld          SeasonHelper::installedSeason
+  IL_036c: ldloc.0        
+  IL_036d: ldarg.0        
+  IL_036e: ldfld          SeasonHelper::installedSeason
+  IL_0373: bne.un.s       886
+  IL_0375: ret            
+  IL_0376: ldarg.0        
+  IL_0377: ldloc.0        
+  IL_0378: call           SeasonHelper::EnsureSeasonalAtlasesInstalled
+  IL_037d: ldarg.0        
+  IL_037e: call           SeasonHelper::RefreshLoadedNatureBatches
+  IL_0383: ret            
+
+---- SeasonHelper::EnsureSeasonalAtlasesInstalled rva=2184
+  maxstack=4 locals_sig=token(0x11000002) size=194
+  IL_0390: ldarg.1        
+  IL_0391: ldarg.0        
+  IL_0392: ldfld          SeasonHelper::installedSeason
+  IL_0397: bne.un.s       922
+  IL_0399: ret            
+  IL_039a: ldarg.0        
+  IL_039b: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_03a0: callvirt       ::get_Values
+  IL_03a5: callvirt       ::GetEnumerator
+  IL_03aa: stloc.0        
+  IL_03ab: br.s           954
+  IL_03ad: ldloca.s       local(0x0000)
+  IL_03af: call           ::get_Current
+  IL_03b4: call           SeasonHelper::SetAtlasCacheEntry
+  IL_03b9: pop            
+  IL_03ba: ldloca.s       local(0x0000)
+  IL_03bc: call           ::MoveNext
+  IL_03c1: brtrue.s       941
+  IL_03c3: leave.s        979
+  IL_03c5: ldloca.s       local(0x0000)
+  IL_03c7: constrained.   typespec:1b000007
+  IL_03cd: callvirt       System.IDisposable::Dispose
+  IL_03d2: endfinally     
+  IL_03d3: ldarg.0        
+  IL_03d4: ldarg.1        
+  IL_03d5: stfld          SeasonHelper::installedSeason
+  IL_03da: ldarg.1        
+  IL_03db: call           SeasonHelper::GetManagedArchivesForSeason
+  IL_03e0: callvirt       ::GetEnumerator
+  IL_03e5: stloc.1        
+  IL_03e6: br.s           1085
+  IL_03e8: ldloc.1        
+  IL_03e9: callvirt       ::get_Current
+  IL_03ee: stloc.2        
+  IL_03ef: ldarg.0        
+  IL_03f0: ldarg.1        
+  IL_03f1: ldloc.2        
+  IL_03f2: call           SeasonHelper::ArchiveForSeason
+  IL_03f7: stloc.3        
+  IL_03f8: ldloc.3        
+  IL_03f9: call           System.String::IsNullOrEmpty
+  IL_03fe: brtrue.s       1085
+  IL_0400: ldloca.s       local(0x0004)
+  IL_0402: ldarg.1        
+  IL_0403: ldloc.2        
+  IL_0404: call           SeasonAtlasKey::.ctor
+  IL_0409: ldarg.0        
+  IL_040a: ldfld          SeasonHelper::seasonalAtlasByKey
+  IL_040f: ldloc.s        local(0x0004)
+  IL_0411: ldloca.s       local(0x0005)
+  IL_0413: callvirt       ::TryGetValue
+  IL_0418: brtrue.s       1077
+  IL_041a: ldarg.0        
+  IL_041b: ldloc.2        
+  IL_041c: ldloc.3        
+  IL_041d: ldloca.s       local(0x0005)
+  IL_041f: call           SeasonHelper::TryBuildSeasonalAtlas
+  IL_0424: brfalse.s      1085
+  IL_0426: ldarg.0        
+  IL_0427: ldfld          SeasonHelper::seasonalAtlasByKey
+  IL_042c: ldloc.s        local(0x0004)
+  IL_042e: ldloc.s        local(0x0005)
+  IL_0430: callvirt       ::Add
+  IL_0435: ldloc.s        local(0x0005)
+  IL_0437: call           SeasonHelper::SetAtlasCacheEntry
+  IL_043c: pop            
+  IL_043d: ldloc.1        
+  IL_043e: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_0443: brtrue.s       1000
+  IL_0445: leave.s        1105
+  IL_0447: ldloc.1        
+  IL_0448: brfalse.s      1104
+  IL_044a: ldloc.1        
+  IL_044b: callvirt       System.IDisposable::Dispose
+  IL_0450: endfinally     
+  IL_0451: ret            
+
+---- SeasonHelper::GetManagedArchivesForSeason rva=2270
+  maxstack=8 locals_sig=None size=15
+  IL_0471: ldc.i4.s       -2
+  IL_0473: newobj         <GetManagedArchivesForSeason>d__28::.ctor
+  IL_0478: dup            
+  IL_0479: ldarg.0        
+  IL_047a: stfld          <GetManagedArchivesForSeason>d__28::<>3__season
+  IL_047f: ret            
+
+---- SeasonHelper::SetAtlasCacheEntry rva=2280
+  maxstack=3 locals_sig=token(0x11000003) size=55
+  IL_048c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0491: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_0496: stloc.0        
+  IL_0497: ldsfld         SeasonHelper::materialDictField
+  IL_049c: dup            
+  IL_049d: brtrue.s       1187
+  IL_049f: pop            
+  IL_04a0: ldnull         
+  IL_04a1: br.s           1193
+  IL_04a3: ldloc.0        
+  IL_04a4: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_04a9: isinst         typespec:1b000005
+  IL_04ae: stloc.1        
+  IL_04af: ldloc.1        
+  IL_04b0: brtrue.s       1204
+  IL_04b2: ldc.i4.0       
+  IL_04b3: ret            
+  IL_04b4: ldloc.1        
+  IL_04b5: ldarg.0        
+  IL_04b6: ldfld          DaggerfallWorkshop.CachedMaterial::key
+  IL_04bb: ldarg.0        
+  IL_04bc: callvirt       ::set_Item
+  IL_04c1: ldc.i4.1       
+  IL_04c2: ret            
+
+---- SeasonHelper::TryBuildSeasonalAtlas rva=22c4
+  maxstack=12 locals_sig=token(0x11000004) size=844
+  IL_04d0: ldarg.3        
+  IL_04d1: initobj        typeref:DaggerfallWorkshop.CachedMaterial
+  IL_04d7: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_04dc: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_04e1: stloc.0        
+  IL_04e2: ldarg.0        
+  IL_04e3: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_04e8: ldarg.1        
+  IL_04e9: ldloca.s       local(0x0001)
+  IL_04eb: callvirt       ::TryGetValue
+  IL_04f0: brtrue.s       1339
+  IL_04f2: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_04f7: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_04fc: brtrue.s       1285
+  IL_04fe: ldc.i4         2048
+  IL_0503: br.s           1290
+  IL_0505: ldc.i4         4096
+  IL_050a: stloc.s        local(0x0010)
+  IL_050c: ldloc.0        
+  IL_050d: ldarg.1        
+  IL_050e: ldc.i4.0       
+  IL_050f: ldc.i4.4       
+  IL_0510: ldloc.s        local(0x0010)
+  IL_0512: ldloca.s       local(0x0011)
+  IL_0514: ldloca.s       local(0x0012)
+  IL_0516: ldc.i4.4       
+  IL_0517: ldc.i4.1       
+  IL_0518: ldc.i4.0       
+  IL_0519: ldc.i4.0       
+  IL_051a: ldc.i4.1       
+  IL_051b: callvirt       DaggerfallWorkshop.MaterialReader::GetMaterialAtlas
+  IL_0520: pop            
+  IL_0521: ldloc.0        
+  IL_0522: ldarg.1        
+  IL_0523: ldloca.s       local(0x0001)
+  IL_0525: callvirt       DaggerfallWorkshop.MaterialReader::GetCachedMaterialAtlas
+  IL_052a: brtrue.s       1326
+  IL_052c: ldc.i4.0       
+  IL_052d: ret            
+  IL_052e: ldarg.0        
+  IL_052f: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_0534: ldarg.1        
+  IL_0535: ldloc.1        
+  IL_0536: callvirt       ::Add
+  IL_053b: ldarg.0        
+  IL_053c: ldarg.2        
+  IL_053d: ldloca.s       local(0x0003)
+  IL_053f: call           SeasonHelper::LoadTexturesFromMod
+  IL_0544: stloc.2        
+  IL_0545: ldloc.2        
+  IL_0546: callvirt       ::get_Count
+  IL_054b: brtrue.s       1359
+  IL_054d: ldc.i4.0       
+  IL_054e: ret            
+  IL_054f: newobj         ::.ctor
+  IL_0554: stloc.s        local(0x0004)
+  IL_0556: ldc.i4.0       
+  IL_0557: stloc.s        local(0x0013)
+  IL_0559: br.s           1412
+  IL_055b: ldarg.0        
+  IL_055c: ldloc.3        
+  IL_055d: ldloc.s        local(0x0013)
+  IL_055f: ldelem.ref     
+  IL_0560: ldarg.2        
+  IL_0561: call           SeasonHelper::ParseRecordFromFilename
+  IL_0566: stloc.s        local(0x0014)
+  IL_0568: ldloc.s        local(0x0014)
+  IL_056a: ldc.i4.0       
+  IL_056b: blt.s          1406
+  IL_056d: ldloc.s        local(0x0004)
+  IL_056f: ldloc.s        local(0x0014)
+  IL_0571: ldloc.2        
+  IL_0572: ldloc.s        local(0x0013)
+  IL_0574: callvirt       ::get_Item
+  IL_0579: callvirt       ::set_Item
+  IL_057e: ldloc.s        local(0x0013)
+  IL_0580: ldc.i4.1       
+  IL_0581: add            
+  IL_0582: stloc.s        local(0x0013)
+  IL_0584: ldloc.s        local(0x0013)
+  IL_0586: ldloc.2        
+  IL_0587: callvirt       ::get_Count
+  IL_058c: blt.s          1371
+  IL_058e: ldloc.1        
+  IL_058f: ldfld          DaggerfallWorkshop.CachedMaterial::atlasIndices
+  IL_0594: ldlen          
+  IL_0595: conv.i4        
+  IL_0596: stloc.s        local(0x0005)
+  IL_0598: ldloc.s        local(0x0005)
+  IL_059a: ldc.i4.2       
+  IL_059b: bge.s          1439
+  IL_059d: ldc.i4.0       
+  IL_059e: ret            
+  IL_059f: ldc.i4.1       
+  IL_05a0: stloc.s        local(0x0015)
+  IL_05a2: br.s           1463
+  IL_05a4: ldloc.s        local(0x0004)
+  IL_05a6: ldloc.s        local(0x0015)
+  IL_05a8: callvirt       ::ContainsKey
+  IL_05ad: brtrue.s       1457
+  IL_05af: ldc.i4.0       
+  IL_05b0: ret            
+  IL_05b1: ldloc.s        local(0x0015)
+  IL_05b3: ldc.i4.1       
+  IL_05b4: add            
+  IL_05b5: stloc.s        local(0x0015)
+  IL_05b7: ldloc.s        local(0x0015)
+  IL_05b9: ldloc.s        local(0x0005)
+  IL_05bb: blt.s          1444
+  IL_05bd: ldloc.s        local(0x0005)
+  IL_05bf: newarr         typeref:UnityEngine.Texture2D
+  IL_05c4: stloc.s        local(0x0006)
+  IL_05c6: ldloc.s        local(0x0006)
+  IL_05c8: ldc.i4.0       
+  IL_05c9: ldloc.s        local(0x0004)
+  IL_05cb: ldc.i4.1       
+  IL_05cc: callvirt       ::get_Item
+  IL_05d1: stelem.ref     
+  IL_05d2: ldc.i4.1       
+  IL_05d3: stloc.s        local(0x0016)
+  IL_05d5: br.s           1515
+  IL_05d7: ldloc.s        local(0x0006)
+  IL_05d9: ldloc.s        local(0x0016)
+  IL_05db: ldloc.s        local(0x0004)
+  IL_05dd: ldloc.s        local(0x0016)
+  IL_05df: callvirt       ::get_Item
+  IL_05e4: stelem.ref     
+  IL_05e5: ldloc.s        local(0x0016)
+  IL_05e7: ldc.i4.1       
+  IL_05e8: add            
+  IL_05e9: stloc.s        local(0x0016)
+  IL_05eb: ldloc.s        local(0x0016)
+  IL_05ed: ldloc.s        local(0x0005)
+  IL_05ef: blt.s          1495
+  IL_05f1: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_05f6: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_05fb: brtrue.s       1540
+  IL_05fd: ldc.i4         2048
+  IL_0602: br.s           1545
+  IL_0604: ldc.i4         4096
+  IL_0609: stloc.s        local(0x0007)
+  IL_060b: ldloc.s        local(0x0007)
+  IL_060d: ldloc.s        local(0x0007)
+  IL_060f: ldc.i4.4       
+  IL_0610: ldc.i4.0       
+  IL_0611: newobj         UnityEngine.Texture2D::.ctor
+  IL_0616: dup            
+  IL_0617: ldstr          "SeasonHelper {0} TEXTURE.{1:000}"
+  IL_061c: ldarg.2        
+  IL_061d: ldarg.1        
+  IL_061e: box            typeref:System.Int32
+  IL_0623: call           System.String::Format
+  IL_0628: callvirt       UnityEngine.Object::set_name
+  IL_062d: dup            
+  IL_062e: ldloc.0        
+  IL_062f: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_0634: callvirt       UnityEngine.Texture::set_filterMode
+  IL_0639: dup            
+  IL_063a: ldc.i4.1       
+  IL_063b: callvirt       UnityEngine.Texture::set_wrapMode
+  IL_0640: stloc.s        local(0x0008)
+  IL_0642: ldloc.s        local(0x0008)
+  IL_0644: ldloc.s        local(0x0006)
+  IL_0646: ldc.i4.2       
+  IL_0647: ldloc.s        local(0x0007)
+  IL_0649: callvirt       UnityEngine.Texture2D::PackTextures
+  IL_064e: stloc.s        local(0x0009)
+  IL_0650: ldloc.s        local(0x0009)
+  IL_0652: ldlen          
+  IL_0653: conv.i4        
+  IL_0654: ldloc.s        local(0x0005)
+  IL_0656: beq.s          1633
+  IL_0658: ldloc.s        local(0x0008)
+  IL_065a: call           UnityEngine.Object::Destroy
+  IL_065f: ldc.i4.0       
+  IL_0660: ret            
+  IL_0661: ldloc.s        local(0x0008)
+  IL_0663: ldc.i4.0       
+  IL_0664: ldc.i4.0       
+  IL_0665: callvirt       UnityEngine.Texture2D::Apply
+  IL_066a: ldloc.1        
+  IL_066b: ldfld          DaggerfallWorkshop.CachedMaterial::material
+  IL_0670: newobj         UnityEngine.Material::.ctor
+  IL_0675: dup            
+  IL_0676: ldstr          "SeasonHelper {0} TEXTURE.{1:000} Material"
+  IL_067b: ldarg.2        
+  IL_067c: ldarg.1        
+  IL_067d: box            typeref:System.Int32
+  IL_0682: call           System.String::Format
+  IL_0687: callvirt       UnityEngine.Object::set_name
+  IL_068c: dup            
+  IL_068d: ldloc.s        local(0x0008)
+  IL_068f: callvirt       UnityEngine.Material::set_mainTexture
+  IL_0694: stloc.s        local(0x000A)
+  IL_0696: ldloc.s        local(0x000A)
+  IL_0698: ldsfld         DaggerfallWorkshop.Uniforms::BumpMap
+  IL_069d: ldnull         
+  IL_069e: callvirt       UnityEngine.Material::SetTexture
+  IL_06a3: ldloc.s        local(0x000A)
+  IL_06a5: ldsfld         DaggerfallWorkshop.Uniforms::EmissionMap
+  IL_06aa: ldnull         
+  IL_06ab: callvirt       UnityEngine.Material::SetTexture
+  IL_06b0: ldloc.s        local(0x000A)
+  IL_06b2: ldstr          "_NORMALMAP"
+  IL_06b7: callvirt       UnityEngine.Material::DisableKeyword
+  IL_06bc: ldloc.s        local(0x000A)
+  IL_06be: ldstr          "_EMISSION"
+  IL_06c3: callvirt       UnityEngine.Material::DisableKeyword
+  IL_06c8: ldarg.0        
+  IL_06c9: ldfld          SeasonHelper::generatedAtlasTextures
+  IL_06ce: ldloc.s        local(0x0008)
+  IL_06d0: callvirt       ::Add
+  IL_06d5: pop            
+  IL_06d6: ldarg.0        
+  IL_06d7: ldfld          SeasonHelper::generatedAtlasMaterials
+  IL_06dc: ldloc.s        local(0x000A)
+  IL_06de: callvirt       ::Add
+  IL_06e3: pop            
+  IL_06e4: ldloc.s        local(0x0005)
+  IL_06e6: newarr         typeref:DaggerfallWorkshop.RecordIndex
+  IL_06eb: stloc.s        local(0x000B)
+  IL_06ed: ldloc.s        local(0x0005)
+  IL_06ef: newarr         typeref:UnityEngine.Vector2
+  IL_06f4: stloc.s        local(0x000C)
+  IL_06f6: ldloc.s        local(0x0005)
+  IL_06f8: newarr         typeref:UnityEngine.Vector2
+  IL_06fd: stloc.s        local(0x000D)
+  IL_06ff: ldloc.s        local(0x0005)
+  IL_0701: newarr         typeref:UnityEngine.Vector2
+  IL_0706: stloc.s        local(0x000E)
+  IL_0708: ldloc.s        local(0x0005)
+  IL_070a: newarr         typeref:System.Int32
+  IL_070f: stloc.s        local(0x000F)
+  IL_0711: ldc.i4.0       
+  IL_0712: stloc.s        local(0x0017)
+  IL_0714: br             1968
+  IL_0719: ldloc.s        local(0x0006)
+  IL_071b: ldloc.s        local(0x0017)
+  IL_071d: ldelem.ref     
+  IL_071e: stloc.s        local(0x0018)
+  IL_0720: ldloc.s        local(0x000B)
+  IL_0722: ldloc.s        local(0x0017)
+  IL_0724: ldloca.s       local(0x0019)
+  IL_0726: initobj        typeref:DaggerfallWorkshop.RecordIndex
+  IL_072c: ldloca.s       local(0x0019)
+  IL_072e: ldloc.s        local(0x0017)
+  IL_0730: stfld          DaggerfallWorkshop.RecordIndex::startIndex
+  IL_0735: ldloca.s       local(0x0019)
+  IL_0737: ldc.i4.1       
+  IL_0738: stfld          DaggerfallWorkshop.RecordIndex::frameCount
+  IL_073d: ldloca.s       local(0x0019)
+  IL_073f: ldloc.s        local(0x0018)
+  IL_0741: callvirt       UnityEngine.Texture::get_width
+  IL_0746: stfld          DaggerfallWorkshop.RecordIndex::width
+  IL_074b: ldloca.s       local(0x0019)
+  IL_074d: ldloc.s        local(0x0018)
+  IL_074f: callvirt       UnityEngine.Texture::get_height
+  IL_0754: stfld          DaggerfallWorkshop.RecordIndex::height
+  IL_0759: ldloc.s        local(0x0019)
+  IL_075b: stelem         typeref:DaggerfallWorkshop.RecordIndex
+  IL_0760: ldloc.s        local(0x000C)
+  IL_0762: ldloc.s        local(0x0017)
+  IL_0764: ldloc.s        local(0x0018)
+  IL_0766: callvirt       UnityEngine.Texture::get_width
+  IL_076b: conv.r4        
+  IL_076c: ldloc.s        local(0x0018)
+  IL_076e: callvirt       UnityEngine.Texture::get_height
+  IL_0773: conv.r4        
+  IL_0774: newobj         UnityEngine.Vector2::.ctor
+  IL_0779: ldc.r4         3.0999999046325684
+  IL_077e: call           UnityEngine.Vector2::op_Multiply
+  IL_0783: stelem         typeref:UnityEngine.Vector2
+  IL_0788: ldloc.s        local(0x000D)
+  IL_078a: ldloc.s        local(0x0017)
+  IL_078c: call           UnityEngine.Vector2::get_zero
+  IL_0791: stelem         typeref:UnityEngine.Vector2
+  IL_0796: ldloc.s        local(0x000E)
+  IL_0798: ldloc.s        local(0x0017)
+  IL_079a: call           UnityEngine.Vector2::get_zero
+  IL_079f: stelem         typeref:UnityEngine.Vector2
+  IL_07a4: ldloc.s        local(0x000F)
+  IL_07a6: ldloc.s        local(0x0017)
+  IL_07a8: ldc.i4.1       
+  IL_07a9: stelem.i4      
+  IL_07aa: ldloc.s        local(0x0017)
+  IL_07ac: ldc.i4.1       
+  IL_07ad: add            
+  IL_07ae: stloc.s        local(0x0017)
+  IL_07b0: ldloc.s        local(0x0017)
+  IL_07b2: ldloc.s        local(0x0005)
+  IL_07b4: blt            1817
+  IL_07b9: ldarg.3        
+  IL_07ba: ldloc.1        
+  IL_07bb: stobj          typeref:DaggerfallWorkshop.CachedMaterial
+  IL_07c0: ldarg.3        
+  IL_07c1: ldloc.s        local(0x000A)
+  IL_07c3: stfld          DaggerfallWorkshop.CachedMaterial::material
+  IL_07c8: ldarg.3        
+  IL_07c9: ldloc.s        local(0x0008)
+  IL_07cb: stfld          DaggerfallWorkshop.CachedMaterial::albedoMap
+  IL_07d0: ldarg.3        
+  IL_07d1: ldnull         
+  IL_07d2: stfld          DaggerfallWorkshop.CachedMaterial::normalMap
+  IL_07d7: ldarg.3        
+  IL_07d8: ldnull         
+  IL_07d9: stfld          DaggerfallWorkshop.CachedMaterial::emissionMap
+  IL_07de: ldarg.3        
+  IL_07df: ldloc.s        local(0x0009)
+  IL_07e1: stfld          DaggerfallWorkshop.CachedMaterial::atlasRects
+  IL_07e6: ldarg.3        
+  IL_07e7: ldloc.s        local(0x000B)
+  IL_07e9: stfld          DaggerfallWorkshop.CachedMaterial::atlasIndices
+  IL_07ee: ldarg.3        
+  IL_07ef: ldloc.s        local(0x000C)
+  IL_07f1: stfld          DaggerfallWorkshop.CachedMaterial::recordSizes
+  IL_07f6: ldarg.3        
+  IL_07f7: ldloc.s        local(0x000D)
+  IL_07f9: stfld          DaggerfallWorkshop.CachedMaterial::recordScales
+  IL_07fe: ldarg.3        
+  IL_07ff: ldloc.s        local(0x000E)
+  IL_0801: stfld          DaggerfallWorkshop.CachedMaterial::recordOffsets
+  IL_0806: ldarg.3        
+  IL_0807: ldloc.s        local(0x000F)
+  IL_0809: stfld          DaggerfallWorkshop.CachedMaterial::atlasFrameCounts
+  IL_080e: ldarg.3        
+  IL_080f: ldloc.0        
+  IL_0810: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_0815: stfld          DaggerfallWorkshop.CachedMaterial::filterMode
+  IL_081a: ldc.i4.1       
+  IL_081b: ret            
+
+---- SeasonHelper::RefreshLoadedNatureBatches rva=261c
+  maxstack=3 locals_sig=token(0x11000005) size=72
+  IL_0828: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_082d: stloc.0        
+  IL_082e: ldc.i4.0       
+  IL_082f: stloc.1        
+  IL_0830: br.s           2153
+  IL_0832: ldloc.0        
+  IL_0833: ldloc.1        
+  IL_0834: ldelem.ref     
+  IL_0835: stloc.2        
+  IL_0836: ldloc.2        
+  IL_0837: ldnull         
+  IL_0838: call           UnityEngine.Object::op_Equality
+  IL_083d: brtrue.s       2149
+  IL_083f: ldarg.0        
+  IL_0840: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_0845: ldloc.2        
+  IL_0846: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_084b: callvirt       ::ContainsKey
+  IL_0850: brfalse.s      2149
+  IL_0852: ldloc.2        
+  IL_0853: ldloc.2        
+  IL_0854: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_0859: ldc.i4.1       
+  IL_085a: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::SetMaterial
+  IL_085f: ldloc.2        
+  IL_0860: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::Apply
+  IL_0865: ldloc.1        
+  IL_0866: ldc.i4.1       
+  IL_0867: add            
+  IL_0868: stloc.1        
+  IL_0869: ldloc.1        
+  IL_086a: ldloc.0        
+  IL_086b: ldlen          
+  IL_086c: conv.i4        
+  IL_086d: blt.s          2098
+  IL_086f: ret            
+
+---- SeasonHelper::GetCurrentSeason rva=2670
+  maxstack=8 locals_sig=None size=21
+  IL_0871: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0876: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_087b: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_0880: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_SeasonValue
+  IL_0885: ret            
+
+---- SeasonHelper::OnDaggerfallTerrainInstantiated rva=211e
+  maxstack=8 locals_sig=None size=8
+  IL_031f: ldarg.0        
+  IL_0320: ldc.i4.0       
+  IL_0321: call           SeasonHelper::ApplyCurrentSeason
+  IL_0326: ret            
+
+---- SeasonHelper::ProcessPendingTerrainRemaps rva=2688
+  maxstack=4 locals_sig=token(0x11000006) size=159
+  IL_0894: ldarg.0        
+  IL_0895: ldfld          SeasonHelper::pendingTerrainBatches
+  IL_089a: callvirt       ::get_Count
+  IL_089f: brtrue.s       2210
+  IL_08a1: ret            
+  IL_08a2: ldarg.0        
+  IL_08a3: call           SeasonHelper::GetCurrentSeason
+  IL_08a8: stfld          SeasonHelper::currentSeason
+  IL_08ad: ldarg.0        
+  IL_08ae: ldfld          SeasonHelper::pendingTerrainBatches
+  IL_08b3: newobj         ::.ctor
+  IL_08b8: ldarg.0        
+  IL_08b9: ldfld          SeasonHelper::pendingTerrainBatches
+  IL_08be: callvirt       ::Clear
+  IL_08c3: callvirt       ::GetEnumerator
+  IL_08c8: stloc.0        
+  IL_08c9: br.s           2329
+  IL_08cb: ldloca.s       local(0x0000)
+  IL_08cd: call           ::get_Current
+  IL_08d2: stloc.1        
+  IL_08d3: ldloc.1        
+  IL_08d4: ldnull         
+  IL_08d5: call           UnityEngine.Object::op_Equality
+  IL_08da: brtrue.s       2329
+  IL_08dc: ldloc.1        
+  IL_08dd: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_08e2: stloc.2        
+  IL_08e3: ldloc.2        
+  IL_08e4: ldc.i4.0       
+  IL_08e5: ble.s          2329
+  IL_08e7: ldarg.0        
+  IL_08e8: ldarg.0        
+  IL_08e9: ldfld          SeasonHelper::currentSeason
+  IL_08ee: ldloc.2        
+  IL_08ef: call           SeasonHelper::ArchiveForSeason
+  IL_08f4: stloc.3        
+  IL_08f5: ldloc.3        
+  IL_08f6: call           System.String::IsNullOrEmpty
+  IL_08fb: brtrue.s       2329
+  IL_08fd: ldarg.0        
+  IL_08fe: ldfld          SeasonHelper::batchesBeingRemapped
+  IL_0903: ldloc.1        
+  IL_0904: callvirt       ::Add
+  IL_0909: pop            
+  IL_090a: ldarg.0        
+  IL_090b: ldarg.0        
+  IL_090c: ldloc.1        
+  IL_090d: ldloc.3        
+  IL_090e: call           SeasonHelper::GuardAndRemapTerrainBatch
+  IL_0913: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0918: pop            
+  IL_0919: ldloca.s       local(0x0000)
+  IL_091b: call           ::MoveNext
+  IL_0920: brtrue.s       2251
+  IL_0922: leave.s        2354
+  IL_0924: ldloca.s       local(0x0000)
+  IL_0926: constrained.   typespec:1b00000e
+  IL_092c: callvirt       System.IDisposable::Dispose
+  IL_0931: endfinally     
+  IL_0932: ret            
+
+---- SeasonHelper::OnLocationGameObjectUpdated rva=2744
+  maxstack=3 locals_sig=token(0x11000007) size=53
+  IL_0950: ldarg.1        
+  IL_0951: ldnull         
+  IL_0952: call           UnityEngine.Object::op_Equality
+  IL_0957: brfalse.s      2394
+  IL_0959: ret            
+  IL_095a: ldarg.1        
+  IL_095b: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0960: stloc.0        
+  IL_0961: ldloc.0        
+  IL_0962: ldnull         
+  IL_0963: call           UnityEngine.Object::op_Equality
+  IL_0968: brfalse.s      2411
+  IL_096a: ret            
+  IL_096b: ldarg.0        
+  IL_096c: call           SeasonHelper::GetCurrentSeason
+  IL_0971: stfld          SeasonHelper::currentSeason
+  IL_0976: ldarg.0        
+  IL_0977: ldarg.0        
+  IL_0978: ldloc.0        
+  IL_0979: call           SeasonHelper::HandleLocationUpdated
+  IL_097e: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0983: pop            
+  IL_0984: ret            
+
+---- SeasonHelper::GuardAndRemapTerrainBatch rva=2785
+  maxstack=8 locals_sig=None size=28
+  IL_0986: ldc.i4.0       
+  IL_0987: newobj         <GuardAndRemapTerrainBatch>d__36::.ctor
+  IL_098c: dup            
+  IL_098d: ldarg.0        
+  IL_098e: stfld          <GuardAndRemapTerrainBatch>d__36::<>4__this
+  IL_0993: dup            
+  IL_0994: ldarg.1        
+  IL_0995: stfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_099a: dup            
+  IL_099b: ldarg.2        
+  IL_099c: stfld          <GuardAndRemapTerrainBatch>d__36::prefix
+  IL_09a1: ret            
+
+---- SeasonHelper::HandleLocationUpdated rva=27a2
+  maxstack=8 locals_sig=None size=21
+  IL_09a3: ldc.i4.0       
+  IL_09a4: newobj         <HandleLocationUpdated>d__38::.ctor
+  IL_09a9: dup            
+  IL_09aa: ldarg.0        
+  IL_09ab: stfld          <HandleLocationUpdated>d__38::<>4__this
+  IL_09b0: dup            
+  IL_09b1: ldarg.1        
+  IL_09b2: stfld          <HandleLocationUpdated>d__38::dfLocation
+  IL_09b7: ret            
+
+---- SeasonHelper::GetExcludedRecordsForPrefix rva=27b8
+  maxstack=3 locals_sig=token(0x11000008) size=37
+  IL_09c4: ldarg.0        
+  IL_09c5: call           System.String::IsNullOrEmpty
+  IL_09ca: brfalse.s      2514
+  IL_09cc: newobj         ::.ctor
+  IL_09d1: ret            
+  IL_09d2: ldsfld         SeasonHelper::ExcludedRecordsByPrefix
+  IL_09d7: ldarg.0        
+  IL_09d8: ldloca.s       local(0x0000)
+  IL_09da: callvirt       ::TryGetValue
+  IL_09df: brtrue.s       2535
+  IL_09e1: newobj         ::.ctor
+  IL_09e6: ret            
+  IL_09e7: ldloc.0        
+  IL_09e8: ret            
+
+---- SeasonHelper::ArchiveForSeason rva=27ec
+  maxstack=2 locals_sig=None size=167
+  IL_09f8: ldarg.1        
+  IL_09f9: ldc.i4.3       
+  IL_09fa: bne.un.s       2598
+  IL_09fc: ldarg.2        
+  IL_09fd: ldc.i4         505
+  IL_0a02: bne.un.s       2570
+  IL_0a04: ldstr          "K"
+  IL_0a09: ret            
+  IL_0a0a: ldarg.2        
+  IL_0a0b: ldc.i4         507
+  IL_0a10: bne.un.s       2584
+  IL_0a12: ldstr          "F"
+  IL_0a17: ret            
+  IL_0a18: ldarg.2        
+  IL_0a19: ldc.i4         509
+  IL_0a1e: bne.un.s       2598
+  IL_0a20: ldstr          "C"
+  IL_0a25: ret            
+  IL_0a26: ldarg.1        
+  IL_0a27: brtrue.s       2657
+  IL_0a29: ldarg.2        
+  IL_0a2a: ldc.i4         504
+  IL_0a2f: bne.un.s       2615
+  IL_0a31: ldstr          "I"
+  IL_0a36: ret            
+  IL_0a37: ldarg.2        
+  IL_0a38: ldc.i4         506
+  IL_0a3d: bne.un.s       2629
+  IL_0a3f: ldstr          "D"
+  IL_0a44: ret            
+  IL_0a45: ldarg.2        
+  IL_0a46: ldc.i4         508
+  IL_0a4b: bne.un.s       2643
+  IL_0a4d: ldstr          "A"
+  IL_0a52: ret            
+  IL_0a53: ldarg.2        
+  IL_0a54: ldc.i4         510
+  IL_0a59: bne.un.s       2657
+  IL_0a5b: ldstr          "G"
+  IL_0a60: ret            
+  IL_0a61: ldarg.1        
+  IL_0a62: ldc.i4.1       
+  IL_0a63: bne.un.s       2717
+  IL_0a65: ldarg.2        
+  IL_0a66: ldc.i4         504
+  IL_0a6b: bne.un.s       2675
+  IL_0a6d: ldstr          "J"
+  IL_0a72: ret            
+  IL_0a73: ldarg.2        
+  IL_0a74: ldc.i4         506
+  IL_0a79: bne.un.s       2689
+  IL_0a7b: ldstr          "E"
+  IL_0a80: ret            
+  IL_0a81: ldarg.2        
+  IL_0a82: ldc.i4         508
+  IL_0a87: bne.un.s       2703
+  IL_0a89: ldstr          "B"
+  IL_0a8e: ret            
+  IL_0a8f: ldarg.2        
+  IL_0a90: ldc.i4         510
+  IL_0a95: bne.un.s       2717
+  IL_0a97: ldstr          "H"
+  IL_0a9c: ret            
+  IL_0a9d: ldnull         
+  IL_0a9e: ret            
+
+---- SeasonHelper::GetTerrainTextureArchive rva=28a0
+  maxstack=2 locals_sig=token(0x11000009) size=132
+  IL_0aac: ldarg.1        
+  IL_0aad: brtrue.s       2738
+  IL_0aaf: ldnull         
+  IL_0ab0: br.s           2744
+  IL_0ab2: ldarg.1        
+  IL_0ab3: call           UnityEngine.Component::get_gameObject
+  IL_0ab8: stloc.0        
+  IL_0ab9: ldloc.0        
+  IL_0aba: ldnull         
+  IL_0abb: call           UnityEngine.Object::op_Equality
+  IL_0ac0: brfalse.s      2758
+  IL_0ac2: ldc.i4.m1      
+  IL_0ac3: stloc.2        
+  IL_0ac4: leave.s        2862
+  IL_0ac6: ldloc.0        
+  IL_0ac7: ldc.i4.1       
+  IL_0ac8: callvirt       methodspec:UnityEngine.GameObject::GetComponentsInChildren
+  IL_0acd: stloc.1        
+  IL_0ace: ldloc.1        
+  IL_0acf: brfalse.s      2773
+  IL_0ad1: ldloc.1        
+  IL_0ad2: ldlen          
+  IL_0ad3: brtrue.s       2777
+  IL_0ad5: ldc.i4.m1      
+  IL_0ad6: stloc.2        
+  IL_0ad7: leave.s        2862
+  IL_0ad9: ldloc.1        
+  IL_0ada: stloc.3        
+  IL_0adb: ldc.i4.0       
+  IL_0adc: stloc.s        local(0x0004)
+  IL_0ade: br.s           2825
+  IL_0ae0: ldloc.3        
+  IL_0ae1: ldloc.s        local(0x0004)
+  IL_0ae3: ldelem.ref     
+  IL_0ae4: stloc.s        local(0x0005)
+  IL_0ae6: ldloc.s        local(0x0005)
+  IL_0ae8: ldnull         
+  IL_0ae9: call           UnityEngine.Object::op_Equality
+  IL_0aee: brtrue.s       2819
+  IL_0af0: ldloc.s        local(0x0005)
+  IL_0af2: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_0af7: stloc.s        local(0x0006)
+  IL_0af9: ldloc.s        local(0x0006)
+  IL_0afb: ldc.i4.0       
+  IL_0afc: ble.s          2819
+  IL_0afe: ldloc.s        local(0x0006)
+  IL_0b00: stloc.2        
+  IL_0b01: leave.s        2862
+  IL_0b03: ldloc.s        local(0x0004)
+  IL_0b05: ldc.i4.1       
+  IL_0b06: add            
+  IL_0b07: stloc.s        local(0x0004)
+  IL_0b09: ldloc.s        local(0x0004)
+  IL_0b0b: ldloc.3        
+  IL_0b0c: ldlen          
+  IL_0b0d: conv.i4        
+  IL_0b0e: blt.s          2784
+  IL_0b10: ldloc.1        
+  IL_0b11: ldc.i4.0       
+  IL_0b12: ldelem.ref     
+  IL_0b13: ldnull         
+  IL_0b14: call           UnityEngine.Object::op_Inequality
+  IL_0b19: brtrue.s       2846
+  IL_0b1b: ldc.i4.m1      
+  IL_0b1c: br.s           2854
+  IL_0b1e: ldloc.1        
+  IL_0b1f: ldc.i4.0       
+  IL_0b20: ldelem.ref     
+  IL_0b21: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_0b26: stloc.2        
+  IL_0b27: leave.s        2862
+  IL_0b29: pop            
+  IL_0b2a: ldc.i4.m1      
+  IL_0b2b: stloc.2        
+  IL_0b2c: leave.s        2862
+  IL_0b2e: ldloc.2        
+  IL_0b2f: ret            
+
+---- SeasonHelper::ReplaceBillboardArchiveForTerrain rva=2940
+  maxstack=6 locals_sig=token(0x1100000A) size=155
+  IL_0b4c: ldarg.1        
+  IL_0b4d: ldnull         
+  IL_0b4e: call           UnityEngine.Object::op_Equality
+  IL_0b53: brfalse.s      2902
+  IL_0b55: ret            
+  IL_0b56: ldarg.1        
+  IL_0b57: callvirt       UnityEngine.Component::get_gameObject
+  IL_0b5c: ldc.i4.1       
+  IL_0b5d: callvirt       methodspec:UnityEngine.GameObject::GetComponentsInChildren
+  IL_0b62: stloc.0        
+  IL_0b63: ldloc.0        
+  IL_0b64: brfalse.s      2922
+  IL_0b66: ldloc.0        
+  IL_0b67: ldlen          
+  IL_0b68: brtrue.s       2923
+  IL_0b6a: ret            
+  IL_0b6b: ldloc.0        
+  IL_0b6c: stloc.1        
+  IL_0b6d: ldc.i4.0       
+  IL_0b6e: stloc.2        
+  IL_0b6f: br.s           3040
+  IL_0b71: ldloc.1        
+  IL_0b72: ldloc.2        
+  IL_0b73: ldelem.ref     
+  IL_0b74: stloc.3        
+  IL_0b75: ldloc.3        
+  IL_0b76: ldnull         
+  IL_0b77: call           UnityEngine.Object::op_Equality
+  IL_0b7c: brtrue.s       3036
+  IL_0b7e: ldarg.3        
+  IL_0b7f: brtrue.s       2963
+  IL_0b81: ldloc.3        
+  IL_0b82: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_0b87: ldarg.2        
+  IL_0b88: bne.un.s       2963
+  IL_0b8a: ldarg.s        argument(0x0005)
+  IL_0b8c: call           System.String::IsNullOrEmpty
+  IL_0b91: brtrue.s       3036
+  IL_0b93: ldarg.s        argument(0x0005)
+  IL_0b95: call           System.String::IsNullOrEmpty
+  IL_0b9a: brtrue.s       3018
+  IL_0b9c: ldloc.3        
+  IL_0b9d: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::get_IsCustom
+  IL_0ba2: brfalse.s      2993
+  IL_0ba4: ldloc.3        
+  IL_0ba5: ldloc.3        
+  IL_0ba6: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_0bab: ldc.i4.1       
+  IL_0bac: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::SetMaterial
+  IL_0bb1: leave.s        2998
+  IL_0bb3: pop            
+  IL_0bb4: leave.s        2998
+  IL_0bb6: ldarg.0        
+  IL_0bb7: ldarg.0        
+  IL_0bb8: ldloc.3        
+  IL_0bb9: ldarg.s        argument(0x0005)
+  IL_0bbb: ldc.i4.1       
+  IL_0bbc: ldnull         
+  IL_0bbd: call           SeasonHelper::RemapBatchToCustomTextures
+  IL_0bc2: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_0bc7: pop            
+  IL_0bc8: br.s           3036
+  IL_0bca: ldarg.s        argument(0x0004)
+  IL_0bcc: brtrue.s       3036
+  IL_0bce: ldloc.3        
+  IL_0bcf: ldarg.2        
+  IL_0bd0: ldc.i4.1       
+  IL_0bd1: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::SetMaterial
+  IL_0bd6: ldloc.3        
+  IL_0bd7: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::Apply
+  IL_0bdc: ldloc.2        
+  IL_0bdd: ldc.i4.1       
+  IL_0bde: add            
+  IL_0bdf: stloc.2        
+  IL_0be0: ldloc.2        
+  IL_0be1: ldloc.1        
+  IL_0be2: ldlen          
+  IL_0be3: conv.i4        
+  IL_0be4: blt.s          2929
+  IL_0be6: ret            
+
+---- SeasonHelper::RemapBatchToCustomTextures rva=29f8
+  maxstack=8 locals_sig=None size=36
+  IL_0bf9: ldc.i4.0       
+  IL_0bfa: newobj         <RemapBatchToCustomTextures>d__43::.ctor
+  IL_0bff: dup            
+  IL_0c00: ldarg.0        
+  IL_0c01: stfld          <RemapBatchToCustomTextures>d__43::<>4__this
+  IL_0c06: dup            
+  IL_0c07: ldarg.1        
+  IL_0c08: stfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_0c0d: dup            
+  IL_0c0e: ldarg.2        
+  IL_0c0f: stfld          <RemapBatchToCustomTextures>d__43::prefix
+  IL_0c14: dup            
+  IL_0c15: ldarg.s        argument(0x0004)
+  IL_0c17: stfld          <RemapBatchToCustomTextures>d__43::excludeRecords
+  IL_0c1c: ret            
+
+---- SeasonHelper::ProcessReplacementBillboardsInStreamingBlocks rva=2a20
+  maxstack=2 locals_sig=token(0x1100000B) size=156
+  IL_0c2c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c31: ldnull         
+  IL_0c32: call           UnityEngine.Object::op_Equality
+  IL_0c37: brfalse.s      3130
+  IL_0c39: ret            
+  IL_0c3a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c3f: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_0c44: ldnull         
+  IL_0c45: call           UnityEngine.Object::op_Equality
+  IL_0c4a: brfalse.s      3149
+  IL_0c4c: ret            
+  IL_0c4d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c52: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_0c57: callvirt       DaggerfallWorkshop.StreamingWorld::get_StreamingTarget
+  IL_0c5c: stloc.0        
+  IL_0c5d: ldloc.0        
+  IL_0c5e: ldnull         
+  IL_0c5f: call           UnityEngine.Object::op_Equality
+  IL_0c64: brfalse.s      3175
+  IL_0c66: ret            
+  IL_0c67: ldloc.0        
+  IL_0c68: ldc.i4.1       
+  IL_0c69: callvirt       methodspec:UnityEngine.Component::GetComponentsInChildren
+  IL_0c6e: ldc.i4.0       
+  IL_0c6f: stloc.1        
+  IL_0c70: ldc.i4.0       
+  IL_0c71: stloc.2        
+  IL_0c72: stloc.3        
+  IL_0c73: ldc.i4.0       
+  IL_0c74: stloc.s        local(0x0004)
+  IL_0c76: br.s           3264
+  IL_0c78: ldloc.3        
+  IL_0c79: ldloc.s        local(0x0004)
+  IL_0c7b: ldelem.ref     
+  IL_0c7c: stloc.s        local(0x0005)
+  IL_0c7e: ldloc.s        local(0x0005)
+  IL_0c80: ldnull         
+  IL_0c81: call           UnityEngine.Object::op_Equality
+  IL_0c86: brtrue.s       3258
+  IL_0c88: ldloc.s        local(0x0005)
+  IL_0c8a: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_0c8f: ldnull         
+  IL_0c90: call           UnityEngine.Object::op_Inequality
+  IL_0c95: brfalse.s      3227
+  IL_0c97: ldloc.1        
+  IL_0c98: ldc.i4.1       
+  IL_0c99: add            
+  IL_0c9a: stloc.1        
+  IL_0c9b: ldloc.s        local(0x0005)
+  IL_0c9d: callvirt       UnityEngine.Object::get_name
+  IL_0ca2: ldstr          "DaggerfallBlock"
+  IL_0ca7: callvirt       System.String::Contains
+  IL_0cac: brfalse.s      3258
+  IL_0cae: ldloc.2        
+  IL_0caf: ldc.i4.1       
+  IL_0cb0: add            
+  IL_0cb1: stloc.2        
+  IL_0cb2: ldarg.0        
+  IL_0cb3: ldloc.s        local(0x0005)
+  IL_0cb5: call           SeasonHelper::ProcessDaggerfallBlockBillboards
+  IL_0cba: ldloc.s        local(0x0004)
+  IL_0cbc: ldc.i4.1       
+  IL_0cbd: add            
+  IL_0cbe: stloc.s        local(0x0004)
+  IL_0cc0: ldloc.s        local(0x0004)
+  IL_0cc2: ldloc.3        
+  IL_0cc3: ldlen          
+  IL_0cc4: conv.i4        
+  IL_0cc5: blt.s          3192
+  IL_0cc7: ret            
+
+---- SeasonHelper::ProcessDaggerfallBlockBillboards rva=2ac8
+  maxstack=5 locals_sig=token(0x1100000C) size=272
+  IL_0cd4: ldarg.1        
+  IL_0cd5: ldc.i4.1       
+  IL_0cd6: callvirt       methodspec:UnityEngine.Component::GetComponentsInChildren
+  IL_0cdb: call           SeasonHelper::GetCurrentSeason
+  IL_0ce0: ldc.i4.3       
+  IL_0ce1: ceq            
+  IL_0ce3: stloc.0        
+  IL_0ce4: stloc.1        
+  IL_0ce5: ldc.i4.0       
+  IL_0ce6: stloc.2        
+  IL_0ce7: br             3546
+  IL_0cec: ldloc.1        
+  IL_0ced: ldloc.2        
+  IL_0cee: ldelem.ref     
+  IL_0cef: stloc.3        
+  IL_0cf0: ldloc.3        
+  IL_0cf1: ldnull         
+  IL_0cf2: call           UnityEngine.Object::op_Equality
+  IL_0cf7: brtrue         3542
+  IL_0cfc: ldloc.3        
+  IL_0cfd: callvirt       UnityEngine.Component::get_gameObject
+  IL_0d02: callvirt       UnityEngine.Object::get_name
+  IL_0d07: stloc.s        local(0x0004)
+  IL_0d09: ldloc.s        local(0x0004)
+  IL_0d0b: ldstr          "TEXTURE.301"
+  IL_0d10: callvirt       System.String::Contains
+  IL_0d15: brfalse        3542
+  IL_0d1a: ldsfld         SeasonHelper::BillboardNameRegex
+  IL_0d1f: ldloc.s        local(0x0004)
+  IL_0d21: callvirt       System.Text.RegularExpressions.Regex::Match
+  IL_0d26: stloc.s        local(0x0005)
+  IL_0d28: ldloc.s        local(0x0005)
+  IL_0d2a: callvirt       System.Text.RegularExpressions.Group::get_Success
+  IL_0d2f: brfalse        3542
+  IL_0d34: ldloc.s        local(0x0005)
+  IL_0d36: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_0d3b: ldc.i4.1       
+  IL_0d3c: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_0d41: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_0d46: call           System.Int32::Parse
+  IL_0d4b: stloc.s        local(0x0006)
+  IL_0d4d: ldloc.s        local(0x0005)
+  IL_0d4f: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_0d54: ldc.i4.2       
+  IL_0d55: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_0d5a: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_0d5f: call           System.Int32::Parse
+  IL_0d64: stloc.s        local(0x0007)
+  IL_0d66: ldloc.3        
+  IL_0d67: callvirt       UnityEngine.Transform::get_childCount
+  IL_0d6c: ldc.i4.0       
+  IL_0d6d: ble.s          3525
+  IL_0d6f: ldloc.3        
+  IL_0d70: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_0d75: stloc.s        local(0x0008)
+  IL_0d77: ldloc.s        local(0x0008)
+  IL_0d79: ldnull         
+  IL_0d7a: call           UnityEngine.Object::op_Inequality
+  IL_0d7f: brfalse.s      3474
+  IL_0d81: ldloc.s        local(0x0008)
+  IL_0d83: callvirt       UnityEngine.Renderer::get_enabled
+  IL_0d88: brfalse.s      3474
+  IL_0d8a: ldloc.s        local(0x0008)
+  IL_0d8c: ldc.i4.0       
+  IL_0d8d: callvirt       UnityEngine.Renderer::set_enabled
+  IL_0d92: ldc.i4.0       
+  IL_0d93: stloc.s        local(0x0009)
+  IL_0d95: br.s           3513
+  IL_0d97: ldloc.3        
+  IL_0d98: ldloc.s        local(0x0009)
+  IL_0d9a: callvirt       UnityEngine.Transform::GetChild
+  IL_0d9f: callvirt       UnityEngine.Component::get_gameObject
+  IL_0da4: stloc.s        local(0x000A)
+  IL_0da6: ldarg.0        
+  IL_0da7: ldloc.s        local(0x000A)
+  IL_0da9: ldloc.0        
+  IL_0daa: ldloc.s        local(0x0006)
+  IL_0dac: ldloc.s        local(0x0007)
+  IL_0dae: call           SeasonHelper::ApplyBillboardToTargetObject
+  IL_0db3: ldloc.s        local(0x0009)
+  IL_0db5: ldc.i4.1       
+  IL_0db6: add            
+  IL_0db7: stloc.s        local(0x0009)
+  IL_0db9: ldloc.s        local(0x0009)
+  IL_0dbb: ldloc.3        
+  IL_0dbc: callvirt       UnityEngine.Transform::get_childCount
+  IL_0dc1: blt.s          3479
+  IL_0dc3: br.s           3542
+  IL_0dc5: ldarg.0        
+  IL_0dc6: ldloc.3        
+  IL_0dc7: callvirt       UnityEngine.Component::get_gameObject
+  IL_0dcc: ldloc.0        
+  IL_0dcd: ldloc.s        local(0x0006)
+  IL_0dcf: ldloc.s        local(0x0007)
+  IL_0dd1: call           SeasonHelper::ApplyBillboardToTargetObject
+  IL_0dd6: ldloc.2        
+  IL_0dd7: ldc.i4.1       
+  IL_0dd8: add            
+  IL_0dd9: stloc.2        
+  IL_0dda: ldloc.2        
+  IL_0ddb: ldloc.1        
+  IL_0ddc: ldlen          
+  IL_0ddd: conv.i4        
+  IL_0dde: blt            3308
+  IL_0de3: ret            
+
+---- SeasonHelper::ApplyBillboardToTargetObject rva=2be4
+  maxstack=13 locals_sig=token(0x1100000D) size=209
+  IL_0df0: ldarg.1        
+  IL_0df1: ldnull         
+  IL_0df2: call           UnityEngine.Object::op_Equality
+  IL_0df7: brfalse.s      3578
+  IL_0df9: ret            
+  IL_0dfa: ldarg.1        
+  IL_0dfb: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0e00: stloc.0        
+  IL_0e01: ldloc.0        
+  IL_0e02: ldnull         
+  IL_0e03: call           UnityEngine.Object::op_Equality
+  IL_0e08: brfalse.s      3601
+  IL_0e0a: ldarg.1        
+  IL_0e0b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0e10: stloc.0        
+  IL_0e11: ldarg.1        
+  IL_0e12: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0e17: ldnull         
+  IL_0e18: call           UnityEngine.Object::op_Equality
+  IL_0e1d: brfalse.s      3622
+  IL_0e1f: ldarg.1        
+  IL_0e20: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0e25: pop            
+  IL_0e26: ldarg.1        
+  IL_0e27: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0e2c: stloc.1        
+  IL_0e2d: ldloc.1        
+  IL_0e2e: ldnull         
+  IL_0e2f: call           UnityEngine.Object::op_Equality
+  IL_0e34: brfalse.s      3645
+  IL_0e36: ldarg.1        
+  IL_0e37: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0e3c: stloc.1        
+  IL_0e3d: ldarg.2        
+  IL_0e3e: brfalse.s      3750
+  IL_0e40: ldloc.1        
+  IL_0e41: ldc.i4         511
+  IL_0e46: ldc.i4.s       22
+  IL_0e48: ldc.i4.0       
+  IL_0e49: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_0e4e: pop            
+  IL_0e4f: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0e54: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_0e59: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0e5e: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_0e63: brtrue.s       3692
+  IL_0e65: ldc.i4         2048
+  IL_0e6a: br.s           3697
+  IL_0e6c: ldc.i4         4096
+  IL_0e71: stloc.2        
+  IL_0e72: dup            
+  IL_0e73: ldc.i4         511
+  IL_0e78: ldc.i4.0       
+  IL_0e79: ldc.i4.4       
+  IL_0e7a: ldloc.2        
+  IL_0e7b: ldloca.s       local(0x0004)
+  IL_0e7d: ldloca.s       local(0x0005)
+  IL_0e7f: ldc.i4.4       
+  IL_0e80: ldc.i4.1       
+  IL_0e81: ldc.i4.0       
+  IL_0e82: ldc.i4.0       
+  IL_0e83: ldc.i4.1       
+  IL_0e84: callvirt       DaggerfallWorkshop.MaterialReader::GetMaterialAtlas
+  IL_0e89: pop            
+  IL_0e8a: ldc.i4         511
+  IL_0e8f: ldloca.s       local(0x0003)
+  IL_0e91: callvirt       DaggerfallWorkshop.MaterialReader::GetCachedMaterialAtlas
+  IL_0e96: brfalse.s      3761
+  IL_0e98: ldloc.0        
+  IL_0e99: ldloc.3        
+  IL_0e9a: ldfld          DaggerfallWorkshop.CachedMaterial::material
+  IL_0e9f: callvirt       UnityEngine.Renderer::set_material
+  IL_0ea4: br.s           3761
+  IL_0ea6: ldloc.1        
+  IL_0ea7: ldarg.3        
+  IL_0ea8: ldarg.s        argument(0x0004)
+  IL_0eaa: ldc.i4.0       
+  IL_0eab: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_0eb0: pop            
+  IL_0eb1: ldloc.0        
+  IL_0eb2: ldc.i4.1       
+  IL_0eb3: callvirt       UnityEngine.Renderer::set_enabled
+  IL_0eb8: ldarg.0        
+  IL_0eb9: ldarg.1        
+  IL_0eba: ldloc.1        
+  IL_0ebb: call           SeasonHelper::FinalizeProcessedBillboard
+  IL_0ec0: ret            
+
+---- SeasonHelper::FinalizeProcessedBillboard rva=2cc4
+  maxstack=4 locals_sig=token(0x1100000E) size=260
+  IL_0ed0: ldarg.1        
+  IL_0ed1: ldnull         
+  IL_0ed2: call           UnityEngine.Object::op_Equality
+  IL_0ed7: brtrue.s       3810
+  IL_0ed9: ldarg.2        
+  IL_0eda: ldnull         
+  IL_0edb: call           UnityEngine.Object::op_Equality
+  IL_0ee0: brfalse.s      3811
+  IL_0ee2: ret            
+  IL_0ee3: ldarg.1        
+  IL_0ee4: callvirt       methodspec:UnityEngine.GameObject::GetComponents
+  IL_0ee9: stloc.0        
+  IL_0eea: ldc.i4.0       
+  IL_0eeb: stloc.1        
+  IL_0eec: br.s           3856
+  IL_0eee: ldloc.0        
+  IL_0eef: ldloc.1        
+  IL_0ef0: ldelem.ref     
+  IL_0ef1: ldnull         
+  IL_0ef2: call           UnityEngine.Object::op_Inequality
+  IL_0ef7: brfalse.s      3852
+  IL_0ef9: ldloc.0        
+  IL_0efa: ldloc.1        
+  IL_0efb: ldelem.ref     
+  IL_0efc: callvirt       UnityEngine.Collider::get_enabled
+  IL_0f01: brtrue.s       3852
+  IL_0f03: ldloc.0        
+  IL_0f04: ldloc.1        
+  IL_0f05: ldelem.ref     
+  IL_0f06: ldc.i4.1       
+  IL_0f07: callvirt       UnityEngine.Collider::set_enabled
+  IL_0f0c: ldloc.1        
+  IL_0f0d: ldc.i4.1       
+  IL_0f0e: add            
+  IL_0f0f: stloc.1        
+  IL_0f10: ldloc.1        
+  IL_0f11: ldloc.0        
+  IL_0f12: ldlen          
+  IL_0f13: conv.i4        
+  IL_0f14: blt.s          3822
+  IL_0f16: call           SeasonHelper::GetCurrentSeason
+  IL_0f1b: ldc.i4.3       
+  IL_0f1c: bne.un         4051
+  IL_0f21: ldarg.1        
+  IL_0f22: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0f27: stloc.2        
+  IL_0f28: ldloc.2        
+  IL_0f29: ldnull         
+  IL_0f2a: call           UnityEngine.Object::op_Inequality
+  IL_0f2f: brfalse.s      3904
+  IL_0f31: ldloc.2        
+  IL_0f32: callvirt       UnityEngine.Renderer::get_enabled
+  IL_0f37: brtrue.s       3904
+  IL_0f39: ldloc.2        
+  IL_0f3a: ldc.i4.1       
+  IL_0f3b: callvirt       UnityEngine.Renderer::set_enabled
+  IL_0f40: ldarg.2        
+  IL_0f41: ldc.i4         511
+  IL_0f46: ldc.i4.s       22
+  IL_0f48: ldc.i4.0       
+  IL_0f49: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_0f4e: pop            
+  IL_0f4f: ldarg.2        
+  IL_0f50: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_0f55: ldfld          DaggerfallWorkshop.BillboardSummary::Size
+  IL_0f5a: stloc.3        
+  IL_0f5b: ldloc.3        
+  IL_0f5c: call           UnityEngine.Vector2::get_zero
+  IL_0f61: call           UnityEngine.Vector2::op_Equality
+  IL_0f66: brfalse.s      4000
+  IL_0f68: ldloc.2        
+  IL_0f69: ldnull         
+  IL_0f6a: call           UnityEngine.Object::op_Inequality
+  IL_0f6f: brfalse.s      4000
+  IL_0f71: ldloca.s       local(0x0003)
+  IL_0f73: ldloc.2        
+  IL_0f74: callvirt       UnityEngine.Renderer::get_bounds
+  IL_0f79: stloc.s        local(0x0005)
+  IL_0f7b: ldloca.s       local(0x0005)
+  IL_0f7d: call           UnityEngine.Bounds::get_size
+  IL_0f82: ldfld          UnityEngine.Vector3::x
+  IL_0f87: ldloc.2        
+  IL_0f88: callvirt       UnityEngine.Renderer::get_bounds
+  IL_0f8d: stloc.s        local(0x0005)
+  IL_0f8f: ldloca.s       local(0x0005)
+  IL_0f91: call           UnityEngine.Bounds::get_size
+  IL_0f96: ldfld          UnityEngine.Vector3::y
+  IL_0f9b: call           UnityEngine.Vector2::.ctor
+  IL_0fa0: ldarg.1        
+  IL_0fa1: callvirt       UnityEngine.GameObject::get_transform
+  IL_0fa6: callvirt       UnityEngine.Transform::get_position
+  IL_0fab: stloc.s        local(0x0004)
+  IL_0fad: ldloca.s       local(0x0004)
+  IL_0faf: ldflda         UnityEngine.Vector3::y
+  IL_0fb4: dup            
+  IL_0fb5: ldind.r4       
+  IL_0fb6: ldc.r4         0.8500000238418579
+  IL_0fbb: sub            
+  IL_0fbc: stind.r4       
+  IL_0fbd: ldarg.1        
+  IL_0fbe: callvirt       UnityEngine.GameObject::get_transform
+  IL_0fc3: ldloc.s        local(0x0004)
+  IL_0fc5: callvirt       UnityEngine.Transform::set_position
+  IL_0fca: ldarg.0        
+  IL_0fcb: ldarg.1        
+  IL_0fcc: ldloc.3        
+  IL_0fcd: ldarg.2        
+  IL_0fce: call           SeasonHelper::AlignBillboardToTerrain
+  IL_0fd3: ret            
+
+---- SeasonHelper::LoadTexturesFromFiles rva=2dd4
+  maxstack=4 locals_sig=token(0x1100000F) size=71
+  IL_0fe0: newobj         ::.ctor
+  IL_0fe5: stloc.0        
+  IL_0fe6: ldarg.1        
+  IL_0fe7: stloc.1        
+  IL_0fe8: ldc.i4.0       
+  IL_0fe9: stloc.2        
+  IL_0fea: br.s           4127
+  IL_0fec: ldloc.1        
+  IL_0fed: ldloc.2        
+  IL_0fee: ldelem.ref     
+  IL_0fef: stloc.3        
+  IL_0ff0: ldloc.3        
+  IL_0ff1: call           System.IO.File::ReadAllBytes
+  IL_0ff6: stloc.s        local(0x0004)
+  IL_0ff8: ldc.i4.2       
+  IL_0ff9: ldc.i4.2       
+  IL_0ffa: ldc.i4.4       
+  IL_0ffb: ldc.i4.0       
+  IL_0ffc: newobj         UnityEngine.Texture2D::.ctor
+  IL_1001: stloc.s        local(0x0005)
+  IL_1003: ldloc.s        local(0x0005)
+  IL_1005: ldloc.s        local(0x0004)
+  IL_1007: call           UnityEngine.ImageConversion::LoadImage
+  IL_100c: brfalse.s      4118
+  IL_100e: ldloc.0        
+  IL_100f: ldloc.s        local(0x0005)
+  IL_1011: callvirt       ::Add
+  IL_1016: leave.s        4123
+  IL_1018: pop            
+  IL_1019: leave.s        4123
+  IL_101b: ldloc.2        
+  IL_101c: ldc.i4.1       
+  IL_101d: add            
+  IL_101e: stloc.2        
+  IL_101f: ldloc.2        
+  IL_1020: ldloc.1        
+  IL_1021: ldlen          
+  IL_1022: conv.i4        
+  IL_1023: blt.s          4076
+  IL_1025: ldloc.0        
+  IL_1026: ret            
+
+---- SeasonHelper::ParseRecordFromFilename rva=2e38
+  maxstack=3 locals_sig=token(0x11000010) size=44
+  IL_1044: ldarg.1        
+  IL_1045: call           System.IO.Path::GetFileNameWithoutExtension
+  IL_104a: stloc.0        
+  IL_104b: ldloc.0        
+  IL_104c: ldarg.2        
+  IL_104d: ldc.i4.5       
+  IL_104e: callvirt       System.String::StartsWith
+  IL_1053: brtrue.s       4183
+  IL_1055: ldc.i4.m1      
+  IL_1056: ret            
+  IL_1057: ldloc.0        
+  IL_1058: ldarg.2        
+  IL_1059: callvirt       System.String::get_Length
+  IL_105e: callvirt       System.String::Substring
+  IL_1063: ldloca.s       local(0x0001)
+  IL_1065: call           System.Int32::TryParse
+  IL_106a: brtrue.s       4206
+  IL_106c: ldc.i4.m1      
+  IL_106d: ret            
+  IL_106e: ldloc.1        
+  IL_106f: ret            
+
+---- SeasonHelper::LoadTexturesFromMod rva=2e70
+  maxstack=3 locals_sig=token(0x11000011) size=222
+  IL_107c: newobj         <>c__DisplayClass50_0::.ctor
+  IL_1081: stloc.0        
+  IL_1082: ldloc.0        
+  IL_1083: ldarg.1        
+  IL_1084: stfld          <>c__DisplayClass50_0::prefix
+  IL_1089: ldsfld         SeasonHelper::mod
+  IL_108e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_ModInfo
+  IL_1093: brfalse.s      4262
+  IL_1095: ldsfld         SeasonHelper::mod
+  IL_109a: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_ModInfo
+  IL_109f: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.ModInfo::Files
+  IL_10a4: brtrue.s       4275
+  IL_10a6: ldarg.2        
+  IL_10a7: call           methodspec:System.Array::Empty
+  IL_10ac: stind.ref      
+  IL_10ad: newobj         ::.ctor
+  IL_10b2: ret            
+  IL_10b3: ldsfld         SeasonHelper::mod
+  IL_10b8: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_ModInfo
+  IL_10bd: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.ModInfo::Files
+  IL_10c2: ldsfld         <>c::<>9__50_0
+  IL_10c7: dup            
+  IL_10c8: brtrue.s       4321
+  IL_10ca: pop            
+  IL_10cb: ldsfld         <>c::<>9
+  IL_10d0: ldftn          <>c::<LoadTexturesFromMod>b__50_0
+  IL_10d6: newobj         ::.ctor
+  IL_10db: dup            
+  IL_10dc: stsfld         <>c::<>9__50_0
+  IL_10e1: call           methodspec:System.Linq.Enumerable::Select
+  IL_10e6: ldloc.0        
+  IL_10e7: ldftn          <>c__DisplayClass50_0::<LoadTexturesFromMod>b__1
+  IL_10ed: newobj         ::.ctor
+  IL_10f2: call           methodspec:System.Linq.Enumerable::Where
+  IL_10f7: call           methodspec:System.Linq.Enumerable::ToArray
+  IL_10fc: dup            
+  IL_10fd: ldlen          
+  IL_10fe: conv.i4        
+  IL_10ff: newobj         ::.ctor
+  IL_1104: stloc.1        
+  IL_1105: dup            
+  IL_1106: ldlen          
+  IL_1107: conv.i4        
+  IL_1108: newobj         ::.ctor
+  IL_110d: stloc.2        
+  IL_110e: stloc.3        
+  IL_110f: ldc.i4.0       
+  IL_1110: stloc.s        local(0x0004)
+  IL_1112: br.s           4425
+  IL_1114: ldloc.3        
+  IL_1115: ldloc.s        local(0x0004)
+  IL_1117: ldelem.ref     
+  IL_1118: stloc.s        local(0x0005)
+  IL_111a: ldsfld         SeasonHelper::mod
+  IL_111f: ldloc.s        local(0x0005)
+  IL_1121: ldc.i4.0       
+  IL_1122: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_1127: stloc.s        local(0x0006)
+  IL_1129: ldloc.s        local(0x0006)
+  IL_112b: ldnull         
+  IL_112c: call           UnityEngine.Object::op_Inequality
+  IL_1131: brfalse.s      4419
+  IL_1133: ldloc.1        
+  IL_1134: ldloc.s        local(0x0006)
+  IL_1136: callvirt       ::Add
+  IL_113b: ldloc.2        
+  IL_113c: ldloc.s        local(0x0005)
+  IL_113e: callvirt       ::Add
+  IL_1143: ldloc.s        local(0x0004)
+  IL_1145: ldc.i4.1       
+  IL_1146: add            
+  IL_1147: stloc.s        local(0x0004)
+  IL_1149: ldloc.s        local(0x0004)
+  IL_114b: ldloc.3        
+  IL_114c: ldlen          
+  IL_114d: conv.i4        
+  IL_114e: blt.s          4372
+  IL_1150: ldarg.2        
+  IL_1151: ldloc.2        
+  IL_1152: callvirt       ::ToArray
+  IL_1157: stind.ref      
+  IL_1158: ldloc.1        
+  IL_1159: ret            
+
+---- SeasonHelper::Hash01 rva=2f5a
+  maxstack=8 locals_sig=None size=58
+  IL_115b: ldarg.0        
+  IL_115c: ldarg.0        
+  IL_115d: ldc.i4.s       16
+  IL_115f: shr.un         
+  IL_1160: xor            
+  IL_1161: starg.s        argument(0x0000)
+  IL_1163: ldarg.0        
+  IL_1164: ldc.i4         2146121005
+  IL_1169: mul            
+  IL_116a: starg.s        argument(0x0000)
+  IL_116c: ldarg.0        
+  IL_116d: ldarg.0        
+  IL_116e: ldc.i4.s       15
+  IL_1170: shr.un         
+  IL_1171: xor            
+  IL_1172: starg.s        argument(0x0000)
+  IL_1174: ldarg.0        
+  IL_1175: ldc.i4         -2073254261
+  IL_117a: mul            
+  IL_117b: starg.s        argument(0x0000)
+  IL_117d: ldarg.0        
+  IL_117e: ldarg.0        
+  IL_117f: ldc.i4.s       16
+  IL_1181: shr.un         
+  IL_1182: xor            
+  IL_1183: starg.s        argument(0x0000)
+  IL_1185: ldarg.0        
+  IL_1186: ldc.i4         16777215
+  IL_118b: and            
+  IL_118c: conv.r.un      
+  IL_118d: conv.r4        
+  IL_118e: ldc.r4         16777215.0
+  IL_1193: div            
+  IL_1194: ret            
+
+---- SeasonHelper::GetOrganicTerrainOffset rva=2f98
+  maxstack=3 locals_sig=token(0x11000012) size=115
+  IL_11a4: ldarg.0        
+  IL_11a5: ldfld          Unity.Mathematics.float3::x
+  IL_11aa: ldc.r4         100.0
+  IL_11af: mul            
+  IL_11b0: call           UnityEngine.Mathf::RoundToInt
+  IL_11b5: ldc.i4         73856093
+  IL_11ba: mul            
+  IL_11bb: ldarg.0        
+  IL_11bc: ldfld          Unity.Mathematics.float3::z
+  IL_11c1: ldc.r4         100.0
+  IL_11c6: mul            
+  IL_11c7: call           UnityEngine.Mathf::RoundToInt
+  IL_11cc: ldc.i4         19349663
+  IL_11d1: mul            
+  IL_11d2: xor            
+  IL_11d3: ldarg.1        
+  IL_11d4: ldc.i4         83492791
+  IL_11d9: mul            
+  IL_11da: xor            
+  IL_11db: dup            
+  IL_11dc: call           SeasonHelper::Hash01
+  IL_11e1: ldc.r4         3.1415927410125732
+  IL_11e6: mul            
+  IL_11e7: ldc.r4         2.0
+  IL_11ec: mul            
+  IL_11ed: stloc.0        
+  IL_11ee: ldc.i4         -1640531527
+  IL_11f3: xor            
+  IL_11f4: call           SeasonHelper::Hash01
+  IL_11f9: call           UnityEngine.Mathf::Sqrt
+  IL_11fe: ldarg.2        
+  IL_11ff: mul            
+  IL_1200: stloc.1        
+  IL_1201: ldloc.0        
+  IL_1202: call           UnityEngine.Mathf::Cos
+  IL_1207: ldloc.1        
+  IL_1208: mul            
+  IL_1209: ldloc.0        
+  IL_120a: call           UnityEngine.Mathf::Sin
+  IL_120f: ldloc.1        
+  IL_1210: mul            
+  IL_1211: newobj         Unity.Mathematics.float2::.ctor
+  IL_1216: ret            
+
+---- SeasonHelper::AlignBillboardToTerrain rva=3018
+  maxstack=4 locals_sig=token(0x11000013) size=307
+  IL_1224: ldarg.1        
+  IL_1225: callvirt       UnityEngine.GameObject::get_transform
+  IL_122a: callvirt       UnityEngine.Transform::get_position
+  IL_122f: call           UnityEngine.Vector3::get_up
+  IL_1234: ldc.r4         100.0
+  IL_1239: call           UnityEngine.Vector3::op_Multiply
+  IL_123e: call           UnityEngine.Vector3::op_Addition
+  IL_1243: call           UnityEngine.Vector3::get_down
+  IL_1248: ldloca.s       local(0x0000)
+  IL_124a: ldc.r4         200.0
+  IL_124f: call           UnityEngine.Physics::Raycast
+  IL_1254: brfalse        4950
+  IL_1259: ldc.r4         0.0
+  IL_125e: stloc.1        
+  IL_125f: ldarg.3        
+  IL_1260: ldnull         
+  IL_1261: call           UnityEngine.Object::op_Inequality
+  IL_1266: brfalse.s      4836
+  IL_1268: ldarg.0        
+  IL_1269: ldarg.3        
+  IL_126a: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_126f: ldfld          DaggerfallWorkshop.BillboardSummary::Archive
+  IL_1274: ldarg.3        
+  IL_1275: callvirt       DaggerfallWorkshop.Billboard::get_Summary
+  IL_127a: ldfld          DaggerfallWorkshop.BillboardSummary::Record
+  IL_127f: ldarg.2        
+  IL_1280: call           SeasonHelper::GetSpriteBottomOffsetFromAtlas
+  IL_1285: stloc.1        
+  IL_1286: ldloc.1        
+  IL_1287: ldc.r4         0.0
+  IL_128c: bgt.un.s       4836
+  IL_128e: ldarg.1        
+  IL_128f: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1294: stloc.s        local(0x0004)
+  IL_1296: ldloc.s        local(0x0004)
+  IL_1298: ldnull         
+  IL_1299: call           UnityEngine.Object::op_Inequality
+  IL_129e: brfalse.s      4836
+  IL_12a0: ldloc.s        local(0x0004)
+  IL_12a2: callvirt       UnityEngine.Renderer::get_sharedMaterial
+  IL_12a7: ldnull         
+  IL_12a8: call           UnityEngine.Object::op_Inequality
+  IL_12ad: brfalse.s      4836
+  IL_12af: ldloc.s        local(0x0004)
+  IL_12b1: callvirt       UnityEngine.Renderer::get_sharedMaterial
+  IL_12b6: callvirt       UnityEngine.Material::get_mainTextureScale
+  IL_12bb: ldfld          UnityEngine.Vector2::y
+  IL_12c0: stloc.s        local(0x0005)
+  IL_12c2: ldloc.s        local(0x0005)
+  IL_12c4: ldc.r4         0.0
+  IL_12c9: ble.un.s       4836
+  IL_12cb: ldloc.s        local(0x0005)
+  IL_12cd: ldc.r4         1.0
+  IL_12d2: bge.un.s       4836
+  IL_12d4: ldc.r4         1.0
+  IL_12d9: ldloc.s        local(0x0005)
+  IL_12db: sub            
+  IL_12dc: ldarg.2        
+  IL_12dd: ldfld          UnityEngine.Vector2::y
+  IL_12e2: mul            
+  IL_12e3: stloc.1        
+  IL_12e4: ldloca.s       local(0x0000)
+  IL_12e6: call           UnityEngine.RaycastHit::get_point
+  IL_12eb: stloc.2        
+  IL_12ec: ldloca.s       local(0x0002)
+  IL_12ee: ldflda         UnityEngine.Vector3::y
+  IL_12f3: dup            
+  IL_12f4: ldind.r4       
+  IL_12f5: ldarg.2        
+  IL_12f6: ldfld          UnityEngine.Vector2::y
+  IL_12fb: ldc.r4         2.0
+  IL_1300: div            
+  IL_1301: ldloc.1        
+  IL_1302: sub            
+  IL_1303: add            
+  IL_1304: stind.r4       
+  IL_1305: ldarg.1        
+  IL_1306: callvirt       UnityEngine.GameObject::get_transform
+  IL_130b: ldloc.2        
+  IL_130c: callvirt       UnityEngine.Transform::set_position
+  IL_1311: ldarg.1        
+  IL_1312: callvirt       UnityEngine.GameObject::get_transform
+  IL_1317: callvirt       UnityEngine.Transform::get_forward
+  IL_131c: stloc.3        
+  IL_131d: ldloca.s       local(0x0003)
+  IL_131f: ldc.r4         0.0
+  IL_1324: stfld          UnityEngine.Vector3::y
+  IL_1329: ldloca.s       local(0x0003)
+  IL_132b: call           UnityEngine.Vector3::Normalize
+  IL_1330: ldloca.s       local(0x0003)
+  IL_1332: call           UnityEngine.Vector3::get_sqrMagnitude
+  IL_1337: ldc.r4         0.0010000000474974513
+  IL_133c: ble.un.s       4950
+  IL_133e: ldarg.1        
+  IL_133f: callvirt       UnityEngine.GameObject::get_transform
+  IL_1344: ldloc.3        
+  IL_1345: ldloca.s       local(0x0000)
+  IL_1347: call           UnityEngine.RaycastHit::get_normal
+  IL_134c: call           UnityEngine.Quaternion::LookRotation
+  IL_1351: callvirt       UnityEngine.Transform::set_rotation
+  IL_1356: ret            
+
+---- SeasonHelper::GetSpriteBottomOffsetFromAtlas rva=3158
+  maxstack=3 locals_sig=token(0x11000014) size=339
+  IL_1364: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1369: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_136e: ldarg.1        
+  IL_136f: ldloca.s       local(0x0000)
+  IL_1371: callvirt       DaggerfallWorkshop.MaterialReader::GetCachedMaterialAtlas
+  IL_1376: brtrue.s       4990
+  IL_1378: ldc.r4         0.0
+  IL_137d: ret            
+  IL_137e: ldloc.0        
+  IL_137f: ldfld          DaggerfallWorkshop.CachedMaterial::albedoMap
+  IL_1384: ldnull         
+  IL_1385: call           UnityEngine.Object::op_Equality
+  IL_138a: brtrue.s       5019
+  IL_138c: ldarg.2        
+  IL_138d: ldc.i4.0       
+  IL_138e: blt.s          5019
+  IL_1390: ldarg.2        
+  IL_1391: ldloc.0        
+  IL_1392: ldfld          DaggerfallWorkshop.CachedMaterial::atlasRects
+  IL_1397: ldlen          
+  IL_1398: conv.i4        
+  IL_1399: blt.s          5025
+  IL_139b: ldc.r4         0.0
+  IL_13a0: ret            
+  IL_13a1: ldloc.0        
+  IL_13a2: ldfld          DaggerfallWorkshop.CachedMaterial::atlasRects
+  IL_13a7: ldarg.2        
+  IL_13a8: ldelem         typeref:UnityEngine.Rect
+  IL_13ad: stloc.1        
+  IL_13ae: ldloc.0        
+  IL_13af: ldfld          DaggerfallWorkshop.CachedMaterial::albedoMap
+  IL_13b4: stloc.2        
+  IL_13b5: ldloca.s       local(0x0001)
+  IL_13b7: call           UnityEngine.Rect::get_width
+  IL_13bc: ldc.r4         0.0
+  IL_13c1: ble.s          5073
+  IL_13c3: ldloca.s       local(0x0001)
+  IL_13c5: call           UnityEngine.Rect::get_height
+  IL_13ca: ldc.r4         0.0
+  IL_13cf: bgt.un.s       5079
+  IL_13d1: ldc.r4         0.0
+  IL_13d6: ret            
+  IL_13d7: ldloc.2        
+  IL_13d8: callvirt       UnityEngine.Texture::get_width
+  IL_13dd: stloc.3        
+  IL_13de: ldloc.2        
+  IL_13df: callvirt       UnityEngine.Texture::get_height
+  IL_13e4: stloc.s        local(0x0004)
+  IL_13e6: ldloca.s       local(0x0001)
+  IL_13e8: call           UnityEngine.Rect::get_x
+  IL_13ed: ldloc.3        
+  IL_13ee: conv.r4        
+  IL_13ef: mul            
+  IL_13f0: call           UnityEngine.Mathf::RoundToInt
+  IL_13f5: stloc.s        local(0x0005)
+  IL_13f7: ldloca.s       local(0x0001)
+  IL_13f9: call           UnityEngine.Rect::get_y
+  IL_13fe: ldloc.s        local(0x0004)
+  IL_1400: conv.r4        
+  IL_1401: mul            
+  IL_1402: call           UnityEngine.Mathf::RoundToInt
+  IL_1407: stloc.s        local(0x0006)
+  IL_1409: ldloca.s       local(0x0001)
+  IL_140b: call           UnityEngine.Rect::get_width
+  IL_1410: ldloc.3        
+  IL_1411: conv.r4        
+  IL_1412: mul            
+  IL_1413: call           UnityEngine.Mathf::RoundToInt
+  IL_1418: stloc.s        local(0x0007)
+  IL_141a: ldloca.s       local(0x0001)
+  IL_141c: call           UnityEngine.Rect::get_height
+  IL_1421: ldloc.s        local(0x0004)
+  IL_1423: conv.r4        
+  IL_1424: mul            
+  IL_1425: call           UnityEngine.Mathf::RoundToInt
+  IL_142a: stloc.s        local(0x0008)
+  IL_142c: ldloc.2        
+  IL_142d: callvirt       UnityEngine.Texture2D::GetPixels32
+  IL_1432: stloc.s        local(0x0009)
+  IL_1434: ldc.i4.m1      
+  IL_1435: stloc.s        local(0x000A)
+  IL_1437: ldc.i4.0       
+  IL_1438: stloc.s        local(0x000B)
+  IL_143a: br.s           5271
+  IL_143c: ldc.i4.0       
+  IL_143d: stloc.s        local(0x000C)
+  IL_143f: br.s           5254
+  IL_1441: ldloc.s        local(0x0005)
+  IL_1443: ldloc.s        local(0x000C)
+  IL_1445: add            
+  IL_1446: stloc.s        local(0x000D)
+  IL_1448: ldloc.s        local(0x0006)
+  IL_144a: ldloc.s        local(0x000B)
+  IL_144c: add            
+  IL_144d: stloc.s        local(0x000E)
+  IL_144f: ldloc.s        local(0x000D)
+  IL_1451: ldc.i4.0       
+  IL_1452: blt.s          5248
+  IL_1454: ldloc.s        local(0x000D)
+  IL_1456: ldloc.3        
+  IL_1457: bge.s          5248
+  IL_1459: ldloc.s        local(0x000E)
+  IL_145b: ldc.i4.0       
+  IL_145c: blt.s          5248
+  IL_145e: ldloc.s        local(0x000E)
+  IL_1460: ldloc.s        local(0x0004)
+  IL_1462: bge.s          5248
+  IL_1464: ldloc.s        local(0x0009)
+  IL_1466: ldloc.s        local(0x000E)
+  IL_1468: ldloc.3        
+  IL_1469: mul            
+  IL_146a: ldloc.s        local(0x000D)
+  IL_146c: add            
+  IL_146d: ldelema        typeref:UnityEngine.Color32
+  IL_1472: ldfld          UnityEngine.Color32::a
+  IL_1477: ldc.i4.0       
+  IL_1478: ble.s          5248
+  IL_147a: ldloc.s        local(0x000B)
+  IL_147c: stloc.s        local(0x000A)
+  IL_147e: br.s           5260
+  IL_1480: ldloc.s        local(0x000C)
+  IL_1482: ldc.i4.1       
+  IL_1483: add            
+  IL_1484: stloc.s        local(0x000C)
+  IL_1486: ldloc.s        local(0x000C)
+  IL_1488: ldloc.s        local(0x0007)
+  IL_148a: blt.s          5185
+  IL_148c: ldloc.s        local(0x000A)
+  IL_148e: ldc.i4.0       
+  IL_148f: bge.s          5277
+  IL_1491: ldloc.s        local(0x000B)
+  IL_1493: ldc.i4.1       
+  IL_1494: add            
+  IL_1495: stloc.s        local(0x000B)
+  IL_1497: ldloc.s        local(0x000B)
+  IL_1499: ldloc.s        local(0x0008)
+  IL_149b: blt.s          5180
+  IL_149d: ldloc.s        local(0x000A)
+  IL_149f: ldc.i4.0       
+  IL_14a0: bge.s          5288
+  IL_14a2: ldc.r4         0.0
+  IL_14a7: ret            
+  IL_14a8: ldloc.s        local(0x000A)
+  IL_14aa: conv.r4        
+  IL_14ab: ldloc.s        local(0x0008)
+  IL_14ad: conv.r4        
+  IL_14ae: div            
+  IL_14af: ldarg.3        
+  IL_14b0: ldfld          UnityEngine.Vector2::y
+  IL_14b5: mul            
+  IL_14b6: ret            
+
+---- SeasonHelper::OnDestroy rva=32b8
+  maxstack=2 locals_sig=token(0x11000015) size=255
+  IL_14c4: ldarg.0        
+  IL_14c5: ldftn          SeasonHelper::OnDaggerfallTerrainInstantiated
+  IL_14cb: newobj         OnInstantiateTerrainEventHandler::.ctor
+  IL_14d0: call           DaggerfallWorkshop.DaggerfallTerrain::remove_OnInstantiateTerrain
+  IL_14d5: ldarg.0        
+  IL_14d6: ldftn          SeasonHelper::OnNewMonth
+  IL_14dc: newobj         OnNewMonthEventHandler::.ctor
+  IL_14e1: call           DaggerfallWorkshop.WorldTime::remove_OnNewMonth
+  IL_14e6: ldarg.0        
+  IL_14e7: ldftn          SeasonHelper::SaveLoadManager_OnLoad
+  IL_14ed: newobj         OnLoadEventHandler::.ctor
+  IL_14f2: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::remove_OnLoad
+  IL_14f7: ldarg.0        
+  IL_14f8: ldftn          SeasonHelper::OnLocationGameObjectUpdated
+  IL_14fe: newobj         OnUpdateLocationGameObjectEventHandler::.ctor
+  IL_1503: call           DaggerfallWorkshop.StreamingWorld::remove_OnUpdateLocationGameObject
+  IL_1508: ldarg.0        
+  IL_1509: ldftn          SeasonHelper::DaggerfallTravelPopUp_OnPostFastTravel
+  IL_150f: newobj         OnOnPostFastTravelEventHandler::.ctor
+  IL_1514: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTravelPopUp::remove_OnPostFastTravel
+  IL_1519: ldarg.0        
+  IL_151a: ldftn          SeasonHelper::StreamingWorld_OnUpdateTerrainsEnd
+  IL_1520: newobj         OnUpdateTerrainsEndEventHandler::.ctor
+  IL_1525: call           DaggerfallWorkshop.StreamingWorld::remove_OnUpdateTerrainsEnd
+  IL_152a: ldarg.0        
+  IL_152b: call           UnityEngine.MonoBehaviour::StopAllCoroutines
+  IL_1530: ldarg.0        
+  IL_1531: ldfld          SeasonHelper::generatedAtlasMaterials
+  IL_1536: callvirt       ::GetEnumerator
+  IL_153b: stloc.0        
+  IL_153c: br.s           5461
+  IL_153e: ldloca.s       local(0x0000)
+  IL_1540: call           ::get_Current
+  IL_1545: stloc.1        
+  IL_1546: ldloc.1        
+  IL_1547: ldnull         
+  IL_1548: call           UnityEngine.Object::op_Inequality
+  IL_154d: brfalse.s      5461
+  IL_154f: ldloc.1        
+  IL_1550: call           UnityEngine.Object::Destroy
+  IL_1555: ldloca.s       local(0x0000)
+  IL_1557: call           ::MoveNext
+  IL_155c: brtrue.s       5438
+  IL_155e: leave.s        5486
+  IL_1560: ldloca.s       local(0x0000)
+  IL_1562: constrained.   typespec:1b000015
+  IL_1568: callvirt       System.IDisposable::Dispose
+  IL_156d: endfinally     
+  IL_156e: ldarg.0        
+  IL_156f: ldfld          SeasonHelper::generatedAtlasTextures
+  IL_1574: callvirt       ::GetEnumerator
+  IL_1579: stloc.2        
+  IL_157a: br.s           5523
+  IL_157c: ldloca.s       local(0x0002)
+  IL_157e: call           ::get_Current
+  IL_1583: stloc.3        
+  IL_1584: ldloc.3        
+  IL_1585: ldnull         
+  IL_1586: call           UnityEngine.Object::op_Inequality
+  IL_158b: brfalse.s      5523
+  IL_158d: ldloc.3        
+  IL_158e: call           UnityEngine.Object::Destroy
+  IL_1593: ldloca.s       local(0x0002)
+  IL_1595: call           ::MoveNext
+  IL_159a: brtrue.s       5500
+  IL_159c: leave.s        5548
+  IL_159e: ldloca.s       local(0x0002)
+  IL_15a0: constrained.   typespec:1b000016
+  IL_15a6: callvirt       System.IDisposable::Dispose
+  IL_15ab: endfinally     
+  IL_15ac: ldarg.0        
+  IL_15ad: ldfld          SeasonHelper::generatedAtlasMaterials
+  IL_15b2: callvirt       ::Clear
+  IL_15b7: ldarg.0        
+  IL_15b8: ldfld          SeasonHelper::generatedAtlasTextures
+  IL_15bd: callvirt       ::Clear
+  IL_15c2: ret            
+
+---- SeasonHelper::.ctor rva=33e0
+  maxstack=2 locals_sig=None size=84
+  IL_15ec: ldarg.0        
+  IL_15ed: newobj         ::.ctor
+  IL_15f2: stfld          SeasonHelper::batchesBeingRemapped
+  IL_15f7: ldarg.0        
+  IL_15f8: newobj         ::.ctor
+  IL_15fd: stfld          SeasonHelper::generatedAtlasMaterials
+  IL_1602: ldarg.0        
+  IL_1603: newobj         ::.ctor
+  IL_1608: stfld          SeasonHelper::generatedAtlasTextures
+  IL_160d: ldarg.0        
+  IL_160e: newobj         ::.ctor
+  IL_1613: stfld          SeasonHelper::pendingTerrainBatches
+  IL_1618: ldarg.0        
+  IL_1619: newobj         ::.ctor
+  IL_161e: stfld          SeasonHelper::vanillaAtlasByArchive
+  IL_1623: ldarg.0        
+  IL_1624: newobj         ::.ctor
+  IL_1629: stfld          SeasonHelper::seasonalAtlasByKey
+  IL_162e: ldarg.0        
+  IL_162f: ldsfld         SeasonHelper::NoInstalledSeason
+  IL_1634: stfld          SeasonHelper::installedSeason
+  IL_1639: ldarg.0        
+  IL_163a: call           UnityEngine.MonoBehaviour::.ctor
+  IL_163f: ret            
+
+---- SeasonHelper::.cctor rva=3440
+  maxstack=6 locals_sig=None size=777
+  IL_164c: ldc.i4.m1      
+  IL_164d: stsfld         SeasonHelper::NoInstalledSeason
+  IL_1652: ldstr          "TEXTURE\.(\d+),\s*Index=(\d+)"
+  IL_1657: ldc.i4.8       
+  IL_1658: newobj         System.Text.RegularExpressions.Regex::.ctor
+  IL_165d: stsfld         SeasonHelper::BillboardNameRegex
+  IL_1662: ldtoken        typeref:DaggerfallWorkshop.MaterialReader
+  IL_1667: call           System.Type::GetTypeFromHandle
+  IL_166c: ldstr          "materialDict"
+  IL_1671: ldc.i4.s       36
+  IL_1673: callvirt       System.Type::GetField
+  IL_1678: stsfld         SeasonHelper::materialDictField
+  IL_167d: call           System.StringComparer::get_OrdinalIgnoreCase
+  IL_1682: newobj         ::.ctor
+  IL_1687: dup            
+  IL_1688: ldstr          "A"
+  IL_168d: newobj         ::.ctor
+  IL_1692: dup            
+  IL_1693: ldc.i4.2       
+  IL_1694: callvirt       ::Add
+  IL_1699: pop            
+  IL_169a: dup            
+  IL_169b: ldc.i4.5       
+  IL_169c: callvirt       ::Add
+  IL_16a1: pop            
+  IL_16a2: dup            
+  IL_16a3: ldc.i4.6       
+  IL_16a4: callvirt       ::Add
+  IL_16a9: pop            
+  IL_16aa: dup            
+  IL_16ab: ldc.i4.7       
+  IL_16ac: callvirt       ::Add
+  IL_16b1: pop            
+  IL_16b2: dup            
+  IL_16b3: ldc.i4.s       12
+  IL_16b5: callvirt       ::Add
+  IL_16ba: pop            
+  IL_16bb: dup            
+  IL_16bc: ldc.i4.s       13
+  IL_16be: callvirt       ::Add
+  IL_16c3: pop            
+  IL_16c4: dup            
+  IL_16c5: ldc.i4.s       18
+  IL_16c7: callvirt       ::Add
+  IL_16cc: pop            
+  IL_16cd: dup            
+  IL_16ce: ldc.i4.s       32
+  IL_16d0: callvirt       ::Add
+  IL_16d5: pop            
+  IL_16d6: callvirt       ::set_Item
+  IL_16db: dup            
+  IL_16dc: ldstr          "B"
+  IL_16e1: newobj         ::.ctor
+  IL_16e6: dup            
+  IL_16e7: ldc.i4.0       
+  IL_16e8: callvirt       ::Add
+  IL_16ed: pop            
+  IL_16ee: dup            
+  IL_16ef: ldc.i4.2       
+  IL_16f0: callvirt       ::Add
+  IL_16f5: pop            
+  IL_16f6: dup            
+  IL_16f7: ldc.i4.5       
+  IL_16f8: callvirt       ::Add
+  IL_16fd: pop            
+  IL_16fe: dup            
+  IL_16ff: ldc.i4.6       
+  IL_1700: callvirt       ::Add
+  IL_1705: pop            
+  IL_1706: dup            
+  IL_1707: ldc.i4.7       
+  IL_1708: callvirt       ::Add
+  IL_170d: pop            
+  IL_170e: dup            
+  IL_170f: ldc.i4.s       12
+  IL_1711: callvirt       ::Add
+  IL_1716: pop            
+  IL_1717: dup            
+  IL_1718: ldc.i4.s       13
+  IL_171a: callvirt       ::Add
+  IL_171f: pop            
+  IL_1720: dup            
+  IL_1721: ldc.i4.s       18
+  IL_1723: callvirt       ::Add
+  IL_1728: pop            
+  IL_1729: dup            
+  IL_172a: ldc.i4.s       32
+  IL_172c: callvirt       ::Add
+  IL_1731: pop            
+  IL_1732: callvirt       ::set_Item
+  IL_1737: dup            
+  IL_1738: ldstr          "C"
+  IL_173d: newobj         ::.ctor
+  IL_1742: dup            
+  IL_1743: ldc.i4.0       
+  IL_1744: callvirt       ::Add
+  IL_1749: pop            
+  IL_174a: dup            
+  IL_174b: ldc.i4.4       
+  IL_174c: callvirt       ::Add
+  IL_1751: pop            
+  IL_1752: dup            
+  IL_1753: ldc.i4.5       
+  IL_1754: callvirt       ::Add
+  IL_1759: pop            
+  IL_175a: dup            
+  IL_175b: ldc.i4.6       
+  IL_175c: callvirt       ::Add
+  IL_1761: pop            
+  IL_1762: dup            
+  IL_1763: ldc.i4.7       
+  IL_1764: callvirt       ::Add
+  IL_1769: pop            
+  IL_176a: dup            
+  IL_176b: ldc.i4.s       12
+  IL_176d: callvirt       ::Add
+  IL_1772: pop            
+  IL_1773: dup            
+  IL_1774: ldc.i4.s       13
+  IL_1776: callvirt       ::Add
+  IL_177b: pop            
+  IL_177c: dup            
+  IL_177d: ldc.i4.s       18
+  IL_177f: callvirt       ::Add
+  IL_1784: pop            
+  IL_1785: dup            
+  IL_1786: ldc.i4.s       32
+  IL_1788: callvirt       ::Add
+  IL_178d: pop            
+  IL_178e: callvirt       ::set_Item
+  IL_1793: dup            
+  IL_1794: ldstr          "D"
+  IL_1799: newobj         ::.ctor
+  IL_179e: dup            
+  IL_179f: ldc.i4.2       
+  IL_17a0: callvirt       ::Add
+  IL_17a5: pop            
+  IL_17a6: dup            
+  IL_17a7: ldc.i4.4       
+  IL_17a8: callvirt       ::Add
+  IL_17ad: pop            
+  IL_17ae: dup            
+  IL_17af: ldc.i4.5       
+  IL_17b0: callvirt       ::Add
+  IL_17b5: pop            
+  IL_17b6: dup            
+  IL_17b7: ldc.i4.7       
+  IL_17b8: callvirt       ::Add
+  IL_17bd: pop            
+  IL_17be: dup            
+  IL_17bf: ldc.i4.s       18
+  IL_17c1: callvirt       ::Add
+  IL_17c6: pop            
+  IL_17c7: dup            
+  IL_17c8: ldc.i4.s       26
+  IL_17ca: callvirt       ::Add
+  IL_17cf: pop            
+  IL_17d0: callvirt       ::set_Item
+  IL_17d5: dup            
+  IL_17d6: ldstr          "E"
+  IL_17db: newobj         ::.ctor
+  IL_17e0: dup            
+  IL_17e1: ldc.i4.2       
+  IL_17e2: callvirt       ::Add
+  IL_17e7: pop            
+  IL_17e8: dup            
+  IL_17e9: ldc.i4.4       
+  IL_17ea: callvirt       ::Add
+  IL_17ef: pop            
+  IL_17f0: dup            
+  IL_17f1: ldc.i4.5       
+  IL_17f2: callvirt       ::Add
+  IL_17f7: pop            
+  IL_17f8: dup            
+  IL_17f9: ldc.i4.7       
+  IL_17fa: callvirt       ::Add
+  IL_17ff: pop            
+  IL_1800: dup            
+  IL_1801: ldc.i4.s       19
+  IL_1803: callvirt       ::Add
+  IL_1808: pop            
+  IL_1809: dup            
+  IL_180a: ldc.i4.s       29
+  IL_180c: callvirt       ::Add
+  IL_1811: pop            
+  IL_1812: callvirt       ::set_Item
+  IL_1817: dup            
+  IL_1818: ldstr          "F"
+  IL_181d: newobj         ::.ctor
+  IL_1822: dup            
+  IL_1823: ldc.i4.2       
+  IL_1824: callvirt       ::Add
+  IL_1829: pop            
+  IL_182a: dup            
+  IL_182b: ldc.i4.4       
+  IL_182c: callvirt       ::Add
+  IL_1831: pop            
+  IL_1832: dup            
+  IL_1833: ldc.i4.5       
+  IL_1834: callvirt       ::Add
+  IL_1839: pop            
+  IL_183a: dup            
+  IL_183b: ldc.i4.7       
+  IL_183c: callvirt       ::Add
+  IL_1841: pop            
+  IL_1842: dup            
+  IL_1843: ldc.i4.s       10
+  IL_1845: callvirt       ::Add
+  IL_184a: pop            
+  IL_184b: dup            
+  IL_184c: ldc.i4.s       17
+  IL_184e: callvirt       ::Add
+  IL_1853: pop            
+  IL_1854: dup            
+  IL_1855: ldc.i4.s       18
+  IL_1857: callvirt       ::Add
+  IL_185c: pop            
+  IL_185d: dup            
+  IL_185e: ldc.i4.s       28
+  IL_1860: callvirt       ::Add
+  IL_1865: pop            
+  IL_1866: callvirt       ::set_Item
+  IL_186b: dup            
+  IL_186c: ldstr          "G"
+  IL_1871: newobj         ::.ctor
+  IL_1876: dup            
+  IL_1877: ldc.i4.4       
+  IL_1878: callvirt       ::Add
+  IL_187d: pop            
+  IL_187e: dup            
+  IL_187f: ldc.i4.5       
+  IL_1880: callvirt       ::Add
+  IL_1885: pop            
+  IL_1886: dup            
+  IL_1887: ldc.i4.7       
+  IL_1888: callvirt       ::Add
+  IL_188d: pop            
+  IL_188e: dup            
+  IL_188f: ldc.i4.s       11
+  IL_1891: callvirt       ::Add
+  IL_1896: pop            
+  IL_1897: dup            
+  IL_1898: ldc.i4.s       15
+  IL_189a: callvirt       ::Add
+  IL_189f: pop            
+  IL_18a0: dup            
+  IL_18a1: ldc.i4.s       18
+  IL_18a3: callvirt       ::Add
+  IL_18a8: pop            
+  IL_18a9: dup            
+  IL_18aa: ldc.i4.s       19
+  IL_18ac: callvirt       ::Add
+  IL_18b1: pop            
+  IL_18b2: dup            
+  IL_18b3: ldc.i4.s       29
+  IL_18b5: callvirt       ::Add
+  IL_18ba: pop            
+  IL_18bb: dup            
+  IL_18bc: ldc.i4.s       32
+  IL_18be: callvirt       ::Add
+  IL_18c3: pop            
+  IL_18c4: callvirt       ::set_Item
+  IL_18c9: dup            
+  IL_18ca: ldstr          "H"
+  IL_18cf: newobj         ::.ctor
+  IL_18d4: dup            
+  IL_18d5: ldc.i4.2       
+  IL_18d6: callvirt       ::Add
+  IL_18db: pop            
+  IL_18dc: dup            
+  IL_18dd: ldc.i4.4       
+  IL_18de: callvirt       ::Add
+  IL_18e3: pop            
+  IL_18e4: dup            
+  IL_18e5: ldc.i4.5       
+  IL_18e6: callvirt       ::Add
+  IL_18eb: pop            
+  IL_18ec: dup            
+  IL_18ed: ldc.i4.7       
+  IL_18ee: callvirt       ::Add
+  IL_18f3: pop            
+  IL_18f4: dup            
+  IL_18f5: ldc.i4.s       15
+  IL_18f7: callvirt       ::Add
+  IL_18fc: pop            
+  IL_18fd: dup            
+  IL_18fe: ldc.i4.s       18
+  IL_1900: callvirt       ::Add
+  IL_1905: pop            
+  IL_1906: dup            
+  IL_1907: ldc.i4.s       19
+  IL_1909: callvirt       ::Add
+  IL_190e: pop            
+  IL_190f: dup            
+  IL_1910: ldc.i4.s       29
+  IL_1912: callvirt       ::Add
+  IL_1917: pop            
+  IL_1918: callvirt       ::set_Item
+  IL_191d: dup            
+  IL_191e: ldstr          "K"
+  IL_1923: newobj         ::.ctor
+  IL_1928: dup            
+  IL_1929: ldc.i4.5       
+  IL_192a: callvirt       ::Add
+  IL_192f: pop            
+  IL_1930: dup            
+  IL_1931: ldc.i4.6       
+  IL_1932: callvirt       ::Add
+  IL_1937: pop            
+  IL_1938: dup            
+  IL_1939: ldc.i4.s       9
+  IL_193b: callvirt       ::Add
+  IL_1940: pop            
+  IL_1941: dup            
+  IL_1942: ldc.i4.s       28
+  IL_1944: callvirt       ::Add
+  IL_1949: pop            
+  IL_194a: callvirt       ::set_Item
+  IL_194f: stsfld         SeasonHelper::ExcludedRecordsByPrefix
+  IL_1954: ret            
+==== TYPE .SeasonAtlasKey (fields: ['Season', 'Archive'])
+
+---- SeasonAtlasKey::.ctor rva=3755
+  maxstack=8 locals_sig=None size=15
+  IL_1956: ldarg.0        
+  IL_1957: ldarg.1        
+  IL_1958: stfld          SeasonAtlasKey::Season
+  IL_195d: ldarg.0        
+  IL_195e: ldarg.2        
+  IL_195f: stfld          SeasonAtlasKey::Archive
+  IL_1964: ret            
+
+---- SeasonAtlasKey::Equals rva=3765
+  maxstack=8 locals_sig=None size=31
+  IL_1966: ldarg.0        
+  IL_1967: ldfld          SeasonAtlasKey::Season
+  IL_196c: ldarg.1        
+  IL_196d: ldfld          SeasonAtlasKey::Season
+  IL_1972: bne.un.s       6531
+  IL_1974: ldarg.0        
+  IL_1975: ldfld          SeasonAtlasKey::Archive
+  IL_197a: ldarg.1        
+  IL_197b: ldfld          SeasonAtlasKey::Archive
+  IL_1980: ceq            
+  IL_1982: ret            
+  IL_1983: ldc.i4.0       
+  IL_1984: ret            
+
+---- SeasonAtlasKey::Equals rva=3788
+  maxstack=2 locals_sig=token(0x11000016) size=27
+  IL_1994: ldarg.1        
+  IL_1995: dup            
+  IL_1996: stloc.1        
+  IL_1997: isinst         typedef:SeasonAtlasKey
+  IL_199c: brfalse.s      6573
+  IL_199e: ldloc.1        
+  IL_199f: unbox.any      typedef:SeasonAtlasKey
+  IL_19a4: stloc.0        
+  IL_19a5: ldarg.0        
+  IL_19a6: ldloc.0        
+  IL_19a7: call           SeasonAtlasKey::Equals
+  IL_19ac: ret            
+  IL_19ad: ldc.i4.0       
+  IL_19ae: ret            
+
+---- SeasonAtlasKey::GetHashCode rva=37af
+  maxstack=8 locals_sig=None size=20
+  IL_19b0: ldarg.0        
+  IL_19b1: ldfld          SeasonAtlasKey::Season
+  IL_19b6: ldc.i4         397
+  IL_19bb: mul            
+  IL_19bc: ldarg.0        
+  IL_19bd: ldfld          SeasonAtlasKey::Archive
+  IL_19c2: xor            
+  IL_19c3: ret            
+==== TYPE .<RefreshSeasonAfterLoad>d__25 (fields: ['<>1__state', '<>2__current', '<>4__this'])
+
+---- <RefreshSeasonAfterLoad>d__25::.ctor rva=37c4
+  maxstack=8 locals_sig=None size=14
+  IL_19c5: ldarg.0        
+  IL_19c6: call           System.Object::.ctor
+  IL_19cb: ldarg.0        
+  IL_19cc: ldarg.1        
+  IL_19cd: stfld          <RefreshSeasonAfterLoad>d__25::<>1__state
+  IL_19d2: ret            
+
+---- <RefreshSeasonAfterLoad>d__25::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <RefreshSeasonAfterLoad>d__25::MoveNext rva=37d4
+  maxstack=2 locals_sig=token(0x11000017) size=62
+  IL_19e0: ldarg.0        
+  IL_19e1: ldfld          <RefreshSeasonAfterLoad>d__25::<>1__state
+  IL_19e6: stloc.0        
+  IL_19e7: ldarg.0        
+  IL_19e8: ldfld          <RefreshSeasonAfterLoad>d__25::<>4__this
+  IL_19ed: stloc.1        
+  IL_19ee: ldloc.0        
+  IL_19ef: brfalse.s      6647
+  IL_19f1: ldloc.0        
+  IL_19f2: ldc.i4.1       
+  IL_19f3: beq.s          6670
+  IL_19f5: ldc.i4.0       
+  IL_19f6: ret            
+  IL_19f7: ldarg.0        
+  IL_19f8: ldc.i4.m1      
+  IL_19f9: stfld          <RefreshSeasonAfterLoad>d__25::<>1__state
+  IL_19fe: ldarg.0        
+  IL_19ff: ldnull         
+  IL_1a00: stfld          <RefreshSeasonAfterLoad>d__25::<>2__current
+  IL_1a05: ldarg.0        
+  IL_1a06: ldc.i4.1       
+  IL_1a07: stfld          <RefreshSeasonAfterLoad>d__25::<>1__state
+  IL_1a0c: ldc.i4.1       
+  IL_1a0d: ret            
+  IL_1a0e: ldarg.0        
+  IL_1a0f: ldc.i4.m1      
+  IL_1a10: stfld          <RefreshSeasonAfterLoad>d__25::<>1__state
+  IL_1a15: ldloc.1        
+  IL_1a16: ldc.i4.0       
+  IL_1a17: call           SeasonHelper::ApplyCurrentSeason
+  IL_1a1c: ldc.i4.0       
+  IL_1a1d: ret            
+
+---- <RefreshSeasonAfterLoad>d__25::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=381e
+  maxstack=8 locals_sig=None size=7
+  IL_1a1f: ldarg.0        
+  IL_1a20: ldfld          <RefreshSeasonAfterLoad>d__25::<>2__current
+  IL_1a25: ret            
+
+---- <RefreshSeasonAfterLoad>d__25::System.Collections.IEnumerator.Reset rva=3826
+  maxstack=8 locals_sig=None size=6
+  IL_1a27: newobj         System.NotSupportedException::.ctor
+  IL_1a2c: throw          
+
+---- <RefreshSeasonAfterLoad>d__25::System.Collections.IEnumerator.get_Current rva=381e
+  maxstack=8 locals_sig=None size=7
+  IL_1a1f: ldarg.0        
+  IL_1a20: ldfld          <RefreshSeasonAfterLoad>d__25::<>2__current
+  IL_1a25: ret            
+==== TYPE .<GetManagedArchivesForSeason>d__28 (fields: ['<>1__state', '<>2__current', '<>l__initialThreadId', 'season', '<>3__season'])
+
+---- <GetManagedArchivesForSeason>d__28::.ctor rva=382d
+  maxstack=8 locals_sig=None size=25
+  IL_1a2e: ldarg.0        
+  IL_1a2f: call           System.Object::.ctor
+  IL_1a34: ldarg.0        
+  IL_1a35: ldarg.1        
+  IL_1a36: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1a3b: ldarg.0        
+  IL_1a3c: call           System.Environment::get_CurrentManagedThreadId
+  IL_1a41: stfld          <GetManagedArchivesForSeason>d__28::<>l__initialThreadId
+  IL_1a46: ret            
+
+---- <GetManagedArchivesForSeason>d__28::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <GetManagedArchivesForSeason>d__28::MoveNext rva=3848
+  maxstack=2 locals_sig=token(0x11000018) size=265
+  IL_1a54: ldarg.0        
+  IL_1a55: ldfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1a5a: stloc.0        
+  IL_1a5b: ldloc.0        
+  IL_1a5c: switch         [6787, 6832, 6859, 6886, 6915, 6942, 6969, 6996]
+  IL_1a81: ldc.i4.0       
+  IL_1a82: ret            
+  IL_1a83: ldarg.0        
+  IL_1a84: ldc.i4.m1      
+  IL_1a85: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1a8a: ldarg.0        
+  IL_1a8b: ldfld          <GetManagedArchivesForSeason>d__28::season
+  IL_1a90: stloc.1        
+  IL_1a91: ldloc.1        
+  IL_1a92: ldc.i4.1       
+  IL_1a93: ble.un.s       6895
+  IL_1a95: ldloc.1        
+  IL_1a96: ldc.i4.3       
+  IL_1a97: bne.un         7003
+  IL_1a9c: ldarg.0        
+  IL_1a9d: ldc.i4         505
+  IL_1aa2: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1aa7: ldarg.0        
+  IL_1aa8: ldc.i4.1       
+  IL_1aa9: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1aae: ldc.i4.1       
+  IL_1aaf: ret            
+  IL_1ab0: ldarg.0        
+  IL_1ab1: ldc.i4.m1      
+  IL_1ab2: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1ab7: ldarg.0        
+  IL_1ab8: ldc.i4         507
+  IL_1abd: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1ac2: ldarg.0        
+  IL_1ac3: ldc.i4.2       
+  IL_1ac4: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1ac9: ldc.i4.1       
+  IL_1aca: ret            
+  IL_1acb: ldarg.0        
+  IL_1acc: ldc.i4.m1      
+  IL_1acd: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1ad2: ldarg.0        
+  IL_1ad3: ldc.i4         509
+  IL_1ad8: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1add: ldarg.0        
+  IL_1ade: ldc.i4.3       
+  IL_1adf: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1ae4: ldc.i4.1       
+  IL_1ae5: ret            
+  IL_1ae6: ldarg.0        
+  IL_1ae7: ldc.i4.m1      
+  IL_1ae8: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1aed: br.s           7003
+  IL_1aef: ldarg.0        
+  IL_1af0: ldc.i4         504
+  IL_1af5: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1afa: ldarg.0        
+  IL_1afb: ldc.i4.4       
+  IL_1afc: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b01: ldc.i4.1       
+  IL_1b02: ret            
+  IL_1b03: ldarg.0        
+  IL_1b04: ldc.i4.m1      
+  IL_1b05: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b0a: ldarg.0        
+  IL_1b0b: ldc.i4         506
+  IL_1b10: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1b15: ldarg.0        
+  IL_1b16: ldc.i4.5       
+  IL_1b17: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b1c: ldc.i4.1       
+  IL_1b1d: ret            
+  IL_1b1e: ldarg.0        
+  IL_1b1f: ldc.i4.m1      
+  IL_1b20: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b25: ldarg.0        
+  IL_1b26: ldc.i4         508
+  IL_1b2b: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1b30: ldarg.0        
+  IL_1b31: ldc.i4.6       
+  IL_1b32: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b37: ldc.i4.1       
+  IL_1b38: ret            
+  IL_1b39: ldarg.0        
+  IL_1b3a: ldc.i4.m1      
+  IL_1b3b: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b40: ldarg.0        
+  IL_1b41: ldc.i4         510
+  IL_1b46: stfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1b4b: ldarg.0        
+  IL_1b4c: ldc.i4.7       
+  IL_1b4d: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b52: ldc.i4.1       
+  IL_1b53: ret            
+  IL_1b54: ldarg.0        
+  IL_1b55: ldc.i4.m1      
+  IL_1b56: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b5b: ldc.i4.0       
+  IL_1b5c: ret            
+
+---- <GetManagedArchivesForSeason>d__28::System.Collections.Generic.IEnumerator<System.Int32>.get_Current rva=395d
+  maxstack=8 locals_sig=None size=7
+  IL_1b5e: ldarg.0        
+  IL_1b5f: ldfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1b64: ret            
+
+---- <GetManagedArchivesForSeason>d__28::System.Collections.IEnumerator.Reset rva=3826
+  maxstack=8 locals_sig=None size=6
+  IL_1a27: newobj         System.NotSupportedException::.ctor
+  IL_1a2c: throw          
+
+---- <GetManagedArchivesForSeason>d__28::System.Collections.IEnumerator.get_Current rva=3965
+  maxstack=8 locals_sig=None size=12
+  IL_1b66: ldarg.0        
+  IL_1b67: ldfld          <GetManagedArchivesForSeason>d__28::<>2__current
+  IL_1b6c: box            typeref:System.Int32
+  IL_1b71: ret            
+
+---- <GetManagedArchivesForSeason>d__28::System.Collections.Generic.IEnumerable<System.Int32>.GetEnumerator rva=3974
+  maxstack=2 locals_sig=token(0x11000019) size=55
+  IL_1b80: ldarg.0        
+  IL_1b81: ldfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b86: ldc.i4.s       -2
+  IL_1b88: bne.un.s       7074
+  IL_1b8a: ldarg.0        
+  IL_1b8b: ldfld          <GetManagedArchivesForSeason>d__28::<>l__initialThreadId
+  IL_1b90: call           System.Environment::get_CurrentManagedThreadId
+  IL_1b95: bne.un.s       7074
+  IL_1b97: ldarg.0        
+  IL_1b98: ldc.i4.0       
+  IL_1b99: stfld          <GetManagedArchivesForSeason>d__28::<>1__state
+  IL_1b9e: ldarg.0        
+  IL_1b9f: stloc.0        
+  IL_1ba0: br.s           7081
+  IL_1ba2: ldc.i4.0       
+  IL_1ba3: newobj         <GetManagedArchivesForSeason>d__28::.ctor
+  IL_1ba8: stloc.0        
+  IL_1ba9: ldloc.0        
+  IL_1baa: ldarg.0        
+  IL_1bab: ldfld          <GetManagedArchivesForSeason>d__28::<>3__season
+  IL_1bb0: stfld          <GetManagedArchivesForSeason>d__28::season
+  IL_1bb5: ldloc.0        
+  IL_1bb6: ret            
+
+---- <GetManagedArchivesForSeason>d__28::System.Collections.IEnumerable.GetEnumerator rva=39b7
+  maxstack=8 locals_sig=None size=7
+  IL_1bb8: ldarg.0        
+  IL_1bb9: call           <GetManagedArchivesForSeason>d__28::System.Collections.Generic.IEnumerable<System.Int32>.GetEnumerator
+  IL_1bbe: ret            
+==== TYPE .<GuardAndRemapTerrainBatch>d__36 (fields: ['<>1__state', '<>2__current', 'batch', '<>4__this', 'prefix', '<field>5__2', '<billboardCount>5__3', '<atlas>5__4', '<recordToUv>5__5', '<recordToSize>5__6', '<atlasMaterial>5__7', '<infos>5__8'])
+
+---- <GuardAndRemapTerrainBatch>d__36::.ctor rva=39bf
+  maxstack=8 locals_sig=None size=14
+  IL_1bc0: ldarg.0        
+  IL_1bc1: call           System.Object::.ctor
+  IL_1bc6: ldarg.0        
+  IL_1bc7: ldarg.1        
+  IL_1bc8: stfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_1bcd: ret            
+
+---- <GuardAndRemapTerrainBatch>d__36::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <GuardAndRemapTerrainBatch>d__36::MoveNext rva=39d0
+  maxstack=6 locals_sig=token(0x1100001A) size=1342
+  IL_1bdc: ldarg.0        
+  IL_1bdd: ldfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_1be2: stloc.0        
+  IL_1be3: ldarg.0        
+  IL_1be4: ldfld          <GuardAndRemapTerrainBatch>d__36::<>4__this
+  IL_1be9: stloc.1        
+  IL_1bea: ldloc.0        
+  IL_1beb: switch         [7166, 7767, 8352]
+  IL_1bfc: ldc.i4.0       
+  IL_1bfd: ret            
+  IL_1bfe: ldarg.0        
+  IL_1bff: ldc.i4.m1      
+  IL_1c00: stfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_1c05: ldarg.0        
+  IL_1c06: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1c0b: ldnull         
+  IL_1c0c: call           UnityEngine.Object::op_Equality
+  IL_1c11: brfalse.s      7189
+  IL_1c13: ldc.i4.0       
+  IL_1c14: ret            
+  IL_1c15: ldarg.0        
+  IL_1c16: ldtoken        typeref:DaggerfallWorkshop.DaggerfallBillboardBatch
+  IL_1c1b: call           System.Type::GetTypeFromHandle
+  IL_1c20: ldstr          "billboardData"
+  IL_1c25: ldc.i4.s       36
+  IL_1c27: callvirt       System.Type::GetField
+  IL_1c2c: stfld          <GuardAndRemapTerrainBatch>d__36::<field>5__2
+  IL_1c31: ldarg.0        
+  IL_1c32: ldfld          <GuardAndRemapTerrainBatch>d__36::<field>5__2
+  IL_1c37: ldnull         
+  IL_1c38: call           System.Reflection.FieldInfo::op_Equality
+  IL_1c3d: brfalse.s      7251
+  IL_1c3f: ldloc.1        
+  IL_1c40: ldfld          SeasonHelper::batchesBeingRemapped
+  IL_1c45: ldarg.0        
+  IL_1c46: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1c4b: callvirt       ::Remove
+  IL_1c50: pop            
+  IL_1c51: ldc.i4.0       
+  IL_1c52: ret            
+  IL_1c53: ldarg.0        
+  IL_1c54: ldfld          <GuardAndRemapTerrainBatch>d__36::<field>5__2
+  IL_1c59: ldarg.0        
+  IL_1c5a: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1c5f: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_1c64: stloc.2        
+  IL_1c65: ldloc.2        
+  IL_1c66: brtrue.s       7292
+  IL_1c68: ldloc.1        
+  IL_1c69: ldfld          SeasonHelper::batchesBeingRemapped
+  IL_1c6e: ldarg.0        
+  IL_1c6f: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1c74: callvirt       ::Remove
+  IL_1c79: pop            
+  IL_1c7a: ldc.i4.0       
+  IL_1c7b: ret            
+  IL_1c7c: ldloc.2        
+  IL_1c7d: callvirt       System.Object::GetType
+  IL_1c82: ldstr          "Length"
+  IL_1c87: callvirt       System.Type::GetProperty
+  IL_1c8c: stloc.3        
+  IL_1c8d: ldarg.0        
+  IL_1c8e: ldloc.3        
+  IL_1c8f: ldloc.2        
+  IL_1c90: callvirt       System.Reflection.PropertyInfo::GetValue
+  IL_1c95: unbox.any      typeref:System.Int32
+  IL_1c9a: stfld          <GuardAndRemapTerrainBatch>d__36::<billboardCount>5__3
+  IL_1c9f: ldarg.0        
+  IL_1ca0: ldfld          <GuardAndRemapTerrainBatch>d__36::<billboardCount>5__3
+  IL_1ca5: brtrue.s       7355
+  IL_1ca7: ldloc.1        
+  IL_1ca8: ldfld          SeasonHelper::batchesBeingRemapped
+  IL_1cad: ldarg.0        
+  IL_1cae: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1cb3: callvirt       ::Remove
+  IL_1cb8: pop            
+  IL_1cb9: ldc.i4.0       
+  IL_1cba: ret            
+  IL_1cbb: ldloc.1        
+  IL_1cbc: ldarg.0        
+  IL_1cbd: ldfld          <GuardAndRemapTerrainBatch>d__36::prefix
+  IL_1cc2: ldloca.s       local(0x0005)
+  IL_1cc4: call           SeasonHelper::LoadTexturesFromMod
+  IL_1cc9: stloc.s        local(0x0004)
+  IL_1ccb: ldloc.s        local(0x0004)
+  IL_1ccd: callvirt       ::get_Count
+  IL_1cd2: brtrue.s       7382
+  IL_1cd4: ldc.i4.0       
+  IL_1cd5: ret            
+  IL_1cd6: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_1cdb: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_1ce0: brtrue.s       7401
+  IL_1ce2: ldc.i4         2048
+  IL_1ce7: br.s           7406
+  IL_1ce9: ldc.i4         4096
+  IL_1cee: stloc.s        local(0x0006)
+  IL_1cf0: ldarg.0        
+  IL_1cf1: ldloc.s        local(0x0006)
+  IL_1cf3: ldloc.s        local(0x0006)
+  IL_1cf5: ldc.i4.4       
+  IL_1cf6: ldc.i4.0       
+  IL_1cf7: newobj         UnityEngine.Texture2D::.ctor
+  IL_1cfc: stfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1d01: ldarg.0        
+  IL_1d02: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1d07: ldloc.s        local(0x0004)
+  IL_1d09: callvirt       ::ToArray
+  IL_1d0e: ldc.i4.2       
+  IL_1d0f: ldloc.s        local(0x0006)
+  IL_1d11: callvirt       UnityEngine.Texture2D::PackTextures
+  IL_1d16: stloc.s        local(0x0007)
+  IL_1d18: ldloc.s        local(0x0007)
+  IL_1d1a: ldlen          
+  IL_1d1b: conv.i4        
+  IL_1d1c: ldloc.s        local(0x0004)
+  IL_1d1e: callvirt       ::get_Count
+  IL_1d23: beq.s          7540
+  IL_1d25: ldarg.0        
+  IL_1d26: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1d2b: call           UnityEngine.Object::Destroy
+  IL_1d30: ldloc.s        local(0x0004)
+  IL_1d32: callvirt       ::GetEnumerator
+  IL_1d37: stloc.s        local(0x000F)
+  IL_1d39: br.s           7495
+  IL_1d3b: ldloca.s       local(0x000F)
+  IL_1d3d: call           ::get_Current
+  IL_1d42: call           UnityEngine.Object::Destroy
+  IL_1d47: ldloca.s       local(0x000F)
+  IL_1d49: call           ::MoveNext
+  IL_1d4e: brtrue.s       7483
+  IL_1d50: leave.s        7520
+  IL_1d52: ldloca.s       local(0x000F)
+  IL_1d54: constrained.   typespec:1b000017
+  IL_1d5a: callvirt       System.IDisposable::Dispose
+  IL_1d5f: endfinally     
+  IL_1d60: ldloc.1        
+  IL_1d61: ldfld          SeasonHelper::batchesBeingRemapped
+  IL_1d66: ldarg.0        
+  IL_1d67: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1d6c: callvirt       ::Remove
+  IL_1d71: pop            
+  IL_1d72: ldc.i4.0       
+  IL_1d73: ret            
+  IL_1d74: ldarg.0        
+  IL_1d75: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1d7a: ldc.i4.0       
+  IL_1d7b: ldc.i4.0       
+  IL_1d7c: callvirt       UnityEngine.Texture2D::Apply
+  IL_1d81: ldarg.0        
+  IL_1d82: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1d87: ldc.i4.0       
+  IL_1d88: callvirt       UnityEngine.Texture::set_filterMode
+  IL_1d8d: ldarg.0        
+  IL_1d8e: newobj         ::.ctor
+  IL_1d93: stfld          <GuardAndRemapTerrainBatch>d__36::<recordToUv>5__5
+  IL_1d98: ldarg.0        
+  IL_1d99: newobj         ::.ctor
+  IL_1d9e: stfld          <GuardAndRemapTerrainBatch>d__36::<recordToSize>5__6
+  IL_1da3: ldc.i4.0       
+  IL_1da4: stloc.s        local(0x0010)
+  IL_1da6: br             7737
+  IL_1dab: ldloc.s        local(0x0007)
+  IL_1dad: ldloc.s        local(0x0010)
+  IL_1daf: ldelema        typeref:UnityEngine.Rect
+  IL_1db4: call           UnityEngine.Rect::get_width
+  IL_1db9: ldc.r4         0.0
+  IL_1dbe: beq.s          7731
+  IL_1dc0: ldloc.s        local(0x0007)
+  IL_1dc2: ldloc.s        local(0x0010)
+  IL_1dc4: ldelema        typeref:UnityEngine.Rect
+  IL_1dc9: call           UnityEngine.Rect::get_height
+  IL_1dce: ldc.r4         0.0
+  IL_1dd3: beq.s          7731
+  IL_1dd5: ldloc.1        
+  IL_1dd6: ldloc.s        local(0x0005)
+  IL_1dd8: ldloc.s        local(0x0010)
+  IL_1dda: ldelem.ref     
+  IL_1ddb: ldarg.0        
+  IL_1ddc: ldfld          <GuardAndRemapTerrainBatch>d__36::prefix
+  IL_1de1: call           SeasonHelper::ParseRecordFromFilename
+  IL_1de6: stloc.s        local(0x0011)
+  IL_1de8: ldloc.s        local(0x0011)
+  IL_1dea: ldc.i4.0       
+  IL_1deb: blt.s          7731
+  IL_1ded: ldarg.0        
+  IL_1dee: ldfld          <GuardAndRemapTerrainBatch>d__36::<recordToUv>5__5
+  IL_1df3: ldloc.s        local(0x0011)
+  IL_1df5: ldloc.s        local(0x0007)
+  IL_1df7: ldloc.s        local(0x0010)
+  IL_1df9: ldelem         typeref:UnityEngine.Rect
+  IL_1dfe: callvirt       ::set_Item
+  IL_1e03: ldarg.0        
+  IL_1e04: ldfld          <GuardAndRemapTerrainBatch>d__36::<recordToSize>5__6
+  IL_1e09: ldloc.s        local(0x0011)
+  IL_1e0b: ldloc.s        local(0x0004)
+  IL_1e0d: ldloc.s        local(0x0010)
+  IL_1e0f: callvirt       ::get_Item
+  IL_1e14: callvirt       UnityEngine.Texture::get_width
+  IL_1e19: conv.r4        
+  IL_1e1a: ldloc.s        local(0x0004)
+  IL_1e1c: ldloc.s        local(0x0010)
+  IL_1e1e: callvirt       ::get_Item
+  IL_1e23: callvirt       UnityEngine.Texture::get_height
+  IL_1e28: conv.r4        
+  IL_1e29: newobj         Unity.Mathematics.float2::.ctor
+  IL_1e2e: callvirt       ::set_Item
+  IL_1e33: ldloc.s        local(0x0010)
+  IL_1e35: ldc.i4.1       
+  IL_1e36: add            
+  IL_1e37: stloc.s        local(0x0010)
+  IL_1e39: ldloc.s        local(0x0010)
+  IL_1e3b: ldloc.s        local(0x0004)
+  IL_1e3d: callvirt       ::get_Count
+  IL_1e42: blt            7595
+  IL_1e47: ldarg.0        
+  IL_1e48: ldnull         
+  IL_1e49: stfld          <GuardAndRemapTerrainBatch>d__36::<>2__current
+  IL_1e4e: ldarg.0        
+  IL_1e4f: ldc.i4.1       
+  IL_1e50: stfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_1e55: ldc.i4.1       
+  IL_1e56: ret            
+  IL_1e57: ldarg.0        
+  IL_1e58: ldc.i4.m1      
+  IL_1e59: stfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_1e5e: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_1e63: callvirt       DaggerfallWorkshop.SettingsManager::get_NatureBillboardShadows
+  IL_1e68: brtrue.s       7798
+  IL_1e6a: ldstr          "Daggerfall/BillboardBatchNoShadows"
+  IL_1e6f: call           UnityEngine.Shader::Find
+  IL_1e74: br.s           7808
+  IL_1e76: ldstr          "Daggerfall/BillboardBatch"
+  IL_1e7b: call           UnityEngine.Shader::Find
+  IL_1e80: stloc.s        local(0x0008)
+  IL_1e82: ldarg.0        
+  IL_1e83: ldloc.s        local(0x0008)
+  IL_1e85: newobj         UnityEngine.Material::.ctor
+  IL_1e8a: dup            
+  IL_1e8b: ldarg.0        
+  IL_1e8c: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1e91: callvirt       UnityEngine.Material::set_mainTexture
+  IL_1e96: stfld          <GuardAndRemapTerrainBatch>d__36::<atlasMaterial>5__7
+  IL_1e9b: ldloc.1        
+  IL_1e9c: ldfld          SeasonHelper::generatedAtlasTextures
+  IL_1ea1: ldarg.0        
+  IL_1ea2: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlas>5__4
+  IL_1ea7: callvirt       ::Add
+  IL_1eac: pop            
+  IL_1ead: ldloc.1        
+  IL_1eae: ldfld          SeasonHelper::generatedAtlasMaterials
+  IL_1eb3: ldarg.0        
+  IL_1eb4: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlasMaterial>5__7
+  IL_1eb9: callvirt       ::Add
+  IL_1ebe: pop            
+  IL_1ebf: ldarg.0        
+  IL_1ec0: ldfld          <GuardAndRemapTerrainBatch>d__36::<field>5__2
+  IL_1ec5: ldarg.0        
+  IL_1ec6: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1ecb: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_1ed0: stloc.2        
+  IL_1ed1: ldloc.2        
+  IL_1ed2: callvirt       System.Object::GetType
+  IL_1ed7: ldstr          "get_Item"
+  IL_1edc: callvirt       System.Type::GetMethod
+  IL_1ee1: stloc.s        local(0x0009)
+  IL_1ee3: ldtoken        typeref:DaggerfallWorkshop.DaggerfallBillboardBatch
+  IL_1ee8: call           System.Type::GetTypeFromHandle
+  IL_1eed: ldstr          "BillboardItem"
+  IL_1ef2: ldc.i4.s       32
+  IL_1ef4: callvirt       System.Type::GetNestedType
+  IL_1ef9: dup            
+  IL_1efa: ldstr          "position"
+  IL_1eff: ldc.i4.s       52
+  IL_1f01: callvirt       System.Type::GetField
+  IL_1f06: stloc.s        local(0x000A)
+  IL_1f08: ldstr          "record"
+  IL_1f0d: ldc.i4.s       52
+  IL_1f0f: callvirt       System.Type::GetField
+  IL_1f14: stloc.s        local(0x000B)
+  IL_1f16: ldarg.0        
+  IL_1f17: ldarg.0        
+  IL_1f18: ldfld          <GuardAndRemapTerrainBatch>d__36::<billboardCount>5__3
+  IL_1f1d: newobj         ::.ctor
+  IL_1f22: stfld          <GuardAndRemapTerrainBatch>d__36::<infos>5__8
+  IL_1f27: ldloca.s       local(0x000C)
+  IL_1f29: ldarg.0        
+  IL_1f2a: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1f2f: ldflda         DaggerfallWorkshop.DaggerfallBillboardBatch::BlockOrigin
+  IL_1f34: ldfld          UnityEngine.Vector3::x
+  IL_1f39: ldarg.0        
+  IL_1f3a: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1f3f: ldflda         DaggerfallWorkshop.DaggerfallBillboardBatch::BlockOrigin
+  IL_1f44: ldfld          UnityEngine.Vector3::y
+  IL_1f49: ldarg.0        
+  IL_1f4a: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1f4f: ldflda         DaggerfallWorkshop.DaggerfallBillboardBatch::BlockOrigin
+  IL_1f54: ldfld          UnityEngine.Vector3::z
+  IL_1f59: call           Unity.Mathematics.float3::.ctor
+  IL_1f5e: ldarg.0        
+  IL_1f5f: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_1f64: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::RandomSpacing
+  IL_1f69: ldc.r4         0.4000000059604645
+  IL_1f6e: mul            
+  IL_1f6f: ldc.r4         1.5
+  IL_1f74: call           UnityEngine.Mathf::Min
+  IL_1f79: stloc.s        local(0x000D)
+  IL_1f7b: ldc.i4.0       
+  IL_1f7c: stloc.s        local(0x0012)
+  IL_1f7e: br             8323
+  IL_1f83: ldloc.s        local(0x0009)
+  IL_1f85: ldloc.2        
+  IL_1f86: ldc.i4.1       
+  IL_1f87: newarr         typeref:System.Object
+  IL_1f8c: dup            
+  IL_1f8d: ldc.i4.0       
+  IL_1f8e: ldloc.s        local(0x0012)
+  IL_1f90: box            typeref:System.Int32
+  IL_1f95: stelem.ref     
+  IL_1f96: callvirt       System.Reflection.MethodBase::Invoke
+  IL_1f9b: stloc.s        local(0x0013)
+  IL_1f9d: ldloc.s        local(0x000A)
+  IL_1f9f: ldloc.s        local(0x0013)
+  IL_1fa1: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_1fa6: unbox.any      typeref:Unity.Mathematics.float3
+  IL_1fab: stloc.s        local(0x0014)
+  IL_1fad: ldloc.s        local(0x000B)
+  IL_1faf: ldloc.s        local(0x0013)
+  IL_1fb1: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_1fb6: unbox.any      typeref:System.Int32
+  IL_1fbb: stloc.s        local(0x0015)
+  IL_1fbd: leave.s        8133
+  IL_1fbf: pop            
+  IL_1fc0: leave          8317
+  IL_1fc5: ldarg.0        
+  IL_1fc6: ldfld          <GuardAndRemapTerrainBatch>d__36::<recordToUv>5__5
+  IL_1fcb: ldloc.s        local(0x0015)
+  IL_1fcd: ldloca.s       local(0x0016)
+  IL_1fcf: callvirt       ::TryGetValue
+  IL_1fd4: brfalse        8317
+  IL_1fd9: ldarg.0        
+  IL_1fda: ldfld          <GuardAndRemapTerrainBatch>d__36::<recordToSize>5__6
+  IL_1fdf: ldloc.s        local(0x0015)
+  IL_1fe1: ldloca.s       local(0x0017)
+  IL_1fe3: callvirt       ::TryGetValue
+  IL_1fe8: brtrue.s       8187
+  IL_1fea: ldloca.s       local(0x0017)
+  IL_1fec: ldc.r4         128.0
+  IL_1ff1: ldc.r4         128.0
+  IL_1ff6: call           Unity.Mathematics.float2::.ctor
+  IL_1ffb: ldloc.s        local(0x0014)
+  IL_1ffd: ldloc.s        local(0x000C)
+  IL_1fff: call           Unity.Mathematics.float3::op_Subtraction
+  IL_2004: stloc.s        local(0x0018)
+  IL_2006: ldloc.s        local(0x0014)
+  IL_2008: ldloc.s        local(0x0015)
+  IL_200a: ldloc.s        local(0x000D)
+  IL_200c: call           SeasonHelper::GetOrganicTerrainOffset
+  IL_2011: stloc.s        local(0x0019)
+  IL_2013: ldloca.s       local(0x0018)
+  IL_2015: ldflda         Unity.Mathematics.float3::x
+  IL_201a: dup            
+  IL_201b: ldind.r4       
+  IL_201c: ldloc.s        local(0x0019)
+  IL_201e: ldfld          Unity.Mathematics.float2::x
+  IL_2023: add            
+  IL_2024: stind.r4       
+  IL_2025: ldloca.s       local(0x0018)
+  IL_2027: ldflda         Unity.Mathematics.float3::z
+  IL_202c: dup            
+  IL_202d: ldind.r4       
+  IL_202e: ldloc.s        local(0x0019)
+  IL_2030: ldfld          Unity.Mathematics.float2::y
+  IL_2035: add            
+  IL_2036: stind.r4       
+  IL_2037: ldarg.0        
+  IL_2038: ldfld          <GuardAndRemapTerrainBatch>d__36::<infos>5__8
+  IL_203d: ldloca.s       local(0x001A)
+  IL_203f: initobj        typeref:CustomInfo
+  IL_2045: ldloca.s       local(0x001A)
+  IL_2047: ldloc.s        local(0x0016)
+  IL_2049: stfld          CustomInfo::rect
+  IL_204e: ldloca.s       local(0x001A)
+  IL_2050: ldloc.s        local(0x0017)
+  IL_2052: ldc.r4         3.0999999046325684
+  IL_2057: call           Unity.Mathematics.float2::op_Multiply
+  IL_205c: stfld          CustomInfo::size
+  IL_2061: ldloca.s       local(0x001A)
+  IL_2063: ldsfld         Unity.Mathematics.float2::zero
+  IL_2068: stfld          CustomInfo::scale
+  IL_206d: ldloca.s       local(0x001A)
+  IL_206f: ldloc.s        local(0x0018)
+  IL_2071: stfld          CustomInfo::localPosition
+  IL_2076: ldloc.s        local(0x001A)
+  IL_2078: callvirt       ::Add
+  IL_207d: ldloc.s        local(0x0012)
+  IL_207f: ldc.i4.1       
+  IL_2080: add            
+  IL_2081: stloc.s        local(0x0012)
+  IL_2083: ldloc.s        local(0x0012)
+  IL_2085: ldarg.0        
+  IL_2086: ldfld          <GuardAndRemapTerrainBatch>d__36::<billboardCount>5__3
+  IL_208b: blt            8067
+  IL_2090: ldarg.0        
+  IL_2091: ldnull         
+  IL_2092: stfld          <GuardAndRemapTerrainBatch>d__36::<>2__current
+  IL_2097: ldarg.0        
+  IL_2098: ldc.i4.2       
+  IL_2099: stfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_209e: ldc.i4.1       
+  IL_209f: ret            
+  IL_20a0: ldarg.0        
+  IL_20a1: ldc.i4.m1      
+  IL_20a2: stfld          <GuardAndRemapTerrainBatch>d__36::<>1__state
+  IL_20a7: ldc.i4.0       
+  IL_20a8: stloc.s        local(0x000E)
+  IL_20aa: ldarg.0        
+  IL_20ab: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_20b0: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::Clear
+  IL_20b5: ldarg.0        
+  IL_20b6: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_20bb: ldarg.0        
+  IL_20bc: ldfld          <GuardAndRemapTerrainBatch>d__36::<atlasMaterial>5__7
+  IL_20c1: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::SetMaterial
+  IL_20c6: ldarg.0        
+  IL_20c7: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_20cc: ldarg.0        
+  IL_20cd: ldfld          <GuardAndRemapTerrainBatch>d__36::<infos>5__8
+  IL_20d2: callvirt       ::ToArray
+  IL_20d7: ldloca.s       local(0x001C)
+  IL_20d9: initobj        typeref:Unity.Jobs.JobHandle
+  IL_20df: ldloc.s        local(0x001C)
+  IL_20e1: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::AddItemsAsync
+  IL_20e6: stloc.s        local(0x001B)
+  IL_20e8: ldloca.s       local(0x001B)
+  IL_20ea: call           Unity.Jobs.JobHandle::Complete
+  IL_20ef: ldarg.0        
+  IL_20f0: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_20f5: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::Apply
+  IL_20fa: ldc.i4.1       
+  IL_20fb: stloc.s        local(0x000E)
+  IL_20fd: leave.s        8450
+  IL_20ff: pop            
+  IL_2100: leave.s        8450
+  IL_2102: ldloc.s        local(0x000E)
+  IL_2104: brfalse.s      8472
+  IL_2106: ldloc.1        
+  IL_2107: ldfld          SeasonHelper::batchesBeingRemapped
+  IL_210c: ldarg.0        
+  IL_210d: ldfld          <GuardAndRemapTerrainBatch>d__36::batch
+  IL_2112: callvirt       ::Remove
+  IL_2117: pop            
+  IL_2118: ldc.i4.0       
+  IL_2119: ret            
+
+---- <GuardAndRemapTerrainBatch>d__36::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=3f44
+  maxstack=8 locals_sig=None size=7
+  IL_2145: ldarg.0        
+  IL_2146: ldfld          <GuardAndRemapTerrainBatch>d__36::<>2__current
+  IL_214b: ret            
+
+---- <GuardAndRemapTerrainBatch>d__36::System.Collections.IEnumerator.Reset rva=3826
+  maxstack=8 locals_sig=None size=6
+  IL_1a27: newobj         System.NotSupportedException::.ctor
+  IL_1a2c: throw          
+
+---- <GuardAndRemapTerrainBatch>d__36::System.Collections.IEnumerator.get_Current rva=3f44
+  maxstack=8 locals_sig=None size=7
+  IL_2145: ldarg.0        
+  IL_2146: ldfld          <GuardAndRemapTerrainBatch>d__36::<>2__current
+  IL_214b: ret            
+==== TYPE .<HandleLocationUpdated>d__38 (fields: ['<>1__state', '<>2__current', 'dfLocation', '<>4__this'])
+
+---- <HandleLocationUpdated>d__38::.ctor rva=3f4c
+  maxstack=8 locals_sig=None size=14
+  IL_214d: ldarg.0        
+  IL_214e: call           System.Object::.ctor
+  IL_2153: ldarg.0        
+  IL_2154: ldarg.1        
+  IL_2155: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_215a: ret            
+
+---- <HandleLocationUpdated>d__38::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <HandleLocationUpdated>d__38::MoveNext rva=3f5c
+  maxstack=6 locals_sig=token(0x1100001B) size=323
+  IL_2168: ldarg.0        
+  IL_2169: ldfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_216e: stloc.0        
+  IL_216f: ldarg.0        
+  IL_2170: ldfld          <HandleLocationUpdated>d__38::<>4__this
+  IL_2175: stloc.1        
+  IL_2176: ldloc.0        
+  IL_2177: switch         [8590, 8629, 8652, 8860]
+  IL_218c: ldc.i4.0       
+  IL_218d: ret            
+  IL_218e: ldarg.0        
+  IL_218f: ldc.i4.m1      
+  IL_2190: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_2195: ldarg.0        
+  IL_2196: ldfld          <HandleLocationUpdated>d__38::dfLocation
+  IL_219b: ldnull         
+  IL_219c: call           UnityEngine.Object::op_Equality
+  IL_21a1: brfalse.s      8613
+  IL_21a3: ldc.i4.0       
+  IL_21a4: ret            
+  IL_21a5: ldarg.0        
+  IL_21a6: ldnull         
+  IL_21a7: stfld          <HandleLocationUpdated>d__38::<>2__current
+  IL_21ac: ldarg.0        
+  IL_21ad: ldc.i4.1       
+  IL_21ae: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_21b3: ldc.i4.1       
+  IL_21b4: ret            
+  IL_21b5: ldarg.0        
+  IL_21b6: ldc.i4.m1      
+  IL_21b7: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_21bc: ldarg.0        
+  IL_21bd: ldnull         
+  IL_21be: stfld          <HandleLocationUpdated>d__38::<>2__current
+  IL_21c3: ldarg.0        
+  IL_21c4: ldc.i4.2       
+  IL_21c5: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_21ca: ldc.i4.1       
+  IL_21cb: ret            
+  IL_21cc: ldarg.0        
+  IL_21cd: ldc.i4.m1      
+  IL_21ce: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_21d3: ldarg.0        
+  IL_21d4: ldfld          <HandleLocationUpdated>d__38::dfLocation
+  IL_21d9: callvirt       DaggerfallWorkshop.DaggerfallLocation::get_Summary
+  IL_21de: pop            
+  IL_21df: ldarg.0        
+  IL_21e0: ldfld          <HandleLocationUpdated>d__38::dfLocation
+  IL_21e5: callvirt       UnityEngine.Component::get_gameObject
+  IL_21ea: ldc.i4.1       
+  IL_21eb: callvirt       methodspec:UnityEngine.GameObject::GetComponentsInChildren
+  IL_21f0: stloc.2        
+  IL_21f1: ldloc.2        
+  IL_21f2: brfalse.s      8696
+  IL_21f4: ldloc.2        
+  IL_21f5: ldlen          
+  IL_21f6: brtrue.s       8698
+  IL_21f8: ldc.i4.0       
+  IL_21f9: ret            
+  IL_21fa: ldloc.1        
+  IL_21fb: call           SeasonHelper::GetCurrentSeason
+  IL_2200: stfld          SeasonHelper::currentSeason
+  IL_2205: ldloc.2        
+  IL_2206: stloc.3        
+  IL_2207: ldc.i4.0       
+  IL_2208: stloc.s        local(0x0004)
+  IL_220a: br.s           8837
+  IL_220c: ldloc.3        
+  IL_220d: ldloc.s        local(0x0004)
+  IL_220f: ldelem.ref     
+  IL_2210: stloc.s        local(0x0005)
+  IL_2212: ldloc.s        local(0x0005)
+  IL_2214: ldnull         
+  IL_2215: call           UnityEngine.Object::op_Equality
+  IL_221a: brtrue.s       8831
+  IL_221c: ldloc.s        local(0x0005)
+  IL_221e: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_2223: stloc.s        local(0x0006)
+  IL_2225: ldloc.s        local(0x0006)
+  IL_2227: ldc.i4.0       
+  IL_2228: ble.s          8831
+  IL_222a: ldloc.1        
+  IL_222b: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_2230: ldloc.s        local(0x0006)
+  IL_2232: callvirt       ::ContainsKey
+  IL_2237: brtrue.s       8781
+  IL_2239: ldloc.1        
+  IL_223a: ldfld          SeasonHelper::currentSeason
+  IL_223f: call           SeasonHelper::GetManagedArchivesForSeason
+  IL_2244: ldloc.s        local(0x0006)
+  IL_2246: call           methodspec:System.Linq.Enumerable::Contains
+  IL_224b: brfalse.s      8831
+  IL_224d: ldloc.1        
+  IL_224e: ldloc.1        
+  IL_224f: ldfld          SeasonHelper::currentSeason
+  IL_2254: ldloc.s        local(0x0006)
+  IL_2256: call           SeasonHelper::ArchiveForSeason
+  IL_225b: stloc.s        local(0x0007)
+  IL_225d: ldloc.s        local(0x0007)
+  IL_225f: call           System.String::IsNullOrEmpty
+  IL_2264: brtrue.s       8831
+  IL_2266: ldloc.1        
+  IL_2267: ldloc.1        
+  IL_2268: ldloc.s        local(0x0005)
+  IL_226a: ldloc.s        local(0x0007)
+  IL_226c: ldc.i4.0       
+  IL_226d: ldloc.s        local(0x0007)
+  IL_226f: call           SeasonHelper::GetExcludedRecordsForPrefix
+  IL_2274: call           SeasonHelper::RemapBatchToCustomTextures
+  IL_2279: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_227e: pop            
+  IL_227f: ldloc.s        local(0x0004)
+  IL_2281: ldc.i4.1       
+  IL_2282: add            
+  IL_2283: stloc.s        local(0x0004)
+  IL_2285: ldloc.s        local(0x0004)
+  IL_2287: ldloc.3        
+  IL_2288: ldlen          
+  IL_2289: conv.i4        
+  IL_228a: blt.s          8716
+  IL_228c: ldarg.0        
+  IL_228d: ldnull         
+  IL_228e: stfld          <HandleLocationUpdated>d__38::<>2__current
+  IL_2293: ldarg.0        
+  IL_2294: ldc.i4.3       
+  IL_2295: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_229a: ldc.i4.1       
+  IL_229b: ret            
+  IL_229c: ldarg.0        
+  IL_229d: ldc.i4.m1      
+  IL_229e: stfld          <HandleLocationUpdated>d__38::<>1__state
+  IL_22a3: ldloc.1        
+  IL_22a4: call           SeasonHelper::ProcessReplacementBillboardsInStreamingBlocks
+  IL_22a9: ldc.i4.0       
+  IL_22aa: ret            
+
+---- <HandleLocationUpdated>d__38::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=40ab
+  maxstack=8 locals_sig=None size=7
+  IL_22ac: ldarg.0        
+  IL_22ad: ldfld          <HandleLocationUpdated>d__38::<>2__current
+  IL_22b2: ret            
+
+---- <HandleLocationUpdated>d__38::System.Collections.IEnumerator.Reset rva=3826
+  maxstack=8 locals_sig=None size=6
+  IL_1a27: newobj         System.NotSupportedException::.ctor
+  IL_1a2c: throw          
+
+---- <HandleLocationUpdated>d__38::System.Collections.IEnumerator.get_Current rva=40ab
+  maxstack=8 locals_sig=None size=7
+  IL_22ac: ldarg.0        
+  IL_22ad: ldfld          <HandleLocationUpdated>d__38::<>2__current
+  IL_22b2: ret            
+==== TYPE .<RemapBatchToCustomTextures>d__43 (fields: ['<>1__state', '<>2__current', 'batch', '<>4__this', 'excludeRecords', 'prefix', '<field>5__2', '<capturedLength>5__3', '<indexer>5__4', '<billboardItemType>5__5', '<recordField>5__6', '<atlas>5__7', '<recordToUv>5__8', '<recordToSize>5__9', '<atlasMaterial>5__10', '<infos>5__11'])
+
+---- <RemapBatchToCustomTextures>d__43::.ctor rva=40b3
+  maxstack=8 locals_sig=None size=14
+  IL_22b4: ldarg.0        
+  IL_22b5: call           System.Object::.ctor
+  IL_22ba: ldarg.0        
+  IL_22bb: ldarg.1        
+  IL_22bc: stfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_22c1: ret            
+
+---- <RemapBatchToCustomTextures>d__43::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <RemapBatchToCustomTextures>d__43::MoveNext rva=40c4
+  maxstack=13 locals_sig=token(0x1100001C) size=1824
+  IL_22d0: ldarg.0        
+  IL_22d1: ldfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_22d6: stloc.0        
+  IL_22d7: ldarg.0        
+  IL_22d8: ldfld          <RemapBatchToCustomTextures>d__43::<>4__this
+  IL_22dd: stloc.1        
+  IL_22de: ldloc.0        
+  IL_22df: switch         [8946, 10179, 10642]
+  IL_22f0: ldc.i4.0       
+  IL_22f1: ret            
+  IL_22f2: ldarg.0        
+  IL_22f3: ldc.i4.m1      
+  IL_22f4: stfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_22f9: ldarg.0        
+  IL_22fa: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_22ff: ldnull         
+  IL_2300: call           UnityEngine.Object::op_Equality
+  IL_2305: brfalse.s      8969
+  IL_2307: ldc.i4.0       
+  IL_2308: ret            
+  IL_2309: ldarg.0        
+  IL_230a: ldtoken        typeref:DaggerfallWorkshop.DaggerfallBillboardBatch
+  IL_230f: call           System.Type::GetTypeFromHandle
+  IL_2314: ldstr          "billboardData"
+  IL_2319: ldc.i4.s       36
+  IL_231b: callvirt       System.Type::GetField
+  IL_2320: stfld          <RemapBatchToCustomTextures>d__43::<field>5__2
+  IL_2325: ldarg.0        
+  IL_2326: ldfld          <RemapBatchToCustomTextures>d__43::<field>5__2
+  IL_232b: ldnull         
+  IL_232c: call           System.Reflection.FieldInfo::op_Equality
+  IL_2331: brfalse.s      9013
+  IL_2333: ldc.i4.0       
+  IL_2334: ret            
+  IL_2335: ldarg.0        
+  IL_2336: ldfld          <RemapBatchToCustomTextures>d__43::<field>5__2
+  IL_233b: ldarg.0        
+  IL_233c: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_2341: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_2346: stloc.2        
+  IL_2347: ldloc.2        
+  IL_2348: brtrue.s       9036
+  IL_234a: ldc.i4.0       
+  IL_234b: ret            
+  IL_234c: ldloc.2        
+  IL_234d: callvirt       System.Object::GetType
+  IL_2352: stloc.3        
+  IL_2353: ldarg.0        
+  IL_2354: ldloc.3        
+  IL_2355: ldstr          "Length"
+  IL_235a: callvirt       System.Type::GetProperty
+  IL_235f: ldloc.2        
+  IL_2360: callvirt       System.Reflection.PropertyInfo::GetValue
+  IL_2365: unbox.any      typeref:System.Int32
+  IL_236a: stfld          <RemapBatchToCustomTextures>d__43::<capturedLength>5__3
+  IL_236f: ldarg.0        
+  IL_2370: ldfld          <RemapBatchToCustomTextures>d__43::<capturedLength>5__3
+  IL_2375: brtrue.s       9081
+  IL_2377: ldc.i4.0       
+  IL_2378: ret            
+  IL_2379: ldarg.0        
+  IL_237a: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_237f: ldfld          DaggerfallWorkshop.DaggerfallBillboardBatch::TextureArchive
+  IL_2384: stloc.s        local(0x0004)
+  IL_2386: ldloc.1        
+  IL_2387: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_238c: ldloc.s        local(0x0004)
+  IL_238e: ldloca.s       local(0x0005)
+  IL_2390: callvirt       ::TryGetValue
+  IL_2395: brtrue.s       9197
+  IL_2397: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_239c: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_23a1: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_23a6: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_23ab: brtrue.s       9140
+  IL_23ad: ldc.i4         2048
+  IL_23b2: br.s           9145
+  IL_23b4: ldc.i4         4096
+  IL_23b9: stloc.s        local(0x0013)
+  IL_23bb: dup            
+  IL_23bc: ldloc.s        local(0x0004)
+  IL_23be: ldc.i4.0       
+  IL_23bf: ldc.i4.4       
+  IL_23c0: ldloc.s        local(0x0013)
+  IL_23c2: ldloca.s       local(0x0014)
+  IL_23c4: ldloca.s       local(0x0015)
+  IL_23c6: ldc.i4.4       
+  IL_23c7: ldc.i4.1       
+  IL_23c8: ldc.i4.0       
+  IL_23c9: ldc.i4.0       
+  IL_23ca: ldc.i4.1       
+  IL_23cb: callvirt       DaggerfallWorkshop.MaterialReader::GetMaterialAtlas
+  IL_23d0: pop            
+  IL_23d1: ldloc.s        local(0x0004)
+  IL_23d3: ldloca.s       local(0x0005)
+  IL_23d5: callvirt       DaggerfallWorkshop.MaterialReader::GetCachedMaterialAtlas
+  IL_23da: brtrue.s       9182
+  IL_23dc: ldc.i4.0       
+  IL_23dd: ret            
+  IL_23de: ldloc.1        
+  IL_23df: ldfld          SeasonHelper::vanillaAtlasByArchive
+  IL_23e4: ldloc.s        local(0x0004)
+  IL_23e6: ldloc.s        local(0x0005)
+  IL_23e8: callvirt       ::set_Item
+  IL_23ed: ldarg.0        
+  IL_23ee: ldarg.0        
+  IL_23ef: ldfld          <RemapBatchToCustomTextures>d__43::excludeRecords
+  IL_23f4: dup            
+  IL_23f5: brtrue.s       9213
+  IL_23f7: pop            
+  IL_23f8: newobj         ::.ctor
+  IL_23fd: stfld          <RemapBatchToCustomTextures>d__43::excludeRecords
+  IL_2402: ldloc.1        
+  IL_2403: ldarg.0        
+  IL_2404: ldfld          <RemapBatchToCustomTextures>d__43::prefix
+  IL_2409: ldloca.s       local(0x0007)
+  IL_240b: call           SeasonHelper::LoadTexturesFromMod
+  IL_2410: stloc.s        local(0x0006)
+  IL_2412: newobj         ::.ctor
+  IL_2417: stloc.s        local(0x0008)
+  IL_2419: newobj         ::.ctor
+  IL_241e: stloc.s        local(0x0009)
+  IL_2420: ldc.i4.0       
+  IL_2421: stloc.s        local(0x0016)
+  IL_2423: br.s           9326
+  IL_2425: ldloc.1        
+  IL_2426: ldloc.s        local(0x0007)
+  IL_2428: ldloc.s        local(0x0016)
+  IL_242a: ldelem.ref     
+  IL_242b: ldarg.0        
+  IL_242c: ldfld          <RemapBatchToCustomTextures>d__43::prefix
+  IL_2431: call           SeasonHelper::ParseRecordFromFilename
+  IL_2436: stloc.s        local(0x0017)
+  IL_2438: ldloc.s        local(0x0017)
+  IL_243a: ldc.i4.0       
+  IL_243b: blt.s          9320
+  IL_243d: ldarg.0        
+  IL_243e: ldfld          <RemapBatchToCustomTextures>d__43::excludeRecords
+  IL_2443: ldloc.s        local(0x0017)
+  IL_2445: callvirt       ::Contains
+  IL_244a: brtrue.s       9320
+  IL_244c: ldloc.s        local(0x0008)
+  IL_244e: ldloc.s        local(0x0017)
+  IL_2450: ldloc.s        local(0x0006)
+  IL_2452: ldloc.s        local(0x0016)
+  IL_2454: callvirt       ::get_Item
+  IL_2459: callvirt       ::set_Item
+  IL_245e: ldloc.s        local(0x0009)
+  IL_2460: ldloc.s        local(0x0017)
+  IL_2462: ldc.i4.1       
+  IL_2463: callvirt       ::set_Item
+  IL_2468: ldloc.s        local(0x0016)
+  IL_246a: ldc.i4.1       
+  IL_246b: add            
+  IL_246c: stloc.s        local(0x0016)
+  IL_246e: ldloc.s        local(0x0016)
+  IL_2470: ldloc.s        local(0x0006)
+  IL_2472: callvirt       ::get_Count
+  IL_2477: blt.s          9253
+  IL_2479: ldarg.0        
+  IL_247a: ldloc.3        
+  IL_247b: ldstr          "get_Item"
+  IL_2480: callvirt       System.Type::GetMethod
+  IL_2485: stfld          <RemapBatchToCustomTextures>d__43::<indexer>5__4
+  IL_248a: ldarg.0        
+  IL_248b: ldtoken        typeref:DaggerfallWorkshop.DaggerfallBillboardBatch
+  IL_2490: call           System.Type::GetTypeFromHandle
+  IL_2495: ldstr          "BillboardItem"
+  IL_249a: ldc.i4.s       32
+  IL_249c: callvirt       System.Type::GetNestedType
+  IL_24a1: stfld          <RemapBatchToCustomTextures>d__43::<billboardItemType>5__5
+  IL_24a6: ldarg.0        
+  IL_24a7: ldarg.0        
+  IL_24a8: ldfld          <RemapBatchToCustomTextures>d__43::<billboardItemType>5__5
+  IL_24ad: ldstr          "record"
+  IL_24b2: ldc.i4.s       52
+  IL_24b4: callvirt       System.Type::GetField
+  IL_24b9: stfld          <RemapBatchToCustomTextures>d__43::<recordField>5__6
+  IL_24be: newobj         ::.ctor
+  IL_24c3: stloc.s        local(0x000A)
+  IL_24c5: ldc.i4.0       
+  IL_24c6: stloc.s        local(0x0018)
+  IL_24c8: br.s           9489
+  IL_24ca: ldarg.0        
+  IL_24cb: ldfld          <RemapBatchToCustomTextures>d__43::<indexer>5__4
+  IL_24d0: ldloc.2        
+  IL_24d1: ldc.i4.1       
+  IL_24d2: newarr         typeref:System.Object
+  IL_24d7: dup            
+  IL_24d8: ldc.i4.0       
+  IL_24d9: ldloc.s        local(0x0018)
+  IL_24db: box            typeref:System.Int32
+  IL_24e0: stelem.ref     
+  IL_24e1: callvirt       System.Reflection.MethodBase::Invoke
+  IL_24e6: stloc.s        local(0x0019)
+  IL_24e8: ldarg.0        
+  IL_24e9: ldfld          <RemapBatchToCustomTextures>d__43::<recordField>5__6
+  IL_24ee: ldloc.s        local(0x0019)
+  IL_24f0: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_24f5: unbox.any      typeref:System.Int32
+  IL_24fa: stloc.s        local(0x001A)
+  IL_24fc: ldloc.s        local(0x000A)
+  IL_24fe: ldloc.s        local(0x001A)
+  IL_2500: callvirt       ::Add
+  IL_2505: pop            
+  IL_2506: leave.s        9483
+  IL_2508: pop            
+  IL_2509: leave.s        9483
+  IL_250b: ldloc.s        local(0x0018)
+  IL_250d: ldc.i4.1       
+  IL_250e: add            
+  IL_250f: stloc.s        local(0x0018)
+  IL_2511: ldloc.s        local(0x0018)
+  IL_2513: ldarg.0        
+  IL_2514: ldfld          <RemapBatchToCustomTextures>d__43::<capturedLength>5__3
+  IL_2519: blt.s          9418
+  IL_251b: ldloc.s        local(0x0005)
+  IL_251d: ldfld          DaggerfallWorkshop.CachedMaterial::albedoMap
+  IL_2522: stloc.s        local(0x000B)
+  IL_2524: ldloc.s        local(0x000A)
+  IL_2526: callvirt       ::GetEnumerator
+  IL_252b: stloc.s        local(0x001B)
+  IL_252d: br             9797
+  IL_2532: ldloca.s       local(0x001B)
+  IL_2534: call           ::get_Current
+  IL_2539: stloc.s        local(0x001C)
+  IL_253b: ldloc.s        local(0x0008)
+  IL_253d: ldloc.s        local(0x001C)
+  IL_253f: callvirt       ::ContainsKey
+  IL_2544: brtrue         9797
+  IL_2549: ldloc.s        local(0x001C)
+  IL_254b: ldc.i4.0       
+  IL_254c: blt            9797
+  IL_2551: ldloc.s        local(0x001C)
+  IL_2553: ldloc.s        local(0x0005)
+  IL_2555: ldfld          DaggerfallWorkshop.CachedMaterial::atlasRects
+  IL_255a: ldlen          
+  IL_255b: conv.i4        
+  IL_255c: bge            9797
+  IL_2561: ldloc.s        local(0x000B)
+  IL_2563: ldnull         
+  IL_2564: call           UnityEngine.Object::op_Equality
+  IL_2569: brtrue         9797
+  IL_256e: ldloc.s        local(0x0005)
+  IL_2570: ldfld          DaggerfallWorkshop.CachedMaterial::atlasRects
+  IL_2575: ldloc.s        local(0x001C)
+  IL_2577: ldelem         typeref:UnityEngine.Rect
+  IL_257c: stloc.s        local(0x001D)
+  IL_257e: ldloca.s       local(0x001D)
+  IL_2580: call           UnityEngine.Rect::get_x
+  IL_2585: ldloc.s        local(0x000B)
+  IL_2587: callvirt       UnityEngine.Texture::get_width
+  IL_258c: conv.r4        
+  IL_258d: mul            
+  IL_258e: call           UnityEngine.Mathf::RoundToInt
+  IL_2593: stloc.s        local(0x001E)
+  IL_2595: ldloca.s       local(0x001D)
+  IL_2597: call           UnityEngine.Rect::get_y
+  IL_259c: ldloc.s        local(0x000B)
+  IL_259e: callvirt       UnityEngine.Texture::get_height
+  IL_25a3: conv.r4        
+  IL_25a4: mul            
+  IL_25a5: call           UnityEngine.Mathf::RoundToInt
+  IL_25aa: stloc.s        local(0x001F)
+  IL_25ac: ldc.i4.1       
+  IL_25ad: ldloca.s       local(0x001D)
+  IL_25af: call           UnityEngine.Rect::get_width
+  IL_25b4: ldloc.s        local(0x000B)
+  IL_25b6: callvirt       UnityEngine.Texture::get_width
+  IL_25bb: conv.r4        
+  IL_25bc: mul            
+  IL_25bd: call           UnityEngine.Mathf::RoundToInt
+  IL_25c2: call           UnityEngine.Mathf::Max
+  IL_25c7: stloc.s        local(0x0020)
+  IL_25c9: ldc.i4.1       
+  IL_25ca: ldloca.s       local(0x001D)
+  IL_25cc: call           UnityEngine.Rect::get_height
+  IL_25d1: ldloc.s        local(0x000B)
+  IL_25d3: callvirt       UnityEngine.Texture::get_height
+  IL_25d8: conv.r4        
+  IL_25d9: mul            
+  IL_25da: call           UnityEngine.Mathf::RoundToInt
+  IL_25df: call           UnityEngine.Mathf::Max
+  IL_25e4: stloc.s        local(0x0021)
+  IL_25e6: ldloc.s        local(0x0020)
+  IL_25e8: ldloc.s        local(0x0021)
+  IL_25ea: ldc.i4.4       
+  IL_25eb: ldc.i4.0       
+  IL_25ec: newobj         UnityEngine.Texture2D::.ctor
+  IL_25f1: stloc.s        local(0x0022)
+  IL_25f3: ldloc.s        local(0x000B)
+  IL_25f5: ldloc.s        local(0x001E)
+  IL_25f7: ldloc.s        local(0x001F)
+  IL_25f9: ldloc.s        local(0x0020)
+  IL_25fb: ldloc.s        local(0x0021)
+  IL_25fd: callvirt       UnityEngine.Texture2D::GetPixels
+  IL_2602: stloc.s        local(0x0023)
+  IL_2604: ldloc.s        local(0x0022)
+  IL_2606: ldloc.s        local(0x0023)
+  IL_2608: callvirt       UnityEngine.Texture2D::SetPixels
+  IL_260d: ldloc.s        local(0x0022)
+  IL_260f: ldc.i4.0       
+  IL_2610: ldc.i4.0       
+  IL_2611: callvirt       UnityEngine.Texture2D::Apply
+  IL_2616: ldloc.s        local(0x0008)
+  IL_2618: ldloc.s        local(0x001C)
+  IL_261a: ldloc.s        local(0x0022)
+  IL_261c: callvirt       ::set_Item
+  IL_2621: ldloc.s        local(0x0009)
+  IL_2623: ldloc.s        local(0x001C)
+  IL_2625: ldc.i4.0       
+  IL_2626: callvirt       ::set_Item
+  IL_262b: ldloc.1        
+  IL_262c: ldfld          SeasonHelper::generatedAtlasTextures
+  IL_2631: ldloc.s        local(0x0022)
+  IL_2633: callvirt       ::Add
+  IL_2638: pop            
+  IL_2639: leave.s        9797
+  IL_263b: pop            
+  IL_263c: ldloc.s        local(0x0022)
+  IL_263e: call           UnityEngine.Object::Destroy
+  IL_2643: leave.s        9797
+  IL_2645: ldloca.s       local(0x001B)
+  IL_2647: call           ::MoveNext
+  IL_264c: brtrue         9522
+  IL_2651: leave.s        9825
+  IL_2653: ldloca.s       local(0x001B)
+  IL_2655: constrained.   typespec:1b00001c
+  IL_265b: callvirt       System.IDisposable::Dispose
+  IL_2660: endfinally     
+  IL_2661: ldloc.s        local(0x0008)
+  IL_2663: callvirt       ::get_Count
+  IL_2668: brtrue.s       9836
+  IL_266a: ldc.i4.0       
+  IL_266b: ret            
+  IL_266c: newobj         ::.ctor
+  IL_2671: stloc.s        local(0x000C)
+  IL_2673: newobj         ::.ctor
+  IL_2678: stloc.s        local(0x000D)
+  IL_267a: ldloc.s        local(0x0008)
+  IL_267c: callvirt       ::GetEnumerator
+  IL_2681: stloc.s        local(0x0024)
+  IL_2683: br.s           9898
+  IL_2685: ldloca.s       local(0x0024)
+  IL_2687: call           ::get_Current
+  IL_268c: stloc.s        local(0x0025)
+  IL_268e: ldloc.s        local(0x000D)
+  IL_2690: ldloca.s       local(0x0025)
+  IL_2692: call           ::get_Key
+  IL_2697: callvirt       ::Add
+  IL_269c: ldloc.s        local(0x000C)
+  IL_269e: ldloca.s       local(0x0025)
+  IL_26a0: call           ::get_Value
+  IL_26a5: callvirt       ::Add
+  IL_26aa: ldloca.s       local(0x0024)
+  IL_26ac: call           ::MoveNext
+  IL_26b1: brtrue.s       9861
+  IL_26b3: leave.s        9923
+  IL_26b5: ldloca.s       local(0x0024)
+  IL_26b7: constrained.   typespec:1b00001e
+  IL_26bd: callvirt       System.IDisposable::Dispose
+  IL_26c2: endfinally     
+  IL_26c3: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_26c8: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_26cd: brtrue.s       9942
+  IL_26cf: ldc.i4         2048
+  IL_26d4: br.s           9947
+  IL_26d6: ldc.i4         4096
+  IL_26db: stloc.s        local(0x000E)
+  IL_26dd: ldarg.0        
+  IL_26de: ldloc.s        local(0x000E)
+  IL_26e0: ldloc.s        local(0x000E)
+  IL_26e2: ldc.i4.4       
+  IL_26e3: ldc.i4.0       
+  IL_26e4: newobj         UnityEngine.Texture2D::.ctor
+  IL_26e9: stfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_26ee: ldarg.0        
+  IL_26ef: ldfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_26f4: ldloc.s        local(0x000C)
+  IL_26f6: callvirt       ::ToArray
+  IL_26fb: ldc.i4.2       
+  IL_26fc: ldloc.s        local(0x000E)
+  IL_26fe: callvirt       UnityEngine.Texture2D::PackTextures
+  IL_2703: stloc.s        local(0x000F)
+  IL_2705: ldloc.s        local(0x000F)
+  IL_2707: ldlen          
+  IL_2708: conv.i4        
+  IL_2709: ldloc.s        local(0x000C)
+  IL_270b: callvirt       ::get_Count
+  IL_2710: beq.s          10015
+  IL_2712: ldarg.0        
+  IL_2713: ldfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_2718: call           UnityEngine.Object::Destroy
+  IL_271d: ldc.i4.0       
+  IL_271e: ret            
+  IL_271f: ldarg.0        
+  IL_2720: ldfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_2725: callvirt       UnityEngine.Texture2D::Apply
+  IL_272a: ldarg.0        
+  IL_272b: ldfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_2730: ldc.i4.0       
+  IL_2731: callvirt       UnityEngine.Texture::set_filterMode
+  IL_2736: ldarg.0        
+  IL_2737: newobj         ::.ctor
+  IL_273c: stfld          <RemapBatchToCustomTextures>d__43::<recordToUv>5__8
+  IL_2741: ldarg.0        
+  IL_2742: newobj         ::.ctor
+  IL_2747: stfld          <RemapBatchToCustomTextures>d__43::<recordToSize>5__9
+  IL_274c: ldc.i4.0       
+  IL_274d: stloc.s        local(0x0026)
+  IL_274f: br.s           10152
+  IL_2751: ldloc.s        local(0x000D)
+  IL_2753: ldloc.s        local(0x0026)
+  IL_2755: callvirt       ::get_Item
+  IL_275a: stloc.s        local(0x0027)
+  IL_275c: ldarg.0        
+  IL_275d: ldfld          <RemapBatchToCustomTextures>d__43::<recordToUv>5__8
+  IL_2762: ldloc.s        local(0x0027)
+  IL_2764: ldloc.s        local(0x000F)
+  IL_2766: ldloc.s        local(0x0026)
+  IL_2768: ldelem         typeref:UnityEngine.Rect
+  IL_276d: callvirt       ::set_Item
+  IL_2772: ldarg.0        
+  IL_2773: ldfld          <RemapBatchToCustomTextures>d__43::<recordToSize>5__9
+  IL_2778: ldloc.s        local(0x0027)
+  IL_277a: ldloc.s        local(0x000C)
+  IL_277c: ldloc.s        local(0x0026)
+  IL_277e: callvirt       ::get_Item
+  IL_2783: callvirt       UnityEngine.Texture::get_width
+  IL_2788: conv.r4        
+  IL_2789: ldloc.s        local(0x000C)
+  IL_278b: ldloc.s        local(0x0026)
+  IL_278d: callvirt       ::get_Item
+  IL_2792: callvirt       UnityEngine.Texture::get_height
+  IL_2797: conv.r4        
+  IL_2798: newobj         Unity.Mathematics.float2::.ctor
+  IL_279d: callvirt       ::set_Item
+  IL_27a2: ldloc.s        local(0x0026)
+  IL_27a4: ldc.i4.1       
+  IL_27a5: add            
+  IL_27a6: stloc.s        local(0x0026)
+  IL_27a8: ldloc.s        local(0x0026)
+  IL_27aa: ldloc.s        local(0x000C)
+  IL_27ac: callvirt       ::get_Count
+  IL_27b1: blt.s          10065
+  IL_27b3: ldarg.0        
+  IL_27b4: ldnull         
+  IL_27b5: stfld          <RemapBatchToCustomTextures>d__43::<>2__current
+  IL_27ba: ldarg.0        
+  IL_27bb: ldc.i4.1       
+  IL_27bc: stfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_27c1: ldc.i4.1       
+  IL_27c2: ret            
+  IL_27c3: ldarg.0        
+  IL_27c4: ldc.i4.m1      
+  IL_27c5: stfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_27ca: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_27cf: callvirt       DaggerfallWorkshop.SettingsManager::get_NatureBillboardShadows
+  IL_27d4: brtrue.s       10210
+  IL_27d6: ldstr          "Daggerfall/BillboardBatchNoShadows"
+  IL_27db: call           UnityEngine.Shader::Find
+  IL_27e0: br.s           10220
+  IL_27e2: ldstr          "Daggerfall/BillboardBatch"
+  IL_27e7: call           UnityEngine.Shader::Find
+  IL_27ec: stloc.s        local(0x0010)
+  IL_27ee: ldarg.0        
+  IL_27ef: ldloc.s        local(0x0010)
+  IL_27f1: newobj         UnityEngine.Material::.ctor
+  IL_27f6: dup            
+  IL_27f7: ldarg.0        
+  IL_27f8: ldfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_27fd: callvirt       UnityEngine.Material::set_mainTexture
+  IL_2802: stfld          <RemapBatchToCustomTextures>d__43::<atlasMaterial>5__10
+  IL_2807: ldloc.1        
+  IL_2808: ldfld          SeasonHelper::generatedAtlasTextures
+  IL_280d: ldarg.0        
+  IL_280e: ldfld          <RemapBatchToCustomTextures>d__43::<atlas>5__7
+  IL_2813: callvirt       ::Add
+  IL_2818: pop            
+  IL_2819: ldloc.1        
+  IL_281a: ldfld          SeasonHelper::generatedAtlasMaterials
+  IL_281f: ldarg.0        
+  IL_2820: ldfld          <RemapBatchToCustomTextures>d__43::<atlasMaterial>5__10
+  IL_2825: callvirt       ::Add
+  IL_282a: pop            
+  IL_282b: ldarg.0        
+  IL_282c: ldfld          <RemapBatchToCustomTextures>d__43::<billboardItemType>5__5
+  IL_2831: ldstr          "position"
+  IL_2836: ldc.i4.s       52
+  IL_2838: callvirt       System.Type::GetField
+  IL_283d: stloc.s        local(0x0011)
+  IL_283f: ldarg.0        
+  IL_2840: ldarg.0        
+  IL_2841: ldfld          <RemapBatchToCustomTextures>d__43::<capturedLength>5__3
+  IL_2846: newobj         ::.ctor
+  IL_284b: stfld          <RemapBatchToCustomTextures>d__43::<infos>5__11
+  IL_2850: ldloca.s       local(0x0012)
+  IL_2852: ldarg.0        
+  IL_2853: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_2858: ldflda         DaggerfallWorkshop.DaggerfallBillboardBatch::BlockOrigin
+  IL_285d: ldfld          UnityEngine.Vector3::x
+  IL_2862: ldarg.0        
+  IL_2863: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_2868: ldflda         DaggerfallWorkshop.DaggerfallBillboardBatch::BlockOrigin
+  IL_286d: ldfld          UnityEngine.Vector3::y
+  IL_2872: ldarg.0        
+  IL_2873: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_2878: ldflda         DaggerfallWorkshop.DaggerfallBillboardBatch::BlockOrigin
+  IL_287d: ldfld          UnityEngine.Vector3::z
+  IL_2882: call           Unity.Mathematics.float3::.ctor
+  IL_2887: ldarg.0        
+  IL_2888: ldfld          <RemapBatchToCustomTextures>d__43::<field>5__2
+  IL_288d: ldarg.0        
+  IL_288e: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_2893: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_2898: stloc.2        
+  IL_2899: ldc.i4.0       
+  IL_289a: stloc.s        local(0x0028)
+  IL_289c: br             10613
+  IL_28a1: ldarg.0        
+  IL_28a2: ldfld          <RemapBatchToCustomTextures>d__43::<indexer>5__4
+  IL_28a7: ldloc.2        
+  IL_28a8: ldc.i4.1       
+  IL_28a9: newarr         typeref:System.Object
+  IL_28ae: dup            
+  IL_28af: ldc.i4.0       
+  IL_28b0: ldloc.s        local(0x0028)
+  IL_28b2: box            typeref:System.Int32
+  IL_28b7: stelem.ref     
+  IL_28b8: callvirt       System.Reflection.MethodBase::Invoke
+  IL_28bd: stloc.s        local(0x0029)
+  IL_28bf: ldloc.s        local(0x0011)
+  IL_28c1: ldloc.s        local(0x0029)
+  IL_28c3: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_28c8: unbox.any      typeref:Unity.Mathematics.float3
+  IL_28cd: stloc.s        local(0x002A)
+  IL_28cf: ldarg.0        
+  IL_28d0: ldfld          <RemapBatchToCustomTextures>d__43::<recordField>5__6
+  IL_28d5: ldloc.s        local(0x0029)
+  IL_28d7: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_28dc: unbox.any      typeref:System.Int32
+  IL_28e1: stloc.s        local(0x002B)
+  IL_28e3: leave.s        10475
+  IL_28e5: pop            
+  IL_28e6: leave          10607
+  IL_28eb: ldarg.0        
+  IL_28ec: ldfld          <RemapBatchToCustomTextures>d__43::<recordToUv>5__8
+  IL_28f1: ldloc.s        local(0x002B)
+  IL_28f3: ldloca.s       local(0x002C)
+  IL_28f5: callvirt       ::TryGetValue
+  IL_28fa: brfalse.s      10607
+  IL_28fc: ldarg.0        
+  IL_28fd: ldfld          <RemapBatchToCustomTextures>d__43::<recordToSize>5__9
+  IL_2902: ldloc.s        local(0x002B)
+  IL_2904: ldloca.s       local(0x002D)
+  IL_2906: callvirt       ::TryGetValue
+  IL_290b: brtrue.s       10526
+  IL_290d: ldloca.s       local(0x002D)
+  IL_290f: ldc.r4         128.0
+  IL_2914: ldc.r4         128.0
+  IL_2919: call           Unity.Mathematics.float2::.ctor
+  IL_291e: ldloc.s        local(0x002A)
+  IL_2920: ldloc.s        local(0x0012)
+  IL_2922: call           Unity.Mathematics.float3::op_Subtraction
+  IL_2927: stloc.s        local(0x002E)
+  IL_2929: ldarg.0        
+  IL_292a: ldfld          <RemapBatchToCustomTextures>d__43::<infos>5__11
+  IL_292f: ldloca.s       local(0x002F)
+  IL_2931: initobj        typeref:CustomInfo
+  IL_2937: ldloca.s       local(0x002F)
+  IL_2939: ldloc.s        local(0x002C)
+  IL_293b: stfld          CustomInfo::rect
+  IL_2940: ldloca.s       local(0x002F)
+  IL_2942: ldloc.s        local(0x002D)
+  IL_2944: ldc.r4         3.5
+  IL_2949: call           Unity.Mathematics.float2::op_Multiply
+  IL_294e: stfld          CustomInfo::size
+  IL_2953: ldloca.s       local(0x002F)
+  IL_2955: ldsfld         Unity.Mathematics.float2::zero
+  IL_295a: stfld          CustomInfo::scale
+  IL_295f: ldloca.s       local(0x002F)
+  IL_2961: ldloc.s        local(0x002E)
+  IL_2963: stfld          CustomInfo::localPosition
+  IL_2968: ldloc.s        local(0x002F)
+  IL_296a: callvirt       ::Add
+  IL_296f: ldloc.s        local(0x0028)
+  IL_2971: ldc.i4.1       
+  IL_2972: add            
+  IL_2973: stloc.s        local(0x0028)
+  IL_2975: ldloc.s        local(0x0028)
+  IL_2977: ldarg.0        
+  IL_2978: ldfld          <RemapBatchToCustomTextures>d__43::<capturedLength>5__3
+  IL_297d: blt            10401
+  IL_2982: ldarg.0        
+  IL_2983: ldnull         
+  IL_2984: stfld          <RemapBatchToCustomTextures>d__43::<>2__current
+  IL_2989: ldarg.0        
+  IL_298a: ldc.i4.2       
+  IL_298b: stfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_2990: ldc.i4.1       
+  IL_2991: ret            
+  IL_2992: ldarg.0        
+  IL_2993: ldc.i4.m1      
+  IL_2994: stfld          <RemapBatchToCustomTextures>d__43::<>1__state
+  IL_2999: ldarg.0        
+  IL_299a: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_299f: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::Clear
+  IL_29a4: ldarg.0        
+  IL_29a5: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_29aa: ldarg.0        
+  IL_29ab: ldfld          <RemapBatchToCustomTextures>d__43::<atlasMaterial>5__10
+  IL_29b0: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::SetMaterial
+  IL_29b5: ldarg.0        
+  IL_29b6: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_29bb: ldarg.0        
+  IL_29bc: ldfld          <RemapBatchToCustomTextures>d__43::<infos>5__11
+  IL_29c1: callvirt       ::ToArray
+  IL_29c6: ldloca.s       local(0x0031)
+  IL_29c8: initobj        typeref:Unity.Jobs.JobHandle
+  IL_29ce: ldloc.s        local(0x0031)
+  IL_29d0: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::AddItemsAsync
+  IL_29d5: stloc.s        local(0x0030)
+  IL_29d7: ldloca.s       local(0x0030)
+  IL_29d9: call           Unity.Jobs.JobHandle::Complete
+  IL_29de: ldarg.0        
+  IL_29df: ldfld          <RemapBatchToCustomTextures>d__43::batch
+  IL_29e4: callvirt       DaggerfallWorkshop.DaggerfallBillboardBatch::Apply
+  IL_29e9: leave.s        10734
+  IL_29eb: pop            
+  IL_29ec: leave.s        10734
+  IL_29ee: ldc.i4.0       
+  IL_29ef: ret            
+
+---- <RemapBatchToCustomTextures>d__43::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=4884
+  maxstack=8 locals_sig=None size=7
+  IL_2a85: ldarg.0        
+  IL_2a86: ldfld          <RemapBatchToCustomTextures>d__43::<>2__current
+  IL_2a8b: ret            
+
+---- <RemapBatchToCustomTextures>d__43::System.Collections.IEnumerator.Reset rva=3826
+  maxstack=8 locals_sig=None size=6
+  IL_1a27: newobj         System.NotSupportedException::.ctor
+  IL_1a2c: throw          
+
+---- <RemapBatchToCustomTextures>d__43::System.Collections.IEnumerator.get_Current rva=4884
+  maxstack=8 locals_sig=None size=7
+  IL_2a85: ldarg.0        
+  IL_2a86: ldfld          <RemapBatchToCustomTextures>d__43::<>2__current
+  IL_2a8b: ret            
+==== TYPE .<>c__DisplayClass50_0 (fields: ['prefix'])
+
+---- <>c__DisplayClass50_0::.ctor rva=488c
+  maxstack=8 locals_sig=None size=7
+  IL_2a8d: ldarg.0        
+  IL_2a8e: call           System.Object::.ctor
+  IL_2a93: ret            
+
+---- <>c__DisplayClass50_0::<LoadTexturesFromMod>b__1 rva=4894
+  maxstack=8 locals_sig=None size=19
+  IL_2a95: ldarg.1        
+  IL_2a96: call           System.IO.Path::GetFileNameWithoutExtension
+  IL_2a9b: ldarg.0        
+  IL_2a9c: ldfld          <>c__DisplayClass50_0::prefix
+  IL_2aa1: ldc.i4.5       
+  IL_2aa2: callvirt       System.String::StartsWith
+  IL_2aa7: ret            
+==== TYPE .<>c (fields: ['<>9', '<>9__50_0'])
+
+---- <>c::.cctor rva=48a8
+  maxstack=8 locals_sig=None size=11
+  IL_2aa9: newobj         <>c::.ctor
+  IL_2aae: stsfld         <>c::<>9
+  IL_2ab3: ret            
+
+---- <>c::.ctor rva=488c
+  maxstack=8 locals_sig=None size=7
+  IL_2a8d: ldarg.0        
+  IL_2a8e: call           System.Object::.ctor
+  IL_2a93: ret            
+
+---- <>c::<LoadTexturesFromMod>b__50_0 rva=48b4
+  maxstack=8 locals_sig=None size=7
+  IL_2ab5: ldarg.1        
+  IL_2ab6: call           System.IO.Path::GetFileName
+  IL_2abb: ret            

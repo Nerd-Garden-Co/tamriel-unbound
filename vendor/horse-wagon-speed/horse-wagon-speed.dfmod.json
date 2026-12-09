@@ -1,0 +1,25 @@
+{
+  "ModTitle": "Configurable Horse and Wagon Speed",
+  "ModVersion": "1.0.1",
+  "ModAuthor": "demifiend000",
+  "ContactInfo": "",
+  "DFUnity_Version": "1.1.1",
+  "ModDescription": "Configure horse and wagon speed up to 5.00x, with optional vanilla speed near enemies.",
+  "GUID": "48dadc8c-1724-473f-a0a1-82d3611dfa09",
+  "Files": [
+    "Assets/Game/Mods/ConfigurableHorseWagonSpeedBuild/assets/modsettings.json"
+  ],
+  "Dependencies": [
+    {
+      "Name": "daggerfall.harmony",
+      "IsOptional": false,
+      "IsPeer": false
+    },
+    {
+      "Name": "traveloptions",
+      "Version": "1.11",
+      "IsOptional": true,
+      "IsPeer": false
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+-- Quest: Red Lantern Guild Quest REDLA016
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA016
+DisplayName: Discover, Infiltrate and Destroy
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                We've had word that a notorious member of a
+<ce>                  particularly pernicious House Sanguine
+<ce>                     cell headed by a High Priestess
+<ce>                     has been spotted in __tavern1_.
+<ce>               No one has any idea where this High Priestess
+<ce>            is actually based. Her cell seems to strike all over
+<ce>                   %reg, but perhaps you can finagle her
+<ce>               location from this cultist and we can finally
+<ce>                 destroy her before she sows more misery?
+
+RefuseQuest:  [1001]
+<ce>                 Really, %pcn. A chance to do some actual
+<ce>                good in this world, and you turn it down!
+<ce>                             I'm shocked.
+
+AcceptQuest:  [1002]
+<ce>                 The cultist, a Spellsword named =foe1_,
+<ce>                     is at _tavern1_ in __tavern1_.
+<ce>                  Go there and see if you can gain %g3
+<ce>                      confidence. Use the phrase
+<ce>              "All glory to he who tastes the shaven fruit."
+<ce>               It seems to be how these cultists recognize
+<ce>                  each other. It may work. It may not.
+<ce>                House Sanguine also seem to use holy relics
+<ce>               as markers of some kind. Feel free to kill
+<ce>                 =foe1_ once you've got the location of
+<ce>             the High Priestess's cell out of %g2. You may be
+<ce>                able to get such a marker from %g3 corpse.
+<ce> 
+<ce>              You may need to prove yourself to this Spellsword
+<ce>              first though, and indeed to the High Priestess
+<ce>              if you get that far. You may have to "kidnap" a
+<ce>            "victim" to do this. The "victim" you choose will be
+<ce>               be one of our other members, _prostitute_, and
+<ce>                   %g1'll be waiting for you at _tavern2_
+<ce>                         in __tavern2_ if needed.
+<ce> 
+<ce>                  Needless to say, if you find this House
+<ce>              Sanguine base, destroy all the cultists you want.
+<ce>                 But make sure you kill the High Priestess.
+<ce>               There are rumors that this priestess is in fact
+<ce>                    a Daedra Seducer, so watch yourself.
+<ce>                If you're not back here in =deadline_ days,
+<ce>                         we'll assume you failed.
+
+QuestFail:  [1003]
+<ce>                 You have failed to kill the House Sanguine
+<ce>                          High Priestess in time.
+<ce>                    Her cult has moved on from ___coven_.
+
+QuestComplete:  [1004]
+<ce>                             Well done %pcf!
+<ce>                 you killed the High Priestess and managed
+<ce>                      to return _prostitute_ unharmed.
+<ce>                   You really are a %ra of many talents.
+<ce>                      Here's your well earned reward.
+
+RumorsDuringQuest:  [1005]
+There's been a spate of kidnappings lately. Some daedra cult at work no doubt.
+<--->
+House Sanguine are kidnapping prostitutes willy-nilly and the word is they're moving on to respectable people.
+<--->
+They say that House Sanguine are forcing innocent victims into taking part in unspeakable orgies.
+<--->
+I heard that House Sanguine are nothing more than a forced prostitution ring... still, I wouldn't want to be taken by them.
+<--->
+House Sanguine are moving into %reg and no one seems able to stop them.
+<--->
+House Sanguine is such an evil cult. They do unspeakable things to their unfortunate victims.
+<--->
+The very name House Sanguine makes me shudder. A cult of sorcerers and spellswords dedicated to that vile Prince of debauchery himself.
+
+RumorsPostfailure:  [1006]
+The presence and influence of House Sanguine is only getting stronger. Who knows who they'll kidnap and corrupt next.
+<--->
+Can nobody stop this House Sanguine cult. We're doomed... DOOMED!
+
+RumorsPostsuccess:  [1007]
+The Red Lantern are celebrating the heroism of the great %ra who killed a High Priestess of House Sanguine.
+<--->
+_prostitute_ has begun writing poetry about the brave %ra who destroyed a House Sanguine cell and delivered %g2 from certain corruption.
+
+QuestorPostsuccess:  [1008]
+Greetings, %pct. You'll be happy to know that _prostitute_ is doing well and the activities of House Sanguine has diminished in these parts.
+
+QuestorPostfailure:  [1009]
+What a fiasco that House Sanguine affair was. I imagine you want it behind you, but some will never forget.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I must learn the location of a House
+ Sanguine cell headed by a High Priestess
+ from cultist Spellsword =foe1_ in
+ _tavern1_ at __tavern1_. I may
+ have to pretend to kidnap fellow member
+ _prostitute_ in __prostitute_
+ at ___prostitute_ to gain the
+ cultist's confidence.
+ Once I've killed the High Priestess,
+ who may be a Daedra Seducer, I
+ must return to _questgiver_ in
+ __questgiver_ of ___questgiver_
+ for my reward.
+ I have =deadline_ days to do this.
+
+Message:  1011
+%qdt:
+ I've learned that the House Sanguine cell
+ I'm looking for is at ___coven_.
+ I must go there and kill the High Priestess,
+ though this priestess may be a Daedra Seducer,
+ so it won't be easy.
+ Once done, I can return to _questgiver_
+ in __questgiver_ at ___questgiver_
+ for my reward.
+ I have =deadline_ days to do this.
+
+Message:  1012
+<ce>              "All glory to he who tastes the shaven fruit."
+<ce>             And blessed be the Prince of Blood-Made-Pleasure.
+<ce> 
+<ce>                Ah, it's good to meet a fellow Sanguinist
+<ce>              on the road. Your looking for a cell to join?
+<ce>                  Oh yes, I belong to one, but it's not
+<ce>                that easy to be accepted among our number.
+<ce> 
+<ce>                 You need to prove your devotion with an
+<ce>                offering of live flesh. You must kidnap a
+<ce>               prostitute, but not from here, you must find
+<ce>               one some place else. Bring your captive here
+<ce>                 and I will tell you where the cell meets.
+<ce>                  Then you will see if the High Priestess
+<ce>                              accepts you.
+
+Message:  1013
+<ce>                         Yes, I am _prostitute_,
+<ce>                            You must be %pcn.
+<ce>                        I've been expecting you.
+<ce>             So I am to be your offering to the High Priestess.
+<ce>              You look capable enough, I assume I can trust you
+<ce>                    to see that no harm comes to me?
+<ce>                                 Good.
+<ce>                       Well, lets get going then.
+
+Message:  1014
+<ce>              "All glory to he who tastes the shaven fruit."
+<ce>             And blessed be the Prince of Blood-Made-Pleasure.
+<ce>                        =foe1_ was right about you.
+<ce> 
+<ce>                  Oh, this little morsel is perfect, %pcf.
+<ce>                       You certainly have good taste.
+<ce>                 And you've certainly proven yourself to me.
+<ce>                   Now you need to take your offering to
+<ce>                       the High Priestess in ___coven_.
+<ce>                  Let's hope she is impressed by your taste
+<ce>                      too and accepts you into her cell.
+
+Message:  1015
+<ce>             And blessed be the Prince of Blood-Made-Pleasure.
+<ce>                You're new, but you've brought an offering?
+<ce>                    She seems ripe! I'll let you pass.
+<ce>                  Present her to the High Priestess deep
+<ce>                   within this dungeon. We'll then see
+<ce>              whether you and your gift are accepted or not.
+
+Message:  1016
+<ce>             And blessed be the Prince of Blood-Made-Pleasure.
+<ce>              So, you have an offering for the High Priestess?
+<ce>                   She seems perfect! I'll let you pass.
+<ce>                  Present her to the High Priestess and
+<ce>                  we'll see whether your gift is accepted.
+
+Message:  1017
+<ce>                      You bring me an offering and
+<ce>                 wish to join our cult of House Sanguine?
+<ce>             Well, your offering is certainly a comely wench
+<ce>                    and most suitable to our purposes.
+<ce>                   My disciples should be able to wring
+<ce>                      days of indulgences from her.
+<ce>                          Hand her over then...
+<ce>                          I SAID HAND HER OVER!
+<ce>                        You refuse! Then you die!
+
+Message:  1018
+<ce>                     INTRUDER! We have an intruder
+<ce>                             in our midst!
+<ce>                             DESTROY THEM!
+
+Message:  1019
+<ce>                   You have killed the High Priestess!
+<ce>                       Now return to _questgiver_
+<ce>                            for your reward.
+
+Message:  1020
+%qdt:
+ I've killed the High Priestess of the
+ House Sanguine cult in ___coven_.
+ _questgiver_ in __questgiver_ at
+ ___questgiver_ rewarded me _reward_ gold.
+
+Message:  1021
+<ce>                     Although you have killed the High
+<ce>                   Priestess, you have failed to return to
+<ce>                         _questgiver_ in time for
+<ce>                               your reward.
+<ce>                         _prostitute_ leaves you
+<ce>                   saying %g1 will find %g3 own way home.
+
+Message:  1022
+%qdt:
+ I've killed the High Priestess of the
+ House Sanguine cult in ___coven_.
+ But failed to get to _questgiver_ 
+ in __questgiver_ at ___questgiver_ 
+ in time to claim my reward.
+
+Message:  1023
+<ce>                         You have killed the cultist
+<ce>                     before learning the location of the
+<ce>                            House Sanguine cult.
+<ce>                      Your quest for _questgiver_ is over
+<ce>                            before it even began.
+
+Message:  1024
+<ce>               "All glory to he who tastes the shaven fruit?"
+<ce>                 What!? (hiccup) What are you talking about?
+<ce>                 Wait... (hiccup) are you one of them there
+<ce>                          House Sanguine perverts?
+<ce>                       You people kidnapped my friend's
+<ce>                cousin's (hiccup) step-sister's (hiccup) aunt!
+<ce>                 My name is =faux1_, (hiccup) prepare to die!
+
+Message:  1026
+Well met, %pcn --
+ 
+ I cannot meet you at _tavern1_ in
+ __tavern1_ as arranged. But know that we
+ have been watching you and are now confident
+ that you can be trusted. You have chosen your
+ victim well. Take her to see the Spellsword
+ =foe5_ in _tavern3_ of
+ __tavern3_. You'll recognise %g2 by the usual
+ phrase, %g1 will tell you the location of the cult
+ you wish to join.
+  
+ All praise to Sanguine and his High Priestess,
+<ce>                            =foe1_
+
+Message:  1025
+<ce>                    A cloaked figure bumps into you and hands
+<ce>                  you a note before rushing away without a word.
+
+Message:  1027
+%qdt:
+ I recieved a note from =foe1_ explaining
+ that I must now go and speak with another
+ Spellsword, this one called =foe5_
+ in _tavern3_ at __tavern3_,
+ and that %g1 will give me the location
+ of the House Sanguine cult I'm looking for.
+ I must then infiltrate it and kill the High Priestess.
+ Once done, I can return to _questgiver_
+ in __questgiver_ at ___questgiver_
+ for my reward.
+ I have =deadline_ days to do this.
+
+Message:  1028
+<ce>                "All glory to he who tastes the what fruit?"
+<ce>                   What!? Do I look like a green-grocer?
+<ce>                               No! I don't!
+<ce>                       So get away from me you freak!
+
+QBN:
+Item _holyrelic_ Holy_relic
+Item _letter_ letter used 1026
+Item _reward_ gold
+
+Person _cultist_ face 1 faction Sanguine remote
+Person _prostitute_ faction The_Prostitutes
+Person _ruler_ group Noble remote
+Person _local_ group Resident1 remote
+Person _questgiver_ group Questor
+
+Place _tavern1_ remote tavern
+Place _tavern2_ remote tavern
+Place _tavern3_ remote tavern
+Place _coven_ remote dungeon7
+
+Clock _deadline_ 45.00:00 55.00:00
+Clock _message_ 01:00
+
+Foe _faux1_ is Spellsword
+Foe _faux2_ is Spellsword
+Foe _foe1_ is Spellsword
+Foe _foe2_ is Spellsword
+Foe _desciples_ is 4 Sorcerer
+Foe _priestess_ is Daedra_seducer
+Foe _foe5_ is Spellsword
+Foe _foe6_ is Spellsword
+
+--	Quest start-up:
+	start timer _deadline_ 
+	log 1010 step 0 
+	pc at _tavern1_ set _insidetavern1_
+	pc at _tavern3_ set _insidetavern3_
+	pc at _coven_ set _insidecoven_ 
+	place npc _prostitute_ at _tavern2_ 
+	place foe _priestess_ at _coven_ 
+	place foe _desciples_ at _coven_ 
+	place foe _foe1_ at _tavern1_ 
+	place foe _foe5_ at _tavern3_
+	change foe _foe1_ team 1
+	change foe _foe5_ team 1
+	give item _holyrelic_ to _foe5_
+	have _holyrelic_ set _holyrelicgained_
+
+variable _insidetavern1_
+variable _insidetavern3_
+variable _insidecoven_
+variable _holyrelicgained_
+variable _deadline_
+
+_qgclicked_ task:
+	clicked npc _questgiver_ 
+
+_tavern1setup1_ task:
+	when _insidetavern1_
+	create foe _faux1_ every 00 minutes 1 times with 100% success
+	restrain foe _faux1_
+	clear _qgclicked_
+
+_clickedfaux1_ task:
+	clicked foe _faux1_ 
+	
+_faux1clicked_ task:
+	when _clickedfaux1_
+	say 1028
+
+_clickedfaux2_ task:
+	clicked foe _faux2_
+	
+_faux2clicked_ task:
+	when _clickedfaux2_
+	say 1024
+	change foe _faux2_ team 0
+
+_clickedfoe1_ task:
+	clicked foe _foe1_
+	
+_foe1clicked_ task:
+	when _clickedfoe1_
+	say 1012
+
+_clickedprostitute_ task:
+	clicked npc _prostitute_ say 1013
+	hide npc _prostitute_ 
+	add _prostitute_ face
+	start timer _message_
+
+_captive_ task:
+	when _clickedprostitute_
+
+variable _message_
+
+_getmessage_ task:
+	when _message_
+	get item _letter_ saying 1025
+	remove log step 0
+	log 1027 step 1
+
+_tavern3setup_ task:
+	when _insidetavern3_ and _captive_
+	create foe _faux2_ every 00 minutes 1 times with 100% success
+	change foe _faux2_ team 1
+	
+_clickedfoe5_ task:
+	clicked foe _foe5_
+
+_confidencegained_ task:
+	when _clickedfoe5_ and _captive_
+	say 1014
+	reveal _coven_ 
+	remove log step 1
+	log 1011 step 2
+
+_killfoe1_ task:
+	killed _foe1_ 
+
+_killfoe5_ task:
+	killed _foe5_
+
+_noconfidence_ task:
+	when _killfoe1_ or _killfoe5_ and not _confidencegained_
+	say 1023
+	change repute with _questgiver_ by -5
+	change repute with _ruler_ by -2
+	change repute with _local_ by -2
+	change repute with _cultist_ by -2
+	remove log step 0
+	end quest
+
+_insidecovenhrg_ task:
+	when _holyrelicgained_ and _insidecoven_
+	create foe _foe2_ every 60 minutes 25 times with 10% success
+	restrain foe _foe2_
+	change foe _desciples_ team 1
+	restrain foe _priestess_
+
+_insidecovennothrg_ task:
+	when _insidecoven_ and not _holyrelicgained_
+	create foe _foe2_ every 60 minutes 25 times with 10% success
+
+_clickedfoe2_ task:
+	clicked foe _foe2_
+
+_friendlyfoe2_ task:
+	when _clickedfoe2_ and _holyrelicgained_
+	say 1015
+
+_clickeddesciples_ task:
+	clicked foe _desciples_
+
+_friendlydesciples_ task:
+	when _clickeddesciples_ and _holyrelicgained_
+	say 1016
+
+_clickedpriestess_ task:
+	clicked foe _priestess_
+
+_friendlypriestess_ task:
+	when _clickedpriestess_ and _holyrelicgained_
+	say 1017
+
+_woundedfoe2_ task:
+	injured _foe2_
+	change foe _desciples_ team 0
+
+_woundeddesciples_ task:
+	injured _desciples_
+	remove foe _foe2_
+	change foe _desciples_ team 0
+	create foe _foe6_ every 15 minutes 10 times with 25% success
+
+_woundedpriestess_ task:
+	injured _priestess_
+	remove foe _foe2_
+	change foe _desciples_ team 0
+
+_traitor_ task:
+	when _woundeddesciples_ or _woundedpriestess_
+	say 1018
+
+_killedhighpriestess_ task:
+	killed _priestess_
+	say 1019
+
+_success_ task:
+	when _qgclicked_ and _killedhighpriestess_
+	make _holyrelic_ permanent
+	give pc _reward_ 
+	change repute with _questgiver_ by +2
+	change repute with _ruler_ by +5
+	change repute with _local_ by +5
+	change repute with _cultist_ by -5
+	remove log step 0
+	remove log step 1
+	remove log step 2
+	log 1020 step 3
+	end quest 
+
+_partialsuccess_ task:
+	when _killedhighpriestess_ and _deadline_
+	say 1021
+	make _holyrelic_ permanent
+	change repute with _ruler_ by +5
+	change repute with _local_ by +5
+	change repute with _cultist_ by -5
+	remove log step 0
+	remove log step 1
+	remove log step 2
+	log 1022 step 3
+	end quest
+
+_failure_ task:
+	when _deadline_ and not _killedhighpriestess_
+	say 1003
+	make _holyrelic_ permanent
+	change repute with _ruler_ by -2
+	change repute with _local_ by -2
+	change repute with _cultist_ by +5
+	remove log step 0
+	remove log step 1
+	remove log step 2
+	end quest

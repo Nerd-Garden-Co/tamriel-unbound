@@ -1,0 +1,3134 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE ThiefOverhaul.ThiefOverhaul (fields: ['mod', 'instance', 'fenceWindow', 'templateIndex_Bracelet', 'templateIndex_Bracer', 'templateIndex_Crystal', 'templateIndex_Ring', 'templateIndex_Mark', 'dfUnity', 'playerEntity', 'playerEnterExit', 'playerEffectManager', 'buildingDirectory', 'burglaryCounter', 'npc', 'lockpickingBonus', 'streetwiseBonus', 'pickpocketBonus', 'climbingBonus', 'stealthBonus'])
+
+---- ThiefOverhaul::GetFenceWindow rva=2050
+  maxstack=8 locals_sig=None size=7
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          ThiefOverhaul::fenceWindow
+  IL_0257: ret            
+
+---- ThiefOverhaul::Init rva=2058
+  maxstack=5 locals_sig=None size=793
+  IL_0264: ldstr          "[ThiefOverhaul] Mod Init."
+  IL_0269: call           UnityEngine.Debug::Log
+  IL_026e: ldarg.0        
+  IL_026f: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0274: stsfld         ThiefOverhaul::mod
+  IL_0279: ldsfld         ThiefOverhaul::mod
+  IL_027e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0283: newobj         UnityEngine.GameObject::.ctor
+  IL_0288: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_028d: pop            
+  IL_028e: ldnull         
+  IL_028f: ldftn          ThiefOverhaul::ThiefEffects_OnNewMagicRound
+  IL_0295: newobj         OnNewMagicRoundEventHandler::.ctor
+  IL_029a: call           DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::add_OnNewMagicRound
+  IL_029f: ldnull         
+  IL_02a0: ldftn          ThiefOverhaul::SneakIntoHouse
+  IL_02a6: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_02ab: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionInterior
+  IL_02b0: ldnull         
+  IL_02b1: ldftn          ThiefOverhaul::SneakCounter_OnTransitionExterior
+  IL_02b7: newobj         OnTransitionExteriorEventHandler::.ctor
+  IL_02bc: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionExterior
+  IL_02c1: ldsfld         ThiefOverhaul::mod
+  IL_02c6: ldc.i4         182
+  IL_02cb: ldc.i4.s       25
+  IL_02cd: ldnull         
+  IL_02ce: ldftn          ThiefOverhaul::ShadowAppraiserClicked
+  IL_02d4: newobj         CustomActivation::.ctor
+  IL_02d9: ldc.r4         3.200000047683716
+  IL_02de: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_02e3: ldsfld         ThiefOverhaul::mod
+  IL_02e8: ldc.i4         182
+  IL_02ed: ldc.i4.s       35
+  IL_02ef: ldnull         
+  IL_02f0: ldftn          ThiefOverhaul::ShadowAppraiserClicked
+  IL_02f6: newobj         CustomActivation::.ctor
+  IL_02fb: ldc.r4         3.200000047683716
+  IL_0300: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_0305: ldsfld         ThiefOverhaul::mod
+  IL_030a: ldc.i4         186
+  IL_030f: ldc.i4.s       26
+  IL_0311: ldnull         
+  IL_0312: ldftn          ThiefOverhaul::ShadowAppraiserClicked
+  IL_0318: newobj         CustomActivation::.ctor
+  IL_031d: ldc.r4         3.200000047683716
+  IL_0322: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_0327: ldsfld         ThiefOverhaul::mod
+  IL_032c: ldc.i4         182
+  IL_0331: ldc.i4.s       35
+  IL_0333: ldnull         
+  IL_0334: ldftn          ThiefOverhaul::ShadowAppraiserClicked
+  IL_033a: newobj         CustomActivation::.ctor
+  IL_033f: ldc.r4         3.200000047683716
+  IL_0344: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_0349: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::OnLootSpawned
+  IL_034e: ldnull         
+  IL_034f: ldftn          ThiefOverhaul::TheftItems_OnLootSpawned
+  IL_0355: newobj         ::.ctor
+  IL_035a: call           System.Delegate::Combine
+  IL_035f: castclass      typespec:1b000001
+  IL_0364: stsfld         DaggerfallWorkshop.Game.PlayerActivate::OnLootSpawned
+  IL_0369: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_036e: ldsfld         <>c::<>9__21_0
+  IL_0373: dup            
+  IL_0374: brtrue.s       909
+  IL_0376: pop            
+  IL_0377: ldsfld         <>c::<>9
+  IL_037c: ldftn          <>c::<Init>b__21_0
+  IL_0382: newobj         ::.ctor
+  IL_0387: dup            
+  IL_0388: stsfld         <>c::<>9__21_0
+  IL_038d: ldstr          "'Are you going to buy something?' asks the merchant."
+  IL_0392: callvirt       DaggerfallWorkshop.Game.GameManager::RegisterPreventRestCondition
+  IL_0397: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_039c: ldsfld         <>c::<>9__21_1
+  IL_03a1: dup            
+  IL_03a2: brtrue.s       955
+  IL_03a4: pop            
+  IL_03a5: ldsfld         <>c::<>9
+  IL_03aa: ldftn          <>c::<Init>b__21_1
+  IL_03b0: newobj         ::.ctor
+  IL_03b5: dup            
+  IL_03b6: stsfld         <>c::<>9__21_1
+  IL_03bb: ldstr          "You can not rest or loiter now."
+  IL_03c0: callvirt       DaggerfallWorkshop.Game.GameManager::RegisterPreventRestCondition
+  IL_03c5: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_03ca: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_03cf: dup            
+  IL_03d0: ldc.i4         546
+  IL_03d5: ldc.i4.m1      
+  IL_03d6: ldtoken        typedef:ThiefOverhaul.ItemLockpicks
+  IL_03db: call           System.Type::GetTypeFromHandle
+  IL_03e0: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_03e5: dup            
+  IL_03e6: ldc.i4         547
+  IL_03eb: ldc.i4.m1      
+  IL_03ec: ldtoken        typedef:ThiefOverhaul.ItemMark
+  IL_03f1: call           System.Type::GetTypeFromHandle
+  IL_03f6: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_03fb: dup            
+  IL_03fc: ldc.i4         543
+  IL_0401: ldc.i4.m1      
+  IL_0402: ldtoken        typedef:ThiefOverhaul.ItemBracelet
+  IL_0407: call           System.Type::GetTypeFromHandle
+  IL_040c: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_0411: dup            
+  IL_0412: ldc.i4         544
+  IL_0417: ldc.i4.m1      
+  IL_0418: ldtoken        typedef:ThiefOverhaul.ItemRope
+  IL_041d: call           System.Type::GetTypeFromHandle
+  IL_0422: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_0427: ldc.i4         545
+  IL_042c: ldc.i4.m1      
+  IL_042d: ldtoken        typedef:ThiefOverhaul.ItemPebbles
+  IL_0432: call           System.Type::GetTypeFromHandle
+  IL_0437: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_043c: ldsfld         ThiefOverhaul::mod
+  IL_0441: ldc.i4         41006
+  IL_0446: ldnull         
+  IL_0447: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_044d: newobj         CustomActivation::.ctor
+  IL_0452: ldc.r4         3.200000047683716
+  IL_0457: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_045c: ldsfld         ThiefOverhaul::mod
+  IL_0461: ldc.i4         41011
+  IL_0466: ldnull         
+  IL_0467: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_046d: newobj         CustomActivation::.ctor
+  IL_0472: ldc.r4         3.200000047683716
+  IL_0477: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_047c: ldsfld         ThiefOverhaul::mod
+  IL_0481: ldc.i4         41017
+  IL_0486: ldnull         
+  IL_0487: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_048d: newobj         CustomActivation::.ctor
+  IL_0492: ldc.r4         3.200000047683716
+  IL_0497: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_049c: ldsfld         ThiefOverhaul::mod
+  IL_04a1: ldc.i4         41018
+  IL_04a6: ldnull         
+  IL_04a7: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_04ad: newobj         CustomActivation::.ctor
+  IL_04b2: ldc.r4         3.200000047683716
+  IL_04b7: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_04bc: ldsfld         ThiefOverhaul::mod
+  IL_04c1: ldc.i4         41028
+  IL_04c6: ldnull         
+  IL_04c7: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_04cd: newobj         CustomActivation::.ctor
+  IL_04d2: ldc.r4         3.200000047683716
+  IL_04d7: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_04dc: ldsfld         ThiefOverhaul::mod
+  IL_04e1: ldc.i4         41031
+  IL_04e6: ldnull         
+  IL_04e7: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_04ed: newobj         CustomActivation::.ctor
+  IL_04f2: ldc.r4         3.200000047683716
+  IL_04f7: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_04fc: ldsfld         ThiefOverhaul::mod
+  IL_0501: ldc.i4         41040
+  IL_0506: ldnull         
+  IL_0507: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_050d: newobj         CustomActivation::.ctor
+  IL_0512: ldc.r4         3.200000047683716
+  IL_0517: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_051c: ldsfld         ThiefOverhaul::mod
+  IL_0521: ldc.i4         41042
+  IL_0526: ldnull         
+  IL_0527: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_052d: newobj         CustomActivation::.ctor
+  IL_0532: ldc.r4         3.200000047683716
+  IL_0537: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_053c: ldsfld         ThiefOverhaul::mod
+  IL_0541: ldc.i4         41044
+  IL_0546: ldnull         
+  IL_0547: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_054d: newobj         CustomActivation::.ctor
+  IL_0552: ldc.r4         3.200000047683716
+  IL_0557: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_055c: ldsfld         ThiefOverhaul::mod
+  IL_0561: ldc.i4         41046
+  IL_0566: ldnull         
+  IL_0567: ldftn          ThiefOverhaul::ShopShelfBurglar
+  IL_056d: newobj         CustomActivation::.ctor
+  IL_0572: ldc.r4         3.200000047683716
+  IL_0577: call           DaggerfallWorkshop.Game.PlayerActivate::RegisterCustomActivation
+  IL_057c: ret            
+
+---- ThiefOverhaul::Awake rva=2380
+  maxstack=5 locals_sig=None size=68
+  IL_058c: ldsfld         ThiefOverhaul::mod
+  IL_0591: ldc.i4.1       
+  IL_0592: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0597: ldarg.0        
+  IL_0598: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_059d: ldsfld         ThiefOverhaul::npc
+  IL_05a2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_05a7: callvirt       DaggerfallWorkshop.Game.GameManager::get_GuildManager
+  IL_05ac: ldc.i4         805
+  IL_05b1: callvirt       DaggerfallWorkshop.Game.Guilds.GuildManager::GetGuildGroup
+  IL_05b6: newobj         FenceWindow::.ctor
+  IL_05bb: stfld          ThiefOverhaul::fenceWindow
+  IL_05c0: call           ThiefOverhaul::RegisterRWCommands
+  IL_05c5: ldstr          "[ThiefOverhaul] Mod is ready."
+  IL_05ca: call           UnityEngine.Debug::Log
+  IL_05cf: ret            
+
+---- ThiefOverhaul::Start rva=23d0
+  maxstack=4 locals_sig=None size=241
+  IL_05dc: ldstr          "[ThiefOverhaul] Loading Start()."
+  IL_05e1: call           UnityEngine.Debug::Log
+  IL_05e6: ldsfld         ThiefOverhaul::mod
+  IL_05eb: ldstr          "CalculateInteriorLockpickingChance"
+  IL_05f0: ldsfld         <>c::<>9__23_0
+  IL_05f5: dup            
+  IL_05f6: brtrue.s       1551
+  IL_05f8: pop            
+  IL_05f9: ldsfld         <>c::<>9
+  IL_05fe: ldftn          <>c::<Start>b__23_0
+  IL_0604: newobj         ::.ctor
+  IL_0609: dup            
+  IL_060a: stsfld         <>c::<>9__23_0
+  IL_060f: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_0614: ldsfld         ThiefOverhaul::mod
+  IL_0619: ldstr          "CalculateExteriorLockpickingChance"
+  IL_061e: ldsfld         <>c::<>9__23_1
+  IL_0623: dup            
+  IL_0624: brtrue.s       1597
+  IL_0626: pop            
+  IL_0627: ldsfld         <>c::<>9
+  IL_062c: ldftn          <>c::<Start>b__23_1
+  IL_0632: newobj         ::.ctor
+  IL_0637: dup            
+  IL_0638: stsfld         <>c::<>9__23_1
+  IL_063d: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_0642: ldsfld         ThiefOverhaul::mod
+  IL_0647: ldstr          "CalculatePickpocketingChance"
+  IL_064c: ldsfld         <>c::<>9__23_2
+  IL_0651: dup            
+  IL_0652: brtrue.s       1643
+  IL_0654: pop            
+  IL_0655: ldsfld         <>c::<>9
+  IL_065a: ldftn          <>c::<Start>b__23_2
+  IL_0660: newobj         ::.ctor
+  IL_0665: dup            
+  IL_0666: stsfld         <>c::<>9__23_2
+  IL_066b: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_0670: ldsfld         ThiefOverhaul::mod
+  IL_0675: ldstr          "CalculateShopliftingChance"
+  IL_067a: ldsfld         <>c::<>9__23_3
+  IL_067f: dup            
+  IL_0680: brtrue.s       1689
+  IL_0682: pop            
+  IL_0683: ldsfld         <>c::<>9
+  IL_0688: ldftn          <>c::<Start>b__23_3
+  IL_068e: newobj         ::.ctor
+  IL_0693: dup            
+  IL_0694: stsfld         <>c::<>9__23_3
+  IL_0699: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_069e: ldsfld         ThiefOverhaul::mod
+  IL_06a3: ldstr          "CalculateStealthChance"
+  IL_06a8: ldsfld         <>c::<>9__23_4
+  IL_06ad: dup            
+  IL_06ae: brtrue.s       1735
+  IL_06b0: pop            
+  IL_06b1: ldsfld         <>c::<>9
+  IL_06b6: ldftn          <>c::<Start>b__23_4
+  IL_06bc: newobj         ::.ctor
+  IL_06c1: dup            
+  IL_06c2: stsfld         <>c::<>9__23_4
+  IL_06c7: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_06cc: ret            
+
+---- ThiefOverhaul::Update rva=24d0
+  maxstack=4 locals_sig=None size=99
+  IL_06dc: ldsfld         ThiefOverhaul::dfUnity
+  IL_06e1: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_IsReady
+  IL_06e6: brfalse.s      1804
+  IL_06e8: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_06ed: call           UnityEngine.Object::op_Implicit
+  IL_06f2: brfalse.s      1804
+  IL_06f4: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_06f9: brtrue.s       1804
+  IL_06fb: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0700: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0705: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::get_FadeInProgress
+  IL_070a: brfalse.s      1805
+  IL_070c: ret            
+  IL_070d: ldsfld         ThiefOverhaul::playerEntity
+  IL_0712: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_HaveShownSurrenderToGuardsDialogue
+  IL_0717: brtrue.s       1854
+  IL_0719: ldsfld         ThiefOverhaul::playerEntity
+  IL_071e: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_CrimeCommitted
+  IL_0723: brfalse.s      1854
+  IL_0725: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_072a: ldc.i4         146
+  IL_072f: ldc.i4.0       
+  IL_0730: ldc.i4.1       
+  IL_0731: callvirt       DaggerfallWorkshop.Game.GameManager::HowManyEnemiesOfType
+  IL_0736: ldc.i4.0       
+  IL_0737: ble.s          1854
+  IL_0739: call           ThiefOverhaul::Halt
+  IL_073e: ret            
+
+---- ThiefOverhaul::ShadowAppraiserClicked rva=2540
+  maxstack=3 locals_sig=token(0x11000001) size=222
+  IL_074c: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_0751: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::get_LastNPCClicked
+  IL_0756: stsfld         ThiefOverhaul::npc
+  IL_075b: ldsfld         ThiefOverhaul::npc
+  IL_0760: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_0765: ldfld          NPCData::factionID
+  IL_076a: call           DaggerfallWorkshop.Game.Guilds.Services::GetService
+  IL_076f: pop            
+  IL_0770: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_0775: ldsfld         ThiefOverhaul::npc
+  IL_077a: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_077f: ldfld          NPCData::factionID
+  IL_0784: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::HasFactionListener
+  IL_0789: brfalse.s      1932
+  IL_078b: ret            
+  IL_078c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0791: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0796: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_079b: ldsfld         ThiefOverhaul::npc
+  IL_07a0: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_07a5: ldfld          NPCData::factionID
+  IL_07aa: ldloca.s       local(0x0000)
+  IL_07ac: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetFactionData
+  IL_07b1: brfalse.s      2089
+  IL_07b3: ldsfld         ThiefOverhaul::npc
+  IL_07b8: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_07bd: ldfld          NPCData::factionID
+  IL_07c2: call           DaggerfallWorkshop.Game.Guilds.Services::HasGuildService
+  IL_07c7: brfalse.s      2089
+  IL_07c9: ldsfld         ThiefOverhaul::npc
+  IL_07ce: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_07d3: ldfld          NPCData::factionID
+  IL_07d8: ldc.i4         805
+  IL_07dd: bne.un.s       2089
+  IL_07df: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_07e4: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_07e9: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_07ee: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallGuildServicePopupWindow
+  IL_07f3: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_07f8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_07fd: callvirt       DaggerfallWorkshop.Game.GameManager::get_GuildManager
+  IL_0802: ldc.i4         805
+  IL_0807: callvirt       DaggerfallWorkshop.Game.Guilds.GuildManager::GetGuildGroup
+  IL_080c: stloc.1        
+  IL_080d: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0812: ldsfld         ThiefOverhaul::npc
+  IL_0817: ldloc.1        
+  IL_0818: newobj         FenceWindow::.ctor
+  IL_081d: stloc.2        
+  IL_081e: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0823: ldloc.2        
+  IL_0824: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0829: ret            
+
+---- ThiefOverhaul::Halt rva=262c
+  maxstack=2 locals_sig=token(0x11000002) size=206
+  IL_0838: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_083d: stloc.0        
+  IL_083e: ldc.i4.0       
+  IL_083f: stloc.1        
+  IL_0840: br             2300
+  IL_0845: ldloc.0        
+  IL_0846: ldloc.1        
+  IL_0847: ldelem.ref     
+  IL_0848: stloc.2        
+  IL_0849: ldloc.2        
+  IL_084a: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_084f: ldc.i4.5       
+  IL_0850: bne.un         2296
+  IL_0855: ldsfld         ThiefOverhaul::playerEntity
+  IL_085a: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_HaveShownSurrenderToGuardsDialogue
+  IL_085f: brtrue         2296
+  IL_0864: ldloc.2        
+  IL_0865: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_086a: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_086f: stloc.3        
+  IL_0870: ldloc.2        
+  IL_0871: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_0876: stloc.s        local(0x0004)
+  IL_0878: ldloc.3        
+  IL_0879: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_087e: ldfld          DaggerfallWorkshop.MobileEnemy::Team
+  IL_0883: ldc.i4.s       21
+  IL_0885: bne.un.s       2296
+  IL_0887: ldloc.s        local(0x0004)
+  IL_0889: callvirt       DaggerfallWorkshop.Game.EnemyMotor::get_IsHostile
+  IL_088e: brfalse.s      2296
+  IL_0890: ldloc.2        
+  IL_0891: callvirt       UnityEngine.Component::get_transform
+  IL_0896: callvirt       UnityEngine.Transform::get_position
+  IL_089b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08a0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_08a5: callvirt       UnityEngine.GameObject::get_transform
+  IL_08aa: callvirt       UnityEngine.Transform::get_position
+  IL_08af: call           UnityEngine.Vector3::Distance
+  IL_08b4: ldc.r4         4.0
+  IL_08b9: bge.un.s       2296
+  IL_08bb: ldloc.2        
+  IL_08bc: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_08c1: stloc.s        local(0x0005)
+  IL_08c3: ldloc.s        local(0x0005)
+  IL_08c5: callvirt       DaggerfallWorkshop.Game.EnemySenses::get_Target
+  IL_08ca: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08cf: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntityBehaviour
+  IL_08d4: call           UnityEngine.Object::op_Equality
+  IL_08d9: brfalse.s      2276
+  IL_08db: ldloc.s        local(0x0005)
+  IL_08dd: callvirt       DaggerfallWorkshop.Game.EnemySenses::get_TargetInSight
+  IL_08e2: br.s           2277
+  IL_08e4: ldc.i4.0       
+  IL_08e5: brfalse.s      2296
+  IL_08e7: ldsfld         ThiefOverhaul::playerEntity
+  IL_08ec: ldc.i4.1       
+  IL_08ed: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_HaveShownSurrenderToGuardsDialogue
+  IL_08f2: call           ThiefOverhaul::BribePrompt
+  IL_08f7: ret            
+  IL_08f8: ldloc.1        
+  IL_08f9: ldc.i4.1       
+  IL_08fa: add            
+  IL_08fb: stloc.1        
+  IL_08fc: ldloc.1        
+  IL_08fd: ldloc.0        
+  IL_08fe: ldlen          
+  IL_08ff: conv.i4        
+  IL_0900: blt            2117
+  IL_0905: ret            
+
+---- ThiefOverhaul::BribePrompt rva=2708
+  maxstack=6 locals_sig=token(0x11000003) size=125
+  IL_0914: ldc.i4.3       
+  IL_0915: newarr         typeref:System.String
+  IL_091a: dup            
+  IL_091b: ldc.i4.0       
+  IL_091c: ldstr          "Halt! You are under arrest for "
+  IL_0921: call           ThiefOverhaul::CrimeComitted
+  IL_0926: ldstr          "."
+  IL_092b: call           System.String::Concat
+  IL_0930: stelem.ref     
+  IL_0931: dup            
+  IL_0932: ldc.i4.1       
+  IL_0933: ldstr          " "
+  IL_0938: stelem.ref     
+  IL_0939: dup            
+  IL_093a: ldc.i4.2       
+  IL_093b: ldstr          "Do you attempt to bribe the guard?"
+  IL_0940: stelem.ref     
+  IL_0941: stloc.0        
+  IL_0942: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0947: ldnull         
+  IL_0948: ldc.i4.0       
+  IL_0949: ldc.i4.m1      
+  IL_094a: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_094f: dup            
+  IL_0950: ldloc.0        
+  IL_0951: ldnull         
+  IL_0952: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_0957: dup            
+  IL_0958: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_095d: call           UnityEngine.Color::get_clear
+  IL_0962: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0967: dup            
+  IL_0968: ldc.i4.3       
+  IL_0969: ldc.i4.0       
+  IL_096a: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_096f: pop            
+  IL_0970: dup            
+  IL_0971: ldc.i4.4       
+  IL_0972: ldc.i4.1       
+  IL_0973: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_0978: pop            
+  IL_0979: dup            
+  IL_097a: ldnull         
+  IL_097b: ldftn          ThiefOverhaul::Bribe_OnButtonClick
+  IL_0981: newobj         OnButtonClickHandler::.ctor
+  IL_0986: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_098b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0990: ret            
+
+---- ThiefOverhaul::Bribe_OnButtonClick rva=2791
+  maxstack=8 locals_sig=None size=22
+  IL_0992: ldarg.0        
+  IL_0993: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0998: ldarg.1        
+  IL_0999: ldc.i4.3       
+  IL_099a: bne.un.s       2466
+  IL_099c: call           ThiefOverhaul::BribePopup
+  IL_09a1: ret            
+  IL_09a2: call           ThiefOverhaul::ArrestPrompt
+  IL_09a7: ret            
+
+---- ThiefOverhaul::BribePopup rva=27a8
+  maxstack=6 locals_sig=token(0x11000004) size=579
+  IL_09b4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09b9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_09be: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_09c3: stloc.0        
+  IL_09c4: ldsfld         ThiefOverhaul::playerEntity
+  IL_09c9: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_CrimeCommitted
+  IL_09ce: ldc.i4.1       
+  IL_09cf: sub            
+  IL_09d0: stloc.1        
+  IL_09d1: ldsfld         ThiefOverhaul::playerEntity
+  IL_09d6: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RegionData
+  IL_09db: ldloc.0        
+  IL_09dc: ldelema        typeref:RegionDataRecord
+  IL_09e1: ldfld          RegionDataRecord::LegalRep
+  IL_09e6: stloc.2        
+  IL_09e7: ldsfld         ThiefOverhaul::playerEntity
+  IL_09ec: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_09f1: ldc.i4.2       
+  IL_09f2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_09f7: ldsfld         ThiefOverhaul::playerEntity
+  IL_09fc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0a01: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0a06: ldc.i4.s       10
+  IL_0a08: div            
+  IL_0a09: add            
+  IL_0a0a: ldc.i4.5       
+  IL_0a0b: sub            
+  IL_0a0c: stloc.3        
+  IL_0a0d: ldc.i4.1       
+  IL_0a0e: stloc.s        local(0x0004)
+  IL_0a10: ldloc.1        
+  IL_0a11: ldc.i4.4       
+  IL_0a12: blt.s          2584
+  IL_0a14: ldloc.1        
+  IL_0a15: ldc.i4.7       
+  IL_0a16: ble.s          2589
+  IL_0a18: ldloc.1        
+  IL_0a19: ldc.i4.s       9
+  IL_0a1b: bne.un.s       2594
+  IL_0a1d: ldc.i4.2       
+  IL_0a1e: stloc.s        local(0x0004)
+  IL_0a20: br.s           2612
+  IL_0a22: ldloc.1        
+  IL_0a23: ldc.i4.s       10
+  IL_0a25: beq.s          2609
+  IL_0a27: ldloc.1        
+  IL_0a28: ldc.i4.s       11
+  IL_0a2a: beq.s          2609
+  IL_0a2c: ldloc.1        
+  IL_0a2d: ldc.i4.s       14
+  IL_0a2f: bne.un.s       2612
+  IL_0a31: ldc.i4.3       
+  IL_0a32: stloc.s        local(0x0004)
+  IL_0a34: ldloc.s        local(0x0004)
+  IL_0a36: call           ThiefOverhaul::CalculateBribeCost
+  IL_0a3b: stloc.s        local(0x0005)
+  IL_0a3d: ldloc.s        local(0x0005)
+  IL_0a3f: ldsfld         ThiefOverhaul::playerEntity
+  IL_0a44: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_GoldPieces
+  IL_0a49: ble.s          2648
+  IL_0a4b: ldstr          "You are not carrying enough gold to pay the guard."
+  IL_0a50: ldc.i4.0       
+  IL_0a51: ldnull         
+  IL_0a52: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0a57: pop            
+  IL_0a58: ldc.i4.s       10
+  IL_0a5a: ldc.i4.s       100
+  IL_0a5c: call           UnityEngine.Random::Range
+  IL_0a61: ldloc.s        local(0x0004)
+  IL_0a63: mul            
+  IL_0a64: ldloc.3        
+  IL_0a65: ldloc.2        
+  IL_0a66: add            
+  IL_0a67: clt            
+  IL_0a69: ldloc.s        local(0x0005)
+  IL_0a6b: ldsfld         ThiefOverhaul::playerEntity
+  IL_0a70: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_GoldPieces
+  IL_0a75: cgt            
+  IL_0a77: ldc.i4.0       
+  IL_0a78: ceq            
+  IL_0a7a: stloc.s        local(0x0006)
+  IL_0a7c: brfalse        3044
+  IL_0a81: ldloc.s        local(0x0005)
+  IL_0a83: brtrue.s       2804
+  IL_0a85: ldsfld         ThiefOverhaul::playerEntity
+  IL_0a8a: ldc.i4.0       
+  IL_0a8b: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_0a90: ldsfld         ThiefOverhaul::playerEntity
+  IL_0a95: ldc.i4.0       
+  IL_0a96: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SpawnCityGuards
+  IL_0a9b: ldc.i4.3       
+  IL_0a9c: newarr         typeref:System.String
+  IL_0aa1: dup            
+  IL_0aa2: ldc.i4.0       
+  IL_0aa3: ldstr          "You manage to talk yourself out of the situation."
+  IL_0aa8: stelem.ref     
+  IL_0aa9: dup            
+  IL_0aaa: ldc.i4.1       
+  IL_0aab: ldstr          " "
+  IL_0ab0: stelem.ref     
+  IL_0ab1: dup            
+  IL_0ab2: ldc.i4.2       
+  IL_0ab3: ldstr          "The guard leaves you alone without even taking a bribe."
+  IL_0ab8: stelem.ref     
+  IL_0ab9: stloc.s        local(0x0007)
+  IL_0abb: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0ac0: ldnull         
+  IL_0ac1: ldc.i4.0       
+  IL_0ac2: ldc.i4.m1      
+  IL_0ac3: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_0ac8: dup            
+  IL_0ac9: ldloc.s        local(0x0007)
+  IL_0acb: ldnull         
+  IL_0acc: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_0ad1: dup            
+  IL_0ad2: ldc.i4.1       
+  IL_0ad3: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_0ad8: dup            
+  IL_0ad9: ldc.i4.1       
+  IL_0ada: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_0adf: dup            
+  IL_0ae0: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_0ae5: call           UnityEngine.Color::get_clear
+  IL_0aea: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0aef: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0af4: ldloc.s        local(0x0006)
+  IL_0af6: brfalse.s      2932
+  IL_0af8: ldsfld         ThiefOverhaul::playerEntity
+  IL_0afd: ldc.i4.0       
+  IL_0afe: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_0b03: ldsfld         ThiefOverhaul::playerEntity
+  IL_0b08: ldc.i4.0       
+  IL_0b09: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SpawnCityGuards
+  IL_0b0e: ldc.i4.3       
+  IL_0b0f: newarr         typeref:System.String
+  IL_0b14: dup            
+  IL_0b15: ldc.i4.0       
+  IL_0b16: ldstr          "You come to an agreement with the guard."
+  IL_0b1b: stelem.ref     
+  IL_0b1c: dup            
+  IL_0b1d: ldc.i4.1       
+  IL_0b1e: ldstr          " "
+  IL_0b23: stelem.ref     
+  IL_0b24: dup            
+  IL_0b25: ldc.i4.2       
+  IL_0b26: ldloca.s       local(0x0005)
+  IL_0b28: call           System.Int32::ToString
+  IL_0b2d: ldstr          " gold changes hands and you part ways."
+  IL_0b32: call           System.String::Concat
+  IL_0b37: stelem.ref     
+  IL_0b38: stloc.s        local(0x0008)
+  IL_0b3a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0b3f: ldnull         
+  IL_0b40: ldc.i4.0       
+  IL_0b41: ldc.i4.m1      
+  IL_0b42: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_0b47: dup            
+  IL_0b48: ldloc.s        local(0x0008)
+  IL_0b4a: ldnull         
+  IL_0b4b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_0b50: dup            
+  IL_0b51: ldc.i4.1       
+  IL_0b52: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_0b57: dup            
+  IL_0b58: ldc.i4.1       
+  IL_0b59: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_0b5e: dup            
+  IL_0b5f: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_0b64: call           UnityEngine.Color::get_clear
+  IL_0b69: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0b6e: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0b73: ret            
+  IL_0b74: call           ThiefOverhaul::ArrestPrompt
+  IL_0b79: ldc.i4.3       
+  IL_0b7a: newarr         typeref:System.String
+  IL_0b7f: dup            
+  IL_0b80: ldc.i4.0       
+  IL_0b81: ldstr          "You almost come to an agreement with the guard."
+  IL_0b86: stelem.ref     
+  IL_0b87: dup            
+  IL_0b88: ldc.i4.1       
+  IL_0b89: ldstr          " "
+  IL_0b8e: stelem.ref     
+  IL_0b8f: dup            
+  IL_0b90: ldc.i4.2       
+  IL_0b91: ldstr          "But you do not have the "
+  IL_0b96: ldloca.s       local(0x0005)
+  IL_0b98: call           System.Int32::ToString
+  IL_0b9d: ldstr          " gold he demands."
+  IL_0ba2: call           System.String::Concat
+  IL_0ba7: stelem.ref     
+  IL_0ba8: stloc.s        local(0x0009)
+  IL_0baa: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0baf: ldnull         
+  IL_0bb0: ldc.i4.0       
+  IL_0bb1: ldc.i4.m1      
+  IL_0bb2: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_0bb7: dup            
+  IL_0bb8: ldloc.s        local(0x0009)
+  IL_0bba: ldnull         
+  IL_0bbb: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_0bc0: dup            
+  IL_0bc1: ldc.i4.1       
+  IL_0bc2: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_0bc7: dup            
+  IL_0bc8: ldc.i4.1       
+  IL_0bc9: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_0bce: dup            
+  IL_0bcf: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_0bd4: call           UnityEngine.Color::get_clear
+  IL_0bd9: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0bde: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0be3: ret            
+  IL_0be4: call           ThiefOverhaul::ArrestPrompt
+  IL_0be9: ldstr          "The guard is not interested in your attempts at a conversation."
+  IL_0bee: ldc.i4.0       
+  IL_0bef: ldnull         
+  IL_0bf0: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0bf5: pop            
+  IL_0bf6: ret            
+
+---- ThiefOverhaul::CalculateBribeCost rva=29f8
+  maxstack=2 locals_sig=token(0x11000005) size=43
+  IL_0c04: ldsfld         ThiefOverhaul::playerEntity
+  IL_0c09: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0c0e: ldc.i4.s       14
+  IL_0c10: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0c15: ldc.i4.s       10
+  IL_0c17: div            
+  IL_0c18: ldc.i4.1       
+  IL_0c19: call           UnityEngine.Mathf::Max
+  IL_0c1e: stloc.0        
+  IL_0c1f: ldc.i4         300
+  IL_0c24: ldarg.0        
+  IL_0c25: mul            
+  IL_0c26: ldloc.0        
+  IL_0c27: div            
+  IL_0c28: ldc.i4.0       
+  IL_0c29: call           UnityEngine.Mathf::Max
+  IL_0c2e: ret            
+
+---- ThiefOverhaul::ArrestPrompt rva=2a30
+  maxstack=5 locals_sig=None size=106
+  IL_0c3c: ldsfld         ThiefOverhaul::playerEntity
+  IL_0c41: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::LowerRepForCrime
+  IL_0c46: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0c4b: ldnull         
+  IL_0c4c: ldc.i4.0       
+  IL_0c4d: ldc.i4.m1      
+  IL_0c4e: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_0c53: dup            
+  IL_0c54: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0c59: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0c5e: ldc.i4.s       15
+  IL_0c60: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetRSCTokens
+  IL_0c65: ldnull         
+  IL_0c66: ldc.i4.1       
+  IL_0c67: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetTextTokens
+  IL_0c6c: dup            
+  IL_0c6d: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_0c72: call           UnityEngine.Color::get_clear
+  IL_0c77: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_0c7c: dup            
+  IL_0c7d: ldc.i4.3       
+  IL_0c7e: ldc.i4.0       
+  IL_0c7f: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_0c84: pop            
+  IL_0c85: dup            
+  IL_0c86: ldc.i4.4       
+  IL_0c87: ldc.i4.1       
+  IL_0c88: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_0c8d: pop            
+  IL_0c8e: dup            
+  IL_0c8f: ldnull         
+  IL_0c90: ldftn          ThiefOverhaul::SurrenderToGuardsDialogue_OnButtonClick
+  IL_0c96: newobj         OnButtonClickHandler::.ctor
+  IL_0c9b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_0ca0: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0ca5: ret            
+
+---- ThiefOverhaul::SurrenderToGuardsDialogue_OnButtonClick rva=2aa6
+  maxstack=8 locals_sig=None size=28
+  IL_0ca7: ldarg.0        
+  IL_0ca8: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0cad: ldarg.1        
+  IL_0cae: ldc.i4.3       
+  IL_0caf: bne.un.s       3266
+  IL_0cb1: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0cb6: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0cbb: ldc.i4.1       
+  IL_0cbc: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SurrenderToCityGuards
+  IL_0cc1: pop            
+  IL_0cc2: ret            
+
+---- ThiefOverhaul::StealthCalc rva=2ac4
+  maxstack=3 locals_sig=token(0x11000006) size=248
+  IL_0cd0: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0cd5: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0cda: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_0cdf: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_0ce4: stloc.0        
+  IL_0ce5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0cea: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_0cef: stloc.1        
+  IL_0cf0: ldarg.0        
+  IL_0cf1: ldc.i4.s       100
+  IL_0cf3: clt            
+  IL_0cf5: ldc.i4.0       
+  IL_0cf6: ceq            
+  IL_0cf8: stloc.2        
+  IL_0cf9: ldarg.0        
+  IL_0cfa: ldsfld         ThiefOverhaul::playerEntity
+  IL_0cff: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d04: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0d09: ldc.i4.s       10
+  IL_0d0b: div            
+  IL_0d0c: ldc.i4.5       
+  IL_0d0d: sub            
+  IL_0d0e: add            
+  IL_0d0f: starg.s        argument(0x0000)
+  IL_0d11: ldarg.0        
+  IL_0d12: ldsfld         ThiefOverhaul::playerEntity
+  IL_0d17: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d1c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveAgility
+  IL_0d21: ldc.i4.5       
+  IL_0d22: div            
+  IL_0d23: ldc.i4.s       10
+  IL_0d25: sub            
+  IL_0d26: add            
+  IL_0d27: starg.s        argument(0x0000)
+  IL_0d29: ldarg.0        
+  IL_0d2a: ldloc.2        
+  IL_0d2b: call           ThiefOverhaul::StealthArmor
+  IL_0d30: sub            
+  IL_0d31: starg.s        argument(0x0000)
+  IL_0d33: ldloc.1        
+  IL_0d34: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsCrouching
+  IL_0d39: brfalse.s      3393
+  IL_0d3b: ldarg.0        
+  IL_0d3c: ldc.i4.s       10
+  IL_0d3e: add            
+  IL_0d3f: starg.s        argument(0x0000)
+  IL_0d41: ldloc.1        
+  IL_0d42: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsStandingStill
+  IL_0d47: brfalse.s      3409
+  IL_0d49: ldarg.0        
+  IL_0d4a: ldc.i4.s       20
+  IL_0d4c: add            
+  IL_0d4d: starg.s        argument(0x0000)
+  IL_0d4f: br.s           3526
+  IL_0d51: ldloc.1        
+  IL_0d52: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsMovingLessThanHalfSpeed
+  IL_0d57: brtrue.s       3486
+  IL_0d59: ldloc.2        
+  IL_0d5a: brtrue.s       3486
+  IL_0d5c: ldsfld         ThiefOverhaul::playerEntity
+  IL_0d61: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d66: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0d6b: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_0d70: stloc.3        
+  IL_0d71: ldsfld         ThiefOverhaul::playerEntity
+  IL_0d76: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_TimeOfLastStealthCheck
+  IL_0d7b: ldloc.0        
+  IL_0d7c: ceq            
+  IL_0d7e: ldarg.1        
+  IL_0d7f: and            
+  IL_0d80: brfalse.s      3479
+  IL_0d82: ldloc.3        
+  IL_0d83: brtrue.s       3479
+  IL_0d85: ldsfld         ThiefOverhaul::playerEntity
+  IL_0d8a: ldc.i4.s       16
+  IL_0d8c: ldc.i4.m1      
+  IL_0d8d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_0d92: ldc.i4.0       
+  IL_0d93: starg.s        argument(0x0000)
+  IL_0d95: br.s           3526
+  IL_0d97: ldarg.0        
+  IL_0d98: ldc.i4.2       
+  IL_0d99: div            
+  IL_0d9a: starg.s        argument(0x0000)
+  IL_0d9c: br.s           3526
+  IL_0d9e: ldarg.2        
+  IL_0d9f: brfalse.s      3526
+  IL_0da1: ldsfld         ThiefOverhaul::playerEntity
+  IL_0da6: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_TimeOfLastStealthCheck
+  IL_0dab: ldloc.0        
+  IL_0dac: beq.s          3526
+  IL_0dae: ldsfld         ThiefOverhaul::playerEntity
+  IL_0db3: ldc.i4.s       16
+  IL_0db5: ldc.i4.1       
+  IL_0db6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_0dbb: ldsfld         ThiefOverhaul::playerEntity
+  IL_0dc0: ldloc.0        
+  IL_0dc1: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_TimeOfLastStealthCheck
+  IL_0dc6: ldarg.0        
+  IL_0dc7: ret            
+
+---- ThiefOverhaul::ThiefEffects_OnNewMagicRound rva=2bc8
+  maxstack=4 locals_sig=token(0x11000007) size=1315
+  IL_0dd4: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_0dd9: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_0dde: brfalse        4293
+  IL_0de3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0de8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0ded: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_0df2: stloc.s        local(0x000A)
+  IL_0df4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0df9: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_0dfe: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_0e03: stsfld         ThiefOverhaul::buildingDirectory
+  IL_0e08: ldloc.s        local(0x000A)
+  IL_0e0a: ldfld          DiscoveredBuilding::buildingType
+  IL_0e0f: call           DaggerfallWorkshop.Utility.RMBLayout::IsShop
+  IL_0e14: stloc.s        local(0x000B)
+  IL_0e16: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0e1b: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0e20: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_0e25: ldfld          DaggerfallWorkshop.Utility.DaggerfallDateTime::Hour
+  IL_0e2a: stloc.s        local(0x000C)
+  IL_0e2c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0e31: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0e36: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_0e3b: ldfld          DaggerfallWorkshop.Utility.DaggerfallDateTime::Hour
+  IL_0e40: stloc.s        local(0x000D)
+  IL_0e42: ldloc.s        local(0x000A)
+  IL_0e44: ldfld          DiscoveredBuilding::buildingType
+  IL_0e49: call           ThiefOverhaul::IsBuildingOpen
+  IL_0e4e: stloc.s        local(0x000E)
+  IL_0e50: ldsfld         ThiefOverhaul::buildingDirectory
+  IL_0e55: ldloc.s        local(0x000A)
+  IL_0e57: ldfld          DiscoveredBuilding::buildingKey
+  IL_0e5c: ldloca.s       local(0x000F)
+  IL_0e5e: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_0e63: brfalse        4293
+  IL_0e68: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e6d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_0e72: ldloc.s        local(0x000F)
+  IL_0e74: ldc.i4.0       
+  IL_0e75: callvirt       DaggerfallWorkshop.Game.PlayerActivate::IsActiveQuestBuilding
+  IL_0e7a: brfalse.s      3723
+  IL_0e7c: ldstr          "Active quest in this building"
+  IL_0e81: call           UnityEngine.Debug::Log
+  IL_0e86: br             4293
+  IL_0e8b: ldloc.s        local(0x000E)
+  IL_0e8d: ldloc.s        local(0x000B)
+  IL_0e8f: and            
+  IL_0e90: brfalse.s      3826
+  IL_0e92: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::closeHours
+  IL_0e97: ldloc.s        local(0x000A)
+  IL_0e99: ldfld          DiscoveredBuilding::buildingType
+  IL_0e9e: ldelem.u1      
+  IL_0e9f: ldloc.s        local(0x000C)
+  IL_0ea1: ldc.i4.1       
+  IL_0ea2: add            
+  IL_0ea3: bne.un.s       3826
+  IL_0ea5: ldloc.s        local(0x000D)
+  IL_0ea7: ldc.i4.s       58
+  IL_0ea9: blt.s          3826
+  IL_0eab: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0eb0: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0eb5: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_0eba: ldfld          DaggerfallWorkshop.Utility.DaggerfallDateTime::Minute
+  IL_0ebf: ldc.i4.s       59
+  IL_0ec1: blt.s          3808
+  IL_0ec3: ldstr          "The shopkeeper escorts you out the door."
+  IL_0ec8: ldc.i4.0       
+  IL_0ec9: ldnull         
+  IL_0eca: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0ecf: pop            
+  IL_0ed0: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_0ed5: ldc.i4.1       
+  IL_0ed6: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::TransitionExterior
+  IL_0edb: br             4293
+  IL_0ee0: ldstr          "'We are closing the shop in a few minutes.'"
+  IL_0ee5: ldc.i4.0       
+  IL_0ee6: ldnull         
+  IL_0ee7: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0eec: pop            
+  IL_0eed: br             4293
+  IL_0ef2: ldloc.s        local(0x000B)
+  IL_0ef4: brfalse        4293
+  IL_0ef9: ldloc.s        local(0x000E)
+  IL_0efb: brfalse.s      3853
+  IL_0efd: ldsfld         ThiefOverhaul::playerEntity
+  IL_0f02: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_CrimeCommitted
+  IL_0f07: ldc.i4.3       
+  IL_0f08: bne.un         4293
+  IL_0f0d: ldstr          "Shop Is Closed"
+  IL_0f12: call           UnityEngine.Debug::Log
+  IL_0f17: ldsfld         ThiefOverhaul::playerEntity
+  IL_0f1c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0f21: ldc.i4.s       16
+  IL_0f23: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0f28: stloc.s        local(0x0010)
+  IL_0f2a: ldloc.s        local(0x0010)
+  IL_0f2c: ldloc.s        local(0x000A)
+  IL_0f2e: ldfld          DiscoveredBuilding::quality
+  IL_0f33: ldc.i4.2       
+  IL_0f34: mul            
+  IL_0f35: sub            
+  IL_0f36: stloc.s        local(0x0010)
+  IL_0f38: ldc.i4.0       
+  IL_0f39: ldc.i4.s       101
+  IL_0f3b: call           UnityEngine.Random::Range
+  IL_0f40: ldloc.s        local(0x0010)
+  IL_0f42: ldc.i4.0       
+  IL_0f43: ldc.i4.1       
+  IL_0f44: call           ThiefOverhaul::StealthCalc
+  IL_0f49: ble            4293
+  IL_0f4e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f53: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_0f58: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsRunning
+  IL_0f5d: brfalse.s      3983
+  IL_0f5f: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_0f64: ldc.i4.s       100
+  IL_0f66: ldc.i4         200
+  IL_0f6b: call           UnityEngine.Random::Range
+  IL_0f70: ldsfld         ThiefOverhaul::playerEntity
+  IL_0f75: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0f7a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0f7f: sub            
+  IL_0f80: ldc.i4.s       10
+  IL_0f82: ldc.i4.s       100
+  IL_0f84: call           UnityEngine.Mathf::Clamp
+  IL_0f89: add            
+  IL_0f8a: stsfld         ThiefOverhaul::burglaryCounter
+  IL_0f8f: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_0f94: ldc.i4.s       100
+  IL_0f96: blt.s          4103
+  IL_0f98: ldsfld         ThiefOverhaul::playerEntity
+  IL_0f9d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_CrimeCommitted
+  IL_0fa2: ldc.i4.3       
+  IL_0fa3: bge            4293
+  IL_0fa8: ldstr          "'Guards! Guards! We're being robbed!'"
+  IL_0fad: ldc.i4.0       
+  IL_0fae: ldnull         
+  IL_0faf: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0fb4: pop            
+  IL_0fb5: ldsfld         ThiefOverhaul::playerEntity
+  IL_0fba: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MagicalConcealmentFlags
+  IL_0fbf: brfalse.s      4076
+  IL_0fc1: ldsfld         ThiefOverhaul::playerEntity
+  IL_0fc6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0fcb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0fd0: call           DaggerfallWorkshop.Game.Utility.Dice100::FailedRoll
+  IL_0fd5: brfalse.s      4076
+  IL_0fd7: ldsfld         ThiefOverhaul::playerEntity
+  IL_0fdc: ldc.i4.0       
+  IL_0fdd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_MagicalConcealmentFlags
+  IL_0fe2: ldstr          "Your magical concealment is broken"
+  IL_0fe7: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0fec: ldsfld         ThiefOverhaul::playerEntity
+  IL_0ff1: ldc.i4.3       
+  IL_0ff2: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_0ff7: ldsfld         ThiefOverhaul::playerEntity
+  IL_0ffc: ldc.i4.1       
+  IL_0ffd: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SpawnCityGuards
+  IL_1002: br             4293
+  IL_1007: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_100c: brtrue.s       4173
+  IL_100e: call           ThiefOverhaul::BurglaryString1
+  IL_1013: ldc.i4.0       
+  IL_1014: ldnull         
+  IL_1015: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_101a: pop            
+  IL_101b: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_1020: ldc.i4.s       100
+  IL_1022: ldc.i4         200
+  IL_1027: call           UnityEngine.Random::Range
+  IL_102c: ldsfld         ThiefOverhaul::playerEntity
+  IL_1031: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1036: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_103b: sub            
+  IL_103c: ldc.i4.s       10
+  IL_103e: ldc.i4.s       100
+  IL_1040: call           UnityEngine.Mathf::Clamp
+  IL_1045: add            
+  IL_1046: stsfld         ThiefOverhaul::burglaryCounter
+  IL_104b: br.s           4293
+  IL_104d: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_1052: ldc.i4.s       50
+  IL_1054: bge.s          4245
+  IL_1056: call           ThiefOverhaul::burglaryString2
+  IL_105b: ldc.i4.0       
+  IL_105c: ldnull         
+  IL_105d: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1062: pop            
+  IL_1063: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_1068: ldc.i4.s       100
+  IL_106a: ldc.i4         200
+  IL_106f: call           UnityEngine.Random::Range
+  IL_1074: ldsfld         ThiefOverhaul::playerEntity
+  IL_1079: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_107e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_1083: sub            
+  IL_1084: ldc.i4.s       10
+  IL_1086: ldc.i4.s       100
+  IL_1088: call           UnityEngine.Mathf::Clamp
+  IL_108d: add            
+  IL_108e: stsfld         ThiefOverhaul::burglaryCounter
+  IL_1093: br.s           4293
+  IL_1095: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_109a: ldc.i4.s       100
+  IL_109c: ldc.i4         200
+  IL_10a1: call           UnityEngine.Random::Range
+  IL_10a6: ldsfld         ThiefOverhaul::playerEntity
+  IL_10ab: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_10b0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_10b5: sub            
+  IL_10b6: ldc.i4.s       10
+  IL_10b8: ldc.i4.s       100
+  IL_10ba: call           UnityEngine.Mathf::Clamp
+  IL_10bf: add            
+  IL_10c0: stsfld         ThiefOverhaul::burglaryCounter
+  IL_10c5: ldsfld         ThiefOverhaul::playerEntity
+  IL_10ca: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10cf: ldc.i4.4       
+  IL_10d0: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_10d5: stloc.0        
+  IL_10d6: ldsfld         ThiefOverhaul::playerEntity
+  IL_10db: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10e0: ldc.i4.5       
+  IL_10e1: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_10e6: stloc.1        
+  IL_10e7: ldsfld         ThiefOverhaul::playerEntity
+  IL_10ec: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10f1: ldc.i4.8       
+  IL_10f2: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_10f7: stloc.2        
+  IL_10f8: ldsfld         ThiefOverhaul::playerEntity
+  IL_10fd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1102: ldc.i4.s       9
+  IL_1104: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1109: stloc.3        
+  IL_110a: ldsfld         ThiefOverhaul::playerEntity
+  IL_110f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1114: ldc.i4.2       
+  IL_1115: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_111a: stloc.s        local(0x0004)
+  IL_111c: ldsfld         ThiefOverhaul::playerEntity
+  IL_1121: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1126: ldc.i4.3       
+  IL_1127: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_112c: stloc.s        local(0x0005)
+  IL_112e: ldsfld         ThiefOverhaul::playerEntity
+  IL_1133: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1138: ldc.i4.6       
+  IL_1139: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_113e: stloc.s        local(0x0006)
+  IL_1140: ldsfld         ThiefOverhaul::playerEntity
+  IL_1145: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_114a: ldc.i4.7       
+  IL_114b: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1150: stloc.s        local(0x0007)
+  IL_1152: ldsfld         ThiefOverhaul::playerEntity
+  IL_1157: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_115c: ldc.i4.s       10
+  IL_115e: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1163: stloc.s        local(0x0008)
+  IL_1165: ldsfld         ThiefOverhaul::playerEntity
+  IL_116a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_116f: ldc.i4.s       11
+  IL_1171: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1176: stloc.s        local(0x0009)
+  IL_1178: ldloc.0        
+  IL_1179: brfalse.s      4497
+  IL_117b: ldloc.0        
+  IL_117c: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1181: ldc.i4         546
+  IL_1186: bne.un.s       4497
+  IL_1188: ldc.i4.s       20
+  IL_118a: stsfld         ThiefOverhaul::lockpickingBonus
+  IL_118f: br.s           4528
+  IL_1191: ldloc.1        
+  IL_1192: brfalse.s      4522
+  IL_1194: ldloc.1        
+  IL_1195: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_119a: ldc.i4         546
+  IL_119f: bne.un.s       4522
+  IL_11a1: ldc.i4.s       20
+  IL_11a3: stsfld         ThiefOverhaul::lockpickingBonus
+  IL_11a8: br.s           4528
+  IL_11aa: ldc.i4.0       
+  IL_11ab: stsfld         ThiefOverhaul::lockpickingBonus
+  IL_11b0: ldloc.2        
+  IL_11b1: brfalse.s      4553
+  IL_11b3: ldloc.2        
+  IL_11b4: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_11b9: ldc.i4         547
+  IL_11be: bne.un.s       4553
+  IL_11c0: ldc.i4.s       20
+  IL_11c2: stsfld         ThiefOverhaul::streetwiseBonus
+  IL_11c7: br.s           4584
+  IL_11c9: ldloc.3        
+  IL_11ca: brfalse.s      4578
+  IL_11cc: ldloc.3        
+  IL_11cd: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_11d2: ldc.i4         547
+  IL_11d7: bne.un.s       4578
+  IL_11d9: ldc.i4.s       20
+  IL_11db: stsfld         ThiefOverhaul::streetwiseBonus
+  IL_11e0: br.s           4584
+  IL_11e2: ldc.i4.0       
+  IL_11e3: stsfld         ThiefOverhaul::streetwiseBonus
+  IL_11e8: ldloc.s        local(0x0004)
+  IL_11ea: brfalse.s      4611
+  IL_11ec: ldloc.s        local(0x0004)
+  IL_11ee: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_11f3: ldc.i4         543
+  IL_11f8: bne.un.s       4611
+  IL_11fa: ldc.i4.s       20
+  IL_11fc: stsfld         ThiefOverhaul::pickpocketBonus
+  IL_1201: br.s           4644
+  IL_1203: ldloc.s        local(0x0005)
+  IL_1205: brfalse.s      4638
+  IL_1207: ldloc.s        local(0x0005)
+  IL_1209: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_120e: ldc.i4         543
+  IL_1213: bne.un.s       4638
+  IL_1215: ldc.i4.s       20
+  IL_1217: stsfld         ThiefOverhaul::pickpocketBonus
+  IL_121c: br.s           4644
+  IL_121e: ldc.i4.0       
+  IL_121f: stsfld         ThiefOverhaul::pickpocketBonus
+  IL_1224: ldloc.s        local(0x0006)
+  IL_1226: brfalse.s      4671
+  IL_1228: ldloc.s        local(0x0006)
+  IL_122a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_122f: ldc.i4         544
+  IL_1234: bne.un.s       4671
+  IL_1236: ldc.i4.s       20
+  IL_1238: stsfld         ThiefOverhaul::climbingBonus
+  IL_123d: br.s           4704
+  IL_123f: ldloc.s        local(0x0007)
+  IL_1241: brfalse.s      4698
+  IL_1243: ldloc.s        local(0x0007)
+  IL_1245: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_124a: ldc.i4         544
+  IL_124f: bne.un.s       4698
+  IL_1251: ldc.i4.s       20
+  IL_1253: stsfld         ThiefOverhaul::climbingBonus
+  IL_1258: br.s           4704
+  IL_125a: ldc.i4.0       
+  IL_125b: stsfld         ThiefOverhaul::climbingBonus
+  IL_1260: ldloc.s        local(0x0008)
+  IL_1262: brfalse.s      4731
+  IL_1264: ldloc.s        local(0x0008)
+  IL_1266: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_126b: ldc.i4         545
+  IL_1270: bne.un.s       4731
+  IL_1272: ldc.i4.s       20
+  IL_1274: stsfld         ThiefOverhaul::stealthBonus
+  IL_1279: br.s           4764
+  IL_127b: ldloc.s        local(0x0009)
+  IL_127d: brfalse.s      4758
+  IL_127f: ldloc.s        local(0x0009)
+  IL_1281: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1286: ldc.i4         545
+  IL_128b: bne.un.s       4758
+  IL_128d: ldc.i4.s       20
+  IL_128f: stsfld         ThiefOverhaul::stealthBonus
+  IL_1294: br.s           4764
+  IL_1296: ldc.i4.0       
+  IL_1297: stsfld         ThiefOverhaul::stealthBonus
+  IL_129c: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_12a1: brtrue.s       4854
+  IL_12a3: ldsfld         ThiefOverhaul::playerEntity
+  IL_12a8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentHealth
+  IL_12ad: ldc.i4.0       
+  IL_12ae: ble.s          4854
+  IL_12b0: ldc.i4.s       35
+  IL_12b2: newarr         typeref:System.Int32
+  IL_12b7: stloc.s        local(0x0011)
+  IL_12b9: ldloc.s        local(0x0011)
+  IL_12bb: ldc.i4.s       13
+  IL_12bd: ldsfld         ThiefOverhaul::lockpickingBonus
+  IL_12c2: stelem.i4      
+  IL_12c3: ldloc.s        local(0x0011)
+  IL_12c5: ldc.i4.2       
+  IL_12c6: ldsfld         ThiefOverhaul::streetwiseBonus
+  IL_12cb: stelem.i4      
+  IL_12cc: ldloc.s        local(0x0011)
+  IL_12ce: ldc.i4.s       15
+  IL_12d0: ldsfld         ThiefOverhaul::pickpocketBonus
+  IL_12d5: stelem.i4      
+  IL_12d6: ldloc.s        local(0x0011)
+  IL_12d8: ldc.i4.s       18
+  IL_12da: ldsfld         ThiefOverhaul::climbingBonus
+  IL_12df: stelem.i4      
+  IL_12e0: ldloc.s        local(0x0011)
+  IL_12e2: ldc.i4.s       16
+  IL_12e4: ldsfld         ThiefOverhaul::stealthBonus
+  IL_12e9: stelem.i4      
+  IL_12ea: ldsfld         ThiefOverhaul::playerEffectManager
+  IL_12ef: ldloc.s        local(0x0011)
+  IL_12f1: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::MergeDirectSkillMods
+  IL_12f6: ret            
+
+---- ThiefOverhaul::RestingInOpenShop rva=30f8
+  maxstack=3 locals_sig=token(0x11000008) size=123
+  IL_1304: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_1309: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_130e: brfalse.s      4989
+  IL_1310: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1315: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_131a: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_131f: stsfld         ThiefOverhaul::buildingDirectory
+  IL_1324: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1329: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_132e: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_1333: stloc.0        
+  IL_1334: ldsfld         ThiefOverhaul::buildingDirectory
+  IL_1339: ldloc.0        
+  IL_133a: ldfld          DiscoveredBuilding::buildingKey
+  IL_133f: ldloca.s       local(0x0001)
+  IL_1341: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_1346: brfalse.s      4987
+  IL_1348: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_134d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_1352: ldloc.1        
+  IL_1353: ldc.i4.0       
+  IL_1354: callvirt       DaggerfallWorkshop.Game.PlayerActivate::IsActiveQuestBuilding
+  IL_1359: brtrue.s       4985
+  IL_135b: ldloc.0        
+  IL_135c: ldfld          DiscoveredBuilding::buildingType
+  IL_1361: call           DaggerfallWorkshop.Utility.RMBLayout::IsShop
+  IL_1366: brfalse.s      4983
+  IL_1368: ldloc.0        
+  IL_1369: ldfld          DiscoveredBuilding::buildingType
+  IL_136e: call           ThiefOverhaul::BuildingOpenCheck
+  IL_1373: brfalse.s      4983
+  IL_1375: ldc.i4.1       
+  IL_1376: ret            
+  IL_1377: ldc.i4.0       
+  IL_1378: ret            
+  IL_1379: ldc.i4.0       
+  IL_137a: ret            
+  IL_137b: ldc.i4.0       
+  IL_137c: ret            
+  IL_137d: ldc.i4.0       
+  IL_137e: ret            
+
+---- ThiefOverhaul::RestingInClosedShop rva=3180
+  maxstack=3 locals_sig=token(0x11000008) size=123
+  IL_138c: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_1391: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_1396: brfalse.s      5125
+  IL_1398: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_139d: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_13a2: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_13a7: stsfld         ThiefOverhaul::buildingDirectory
+  IL_13ac: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13b1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_13b6: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_13bb: stloc.0        
+  IL_13bc: ldsfld         ThiefOverhaul::buildingDirectory
+  IL_13c1: ldloc.0        
+  IL_13c2: ldfld          DiscoveredBuilding::buildingKey
+  IL_13c7: ldloca.s       local(0x0001)
+  IL_13c9: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_13ce: brfalse.s      5123
+  IL_13d0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13d5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_13da: ldloc.1        
+  IL_13db: ldc.i4.0       
+  IL_13dc: callvirt       DaggerfallWorkshop.Game.PlayerActivate::IsActiveQuestBuilding
+  IL_13e1: brtrue.s       5121
+  IL_13e3: ldloc.0        
+  IL_13e4: ldfld          DiscoveredBuilding::buildingType
+  IL_13e9: call           DaggerfallWorkshop.Utility.RMBLayout::IsShop
+  IL_13ee: brfalse.s      5119
+  IL_13f0: ldloc.0        
+  IL_13f1: ldfld          DiscoveredBuilding::buildingType
+  IL_13f6: call           ThiefOverhaul::BuildingOpenCheck
+  IL_13fb: brtrue.s       5119
+  IL_13fd: ldc.i4.1       
+  IL_13fe: ret            
+  IL_13ff: ldc.i4.0       
+  IL_1400: ret            
+  IL_1401: ldc.i4.0       
+  IL_1402: ret            
+  IL_1403: ldc.i4.0       
+  IL_1404: ret            
+  IL_1405: ldc.i4.0       
+  IL_1406: ret            
+
+---- ThiefOverhaul::ShopShelfBurglar rva=3208
+  maxstack=4 locals_sig=token(0x11000009) size=211
+  IL_1414: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1419: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_141e: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_1423: stloc.0        
+  IL_1424: ldloc.0        
+  IL_1425: ldfld          DiscoveredBuilding::buildingType
+  IL_142a: call           DaggerfallWorkshop.Utility.RMBLayout::IsShop
+  IL_142f: brfalse        5350
+  IL_1434: ldloc.0        
+  IL_1435: ldfld          DiscoveredBuilding::buildingType
+  IL_143a: call           ThiefOverhaul::BuildingOpenCheck
+  IL_143f: brtrue         5350
+  IL_1444: ldsfld         ThiefOverhaul::playerEntity
+  IL_1449: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_144e: ldc.i4.s       16
+  IL_1450: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1455: stloc.1        
+  IL_1456: ldloc.1        
+  IL_1457: ldloc.0        
+  IL_1458: ldfld          DiscoveredBuilding::quality
+  IL_145d: ldc.i4.2       
+  IL_145e: mul            
+  IL_145f: sub            
+  IL_1460: stloc.1        
+  IL_1461: ldc.i4.1       
+  IL_1462: ldc.i4.s       100
+  IL_1464: call           UnityEngine.Random::Range
+  IL_1469: ldloc.1        
+  IL_146a: ble.s          5278
+  IL_146c: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_1471: ldc.i4.s       100
+  IL_1473: ldc.i4         300
+  IL_1478: call           UnityEngine.Random::Range
+  IL_147d: ldsfld         ThiefOverhaul::playerEntity
+  IL_1482: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1487: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_148c: sub            
+  IL_148d: ldc.i4.s       10
+  IL_148f: ldc.i4.s       100
+  IL_1491: call           UnityEngine.Mathf::Clamp
+  IL_1496: add            
+  IL_1497: stsfld         ThiefOverhaul::burglaryCounter
+  IL_149c: br.s           5325
+  IL_149e: ldc.i4.0       
+  IL_149f: ldc.i4.s       100
+  IL_14a1: call           UnityEngine.Random::Range
+  IL_14a6: ldsfld         ThiefOverhaul::playerEntity
+  IL_14ab: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_14b0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_14b5: bge.s          5325
+  IL_14b7: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_14bc: ldc.i4.s       100
+  IL_14be: bge.s          5325
+  IL_14c0: ldsfld         ThiefOverhaul::playerEntity
+  IL_14c5: ldc.i4.s       16
+  IL_14c7: ldc.i4.1       
+  IL_14c8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_14cd: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_14d2: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_14d7: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_14dc: ldc.r4         5.0
+  IL_14e1: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::RaiseTime
+  IL_14e6: ret            
+
+---- ThiefOverhaul::BurglaryString1 rva=32e8
+  maxstack=2 locals_sig=token(0x11000005) size=64
+  IL_14f4: ldc.i4.0       
+  IL_14f5: ldc.i4.6       
+  IL_14f6: call           UnityEngine.Random::Range
+  IL_14fb: stloc.0        
+  IL_14fc: ldloc.0        
+  IL_14fd: ldc.i4.1       
+  IL_14fe: sub            
+  IL_14ff: switch         [5398, 5404, 5410, 5416]
+  IL_1514: br.s           5422
+  IL_1516: ldstr          "You bump a flower pot, making it rock back and forth."
+  IL_151b: ret            
+  IL_151c: ldstr          "A startled cat knocks an item to the floor as it scampers away."
+  IL_1521: ret            
+  IL_1522: ldstr          "You stub your toe on a protruding floorboard."
+  IL_1527: ret            
+  IL_1528: ldstr          "You hear footsteps. Is someone awake in the house?"
+  IL_152d: ret            
+  IL_152e: ldstr          "A floorboard creaks loudly as you step on it."
+  IL_1533: ret            
+
+---- ThiefOverhaul::burglaryString2 rva=3334
+  maxstack=2 locals_sig=token(0x11000005) size=64
+  IL_1540: ldc.i4.0       
+  IL_1541: ldc.i4.6       
+  IL_1542: call           UnityEngine.Random::Range
+  IL_1547: stloc.0        
+  IL_1548: ldloc.0        
+  IL_1549: ldc.i4.1       
+  IL_154a: sub            
+  IL_154b: switch         [5474, 5480, 5486, 5492]
+  IL_1560: br.s           5498
+  IL_1562: ldstr          "'Hello? Is someone there?'"
+  IL_1567: ret            
+  IL_1568: ldstr          "'I think there's someone in the house!'"
+  IL_156d: ret            
+  IL_156e: ldstr          "'Call the guards dear, I think there's someone here.'"
+  IL_1573: ret            
+  IL_1574: ldstr          "'Did you hear that?'"
+  IL_1579: ret            
+  IL_157a: ldstr          "You hear voices from somewhere else in the house."
+  IL_157f: ret            
+
+---- ThiefOverhaul::StealthArmor rva=3380
+  maxstack=2 locals_sig=token(0x1100000A) size=379
+  IL_158c: ldsfld         ThiefOverhaul::playerEntity
+  IL_1591: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1596: ldc.i4.s       13
+  IL_1598: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_159d: stloc.0        
+  IL_159e: ldsfld         ThiefOverhaul::playerEntity
+  IL_15a3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_15a8: ldc.i4.s       15
+  IL_15aa: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_15af: stloc.1        
+  IL_15b0: ldsfld         ThiefOverhaul::playerEntity
+  IL_15b5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_15ba: ldc.i4.s       18
+  IL_15bc: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_15c1: stloc.2        
+  IL_15c2: ldsfld         ThiefOverhaul::playerEntity
+  IL_15c7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_15cc: ldc.i4.s       23
+  IL_15ce: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_15d3: stloc.3        
+  IL_15d4: ldsfld         ThiefOverhaul::playerEntity
+  IL_15d9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_15de: ldc.i4.s       12
+  IL_15e0: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_15e5: stloc.s        local(0x0004)
+  IL_15e7: ldc.i4.0       
+  IL_15e8: stloc.s        local(0x0005)
+  IL_15ea: ldloc.2        
+  IL_15eb: brfalse.s      5666
+  IL_15ed: ldloc.2        
+  IL_15ee: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_15f3: ldc.i4         3840
+  IL_15f8: and            
+  IL_15f9: stloc.s        local(0x0006)
+  IL_15fb: ldloc.s        local(0x0006)
+  IL_15fd: brfalse.s      5642
+  IL_15ff: ldloc.s        local(0x0006)
+  IL_1601: ldc.i4         256
+  IL_1606: beq.s          5650
+  IL_1608: br.s           5659
+  IL_160a: ldloc.s        local(0x0005)
+  IL_160c: ldc.i4.1       
+  IL_160d: add            
+  IL_160e: stloc.s        local(0x0005)
+  IL_1610: br.s           5666
+  IL_1612: ldloc.s        local(0x0005)
+  IL_1614: ldc.i4.s       10
+  IL_1616: add            
+  IL_1617: stloc.s        local(0x0005)
+  IL_1619: br.s           5666
+  IL_161b: ldloc.s        local(0x0005)
+  IL_161d: ldc.i4.s       15
+  IL_161f: add            
+  IL_1620: stloc.s        local(0x0005)
+  IL_1622: ldloc.3        
+  IL_1623: brfalse.s      5721
+  IL_1625: ldloc.3        
+  IL_1626: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_162b: ldc.i4         3840
+  IL_1630: and            
+  IL_1631: stloc.s        local(0x0006)
+  IL_1633: ldloc.s        local(0x0006)
+  IL_1635: brfalse.s      5698
+  IL_1637: ldloc.s        local(0x0006)
+  IL_1639: ldc.i4         256
+  IL_163e: beq.s          5706
+  IL_1640: br.s           5714
+  IL_1642: ldloc.s        local(0x0005)
+  IL_1644: ldc.i4.2       
+  IL_1645: add            
+  IL_1646: stloc.s        local(0x0005)
+  IL_1648: br.s           5721
+  IL_164a: ldloc.s        local(0x0005)
+  IL_164c: ldc.i4.5       
+  IL_164d: add            
+  IL_164e: stloc.s        local(0x0005)
+  IL_1650: br.s           5721
+  IL_1652: ldloc.s        local(0x0005)
+  IL_1654: ldc.i4.s       10
+  IL_1656: add            
+  IL_1657: stloc.s        local(0x0005)
+  IL_1659: ldloc.1        
+  IL_165a: brfalse.s      5775
+  IL_165c: ldloc.1        
+  IL_165d: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_1662: ldc.i4         3840
+  IL_1667: and            
+  IL_1668: stloc.s        local(0x0006)
+  IL_166a: ldloc.s        local(0x0006)
+  IL_166c: brfalse.s      5753
+  IL_166e: ldloc.s        local(0x0006)
+  IL_1670: ldc.i4         256
+  IL_1675: beq.s          5761
+  IL_1677: br.s           5769
+  IL_1679: ldloc.s        local(0x0005)
+  IL_167b: ldc.i4.1       
+  IL_167c: add            
+  IL_167d: stloc.s        local(0x0005)
+  IL_167f: br.s           5775
+  IL_1681: ldloc.s        local(0x0005)
+  IL_1683: ldc.i4.4       
+  IL_1684: add            
+  IL_1685: stloc.s        local(0x0005)
+  IL_1687: br.s           5775
+  IL_1689: ldloc.s        local(0x0005)
+  IL_168b: ldc.i4.6       
+  IL_168c: add            
+  IL_168d: stloc.s        local(0x0005)
+  IL_168f: ldloc.0        
+  IL_1690: brfalse.s      5829
+  IL_1692: ldloc.0        
+  IL_1693: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_1698: ldc.i4         3840
+  IL_169d: and            
+  IL_169e: stloc.s        local(0x0006)
+  IL_16a0: ldloc.s        local(0x0006)
+  IL_16a2: brfalse.s      5807
+  IL_16a4: ldloc.s        local(0x0006)
+  IL_16a6: ldc.i4         256
+  IL_16ab: beq.s          5815
+  IL_16ad: br.s           5823
+  IL_16af: ldloc.s        local(0x0005)
+  IL_16b1: ldc.i4.1       
+  IL_16b2: add            
+  IL_16b3: stloc.s        local(0x0005)
+  IL_16b5: br.s           5829
+  IL_16b7: ldloc.s        local(0x0005)
+  IL_16b9: ldc.i4.4       
+  IL_16ba: add            
+  IL_16bb: stloc.s        local(0x0005)
+  IL_16bd: br.s           5829
+  IL_16bf: ldloc.s        local(0x0005)
+  IL_16c1: ldc.i4.6       
+  IL_16c2: add            
+  IL_16c3: stloc.s        local(0x0005)
+  IL_16c5: ldloc.s        local(0x0004)
+  IL_16c7: brfalse.s      5883
+  IL_16c9: ldloc.s        local(0x0004)
+  IL_16cb: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_16d0: ldc.i4         3840
+  IL_16d5: and            
+  IL_16d6: stloc.s        local(0x0006)
+  IL_16d8: ldloc.s        local(0x0006)
+  IL_16da: brfalse.s      5863
+  IL_16dc: ldloc.s        local(0x0006)
+  IL_16de: ldc.i4         256
+  IL_16e3: beq.s          5869
+  IL_16e5: br.s           5877
+  IL_16e7: ldloc.s        local(0x0005)
+  IL_16e9: stloc.s        local(0x0005)
+  IL_16eb: br.s           5883
+  IL_16ed: ldloc.s        local(0x0005)
+  IL_16ef: ldc.i4.2       
+  IL_16f0: add            
+  IL_16f1: stloc.s        local(0x0005)
+  IL_16f3: br.s           5883
+  IL_16f5: ldloc.s        local(0x0005)
+  IL_16f7: ldc.i4.5       
+  IL_16f8: add            
+  IL_16f9: stloc.s        local(0x0005)
+  IL_16fb: ldarg.0        
+  IL_16fc: brfalse.s      5892
+  IL_16fe: ldloc.s        local(0x0005)
+  IL_1700: ldc.i4.2       
+  IL_1701: div            
+  IL_1702: stloc.s        local(0x0005)
+  IL_1704: ldloc.s        local(0x0005)
+  IL_1706: ret            
+
+---- ThiefOverhaul::BuildingOpenCheck rva=3508
+  maxstack=2 locals_sig=token(0x1100000B) size=62
+  IL_1714: ldarg.0        
+  IL_1715: stloc.0        
+  IL_1716: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_171b: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_1720: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_1725: ldfld          DaggerfallWorkshop.Utility.DaggerfallDateTime::Hour
+  IL_172a: stloc.1        
+  IL_172b: ldarg.0        
+  IL_172c: ldc.i4.s       11
+  IL_172e: bne.un.s       5938
+  IL_1730: ldc.i4.1       
+  IL_1731: ret            
+  IL_1732: ldloc.0        
+  IL_1733: ldc.i4.s       18
+  IL_1735: bge.s          5950
+  IL_1737: ldarg.0        
+  IL_1738: call           DaggerfallWorkshop.Game.PlayerActivate::IsBuildingOpen
+  IL_173d: ret            
+  IL_173e: ldloc.0        
+  IL_173f: ldc.i4.s       22
+  IL_1741: bgt.s          5968
+  IL_1743: ldloc.1        
+  IL_1744: ldc.i4.6       
+  IL_1745: blt.s          5966
+  IL_1747: ldloc.1        
+  IL_1748: ldc.i4.s       18
+  IL_174a: bgt.s          5966
+  IL_174c: ldc.i4.1       
+  IL_174d: ret            
+  IL_174e: ldc.i4.0       
+  IL_174f: ret            
+  IL_1750: ldc.i4.1       
+  IL_1751: ret            
+
+---- ThiefOverhaul::SneakIntoHouse rva=3554
+  maxstack=4 locals_sig=token(0x1100000C) size=268
+  IL_1760: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1765: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_176a: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_176f: stsfld         ThiefOverhaul::buildingDirectory
+  IL_1774: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1779: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_177e: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_1783: stloc.0        
+  IL_1784: ldloc.0        
+  IL_1785: ldfld          DiscoveredBuilding::buildingType
+  IL_178a: call           ThiefOverhaul::BuildingOpenCheck
+  IL_178f: stloc.1        
+  IL_1790: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1795: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_179a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_179f: brfalse        6251
+  IL_17a4: ldloc.1        
+  IL_17a5: brtrue         6251
+  IL_17aa: ldsfld         ThiefOverhaul::buildingDirectory
+  IL_17af: ldnull         
+  IL_17b0: call           UnityEngine.Object::op_Inequality
+  IL_17b5: brfalse        6251
+  IL_17ba: ldsfld         ThiefOverhaul::buildingDirectory
+  IL_17bf: ldloc.0        
+  IL_17c0: ldfld          DiscoveredBuilding::buildingKey
+  IL_17c5: ldloca.s       local(0x0002)
+  IL_17c7: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_17cc: brfalse        6251
+  IL_17d1: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_17d6: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_17db: ldloc.2        
+  IL_17dc: ldc.i4.0       
+  IL_17dd: callvirt       DaggerfallWorkshop.Game.PlayerActivate::IsActiveQuestBuilding
+  IL_17e2: brfalse.s      6127
+  IL_17e4: ldstr          "Active quest in this building"
+  IL_17e9: call           UnityEngine.Debug::Log
+  IL_17ee: ret            
+  IL_17ef: ldsfld         ThiefOverhaul::playerEntity
+  IL_17f4: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_17f9: ldc.i4.s       16
+  IL_17fb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1800: stloc.3        
+  IL_1801: ldloc.3        
+  IL_1802: ldloc.0        
+  IL_1803: ldfld          DiscoveredBuilding::quality
+  IL_1808: ldc.i4.2       
+  IL_1809: mul            
+  IL_180a: sub            
+  IL_180b: stloc.3        
+  IL_180c: ldc.i4.0       
+  IL_180d: ldc.i4.s       101
+  IL_180f: call           UnityEngine.Random::Range
+  IL_1814: ldloc.3        
+  IL_1815: ldc.i4.s       10
+  IL_1817: sub            
+  IL_1818: ldc.i4.0       
+  IL_1819: ldc.i4.0       
+  IL_181a: call           ThiefOverhaul::StealthCalc
+  IL_181f: ble.s          6251
+  IL_1821: call           ThiefOverhaul::BurglaryString1
+  IL_1826: ldc.i4.0       
+  IL_1827: ldnull         
+  IL_1828: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_182d: pop            
+  IL_182e: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_1833: ldc.i4.s       100
+  IL_1835: ldc.i4         200
+  IL_183a: call           UnityEngine.Random::Range
+  IL_183f: ldsfld         ThiefOverhaul::playerEntity
+  IL_1844: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1849: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_184e: sub            
+  IL_184f: ldc.i4.s       10
+  IL_1851: ldc.i4.s       100
+  IL_1853: call           UnityEngine.Mathf::Clamp
+  IL_1858: add            
+  IL_1859: stsfld         ThiefOverhaul::burglaryCounter
+  IL_185e: ldsfld         ThiefOverhaul::playerEntity
+  IL_1863: ldc.i4.s       16
+  IL_1865: ldc.i4.1       
+  IL_1866: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_186b: ret            
+
+---- ThiefOverhaul::SneakCounter_OnTransitionExterior rva=366c
+  maxstack=8 locals_sig=None size=27
+  IL_186d: ldsfld         ThiefOverhaul::burglaryCounter
+  IL_1872: ldc.i4.s       100
+  IL_1874: blt.s          6273
+  IL_1876: ldsfld         ThiefOverhaul::playerEntity
+  IL_187b: ldc.i4.1       
+  IL_187c: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SpawnCityGuards
+  IL_1881: ldc.i4.0       
+  IL_1882: stsfld         ThiefOverhaul::burglaryCounter
+  IL_1887: ret            
+
+---- ThiefOverhaul::TheftItems_OnLootSpawned rva=3688
+  maxstack=4 locals_sig=token(0x1100000D) size=302
+  IL_1894: ldarg.1        
+  IL_1895: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::ContainerType
+  IL_189a: ldc.i4.5       
+  IL_189b: bne.un         6593
+  IL_18a0: ldsfld         ThiefOverhaul::playerEntity
+  IL_18a5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_18aa: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_18af: stloc.0        
+  IL_18b0: ldloc.0        
+  IL_18b1: ldc.i4.s       10
+  IL_18b3: div            
+  IL_18b4: ldc.i4.1       
+  IL_18b5: ldc.i4.s       40
+  IL_18b7: call           UnityEngine.Random::Range
+  IL_18bc: sub            
+  IL_18bd: stloc.1        
+  IL_18be: br.s           6364
+  IL_18c0: call           ThiefOverhaul::BurglaryLoot
+  IL_18c5: stloc.2        
+  IL_18c6: ldarg.1        
+  IL_18c7: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::Loot
+  IL_18cc: ldloc.2        
+  IL_18cd: ldc.i4.2       
+  IL_18ce: ldc.i4.0       
+  IL_18cf: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_18d4: ldloc.1        
+  IL_18d5: ldc.i4.1       
+  IL_18d6: sub            
+  IL_18d7: stloc.1        
+  IL_18d8: ldloc.1        
+  IL_18d9: ldc.i4.1       
+  IL_18da: sub            
+  IL_18db: stloc.1        
+  IL_18dc: ldloc.1        
+  IL_18dd: ldc.i4.0       
+  IL_18de: bgt.s          6336
+  IL_18e0: ldloc.0        
+  IL_18e1: ldc.i4.s       10
+  IL_18e3: div            
+  IL_18e4: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_18e9: brfalse.s      6431
+  IL_18eb: ldc.i4.s       28
+  IL_18ed: ldc.i4         276
+  IL_18f2: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_18f7: stloc.3        
+  IL_18f8: ldloc.3        
+  IL_18f9: ldc.i4.1       
+  IL_18fa: ldloc.0        
+  IL_18fb: ldc.i4.s       10
+  IL_18fd: div            
+  IL_18fe: call           UnityEngine.Mathf::Max
+  IL_1903: ldloc.0        
+  IL_1904: ldc.i4.s       10
+  IL_1906: mul            
+  IL_1907: call           UnityEngine.Random::Range
+  IL_190c: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::stackCount
+  IL_1911: ldarg.1        
+  IL_1912: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::Loot
+  IL_1917: ldloc.3        
+  IL_1918: ldc.i4.2       
+  IL_1919: ldc.i4.0       
+  IL_191a: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_191f: ldloc.0        
+  IL_1920: ldc.i4.s       10
+  IL_1922: div            
+  IL_1923: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1928: brfalse.s      6455
+  IL_192a: ldc.i4.s       27
+  IL_192c: ldc.i4         287
+  IL_1931: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_1936: pop            
+  IL_1937: ldloc.0        
+  IL_1938: ldc.i4.s       10
+  IL_193a: div            
+  IL_193b: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1940: brfalse.s      6593
+  IL_1942: ldc.i4.0       
+  IL_1943: ldc.i4.s       100
+  IL_1945: call           UnityEngine.Random::Range
+  IL_194a: ldc.i4.1       
+  IL_194b: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_1950: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_1955: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_195a: ldfld          BuildingData::Quality
+  IL_195f: call           UnityEngine.Random::Range
+  IL_1964: stloc.s        local(0x0005)
+  IL_1966: ldc.i4.s       50
+  IL_1968: ble.s          6517
+  IL_196a: ldloc.s        local(0x0005)
+  IL_196c: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomWeapon
+  IL_1971: stloc.s        local(0x0004)
+  IL_1973: br.s           6546
+  IL_1975: ldloc.s        local(0x0005)
+  IL_1977: ldsfld         ThiefOverhaul::playerEntity
+  IL_197c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_1981: ldsfld         ThiefOverhaul::playerEntity
+  IL_1986: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_198b: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomArmor
+  IL_1990: stloc.s        local(0x0004)
+  IL_1992: ldloc.s        local(0x0004)
+  IL_1994: ldc.r4         0.30000001192092896
+  IL_1999: ldc.r4         0.75
+  IL_199e: call           UnityEngine.Random::Range
+  IL_19a3: ldloc.s        local(0x0004)
+  IL_19a5: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_19aa: conv.r4        
+  IL_19ab: mul            
+  IL_19ac: conv.i4        
+  IL_19ad: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_19b2: ldarg.1        
+  IL_19b3: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::Loot
+  IL_19b8: ldloc.s        local(0x0004)
+  IL_19ba: ldc.i4.2       
+  IL_19bb: ldc.i4.0       
+  IL_19bc: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_19c1: ret            
+
+---- ThiefOverhaul::BurglaryLoot rva=37c4
+  maxstack=3 locals_sig=token(0x1100000E) size=200
+  IL_19d0: ldnull         
+  IL_19d1: stloc.0        
+  IL_19d2: ldsfld         ThiefOverhaul::playerEnterExit
+  IL_19d7: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_19dc: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_19e1: ldfld          BuildingData::Quality
+  IL_19e6: ldc.i4.0       
+  IL_19e7: ldc.i4.s       90
+  IL_19e9: call           UnityEngine.Random::Range
+  IL_19ee: add            
+  IL_19ef: stloc.1        
+  IL_19f0: ldloc.1        
+  IL_19f1: ldc.i4.s       70
+  IL_19f3: ble.s          6653
+  IL_19f5: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomGem
+  IL_19fa: stloc.0        
+  IL_19fb: br.s           6751
+  IL_19fd: ldloc.1        
+  IL_19fe: ldc.i4.s       30
+  IL_1a00: ble.s          6666
+  IL_1a02: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomJewellery
+  IL_1a07: stloc.0        
+  IL_1a08: br.s           6751
+  IL_1a0a: ldloc.1        
+  IL_1a0b: ldc.i4.s       10
+  IL_1a0d: ble.s          6679
+  IL_1a0f: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomReligiousItem
+  IL_1a14: stloc.0        
+  IL_1a15: br.s           6751
+  IL_1a17: ldc.i4.0       
+  IL_1a18: ldc.i4.s       10
+  IL_1a1a: call           UnityEngine.Random::Range
+  IL_1a1f: stloc.2        
+  IL_1a20: ldloc.2        
+  IL_1a21: ldc.i4.8       
+  IL_1a22: ble.s          6700
+  IL_1a24: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomBook
+  IL_1a29: stloc.0        
+  IL_1a2a: br.s           6751
+  IL_1a2c: ldloc.2        
+  IL_1a2d: ldc.i4.5       
+  IL_1a2e: ble.s          6713
+  IL_1a30: ldc.i4.1       
+  IL_1a31: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomPotion
+  IL_1a36: stloc.0        
+  IL_1a37: br.s           6751
+  IL_1a39: ldloc.2        
+  IL_1a3a: ldc.i4.2       
+  IL_1a3b: ble.s          6725
+  IL_1a3d: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomIngredient
+  IL_1a42: stloc.0        
+  IL_1a43: br.s           6751
+  IL_1a45: ldsfld         ThiefOverhaul::playerEntity
+  IL_1a4a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_1a4f: ldsfld         ThiefOverhaul::playerEntity
+  IL_1a54: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1a59: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateRandomClothing
+  IL_1a5e: stloc.0        
+  IL_1a5f: ldloc.0        
+  IL_1a60: ldc.r4         0.30000001192092896
+  IL_1a65: ldc.r4         1.100000023841858
+  IL_1a6a: call           UnityEngine.Random::Range
+  IL_1a6f: conv.i4        
+  IL_1a70: ldloc.0        
+  IL_1a71: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_1a76: mul            
+  IL_1a77: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_1a7c: ldloc.0        
+  IL_1a7d: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_1a82: ldloc.0        
+  IL_1a83: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_1a88: ble.s          6806
+  IL_1a8a: ldloc.0        
+  IL_1a8b: ldloc.0        
+  IL_1a8c: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_1a91: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_1a96: ldloc.0        
+  IL_1a97: ret            
+
+---- ThiefOverhaul::CrimeComitted rva=3898
+  maxstack=2 locals_sig=token(0x11000005) size=197
+  IL_1aa4: ldsfld         ThiefOverhaul::playerEntity
+  IL_1aa9: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_CrimeCommitted
+  IL_1aae: stloc.0        
+  IL_1aaf: ldloc.0        
+  IL_1ab0: ldc.i4.1       
+  IL_1ab1: sub            
+  IL_1ab2: switch         [6901, 6907, 6913, 6919, 6925, 6931, 6937, 6943, 6949, 6955, 6961, 6967, 6973, 6979, 6985]
+  IL_1af3: br.s           6991
+  IL_1af5: ldstr          "attempted breaking entering"
+  IL_1afa: ret            
+  IL_1afb: ldstr          "trespassing"
+  IL_1b00: ret            
+  IL_1b01: ldstr          "breaking and entering"
+  IL_1b06: ret            
+  IL_1b07: ldstr          "assault"
+  IL_1b0c: ret            
+  IL_1b0d: ldstr          "murder"
+  IL_1b12: ret            
+  IL_1b13: ldstr          "tax evasion"
+  IL_1b18: ret            
+  IL_1b19: ldstr          "criminal conspiracy"
+  IL_1b1e: ret            
+  IL_1b1f: ldstr          "vagrancy"
+  IL_1b24: ret            
+  IL_1b25: ldstr          "smuggling"
+  IL_1b2a: ret            
+  IL_1b2b: ldstr          "piracy"
+  IL_1b30: ret            
+  IL_1b31: ldstr          "high treason"
+  IL_1b36: ret            
+  IL_1b37: ldstr          "pickpocketing"
+  IL_1b3c: ret            
+  IL_1b3d: ldstr          "theft"
+  IL_1b42: ret            
+  IL_1b43: ldstr          "treason"
+  IL_1b48: ret            
+  IL_1b49: ldstr          "loan default"
+  IL_1b4e: ret            
+  IL_1b4f: ldstr          "being a "
+  IL_1b54: ldsfld         ThiefOverhaul::playerEntity
+  IL_1b59: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1b5e: box            typeref:DaggerfallWorkshop.Game.Entity.Races
+  IL_1b63: call           System.String::Concat
+  IL_1b68: ret            
+
+---- ThiefOverhaul::IsBuildingOpen rva=3969
+  maxstack=8 locals_sig=None size=36
+  IL_1b6a: ldarg.0        
+  IL_1b6b: call           DaggerfallWorkshop.Utility.RMBLayout::IsResidence
+  IL_1b70: brfalse.s      7047
+  IL_1b72: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1b77: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_1b7c: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_1b81: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_IsDay
+  IL_1b86: ret            
+  IL_1b87: ldarg.0        
+  IL_1b88: call           DaggerfallWorkshop.Game.PlayerActivate::IsBuildingOpen
+  IL_1b8d: ret            
+
+---- ThiefOverhaul::RegisterRWCommands rva=3990
+  maxstack=5 locals_sig=token(0x1100000F) size=69
+  IL_1b9c: ldstr          "[Skullduggery] Trying to register console commands."
+  IL_1ba1: call           UnityEngine.Debug::Log
+  IL_1ba6: ldsfld         AddThiefItems::name
+  IL_1bab: ldsfld         AddThiefItems::description
+  IL_1bb0: ldsfld         AddThiefItems::usage
+  IL_1bb5: ldnull         
+  IL_1bb6: ldftn          AddThiefItems::Execute
+  IL_1bbc: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_1bc1: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_1bc6: leave.s        7136
+  IL_1bc8: stloc.0        
+  IL_1bc9: ldstr          "Error Registering RealisticWagon Console commands: {0}"
+  IL_1bce: ldloc.0        
+  IL_1bcf: callvirt       System.Exception::get_Message
+  IL_1bd4: call           System.String::Format
+  IL_1bd9: call           UnityEngine.Debug::LogError
+  IL_1bde: leave.s        7136
+  IL_1be0: ret            
+
+---- ThiefOverhaul::.ctor rva=39f4
+  maxstack=8 locals_sig=None size=7
+  IL_1bf5: ldarg.0        
+  IL_1bf6: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1bfb: ret            
+
+---- ThiefOverhaul::.cctor rva=39fc
+  maxstack=1 locals_sig=None size=117
+  IL_1c08: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1c0d: stsfld         ThiefOverhaul::dfUnity
+  IL_1c12: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c17: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1c1c: stsfld         ThiefOverhaul::playerEntity
+  IL_1c21: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c26: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_1c2b: stsfld         ThiefOverhaul::playerEnterExit
+  IL_1c30: ldsfld         ThiefOverhaul::playerEntity
+  IL_1c35: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_EntityBehaviour
+  IL_1c3a: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_1c3f: stsfld         ThiefOverhaul::playerEffectManager
+  IL_1c44: ldc.i4.0       
+  IL_1c45: stsfld         ThiefOverhaul::burglaryCounter
+  IL_1c4a: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_1c4f: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::get_LastNPCClicked
+  IL_1c54: stsfld         ThiefOverhaul::npc
+  IL_1c59: ldc.i4.s       20
+  IL_1c5b: stsfld         ThiefOverhaul::lockpickingBonus
+  IL_1c60: ldc.i4.s       20
+  IL_1c62: stsfld         ThiefOverhaul::streetwiseBonus
+  IL_1c67: ldc.i4.s       20
+  IL_1c69: stsfld         ThiefOverhaul::pickpocketBonus
+  IL_1c6e: ldc.i4.s       20
+  IL_1c70: stsfld         ThiefOverhaul::climbingBonus
+  IL_1c75: ldc.i4.s       20
+  IL_1c77: stsfld         ThiefOverhaul::stealthBonus
+  IL_1c7c: ret            
+==== TYPE ThiefOverhaul.FenceWindow (fields: ['joinButtonRect', 'talkButtonRect', 'buyButtonRect', 'sellButtonRect', 'exitButtonRect', 'mainPanel', 'joinButton', 'talkButton', 'buyButton', 'sellButton', 'exitButton', 'joinLabel', 'talkLabel', 'buyLabel', 'sellLabel', 'baseTexture', 'baseTextureName', 'guild', 'guildManager', 'guildGroup', 'serviceNPC', 'npcService', 'buildingFactionId', 'isCloseWindowDeferred', 'isTalkWindowDeferred', 'isBuyDeferred', 'isSellDeferred'])
+
+---- FenceWindow::.ctor rva=3a80
+  maxstack=5 locals_sig=None size=340
+  IL_1c8c: ldarg.0        
+  IL_1c8d: ldc.r4         5.0
+  IL_1c92: ldc.r4         5.0
+  IL_1c97: ldc.r4         120.0
+  IL_1c9c: ldc.r4         7.0
+  IL_1ca1: newobj         UnityEngine.Rect::.ctor
+  IL_1ca6: stfld          FenceWindow::joinButtonRect
+  IL_1cab: ldarg.0        
+  IL_1cac: ldc.r4         5.0
+  IL_1cb1: ldc.r4         14.0
+  IL_1cb6: ldc.r4         120.0
+  IL_1cbb: ldc.r4         7.0
+  IL_1cc0: newobj         UnityEngine.Rect::.ctor
+  IL_1cc5: stfld          FenceWindow::talkButtonRect
+  IL_1cca: ldarg.0        
+  IL_1ccb: ldc.r4         5.0
+  IL_1cd0: ldc.r4         23.0
+  IL_1cd5: ldc.r4         120.0
+  IL_1cda: ldc.r4         7.0
+  IL_1cdf: newobj         UnityEngine.Rect::.ctor
+  IL_1ce4: stfld          FenceWindow::buyButtonRect
+  IL_1ce9: ldarg.0        
+  IL_1cea: ldc.r4         5.0
+  IL_1cef: ldc.r4         32.0
+  IL_1cf4: ldc.r4         120.0
+  IL_1cf9: ldc.r4         7.0
+  IL_1cfe: newobj         UnityEngine.Rect::.ctor
+  IL_1d03: stfld          FenceWindow::sellButtonRect
+  IL_1d08: ldarg.0        
+  IL_1d09: ldc.r4         44.0
+  IL_1d0e: ldc.r4         42.0
+  IL_1d13: ldc.r4         43.0
+  IL_1d18: ldc.r4         15.0
+  IL_1d1d: newobj         UnityEngine.Rect::.ctor
+  IL_1d22: stfld          FenceWindow::exitButtonRect
+  IL_1d27: ldarg.0        
+  IL_1d28: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_1d2d: stfld          FenceWindow::mainPanel
+  IL_1d32: ldarg.0        
+  IL_1d33: ldnull         
+  IL_1d34: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_1d39: stfld          FenceWindow::joinLabel
+  IL_1d3e: ldarg.0        
+  IL_1d3f: ldnull         
+  IL_1d40: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_1d45: stfld          FenceWindow::talkLabel
+  IL_1d4a: ldarg.0        
+  IL_1d4b: ldnull         
+  IL_1d4c: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_1d51: stfld          FenceWindow::buyLabel
+  IL_1d56: ldarg.0        
+  IL_1d57: ldnull         
+  IL_1d58: newobj         DaggerfallWorkshop.Game.UserInterface.TextLabel::.ctor
+  IL_1d5d: stfld          FenceWindow::sellLabel
+  IL_1d62: ldarg.0        
+  IL_1d63: ldarg.1        
+  IL_1d64: ldnull         
+  IL_1d65: ldc.i4         320
+  IL_1d6a: ldc.i4         200
+  IL_1d6f: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::.ctor
+  IL_1d74: ldarg.0        
+  IL_1d75: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_1d7a: call           UnityEngine.Color::get_clear
+  IL_1d7f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_1d84: ldarg.0        
+  IL_1d85: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1d8a: callvirt       DaggerfallWorkshop.Game.GameManager::get_GuildManager
+  IL_1d8f: stfld          FenceWindow::guildManager
+  IL_1d94: ldarg.0        
+  IL_1d95: ldarg.2        
+  IL_1d96: stfld          FenceWindow::serviceNPC
+  IL_1d9b: ldarg.0        
+  IL_1d9c: ldc.i4         805
+  IL_1da1: stfld          FenceWindow::npcService
+  IL_1da6: ldarg.0        
+  IL_1da7: ldarg.3        
+  IL_1da8: stfld          FenceWindow::guildGroup
+  IL_1dad: ldarg.0        
+  IL_1dae: ldarg.0        
+  IL_1daf: ldfld          FenceWindow::guildManager
+  IL_1db4: ldarg.3        
+  IL_1db5: ldarg.0        
+  IL_1db6: ldfld          FenceWindow::buildingFactionId
+  IL_1dbb: callvirt       DaggerfallWorkshop.Game.Guilds.GuildManager::GetGuild
+  IL_1dc0: stfld          FenceWindow::guild
+  IL_1dc5: ldstr          "guild = "
+  IL_1dca: ldarg.0        
+  IL_1dcb: ldfld          FenceWindow::guild
+  IL_1dd0: callvirt       System.Object::ToString
+  IL_1dd5: call           System.String::Concat
+  IL_1dda: call           UnityEngine.Debug::Log
+  IL_1ddf: ret            
+
+---- FenceWindow::Setup rva=3be0
+  maxstack=3 locals_sig=token(0x11000010) size=778
+  IL_1dec: ldarg.0        
+  IL_1ded: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::Setup
+  IL_1df2: ldstr          "BLANKMENU_4"
+  IL_1df7: ldc.i4.1       
+  IL_1df8: ldloca.s       local(0x0000)
+  IL_1dfa: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::TryImportTexture
+  IL_1dff: pop            
+  IL_1e00: ldstr          "Texture is:"
+  IL_1e05: ldloc.0        
+  IL_1e06: callvirt       System.Object::ToString
+  IL_1e0b: call           System.String::Concat
+  IL_1e10: call           UnityEngine.Debug::Log
+  IL_1e15: ldarg.0        
+  IL_1e16: ldloc.0        
+  IL_1e17: stfld          FenceWindow::baseTexture
+  IL_1e1c: ldarg.0        
+  IL_1e1d: ldfld          FenceWindow::mainPanel
+  IL_1e22: ldc.i4.2       
+  IL_1e23: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_1e28: ldarg.0        
+  IL_1e29: ldfld          FenceWindow::mainPanel
+  IL_1e2e: ldc.i4.2       
+  IL_1e2f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_1e34: ldarg.0        
+  IL_1e35: ldfld          FenceWindow::mainPanel
+  IL_1e3a: ldarg.0        
+  IL_1e3b: ldfld          FenceWindow::baseTexture
+  IL_1e40: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTexture
+  IL_1e45: ldarg.0        
+  IL_1e46: ldfld          FenceWindow::mainPanel
+  IL_1e4b: ldc.r4         0.0
+  IL_1e50: ldc.r4         50.0
+  IL_1e55: newobj         UnityEngine.Vector2::.ctor
+  IL_1e5a: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_1e5f: ldarg.0        
+  IL_1e60: ldfld          FenceWindow::mainPanel
+  IL_1e65: ldc.r4         130.0
+  IL_1e6a: ldc.r4         60.0
+  IL_1e6f: newobj         UnityEngine.Vector2::.ctor
+  IL_1e74: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_1e79: ldarg.0        
+  IL_1e7a: ldfld          FenceWindow::joinLabel
+  IL_1e7f: ldc.r4         0.0
+  IL_1e84: ldc.r4         1.0
+  IL_1e89: newobj         UnityEngine.Vector2::.ctor
+  IL_1e8e: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_1e93: ldarg.0        
+  IL_1e94: ldfld          FenceWindow::joinLabel
+  IL_1e99: call           UnityEngine.Color::get_gray
+  IL_1e9e: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_TextColor
+  IL_1ea3: ldarg.0        
+  IL_1ea4: ldfld          FenceWindow::joinLabel
+  IL_1ea9: call           UnityEngine.Vector2::get_one
+  IL_1eae: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_1eb3: ldarg.0        
+  IL_1eb4: ldfld          FenceWindow::joinLabel
+  IL_1eb9: ldc.i4.2       
+  IL_1eba: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_1ebf: ldarg.0        
+  IL_1ec0: ldfld          FenceWindow::joinLabel
+  IL_1ec5: ldstr          "JOIN GUILD"
+  IL_1eca: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_1ecf: ldarg.0        
+  IL_1ed0: ldarg.0        
+  IL_1ed1: ldfld          FenceWindow::joinButtonRect
+  IL_1ed6: ldarg.0        
+  IL_1ed7: ldfld          FenceWindow::mainPanel
+  IL_1edc: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_1ee1: stfld          FenceWindow::joinButton
+  IL_1ee6: ldarg.0        
+  IL_1ee7: ldfld          FenceWindow::joinButton
+  IL_1eec: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_1ef1: ldarg.0        
+  IL_1ef2: ldfld          FenceWindow::joinLabel
+  IL_1ef7: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_1efc: ldarg.0        
+  IL_1efd: ldfld          FenceWindow::joinButton
+  IL_1f02: ldarg.0        
+  IL_1f03: ldftn          FenceWindow::JoinButton_OnMouseClick
+  IL_1f09: newobj         OnMouseClickHandler::.ctor
+  IL_1f0e: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_1f13: ldarg.0        
+  IL_1f14: ldfld          FenceWindow::talkLabel
+  IL_1f19: ldc.r4         0.0
+  IL_1f1e: ldc.r4         1.0
+  IL_1f23: newobj         UnityEngine.Vector2::.ctor
+  IL_1f28: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_1f2d: ldarg.0        
+  IL_1f2e: ldfld          FenceWindow::talkLabel
+  IL_1f33: call           UnityEngine.Vector2::get_one
+  IL_1f38: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_1f3d: ldarg.0        
+  IL_1f3e: ldfld          FenceWindow::talkLabel
+  IL_1f43: ldc.i4.2       
+  IL_1f44: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_1f49: ldarg.0        
+  IL_1f4a: ldfld          FenceWindow::talkLabel
+  IL_1f4f: ldstr          "TALK"
+  IL_1f54: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_1f59: ldarg.0        
+  IL_1f5a: ldarg.0        
+  IL_1f5b: ldfld          FenceWindow::talkButtonRect
+  IL_1f60: ldarg.0        
+  IL_1f61: ldfld          FenceWindow::mainPanel
+  IL_1f66: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_1f6b: stfld          FenceWindow::talkButton
+  IL_1f70: ldarg.0        
+  IL_1f71: ldfld          FenceWindow::talkButton
+  IL_1f76: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_1f7b: ldarg.0        
+  IL_1f7c: ldfld          FenceWindow::talkLabel
+  IL_1f81: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_1f86: ldarg.0        
+  IL_1f87: ldfld          FenceWindow::talkButton
+  IL_1f8c: ldarg.0        
+  IL_1f8d: ldftn          FenceWindow::TalkButton_OnMouseClick
+  IL_1f93: newobj         OnMouseClickHandler::.ctor
+  IL_1f98: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_1f9d: ldarg.0        
+  IL_1f9e: ldfld          FenceWindow::buyLabel
+  IL_1fa3: ldc.r4         0.0
+  IL_1fa8: ldc.r4         1.0
+  IL_1fad: newobj         UnityEngine.Vector2::.ctor
+  IL_1fb2: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_1fb7: ldarg.0        
+  IL_1fb8: ldfld          FenceWindow::buyLabel
+  IL_1fbd: call           UnityEngine.Vector2::get_one
+  IL_1fc2: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_1fc7: ldarg.0        
+  IL_1fc8: ldfld          FenceWindow::buyLabel
+  IL_1fcd: ldc.i4.2       
+  IL_1fce: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_1fd3: ldarg.0        
+  IL_1fd4: ldfld          FenceWindow::buyLabel
+  IL_1fd9: ldstr          "BUY ITEMS"
+  IL_1fde: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_1fe3: ldarg.0        
+  IL_1fe4: ldarg.0        
+  IL_1fe5: ldfld          FenceWindow::buyButtonRect
+  IL_1fea: ldarg.0        
+  IL_1feb: ldfld          FenceWindow::mainPanel
+  IL_1ff0: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_1ff5: stfld          FenceWindow::buyButton
+  IL_1ffa: ldarg.0        
+  IL_1ffb: ldfld          FenceWindow::buyButton
+  IL_2000: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_2005: ldarg.0        
+  IL_2006: ldfld          FenceWindow::buyLabel
+  IL_200b: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_2010: ldarg.0        
+  IL_2011: ldfld          FenceWindow::buyButton
+  IL_2016: ldarg.0        
+  IL_2017: ldftn          FenceWindow::BuyButton_OnMouseClick
+  IL_201d: newobj         OnMouseClickHandler::.ctor
+  IL_2022: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_2027: ldarg.0        
+  IL_2028: ldfld          FenceWindow::sellLabel
+  IL_202d: ldc.r4         0.0
+  IL_2032: ldc.r4         1.0
+  IL_2037: newobj         UnityEngine.Vector2::.ctor
+  IL_203c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2041: ldarg.0        
+  IL_2042: ldfld          FenceWindow::sellLabel
+  IL_2047: call           UnityEngine.Vector2::get_one
+  IL_204c: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_ShadowPosition
+  IL_2051: ldarg.0        
+  IL_2052: ldfld          FenceWindow::sellLabel
+  IL_2057: ldc.i4.2       
+  IL_2058: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_205d: ldarg.0        
+  IL_205e: ldfld          FenceWindow::sellLabel
+  IL_2063: ldstr          "SELL ITEMS"
+  IL_2068: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_206d: ldarg.0        
+  IL_206e: ldarg.0        
+  IL_206f: ldfld          FenceWindow::sellButtonRect
+  IL_2074: ldarg.0        
+  IL_2075: ldfld          FenceWindow::mainPanel
+  IL_207a: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_207f: stfld          FenceWindow::sellButton
+  IL_2084: ldarg.0        
+  IL_2085: ldfld          FenceWindow::sellButton
+  IL_208a: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_208f: ldarg.0        
+  IL_2090: ldfld          FenceWindow::sellLabel
+  IL_2095: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_209a: ldarg.0        
+  IL_209b: ldfld          FenceWindow::sellButton
+  IL_20a0: ldarg.0        
+  IL_20a1: ldftn          FenceWindow::SellButton_OnMouseClick
+  IL_20a7: newobj         OnMouseClickHandler::.ctor
+  IL_20ac: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_20b1: ldarg.0        
+  IL_20b2: ldarg.0        
+  IL_20b3: ldfld          FenceWindow::exitButtonRect
+  IL_20b8: ldarg.0        
+  IL_20b9: ldfld          FenceWindow::mainPanel
+  IL_20be: call           DaggerfallWorkshop.Game.DaggerfallUI::AddButton
+  IL_20c3: stfld          FenceWindow::exitButton
+  IL_20c8: ldarg.0        
+  IL_20c9: ldfld          FenceWindow::exitButton
+  IL_20ce: ldarg.0        
+  IL_20cf: ldftn          FenceWindow::ExitButton_OnMouseClick
+  IL_20d5: newobj         OnMouseClickHandler::.ctor
+  IL_20da: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_20df: ldarg.0        
+  IL_20e0: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::get_NativePanel
+  IL_20e5: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_20ea: ldarg.0        
+  IL_20eb: ldfld          FenceWindow::mainPanel
+  IL_20f0: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_20f5: ret            
+
+---- FenceWindow::JoinButton_OnMouseClick rva=3ef6
+  maxstack=8 locals_sig=None size=11
+  IL_20f7: ldstr          "Join"
+  IL_20fc: call           UnityEngine.Debug::Log
+  IL_2101: ret            
+
+---- FenceWindow::TalkButton_OnMouseClick rva=3f02
+  maxstack=8 locals_sig=None size=49
+  IL_2103: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2108: ldc.i4         360
+  IL_210d: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_2112: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2117: callvirt       DaggerfallWorkshop.Game.GameManager::get_TalkManager
+  IL_211c: ldarg.0        
+  IL_211d: ldfld          FenceWindow::serviceNPC
+  IL_2122: ldc.i4.1       
+  IL_2123: ldc.i4.0       
+  IL_2124: callvirt       DaggerfallWorkshop.Game.TalkManager::TalkToStaticNPC
+  IL_2129: ldstr          "Talk"
+  IL_212e: call           UnityEngine.Debug::Log
+  IL_2133: ret            
+
+---- FenceWindow::BuyButton_OnMouseClick rva=3f34
+  maxstack=5 locals_sig=token(0x11000011) size=176
+  IL_2140: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2145: ldc.i4         360
+  IL_214a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_214f: ldarg.0        
+  IL_2150: ldfld          FenceWindow::guild
+  IL_2155: ldarg.0        
+  IL_2156: ldfld          FenceWindow::npcService
+  IL_215b: call           DaggerfallWorkshop.Game.Guilds.Services::GetService
+  IL_2160: callvirt       DaggerfallWorkshop.Game.Guilds.IGuild::CanAccessService
+  IL_2165: brtrue.s       8607
+  IL_2167: ldarg.0        
+  IL_2168: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_216d: ldarg.0        
+  IL_216e: ldc.i4.0       
+  IL_216f: ldc.i4.m1      
+  IL_2170: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_2175: dup            
+  IL_2176: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_217b: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_2180: ldc.i4         3100
+  IL_2185: ldc.i4.0       
+  IL_2186: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetRandomTokens
+  IL_218b: ldnull         
+  IL_218c: ldc.i4.1       
+  IL_218d: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetTextTokens
+  IL_2192: dup            
+  IL_2193: ldc.i4.1       
+  IL_2194: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_2199: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_219e: ret            
+  IL_219f: ldarg.0        
+  IL_21a0: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_21a5: ldc.i4.s       30
+  IL_21a7: ldc.i4.4       
+  IL_21a8: newarr         typeref:System.Object
+  IL_21ad: dup            
+  IL_21ae: ldc.i4.0       
+  IL_21af: ldarg.0        
+  IL_21b0: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_21b5: stelem.ref     
+  IL_21b6: dup            
+  IL_21b7: ldc.i4.1       
+  IL_21b8: ldarg.0        
+  IL_21b9: stelem.ref     
+  IL_21ba: dup            
+  IL_21bb: ldc.i4.2       
+  IL_21bc: ldc.i4.2       
+  IL_21bd: box            typeref:WindowModes
+  IL_21c2: stelem.ref     
+  IL_21c3: dup            
+  IL_21c4: ldc.i4.3       
+  IL_21c5: ldarg.0        
+  IL_21c6: ldfld          FenceWindow::guild
+  IL_21cb: stelem.ref     
+  IL_21cc: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::GetInstanceWithArgs
+  IL_21d1: castclass      typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow
+  IL_21d6: stloc.0        
+  IL_21d7: ldloc.0        
+  IL_21d8: ldarg.0        
+  IL_21d9: callvirt       FenceWindow::GetThiefItems
+  IL_21de: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTradeWindow::set_MerchantItems
+  IL_21e3: ldarg.0        
+  IL_21e4: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_21e9: ldloc.0        
+  IL_21ea: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_21ef: ret            
+
+---- FenceWindow::SellButton_OnMouseClick rva=3ff0
+  maxstack=6 locals_sig=None size=167
+  IL_21fc: ldstr          "Sell"
+  IL_2201: call           UnityEngine.Debug::Log
+  IL_2206: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_220b: ldc.i4         360
+  IL_2210: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_2215: ldarg.0        
+  IL_2216: ldfld          FenceWindow::guild
+  IL_221b: ldarg.0        
+  IL_221c: ldfld          FenceWindow::npcService
+  IL_2221: call           DaggerfallWorkshop.Game.Guilds.Services::GetService
+  IL_2226: callvirt       DaggerfallWorkshop.Game.Guilds.IGuild::CanAccessService
+  IL_222b: brtrue.s       8805
+  IL_222d: ldarg.0        
+  IL_222e: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2233: ldarg.0        
+  IL_2234: ldc.i4.0       
+  IL_2235: ldc.i4.m1      
+  IL_2236: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_223b: dup            
+  IL_223c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_2241: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_2246: ldc.i4         3100
+  IL_224b: ldc.i4.0       
+  IL_224c: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetRandomTokens
+  IL_2251: ldnull         
+  IL_2252: ldc.i4.1       
+  IL_2253: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetTextTokens
+  IL_2258: dup            
+  IL_2259: ldc.i4.1       
+  IL_225a: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_225f: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_2264: ret            
+  IL_2265: ldarg.0        
+  IL_2266: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_226b: ldarg.0        
+  IL_226c: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2271: ldc.i4.s       30
+  IL_2273: ldc.i4.4       
+  IL_2274: newarr         typeref:System.Object
+  IL_2279: dup            
+  IL_227a: ldc.i4.0       
+  IL_227b: ldarg.0        
+  IL_227c: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_2281: stelem.ref     
+  IL_2282: dup            
+  IL_2283: ldc.i4.1       
+  IL_2284: ldarg.0        
+  IL_2285: stelem.ref     
+  IL_2286: dup            
+  IL_2287: ldc.i4.2       
+  IL_2288: ldc.i4.5       
+  IL_2289: box            typeref:WindowModes
+  IL_228e: stelem.ref     
+  IL_228f: dup            
+  IL_2290: ldc.i4.3       
+  IL_2291: ldarg.0        
+  IL_2292: ldfld          FenceWindow::guild
+  IL_2297: stelem.ref     
+  IL_2298: call           DaggerfallWorkshop.Game.UserInterfaceWindows.UIWindowFactory::GetInstanceWithArgs
+  IL_229d: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_22a2: ret            
+
+---- FenceWindow::ExitButton_OnMouseClick rva=40a3
+  maxstack=8 locals_sig=None size=32
+  IL_22a4: ldstr          "Exit"
+  IL_22a9: call           UnityEngine.Debug::Log
+  IL_22ae: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_22b3: ldc.i4         360
+  IL_22b8: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_22bd: ldarg.0        
+  IL_22be: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_22c3: ret            
+
+---- FenceWindow::GetThiefItems rva=40c4
+  maxstack=5 locals_sig=None size=127
+  IL_22d0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_22d5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_22da: pop            
+  IL_22db: newobj         DaggerfallWorkshop.Game.Items.ItemCollection::.ctor
+  IL_22e0: dup            
+  IL_22e1: ldc.i4.s       27
+  IL_22e3: ldc.i4         546
+  IL_22e8: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_22ed: ldc.i4.2       
+  IL_22ee: ldc.i4.0       
+  IL_22ef: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_22f4: dup            
+  IL_22f5: ldc.i4.s       27
+  IL_22f7: ldc.i4         547
+  IL_22fc: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2301: ldc.i4.2       
+  IL_2302: ldc.i4.0       
+  IL_2303: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2308: dup            
+  IL_2309: ldc.i4.s       27
+  IL_230b: ldc.i4         543
+  IL_2310: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2315: ldc.i4.2       
+  IL_2316: ldc.i4.0       
+  IL_2317: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_231c: dup            
+  IL_231d: ldc.i4.s       27
+  IL_231f: ldc.i4         544
+  IL_2324: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2329: ldc.i4.2       
+  IL_232a: ldc.i4.0       
+  IL_232b: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2330: dup            
+  IL_2331: ldc.i4.s       27
+  IL_2333: ldc.i4         545
+  IL_2338: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_233d: ldc.i4.2       
+  IL_233e: ldc.i4.0       
+  IL_233f: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2344: ldstr          "GetThiefItems finished."
+  IL_2349: call           UnityEngine.Debug::Log
+  IL_234e: ret            
+==== TYPE ThiefOverhaul.ItemLockpicks (fields: ['itemEquipTable'])
+
+---- ItemLockpicks::.ctor rva=414f
+  maxstack=8 locals_sig=None size=35
+  IL_2350: ldarg.0        
+  IL_2351: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2356: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_235b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_2360: stfld          ItemLockpicks::itemEquipTable
+  IL_2365: ldarg.0        
+  IL_2366: ldc.i4.s       27
+  IL_2368: ldc.i4         546
+  IL_236d: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_2372: ret            
+
+---- ItemLockpicks::GetEquipSlot rva=4173
+  maxstack=8 locals_sig=None size=14
+  IL_2374: ldarg.0        
+  IL_2375: ldfld          ItemLockpicks::itemEquipTable
+  IL_237a: ldc.i4.4       
+  IL_237b: ldc.i4.5       
+  IL_237c: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetFirstSlot
+  IL_2381: ret            
+
+---- ItemLockpicks::GetEquipSound rva=4182
+  maxstack=8 locals_sig=None size=6
+  IL_2383: ldc.i4         418
+  IL_2388: ret            
+
+---- ItemLockpicks::GetSaveData rva=4189
+  maxstack=8 locals_sig=None size=28
+  IL_238a: ldarg.0        
+  IL_238b: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_2390: dup            
+  IL_2391: ldtoken        typedef:ThiefOverhaul.ItemLockpicks
+  IL_2396: call           System.Type::GetTypeFromHandle
+  IL_239b: callvirt       System.Object::ToString
+  IL_23a0: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_23a5: ret            
+==== TYPE ThiefOverhaul.ItemMark (fields: ['itemEquipTable'])
+
+---- ItemMark::.ctor rva=41a6
+  maxstack=8 locals_sig=None size=35
+  IL_23a7: ldarg.0        
+  IL_23a8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_23ad: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_23b2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_23b7: stfld          ItemMark::itemEquipTable
+  IL_23bc: ldarg.0        
+  IL_23bd: ldc.i4.s       27
+  IL_23bf: ldc.i4         547
+  IL_23c4: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_23c9: ret            
+
+---- ItemMark::GetEquipSlot rva=41ca
+  maxstack=8 locals_sig=None size=15
+  IL_23cb: ldarg.0        
+  IL_23cc: ldfld          ItemMark::itemEquipTable
+  IL_23d1: ldc.i4.8       
+  IL_23d2: ldc.i4.s       9
+  IL_23d4: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetFirstSlot
+  IL_23d9: ret            
+
+---- ItemMark::GetEquipSound rva=41da
+  maxstack=8 locals_sig=None size=6
+  IL_23db: ldc.i4         381
+  IL_23e0: ret            
+
+---- ItemMark::GetSaveData rva=41e1
+  maxstack=8 locals_sig=None size=28
+  IL_23e2: ldarg.0        
+  IL_23e3: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_23e8: dup            
+  IL_23e9: ldtoken        typedef:ThiefOverhaul.ItemMark
+  IL_23ee: call           System.Type::GetTypeFromHandle
+  IL_23f3: callvirt       System.Object::ToString
+  IL_23f8: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_23fd: ret            
+==== TYPE ThiefOverhaul.ItemBracelet (fields: ['itemEquipTable'])
+
+---- ItemBracelet::.ctor rva=41fe
+  maxstack=8 locals_sig=None size=35
+  IL_23ff: ldarg.0        
+  IL_2400: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2405: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_240a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_240f: stfld          ItemBracelet::itemEquipTable
+  IL_2414: ldarg.0        
+  IL_2415: ldc.i4.s       27
+  IL_2417: ldc.i4         543
+  IL_241c: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_2421: ret            
+
+---- ItemBracelet::GetEquipSlot rva=4222
+  maxstack=8 locals_sig=None size=14
+  IL_2423: ldarg.0        
+  IL_2424: ldfld          ItemBracelet::itemEquipTable
+  IL_2429: ldc.i4.2       
+  IL_242a: ldc.i4.3       
+  IL_242b: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetFirstSlot
+  IL_2430: ret            
+
+---- ItemBracelet::GetEquipSound rva=4231
+  maxstack=8 locals_sig=None size=6
+  IL_2432: ldc.i4         383
+  IL_2437: ret            
+
+---- ItemBracelet::GetSaveData rva=4238
+  maxstack=8 locals_sig=None size=28
+  IL_2439: ldarg.0        
+  IL_243a: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_243f: dup            
+  IL_2440: ldtoken        typedef:ThiefOverhaul.ItemBracelet
+  IL_2445: call           System.Type::GetTypeFromHandle
+  IL_244a: callvirt       System.Object::ToString
+  IL_244f: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_2454: ret            
+==== TYPE ThiefOverhaul.ItemRope (fields: ['itemEquipTable'])
+
+---- ItemRope::.ctor rva=4255
+  maxstack=8 locals_sig=None size=35
+  IL_2456: ldarg.0        
+  IL_2457: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_245c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2461: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_2466: stfld          ItemRope::itemEquipTable
+  IL_246b: ldarg.0        
+  IL_246c: ldc.i4.s       27
+  IL_246e: ldc.i4         544
+  IL_2473: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_2478: ret            
+
+---- ItemRope::GetEquipSlot rva=4279
+  maxstack=8 locals_sig=None size=14
+  IL_247a: ldarg.0        
+  IL_247b: ldfld          ItemRope::itemEquipTable
+  IL_2480: ldc.i4.6       
+  IL_2481: ldc.i4.7       
+  IL_2482: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetFirstSlot
+  IL_2487: ret            
+
+---- ItemRope::GetEquipSound rva=41da
+  maxstack=8 locals_sig=None size=6
+  IL_23db: ldc.i4         381
+  IL_23e0: ret            
+
+---- ItemRope::GetSaveData rva=4288
+  maxstack=8 locals_sig=None size=28
+  IL_2489: ldarg.0        
+  IL_248a: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_248f: dup            
+  IL_2490: ldtoken        typedef:ThiefOverhaul.ItemRope
+  IL_2495: call           System.Type::GetTypeFromHandle
+  IL_249a: callvirt       System.Object::ToString
+  IL_249f: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_24a4: ret            
+==== TYPE ThiefOverhaul.ItemPebbles (fields: ['itemEquipTable'])
+
+---- ItemPebbles::.ctor rva=42a5
+  maxstack=8 locals_sig=None size=35
+  IL_24a6: ldarg.0        
+  IL_24a7: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_24ac: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_24b1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_24b6: stfld          ItemPebbles::itemEquipTable
+  IL_24bb: ldarg.0        
+  IL_24bc: ldc.i4.s       27
+  IL_24be: ldc.i4         545
+  IL_24c3: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_24c8: ret            
+
+---- ItemPebbles::GetEquipSlot rva=42c9
+  maxstack=8 locals_sig=None size=16
+  IL_24ca: ldarg.0        
+  IL_24cb: ldfld          ItemPebbles::itemEquipTable
+  IL_24d0: ldc.i4.s       10
+  IL_24d2: ldc.i4.s       10
+  IL_24d4: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetFirstSlot
+  IL_24d9: ret            
+
+---- ItemPebbles::GetEquipSound rva=41da
+  maxstack=8 locals_sig=None size=6
+  IL_23db: ldc.i4         381
+  IL_23e0: ret            
+
+---- ItemPebbles::GetSaveData rva=42da
+  maxstack=8 locals_sig=None size=28
+  IL_24db: ldarg.0        
+  IL_24dc: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_24e1: dup            
+  IL_24e2: ldtoken        typedef:ThiefOverhaul.ItemPebbles
+  IL_24e7: call           System.Type::GetTypeFromHandle
+  IL_24ec: callvirt       System.Object::ToString
+  IL_24f1: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_24f6: ret            
+==== TYPE .AddThiefItems (fields: ['name', 'description', 'usage'])
+
+---- AddThiefItems::Execute rva=42f8
+  maxstack=5 locals_sig=None size=120
+  IL_2504: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2509: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_250e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_2513: dup            
+  IL_2514: ldc.i4.s       27
+  IL_2516: ldc.i4         546
+  IL_251b: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2520: ldc.i4.2       
+  IL_2521: ldc.i4.0       
+  IL_2522: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2527: dup            
+  IL_2528: ldc.i4.s       27
+  IL_252a: ldc.i4         547
+  IL_252f: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2534: ldc.i4.2       
+  IL_2535: ldc.i4.0       
+  IL_2536: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_253b: dup            
+  IL_253c: ldc.i4.s       27
+  IL_253e: ldc.i4         543
+  IL_2543: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2548: ldc.i4.2       
+  IL_2549: ldc.i4.0       
+  IL_254a: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_254f: dup            
+  IL_2550: ldc.i4.s       27
+  IL_2552: ldc.i4         544
+  IL_2557: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_255c: ldc.i4.2       
+  IL_255d: ldc.i4.0       
+  IL_255e: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2563: ldc.i4.s       27
+  IL_2565: ldc.i4         545
+  IL_256a: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_256f: ldc.i4.2       
+  IL_2570: ldc.i4.0       
+  IL_2571: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2576: ldstr          "Thief items added to inventory"
+  IL_257b: ret            
+
+---- AddThiefItems::.cctor rva=437c
+  maxstack=8 locals_sig=None size=31
+  IL_257d: ldstr          "add_thiefitems"
+  IL_2582: stsfld         AddThiefItems::name
+  IL_2587: ldstr          "Adds all thief items to player inventory"
+  IL_258c: stsfld         AddThiefItems::description
+  IL_2591: ldstr          "add_thiefitems"
+  IL_2596: stsfld         AddThiefItems::usage
+  IL_259b: ret            
+==== TYPE .<>c (fields: ['<>9', '<>9__21_0', '<>9__21_1', '<>9__23_0', '<>9__23_1', '<>9__23_2', '<>9__23_3', '<>9__23_4'])
+
+---- <>c::.cctor rva=439c
+  maxstack=8 locals_sig=None size=11
+  IL_259d: newobj         <>c::.ctor
+  IL_25a2: stsfld         <>c::<>9
+  IL_25a7: ret            
+
+---- <>c::.ctor rva=43a8
+  maxstack=8 locals_sig=None size=7
+  IL_25a9: ldarg.0        
+  IL_25aa: call           System.Object::.ctor
+  IL_25af: ret            
+
+---- <>c::<Init>b__21_0 rva=43b0
+  maxstack=8 locals_sig=None size=6
+  IL_25b1: call           ThiefOverhaul::RestingInOpenShop
+  IL_25b6: ret            
+
+---- <>c::<Init>b__21_1 rva=43b7
+  maxstack=8 locals_sig=None size=6
+  IL_25b8: call           ThiefOverhaul::RestingInClosedShop
+  IL_25bd: ret            
+
+---- <>c::<Start>b__23_0 rva=43c0
+  maxstack=3 locals_sig=token(0x11000005) size=77
+  IL_25cc: ldsfld         ThiefOverhaul::playerEntity
+  IL_25d1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_25d6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveAgility
+  IL_25db: ldsfld         ThiefOverhaul::playerEntity
+  IL_25e0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_25e5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_25ea: add            
+  IL_25eb: ldc.i4.2       
+  IL_25ec: div            
+  IL_25ed: ldc.i4.s       50
+  IL_25ef: sub            
+  IL_25f0: ldsfld         ThiefOverhaul::playerEntity
+  IL_25f5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_25fa: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_25ff: ldc.i4.s       10
+  IL_2601: div            
+  IL_2602: ldc.i4.5       
+  IL_2603: sub            
+  IL_2604: stloc.0        
+  IL_2605: ldarg.2        
+  IL_2606: ldc.i4.4       
+  IL_2607: mul            
+  IL_2608: starg.s        argument(0x0002)
+  IL_260a: ldloc.0        
+  IL_260b: add            
+  IL_260c: ldarg.2        
+  IL_260d: sub            
+  IL_260e: ldarg.3        
+  IL_260f: add            
+  IL_2610: ldc.i4.5       
+  IL_2611: ldc.i4.s       95
+  IL_2613: call           UnityEngine.Mathf::Clamp
+  IL_2618: ret            
+
+---- <>c::<Start>b__23_1 rva=441c
+  maxstack=3 locals_sig=token(0x11000005) size=77
+  IL_2628: ldsfld         ThiefOverhaul::playerEntity
+  IL_262d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2632: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveAgility
+  IL_2637: ldsfld         ThiefOverhaul::playerEntity
+  IL_263c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2641: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_2646: add            
+  IL_2647: ldc.i4.2       
+  IL_2648: div            
+  IL_2649: ldc.i4.s       50
+  IL_264b: sub            
+  IL_264c: ldsfld         ThiefOverhaul::playerEntity
+  IL_2651: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2656: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_265b: ldc.i4.s       10
+  IL_265d: div            
+  IL_265e: ldc.i4.5       
+  IL_265f: sub            
+  IL_2660: stloc.0        
+  IL_2661: ldarg.1        
+  IL_2662: ldc.i4.4       
+  IL_2663: mul            
+  IL_2664: starg.s        argument(0x0001)
+  IL_2666: ldloc.0        
+  IL_2667: add            
+  IL_2668: ldarg.1        
+  IL_2669: sub            
+  IL_266a: ldarg.2        
+  IL_266b: add            
+  IL_266c: ldc.i4.5       
+  IL_266d: ldc.i4.s       95
+  IL_266f: call           UnityEngine.Mathf::Clamp
+  IL_2674: ret            
+
+---- <>c::<Start>b__23_2 rva=4478
+  maxstack=3 locals_sig=token(0x11000012) size=148
+  IL_2684: ldsfld         ThiefOverhaul::playerEntity
+  IL_2689: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_268e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveAgility
+  IL_2693: ldsfld         ThiefOverhaul::playerEntity
+  IL_2698: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_269d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveSpeed
+  IL_26a2: add            
+  IL_26a3: ldc.i4.2       
+  IL_26a4: div            
+  IL_26a5: ldc.i4.s       50
+  IL_26a7: sub            
+  IL_26a8: stloc.0        
+  IL_26a9: ldsfld         ThiefOverhaul::playerEntity
+  IL_26ae: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_26b3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_26b8: ldc.i4.s       10
+  IL_26ba: div            
+  IL_26bb: ldc.i4.5       
+  IL_26bc: sub            
+  IL_26bd: stloc.1        
+  IL_26be: ldarg.1        
+  IL_26bf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_26c4: ldc.i4.s       15
+  IL_26c6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_26cb: ldloc.0        
+  IL_26cc: add            
+  IL_26cd: ldloc.1        
+  IL_26ce: add            
+  IL_26cf: stloc.2        
+  IL_26d0: ldarg.2        
+  IL_26d1: brfalse.s      9998
+  IL_26d3: ldarg.2        
+  IL_26d4: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_EntityBehaviour
+  IL_26d9: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_26de: ldc.i4.5       
+  IL_26df: bne.un.s       9987
+  IL_26e1: ldarg.2        
+  IL_26e2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_EntityBehaviour
+  IL_26e7: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_26ec: stloc.3        
+  IL_26ed: ldloc.3        
+  IL_26ee: ldnull         
+  IL_26ef: call           UnityEngine.Object::op_Inequality
+  IL_26f4: brfalse.s      9987
+  IL_26f6: ldloc.3        
+  IL_26f7: callvirt       DaggerfallWorkshop.Game.EnemySenses::get_HasEncounteredPlayer
+  IL_26fc: brfalse.s      9987
+  IL_26fe: ldloc.2        
+  IL_26ff: ldc.i4.s       30
+  IL_2701: sub            
+  IL_2702: stloc.2        
+  IL_2703: ldloc.2        
+  IL_2704: ldc.i4.5       
+  IL_2705: ldarg.2        
+  IL_2706: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_270b: mul            
+  IL_270c: sub            
+  IL_270d: stloc.2        
+  IL_270e: ldloc.2        
+  IL_270f: ldc.i4.5       
+  IL_2710: ldc.i4.s       95
+  IL_2712: call           UnityEngine.Mathf::Clamp
+  IL_2717: ret            
+
+---- <>c::<Start>b__23_3 rva=4518
+  maxstack=3 locals_sig=token(0x1100000B) size=93
+  IL_2724: ldsfld         ThiefOverhaul::playerEntity
+  IL_2729: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_272e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveAgility
+  IL_2733: ldsfld         ThiefOverhaul::playerEntity
+  IL_2738: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_273d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveSpeed
+  IL_2742: add            
+  IL_2743: ldc.i4.2       
+  IL_2744: div            
+  IL_2745: ldc.i4.s       50
+  IL_2747: sub            
+  IL_2748: stloc.0        
+  IL_2749: ldsfld         ThiefOverhaul::playerEntity
+  IL_274e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2753: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_2758: ldc.i4.s       10
+  IL_275a: div            
+  IL_275b: ldc.i4.5       
+  IL_275c: sub            
+  IL_275d: stloc.1        
+  IL_275e: ldc.i4.s       100
+  IL_2760: ldarg.1        
+  IL_2761: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_2766: ldc.i4.s       15
+  IL_2768: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_276d: ldloc.0        
+  IL_276e: add            
+  IL_276f: ldloc.1        
+  IL_2770: add            
+  IL_2771: sub            
+  IL_2772: ldarg.2        
+  IL_2773: ldc.i4.2       
+  IL_2774: mul            
+  IL_2775: ldarg.3        
+  IL_2776: add            
+  IL_2777: add            
+  IL_2778: ldc.i4.5       
+  IL_2779: ldc.i4.s       95
+  IL_277b: call           UnityEngine.Mathf::Clamp
+  IL_2780: ret            
+
+---- <>c::<Start>b__23_4 rva=4584
+  maxstack=3 locals_sig=token(0x11000005) size=70
+  IL_2790: ldarg.2        
+  IL_2791: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_2796: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_279b: ldc.i4.s       16
+  IL_279d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_27a2: stloc.0        
+  IL_27a3: ldarg.2        
+  IL_27a4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_27a9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntityBehaviour
+  IL_27ae: call           UnityEngine.Object::op_Equality
+  IL_27b3: brfalse.s      10174
+  IL_27b5: ldloc.0        
+  IL_27b6: ldc.i4.1       
+  IL_27b7: ldc.i4.0       
+  IL_27b8: call           ThiefOverhaul::StealthCalc
+  IL_27bd: stloc.0        
+  IL_27be: ldc.i4.2       
+  IL_27bf: ldarg.1        
+  IL_27c0: ldc.r4         0.02500000037252903
+  IL_27c5: div            
+  IL_27c6: conv.i4        
+  IL_27c7: ldloc.0        
+  IL_27c8: mul            
+  IL_27c9: ldc.i4.s       10
+  IL_27cb: shr            
+  IL_27cc: mul            
+  IL_27cd: ldc.i4.5       
+  IL_27ce: ldc.i4.s       95
+  IL_27d0: call           UnityEngine.Mathf::Clamp
+  IL_27d5: ret            

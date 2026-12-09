@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "arena-451mix",
+  "title": "TES Arena 451Mix Music Pack",
+  "version": "1.0",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "sound",
+  "switch": {
+    "default": true,
+    "description": "Harbinger451's TES Arena 451Mix: Arena's themes (the main theme, combat, the temple, the dungeons, the guilds, town and wilderness by day and night) remixed with ambience, in Daggerfall's songs' place where a folder holds (Nexus 1093, for numidium3rd's Dynamic Music). Twelve of the 27 tracks."
+  },
+  "online": "player",
+  "credits": {
+    "what": "twelve of the 27 DynMusic tracks, as shipped (Ogg Vorbis, untouched), under the DIAAMM UserDefined.txt condition table (Nexus 1087, verbatim)",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods); the tracks are the author's 451Mix remixes of Bethesda's Arena themes, as the mod ships them",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1093"
+  },
+  "registry": {
+    "takes": "Sound/DynMusic/<Folder>/*.ogg (12 of 27, 64.1 MB, verbatim; the two the trailers cut on - OtherWildernessNight dungeon_3 and OtherTownDayOvercast credits - copied in by TRAILER-B) + Sound/DynMusic/UserDefined.txt (the condition table of Dynamic Immersive Ambience And Music Mix 1.2, Nexus 1087, verbatim - the folders it names are the ones these tracks sit in); the DIAAMM readme verbatim",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip TES Arena 451Mix Music Pack DM And DIAAMM-1093-1-0-1755870657 (sha256 babaadbeeb841d3f...), Sound/DynMusic/; UserDefined.txt out of Dynamic Immersive Ambience And Music Mix-1087-1-2-1755610711.zip (sha256 of the file 1dca863b93527e6e...)",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-A2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

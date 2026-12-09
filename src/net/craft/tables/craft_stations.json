@@ -1,0 +1,14 @@
+{
+  "CRAFT_STATIONS": {
+    "tiers": [
+      { "tier": 0, "id": "hand", "ceiling": "rare", "fee_max": 0 },
+      { "tier": 1, "id": "hearth", "ceiling": "fine", "fee": 50, "town": true },
+      { "tier": 2, "id": "workshop", "ceiling": "superior", "uses": 200, "fee_max": 200, "build": [["stone:cut#2", 20], ["ingot:steel#2", 10], ["wood:charcoal", 5]] },
+      { "tier": 3, "id": "guild-forge", "ceiling": "masterwork", "uses": 300, "fee_max": 500, "build": [["stone:cut#3", 60], ["ingot:dwarven#3", 20], ["wood:charcoal", 20], ["essence:arcane", 1]] },
+      { "tier": 4, "id": "masters-workshop", "ceiling": "exquisite", "uses": 400, "fee_max": 1000, "depth_to_build": 250, "build": [["stone:cut#4", 100], ["ingot:ebony#4", 20], ["wood:charcoal", 40], ["essence:arcane", 3]] }
+    ],
+    "rebuild_share": 0.25,
+    "band_per_tier": 0.006,
+    "skins": { "smithing": "forge", "alchemy": "retort", "cooking": "cauldron", "carpentry": "workbench", "outfitting": "workbench", "masonry": "workbench", "jewelcrafting": "workbench", "medical": "hand" }
+  }
+}

@@ -1,0 +1,498 @@
+-- Quest: Bards And Balladeers Quest BARDS004
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: BARDS004
+DisplayName: Perform in a Regional Tavern
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a tavern here in %reg looking for
+<ce> a bard to perform, if you're interested?
+<--->
+<ce> A regional tavern is looking
+<ce> for a bard to entertain the patrons.
+<ce> I bet you'd be great?
+<--->
+<ce> A regional tavern is desperate for a good balladeer to
+<ce> entertain the patrons. Perhaps you could give it a go?
+<--->
+<ce> I heard there's an inn in %reg looking for
+<ce> a bard to entertain the patrons. I bet you'd go down a storm?
+<--->
+<ce> You've got a wonderful voice, %ra.
+<ce> An inns here in %reg is looking for entertainers.
+<ce> I bet you'd be perfect?
+<--->
+<ce> You can make decent money barding these days.
+<ce> I know of a tavern here in %reg that's
+<ce> looking for a bard and you'd be perfect?
+<--->
+<ce> Doing a bit of barding is a good way to make some money, %ra.
+<ce> A regional tavern here in %reg is looking for a bard right now
+<ce> you should give it a go?
+
+RefuseQuest:  [1001]
+<ce> Maybe you're right, %ra.
+<ce> Your voice is a little grating,
+<ce> now that you mention it.
+<--->
+<ce> I know what you mean.
+<ce> Some of us just aren't cut out to be entertainers.
+<--->
+<ce> It was just a suggestion.
+<ce> Don't bite my head off!
+<--->
+<ce> The performing arts beneath you, eh?
+<--->
+<ce> I don't blame you, the thought of going up infront
+<ce> of all those people. I'd find it daunting too!
+<--->
+<ce> Quite right, I suppose.
+<ce> You're not good looking enough to be a bard!
+<--->
+<ce> Probably for the best, %ra.
+<ce> You don't have the personality to be a bard!
+
+AcceptQuest:  [1002]
+<ce> Go to _tavern_ in __tavern_, talk to 
+<ce> _bard_ and give 'em all you got.
+<ce> They're open for all comers for =traveltime_ days, 
+<ce> you might be able to earn some extra gold.
+<--->
+<ce> _tavern_ in __tavern_ is looking for new bards
+<ce> for the next =traveltime_ days. See _bard_.
+<ce> Show 'em what you got and make some money. 
+<--->
+<ce> Try _tavern_ in __tavern_, talk to _bard_.
+<ce> They're always on the lookout for fresh talent, 
+<ce> they've had trouble filling the slots
+<ce> for the next =traveltime_ days so 
+<ce> I'm sure you'll be welcomed.
+<--->
+<ce> Try _tavern_ in __tavern_,
+<ce> it's a popular watering hole so you shouldn't
+<ce> have a problem getting them to try you out.
+<ce> Their regular bard has gone missing
+<ce> so you should be fine for the next =traveltime_ days.
+<ce> Talk to _bard_.
+<--->
+<ce> Go to _tavern_ in __tavern_,
+<ce> They'll gladly let a new bard try out.
+<ce> Get there within =traveltime_ days, I'm telling you... 
+<ce> You could make a mint! Talk to _bard_.
+<ce> It's a tough crowd, but nothing you can't handle.
+<--->
+<ce> _tavern_ in __tavern_ are in desperate
+<ce> need of bardic entertainment.
+<ce> Get there within =traveltime_ days, I'm telling you... 
+<ce> You could make a bundle! See _bard_.
+<ce> The crowd there is always appreciative, if you get my meaning.
+
+QuestFail:  [1003]
+<ce> The innkeeper shouts above the boos,
+<ce> "That was the worst performance I ever heard!"
+<--->
+<ce> The innkeeper angrily says,
+<ce> "That was terrible... truly terrible!
+<ce> I should charge you for the lost custom."
+<--->
+<ce> The innkeeper shouts above the boos,
+<ce> "That was a travesty... an absolute travesty!"
+<--->
+<ce> The innkeeper angrily shouts something at you,
+<ce> but you can't hear what he says over the boos and whistles!
+
+QuestComplete:  [1004]
+<ce> _bard_ slaps you on the back,
+<ce> "Well done, %pcn! You gave it your best shot."
+<--->
+<ce> _bard_ says to you cheerfully,
+<ce> "Well, that could have been a lot worse... good job!"
+<--->
+<ce> _bard_ shakes your hand and says,
+<ce> "Good job, %pcn! You earned every penny for that performance!"
+<--->
+<ce> _bard_ gives you a playful punch,
+<ce> "You gave it all you got and believe me, you deserve every penny!"
+
+RumorsDuringQuest:  [1005]
+_tavern_ are letting almost anyone perform there these days.
+<--->
+The bards are being kept busy at the moment.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+
+RumorsPostfailure:  [1006]
+I hear some %ra tried to pass themself off as a bard. These rubes never learn.
+<--->
+Some hapless %ra fancied themself as a bard in _tavern_. So bad... almost caused a riot.
+<--->
+There was a dreadful %ra bard in _tavern_ the other day. Tone deaf apparently.
+
+RumorsPostsuccess:  [1007]
+People were throwing money at some young bard at _tavern_ recently.
+<--->
+There was a talented %ra bard in _tavern_ the other day. The patrons couldn't get enough.
+<--->
+Some talented %ra bard was a sensation in _tavern_. Raked it in, they say.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard your performance went well. Good for you!
+<--->
+I heard your performance in _tavern_ was a success, %pcf. Well done!
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. Heard your performance in _tavern_ didn't go down too well.
+<--->
+I heard your performance in _tavern_ was a bit of a flop. Oh well, better luck next time.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit _tavern_ of __tavern_ and perform as a bard.
+I have =traveltime_ days to find the time to do it. I should
+talk to _bard_, once I'm there.
+
+Message:  1011
+%qdt:
+I performed as a bard in _tavern_ of __tavern_
+and it went really well. I earned _gold1_ gold pieces.
+
+Message:  1012
+%qdt:
+I performed as a bard in _tavern_ of __tavern_.
+It went moderately well. I earned _gold2_ gold pieces.
+
+Message:  1013
+%qdt:
+I performed as a bard in _tavern_ of __tavern_.
+At least I didn't embarrass myself. I earned _gold3_ gold pieces.
+
+Message:  1014
+%qdt:
+I performed as a bard in _tavern_ of __tavern_.
+It was a disaster. I earned zero gold pieces.
+
+Message:  1015
+<ce> Do you want to perform as a bard? 
+<--->
+<ce> Would you like to perform a ballad for the patrons?
+<--->
+<ce> How about a ballad for the patrons?
+<--->
+<ce> Is this your time? Will you perform for the patrons?
+
+Message:  1016
+<ce> _bard_ hands you some lyrics and you give them a quick read.
+<ce> You clear your throat as the tavern becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> _bard_ hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the tavern.
+<ce> You start to sing...
+<--->
+<ce> _bard_ hands you some lyrics and you give them a quick read.
+<ce> The tavern becomes quiet as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> _bard_ hands you some lyrics and you give them a quick read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1018
+<ce> (Ballad Number Ten)
+<ce>
+ Bring water from the well
+ Ding, dong, dell
+ Over mountain, over dell
+ The fragrance I do smell
+ A mad wizard's spell
+ My love you do quell
+ A felon in his lonely cell
+ Fair love, love to sell
+ Upon the beach, I find a shell
+ My tale I try to tell
+ Where e'er my love doth dwell?
+ The tide it ebbs, the tide doth swell
+ Let me cry with a mighty yell
+ Against it, let us all rebel
+ My love doth this repel
+ But never would I thee compel
+ I bid thee then a fond farewell
+ Ding, Dong, Dell
+ Ding, Dong, Dell
+ Spring, Sprong, Sprell
+ I scream, I shout, I squeal, I yell
+ Like an angel, she fell
+ She lay like in a deathless spell
+ Stendarr, save me from this hell!
+ Like the Empress Kyntara in her cell
+ Farewell, to love, to life, farewell.
+
+Message:  1019
+<ce> (Ballad Number Eleven)
+<ce>
+ The ways of love be foul
+ Upon the tree was a wise owl
+ Around her face she wore a cowl
+ The wolf at the far moon doth howl
+ At night, the daedra dark doth prowl
+ Into the wind, must I howl?
+ Arkay, grant me death here and now.
+
+Message:  1020
+<ce> (Ballad Number Twelve)
+<ce>
+ It was a lover and his lass
+ They cluster in a murky mass
+ Forgive my song so bold and crass
+ She loved him not, alas, alas!
+ The gold the miser doth amass
+ A symbol bold on his cuirass
+ Drink spiced wine and hippocras
+ To thee, let me raise my glass
+ In a wildy mountain pass
+ Eyes as green as springtime grass
+ But, love, see thou the hourglass?
+
+Message:  1021
+<ce> You stammered some of the words and the audience is not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rotten tomatoes flying your way.
+<--->
+<ce> The audience stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A rotten tomato flies past your ear.
+<--->
+<ce> The audience errupts in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<--->
+<ce> After some laughs from the audience they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The audience laugh even more.
+<--->
+<ce> The audience stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of the audience take the phrase up as a chant.
+
+Message:  1022
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the audience to throw you a few coins.
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way.
+<--->
+<ce> The audience aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins.
+
+Message:  1023
+<ce> You get a warm enough reception from the audience.
+<ce> They apploud your efforts and you get a good few coins tossed your way.
+<--->
+<ce> You get a decent round of applause from the patrons at the tavern
+<ce> and they throw a respectable amount of coin to show their appreciation.
+<--->
+<ce> You get a warm round of applause and
+<ce> a decent amount of coin in appreciation.
+
+Message:  1024
+<ce> You get a standing ovation from the patrons in the tavern and you
+<ce> earn a very respectable amount of coin from the appreciative audience.
+<--->
+<ce> The patrons in the tavern cheer your performance and give you a
+<ce> riotous round of applause. You earn a good amount of coin in tips.
+<--->
+<ce> The audience errupts in shouts of praise.
+<ce> You get a standing ovation and earn a large purse-full of coins.
+<--->
+<ce> The audience stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", and you get a deafoning round of applause.
+<ce> Some of the audience take up your name as a chant.
+<ce> You earn a sack-full of coins in tips and appreciation.
+<--->
+<ce> The audience errupts in a chorus of adulation.
+<ce> "Bravo!" "Well done!" "Genius!" "Fantastic!"
+<ce> You are weighed down by the coins you've earned.
+
+Message:  1025
+%qdt:
+I went to perform as a bard in _tavern_ of __tavern_,
+but chickened out at the last minute. Maybe next time.
+
+Message:  1026
+<ce> Then why are you waisting my time. Go away!
+<--->
+<ce> Then leave me alone, I'm busy!
+<--->
+<ce> Then stop waisting my time, I have things to do!
+
+QBN:
+
+Item _gold1_ gold range 91 to 160
+Item _gold2_ gold range 31 to 90
+Item _gold3_ gold range 1 to 30
+Item _song2_ book key 798760910
+Item _song3_ book key 798760911
+Item _song4_ book key 798760912
+
+Person _qgiver_ group Questor
+Person _bard_ faction The_Bards
+Person _commoner_ group Resident1
+Person _innkeeper_ group Innkeeper
+
+Place _tavern_ remote tavern
+
+Clock _traveltime_ 10.00:00 15.00:00
+
+-- Quest start-up:
+	place npc _bard_ at _tavern_
+	make _song2_ permanent
+	make _song3_ permanent
+	make _song4_ permanent
+	start timer _traveltime_
+	log 1010 step 0
+
+variable _traveltime_
+
+_timeout_ task:
+	when _traveltime_ and not _prompt_
+	remove log step 0
+	end quest
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 50
+
+_strong_ task:
+	when attribute Personality is at least 65
+
+_verystrong_ task:
+	when attribute Personality is at least 80
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_bardclicked_ task:
+	clicked npc _bard_
+
+_prompt_ task:
+	when _bardclicked_
+	prompt 1015 yes _perform_ no _backout_
+
+_perform_ task:
+	say 1016
+	pick one of _ballad2_ _ballad3_ _ballad4_
+
+_ballad2_ task:
+	say 1018
+	get item _song2_
+
+_ballad3_ task:
+	say 1019
+	get item _song3_
+
+_ballad4_ task:
+	say 1020
+	get item _song4_
+
+_ballad2worst_ task:
+	when _ballad2_ and _worstchance_
+	pick one of _disaster_ _disaster_ _fairlywell_ _fairlywell_
+	
+_ballad2even_ task:
+	when _ballad2_ and _evenchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad2good_ task:
+	when _ballad2_ and _goodchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad2best_ task:
+	when _ballad2_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad3worst_ task:
+	when _ballad3_ and _worstchance_
+	pick one of _disaster_ _disaster_ _fairlywell_ _fairlywell_
+	
+_ballad3even_ task:
+	when _ballad3_ and _evenchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad3good_ task:
+	when _ballad3_ and _goodchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad3best_ task:
+	when _ballad3_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad4worst_ task:
+	when _ballad4_ and _worstchance_
+	pick one of _disaster_ _disaster_ _fairlywell_ _fairlywell_
+	
+_ballad4even_ task:
+	when _ballad4_ and _evenchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad4good_ task:
+	when _ballad4_ and _goodchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad4best_ task:
+	when _ballad4_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+
+_disaster_ task:
+	say 1021
+	change repute with _qgiver_ by +5
+	say 1003
+	remove log step 0
+	log 1014 step 1
+	change repute with _innkeeper_ by -1
+	end quest
+
+_fairlywell_ task:
+	say 1022
+	give pc _gold3_
+	remove log step 0
+	log 1013 step 1
+	end quest
+
+_moderatelywell_ task:
+	say 1023
+	give pc _gold2_
+	remove log step 0
+	log 1012 step 1
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+	end quest
+
+_reallywell_ task:
+	say 1024
+	give pc _gold1_
+	remove log step 0
+	log 1011 step 1
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	end quest
+
+_backout_ task:
+	say 1026
+	remove log step 0
+	log 1025 step 1
+	end quest
+	

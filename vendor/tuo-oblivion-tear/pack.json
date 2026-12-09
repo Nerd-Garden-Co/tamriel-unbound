@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "tuo-oblivion-tear",
+  "title": "The Oblivion Tear",
+  "version": "1.0",
+  "author": "Tamriel Unbound (Nerd-Garden-Co)",
+  "licence": "MIT (the project's LICENSE)",
+  "kind": "questlines",
+  "switch": { "default": true, "description": "The Oblivion Tear: the storyline that leads to Dagon's Breach - a Wardkeeper of the Liminal Seal, the Scions of the Razor, and the first of the burning doors. Its last step waits on the dagons-breach hold." },
+  "online": "player",
+  "credits": {
+    "what": "One storyline in the drop-in format (Questlines/oblivion-tear/): the manifest, eight step scripts and the voice-line texts (Voice/lines.json) the voicing lane reads.",
+    "terms": "The project's own writing (lane DAGON-Q, 2026-11-29) under the project's MIT licence; existing DFU foes, places and items only - no new art, sound or voice.",
+    "contact": null,
+    "link": null
+  },
+  "registry": {
+    "takes": "`Questlines/oblivion-tear/` (line.json + QLOT01-08) and `Voice/lines.json` (the message texts, no audio) - the prelude to the Dagon Cycle",
+    "upstream": "the project's own (DAGON-Q, from the design bundle's lore design notes kept canon-safe)",
+    "readFrom": "written by hand in the storyline format; pack.json per RW20's contract",
+    "permission": "own work - no permission needed",
+    "slice": "DAGON-Q (DIRECTIVES 27, 30; owner answer Q8 2026-11-29)",
+    "sourceRecord": "-"
+  }
+}

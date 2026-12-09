@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "rw-test-line",
+  "title": "Raven Wright test storyline",
+  "version": "1.0",
+  "author": "QV4",
+  "licence": "the port's own test content (own work)",
+  "kind": "questlines",
+  "switch": { "default": true, "description": "The storyline harness's drop-in fixture: one synthetic storyline in two steps, offered at Daggerfall's notice board. Not a mod - the port's own test content." },
+  "online": "player",
+  "credits": {
+    "what": "One synthetic storyline in the drop-in format (Questlines/testLine/): the manifest, two step scripts and the voice lines the harness and the pins read.",
+    "terms": "The port's own work (QV4, 2026-11-27) - no permission needed; carried as the loader's fixture, never a player's content.",
+    "contact": null,
+    "link": null
+  },
+  "registry": {
+    "takes": "`Questlines/testLine/` (line.json + RWTL01/02) and `Voice/` (voice.json + RWTL01's clips) - the drop-in storyline fixture",
+    "upstream": "the port's own (QV4)",
+    "readFrom": "written by hand for the harness; pack.json by RW20",
+    "permission": "own work - no permission needed",
+    "slice": "QV4 + RW20 (DIRECTIVES 27, 29)",
+    "sourceRecord": "-"
+  }
+}

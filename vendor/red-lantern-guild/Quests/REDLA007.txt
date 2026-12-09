@@ -1,0 +1,268 @@
+-- Quest: Red Lantern Guild Quest REDLA007
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA007
+DisplayName: Escort a Fellow Member
+-- Message panels
+QRC:
+QuestorOffer:  [1000]
+<ce>                 For, erm... personal reasons I need to
+<ce>                      relocate to __destination_.
+<ce>                  I would really appreciate it if you
+<ce>                    could escort me on the journey?
+                                     <--->
+<ce>              I am in need of an escort. Would you protect
+<ce>                  me on my journey to __destination_?
+<ce>               It's less than =traveltime_ days from here.
+                                     <--->
+<ce>                  I have to get out of ___questgiver_
+<ce>               right away. I would like you to guard me on
+<ce>                     my journey to __destination_.
+                                     <--->
+<ce>                         You have to help me!
+<ce>                 I need to get to __destination_ within
+<ce>                =traveltime_ days, but I need an escort.
+
+RefuseQuest:  [1001]
+<ce>                   I guess I'll have to find someone
+<ce>                   else to protect me on my journey.
+                                     <--->
+<ce>                     Oh Heavens, what am I to do?!
+
+AcceptQuest:  [1002]
+<ce>                        Excellent news, %pcn.
+<ce>                  I travel light, so I'm ready to go.
+<ce>                Take me to _destination_ in __destination_
+<ce>                  and I'll reward you with _gold_ gold
+<ce>                           when we get there.
+<ce>                   We must leave as soon as possible
+<ce>                   and be there in =traveltime_ days.
+
+QuestComplete:  [1004]
+<ce>                    Ah! _destination_ in __destination_!
+<ce>                    You have fulfilled your part of the
+<ce>                      bargain. Here is the reward I
+<ce>                   promised you. Thank you ever so much.
+
+RumorsDuringQuest:  [1005]
+ I hear the guards are looking for _questgiver_; %g had to flee town.
+ <--->
+ Don't you know? The Thieves Guild is after _questgiver_. Or was it the Dark Brotherhood? I forget.
+ <--->
+ I heard _questgiver_ had to leave ___questgiver_ in a hurry. Feared for %g3 life apparently.
+ <--->
+ _questgiver_ has been living dangerously, been making enemies left, right and centre. It's a question of who gets %g2 first.
+ <--->
+ The Red Lantern should watch who they employ, they say that _questgiver_ has been associating with some pretty unsavory characters.
+
+RumorsPostfailure:  [1006]
+ They caught _questgiver_, %g'll stand trial next week.
+
+RumorsPostsuccess:  [1007]
+ Did you hear? Some %ra smuggled _questgiver_ out of ___questgiver_ just in time. Otherwise they would have had %g2 for sure.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I agreed to escort _questgiver_ of __questgiver_
+ in ___questgiver_ to _destination_ in
+ __destination_ within =traveltime_ days.
+ I will get a reward on completion of the task.
+
+Message:  1018
+%qdt:
+ I escorted _questgiver_ of __questgiver_
+ in ___questgiver_ to _destination_ in
+ __destination_ within =traveltime_ days.
+ I was rewarded _gold_ gold pieces.
+
+Message:  1019
+<ce>                        _questgiver_ says, "Ha!
+<ce>                     I hired this %ra to protect me
+<ce>                        from this. %pcn, are you
+<ce>                        going to turn me over?"
+
+Message:  1020
+<ce>                    Halt! I have a warrant for the
+<ce>                     arrest of _questgiver_ in the
+<ce>                    name of %reg. We don't want you,
+<ce>                    just %g2. Turn %g2 over and you
+<ce>                              can go free.
+
+Message:  1021
+<ce>                   There is no need for us to fight.
+<ce>                   Our quarrel is with _questgiver_.
+<ce>                    The Mages Guild does not accept
+<ce>                     treachery lightly. Give %g2 to
+<ce>                     us and you can be on your way.
+
+Message:  1022
+<ce>                      Out of the way, %ra. We want
+<ce>                         _questgiver_, and you
+<ce>                   can't stop us. Just turn %g2 over.
+<ce>                         Hey, _questgiver_. You
+<ce>                    didn't think you could cheat the
+<ce>                    Thieves Guild and live, did you?
+
+Message:  1023
+<ce>                           Stand aside, %ra.
+<ce>                       _questgiver_ is wanted by
+<ce>                       the Dark Brotherhood. You
+<ce>                      aren't such a fool as to try
+<ce>                        to protect %g2, are you?
+
+Message:  1024
+<ce>                           Stand aside, %ra.
+<ce>                      _questgiver_ has been chosen
+<ce>                         for House Sanguine. You
+<ce>                     aren't such a fool as to stand
+<ce>                          in our way, are you?
+
+Message:  1030
+<ce>                         _questgiver_ is slain
+<ce>                        right before your eyes.
+
+Message:  1031
+<ce>                      _questgiver_ is bound and
+<ce>                  dragged away right before your eyes.
+
+Message:  1040
+<ce>                  Have it your way. Kill them both!
+
+Message:  1050
+<ce>                          Are you lost, %pcn?
+<ce>                      I guess I'll have to find my
+<ce>                       own way to __destination_.
+<ce>                     Thanks for nothing, worthless
+<ce>                                wretch.
+
+QBN:
+Item _gold_ gold
+
+Person _questgiver_ group Questor
+Person _mage_ faction The_Mages_Guild remote
+Person _thief_ faction The_Thieves_Guild remote
+Person _darkb_ faction The_Dark_Brotherhood remote
+Person _cultist_ faction Sanguine remote
+
+Place _destination_ remote random
+
+Clock _traveltime_ 8.00:00 10.00:00
+Clock _extratime_ 03:00 0 flag 1 range 0 1
+
+Foe _mages_ is 2 Mage
+Foe _thieves_ is 2 Thief
+Foe _guards_ is 2 Knight
+Foe _assassins_ is 2 Assassin
+Foe _cultists_ is 2 Nightblade
+
+--	Quest start-up:
+	start timer _traveltime_ 
+	log 1010 step 0 
+	pick one of _S.01_ _S.02_ _S.03_ _S.04_ _S.05_ _S.05_
+	hide npc _questgiver_ 
+	add _questgiver_ face 
+
+variable _traveltime_
+
+_S.01_ task:
+	create foe _guards_ every 10 minutes 5 times with 20% success 
+
+_S.02_ task:
+	create foe _mages_ every 10 minutes 3 times with 33% success 
+
+_S.03_ task:
+	create foe _thieves_ every 10 minutes 3 times with 33% success
+
+_S.04_ task:
+	create foe _assassins_ every 10 minutes 3 times with 33% success 
+
+_S.05_ task:
+	create foe _cultists_ every 10 minutes 3 times with 33% success
+
+_S.06_ task:
+	injured _mages_ saying 1021 
+	injured _guards_ saying 1020 
+	injured _thieves_ saying 1022
+	injured _assassins_ saying 1023 
+	injured _cultists_ saying 1024
+	prompt 1019 yes _yes_ no _no_ 
+
+_S.07_ task:
+	give pc _gold_ 
+	drop _questgiver_ face 
+	place npc _questgiver_ at _destination_ 
+	remove log step 0
+	log 1018 step 1
+	end quest 
+
+_extratime_ task:
+	end quest 
+
+_yes_ task:
+	start timer _extratime_ 
+	drop _questgiver_ face 
+
+_execution_ task:
+	when _S.04_ and _yes_
+	say 1030
+
+_handover_ task:
+	when _yes_ and not _S.04_
+	say 1031
+
+until _yes_ performed:
+	pc at _destination_ set _S.07_ 
+
+_no_ task:
+	say 1040 
+
+_S.11_ task:
+	when _yes_ and _S.01_ 
+	legal repute +10 
+	restrain foe _guards_ 
+
+_S.12_ task:
+	when _yes_ and _S.02_ 
+	change repute with _mage_ by +10 
+	restrain foe _mages_ 
+
+_S.13_ task:
+	when _yes_ and _S.03_ 
+	change repute with _thief_ by +10 
+	restrain foe _thieves_ 
+
+_S.15_ task:
+	when _yes_ and _S.04_ 
+	change repute with _darkb_ by +10 
+	restrain foe _assassins_ 
+
+_S.16_ task:
+	when _yes_ and _S.05_ 
+	change repute with _cultist_ by +10 
+	restrain foe _cultists_ 
+
+_S.17_ task:
+	when _no_ and _S.01_ 
+	legal repute -10 
+
+_S.18_ task:
+	when _no_ and _S.02_ 
+	change repute with _mage_ by -10 
+
+_S.19_ task:
+	when _no_ and _S.03_ 
+	change repute with _thief_ by -10 
+
+_S.20_ task:
+	when _no_ and _S.04_ 
+	change repute with _darkb_ by -10 
+
+_S.21_ task:
+	when _no_ and _S.05_ 
+	change repute with _cultist_ by -10 
+
+_S.22_ task:
+	when _traveltime_ and not _S.07_ 
+	say 1050 
+	drop _questgiver_ face 
+	remove log step 0
+	end quest 

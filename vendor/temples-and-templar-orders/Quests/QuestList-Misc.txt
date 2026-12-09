@@ -1,0 +1,17 @@
+--AzimovHaas Quest Pack - miscellaneous part of quest pack & perpetual quests 
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+MISCELSTART, InitAtGameStart, M, 0, 0, Initializes some quests 
+MISCELSTART, NonMemberGuild, P, 0, 0, message and initialization 
+MISCELAIR, NonMemberGuild, P, 0, 0, a task to banish a spirit of plague winds
+MISCELEARTH, NonMemberGuild, P, 0, 0, a task to banish a spirit of oblivion forge 
+MISCELFIRE, NonMemberGuild, P, 0, 0, a task to banish a spirit of scorching flames 
+MISCELWATER, NonMemberGuild, P, 0, 0, a task tobanish a spirit of tainted frost

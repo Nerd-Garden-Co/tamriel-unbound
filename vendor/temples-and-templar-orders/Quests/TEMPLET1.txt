@@ -1,0 +1,433 @@
+Quest: TEMPLET1
+DisplayName: Visions of the Past
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                    Welcome, Trusted One. Our vast
+<ce>                    repository of knowledge lacks
+<ce>                  some details on important aspects
+<ce>                of past events that cannot be recalled
+<ce>                by living witnesses. The only feasible
+<ce>                 way to recover these fragments is to
+<ce>                 use the scrying effects of a special
+<ce>                 potion. Receipt of the mixture is a
+<ce>                    secret that's granted only to
+<ce>                     trusted servants of Akatosh.
+<ce>
+<ce>                  Do you want to help us in creating
+<ce>                         the special mixture?
+
+RefuseQuest:  [1001]
+<ce>                   Not everyone is so interested in
+<ce>                 events of the past as older servants
+<ce>                        of Akatosh, I suppose.
+
+AcceptQuest:  [1002]
+<ce>                You will need to obtain three special
+<ce>                 ingredients to make the potion. The
+<ce>                 first ingredient is located here in
+<ce>               __house1_, locked in _house1_ alchemist
+<ce>              storeroom. The second part of the mixture
+<ce>               is in _magery_ possession. Getting both
+<ce>               should be relatively easy with precious
+<ce>               gems that Akatosh clergy will provide to
+<ce>                 you and Temple reputation. The last
+<ce>             ingredient was stolen by a group of giants.
+<ce>                    They went to the __dung_ area.
+<ce>
+<ce>              After you acquired the ingredients, return
+<ce>                   to __questgiver_ and talk to our
+<ce>                historian. You may be able to help us
+<ce>                 with recording past events as well,
+<ce>               but that's for the historian to decide.
+<ce>
+<ce>                  Good luck and Akatosh be with you.
+
+QuestComplete:  [1004]
+<ce>             %pcn, you're an exemplar to other followers
+<ce>              of Akatosh and we're glad that you agreed
+<ce>                    to help us in the first place.
+<ce>              Your service will be rewarded many times.
+
+RumorsPostSuccess:  [1007]
+<ce>                  The Historical Society of %crn was
+<ce>                 impressed by newly found information
+<ce>                   in regard to __questgiver_ past
+<ce>                     events. We certainly live in
+<ce>                         interesting times...
+
+QuestorPostSuccess:  [1008]
+<ce>         Akatosh be with you, %pcn. What do you want to know?
+
+QuestorPostFailure:  [1009]
+<ce>                Damn you, %pcn. We lost so much time,
+<ce>                   because of your recent failure.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ needs three parts
+ of alchemical ingredients for 
+ scrying potion: The first ingredient
+ can be acquired in _house1_, here
+ in __house1_. I need to talk with
+ a local alchemist. The second
+ ingredient is in _magery_, located
+ in __magery_. In this case, a guild
+ trader is the current possessor.
+ Last ingredient located in the __dung_ 
+ area, guarded by three giants. 
+ Afterward I need to return and
+ talk with _histor_. My time
+ left for this search is
+ around =timer_ days.
+
+Message:  1011
+<ce>                  Greetings, %pcn. I believe you're
+<ce>                  the one responsible for gathering
+<ce>                  the ingredients for __questgiver_
+<ce>                   scrying mixture. Well, I've been
+<ce>                 talking to the Temple representative
+<ce>                 and negotiated the exact payment for
+<ce>                      the Nigredo Salts required
+<ce>                           for the potion.
+<ce>
+<ce>               Do you have the diamond from the Temple?
+
+Message:  1012
+<ce>                     Great. Take this sack and do
+<ce>                        not open it yourself!
+<ce>                   Clouds produced by Nigredo Salts
+<ce>                   are toxic and can induce vomit.
+<ce>
+<ce>                 [The first ingredient is with you.]
+
+Message:  1013
+<ce>                   That's weird. _questgiver_ seems
+<ce>                 to be quite forgetful at the moment.
+<ce>                 Well, there is another way that you
+<ce>                 can pay me instead. One of _house1_
+<ce>                 visitors stole a rare pearl that is
+<ce>                  more than a costly trinket to me.
+<ce>                Find the thief and retrieve the pearl
+<ce>                       by any means necessary.
+
+Message:  1014
+<ce>                [The desperate looking mage is clearly
+<ce>            embarrassed, but shows no signs of hostility.]
+<ce>
+<ce>             My apologies for stealing this pearl from an
+<ce>               alchemist. I had no money to pay for it,
+<ce>               but pearls like these are the only thing
+<ce>               that allow me to meditate, as strange as
+<ce>               it sounds. Also, take this small sum of
+<ce>               gold for the trouble. %god be with you.
+
+Message:  1015
+<ce>          [The desperate looking mage denies any wrongdoing
+<ce>               and becomes hostile when you press him.]
+<ce>
+<ce>              I was hoping for a different outcome, but
+<ce>          if you want to take the pearl by force, so be it!
+
+Message:  1016
+<ce>                  [Searching the corpse of the thief
+<ce>              reveals a big and brightly shining pearl]
+
+Message:  1017
+<ce>                     [_alch_ walks to you and you
+<ce>               swiftly give a pearl back to the owner]
+<ce>
+<ce>                     At last! Take this sack and
+<ce>                       do not open it yourself!
+<ce>                 Clouds produced by Nigredo Salts are
+<ce>                     toxic and can induce vomit.
+<ce>
+<ce>                  [The first ingredient is with you]
+
+Message:  1018
+<ce>                Hello, %pcn! You're from __questgiver_
+<ce>                as I can see. Right now I'm working on
+<ce>                 a curing mixture for the Mages Guild
+<ce>                  and the recipe specifies either a
+<ce>               sapphire or "albedo acids". The Akatosh
+<ce>                Chantry agreed to provide a sapphire,
+<ce>                so this is my price for the ingredient
+<ce>                  that the Temple mixers will need.
+<ce>
+<ce>                [Instead of giving "albedo acids" you
+<ce>               use your restoration mastery to provide
+<ce>                 an alternative for the missing part
+<ce>                           in the mixture]
+<ce>
+<ce>                Well, in that case, your knowledge is
+<ce>                payment enough. Take this small sack.
+<ce>                  Everything should be in its place!
+<ce>
+<ce>                 [The second ingredient is with you]
+
+Message:  1019
+<ce>                Hello, %pcn! You're from __questgiver_
+<ce>                as I can see. Right now I'm working on
+<ce>                 a curing mixture for the Mages Guild
+<ce>                  and the recipe specifies either a
+<ce>               sapphire or "albedo acids". The Akatosh
+<ce>                Chantry agreed to provide a sapphire,
+<ce>                so this is my price for the ingredient
+<ce>                  that the Temple mixers will need.
+<ce>
+<ce>             [You give the sapphire as your only option]
+<ce>
+<ce>                     Great! Take this small sack.
+<ce>                  Everything should be in its place!
+<ce>
+<ce>                 [The second ingredient is with you]
+
+Message:  1020
+<ce>               Hey, %ra! We've been watching you gather
+<ce>               rare ingredients for __questgiver_ from
+<ce>                 _magery_. We also need them, so you
+<ce>              better hand all you got so far over to us!
+<ce>
+<ce>                  [You refuse to do so and the armed
+<ce>                      bandits rush to kill you]
+
+Message:  1021
+<ce>                   You can see a large sack on the
+<ce>                     body of the last hill giant.
+<ce>                    After grabbing it and opening
+<ce>                   you can smell a relatively sweet
+<ce>                       aroma. Words on the sack
+<ce>                        say: "Xanthosis Dust".
+<ce>
+<ce>                  [The third ingredient is with you]
+
+Message:  1022
+<ce>                All three parts of the scrying potion
+<ce>                  are with you. Time to head back to
+<ce>                     __questgiver_ and talk with
+<ce>                     _histor_, Temple historian.
+
+Message:  1023
+%qdt:
+ I need to find _histor_ 
+ in _temple_ for his final words.
+ My time is limited to =timer_ days. 
+
+Message:  1024
+<ce>                        [The historian quickly
+<ce>                  approaches you near the entrance]
+<ce>
+<ce>                   Your help in gathering all parts
+<ce>                  of the scrying potion is immense,
+<ce>                   %ra. Akatosh will remember you.
+<ce>
+<ce>                   [_histor_ mixes the ingredients
+<ce>                 and concocts a bright shining bottle
+<ce>                   with purple liquid. Afterwards,
+<ce>                      _histor_ looks to you and
+<ce>                         says the following:]
+<ce>
+<ce>                   Drink this potion and experience
+<ce>                         visions of the past.
+<ce>                 [By drinking the liquid you enter a
+<ce>                  state of trance, while seeing the
+<ce>                     foundation of __questgiver_
+<ce>                   sites in %crn. The historian is
+<ce>                 positively impressed by your visions
+<ce>                    and record them in a journal.]
+<ce>
+<ce>                   Now report back to _questgiver_.
+
+Message:  1025
+<ce>                        [The historian quickly
+<ce>                  approaches you near the entrance]
+<ce>
+<ce>                   Your help in gathering all parts
+<ce>                  of the scrying potion is immense,
+<ce>                   %ra. Akatosh will remember you.
+<ce>
+<ce>                   [_histor_ mixes the ingredients
+<ce>                 and concocts a bright shining bottle
+<ce>                   with purple liquid. Afterwards,
+<ce>                      _histor_ looks to you and
+<ce>                         says the following:]
+<ce>
+<ce>                Hmmm, your part in this task is done.
+<ce>                  We will find other candidates for
+<ce>                   tasting and describing visions.
+<ce>
+<ce>                   Now report back to _questgiver_.
+
+Message:  1026
+<ce>                      [You notice loud movement
+<ce>                         outside of __dung_.
+<ce>                     Seems like a group of giants
+<ce>                       just returned to _dung_]
+
+QBN:
+Item _reward_ gold
+Item _part1_ small_sack
+Item _part2_ small_sack
+Item _part3_ large_sack
+Item _foralch_ diamond
+Item _formag_ sapphire
+Item _gem_ pearl
+Item _goldsum_ gold range 250 to 250
+Item _magic_ magic_item
+
+Person _questgiver_ group Questor
+Person _alch_ group Chemist
+Person _mage_ faction The_Mages_Guild
+Place _house1_ local house
+Person _histor_ faction Teachers_of_Akatosh
+Place _magery_ remote magery
+Place _dung_ remote farmhome
+Place _house2_ local house
+Place _temple_ local temple
+
+Foe _giant_ is 3 Giant
+Foe _alchemist_ is 1 Mage
+Foe _band_ is 4 Barbarian
+
+Clock _timer_ 00:00 0 flag 17 range 0 3
+Clock _timer2_ 00:04
+Clock _danger2_ 00:02
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    get item _foralch_
+    get item _formag_
+    place npc _alch_ at _house1_
+    place npc _mage_ at _magery_
+    pc at _house1_ set _inside1_
+    pc at _dung_ set _danger_
+    pc at _temple_ set _inside3_
+
+_skill1_ task:
+    when skill Streetwise is at least 35
+
+_skill2_ task:
+    when skill Restoration is at least 50
+
+_skill3_ task:
+    when attribute Willpower is at least 80
+
+_talk1_ task:
+    clicked npc _alch_
+    prompt 1011 yes _A1_ no _A2_
+
+_A1_ task:
+    say 1012
+    take _foralch_ from pc
+    get item _part1_
+    hide npc _alch_
+
+_A2_ task:
+    say 1013
+    place foe _alchemist_ at _house2_
+    restrain foe _alchemist_
+    make _foralch_ permanent
+
+_click1_ task:
+    clicked foe _alchemist_
+
+_outcome1_ task:
+    when _click1_ and _skill1_
+    say 1014
+    get item _goldsum_
+    make _goldsum_ permanent
+    get item _gem_
+    remove foe _alchemist_
+
+_outcome2_ task:
+    when _click1_ and not _skill1_
+    say 1015
+    enemies makehostile
+
+_outcome2A_ task:
+    killed _alchemist_
+    say 1016
+    get item _gem_
+
+variable _inside1_
+
+_A21_ task:
+    when _inside1_ and _outcome1_ or _inside1_ and _outcome2A_
+    say 1017
+    get item _part1_
+    take _gem_ from pc
+
+_click2_ task:
+    clicked npc _mage_
+
+_outcome3_ task:
+    when _click2_ and _skill2_
+    say 1018
+    make _formag_ permanent
+    get item _part2_
+    hide npc _mage_
+    start timer _timer2_
+
+_outcome4_ task:
+    when _click2_ and not _skill2_
+    say 1019
+    take _formag_ from pc
+    get item _part2_
+    hide npc _mage_
+    start timer _timer2_
+
+_timer2_ task:
+    say 1020
+    create foe _band_ every 0 minutes 1 times with 100% success
+
+_danger_ task:
+    start timer _danger2_
+
+_danger2_ task:
+    say 1026
+    create foe _giant_ every 0 minutes 1 times with 100% success
+
+_outcome5_ task:
+    killed 3 _giant_
+    say 1021
+    get item _part3_
+
+_done_ task:
+    when _A21_ and _outcome3_ and _outcome5_
+    when _A1_ and _outcome3_ and _outcome5_
+    when _A21_ and _outcome4_ and _outcome5_
+    when _A1_ and _outcome4_ and _outcome5_
+    say 1022
+    log 1023 step 1
+
+variable _inside3_
+
+_finish1_ task:
+    when _inside3_ and _skill3_ and _done_
+    say 1024
+    get item _magic_
+    make _magic_ permanent
+    change repute with _questgiver_ by +2
+
+_finish2_ task:
+    when _inside3_ and _done_ and not _skill3_
+    say 1025
+    change repute with _questgiver_ by +1
+
+_victory_ task:
+    when _finish1_ and _qgclicked_ or _finish2_ and _qgclicked_
+    give pc _reward_
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _done_
+    clear _qgclicked_ _clearclick_
+

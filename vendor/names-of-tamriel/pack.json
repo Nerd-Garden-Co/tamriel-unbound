@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "names-of-tamriel",
+  "title": "Names Of Tamriel - Modern",
+  "version": "1",
+  "author": "author not named in the archive (Nexus 1310)",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "switch": { "default": false, "description": "Replacement name banks for every race, drawn from the later games' name lists (Nexus 1310). Off until the Rust client and the server read the same bank - online the server names everyone." },
+  "online": "player",
+  "credits": {
+    "what": "The name banks (Text/NameGen.txt) verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "the mod's author (Nexus 1310, not named in the archive)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1310"
+  },
+  "registry": {
+    "takes": "the name banks (`Text/NameGen.txt`, 2.3 MB, DFU's NameGen format) byte for byte; the pack ships switched OFF until the Rust bank read and the server's twin land (MB-B `## Left (hard)`)",
+    "upstream": "author not named in the archive (Nexus 1310)",
+    "readFrom": "shipped `.rar` `Names Of Tamriel - Modern 1310 1 2026-07-06T10-50Z 6ZHHo906X` (Nexus 1310), the one file copied byte for byte",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-B (DIRECTIVE 40) - vendored; the door is MB-0's packNameBanks + a tuo-characters read + server.csv",
+    "sourceRecord": "-"
+  }
+}

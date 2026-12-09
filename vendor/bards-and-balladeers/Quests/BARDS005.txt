@@ -1,0 +1,486 @@
+-- Quest: Bards And Balladeers Quest BARDS005
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: BARDS005
+DisplayName: Entertain a Noble at a Palace
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a Noble of some renoun in the region who
+<ce> needs a bard to perform, if you're interested?
+<--->
+<ce> A Noble in the region is looking
+<ce> for a bard to entertain their knights.
+<ce> I bet you'd be great?
+<--->
+<ce> Some powerful Noble is desperate for a good balladeer to
+<ce> entertain them. Perhaps you could give it a go?
+<--->
+<ce> I hear that a Noble here in %reg is looking for
+<ce> a bard to entertain their hangers-on.
+<ce> I bet you'd go down a storm?
+
+RefuseQuest:  [1001]
+<ce> Maybe you're right, %pcf.
+<ce> These Noble types can be a little unforgiving.
+<--->
+<ce> It was only a suggestion.
+<ce> Don't take it out on me!
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> Quite right, I suppose.
+<ce> I don't blame you, sounds like hard work.
+<--->
+<ce> Probably for the best, %pcf.
+<ce> You don't have the sopistication
+<ce> to charm such high-faluting types!
+
+AcceptQuest:  [1002]
+<ce> Go to _palace_ in __palace_, talk to 
+<ce> _noble_ and give 'em all you got.
+<ce> They'll be there for =traveltime_ days, 
+<ce> you might be able to earn some decent gold.
+<--->
+<ce> _palace_ in __palace_ is looking for a bard
+<ce> for the next =traveltime_ days. See _noble_.
+<ce> Show 'em what you got and make some money. 
+<--->
+<ce> Try _palace_ in __palace_, talk to _noble_.
+<ce> They're always on the lookout for fresh talent, 
+<ce> and they'll be there for the next =traveltime_ days so 
+<ce> I'm sure you'll be welcomed.
+<--->
+<ce> Visit _palace_ in __palace_
+<ce> and talk to _noble_ in the next =traveltime_ days.
+<ce> They have a love of ballads apparently, so don't disappoint.
+<--->
+<ce> Go to _palace_ in __palace_.
+<ce> Get there within =traveltime_ days, I'm telling you... 
+<ce> You could make a mint! Talk to _noble_.
+<ce> It's a tough crowd, but nothing you can't handle.
+<--->
+<ce> _palace_ in __palace_ are in desperate
+<ce> need of bardic entertainment.
+<ce> Get there within =traveltime_ days, I'm telling you... 
+<ce> You could make a bundle! See _noble_.
+<ce> The crowd there is always appreciative, if you get my meaning.
+
+QuestFail:  [1003]
+<ce> _noble_ shouts above the boos,
+<ce> "That was the worst performance I ever heard!"
+<ce> The knights become so angry that they attack!
+<--->
+<ce> _noble_ angrily says,
+<ce> "That was terrible... truly terrible!
+<ce> I should charge you for waisting my time."
+<ce> The knights are furious and they attack you!
+<--->
+<ce> _noble_ shouts above the boos,
+<ce> "That was a travesty... an absolute travesty!"
+<ce> The knights become so angry that they attack!
+<--->
+<ce> _noble_ angrily shouts something at you,
+<ce> but you can't hear what he says over the boos and whistles!
+<ce> The knights are furious and they attack you!
+
+QuestComplete:  [1004]
+<ce> _noble_ slaps you on the back,
+<ce> "Well done, %pcn! You gave it your best shot."
+<--->
+<ce> _noble_ says to you cheerfully,
+<ce> "Well, that could have been a lot worse... good job!"
+<--->
+<ce> _noble_ shakes your hand and says,
+<ce> "Good job, %pcn! You earned every penny for that performance!"
+<--->
+<ce> _noble_ gives you a playful punch,
+<ce> "You gave it all you got and believe me, you deserve every penny!"
+
+RumorsDuringQuest:  [1005]
+_palace_ are letting almost anyone perform there these days.
+<--->
+The bards are being kept busy at the moment.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+
+RumorsPostfailure:  [1006]
+I hear some %ra tried to pass themself off as a bard. These rubes never learn.
+<--->
+Some hapless %ra fancied themself as a bard in _palace_ of __palace_. So bad... caused a riot.
+<--->
+There was a dreadful %ra bard in _palace_ of __palace_ the other day. Tone deaf apparently.
+
+RumorsPostsuccess:  [1007]
+People were throwing money at some young bard at _palace_ of __palace_ recently.
+<--->
+There was a talented %ra bard in _palace_ of __palace_ the other day. The knights couldn't get enough.
+<--->
+Some talented %ra bard was a sensation in _palace_ of __palace_. Raked it in, they say.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard your performance went well. Good for you!
+<--->
+I heard your performance in _palace_ of __palace_ was a success, %pcf. Well done!
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. Heard your performance in _palace_ of __palace_ didn't go down too well.
+<--->
+I heard your performance in _palace_ of __palace_ was a bit of a flop. Oh well, better luck next time.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit _palace_ of __palace_ and perform as a bard.
+I have =traveltime_ days to find the time to do it. I should
+talk to _noble_, once I'm there.
+
+Message:  1011
+%qdt:
+I performed as a bard in _palace_ of __palace_
+and it went really well. I earned _gold1_ gold pieces.
+
+Message:  1012
+%qdt:
+I performed as a bard in _palace_ of __palace_.
+It went moderately well. I earned _gold2_ gold pieces.
+
+Message:  1013
+%qdt:
+I performed as a bard in _palace_ of __palace_.
+At least I didn't embarrass myself. I earned _gold3_ gold pieces.
+
+Message:  1014
+%qdt:
+I performed as a bard in _palace_ of __palace_.
+It was a disaster. I earned zero gold pieces and
+_noble_'s knights even attacked me.
+
+Message:  1015
+<ce> Ah, are you the bard that's come here to perform for us? 
+<--->
+<ce> Are you here to perform a ballad for my knights?
+<--->
+<ce> How about a ballad for my brave knights?
+
+Message:  1016
+<ce> _noble_ hands you some lyrics and you give them a quick read.
+<ce> You clear your throat as the room becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> _noble_ hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the room.
+<ce> You start to sing...
+<--->
+<ce> _noble_ hands you some lyrics and you give them a quick read.
+<ce> The room becomes quiet as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> _noble_ hands you some lyrics and you give them a quick read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1017
+<ce> (Ballad Number Thirteen)
+<ce>
+ Blow, blow, thou winter breeze
+ A laborer finally at his ease
+ Milk doth rot to finest cheese
+ Her love she wished to only please
+ Sweet juice from berry squeezed
+ My heart to love's hot fire freeze
+ Let this that blessed moment seize!
+ My love cajoles, my love doth tease
+ The Gods we are careful to appease
+ Sing me again love's sweet reprise
+ Alas, my heart has love's disease!
+ More tempting than Dibella's knees.
+
+Message:  1018
+<ce> (Ballad Number Fourteen)
+<ce>
+ O, where doth thou roam?
+ See Sentinel's stately pleasure dome?
+ The sea doth spray and foam
+ When will thou come home?
+ Work me hardier than a gnome
+ Mara wrote love's sacred tome
+ If you want, around the world roam
+ A house alas is not always home.
+
+Message:  1019
+<ce> (Ballad Number Fifteen)
+<ce>
+ Then come and kiss me, twenty and sweet
+ There is nothing I can eat
+ Rat-rat-rat, the drums doth beat
+ If it's all a game, my love, let's cheat
+ Let me warm me with all thy heat
+ In the valley, hear the sheep's sad bleat
+ O Notorgo, make my message fleet
+ Heart cold as Morning Star Skyrim sleet
+ Let us feast on wine and fruit and meat!
+ Arkay, cruel fate thee must mete
+ The twinkling stars, love, let us greet
+ Shall I see thee in a %cn street?
+ Thy hair, lush and brown, like Breton wheat
+ She is strong and he effete
+ The naughty night the dawn doth defeat
+ Elect me to the guards elite
+ My sweetest love, must I repeat?
+ Against such odds, dare we compete?
+ Don't ask me, love, to be discreet
+ From such a sight I can't retreat
+ Love me dear, she doth entreat
+ But lovers heart brim with deceit
+ Is not such science made obsolete?
+ I kiss you from your head to your feet.
+
+Message:  1021
+<ce> You stammered some of the words and the audience is not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rotten tomatoes flying your way.
+<--->
+<ce> The audience stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A rotten tomato flies past your ear.
+<--->
+<ce> The audience errupts in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<--->
+<ce> After some laughs from the audience they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The audience laugh even more.
+<--->
+<ce> The audience stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of the audience take the phrase up as a chant.
+
+Message:  1022
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the audience to throw you a few coins.
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way.
+<--->
+<ce> The audience aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins.
+
+Message:  1023
+<ce> You get a warm enough reception from the audience.
+<ce> They apploud your efforts and you get a good few coins tossed your way.
+<--->
+<ce> You get a decent round of applause from the patrons at the tavern
+<ce> and they throw a respectable amount of coin to show their appreciation.
+<--->
+<ce> You get a warm round of applause and
+<ce> a decent amount of coin in appreciation.
+
+Message:  1024
+<ce> You get a standing ovation from the gathered knights and you
+<ce> earn a very respectable amount of coin from the appreciative audience.
+<--->
+<ce> The knights cheer your performance and give you a
+<ce> riotous round of applause. You earn a good amount of coin in tips.
+<--->
+<ce> The audience errupts in shouts of praise.
+<ce> You get a standing ovation and earn a large purse-full of coins.
+<--->
+<ce> The audience stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", and you get a deafoning round of applause.
+<ce> Some of the audience take up your name as a chant.
+<ce> You earn a sack-full of coins in tips and appreciation.
+<--->
+<ce> The audience errupts in a chorus of adulation.
+<ce> "Bravo!" "Well done!" "Genius!" "Fantastic!"
+<ce> You are weighed down by the coins you've earned.
+
+Message:  1025
+%qdt:
+I went to perform as a bard in _palace_ of __palace_,
+but chickened out at the last minute. Maybe next time.
+
+QBN:
+
+Item _gold1_ gold range 151 to 300
+Item _gold2_ gold range 31 to 150
+Item _gold3_ gold range 10 to 30
+Item _song1_ book key 798760913
+Item _song2_ book key 798760914
+Item _song3_ book key 798760915
+
+Person _qgiver_ group Questor
+Person _noble_ group Noble
+Person _banker_ group Banker
+
+Place _palace_ remote palace
+
+Foe _knights_ is 4 Knight
+
+Clock _traveltime_ 10.00:00 15.00:00
+Clock _cooloff_ 2:00
+
+-- Quest start-up:
+	place npc _noble_ at _palace_
+	make _song1_ permanent
+	make _song2_ permanent
+	make _song3_ permanent
+	pc at _palace_ set _inside_
+	start timer _traveltime_
+	log 1010 step 0
+
+variable _inside_
+variable _traveltime_
+
+_timeout_ task:
+	when _traveltime_ and not _prompt_
+	remove log step 0
+	end quest
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 55
+
+_strong_ task:
+	when attribute Personality is at least 70
+
+_verystrong_ task:
+	when attribute Personality is at least 85
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_knights_ task:
+	when _inside_
+	create foe _knights_ every 0 minutes 1 times with 100% success
+	restrain foe _knights_
+
+_nobleclicked_ task:
+	clicked npc _noble_
+
+_prompt_ task:
+	when _nobleclicked_
+	prompt 1015 yes _perform_ no _backout_
+
+_perform_ task:
+	say 1016
+	pick one of _ballad1_ _ballad2_ _ballad3_
+
+_ballad1_ task:
+	say 1017
+	get item _song1_
+
+_ballad2_ task:
+	say 1018
+	get item _song2_
+
+_ballad3_ task:
+	say 1019
+	get item _song3_
+
+_ballad1worst_ task:
+	when _ballad1_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad1even_ task:
+	when _ballad1_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad1good_ task:
+	when _ballad1_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_
+	
+_ballad1best_ task:
+	when _ballad1_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_
+	
+_ballad2worst_ task:
+	when _ballad2_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad2even_ task:
+	when _ballad2_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad2good_ task:
+	when _ballad2_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_
+	
+_ballad2best_ task:
+	when _ballad2_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_
+	
+_ballad3worst_ task:
+	when _ballad3_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad3even_ task:
+	when _ballad3_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad3good_ task:
+	when _ballad3_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_
+	
+_ballad3best_ task:
+	when _ballad3_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_
+	
+_disaster_ task:
+	say 1021
+	change repute with _qgiver_ by +5
+	say 1003
+	remove log step 0
+	log 1014 step 1
+	change repute with _noble_ by -1
+	unrestrain foe _knights_
+	start timer _cooloff_
+
+_cooloff_ task:
+	end quest
+
+_fairlywell_ task:
+	say 1022
+	give pc _gold3_
+	remove log step 0
+	log 1013 step 1
+	change repute with _noble_ by +1
+	end quest
+
+_moderatelywell_ task:
+	say 1023
+	give pc _gold2_
+	remove log step 0
+	log 1012 step 1
+	change repute with _noble_ by +2
+	change repute with _banker_ by +1
+	legal repute +1
+	end quest
+
+_reallywell_ task:
+	say 1024
+	give pc _gold1_
+	remove log step 0
+	log 1011 step 1
+	change repute with _noble_ by +3
+	change repute with _banker_ by +2
+	legal repute +2
+	end quest
+
+_backout_ task:
+	remove log step 0
+	log 1025 step 1
+	end quest
+	

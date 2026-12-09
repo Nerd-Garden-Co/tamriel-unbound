@@ -1,0 +1,4506 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE GoneFishing.FishingMod (fields: ['mod', 'DashSound', 'CastSound', 'ReelSound', 'TugSound', '<UIAudioSource>k__BackingField', 'ActivationKey', 'UseBaitKey', 'currentRodTexture', 'currentPremiumTexture', 'fishingRodTexture', 'premiumRodTexture', 'hookRodTexture', 'hookPremiumTexture', 'old0', 'old1', 'old2', 'old3', 'old4', 'good0', 'good1', 'good2', 'good3', 'good4', 'lurePosition', 'showFishingRod', 'handsFree', 'usingPremium', 'isReelingSoundPlaying', 'usingBait', 'fishHooked', 'RodCasted', 'hasNibble', 'lureSpriteGO', 'lureMotorCoroutine', 'messageHandsFull', 'messageNoRod', 'messageIndoors', 'messageCloseDistance', 'messageFarDistance', 'messageWrongWay', 'messageWalkAway', 'messageAlreadyBait', 'messageNoBait', 'messageCantBaitCast', 'messageUseBait', 'messageCastingRod', 'messageWithdrawRod', 'messageFailtoCatch', 'messageGotaBite', 'messageFishHooked', 'messageNoSwim', 'messageCaughtaFeesh', 'messageCaughtaPearl', 'messageFeeshgotAway', 'messageTooTired'])
+
+---- FishingMod::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         FishingMod::mod
+  IL_025c: ldsfld         FishingMod::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- FishingMod::InitMod rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- FishingMod::get_UIAudioSource rva=2074
+  maxstack=8 locals_sig=None size=6
+  IL_0275: ldsfld         FishingMod::<UIAudioSource>k__BackingField
+  IL_027a: ret            
+
+---- FishingMod::set_UIAudioSource rva=207b
+  maxstack=8 locals_sig=None size=7
+  IL_027c: ldarg.0        
+  IL_027d: stsfld         FishingMod::<UIAudioSource>k__BackingField
+  IL_0282: ret            
+
+---- FishingMod::LoadAudio rva=2084
+  maxstack=5 locals_sig=token(0x11000001) size=166
+  IL_0290: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0295: stloc.0        
+  IL_0296: ldc.i4.1       
+  IL_0297: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_029c: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_02a1: stloc.1        
+  IL_02a2: ldloc.1        
+  IL_02a3: ldnull         
+  IL_02a4: call           UnityEngine.Object::op_Inequality
+  IL_02a9: brfalse.s      696
+  IL_02ab: ldloc.1        
+  IL_02ac: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::get_AudioSource
+  IL_02b1: call           FishingMod::set_UIAudioSource
+  IL_02b6: br.s           706
+  IL_02b8: ldstr          "ERROR: Could Not Find Object Reference!"
+  IL_02bd: call           UnityEngine.Debug::Log
+  IL_02c2: ldloc.0        
+  IL_02c3: ldstr          "Dash"
+  IL_02c8: ldc.i4.0       
+  IL_02c9: newobj         ::.ctor
+  IL_02ce: ldsflda        FishingMod::DashSound
+  IL_02d3: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::TryGetAsset
+  IL_02d8: and            
+  IL_02d9: ldloc.0        
+  IL_02da: ldstr          "RodCast"
+  IL_02df: ldc.i4.0       
+  IL_02e0: newobj         ::.ctor
+  IL_02e5: ldsflda        FishingMod::CastSound
+  IL_02ea: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::TryGetAsset
+  IL_02ef: and            
+  IL_02f0: ldloc.0        
+  IL_02f1: ldstr          "Reel"
+  IL_02f6: ldc.i4.0       
+  IL_02f7: newobj         ::.ctor
+  IL_02fc: ldsflda        FishingMod::ReelSound
+  IL_0301: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::TryGetAsset
+  IL_0306: and            
+  IL_0307: ldloc.0        
+  IL_0308: ldstr          "Tug"
+  IL_030d: ldc.i4.0       
+  IL_030e: newobj         ::.ctor
+  IL_0313: ldsflda        FishingMod::TugSound
+  IL_0318: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::TryGetAsset
+  IL_031d: and            
+  IL_031e: brtrue.s       811
+  IL_0320: ldstr          "Missing sound effects"
+  IL_0325: newobj         System.Exception::.ctor
+  IL_032a: throw          
+  IL_032b: ldstr          "Sounds loaded successfully!"
+  IL_0330: call           UnityEngine.Debug::Log
+  IL_0335: ret            
+
+---- FishingMod::SetKeyFromText rva=2138
+  maxstack=2 locals_sig=token(0x11000002) size=62
+  IL_0344: ldstr          "Setting Key"
+  IL_0349: call           UnityEngine.Debug::Log
+  IL_034e: ldarg.1        
+  IL_034f: ldloca.s       local(0x0000)
+  IL_0351: call           methodspec:System.Enum::TryParse
+  IL_0356: brfalse.s      886
+  IL_0358: ldstr          "Key set to "
+  IL_035d: ldloca.s       local(0x0000)
+  IL_035f: constrained.   typeref:UnityEngine.KeyCode
+  IL_0365: callvirt       System.Object::ToString
+  IL_036a: call           System.String::Concat
+  IL_036f: call           UnityEngine.Debug::Log
+  IL_0374: ldloc.0        
+  IL_0375: ret            
+  IL_0376: ldstr          "Detected an invalid key code. Setting to default."
+  IL_037b: call           UnityEngine.Debug::Log
+  IL_0380: ldc.i4.0       
+  IL_0381: ret            
+
+---- FishingMod::Awake rva=2184
+  maxstack=5 locals_sig=token(0x11000003) size=677
+  IL_0390: ldstr          "Begin mod init: Fishing Framework initialized"
+  IL_0395: call           UnityEngine.Debug::Log
+  IL_039a: ldsfld         FishingMod::mod
+  IL_039f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_03a4: stloc.0        
+  IL_03a5: ldarg.0        
+  IL_03a6: call           FishingMod::LoadAudio
+  IL_03ab: ldarg.0        
+  IL_03ac: ldftn          FishingMod::OnPreFastTravelHandler
+  IL_03b2: newobj         ::.ctor
+  IL_03b7: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTravelPopUp::add_OnPreFastTravel
+  IL_03bc: ldarg.0        
+  IL_03bd: ldftn          FishingMod::OnSaveLoaded
+  IL_03c3: newobj         OnLoadEventHandler::.ctor
+  IL_03c8: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnLoad
+  IL_03cd: ldarg.0        
+  IL_03ce: ldarg.0        
+  IL_03cf: ldloc.0        
+  IL_03d0: ldstr          "Settings"
+  IL_03d5: ldstr          "Hotkey"
+  IL_03da: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetString
+  IL_03df: call           FishingMod::SetKeyFromText
+  IL_03e4: stfld          FishingMod::ActivationKey
+  IL_03e9: ldarg.0        
+  IL_03ea: ldarg.0        
+  IL_03eb: ldloc.0        
+  IL_03ec: ldstr          "Settings"
+  IL_03f1: ldstr          "Bait"
+  IL_03f6: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetString
+  IL_03fb: call           FishingMod::SetKeyFromText
+  IL_0400: stfld          FishingMod::UseBaitKey
+  IL_0405: ldstr          "Fishing hotkey = {0}"
+  IL_040a: ldarg.0        
+  IL_040b: ldfld          FishingMod::ActivationKey
+  IL_0410: box            typeref:UnityEngine.KeyCode
+  IL_0415: call           System.String::Format
+  IL_041a: call           UnityEngine.Debug::Log
+  IL_041f: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0424: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0429: pop            
+  IL_042a: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_042f: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0434: ldc.i4         9420
+  IL_0439: ldc.i4.s       9
+  IL_043b: ldtoken        typedef:GoneFishing.FishingRod
+  IL_0440: call           System.Type::GetTypeFromHandle
+  IL_0445: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_044a: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_044f: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0454: ldc.i4         9421
+  IL_0459: ldc.i4.s       9
+  IL_045b: ldtoken        typedef:GoneFishing.PremiumRod
+  IL_0460: call           System.Type::GetTypeFromHandle
+  IL_0465: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_046a: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_046f: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0474: ldc.i4         9422
+  IL_0479: ldc.i4.s       9
+  IL_047b: ldtoken        typedef:GoneFishing.FishBait
+  IL_0480: call           System.Type::GetTypeFromHandle
+  IL_0485: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_048a: ldarg.0        
+  IL_048b: ldsfld         FishingMod::mod
+  IL_0490: ldstr          "FishingRodTexture.png"
+  IL_0495: ldc.i4.0       
+  IL_0496: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_049b: stfld          FishingMod::fishingRodTexture
+  IL_04a0: ldarg.0        
+  IL_04a1: ldfld          FishingMod::fishingRodTexture
+  IL_04a6: ldnull         
+  IL_04a7: call           UnityEngine.Object::op_Equality
+  IL_04ac: brfalse.s      1208
+  IL_04ae: ldstr          "Fishing Framework: Failed to load FishingRodTexture.png from mod assets."
+  IL_04b3: call           UnityEngine.Debug::LogError
+  IL_04b8: ldarg.0        
+  IL_04b9: ldsfld         FishingMod::mod
+  IL_04be: ldstr          "PremiumRodTexture.png"
+  IL_04c3: ldc.i4.0       
+  IL_04c4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_04c9: stfld          FishingMod::premiumRodTexture
+  IL_04ce: ldarg.0        
+  IL_04cf: ldfld          FishingMod::premiumRodTexture
+  IL_04d4: ldnull         
+  IL_04d5: call           UnityEngine.Object::op_Equality
+  IL_04da: brfalse.s      1254
+  IL_04dc: ldstr          "Fishing Framework: Failed to load PremiumRodTexture.png from mod assets."
+  IL_04e1: call           UnityEngine.Debug::LogError
+  IL_04e6: ldarg.0        
+  IL_04e7: ldsfld         FishingMod::mod
+  IL_04ec: ldstr          "hookRodTexture.png"
+  IL_04f1: ldc.i4.0       
+  IL_04f2: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_04f7: stfld          FishingMod::currentRodTexture
+  IL_04fc: ldarg.0        
+  IL_04fd: ldsfld         FishingMod::mod
+  IL_0502: ldstr          "hookPremiumTexture.png"
+  IL_0507: ldc.i4.0       
+  IL_0508: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_050d: stfld          FishingMod::currentPremiumTexture
+  IL_0512: ldarg.0        
+  IL_0513: ldsfld         FishingMod::mod
+  IL_0518: ldstr          "hookRodTexture.png"
+  IL_051d: ldc.i4.0       
+  IL_051e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_0523: stfld          FishingMod::hookRodTexture
+  IL_0528: ldarg.0        
+  IL_0529: ldsfld         FishingMod::mod
+  IL_052e: ldstr          "hookPremiumTexture.png"
+  IL_0533: ldc.i4.0       
+  IL_0534: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_0539: stfld          FishingMod::hookPremiumTexture
+  IL_053e: ldarg.0        
+  IL_053f: ldsfld         FishingMod::mod
+  IL_0544: ldstr          "1-0.PNG"
+  IL_0549: ldc.i4.0       
+  IL_054a: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_054f: stfld          FishingMod::old0
+  IL_0554: ldarg.0        
+  IL_0555: ldsfld         FishingMod::mod
+  IL_055a: ldstr          "1-1.PNG"
+  IL_055f: ldc.i4.0       
+  IL_0560: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_0565: stfld          FishingMod::old1
+  IL_056a: ldarg.0        
+  IL_056b: ldsfld         FishingMod::mod
+  IL_0570: ldstr          "1-2.PNG"
+  IL_0575: ldc.i4.0       
+  IL_0576: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_057b: stfld          FishingMod::old2
+  IL_0580: ldarg.0        
+  IL_0581: ldsfld         FishingMod::mod
+  IL_0586: ldstr          "1-3.PNG"
+  IL_058b: ldc.i4.0       
+  IL_058c: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_0591: stfld          FishingMod::old3
+  IL_0596: ldarg.0        
+  IL_0597: ldsfld         FishingMod::mod
+  IL_059c: ldstr          "1-4.PNG"
+  IL_05a1: ldc.i4.0       
+  IL_05a2: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_05a7: stfld          FishingMod::old4
+  IL_05ac: ldarg.0        
+  IL_05ad: ldsfld         FishingMod::mod
+  IL_05b2: ldstr          "3-0.PNG"
+  IL_05b7: ldc.i4.0       
+  IL_05b8: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_05bd: stfld          FishingMod::good0
+  IL_05c2: ldarg.0        
+  IL_05c3: ldsfld         FishingMod::mod
+  IL_05c8: ldstr          "3-1.PNG"
+  IL_05cd: ldc.i4.0       
+  IL_05ce: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_05d3: stfld          FishingMod::good1
+  IL_05d8: ldarg.0        
+  IL_05d9: ldsfld         FishingMod::mod
+  IL_05de: ldstr          "3-2.PNG"
+  IL_05e3: ldc.i4.0       
+  IL_05e4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_05e9: stfld          FishingMod::good2
+  IL_05ee: ldarg.0        
+  IL_05ef: ldsfld         FishingMod::mod
+  IL_05f4: ldstr          "3-3.PNG"
+  IL_05f9: ldc.i4.0       
+  IL_05fa: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_05ff: stfld          FishingMod::good3
+  IL_0604: ldarg.0        
+  IL_0605: ldsfld         FishingMod::mod
+  IL_060a: ldstr          "3-4.PNG"
+  IL_060f: ldc.i4.0       
+  IL_0610: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_0615: stfld          FishingMod::good4
+  IL_061a: call           FishingMod::InitMod
+  IL_061f: ldsfld         FishingMod::mod
+  IL_0624: ldc.i4.1       
+  IL_0625: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_062a: ldstr          "Finished mod init: Fishing Mod"
+  IL_062f: call           UnityEngine.Debug::Log
+  IL_0634: ret            
+
+---- FishingMod::IsPlayerNearWater rva=2438
+  maxstack=4 locals_sig=token(0x11000004) size=571
+  IL_0644: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0649: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_064e: stloc.0        
+  IL_064f: ldloc.0        
+  IL_0650: ldnull         
+  IL_0651: call           UnityEngine.Object::op_Equality
+  IL_0656: brfalse.s      1626
+  IL_0658: ldc.i4.0       
+  IL_0659: ret            
+  IL_065a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_065f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0664: callvirt       UnityEngine.GameObject::get_transform
+  IL_0669: callvirt       UnityEngine.Transform::get_position
+  IL_066e: stloc.1        
+  IL_066f: newobj         ::.ctor
+  IL_0674: stloc.2        
+  IL_0675: ldloc.0        
+  IL_0676: ldfld          DaggerfallWorkshop.StreamingWorld::MapPixelX
+  IL_067b: stloc.3        
+  IL_067c: ldloc.0        
+  IL_067d: ldfld          DaggerfallWorkshop.StreamingWorld::MapPixelY
+  IL_0682: stloc.s        local(0x0004)
+  IL_0684: ldnull         
+  IL_0685: stloc.s        local(0x0005)
+  IL_0687: ldloc.0        
+  IL_0688: callvirt       DaggerfallWorkshop.StreamingWorld::get_PlayerTerrainTransform
+  IL_068d: ldnull         
+  IL_068e: call           UnityEngine.Object::op_Inequality
+  IL_0693: brfalse.s      1698
+  IL_0695: ldloc.0        
+  IL_0696: callvirt       DaggerfallWorkshop.StreamingWorld::get_PlayerTerrainTransform
+  IL_069b: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_06a0: stloc.s        local(0x0005)
+  IL_06a2: ldloc.s        local(0x0005)
+  IL_06a4: ldnull         
+  IL_06a5: call           UnityEngine.Object::op_Inequality
+  IL_06aa: brfalse.s      1716
+  IL_06ac: ldloc.2        
+  IL_06ad: ldloc.s        local(0x0005)
+  IL_06af: callvirt       ::Add
+  IL_06b4: ldc.i4.m1      
+  IL_06b5: stloc.s        local(0x0008)
+  IL_06b7: br.s           1815
+  IL_06b9: ldc.i4.m1      
+  IL_06ba: stloc.s        local(0x0009)
+  IL_06bc: br.s           1804
+  IL_06be: ldloc.s        local(0x0009)
+  IL_06c0: brtrue.s       1734
+  IL_06c2: ldloc.s        local(0x0008)
+  IL_06c4: brfalse.s      1798
+  IL_06c6: ldloc.0        
+  IL_06c7: ldloc.3        
+  IL_06c8: ldloc.s        local(0x0009)
+  IL_06ca: add            
+  IL_06cb: ldloc.s        local(0x0004)
+  IL_06cd: ldloc.s        local(0x0008)
+  IL_06cf: add            
+  IL_06d0: callvirt       DaggerfallWorkshop.StreamingWorld::GetTerrainFromPixel
+  IL_06d5: stloc.s        local(0x000A)
+  IL_06d7: ldloc.s        local(0x000A)
+  IL_06d9: ldnull         
+  IL_06da: call           UnityEngine.Object::op_Inequality
+  IL_06df: brfalse.s      1798
+  IL_06e1: ldloc.s        local(0x000A)
+  IL_06e3: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_06e8: stloc.s        local(0x000B)
+  IL_06ea: ldloc.s        local(0x000B)
+  IL_06ec: ldnull         
+  IL_06ed: call           UnityEngine.Object::op_Inequality
+  IL_06f2: brfalse.s      1798
+  IL_06f4: ldloc.2        
+  IL_06f5: ldloc.s        local(0x000B)
+  IL_06f7: callvirt       ::Contains
+  IL_06fc: brtrue.s       1798
+  IL_06fe: ldloc.2        
+  IL_06ff: ldloc.s        local(0x000B)
+  IL_0701: callvirt       ::Add
+  IL_0706: ldloc.s        local(0x0009)
+  IL_0708: ldc.i4.1       
+  IL_0709: add            
+  IL_070a: stloc.s        local(0x0009)
+  IL_070c: ldloc.s        local(0x0009)
+  IL_070e: ldc.i4.1       
+  IL_070f: ble.s          1726
+  IL_0711: ldloc.s        local(0x0008)
+  IL_0713: ldc.i4.1       
+  IL_0714: add            
+  IL_0715: stloc.s        local(0x0008)
+  IL_0717: ldloc.s        local(0x0008)
+  IL_0719: ldc.i4.1       
+  IL_071a: ble.s          1721
+  IL_071c: ldc.r4         3.4028234663852886e+38
+  IL_0721: stloc.s        local(0x0006)
+  IL_0723: ldc.i4.0       
+  IL_0724: stloc.s        local(0x0007)
+  IL_0726: ldloc.2        
+  IL_0727: callvirt       ::GetEnumerator
+  IL_072c: stloc.s        local(0x000C)
+  IL_072e: br             2131
+  IL_0733: ldloca.s       local(0x000C)
+  IL_0735: call           ::get_Current
+  IL_073a: stloc.s        local(0x000D)
+  IL_073c: ldloc.s        local(0x000D)
+  IL_073e: ldfld          DaggerfallWorkshop.DaggerfallTerrain::TileMap
+  IL_0743: brfalse        2131
+  IL_0748: ldloc.s        local(0x000D)
+  IL_074a: ldfld          DaggerfallWorkshop.DaggerfallTerrain::TileMap
+  IL_074f: ldlen          
+  IL_0750: brfalse        2131
+  IL_0755: ldloc.s        local(0x000D)
+  IL_0757: callvirt       UnityEngine.Component::get_transform
+  IL_075c: callvirt       UnityEngine.Transform::get_position
+  IL_0761: stloc.s        local(0x000E)
+  IL_0763: ldc.r4         6.400000095367432
+  IL_0768: stloc.s        local(0x000F)
+  IL_076a: ldc.i4.0       
+  IL_076b: stloc.s        local(0x0010)
+  IL_076d: br             2113
+  IL_0772: ldc.i4.0       
+  IL_0773: stloc.s        local(0x0011)
+  IL_0775: br             2091
+  IL_077a: ldloc.s        local(0x000D)
+  IL_077c: ldfld          DaggerfallWorkshop.DaggerfallTerrain::TileMap
+  IL_0781: ldloc.s        local(0x0010)
+  IL_0783: ldc.i4         128
+  IL_0788: mul            
+  IL_0789: ldloc.s        local(0x0011)
+  IL_078b: add            
+  IL_078c: ldelema        typeref:UnityEngine.Color32
+  IL_0791: ldfld          UnityEngine.Color32::r
+  IL_0796: ldc.i4.4       
+  IL_0797: div            
+  IL_0798: brtrue         2085
+  IL_079d: ldloc.s        local(0x000E)
+  IL_079f: ldfld          UnityEngine.Vector3::x
+  IL_07a4: ldloc.s        local(0x0011)
+  IL_07a6: conv.r4        
+  IL_07a7: ldloc.s        local(0x000F)
+  IL_07a9: mul            
+  IL_07aa: add            
+  IL_07ab: stloc.s        local(0x0012)
+  IL_07ad: ldloc.s        local(0x0012)
+  IL_07af: ldloc.s        local(0x000F)
+  IL_07b1: add            
+  IL_07b2: stloc.s        local(0x0013)
+  IL_07b4: ldloc.s        local(0x000E)
+  IL_07b6: ldfld          UnityEngine.Vector3::z
+  IL_07bb: ldloc.s        local(0x0010)
+  IL_07bd: conv.r4        
+  IL_07be: ldloc.s        local(0x000F)
+  IL_07c0: mul            
+  IL_07c1: add            
+  IL_07c2: stloc.s        local(0x0014)
+  IL_07c4: ldloc.s        local(0x0014)
+  IL_07c6: ldloc.s        local(0x000F)
+  IL_07c8: add            
+  IL_07c9: stloc.s        local(0x0015)
+  IL_07cb: ldloc.1        
+  IL_07cc: ldfld          UnityEngine.Vector3::x
+  IL_07d1: ldloc.s        local(0x0012)
+  IL_07d3: ldloc.s        local(0x0013)
+  IL_07d5: call           UnityEngine.Mathf::Clamp
+  IL_07da: stloc.s        local(0x0016)
+  IL_07dc: ldloc.1        
+  IL_07dd: ldfld          UnityEngine.Vector3::z
+  IL_07e2: ldloc.s        local(0x0014)
+  IL_07e4: ldloc.s        local(0x0015)
+  IL_07e6: call           UnityEngine.Mathf::Clamp
+  IL_07eb: stloc.s        local(0x0017)
+  IL_07ed: ldloc.s        local(0x0016)
+  IL_07ef: ldloc.1        
+  IL_07f0: ldfld          UnityEngine.Vector3::x
+  IL_07f5: bne.un.s       2052
+  IL_07f7: ldloc.s        local(0x0017)
+  IL_07f9: ldloc.1        
+  IL_07fa: ldfld          UnityEngine.Vector3::z
+  IL_07ff: bne.un.s       2052
+  IL_0801: ldc.i4.1       
+  IL_0802: stloc.s        local(0x0007)
+  IL_0804: ldloc.1        
+  IL_0805: ldloc.s        local(0x0016)
+  IL_0807: ldloc.1        
+  IL_0808: ldfld          UnityEngine.Vector3::y
+  IL_080d: ldloc.s        local(0x0017)
+  IL_080f: newobj         UnityEngine.Vector3::.ctor
+  IL_0814: call           UnityEngine.Vector3::Distance
+  IL_0819: stloc.s        local(0x0018)
+  IL_081b: ldloc.s        local(0x0018)
+  IL_081d: ldloc.s        local(0x0006)
+  IL_081f: bge.un.s       2085
+  IL_0821: ldloc.s        local(0x0018)
+  IL_0823: stloc.s        local(0x0006)
+  IL_0825: ldloc.s        local(0x0011)
+  IL_0827: ldc.i4.1       
+  IL_0828: add            
+  IL_0829: stloc.s        local(0x0011)
+  IL_082b: ldloc.s        local(0x0011)
+  IL_082d: ldc.i4         128
+  IL_0832: blt            1914
+  IL_0837: ldloc.s        local(0x0007)
+  IL_0839: brtrue.s       2125
+  IL_083b: ldloc.s        local(0x0010)
+  IL_083d: ldc.i4.1       
+  IL_083e: add            
+  IL_083f: stloc.s        local(0x0010)
+  IL_0841: ldloc.s        local(0x0010)
+  IL_0843: ldc.i4         128
+  IL_0848: blt            1906
+  IL_084d: ldloc.s        local(0x0007)
+  IL_084f: brfalse.s      2131
+  IL_0851: leave.s        2159
+  IL_0853: ldloca.s       local(0x000C)
+  IL_0855: call           ::MoveNext
+  IL_085a: brtrue         1843
+  IL_085f: leave.s        2159
+  IL_0861: ldloca.s       local(0x000C)
+  IL_0863: constrained.   typespec:1b000005
+  IL_0869: callvirt       System.IDisposable::Dispose
+  IL_086e: endfinally     
+  IL_086f: ldloc.s        local(0x0007)
+  IL_0871: brtrue.s       2173
+  IL_0873: ldloc.s        local(0x0006)
+  IL_0875: ldc.r4         15.0
+  IL_087a: clt            
+  IL_087c: ret            
+  IL_087d: ldc.i4.1       
+  IL_087e: ret            
+
+---- FishingMod::OnDestroy rva=269c
+  maxstack=8 locals_sig=None size=35
+  IL_089d: ldarg.0        
+  IL_089e: ldftn          FishingMod::OnPreFastTravelHandler
+  IL_08a4: newobj         ::.ctor
+  IL_08a9: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallTravelPopUp::remove_OnPreFastTravel
+  IL_08ae: ldarg.0        
+  IL_08af: ldftn          FishingMod::OnSaveLoaded
+  IL_08b5: newobj         OnLoadEventHandler::.ctor
+  IL_08ba: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::remove_OnLoad
+  IL_08bf: ret            
+
+---- FishingMod::FetchHandState rva=26c0
+  maxstack=3 locals_sig=token(0x11000005) size=147
+  IL_08cc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08d1: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_08d6: stloc.0        
+  IL_08d7: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08dc: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerSpellCasting
+  IL_08e1: callvirt       DaggerfallWorkshop.Game.FPSSpellCasting::get_IsPlayingAnim
+  IL_08e6: brtrue.s       2297
+  IL_08e8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08ed: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_08f2: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::get_HasReadySpell
+  IL_08f7: br.s           2298
+  IL_08f9: ldc.i4.1       
+  IL_08fa: stloc.1        
+  IL_08fb: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0900: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_0905: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsClimbing
+  IL_090a: stloc.2        
+  IL_090b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0910: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_0915: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsSwimming
+  IL_091a: stloc.3        
+  IL_091b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0920: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0925: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::IsTransformedLycanthrope
+  IL_092a: stloc.s        local(0x0004)
+  IL_092c: ldc.i4.0       
+  IL_092d: stloc.s        local(0x0005)
+  IL_092f: ldloc.0        
+  IL_0930: ldnull         
+  IL_0931: call           UnityEngine.Object::op_Inequality
+  IL_0936: brfalse.s      2371
+  IL_0938: ldloc.0        
+  IL_0939: ldfld          DaggerfallWorkshop.Game.WeaponManager::Sheathed
+  IL_093e: ldc.i4.0       
+  IL_093f: ceq            
+  IL_0941: stloc.s        local(0x0005)
+  IL_0943: ldarg.0        
+  IL_0944: ldloc.s        local(0x0005)
+  IL_0946: brtrue.s       2392
+  IL_0948: ldloc.1        
+  IL_0949: brtrue.s       2392
+  IL_094b: ldloc.2        
+  IL_094c: brtrue.s       2392
+  IL_094e: ldloc.3        
+  IL_094f: brtrue.s       2392
+  IL_0951: ldloc.s        local(0x0004)
+  IL_0953: ldc.i4.0       
+  IL_0954: ceq            
+  IL_0956: br.s           2393
+  IL_0958: ldc.i4.0       
+  IL_0959: stfld          FishingMod::handsFree
+  IL_095e: ret            
+
+---- FishingMod::HandsFree rva=275f
+  maxstack=8 locals_sig=None size=7
+  IL_0960: ldarg.0        
+  IL_0961: ldfld          FishingMod::handsFree
+  IL_0966: ret            
+
+---- FishingMod::OnSaveLoaded rva=2768
+  maxstack=2 locals_sig=None size=118
+  IL_0974: ldarg.0        
+  IL_0975: ldfld          FishingMod::showFishingRod
+  IL_097a: brtrue.s       2436
+  IL_097c: ldarg.0        
+  IL_097d: ldfld          FishingMod::RodCasted
+  IL_0982: brfalse.s      2537
+  IL_0984: ldarg.0        
+  IL_0985: ldfld          FishingMod::lureSpriteGO
+  IL_098a: ldnull         
+  IL_098b: call           UnityEngine.Object::op_Inequality
+  IL_0990: brfalse.s      2468
+  IL_0992: ldarg.0        
+  IL_0993: ldfld          FishingMod::lureSpriteGO
+  IL_0998: call           UnityEngine.Object::Destroy
+  IL_099d: ldarg.0        
+  IL_099e: ldnull         
+  IL_099f: stfld          FishingMod::lureSpriteGO
+  IL_09a4: ldarg.0        
+  IL_09a5: ldc.i4.0       
+  IL_09a6: stfld          FishingMod::showFishingRod
+  IL_09ab: ldarg.0        
+  IL_09ac: ldc.i4.0       
+  IL_09ad: stfld          FishingMod::RodCasted
+  IL_09b2: ldarg.0        
+  IL_09b3: ldarg.0        
+  IL_09b4: ldfld          FishingMod::hookRodTexture
+  IL_09b9: stfld          FishingMod::currentRodTexture
+  IL_09be: ldarg.0        
+  IL_09bf: ldarg.0        
+  IL_09c0: ldfld          FishingMod::hookPremiumTexture
+  IL_09c5: stfld          FishingMod::currentPremiumTexture
+  IL_09ca: ldarg.0        
+  IL_09cb: ldc.i4.0       
+  IL_09cc: stfld          FishingMod::usingBait
+  IL_09d1: ldarg.0        
+  IL_09d2: ldc.i4.0       
+  IL_09d3: stfld          FishingMod::hasNibble
+  IL_09d8: ldarg.0        
+  IL_09d9: ldc.i4.0       
+  IL_09da: stfld          FishingMod::fishHooked
+  IL_09df: ldstr          "Fishing Framework: Rod/lure removed due save loaded."
+  IL_09e4: call           UnityEngine.Debug::Log
+  IL_09e9: ret            
+
+---- FishingMod::CreateQuadMesh rva=27ec
+  maxstack=7 locals_sig=token(0x11000006) size=257
+  IL_09f8: newobj         UnityEngine.Mesh::.ctor
+  IL_09fd: stloc.0        
+  IL_09fe: ldloc.0        
+  IL_09ff: ldc.i4.4       
+  IL_0a00: newarr         typeref:UnityEngine.Vector3
+  IL_0a05: dup            
+  IL_0a06: ldc.i4.0       
+  IL_0a07: ldc.r4         -0.5
+  IL_0a0c: ldc.r4         0.0
+  IL_0a11: ldc.r4         -0.5
+  IL_0a16: newobj         UnityEngine.Vector3::.ctor
+  IL_0a1b: stelem         typeref:UnityEngine.Vector3
+  IL_0a20: dup            
+  IL_0a21: ldc.i4.1       
+  IL_0a22: ldc.r4         -0.5
+  IL_0a27: ldc.r4         0.0
+  IL_0a2c: ldc.r4         0.5
+  IL_0a31: newobj         UnityEngine.Vector3::.ctor
+  IL_0a36: stelem         typeref:UnityEngine.Vector3
+  IL_0a3b: dup            
+  IL_0a3c: ldc.i4.2       
+  IL_0a3d: ldc.r4         0.5
+  IL_0a42: ldc.r4         0.0
+  IL_0a47: ldc.r4         0.5
+  IL_0a4c: newobj         UnityEngine.Vector3::.ctor
+  IL_0a51: stelem         typeref:UnityEngine.Vector3
+  IL_0a56: dup            
+  IL_0a57: ldc.i4.3       
+  IL_0a58: ldc.r4         0.5
+  IL_0a5d: ldc.r4         0.0
+  IL_0a62: ldc.r4         -0.5
+  IL_0a67: newobj         UnityEngine.Vector3::.ctor
+  IL_0a6c: stelem         typeref:UnityEngine.Vector3
+  IL_0a71: callvirt       UnityEngine.Mesh::set_vertices
+  IL_0a76: ldloc.0        
+  IL_0a77: ldc.i4.4       
+  IL_0a78: newarr         typeref:UnityEngine.Vector2
+  IL_0a7d: dup            
+  IL_0a7e: ldc.i4.0       
+  IL_0a7f: ldc.r4         0.0
+  IL_0a84: ldc.r4         0.0
+  IL_0a89: newobj         UnityEngine.Vector2::.ctor
+  IL_0a8e: stelem         typeref:UnityEngine.Vector2
+  IL_0a93: dup            
+  IL_0a94: ldc.i4.1       
+  IL_0a95: ldc.r4         0.0
+  IL_0a9a: ldc.r4         1.0
+  IL_0a9f: newobj         UnityEngine.Vector2::.ctor
+  IL_0aa4: stelem         typeref:UnityEngine.Vector2
+  IL_0aa9: dup            
+  IL_0aaa: ldc.i4.2       
+  IL_0aab: ldc.r4         1.0
+  IL_0ab0: ldc.r4         1.0
+  IL_0ab5: newobj         UnityEngine.Vector2::.ctor
+  IL_0aba: stelem         typeref:UnityEngine.Vector2
+  IL_0abf: dup            
+  IL_0ac0: ldc.i4.3       
+  IL_0ac1: ldc.r4         1.0
+  IL_0ac6: ldc.r4         0.0
+  IL_0acb: newobj         UnityEngine.Vector2::.ctor
+  IL_0ad0: stelem         typeref:UnityEngine.Vector2
+  IL_0ad5: callvirt       UnityEngine.Mesh::set_uv
+  IL_0ada: ldloc.0        
+  IL_0adb: ldc.i4.6       
+  IL_0adc: newarr         typeref:System.Int32
+  IL_0ae1: dup            
+  IL_0ae2: ldtoken        <PrivateImplementationDetails>::9365FDAD4BD75AEF9446E0B22483D217BE36E309
+  IL_0ae7: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0aec: callvirt       UnityEngine.Mesh::set_triangles
+  IL_0af1: ldloc.0        
+  IL_0af2: callvirt       UnityEngine.Mesh::RecalculateNormals
+  IL_0af7: ldloc.0        
+  IL_0af8: ret            
+
+---- FishingMod::GetSurfaceY rva=28fc
+  maxstack=5 locals_sig=token(0x11000007) size=375
+  IL_0b08: ldarg.1        
+  IL_0b09: ldfld          UnityEngine.Vector3::y
+  IL_0b0e: stloc.0        
+  IL_0b0f: ldc.i4.0       
+  IL_0b10: stloc.1        
+  IL_0b11: call           UnityEngine.Terrain::get_activeTerrains
+  IL_0b16: stloc.2        
+  IL_0b17: ldc.i4.0       
+  IL_0b18: stloc.3        
+  IL_0b19: br             3158
+  IL_0b1e: ldloc.2        
+  IL_0b1f: ldloc.3        
+  IL_0b20: ldelem.ref     
+  IL_0b21: stloc.s        local(0x0004)
+  IL_0b23: ldloc.s        local(0x0004)
+  IL_0b25: callvirt       UnityEngine.Component::get_transform
+  IL_0b2a: callvirt       UnityEngine.Transform::get_position
+  IL_0b2f: stloc.s        local(0x0005)
+  IL_0b31: ldloc.s        local(0x0004)
+  IL_0b33: callvirt       UnityEngine.Terrain::get_terrainData
+  IL_0b38: callvirt       UnityEngine.TerrainData::get_size
+  IL_0b3d: stloc.s        local(0x0006)
+  IL_0b3f: ldarg.1        
+  IL_0b40: ldfld          UnityEngine.Vector3::x
+  IL_0b45: ldloc.s        local(0x0005)
+  IL_0b47: ldfld          UnityEngine.Vector3::x
+  IL_0b4c: blt.un.s       2922
+  IL_0b4e: ldarg.1        
+  IL_0b4f: ldfld          UnityEngine.Vector3::x
+  IL_0b54: ldloc.s        local(0x0005)
+  IL_0b56: ldfld          UnityEngine.Vector3::x
+  IL_0b5b: ldloc.s        local(0x0006)
+  IL_0b5d: ldfld          UnityEngine.Vector3::x
+  IL_0b62: add            
+  IL_0b63: cgt.un         
+  IL_0b65: ldc.i4.0       
+  IL_0b66: ceq            
+  IL_0b68: br.s           2923
+  IL_0b6a: ldc.i4.0       
+  IL_0b6b: stloc.s        local(0x0007)
+  IL_0b6d: ldarg.1        
+  IL_0b6e: ldfld          UnityEngine.Vector3::z
+  IL_0b73: ldloc.s        local(0x0005)
+  IL_0b75: ldfld          UnityEngine.Vector3::z
+  IL_0b7a: blt.un.s       2968
+  IL_0b7c: ldarg.1        
+  IL_0b7d: ldfld          UnityEngine.Vector3::z
+  IL_0b82: ldloc.s        local(0x0005)
+  IL_0b84: ldfld          UnityEngine.Vector3::z
+  IL_0b89: ldloc.s        local(0x0006)
+  IL_0b8b: ldfld          UnityEngine.Vector3::z
+  IL_0b90: add            
+  IL_0b91: cgt.un         
+  IL_0b93: ldc.i4.0       
+  IL_0b94: ceq            
+  IL_0b96: br.s           2969
+  IL_0b98: ldc.i4.0       
+  IL_0b99: stloc.s        local(0x0008)
+  IL_0b9b: ldstr          "[Fishing] Checking terrain '{0}' origin: {1}, size: {2}, worldPosition: {3}, withinX: {4}, withinZ: {5}"
+  IL_0ba0: ldc.i4.6       
+  IL_0ba1: newarr         typeref:System.Object
+  IL_0ba6: dup            
+  IL_0ba7: ldc.i4.0       
+  IL_0ba8: ldloc.s        local(0x0004)
+  IL_0baa: callvirt       UnityEngine.Object::get_name
+  IL_0baf: stelem.ref     
+  IL_0bb0: dup            
+  IL_0bb1: ldc.i4.1       
+  IL_0bb2: ldloc.s        local(0x0005)
+  IL_0bb4: box            typeref:UnityEngine.Vector3
+  IL_0bb9: stelem.ref     
+  IL_0bba: dup            
+  IL_0bbb: ldc.i4.2       
+  IL_0bbc: ldloc.s        local(0x0006)
+  IL_0bbe: box            typeref:UnityEngine.Vector3
+  IL_0bc3: stelem.ref     
+  IL_0bc4: dup            
+  IL_0bc5: ldc.i4.3       
+  IL_0bc6: ldarg.1        
+  IL_0bc7: box            typeref:UnityEngine.Vector3
+  IL_0bcc: stelem.ref     
+  IL_0bcd: dup            
+  IL_0bce: ldc.i4.4       
+  IL_0bcf: ldloc.s        local(0x0007)
+  IL_0bd1: box            typeref:System.Boolean
+  IL_0bd6: stelem.ref     
+  IL_0bd7: dup            
+  IL_0bd8: ldc.i4.5       
+  IL_0bd9: ldloc.s        local(0x0008)
+  IL_0bdb: box            typeref:System.Boolean
+  IL_0be0: stelem.ref     
+  IL_0be1: call           System.String::Format
+  IL_0be6: call           UnityEngine.Debug::Log
+  IL_0beb: ldloc.s        local(0x0007)
+  IL_0bed: ldloc.s        local(0x0008)
+  IL_0bef: and            
+  IL_0bf0: brfalse.s      3154
+  IL_0bf2: ldarg.1        
+  IL_0bf3: ldloc.s        local(0x0005)
+  IL_0bf5: call           UnityEngine.Vector3::op_Subtraction
+  IL_0bfa: stloc.s        local(0x0009)
+  IL_0bfc: ldloc.s        local(0x0004)
+  IL_0bfe: ldloc.s        local(0x0009)
+  IL_0c00: callvirt       UnityEngine.Terrain::SampleHeight
+  IL_0c05: stloc.s        local(0x000A)
+  IL_0c07: ldloc.s        local(0x000A)
+  IL_0c09: ldloc.s        local(0x0005)
+  IL_0c0b: ldfld          UnityEngine.Vector3::y
+  IL_0c10: add            
+  IL_0c11: stloc.0        
+  IL_0c12: ldstr          "[Fishing] Found terrain '{0}': terrainLocalPos={1}, sampledHeight={2}, worldHeight={3}"
+  IL_0c17: ldc.i4.4       
+  IL_0c18: newarr         typeref:System.Object
+  IL_0c1d: dup            
+  IL_0c1e: ldc.i4.0       
+  IL_0c1f: ldloc.s        local(0x0004)
+  IL_0c21: callvirt       UnityEngine.Object::get_name
+  IL_0c26: stelem.ref     
+  IL_0c27: dup            
+  IL_0c28: ldc.i4.1       
+  IL_0c29: ldloc.s        local(0x0009)
+  IL_0c2b: box            typeref:UnityEngine.Vector3
+  IL_0c30: stelem.ref     
+  IL_0c31: dup            
+  IL_0c32: ldc.i4.2       
+  IL_0c33: ldloc.s        local(0x000A)
+  IL_0c35: box            typeref:System.Single
+  IL_0c3a: stelem.ref     
+  IL_0c3b: dup            
+  IL_0c3c: ldc.i4.3       
+  IL_0c3d: ldloc.0        
+  IL_0c3e: box            typeref:System.Single
+  IL_0c43: stelem.ref     
+  IL_0c44: call           System.String::Format
+  IL_0c49: call           UnityEngine.Debug::Log
+  IL_0c4e: ldc.i4.1       
+  IL_0c4f: stloc.1        
+  IL_0c50: br.s           3167
+  IL_0c52: ldloc.3        
+  IL_0c53: ldc.i4.1       
+  IL_0c54: add            
+  IL_0c55: stloc.3        
+  IL_0c56: ldloc.3        
+  IL_0c57: ldloc.2        
+  IL_0c58: ldlen          
+  IL_0c59: conv.i4        
+  IL_0c5a: blt            2846
+  IL_0c5f: ldloc.1        
+  IL_0c60: brtrue.s       3197
+  IL_0c62: ldstr          "[Fishing] No active terrain covers worldPosition {0}. Returning y={1}"
+  IL_0c67: ldarg.1        
+  IL_0c68: box            typeref:UnityEngine.Vector3
+  IL_0c6d: ldloc.0        
+  IL_0c6e: box            typeref:System.Single
+  IL_0c73: call           System.String::Format
+  IL_0c78: call           UnityEngine.Debug::Log
+  IL_0c7d: ldloc.0        
+  IL_0c7e: ret            
+
+---- FishingMod::IsWaterTileAtPosition rva=2a80
+  maxstack=3 locals_sig=token(0x11000008) size=188
+  IL_0c8c: ldarg.2        
+  IL_0c8d: callvirt       ::GetEnumerator
+  IL_0c92: stloc.0        
+  IL_0c93: br             3367
+  IL_0c98: ldloca.s       local(0x0000)
+  IL_0c9a: call           ::get_Current
+  IL_0c9f: stloc.1        
+  IL_0ca0: ldloc.1        
+  IL_0ca1: callvirt       UnityEngine.Component::get_transform
+  IL_0ca6: callvirt       UnityEngine.Transform::get_position
+  IL_0cab: stloc.2        
+  IL_0cac: ldc.r4         6.400000095367432
+  IL_0cb1: stloc.3        
+  IL_0cb2: ldarg.1        
+  IL_0cb3: ldfld          UnityEngine.Vector3::x
+  IL_0cb8: ldloc.2        
+  IL_0cb9: ldfld          UnityEngine.Vector3::x
+  IL_0cbe: sub            
+  IL_0cbf: ldarg.1        
+  IL_0cc0: ldfld          UnityEngine.Vector3::z
+  IL_0cc5: ldloc.2        
+  IL_0cc6: ldfld          UnityEngine.Vector3::z
+  IL_0ccb: sub            
+  IL_0ccc: stloc.s        local(0x0004)
+  IL_0cce: ldloc.3        
+  IL_0ccf: div            
+  IL_0cd0: call           UnityEngine.Mathf::FloorToInt
+  IL_0cd5: stloc.s        local(0x0005)
+  IL_0cd7: ldloc.s        local(0x0004)
+  IL_0cd9: ldloc.3        
+  IL_0cda: div            
+  IL_0cdb: call           UnityEngine.Mathf::FloorToInt
+  IL_0ce0: stloc.s        local(0x0006)
+  IL_0ce2: ldloc.s        local(0x0005)
+  IL_0ce4: ldc.i4.0       
+  IL_0ce5: blt.s          3328
+  IL_0ce7: ldloc.s        local(0x0005)
+  IL_0ce9: ldc.i4         128
+  IL_0cee: bge.s          3328
+  IL_0cf0: ldloc.s        local(0x0006)
+  IL_0cf2: ldc.i4.0       
+  IL_0cf3: blt.s          3328
+  IL_0cf5: ldloc.s        local(0x0006)
+  IL_0cf7: ldc.i4         128
+  IL_0cfc: clt            
+  IL_0cfe: br.s           3329
+  IL_0d00: ldc.i4.0       
+  IL_0d01: brfalse.s      3367
+  IL_0d03: ldloc.1        
+  IL_0d04: ldfld          DaggerfallWorkshop.DaggerfallTerrain::TileMap
+  IL_0d09: ldloc.s        local(0x0006)
+  IL_0d0b: ldc.i4         128
+  IL_0d10: mul            
+  IL_0d11: ldloc.s        local(0x0005)
+  IL_0d13: add            
+  IL_0d14: ldelema        typeref:UnityEngine.Color32
+  IL_0d19: ldfld          UnityEngine.Color32::r
+  IL_0d1e: ldc.i4.4       
+  IL_0d1f: div            
+  IL_0d20: brtrue.s       3367
+  IL_0d22: ldc.i4.1       
+  IL_0d23: stloc.s        local(0x0007)
+  IL_0d25: leave.s        3397
+  IL_0d27: ldloca.s       local(0x0000)
+  IL_0d29: call           ::MoveNext
+  IL_0d2e: brtrue         3224
+  IL_0d33: leave.s        3395
+  IL_0d35: ldloca.s       local(0x0000)
+  IL_0d37: constrained.   typespec:1b000005
+  IL_0d3d: callvirt       System.IDisposable::Dispose
+  IL_0d42: endfinally     
+  IL_0d43: ldc.i4.0       
+  IL_0d44: ret            
+  IL_0d45: ldloc.s        local(0x0007)
+  IL_0d47: ret            
+
+---- FishingMod::GetFarthestWaterPointAlongLine rva=2b58
+  maxstack=5 locals_sig=token(0x11000009) size=419
+  IL_0d64: ldarg.1        
+  IL_0d65: ldarg.2        
+  IL_0d66: call           UnityEngine.Vector3::Distance
+  IL_0d6b: ldc.r4         0.5
+  IL_0d70: div            
+  IL_0d71: call           UnityEngine.Mathf::CeilToInt
+  IL_0d76: stloc.0        
+  IL_0d77: ldarg.1        
+  IL_0d78: stloc.1        
+  IL_0d79: ldc.i4.1       
+  IL_0d7a: stloc.2        
+  IL_0d7b: br             3825
+  IL_0d80: ldloc.2        
+  IL_0d81: conv.r4        
+  IL_0d82: ldloc.0        
+  IL_0d83: conv.r4        
+  IL_0d84: div            
+  IL_0d85: stloc.3        
+  IL_0d86: ldarg.1        
+  IL_0d87: ldarg.2        
+  IL_0d88: ldloc.3        
+  IL_0d89: call           UnityEngine.Vector3::Lerp
+  IL_0d8e: stloc.s        local(0x0004)
+  IL_0d90: ldnull         
+  IL_0d91: stloc.s        local(0x0005)
+  IL_0d93: ldarg.3        
+  IL_0d94: callvirt       ::GetEnumerator
+  IL_0d99: stloc.s        local(0x000B)
+  IL_0d9b: br             3617
+  IL_0da0: ldloca.s       local(0x000B)
+  IL_0da2: call           ::get_Current
+  IL_0da7: stloc.s        local(0x000C)
+  IL_0da9: ldloca.s       local(0x000D)
+  IL_0dab: ldloc.s        local(0x000C)
+  IL_0dad: callvirt       UnityEngine.Component::get_transform
+  IL_0db2: callvirt       UnityEngine.Transform::get_position
+  IL_0db7: ldc.r4         6.400000095367432
+  IL_0dbc: ldc.r4         0.0
+  IL_0dc1: ldc.r4         6.400000095367432
+  IL_0dc6: newobj         UnityEngine.Vector3::.ctor
+  IL_0dcb: call           UnityEngine.Vector3::op_Addition
+  IL_0dd0: ldc.r4         512.0
+  IL_0dd5: ldc.r4         0.0
+  IL_0dda: ldc.r4         512.0
+  IL_0ddf: newobj         UnityEngine.Vector3::.ctor
+  IL_0de4: ldc.r4         0.02500000037252903
+  IL_0de9: call           UnityEngine.Vector3::op_Multiply
+  IL_0dee: call           UnityEngine.Bounds::.ctor
+  IL_0df3: ldloca.s       local(0x000D)
+  IL_0df5: ldloc.s        local(0x0004)
+  IL_0df7: ldfld          UnityEngine.Vector3::x
+  IL_0dfc: ldloca.s       local(0x000D)
+  IL_0dfe: call           UnityEngine.Bounds::get_center
+  IL_0e03: ldfld          UnityEngine.Vector3::y
+  IL_0e08: ldloc.s        local(0x0004)
+  IL_0e0a: ldfld          UnityEngine.Vector3::z
+  IL_0e0f: newobj         UnityEngine.Vector3::.ctor
+  IL_0e14: call           UnityEngine.Bounds::Contains
+  IL_0e19: brfalse.s      3617
+  IL_0e1b: ldloc.s        local(0x000C)
+  IL_0e1d: stloc.s        local(0x0005)
+  IL_0e1f: leave.s        3645
+  IL_0e21: ldloca.s       local(0x000B)
+  IL_0e23: call           ::MoveNext
+  IL_0e28: brtrue         3488
+  IL_0e2d: leave.s        3645
+  IL_0e2f: ldloca.s       local(0x000B)
+  IL_0e31: constrained.   typespec:1b000005
+  IL_0e37: callvirt       System.IDisposable::Dispose
+  IL_0e3c: endfinally     
+  IL_0e3d: ldloc.s        local(0x0005)
+  IL_0e3f: ldnull         
+  IL_0e40: call           UnityEngine.Object::op_Equality
+  IL_0e45: brtrue         3832
+  IL_0e4a: ldloc.s        local(0x0005)
+  IL_0e4c: callvirt       UnityEngine.Component::get_transform
+  IL_0e51: callvirt       UnityEngine.Transform::get_position
+  IL_0e56: stloc.s        local(0x0006)
+  IL_0e58: ldc.r4         6.400000095367432
+  IL_0e5d: stloc.s        local(0x0007)
+  IL_0e5f: ldloc.s        local(0x0004)
+  IL_0e61: ldfld          UnityEngine.Vector3::x
+  IL_0e66: ldloc.s        local(0x0006)
+  IL_0e68: ldfld          UnityEngine.Vector3::x
+  IL_0e6d: sub            
+  IL_0e6e: ldloc.s        local(0x0004)
+  IL_0e70: ldfld          UnityEngine.Vector3::z
+  IL_0e75: ldloc.s        local(0x0006)
+  IL_0e77: ldfld          UnityEngine.Vector3::z
+  IL_0e7c: sub            
+  IL_0e7d: stloc.s        local(0x0008)
+  IL_0e7f: ldloc.s        local(0x0007)
+  IL_0e81: div            
+  IL_0e82: call           UnityEngine.Mathf::FloorToInt
+  IL_0e87: stloc.s        local(0x0009)
+  IL_0e89: ldloc.s        local(0x0008)
+  IL_0e8b: ldloc.s        local(0x0007)
+  IL_0e8d: div            
+  IL_0e8e: call           UnityEngine.Mathf::FloorToInt
+  IL_0e93: stloc.s        local(0x000A)
+  IL_0e95: ldloc.s        local(0x0009)
+  IL_0e97: ldc.i4.0       
+  IL_0e98: blt.s          3832
+  IL_0e9a: ldloc.s        local(0x0009)
+  IL_0e9c: ldc.i4         128
+  IL_0ea1: bge.s          3832
+  IL_0ea3: ldloc.s        local(0x000A)
+  IL_0ea5: ldc.i4.0       
+  IL_0ea6: blt.s          3832
+  IL_0ea8: ldloc.s        local(0x000A)
+  IL_0eaa: ldc.i4         128
+  IL_0eaf: bge.s          3832
+  IL_0eb1: ldloc.s        local(0x0005)
+  IL_0eb3: ldfld          DaggerfallWorkshop.DaggerfallTerrain::TileMap
+  IL_0eb8: ldloc.s        local(0x000A)
+  IL_0eba: ldc.i4         128
+  IL_0ebf: mul            
+  IL_0ec0: ldloc.s        local(0x0009)
+  IL_0ec2: add            
+  IL_0ec3: ldelema        typeref:UnityEngine.Color32
+  IL_0ec8: ldfld          UnityEngine.Color32::r
+  IL_0ecd: ldc.i4.4       
+  IL_0ece: div            
+  IL_0ecf: brtrue.s       3832
+  IL_0ed1: ldloca.s       local(0x0001)
+  IL_0ed3: ldloc.s        local(0x0004)
+  IL_0ed5: ldfld          UnityEngine.Vector3::x
+  IL_0eda: ldloc.s        local(0x0004)
+  IL_0edc: ldfld          UnityEngine.Vector3::y
+  IL_0ee1: ldloc.s        local(0x0004)
+  IL_0ee3: ldfld          UnityEngine.Vector3::z
+  IL_0ee8: call           UnityEngine.Vector3::.ctor
+  IL_0eed: ldloc.2        
+  IL_0eee: ldc.i4.1       
+  IL_0eef: add            
+  IL_0ef0: stloc.2        
+  IL_0ef1: ldloc.2        
+  IL_0ef2: ldloc.0        
+  IL_0ef3: ble            3456
+  IL_0ef8: ldloca.s       local(0x0001)
+  IL_0efa: ldarg.1        
+  IL_0efb: ldfld          UnityEngine.Vector3::y
+  IL_0f00: stfld          UnityEngine.Vector3::y
+  IL_0f05: ldloc.1        
+  IL_0f06: ret            
+
+---- FishingMod::OnPreFastTravelHandler rva=2d18
+  maxstack=2 locals_sig=None size=97
+  IL_0f24: ldarg.0        
+  IL_0f25: ldfld          FishingMod::showFishingRod
+  IL_0f2a: brtrue.s       3892
+  IL_0f2c: ldarg.0        
+  IL_0f2d: ldfld          FishingMod::RodCasted
+  IL_0f32: brfalse.s      3972
+  IL_0f34: ldarg.0        
+  IL_0f35: ldfld          FishingMod::lureSpriteGO
+  IL_0f3a: ldnull         
+  IL_0f3b: call           UnityEngine.Object::op_Inequality
+  IL_0f40: brfalse.s      3924
+  IL_0f42: ldarg.0        
+  IL_0f43: ldfld          FishingMod::lureSpriteGO
+  IL_0f48: call           UnityEngine.Object::Destroy
+  IL_0f4d: ldarg.0        
+  IL_0f4e: ldnull         
+  IL_0f4f: stfld          FishingMod::lureSpriteGO
+  IL_0f54: ldarg.0        
+  IL_0f55: ldc.i4.0       
+  IL_0f56: stfld          FishingMod::showFishingRod
+  IL_0f5b: ldarg.0        
+  IL_0f5c: ldc.i4.0       
+  IL_0f5d: stfld          FishingMod::RodCasted
+  IL_0f62: ldarg.0        
+  IL_0f63: ldarg.0        
+  IL_0f64: ldfld          FishingMod::hookRodTexture
+  IL_0f69: stfld          FishingMod::currentRodTexture
+  IL_0f6e: ldarg.0        
+  IL_0f6f: ldarg.0        
+  IL_0f70: ldfld          FishingMod::hookPremiumTexture
+  IL_0f75: stfld          FishingMod::currentPremiumTexture
+  IL_0f7a: ldstr          "Fishing Framework: Rod/lure removed due to fast travel."
+  IL_0f7f: call           UnityEngine.Debug::Log
+  IL_0f84: ret            
+
+---- FishingMod::Update rva=2d88
+  maxstack=3 locals_sig=token(0x1100000A) size=1250
+  IL_0f94: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0f99: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_0f9e: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_0fa3: stloc.0        
+  IL_0fa4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0fa9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0fae: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0fb3: ldc.i4.s       9
+  IL_0fb5: ldc.i4         9422
+  IL_0fba: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::SearchItems
+  IL_0fbf: stloc.1        
+  IL_0fc0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0fc5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0fca: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0fcf: stloc.2        
+  IL_0fd0: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_0fd5: ldarg.0        
+  IL_0fd6: ldfld          FishingMod::ActivationKey
+  IL_0fdb: ldc.i4.1       
+  IL_0fdc: callvirt       DaggerfallWorkshop.Game.InputManager::GetKeyDown
+  IL_0fe1: brfalse        4446
+  IL_0fe6: ldloc.0        
+  IL_0fe7: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD
+  IL_0fec: brtrue.s       4079
+  IL_0fee: ret            
+  IL_0fef: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ff4: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0ff9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0ffe: ldc.i4.s       9
+  IL_1000: ldc.i4         9421
+  IL_1005: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_100a: brfalse.s      4117
+  IL_100c: ldarg.0        
+  IL_100d: ldc.i4.1       
+  IL_100e: stfld          FishingMod::usingPremium
+  IL_1013: br.s           4124
+  IL_1015: ldarg.0        
+  IL_1016: ldc.i4.0       
+  IL_1017: stfld          FishingMod::usingPremium
+  IL_101c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1021: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1026: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_102b: ldc.i4.s       9
+  IL_102d: ldc.i4         9420
+  IL_1032: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_1037: brtrue.s       4185
+  IL_1039: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_103e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1043: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1048: ldc.i4.s       9
+  IL_104a: ldc.i4         9421
+  IL_104f: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_1054: brfalse        4430
+  IL_1059: ldarg.0        
+  IL_105a: ldfld          FishingMod::showFishingRod
+  IL_105f: brfalse        4348
+  IL_1064: ldarg.0        
+  IL_1065: ldfld          FishingMod::RodCasted
+  IL_106a: brfalse        4348
+  IL_106f: ldarg.0        
+  IL_1070: ldfld          FishingMod::lureSpriteGO
+  IL_1075: ldnull         
+  IL_1076: call           UnityEngine.Object::op_Inequality
+  IL_107b: brfalse.s      4239
+  IL_107d: ldarg.0        
+  IL_107e: ldfld          FishingMod::lureSpriteGO
+  IL_1083: call           UnityEngine.Object::Destroy
+  IL_1088: ldarg.0        
+  IL_1089: ldnull         
+  IL_108a: stfld          FishingMod::lureSpriteGO
+  IL_108f: ldarg.0        
+  IL_1090: ldfld          FishingMod::fishHooked
+  IL_1095: brfalse.s      4270
+  IL_1097: ldarg.0        
+  IL_1098: ldc.i4.0       
+  IL_1099: stfld          FishingMod::fishHooked
+  IL_109e: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_10a3: ldarg.0        
+  IL_10a4: ldfld          FishingMod::messageFeeshgotAway
+  IL_10a9: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_10ae: ldarg.0        
+  IL_10af: ldfld          FishingMod::hasNibble
+  IL_10b4: brfalse.s      4285
+  IL_10b6: ldarg.0        
+  IL_10b7: ldc.i4.0       
+  IL_10b8: stfld          FishingMod::hasNibble
+  IL_10bd: ldarg.0        
+  IL_10be: ldc.i4.0       
+  IL_10bf: stfld          FishingMod::usingBait
+  IL_10c4: ldarg.0        
+  IL_10c5: ldc.i4.0       
+  IL_10c6: stfld          FishingMod::RodCasted
+  IL_10cb: ldarg.0        
+  IL_10cc: ldc.i4.0       
+  IL_10cd: stfld          FishingMod::showFishingRod
+  IL_10d2: ldarg.0        
+  IL_10d3: ldarg.0        
+  IL_10d4: ldfld          FishingMod::hookRodTexture
+  IL_10d9: stfld          FishingMod::currentRodTexture
+  IL_10de: ldarg.0        
+  IL_10df: ldarg.0        
+  IL_10e0: ldfld          FishingMod::hookPremiumTexture
+  IL_10e5: stfld          FishingMod::currentPremiumTexture
+  IL_10ea: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_10ef: ldarg.0        
+  IL_10f0: ldfld          FishingMod::messageWithdrawRod
+  IL_10f5: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_10fa: br.s           4446
+  IL_10fc: ldarg.0        
+  IL_10fd: ldfld          FishingMod::handsFree
+  IL_1102: brtrue.s       4374
+  IL_1104: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1109: ldarg.0        
+  IL_110a: ldfld          FishingMod::messageHandsFull
+  IL_110f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1114: br.s           4446
+  IL_1116: ldarg.0        
+  IL_1117: ldfld          FishingMod::usingBait
+  IL_111c: brfalse.s      4389
+  IL_111e: ldarg.0        
+  IL_111f: ldc.i4.0       
+  IL_1120: stfld          FishingMod::usingBait
+  IL_1125: ldarg.0        
+  IL_1126: ldarg.0        
+  IL_1127: ldfld          FishingMod::currentRodTexture
+  IL_112c: stfld          FishingMod::currentRodTexture
+  IL_1131: ldarg.0        
+  IL_1132: ldarg.0        
+  IL_1133: ldfld          FishingMod::currentPremiumTexture
+  IL_1138: stfld          FishingMod::currentPremiumTexture
+  IL_113d: ldarg.0        
+  IL_113e: ldarg.0        
+  IL_113f: ldfld          FishingMod::showFishingRod
+  IL_1144: ldc.i4.0       
+  IL_1145: ceq            
+  IL_1147: stfld          FishingMod::showFishingRod
+  IL_114c: br.s           4446
+  IL_114e: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1153: ldarg.0        
+  IL_1154: ldfld          FishingMod::messageNoRod
+  IL_1159: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_115e: ldarg.0        
+  IL_115f: call           FishingMod::FetchHandState
+  IL_1164: ldarg.0        
+  IL_1165: ldfld          FishingMod::showFishingRod
+  IL_116a: brfalse.s      4486
+  IL_116c: ldc.i4.1       
+  IL_116d: call           UnityEngine.Input::GetMouseButton
+  IL_1172: brtrue.s       4486
+  IL_1174: ldarg.0        
+  IL_1175: ldc.i4.0       
+  IL_1176: stfld          FishingMod::isReelingSoundPlaying
+  IL_117b: call           FishingMod::get_UIAudioSource
+  IL_1180: ldc.i4.0       
+  IL_1181: callvirt       UnityEngine.AudioSource::set_loop
+  IL_1186: ldarg.0        
+  IL_1187: ldfld          FishingMod::showFishingRod
+  IL_118c: brtrue.s       4502
+  IL_118e: ldarg.0        
+  IL_118f: ldfld          FishingMod::RodCasted
+  IL_1194: brfalse.s      4596
+  IL_1196: ldarg.0        
+  IL_1197: ldfld          FishingMod::handsFree
+  IL_119c: brtrue.s       4596
+  IL_119e: ldarg.0        
+  IL_119f: ldfld          FishingMod::lureSpriteGO
+  IL_11a4: ldnull         
+  IL_11a5: call           UnityEngine.Object::op_Inequality
+  IL_11aa: brfalse.s      4542
+  IL_11ac: ldarg.0        
+  IL_11ad: ldfld          FishingMod::lureSpriteGO
+  IL_11b2: call           UnityEngine.Object::Destroy
+  IL_11b7: ldarg.0        
+  IL_11b8: ldnull         
+  IL_11b9: stfld          FishingMod::lureSpriteGO
+  IL_11be: ldarg.0        
+  IL_11bf: ldc.i4.0       
+  IL_11c0: stfld          FishingMod::showFishingRod
+  IL_11c5: ldarg.0        
+  IL_11c6: ldc.i4.0       
+  IL_11c7: stfld          FishingMod::RodCasted
+  IL_11cc: ldarg.0        
+  IL_11cd: ldarg.0        
+  IL_11ce: ldfld          FishingMod::hookRodTexture
+  IL_11d3: stfld          FishingMod::currentRodTexture
+  IL_11d8: ldarg.0        
+  IL_11d9: ldarg.0        
+  IL_11da: ldfld          FishingMod::hookPremiumTexture
+  IL_11df: stfld          FishingMod::currentPremiumTexture
+  IL_11e4: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_11e9: ldarg.0        
+  IL_11ea: ldfld          FishingMod::messageWithdrawRod
+  IL_11ef: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_11f4: ldarg.0        
+  IL_11f5: ldfld          FishingMod::showFishingRod
+  IL_11fa: brfalse        4781
+  IL_11ff: ldc.i4.0       
+  IL_1200: call           UnityEngine.Input::GetMouseButtonDown
+  IL_1205: brfalse        4781
+  IL_120a: ldloc.0        
+  IL_120b: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD
+  IL_1210: brtrue.s       4627
+  IL_1212: ret            
+  IL_1213: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1218: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_121d: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerSwimming
+  IL_1222: brfalse.s      4662
+  IL_1224: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1229: ldarg.0        
+  IL_122a: ldfld          FishingMod::messageNoSwim
+  IL_122f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1234: br.s           4781
+  IL_1236: ldarg.0        
+  IL_1237: ldfld          FishingMod::RodCasted
+  IL_123c: brtrue.s       4685
+  IL_123e: ldarg.0        
+  IL_123f: ldarg.0        
+  IL_1240: call           FishingMod::HoldAndReleaseCoRoutine
+  IL_1245: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_124a: pop            
+  IL_124b: br.s           4781
+  IL_124d: ldarg.0        
+  IL_124e: ldfld          FishingMod::hasNibble
+  IL_1253: brtrue.s       4701
+  IL_1255: ldarg.0        
+  IL_1256: ldfld          FishingMod::fishHooked
+  IL_125b: brfalse.s      4702
+  IL_125d: ret            
+  IL_125e: ldarg.0        
+  IL_125f: ldfld          FishingMod::lureSpriteGO
+  IL_1264: ldnull         
+  IL_1265: call           UnityEngine.Object::op_Inequality
+  IL_126a: brfalse.s      4727
+  IL_126c: ldarg.0        
+  IL_126d: ldfld          FishingMod::lureSpriteGO
+  IL_1272: call           UnityEngine.Object::Destroy
+  IL_1277: ldarg.0        
+  IL_1278: ldnull         
+  IL_1279: stfld          FishingMod::lureSpriteGO
+  IL_127e: ldarg.0        
+  IL_127f: ldc.i4.0       
+  IL_1280: stfld          FishingMod::RodCasted
+  IL_1285: ldarg.0        
+  IL_1286: ldarg.0        
+  IL_1287: ldfld          FishingMod::hookRodTexture
+  IL_128c: stfld          FishingMod::currentRodTexture
+  IL_1291: ldarg.0        
+  IL_1292: ldarg.0        
+  IL_1293: ldfld          FishingMod::hookPremiumTexture
+  IL_1298: stfld          FishingMod::currentPremiumTexture
+  IL_129d: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_12a2: ldarg.0        
+  IL_12a3: ldfld          FishingMod::messageWithdrawRod
+  IL_12a8: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_12ad: ldarg.0        
+  IL_12ae: ldfld          FishingMod::showFishingRod
+  IL_12b3: brfalse        4944
+  IL_12b8: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_12bd: ldarg.0        
+  IL_12be: ldfld          FishingMod::UseBaitKey
+  IL_12c3: ldc.i4.1       
+  IL_12c4: callvirt       DaggerfallWorkshop.Game.InputManager::GetKeyDown
+  IL_12c9: brfalse        4944
+  IL_12ce: ldloc.0        
+  IL_12cf: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD
+  IL_12d4: brtrue.s       4823
+  IL_12d6: ret            
+  IL_12d7: ldarg.0        
+  IL_12d8: ldfld          FishingMod::RodCasted
+  IL_12dd: brfalse.s      4848
+  IL_12df: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_12e4: ldarg.0        
+  IL_12e5: ldfld          FishingMod::messageCantBaitCast
+  IL_12ea: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_12ef: ret            
+  IL_12f0: ldarg.0        
+  IL_12f1: ldfld          FishingMod::usingBait
+  IL_12f6: brfalse.s      4873
+  IL_12f8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_12fd: ldarg.0        
+  IL_12fe: ldfld          FishingMod::messageAlreadyBait
+  IL_1303: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1308: ret            
+  IL_1309: ldloc.1        
+  IL_130a: callvirt       ::get_Count
+  IL_130f: ldc.i4.0       
+  IL_1310: bgt.s          4899
+  IL_1312: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1317: ldarg.0        
+  IL_1318: ldfld          FishingMod::messageNoBait
+  IL_131d: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1322: ret            
+  IL_1323: ldloc.1        
+  IL_1324: callvirt       ::get_Count
+  IL_1329: ldc.i4.0       
+  IL_132a: ble.s          4944
+  IL_132c: ldloc.2        
+  IL_132d: ldloc.1        
+  IL_132e: ldc.i4.0       
+  IL_132f: callvirt       ::get_Item
+  IL_1334: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveOne
+  IL_1339: ldarg.0        
+  IL_133a: ldc.i4.1       
+  IL_133b: stfld          FishingMod::usingBait
+  IL_1340: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1345: ldarg.0        
+  IL_1346: ldfld          FishingMod::messageUseBait
+  IL_134b: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1350: ldarg.0        
+  IL_1351: ldfld          FishingMod::RodCasted
+  IL_1356: brfalse.s      5077
+  IL_1358: ldarg.0        
+  IL_1359: call           FishingMod::IsPlayerNearWater
+  IL_135e: brfalse.s      4977
+  IL_1360: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1365: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_136a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerSwimming
+  IL_136f: brfalse.s      5077
+  IL_1371: ldarg.0        
+  IL_1372: ldfld          FishingMod::lureSpriteGO
+  IL_1377: ldnull         
+  IL_1378: call           UnityEngine.Object::op_Inequality
+  IL_137d: brfalse.s      5002
+  IL_137f: ldarg.0        
+  IL_1380: ldfld          FishingMod::lureSpriteGO
+  IL_1385: call           UnityEngine.Object::Destroy
+  IL_138a: ldarg.0        
+  IL_138b: ldnull         
+  IL_138c: stfld          FishingMod::lureSpriteGO
+  IL_1391: ldarg.0        
+  IL_1392: ldc.i4.0       
+  IL_1393: stfld          FishingMod::RodCasted
+  IL_1398: ldarg.0        
+  IL_1399: ldarg.0        
+  IL_139a: ldfld          FishingMod::hookRodTexture
+  IL_139f: stfld          FishingMod::currentRodTexture
+  IL_13a4: ldarg.0        
+  IL_13a5: ldarg.0        
+  IL_13a6: ldfld          FishingMod::hookPremiumTexture
+  IL_13ab: stfld          FishingMod::currentPremiumTexture
+  IL_13b0: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_13b5: ldarg.0        
+  IL_13b6: ldfld          FishingMod::messageWalkAway
+  IL_13bb: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_13c0: ldarg.0        
+  IL_13c1: ldc.i4.0       
+  IL_13c2: stfld          FishingMod::hasNibble
+  IL_13c7: ldarg.0        
+  IL_13c8: ldc.i4.0       
+  IL_13c9: stfld          FishingMod::fishHooked
+  IL_13ce: ldarg.0        
+  IL_13cf: ldc.i4.0       
+  IL_13d0: stfld          FishingMod::usingBait
+  IL_13d5: ldarg.0        
+  IL_13d6: ldfld          FishingMod::RodCasted
+  IL_13db: brfalse        5237
+  IL_13e0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13e5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_13ea: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_13ef: ldc.i4.s       9
+  IL_13f1: ldc.i4         9420
+  IL_13f6: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_13fb: brtrue.s       5237
+  IL_13fd: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1402: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1407: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_140c: ldc.i4.s       9
+  IL_140e: ldc.i4         9421
+  IL_1413: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_1418: brtrue.s       5237
+  IL_141a: ldarg.0        
+  IL_141b: ldfld          FishingMod::lureSpriteGO
+  IL_1420: ldnull         
+  IL_1421: call           UnityEngine.Object::op_Inequality
+  IL_1426: brfalse.s      5171
+  IL_1428: ldarg.0        
+  IL_1429: ldfld          FishingMod::lureSpriteGO
+  IL_142e: call           UnityEngine.Object::Destroy
+  IL_1433: ldarg.0        
+  IL_1434: ldnull         
+  IL_1435: stfld          FishingMod::lureSpriteGO
+  IL_143a: ldarg.0        
+  IL_143b: ldc.i4.0       
+  IL_143c: stfld          FishingMod::RodCasted
+  IL_1441: ldarg.0        
+  IL_1442: ldc.i4.0       
+  IL_1443: stfld          FishingMod::hasNibble
+  IL_1448: ldarg.0        
+  IL_1449: ldc.i4.0       
+  IL_144a: stfld          FishingMod::fishHooked
+  IL_144f: ldarg.0        
+  IL_1450: ldc.i4.0       
+  IL_1451: stfld          FishingMod::usingBait
+  IL_1456: ldarg.0        
+  IL_1457: ldc.i4.0       
+  IL_1458: stfld          FishingMod::showFishingRod
+  IL_145d: ldarg.0        
+  IL_145e: ldarg.0        
+  IL_145f: ldfld          FishingMod::hookRodTexture
+  IL_1464: stfld          FishingMod::currentRodTexture
+  IL_1469: ldarg.0        
+  IL_146a: ldarg.0        
+  IL_146b: ldfld          FishingMod::hookPremiumTexture
+  IL_1470: stfld          FishingMod::currentPremiumTexture
+  IL_1475: ret            
+
+---- FishingMod::OnGUI rva=3278
+  maxstack=4 locals_sig=token(0x1100000B) size=329
+  IL_1484: ldarg.0        
+  IL_1485: ldfld          FishingMod::showFishingRod
+  IL_148a: brfalse        5415
+  IL_148f: ldarg.0        
+  IL_1490: ldfld          FishingMod::usingPremium
+  IL_1495: brfalse        5415
+  IL_149a: ldarg.0        
+  IL_149b: ldfld          FishingMod::premiumRodTexture
+  IL_14a0: ldnull         
+  IL_14a1: call           UnityEngine.Object::op_Inequality
+  IL_14a6: brfalse.s      5415
+  IL_14a8: ldc.r4         1.0
+  IL_14ad: call           UnityEngine.Screen::get_width
+  IL_14b2: conv.r4        
+  IL_14b3: ldc.r4         320.0
+  IL_14b8: div            
+  IL_14b9: call           UnityEngine.Screen::get_height
+  IL_14be: conv.r4        
+  IL_14bf: ldc.r4         200.0
+  IL_14c4: div            
+  IL_14c5: call           UnityEngine.Mathf::Min
+  IL_14ca: stloc.0        
+  IL_14cb: ldloc.0        
+  IL_14cc: mul            
+  IL_14cd: stloc.1        
+  IL_14ce: ldarg.0        
+  IL_14cf: ldfld          FishingMod::premiumRodTexture
+  IL_14d4: callvirt       UnityEngine.Texture::get_width
+  IL_14d9: conv.r4        
+  IL_14da: ldloc.1        
+  IL_14db: mul            
+  IL_14dc: stloc.2        
+  IL_14dd: ldarg.0        
+  IL_14de: ldfld          FishingMod::premiumRodTexture
+  IL_14e3: callvirt       UnityEngine.Texture::get_height
+  IL_14e8: conv.r4        
+  IL_14e9: ldloc.1        
+  IL_14ea: mul            
+  IL_14eb: stloc.3        
+  IL_14ec: call           UnityEngine.Screen::get_width
+  IL_14f1: conv.r4        
+  IL_14f2: ldloc.2        
+  IL_14f3: sub            
+  IL_14f4: ldc.r4         2.0
+  IL_14f9: div            
+  IL_14fa: ldc.r4         200.0
+  IL_14ff: add            
+  IL_1500: call           UnityEngine.Screen::get_height
+  IL_1505: conv.r4        
+  IL_1506: ldloc.3        
+  IL_1507: sub            
+  IL_1508: ldc.r4         2.0
+  IL_150d: div            
+  IL_150e: stloc.s        local(0x0004)
+  IL_1510: ldloc.s        local(0x0004)
+  IL_1512: ldloc.2        
+  IL_1513: ldloc.3        
+  IL_1514: newobj         UnityEngine.Rect::.ctor
+  IL_1519: ldarg.0        
+  IL_151a: ldfld          FishingMod::currentPremiumTexture
+  IL_151f: ldc.i4.2       
+  IL_1520: ldc.i4.1       
+  IL_1521: call           UnityEngine.GUI::DrawTexture
+  IL_1526: ret            
+  IL_1527: ldarg.0        
+  IL_1528: ldfld          FishingMod::showFishingRod
+  IL_152d: brfalse        5580
+  IL_1532: ldarg.0        
+  IL_1533: ldfld          FishingMod::currentRodTexture
+  IL_1538: ldnull         
+  IL_1539: call           UnityEngine.Object::op_Inequality
+  IL_153e: brfalse        5580
+  IL_1543: ldc.r4         1.0
+  IL_1548: call           UnityEngine.Screen::get_width
+  IL_154d: conv.r4        
+  IL_154e: ldc.r4         320.0
+  IL_1553: div            
+  IL_1554: call           UnityEngine.Screen::get_height
+  IL_1559: conv.r4        
+  IL_155a: ldc.r4         200.0
+  IL_155f: div            
+  IL_1560: call           UnityEngine.Mathf::Min
+  IL_1565: stloc.s        local(0x0005)
+  IL_1567: ldloc.s        local(0x0005)
+  IL_1569: mul            
+  IL_156a: stloc.s        local(0x0006)
+  IL_156c: ldarg.0        
+  IL_156d: ldfld          FishingMod::currentRodTexture
+  IL_1572: callvirt       UnityEngine.Texture::get_width
+  IL_1577: conv.r4        
+  IL_1578: ldloc.s        local(0x0006)
+  IL_157a: mul            
+  IL_157b: stloc.s        local(0x0007)
+  IL_157d: ldarg.0        
+  IL_157e: ldfld          FishingMod::currentRodTexture
+  IL_1583: callvirt       UnityEngine.Texture::get_height
+  IL_1588: conv.r4        
+  IL_1589: ldloc.s        local(0x0006)
+  IL_158b: mul            
+  IL_158c: stloc.s        local(0x0008)
+  IL_158e: call           UnityEngine.Screen::get_width
+  IL_1593: conv.r4        
+  IL_1594: ldloc.s        local(0x0007)
+  IL_1596: sub            
+  IL_1597: ldc.r4         2.0
+  IL_159c: div            
+  IL_159d: ldc.r4         200.0
+  IL_15a2: add            
+  IL_15a3: call           UnityEngine.Screen::get_height
+  IL_15a8: conv.r4        
+  IL_15a9: ldloc.s        local(0x0008)
+  IL_15ab: sub            
+  IL_15ac: ldc.r4         2.0
+  IL_15b1: div            
+  IL_15b2: stloc.s        local(0x0009)
+  IL_15b4: ldloc.s        local(0x0009)
+  IL_15b6: ldloc.s        local(0x0007)
+  IL_15b8: ldloc.s        local(0x0008)
+  IL_15ba: newobj         UnityEngine.Rect::.ctor
+  IL_15bf: ldarg.0        
+  IL_15c0: ldfld          FishingMod::currentRodTexture
+  IL_15c5: ldc.i4.2       
+  IL_15c6: ldc.i4.1       
+  IL_15c7: call           UnityEngine.GUI::DrawTexture
+  IL_15cc: ret            
+
+---- FishingMod::HoldAndReleaseCoRoutine rva=33cd
+  maxstack=8 locals_sig=None size=14
+  IL_15ce: ldc.i4.0       
+  IL_15cf: newobj         <HoldAndReleaseCoRoutine>d__76::.ctor
+  IL_15d4: dup            
+  IL_15d5: ldarg.0        
+  IL_15d6: stfld          <HoldAndReleaseCoRoutine>d__76::<>4__this
+  IL_15db: ret            
+
+---- FishingMod::CastRod rva=33dc
+  maxstack=4 locals_sig=token(0x1100000C) size=842
+  IL_15e8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_15ed: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_15f2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_15f7: ldc.i4.s       9
+  IL_15f9: ldc.i4         9421
+  IL_15fe: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_1603: brfalse.s      5646
+  IL_1605: ldarg.0        
+  IL_1606: ldc.i4.1       
+  IL_1607: stfld          FishingMod::usingPremium
+  IL_160c: br.s           5653
+  IL_160e: ldarg.0        
+  IL_160f: ldc.i4.0       
+  IL_1610: stfld          FishingMod::usingPremium
+  IL_1615: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_161a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_161f: stloc.0        
+  IL_1620: ldloc.0        
+  IL_1621: ldnull         
+  IL_1622: call           UnityEngine.Object::op_Inequality
+  IL_1627: brfalse.s      5722
+  IL_1629: ldloc.0        
+  IL_162a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_162f: brfalse.s      5722
+  IL_1631: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1636: ldarg.0        
+  IL_1637: ldfld          FishingMod::messageIndoors
+  IL_163c: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1641: ldarg.0        
+  IL_1642: ldarg.0        
+  IL_1643: ldfld          FishingMod::hookRodTexture
+  IL_1648: stfld          FishingMod::currentRodTexture
+  IL_164d: ldarg.0        
+  IL_164e: ldarg.0        
+  IL_164f: ldfld          FishingMod::hookPremiumTexture
+  IL_1654: stfld          FishingMod::currentPremiumTexture
+  IL_1659: ret            
+  IL_165a: ldarg.0        
+  IL_165b: call           FishingMod::IsPlayerNearWater
+  IL_1660: brtrue.s       5771
+  IL_1662: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1667: ldarg.0        
+  IL_1668: ldfld          FishingMod::messageFarDistance
+  IL_166d: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1672: ldarg.0        
+  IL_1673: ldarg.0        
+  IL_1674: ldfld          FishingMod::hookRodTexture
+  IL_1679: stfld          FishingMod::currentRodTexture
+  IL_167e: ldarg.0        
+  IL_167f: ldarg.0        
+  IL_1680: ldfld          FishingMod::hookPremiumTexture
+  IL_1685: stfld          FishingMod::currentPremiumTexture
+  IL_168a: ret            
+  IL_168b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1690: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_1695: stloc.1        
+  IL_1696: ldloc.1        
+  IL_1697: ldnull         
+  IL_1698: call           UnityEngine.Object::op_Equality
+  IL_169d: brfalse.s      5792
+  IL_169f: ret            
+  IL_16a0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_16a5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_16aa: callvirt       UnityEngine.GameObject::get_transform
+  IL_16af: callvirt       UnityEngine.Transform::get_position
+  IL_16b4: stloc.2        
+  IL_16b5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_16ba: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_16bf: callvirt       UnityEngine.GameObject::get_transform
+  IL_16c4: callvirt       UnityEngine.Transform::get_forward
+  IL_16c9: stloc.3        
+  IL_16ca: newobj         ::.ctor
+  IL_16cf: stloc.s        local(0x0004)
+  IL_16d1: ldloc.1        
+  IL_16d2: ldfld          DaggerfallWorkshop.StreamingWorld::MapPixelX
+  IL_16d7: stloc.s        local(0x0005)
+  IL_16d9: ldloc.1        
+  IL_16da: ldfld          DaggerfallWorkshop.StreamingWorld::MapPixelY
+  IL_16df: stloc.s        local(0x0006)
+  IL_16e1: ldnull         
+  IL_16e2: stloc.s        local(0x0007)
+  IL_16e4: ldloc.1        
+  IL_16e5: callvirt       DaggerfallWorkshop.StreamingWorld::get_PlayerTerrainTransform
+  IL_16ea: ldnull         
+  IL_16eb: call           UnityEngine.Object::op_Inequality
+  IL_16f0: brfalse.s      5887
+  IL_16f2: ldloc.1        
+  IL_16f3: callvirt       DaggerfallWorkshop.StreamingWorld::get_PlayerTerrainTransform
+  IL_16f8: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_16fd: stloc.s        local(0x0007)
+  IL_16ff: ldloc.s        local(0x0007)
+  IL_1701: ldnull         
+  IL_1702: call           UnityEngine.Object::op_Inequality
+  IL_1707: brfalse.s      5906
+  IL_1709: ldloc.s        local(0x0004)
+  IL_170b: ldloc.s        local(0x0007)
+  IL_170d: callvirt       ::Add
+  IL_1712: ldc.i4.m1      
+  IL_1713: stloc.s        local(0x000E)
+  IL_1715: br.s           6008
+  IL_1717: ldc.i4.m1      
+  IL_1718: stloc.s        local(0x000F)
+  IL_171a: br.s           5997
+  IL_171c: ldloc.s        local(0x000F)
+  IL_171e: brtrue.s       5924
+  IL_1720: ldloc.s        local(0x000E)
+  IL_1722: brfalse.s      5991
+  IL_1724: ldloc.1        
+  IL_1725: ldloc.s        local(0x0005)
+  IL_1727: ldloc.s        local(0x000F)
+  IL_1729: add            
+  IL_172a: ldloc.s        local(0x0006)
+  IL_172c: ldloc.s        local(0x000E)
+  IL_172e: add            
+  IL_172f: callvirt       DaggerfallWorkshop.StreamingWorld::GetTerrainFromPixel
+  IL_1734: stloc.s        local(0x0010)
+  IL_1736: ldloc.s        local(0x0010)
+  IL_1738: ldnull         
+  IL_1739: call           UnityEngine.Object::op_Inequality
+  IL_173e: brfalse.s      5991
+  IL_1740: ldloc.s        local(0x0010)
+  IL_1742: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1747: stloc.s        local(0x0011)
+  IL_1749: ldloc.s        local(0x0011)
+  IL_174b: ldnull         
+  IL_174c: call           UnityEngine.Object::op_Inequality
+  IL_1751: brfalse.s      5991
+  IL_1753: ldloc.s        local(0x0004)
+  IL_1755: ldloc.s        local(0x0011)
+  IL_1757: callvirt       ::Contains
+  IL_175c: brtrue.s       5991
+  IL_175e: ldloc.s        local(0x0004)
+  IL_1760: ldloc.s        local(0x0011)
+  IL_1762: callvirt       ::Add
+  IL_1767: ldloc.s        local(0x000F)
+  IL_1769: ldc.i4.1       
+  IL_176a: add            
+  IL_176b: stloc.s        local(0x000F)
+  IL_176d: ldloc.s        local(0x000F)
+  IL_176f: ldc.i4.1       
+  IL_1770: ble.s          5916
+  IL_1772: ldloc.s        local(0x000E)
+  IL_1774: ldc.i4.1       
+  IL_1775: add            
+  IL_1776: stloc.s        local(0x000E)
+  IL_1778: ldloc.s        local(0x000E)
+  IL_177a: ldc.i4.1       
+  IL_177b: ble.s          5911
+  IL_177d: ldarg.0        
+  IL_177e: ldfld          FishingMod::usingPremium
+  IL_1783: brtrue.s       6028
+  IL_1785: ldc.r4         12.0
+  IL_178a: br.s           6033
+  IL_178c: ldc.r4         18.0
+  IL_1791: stloc.s        local(0x0008)
+  IL_1793: ldarg.0        
+  IL_1794: ldfld          FishingMod::usingPremium
+  IL_1799: brtrue.s       6050
+  IL_179b: ldc.r4         60.0
+  IL_17a0: br.s           6055
+  IL_17a2: ldc.r4         120.0
+  IL_17a7: stloc.s        local(0x0009)
+  IL_17a9: ldarg.1        
+  IL_17aa: ldloc.s        local(0x0008)
+  IL_17ac: mul            
+  IL_17ad: ldloc.s        local(0x0009)
+  IL_17af: call           UnityEngine.Mathf::Min
+  IL_17b4: stloc.s        local(0x000A)
+  IL_17b6: ldloc.2        
+  IL_17b7: ldloca.s       local(0x0003)
+  IL_17b9: call           UnityEngine.Vector3::get_normalized
+  IL_17be: ldloc.s        local(0x000A)
+  IL_17c0: call           UnityEngine.Vector3::op_Multiply
+  IL_17c5: call           UnityEngine.Vector3::op_Addition
+  IL_17ca: stloc.s        local(0x000B)
+  IL_17cc: ldloca.s       local(0x000C)
+  IL_17ce: initobj        typespec:1b000007
+  IL_17d4: ldloc.s        local(0x000A)
+  IL_17d6: ldc.r4         1.0
+  IL_17db: div            
+  IL_17dc: call           UnityEngine.Mathf::CeilToInt
+  IL_17e1: stloc.s        local(0x000D)
+  IL_17e3: ldloc.s        local(0x000D)
+  IL_17e5: stloc.s        local(0x0012)
+  IL_17e7: br             6386
+  IL_17ec: ldloc.s        local(0x0012)
+  IL_17ee: conv.r4        
+  IL_17ef: ldloc.s        local(0x000D)
+  IL_17f1: conv.r4        
+  IL_17f2: div            
+  IL_17f3: stloc.s        local(0x0013)
+  IL_17f5: ldloc.2        
+  IL_17f6: ldloc.s        local(0x000B)
+  IL_17f8: ldloc.s        local(0x0013)
+  IL_17fa: call           UnityEngine.Vector3::Lerp
+  IL_17ff: stloc.s        local(0x0014)
+  IL_1801: ldloc.s        local(0x0004)
+  IL_1803: callvirt       ::GetEnumerator
+  IL_1808: stloc.s        local(0x0015)
+  IL_180a: br             6343
+  IL_180f: ldloca.s       local(0x0015)
+  IL_1811: call           ::get_Current
+  IL_1816: stloc.s        local(0x0016)
+  IL_1818: ldloc.s        local(0x0016)
+  IL_181a: callvirt       UnityEngine.Component::get_transform
+  IL_181f: callvirt       UnityEngine.Transform::get_position
+  IL_1824: stloc.s        local(0x0017)
+  IL_1826: ldc.r4         6.400000095367432
+  IL_182b: stloc.s        local(0x0018)
+  IL_182d: ldloc.s        local(0x0014)
+  IL_182f: ldfld          UnityEngine.Vector3::x
+  IL_1834: ldloc.s        local(0x0017)
+  IL_1836: ldfld          UnityEngine.Vector3::x
+  IL_183b: sub            
+  IL_183c: ldloc.s        local(0x0014)
+  IL_183e: ldfld          UnityEngine.Vector3::z
+  IL_1843: ldloc.s        local(0x0017)
+  IL_1845: ldfld          UnityEngine.Vector3::z
+  IL_184a: sub            
+  IL_184b: stloc.s        local(0x0019)
+  IL_184d: ldloc.s        local(0x0018)
+  IL_184f: div            
+  IL_1850: call           UnityEngine.Mathf::FloorToInt
+  IL_1855: stloc.s        local(0x001A)
+  IL_1857: ldloc.s        local(0x0019)
+  IL_1859: ldloc.s        local(0x0018)
+  IL_185b: div            
+  IL_185c: call           UnityEngine.Mathf::FloorToInt
+  IL_1861: stloc.s        local(0x001B)
+  IL_1863: ldloc.s        local(0x001A)
+  IL_1865: ldc.i4.0       
+  IL_1866: blt.s          6273
+  IL_1868: ldloc.s        local(0x001A)
+  IL_186a: ldc.i4         128
+  IL_186f: bge.s          6273
+  IL_1871: ldloc.s        local(0x001B)
+  IL_1873: ldc.i4.0       
+  IL_1874: blt.s          6273
+  IL_1876: ldloc.s        local(0x001B)
+  IL_1878: ldc.i4         128
+  IL_187d: clt            
+  IL_187f: br.s           6274
+  IL_1881: ldc.i4.0       
+  IL_1882: brfalse.s      6343
+  IL_1884: ldloc.s        local(0x0016)
+  IL_1886: ldfld          DaggerfallWorkshop.DaggerfallTerrain::TileMap
+  IL_188b: ldloc.s        local(0x001B)
+  IL_188d: ldc.i4         128
+  IL_1892: mul            
+  IL_1893: ldloc.s        local(0x001A)
+  IL_1895: add            
+  IL_1896: ldelema        typeref:UnityEngine.Color32
+  IL_189b: ldfld          UnityEngine.Color32::r
+  IL_18a0: ldc.i4.4       
+  IL_18a1: div            
+  IL_18a2: brtrue.s       6343
+  IL_18a4: ldloc.s        local(0x0014)
+  IL_18a6: ldfld          UnityEngine.Vector3::x
+  IL_18ab: ldloc.s        local(0x0014)
+  IL_18ad: ldfld          UnityEngine.Vector3::y
+  IL_18b2: ldloc.s        local(0x0014)
+  IL_18b4: ldfld          UnityEngine.Vector3::z
+  IL_18b9: newobj         UnityEngine.Vector3::.ctor
+  IL_18be: newobj         ::.ctor
+  IL_18c3: stloc.s        local(0x000C)
+  IL_18c5: leave.s        6371
+  IL_18c7: ldloca.s       local(0x0015)
+  IL_18c9: call           ::MoveNext
+  IL_18ce: brtrue         6159
+  IL_18d3: leave.s        6371
+  IL_18d5: ldloca.s       local(0x0015)
+  IL_18d7: constrained.   typespec:1b000005
+  IL_18dd: callvirt       System.IDisposable::Dispose
+  IL_18e2: endfinally     
+  IL_18e3: ldloca.s       local(0x000C)
+  IL_18e5: call           ::get_HasValue
+  IL_18ea: brtrue.s       6394
+  IL_18ec: ldloc.s        local(0x0012)
+  IL_18ee: ldc.i4.1       
+  IL_18ef: sub            
+  IL_18f0: stloc.s        local(0x0012)
+  IL_18f2: ldloc.s        local(0x0012)
+  IL_18f4: ldc.i4.0       
+  IL_18f5: bge            6124
+  IL_18fa: ldloca.s       local(0x000C)
+  IL_18fc: call           ::get_HasValue
+  IL_1901: brtrue.s       6420
+  IL_1903: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1908: ldarg.0        
+  IL_1909: ldfld          FishingMod::messageWrongWay
+  IL_190e: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1913: ret            
+  IL_1914: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1919: ldarg.0        
+  IL_191a: ldfld          FishingMod::messageCastingRod
+  IL_191f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_1924: ldarg.0        
+  IL_1925: ldloca.s       local(0x000C)
+  IL_1927: call           ::get_Value
+  IL_192c: call           FishingMod::SetLure
+  IL_1931: ret            
+
+---- FishingMod::SetLure rva=3744
+  maxstack=4 locals_sig=token(0x1100000D) size=342
+  IL_1950: ldarg.0        
+  IL_1951: ldarg.1        
+  IL_1952: call           FishingMod::GetSurfaceY
+  IL_1957: stloc.0        
+  IL_1958: ldarg.0        
+  IL_1959: ldarg.1        
+  IL_195a: ldfld          UnityEngine.Vector3::x
+  IL_195f: ldloc.0        
+  IL_1960: ldarg.1        
+  IL_1961: ldfld          UnityEngine.Vector3::z
+  IL_1966: newobj         UnityEngine.Vector3::.ctor
+  IL_196b: stfld          FishingMod::lurePosition
+  IL_1970: ldarg.0        
+  IL_1971: ldfld          FishingMod::lureSpriteGO
+  IL_1976: ldnull         
+  IL_1977: call           UnityEngine.Object::op_Inequality
+  IL_197c: brfalse.s      6537
+  IL_197e: ldarg.0        
+  IL_197f: ldfld          FishingMod::lureSpriteGO
+  IL_1984: call           UnityEngine.Object::Destroy
+  IL_1989: ldsfld         FishingMod::mod
+  IL_198e: ldstr          "56791_0-0.png"
+  IL_1993: ldc.i4.0       
+  IL_1994: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_1999: stloc.1        
+  IL_199a: ldloc.1        
+  IL_199b: ldnull         
+  IL_199c: call           UnityEngine.Object::op_Equality
+  IL_19a1: brfalse.s      6574
+  IL_19a3: ldstr          "FishingMod: Failed to load 56791_0-0.png as Sprite."
+  IL_19a8: call           UnityEngine.Debug::LogError
+  IL_19ad: ret            
+  IL_19ae: ldloc.1        
+  IL_19af: callvirt       UnityEngine.Sprite::get_texture
+  IL_19b4: stloc.2        
+  IL_19b5: call           FishingMod::get_UIAudioSource
+  IL_19ba: ldnull         
+  IL_19bb: call           UnityEngine.Object::op_Inequality
+  IL_19c0: brfalse.s      6638
+  IL_19c2: ldsfld         FishingMod::CastSound
+  IL_19c7: ldnull         
+  IL_19c8: call           UnityEngine.Object::op_Inequality
+  IL_19cd: brfalse.s      6638
+  IL_19cf: call           FishingMod::get_UIAudioSource
+  IL_19d4: ldsfld         FishingMod::CastSound
+  IL_19d9: ldc.r4         2.0
+  IL_19de: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_19e3: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_19e8: mul            
+  IL_19e9: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_19ee: ldarg.0        
+  IL_19ef: ldstr          "FishingLureSprite"
+  IL_19f4: newobj         UnityEngine.GameObject::.ctor
+  IL_19f9: stfld          FishingMod::lureSpriteGO
+  IL_19fe: ldarg.0        
+  IL_19ff: ldfld          FishingMod::lureSpriteGO
+  IL_1a04: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a09: ldarg.0        
+  IL_1a0a: ldfld          FishingMod::lurePosition
+  IL_1a0f: callvirt       UnityEngine.Transform::set_position
+  IL_1a14: ldarg.0        
+  IL_1a15: ldfld          FishingMod::lureSpriteGO
+  IL_1a1a: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a1f: call           UnityEngine.Quaternion::get_identity
+  IL_1a24: callvirt       UnityEngine.Transform::set_rotation
+  IL_1a29: ldarg.0        
+  IL_1a2a: ldfld          FishingMod::lureSpriteGO
+  IL_1a2f: callvirt       UnityEngine.GameObject::get_transform
+  IL_1a34: call           UnityEngine.Vector3::get_one
+  IL_1a39: callvirt       UnityEngine.Transform::set_localScale
+  IL_1a3e: ldarg.0        
+  IL_1a3f: ldfld          FishingMod::lureSpriteGO
+  IL_1a44: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_1a49: ldloc.2        
+  IL_1a4a: ldc.r4         1.0
+  IL_1a4f: ldc.r4         1.0
+  IL_1a54: newobj         UnityEngine.Vector2::.ctor
+  IL_1a59: ldc.i4.0       
+  IL_1a5a: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_1a5f: pop            
+  IL_1a60: ldarg.0        
+  IL_1a61: ldfld          FishingMod::lureSpriteGO
+  IL_1a66: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_1a6b: dup            
+  IL_1a6c: ldc.i4.1       
+  IL_1a6d: stfld          DaggerfallWorkshop.Utility.PositionUpdate::updateTransform
+  IL_1a72: ldc.i4.0       
+  IL_1a73: stfld          DaggerfallWorkshop.Utility.PositionUpdate::updateParticles
+  IL_1a78: ldarg.0        
+  IL_1a79: ldfld          FishingMod::lureMotorCoroutine
+  IL_1a7e: brfalse.s      6796
+  IL_1a80: ldarg.0        
+  IL_1a81: ldarg.0        
+  IL_1a82: ldfld          FishingMod::lureMotorCoroutine
+  IL_1a87: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_1a8c: ldarg.0        
+  IL_1a8d: ldarg.0        
+  IL_1a8e: ldarg.0        
+  IL_1a8f: call           FishingMod::LureMotor
+  IL_1a94: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_1a99: stfld          FishingMod::lureMotorCoroutine
+  IL_1a9e: ldarg.0        
+  IL_1a9f: ldc.i4.1       
+  IL_1aa0: stfld          FishingMod::RodCasted
+  IL_1aa5: ret            
+
+---- FishingMod::LureMotor rva=38a6
+  maxstack=8 locals_sig=None size=14
+  IL_1aa7: ldc.i4.0       
+  IL_1aa8: newobj         <LureMotor>d__79::.ctor
+  IL_1aad: dup            
+  IL_1aae: ldarg.0        
+  IL_1aaf: stfld          <LureMotor>d__79::<>4__this
+  IL_1ab4: ret            
+
+---- FishingMod::RodDurabilityHandler rva=38b8
+  maxstack=4 locals_sig=token(0x1100000E) size=761
+  IL_1ac4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1ac9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1ace: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1ad3: stloc.0        
+  IL_1ad4: ldloc.0        
+  IL_1ad5: ldc.i4.s       9
+  IL_1ad7: ldc.i4         9421
+  IL_1adc: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::SearchItems
+  IL_1ae1: stloc.1        
+  IL_1ae2: ldloc.0        
+  IL_1ae3: ldc.i4.s       9
+  IL_1ae5: ldc.i4         9420
+  IL_1aea: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::SearchItems
+  IL_1aef: stloc.2        
+  IL_1af0: ldarg.0        
+  IL_1af1: ldfld          FishingMod::usingPremium
+  IL_1af6: brfalse        7256
+  IL_1afb: ldloc.1        
+  IL_1afc: callvirt       ::GetEnumerator
+  IL_1b01: stloc.s        local(0x0004)
+  IL_1b03: br.s           7006
+  IL_1b05: ldloca.s       local(0x0004)
+  IL_1b07: call           ::get_Current
+  IL_1b0c: stloc.s        local(0x0005)
+  IL_1b0e: ldloc.s        local(0x0005)
+  IL_1b10: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_1b15: ldc.i4.s       10
+  IL_1b17: bgt.s          7006
+  IL_1b19: ldloc.0        
+  IL_1b1a: ldloc.s        local(0x0005)
+  IL_1b1c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1b21: ldarg.0        
+  IL_1b22: ldfld          FishingMod::lureSpriteGO
+  IL_1b27: ldnull         
+  IL_1b28: call           UnityEngine.Object::op_Inequality
+  IL_1b2d: brfalse.s      6977
+  IL_1b2f: ldarg.0        
+  IL_1b30: ldfld          FishingMod::lureSpriteGO
+  IL_1b35: call           UnityEngine.Object::Destroy
+  IL_1b3a: ldarg.0        
+  IL_1b3b: ldnull         
+  IL_1b3c: stfld          FishingMod::lureSpriteGO
+  IL_1b41: ldarg.0        
+  IL_1b42: ldc.i4.0       
+  IL_1b43: stfld          FishingMod::showFishingRod
+  IL_1b48: ldarg.0        
+  IL_1b49: ldc.i4.0       
+  IL_1b4a: stfld          FishingMod::RodCasted
+  IL_1b4f: ldstr          "Your fishing rod broke!"
+  IL_1b54: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1b59: leave          7612
+  IL_1b5e: ldloca.s       local(0x0004)
+  IL_1b60: call           ::MoveNext
+  IL_1b65: brtrue.s       6917
+  IL_1b67: leave.s        7031
+  IL_1b69: ldloca.s       local(0x0004)
+  IL_1b6b: constrained.   typespec:1b000008
+  IL_1b71: callvirt       System.IDisposable::Dispose
+  IL_1b76: endfinally     
+  IL_1b77: ldloc.1        
+  IL_1b78: ldsfld         <>c::<>9__80_0
+  IL_1b7d: dup            
+  IL_1b7e: brtrue.s       7063
+  IL_1b80: pop            
+  IL_1b81: ldsfld         <>c::<>9
+  IL_1b86: ldftn          <>c::<RodDurabilityHandler>b__80_0
+  IL_1b8c: newobj         ::.ctor
+  IL_1b91: dup            
+  IL_1b92: stsfld         <>c::<>9__80_0
+  IL_1b97: call           methodspec:System.Linq.Enumerable::Where
+  IL_1b9c: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1ba1: stloc.3        
+  IL_1ba2: ldloc.3        
+  IL_1ba3: callvirt       ::get_Count
+  IL_1ba8: ldc.i4.0       
+  IL_1ba9: ble.s          7209
+  IL_1bab: newobj         <>c__DisplayClass80_0::.ctor
+  IL_1bb0: stloc.s        local(0x0006)
+  IL_1bb2: ldloc.s        local(0x0006)
+  IL_1bb4: ldloc.3        
+  IL_1bb5: ldsfld         <>c::<>9__80_1
+  IL_1bba: dup            
+  IL_1bbb: brtrue.s       7124
+  IL_1bbd: pop            
+  IL_1bbe: ldsfld         <>c::<>9
+  IL_1bc3: ldftn          <>c::<RodDurabilityHandler>b__80_1
+  IL_1bc9: newobj         ::.ctor
+  IL_1bce: dup            
+  IL_1bcf: stsfld         <>c::<>9__80_1
+  IL_1bd4: call           methodspec:System.Linq.Enumerable::Max
+  IL_1bd9: stfld          <>c__DisplayClass80_0::maxHP
+  IL_1bde: ldloc.3        
+  IL_1bdf: ldloc.s        local(0x0006)
+  IL_1be1: ldftn          <>c__DisplayClass80_0::<RodDurabilityHandler>b__2
+  IL_1be7: newobj         ::.ctor
+  IL_1bec: call           methodspec:System.Linq.Enumerable::Where
+  IL_1bf1: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1bf6: stloc.s        local(0x0007)
+  IL_1bf8: ldloc.s        local(0x0007)
+  IL_1bfa: ldc.i4.0       
+  IL_1bfb: ldloc.s        local(0x0007)
+  IL_1bfd: callvirt       ::get_Count
+  IL_1c02: call           UnityEngine.Random::Range
+  IL_1c07: callvirt       ::get_Item
+  IL_1c0c: ldc.i4.s       10
+  IL_1c0e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c13: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1c18: ldloc.0        
+  IL_1c19: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1c1e: ldstr          "Your premium rod is worn (10 durability lost)."
+  IL_1c23: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1c28: ret            
+  IL_1c29: ldloc.1        
+  IL_1c2a: ldc.i4.0       
+  IL_1c2b: ldloc.1        
+  IL_1c2c: callvirt       ::get_Count
+  IL_1c31: call           UnityEngine.Random::Range
+  IL_1c36: callvirt       ::get_Item
+  IL_1c3b: ldc.i4.s       10
+  IL_1c3d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c42: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1c47: ldloc.0        
+  IL_1c48: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1c4d: ldstr          "Your premium rod is worn (10 durability lost)."
+  IL_1c52: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1c57: ret            
+  IL_1c58: ldloc.2        
+  IL_1c59: callvirt       ::GetEnumerator
+  IL_1c5e: stloc.s        local(0x0004)
+  IL_1c60: br.s           7355
+  IL_1c62: ldloca.s       local(0x0004)
+  IL_1c64: call           ::get_Current
+  IL_1c69: stloc.s        local(0x0009)
+  IL_1c6b: ldloc.s        local(0x0009)
+  IL_1c6d: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_1c72: ldc.i4.s       10
+  IL_1c74: bgt.s          7355
+  IL_1c76: ldloc.0        
+  IL_1c77: ldloc.s        local(0x0009)
+  IL_1c79: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1c7e: ldarg.0        
+  IL_1c7f: ldfld          FishingMod::lureSpriteGO
+  IL_1c84: ldnull         
+  IL_1c85: call           UnityEngine.Object::op_Inequality
+  IL_1c8a: brfalse.s      7326
+  IL_1c8c: ldarg.0        
+  IL_1c8d: ldfld          FishingMod::lureSpriteGO
+  IL_1c92: call           UnityEngine.Object::Destroy
+  IL_1c97: ldarg.0        
+  IL_1c98: ldnull         
+  IL_1c99: stfld          FishingMod::lureSpriteGO
+  IL_1c9e: ldarg.0        
+  IL_1c9f: ldc.i4.0       
+  IL_1ca0: stfld          FishingMod::showFishingRod
+  IL_1ca5: ldarg.0        
+  IL_1ca6: ldc.i4.0       
+  IL_1ca7: stfld          FishingMod::RodCasted
+  IL_1cac: ldstr          "Your fishing rod broke!"
+  IL_1cb1: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1cb6: leave          7612
+  IL_1cbb: ldloca.s       local(0x0004)
+  IL_1cbd: call           ::MoveNext
+  IL_1cc2: brtrue.s       7266
+  IL_1cc4: leave.s        7380
+  IL_1cc6: ldloca.s       local(0x0004)
+  IL_1cc8: constrained.   typespec:1b000008
+  IL_1cce: callvirt       System.IDisposable::Dispose
+  IL_1cd3: endfinally     
+  IL_1cd4: ldloc.2        
+  IL_1cd5: ldsfld         <>c::<>9__80_3
+  IL_1cda: dup            
+  IL_1cdb: brtrue.s       7412
+  IL_1cdd: pop            
+  IL_1cde: ldsfld         <>c::<>9
+  IL_1ce3: ldftn          <>c::<RodDurabilityHandler>b__80_3
+  IL_1ce9: newobj         ::.ctor
+  IL_1cee: dup            
+  IL_1cef: stsfld         <>c::<>9__80_3
+  IL_1cf4: call           methodspec:System.Linq.Enumerable::Where
+  IL_1cf9: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1cfe: stloc.s        local(0x0008)
+  IL_1d00: ldloc.s        local(0x0008)
+  IL_1d02: callvirt       ::get_Count
+  IL_1d07: ldc.i4.0       
+  IL_1d08: ble            7565
+  IL_1d0d: newobj         <>c__DisplayClass80_1::.ctor
+  IL_1d12: stloc.s        local(0x000A)
+  IL_1d14: ldloc.s        local(0x000A)
+  IL_1d16: ldloc.s        local(0x0008)
+  IL_1d18: ldsfld         <>c::<>9__80_4
+  IL_1d1d: dup            
+  IL_1d1e: brtrue.s       7479
+  IL_1d20: pop            
+  IL_1d21: ldsfld         <>c::<>9
+  IL_1d26: ldftn          <>c::<RodDurabilityHandler>b__80_4
+  IL_1d2c: newobj         ::.ctor
+  IL_1d31: dup            
+  IL_1d32: stsfld         <>c::<>9__80_4
+  IL_1d37: call           methodspec:System.Linq.Enumerable::Max
+  IL_1d3c: stfld          <>c__DisplayClass80_1::maxHP
+  IL_1d41: ldloc.s        local(0x0008)
+  IL_1d43: ldloc.s        local(0x000A)
+  IL_1d45: ldftn          <>c__DisplayClass80_1::<RodDurabilityHandler>b__5
+  IL_1d4b: newobj         ::.ctor
+  IL_1d50: call           methodspec:System.Linq.Enumerable::Where
+  IL_1d55: call           methodspec:System.Linq.Enumerable::ToList
+  IL_1d5a: stloc.s        local(0x000B)
+  IL_1d5c: ldloc.s        local(0x000B)
+  IL_1d5e: ldc.i4.0       
+  IL_1d5f: ldloc.s        local(0x000B)
+  IL_1d61: callvirt       ::get_Count
+  IL_1d66: call           UnityEngine.Random::Range
+  IL_1d6b: callvirt       ::get_Item
+  IL_1d70: ldc.i4.s       10
+  IL_1d72: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1d77: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1d7c: ldloc.0        
+  IL_1d7d: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1d82: ldstr          "Your rod is worn (10 durability lost)."
+  IL_1d87: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1d8c: ret            
+  IL_1d8d: ldloc.2        
+  IL_1d8e: ldc.i4.0       
+  IL_1d8f: ldloc.2        
+  IL_1d90: callvirt       ::get_Count
+  IL_1d95: call           UnityEngine.Random::Range
+  IL_1d9a: callvirt       ::get_Item
+  IL_1d9f: ldc.i4.s       10
+  IL_1da1: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1da6: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1dab: ldloc.0        
+  IL_1dac: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1db1: ldstr          "Your rod is worn (10 durability lost)."
+  IL_1db6: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1dbb: ret            
+  IL_1dbc: ret            
+
+---- FishingMod::.ctor rva=3bdc
+  maxstack=2 locals_sig=None size=265
+  IL_1de8: ldarg.0        
+  IL_1de9: ldc.i4.s       9
+  IL_1deb: stfld          FishingMod::ActivationKey
+  IL_1df0: ldarg.0        
+  IL_1df1: ldc.i4.s       111
+  IL_1df3: stfld          FishingMod::UseBaitKey
+  IL_1df8: ldarg.0        
+  IL_1df9: call           UnityEngine.Vector3::get_zero
+  IL_1dfe: stfld          FishingMod::lurePosition
+  IL_1e03: ldarg.0        
+  IL_1e04: ldstr          "You cannot equip your fishing rod while using your hands!"
+  IL_1e09: stfld          FishingMod::messageHandsFull
+  IL_1e0e: ldarg.0        
+  IL_1e0f: ldstr          "You do not possess a fishing rod!"
+  IL_1e14: stfld          FishingMod::messageNoRod
+  IL_1e19: ldarg.0        
+  IL_1e1a: ldstr          "You cannot cast your rod indoors!"
+  IL_1e1f: stfld          FishingMod::messageIndoors
+  IL_1e24: ldarg.0        
+  IL_1e25: ldstr          "You must stand at the water's edge!"
+  IL_1e2a: stfld          FishingMod::messageCloseDistance
+  IL_1e2f: ldarg.0        
+  IL_1e30: ldstr          "You are not near a deep enough body of water!"
+  IL_1e35: stfld          FishingMod::messageFarDistance
+  IL_1e3a: ldarg.0        
+  IL_1e3b: ldstr          "You must cast into the water!"
+  IL_1e40: stfld          FishingMod::messageWrongWay
+  IL_1e45: ldarg.0        
+  IL_1e46: ldstr          "You have strayed too far!"
+  IL_1e4b: stfld          FishingMod::messageWalkAway
+  IL_1e50: ldarg.0        
+  IL_1e51: ldstr          "You already have bait on your hook!"
+  IL_1e56: stfld          FishingMod::messageAlreadyBait
+  IL_1e5b: ldarg.0        
+  IL_1e5c: ldstr          "You have no bait to put on your hook!"
+  IL_1e61: stfld          FishingMod::messageNoBait
+  IL_1e66: ldarg.0        
+  IL_1e67: ldstr          "You cannot use bait while your rod is cast..."
+  IL_1e6c: stfld          FishingMod::messageCantBaitCast
+  IL_1e71: ldarg.0        
+  IL_1e72: ldstr          "You attach the bait to the hook..."
+  IL_1e77: stfld          FishingMod::messageUseBait
+  IL_1e7c: ldarg.0        
+  IL_1e7d: ldstr          "You cast your rod..."
+  IL_1e82: stfld          FishingMod::messageCastingRod
+  IL_1e87: ldarg.0        
+  IL_1e88: ldstr          "You withdraw your line..."
+  IL_1e8d: stfld          FishingMod::messageWithdrawRod
+  IL_1e92: ldarg.0        
+  IL_1e93: ldstr          "Your hook returns without quarry..."
+  IL_1e98: stfld          FishingMod::messageFailtoCatch
+  IL_1e9d: ldarg.0        
+  IL_1e9e: ldstr          "You feel a tug..."
+  IL_1ea3: stfld          FishingMod::messageGotaBite
+  IL_1ea8: ldarg.0        
+  IL_1ea9: ldstr          "You've got something on the line!"
+  IL_1eae: stfld          FishingMod::messageFishHooked
+  IL_1eb3: ldarg.0        
+  IL_1eb4: ldstr          "You can't cast while swimming..."
+  IL_1eb9: stfld          FishingMod::messageNoSwim
+  IL_1ebe: ldarg.0        
+  IL_1ebf: ldstr          "You caught a fish!"
+  IL_1ec4: stfld          FishingMod::messageCaughtaFeesh
+  IL_1ec9: ldarg.0        
+  IL_1eca: ldstr          "...and something else."
+  IL_1ecf: stfld          FishingMod::messageCaughtaPearl
+  IL_1ed4: ldarg.0        
+  IL_1ed5: ldstr          "The fish got away!"
+  IL_1eda: stfld          FishingMod::messageFeeshgotAway
+  IL_1edf: ldarg.0        
+  IL_1ee0: ldstr          "You are too tired to reel."
+  IL_1ee5: stfld          FishingMod::messageTooTired
+  IL_1eea: ldarg.0        
+  IL_1eeb: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1ef0: ret            
+
+---- FishingMod::.cctor rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+==== TYPE GoneFishing.FishingRod (fields: ['templateIndex'])
+
+---- FishingRod::.ctor rva=3cf1
+  maxstack=8 locals_sig=None size=14
+  IL_1ef2: ldarg.0        
+  IL_1ef3: ldc.i4.s       9
+  IL_1ef5: ldc.i4         9420
+  IL_1efa: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_1eff: ret            
+
+---- FishingRod::IsStackable rva=3d00
+  maxstack=8 locals_sig=None size=2
+  IL_1f01: ldc.i4.0       
+  IL_1f02: ret            
+
+---- FishingRod::GetSaveData rva=3d03
+  maxstack=8 locals_sig=None size=28
+  IL_1f04: ldarg.0        
+  IL_1f05: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_1f0a: dup            
+  IL_1f0b: ldtoken        typedef:GoneFishing.FishingRod
+  IL_1f10: call           System.Type::GetTypeFromHandle
+  IL_1f15: callvirt       System.Object::ToString
+  IL_1f1a: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_1f1f: ret            
+==== TYPE GoneFishing.PremiumRod (fields: ['templateIndex'])
+
+---- PremiumRod::.ctor rva=3d20
+  maxstack=8 locals_sig=None size=14
+  IL_1f21: ldarg.0        
+  IL_1f22: ldc.i4.s       9
+  IL_1f24: ldc.i4         9421
+  IL_1f29: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_1f2e: ret            
+
+---- PremiumRod::IsStackable rva=3d00
+  maxstack=8 locals_sig=None size=2
+  IL_1f01: ldc.i4.0       
+  IL_1f02: ret            
+
+---- PremiumRod::GetSaveData rva=3d2f
+  maxstack=8 locals_sig=None size=28
+  IL_1f30: ldarg.0        
+  IL_1f31: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_1f36: dup            
+  IL_1f37: ldtoken        typedef:GoneFishing.PremiumRod
+  IL_1f3c: call           System.Type::GetTypeFromHandle
+  IL_1f41: callvirt       System.Object::ToString
+  IL_1f46: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_1f4b: ret            
+==== TYPE GoneFishing.FishBait (fields: ['templateIndex'])
+
+---- FishBait::.ctor rva=3d4c
+  maxstack=8 locals_sig=None size=14
+  IL_1f4d: ldarg.0        
+  IL_1f4e: ldc.i4.s       9
+  IL_1f50: ldc.i4         9422
+  IL_1f55: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_1f5a: ret            
+
+---- FishBait::IsStackable rva=3d5b
+  maxstack=8 locals_sig=None size=2
+  IL_1f5c: ldc.i4.1       
+  IL_1f5d: ret            
+
+---- FishBait::GetSaveData rva=3d5e
+  maxstack=8 locals_sig=None size=28
+  IL_1f5f: ldarg.0        
+  IL_1f60: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_1f65: dup            
+  IL_1f66: ldtoken        typedef:GoneFishing.FishBait
+  IL_1f6b: call           System.Type::GetTypeFromHandle
+  IL_1f70: callvirt       System.Object::ToString
+  IL_1f75: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_1f7a: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['9365FDAD4BD75AEF9446E0B22483D217BE36E309'])
+==== TYPE .<HoldAndReleaseCoRoutine>d__76 (fields: ['<>1__state', '<>2__current', '<>4__this', '<holdStartTime>5__2', '<holdDuration>5__3', '<i>5__4'])
+
+---- <HoldAndReleaseCoRoutine>d__76::.ctor rva=3d7b
+  maxstack=8 locals_sig=None size=14
+  IL_1f7c: ldarg.0        
+  IL_1f7d: call           System.Object::.ctor
+  IL_1f82: ldarg.0        
+  IL_1f83: ldarg.1        
+  IL_1f84: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_1f89: ret            
+
+---- <HoldAndReleaseCoRoutine>d__76::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <HoldAndReleaseCoRoutine>d__76::MoveNext rva=3d8c
+  maxstack=4 locals_sig=token(0x1100000F) size=1682
+  IL_1f98: ldarg.0        
+  IL_1f99: ldfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_1f9e: stloc.0        
+  IL_1f9f: ldarg.0        
+  IL_1fa0: ldfld          <HoldAndReleaseCoRoutine>d__76::<>4__this
+  IL_1fa5: stloc.1        
+  IL_1fa6: ldloc.0        
+  IL_1fa7: switch         [8186, 8242, 8320, 8553, 8624, 8707, 8778, 8849, 8921, 8994, 9067, 9181, 9253, 9337, 9409, 9481, 9554, 9627, 9700]
+  IL_1ff8: ldc.i4.0       
+  IL_1ff9: ret            
+  IL_1ffa: ldarg.0        
+  IL_1ffb: ldc.i4.m1      
+  IL_1ffc: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2001: ldloc.1        
+  IL_2002: ldloc.1        
+  IL_2003: ldfld          FishingMod::old0
+  IL_2008: stfld          FishingMod::currentRodTexture
+  IL_200d: ldloc.1        
+  IL_200e: ldloc.1        
+  IL_200f: ldfld          FishingMod::good0
+  IL_2014: stfld          FishingMod::currentPremiumTexture
+  IL_2019: ldarg.0        
+  IL_201a: ldc.i4.0       
+  IL_201b: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2020: br.s           8267
+  IL_2022: ldarg.0        
+  IL_2023: ldnull         
+  IL_2024: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2029: ldarg.0        
+  IL_202a: ldc.i4.1       
+  IL_202b: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2030: ldc.i4.1       
+  IL_2031: ret            
+  IL_2032: ldarg.0        
+  IL_2033: ldc.i4.m1      
+  IL_2034: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2039: ldarg.0        
+  IL_203a: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_203f: stloc.s        local(0x0006)
+  IL_2041: ldarg.0        
+  IL_2042: ldloc.s        local(0x0006)
+  IL_2044: ldc.i4.1       
+  IL_2045: add            
+  IL_2046: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_204b: ldarg.0        
+  IL_204c: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2051: ldc.i4.s       20
+  IL_2053: blt.s          8226
+  IL_2055: ldloc.1        
+  IL_2056: ldnull         
+  IL_2057: stfld          FishingMod::currentRodTexture
+  IL_205c: ldloc.1        
+  IL_205d: ldnull         
+  IL_205e: stfld          FishingMod::currentPremiumTexture
+  IL_2063: ldarg.0        
+  IL_2064: call           UnityEngine.Time::get_time
+  IL_2069: stfld          <HoldAndReleaseCoRoutine>d__76::<holdStartTime>5__2
+  IL_206e: br.s           8327
+  IL_2070: ldarg.0        
+  IL_2071: ldnull         
+  IL_2072: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2077: ldarg.0        
+  IL_2078: ldc.i4.2       
+  IL_2079: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_207e: ldc.i4.1       
+  IL_207f: ret            
+  IL_2080: ldarg.0        
+  IL_2081: ldc.i4.m1      
+  IL_2082: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2087: ldc.i4.0       
+  IL_2088: call           UnityEngine.Input::GetMouseButton
+  IL_208d: brtrue.s       8304
+  IL_208f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2094: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_2099: callvirt       UnityEngine.GameObject::get_transform
+  IL_209e: callvirt       UnityEngine.Transform::get_position
+  IL_20a3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_20a8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_20ad: callvirt       UnityEngine.GameObject::get_transform
+  IL_20b2: callvirt       UnityEngine.Transform::get_forward
+  IL_20b7: stloc.2        
+  IL_20b8: newobj         ::.ctor
+  IL_20bd: pop            
+  IL_20be: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_20c3: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_20c8: pop            
+  IL_20c9: ldarg.0        
+  IL_20ca: call           UnityEngine.Time::get_time
+  IL_20cf: ldarg.0        
+  IL_20d0: ldfld          <HoldAndReleaseCoRoutine>d__76::<holdStartTime>5__2
+  IL_20d5: sub            
+  IL_20d6: stfld          <HoldAndReleaseCoRoutine>d__76::<holdDuration>5__3
+  IL_20db: ldloc.1        
+  IL_20dc: ldfld          FishingMod::usingPremium
+  IL_20e1: brtrue.s       8426
+  IL_20e3: ldc.r4         12.0
+  IL_20e8: br.s           8431
+  IL_20ea: ldc.r4         18.0
+  IL_20ef: stloc.3        
+  IL_20f0: ldloc.1        
+  IL_20f1: ldfld          FishingMod::usingPremium
+  IL_20f6: brtrue.s       8447
+  IL_20f8: ldc.r4         60.0
+  IL_20fd: br.s           8452
+  IL_20ff: ldc.r4         120.0
+  IL_2104: stloc.s        local(0x0004)
+  IL_2106: ldarg.0        
+  IL_2107: ldfld          <HoldAndReleaseCoRoutine>d__76::<holdDuration>5__3
+  IL_210c: ldloc.3        
+  IL_210d: mul            
+  IL_210e: ldloc.s        local(0x0004)
+  IL_2110: call           UnityEngine.Mathf::Min
+  IL_2115: stloc.s        local(0x0005)
+  IL_2117: ldloca.s       local(0x0002)
+  IL_2119: call           UnityEngine.Vector3::get_normalized
+  IL_211e: ldloc.s        local(0x0005)
+  IL_2120: call           UnityEngine.Vector3::op_Multiply
+  IL_2125: call           UnityEngine.Vector3::op_Addition
+  IL_212a: pop            
+  IL_212b: ldloc.s        local(0x0005)
+  IL_212d: ldc.r4         1.0
+  IL_2132: div            
+  IL_2133: call           UnityEngine.Mathf::CeilToInt
+  IL_2138: pop            
+  IL_2139: ldloc.1        
+  IL_213a: ldfld          FishingMod::usingPremium
+  IL_213f: brfalse        9143
+  IL_2144: ldloc.1        
+  IL_2145: ldloc.1        
+  IL_2146: ldfld          FishingMod::good0
+  IL_214b: stfld          FishingMod::currentPremiumTexture
+  IL_2150: ldarg.0        
+  IL_2151: ldc.i4.0       
+  IL_2152: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2157: br.s           8578
+  IL_2159: ldarg.0        
+  IL_215a: ldnull         
+  IL_215b: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2160: ldarg.0        
+  IL_2161: ldc.i4.3       
+  IL_2162: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2167: ldc.i4.1       
+  IL_2168: ret            
+  IL_2169: ldarg.0        
+  IL_216a: ldc.i4.m1      
+  IL_216b: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2170: ldarg.0        
+  IL_2171: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2176: stloc.s        local(0x0006)
+  IL_2178: ldarg.0        
+  IL_2179: ldloc.s        local(0x0006)
+  IL_217b: ldc.i4.1       
+  IL_217c: add            
+  IL_217d: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2182: ldarg.0        
+  IL_2183: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2188: ldc.i4.5       
+  IL_2189: blt.s          8537
+  IL_218b: ldloc.1        
+  IL_218c: ldloc.1        
+  IL_218d: ldfld          FishingMod::good1
+  IL_2192: stfld          FishingMod::currentPremiumTexture
+  IL_2197: ldarg.0        
+  IL_2198: ldc.i4.0       
+  IL_2199: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_219e: br.s           8649
+  IL_21a0: ldarg.0        
+  IL_21a1: ldnull         
+  IL_21a2: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_21a7: ldarg.0        
+  IL_21a8: ldc.i4.4       
+  IL_21a9: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_21ae: ldc.i4.1       
+  IL_21af: ret            
+  IL_21b0: ldarg.0        
+  IL_21b1: ldc.i4.m1      
+  IL_21b2: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_21b7: ldarg.0        
+  IL_21b8: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_21bd: stloc.s        local(0x0006)
+  IL_21bf: ldarg.0        
+  IL_21c0: ldloc.s        local(0x0006)
+  IL_21c2: ldc.i4.1       
+  IL_21c3: add            
+  IL_21c4: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_21c9: ldarg.0        
+  IL_21ca: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_21cf: ldc.i4.5       
+  IL_21d0: blt.s          8608
+  IL_21d2: ldloc.1        
+  IL_21d3: ldarg.0        
+  IL_21d4: ldfld          <HoldAndReleaseCoRoutine>d__76::<holdDuration>5__3
+  IL_21d9: call           FishingMod::CastRod
+  IL_21de: ldloc.1        
+  IL_21df: ldloc.1        
+  IL_21e0: ldfld          FishingMod::good2
+  IL_21e5: stfld          FishingMod::currentPremiumTexture
+  IL_21ea: ldarg.0        
+  IL_21eb: ldc.i4.0       
+  IL_21ec: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_21f1: br.s           8732
+  IL_21f3: ldarg.0        
+  IL_21f4: ldnull         
+  IL_21f5: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_21fa: ldarg.0        
+  IL_21fb: ldc.i4.5       
+  IL_21fc: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2201: ldc.i4.1       
+  IL_2202: ret            
+  IL_2203: ldarg.0        
+  IL_2204: ldc.i4.m1      
+  IL_2205: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_220a: ldarg.0        
+  IL_220b: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2210: stloc.s        local(0x0006)
+  IL_2212: ldarg.0        
+  IL_2213: ldloc.s        local(0x0006)
+  IL_2215: ldc.i4.1       
+  IL_2216: add            
+  IL_2217: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_221c: ldarg.0        
+  IL_221d: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2222: ldc.i4.5       
+  IL_2223: blt.s          8691
+  IL_2225: ldloc.1        
+  IL_2226: ldloc.1        
+  IL_2227: ldfld          FishingMod::good3
+  IL_222c: stfld          FishingMod::currentPremiumTexture
+  IL_2231: ldarg.0        
+  IL_2232: ldc.i4.0       
+  IL_2233: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2238: br.s           8803
+  IL_223a: ldarg.0        
+  IL_223b: ldnull         
+  IL_223c: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2241: ldarg.0        
+  IL_2242: ldc.i4.6       
+  IL_2243: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2248: ldc.i4.1       
+  IL_2249: ret            
+  IL_224a: ldarg.0        
+  IL_224b: ldc.i4.m1      
+  IL_224c: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2251: ldarg.0        
+  IL_2252: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2257: stloc.s        local(0x0006)
+  IL_2259: ldarg.0        
+  IL_225a: ldloc.s        local(0x0006)
+  IL_225c: ldc.i4.1       
+  IL_225d: add            
+  IL_225e: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2263: ldarg.0        
+  IL_2264: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2269: ldc.i4.5       
+  IL_226a: blt.s          8762
+  IL_226c: ldloc.1        
+  IL_226d: ldloc.1        
+  IL_226e: ldfld          FishingMod::good4
+  IL_2273: stfld          FishingMod::currentPremiumTexture
+  IL_2278: ldarg.0        
+  IL_2279: ldc.i4.0       
+  IL_227a: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_227f: br.s           8874
+  IL_2281: ldarg.0        
+  IL_2282: ldnull         
+  IL_2283: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2288: ldarg.0        
+  IL_2289: ldc.i4.7       
+  IL_228a: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_228f: ldc.i4.1       
+  IL_2290: ret            
+  IL_2291: ldarg.0        
+  IL_2292: ldc.i4.m1      
+  IL_2293: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2298: ldarg.0        
+  IL_2299: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_229e: stloc.s        local(0x0006)
+  IL_22a0: ldarg.0        
+  IL_22a1: ldloc.s        local(0x0006)
+  IL_22a3: ldc.i4.1       
+  IL_22a4: add            
+  IL_22a5: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_22aa: ldarg.0        
+  IL_22ab: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_22b0: ldc.i4.s       50
+  IL_22b2: blt.s          8833
+  IL_22b4: ldloc.1        
+  IL_22b5: ldloc.1        
+  IL_22b6: ldfld          FishingMod::good3
+  IL_22bb: stfld          FishingMod::currentPremiumTexture
+  IL_22c0: ldarg.0        
+  IL_22c1: ldc.i4.0       
+  IL_22c2: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_22c7: br.s           8946
+  IL_22c9: ldarg.0        
+  IL_22ca: ldnull         
+  IL_22cb: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_22d0: ldarg.0        
+  IL_22d1: ldc.i4.8       
+  IL_22d2: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_22d7: ldc.i4.1       
+  IL_22d8: ret            
+  IL_22d9: ldarg.0        
+  IL_22da: ldc.i4.m1      
+  IL_22db: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_22e0: ldarg.0        
+  IL_22e1: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_22e6: stloc.s        local(0x0006)
+  IL_22e8: ldarg.0        
+  IL_22e9: ldloc.s        local(0x0006)
+  IL_22eb: ldc.i4.1       
+  IL_22ec: add            
+  IL_22ed: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_22f2: ldarg.0        
+  IL_22f3: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_22f8: ldc.i4.s       20
+  IL_22fa: blt.s          8905
+  IL_22fc: ldloc.1        
+  IL_22fd: ldloc.1        
+  IL_22fe: ldfld          FishingMod::good2
+  IL_2303: stfld          FishingMod::currentPremiumTexture
+  IL_2308: ldarg.0        
+  IL_2309: ldc.i4.0       
+  IL_230a: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_230f: br.s           9019
+  IL_2311: ldarg.0        
+  IL_2312: ldnull         
+  IL_2313: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2318: ldarg.0        
+  IL_2319: ldc.i4.s       9
+  IL_231b: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2320: ldc.i4.1       
+  IL_2321: ret            
+  IL_2322: ldarg.0        
+  IL_2323: ldc.i4.m1      
+  IL_2324: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2329: ldarg.0        
+  IL_232a: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_232f: stloc.s        local(0x0006)
+  IL_2331: ldarg.0        
+  IL_2332: ldloc.s        local(0x0006)
+  IL_2334: ldc.i4.1       
+  IL_2335: add            
+  IL_2336: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_233b: ldarg.0        
+  IL_233c: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2341: ldc.i4.s       20
+  IL_2343: blt.s          8977
+  IL_2345: ldloc.1        
+  IL_2346: ldloc.1        
+  IL_2347: ldfld          FishingMod::good1
+  IL_234c: stfld          FishingMod::currentPremiumTexture
+  IL_2351: ldarg.0        
+  IL_2352: ldc.i4.0       
+  IL_2353: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2358: br.s           9092
+  IL_235a: ldarg.0        
+  IL_235b: ldnull         
+  IL_235c: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2361: ldarg.0        
+  IL_2362: ldc.i4.s       10
+  IL_2364: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2369: ldc.i4.1       
+  IL_236a: ret            
+  IL_236b: ldarg.0        
+  IL_236c: ldc.i4.m1      
+  IL_236d: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2372: ldarg.0        
+  IL_2373: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2378: stloc.s        local(0x0006)
+  IL_237a: ldarg.0        
+  IL_237b: ldloc.s        local(0x0006)
+  IL_237d: ldc.i4.1       
+  IL_237e: add            
+  IL_237f: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2384: ldarg.0        
+  IL_2385: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_238a: ldc.i4.5       
+  IL_238b: blt.s          9050
+  IL_238d: ldloc.1        
+  IL_238e: ldfld          FishingMod::RodCasted
+  IL_2393: brfalse.s      9126
+  IL_2395: ldloc.1        
+  IL_2396: ldloc.1        
+  IL_2397: ldfld          FishingMod::premiumRodTexture
+  IL_239c: stfld          FishingMod::currentPremiumTexture
+  IL_23a1: br             9768
+  IL_23a6: ldloc.1        
+  IL_23a7: ldloc.1        
+  IL_23a8: ldfld          FishingMod::hookPremiumTexture
+  IL_23ad: stfld          FishingMod::currentPremiumTexture
+  IL_23b2: br             9768
+  IL_23b7: ldloc.1        
+  IL_23b8: ldloc.1        
+  IL_23b9: ldfld          FishingMod::old0
+  IL_23be: stfld          FishingMod::currentRodTexture
+  IL_23c3: ldarg.0        
+  IL_23c4: ldc.i4.0       
+  IL_23c5: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_23ca: br.s           9206
+  IL_23cc: ldarg.0        
+  IL_23cd: ldnull         
+  IL_23ce: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_23d3: ldarg.0        
+  IL_23d4: ldc.i4.s       11
+  IL_23d6: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_23db: ldc.i4.1       
+  IL_23dc: ret            
+  IL_23dd: ldarg.0        
+  IL_23de: ldc.i4.m1      
+  IL_23df: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_23e4: ldarg.0        
+  IL_23e5: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_23ea: stloc.s        local(0x0006)
+  IL_23ec: ldarg.0        
+  IL_23ed: ldloc.s        local(0x0006)
+  IL_23ef: ldc.i4.1       
+  IL_23f0: add            
+  IL_23f1: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_23f6: ldarg.0        
+  IL_23f7: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_23fc: ldc.i4.5       
+  IL_23fd: blt.s          9164
+  IL_23ff: ldloc.1        
+  IL_2400: ldloc.1        
+  IL_2401: ldfld          FishingMod::old1
+  IL_2406: stfld          FishingMod::currentRodTexture
+  IL_240b: ldarg.0        
+  IL_240c: ldc.i4.0       
+  IL_240d: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2412: br.s           9278
+  IL_2414: ldarg.0        
+  IL_2415: ldnull         
+  IL_2416: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_241b: ldarg.0        
+  IL_241c: ldc.i4.s       12
+  IL_241e: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2423: ldc.i4.1       
+  IL_2424: ret            
+  IL_2425: ldarg.0        
+  IL_2426: ldc.i4.m1      
+  IL_2427: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_242c: ldarg.0        
+  IL_242d: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2432: stloc.s        local(0x0006)
+  IL_2434: ldarg.0        
+  IL_2435: ldloc.s        local(0x0006)
+  IL_2437: ldc.i4.1       
+  IL_2438: add            
+  IL_2439: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_243e: ldarg.0        
+  IL_243f: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2444: ldc.i4.5       
+  IL_2445: blt.s          9236
+  IL_2447: ldloc.1        
+  IL_2448: ldarg.0        
+  IL_2449: ldfld          <HoldAndReleaseCoRoutine>d__76::<holdDuration>5__3
+  IL_244e: call           FishingMod::CastRod
+  IL_2453: ldloc.1        
+  IL_2454: ldloc.1        
+  IL_2455: ldfld          FishingMod::old2
+  IL_245a: stfld          FishingMod::currentRodTexture
+  IL_245f: ldarg.0        
+  IL_2460: ldc.i4.0       
+  IL_2461: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2466: br.s           9362
+  IL_2468: ldarg.0        
+  IL_2469: ldnull         
+  IL_246a: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_246f: ldarg.0        
+  IL_2470: ldc.i4.s       13
+  IL_2472: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2477: ldc.i4.1       
+  IL_2478: ret            
+  IL_2479: ldarg.0        
+  IL_247a: ldc.i4.m1      
+  IL_247b: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2480: ldarg.0        
+  IL_2481: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2486: stloc.s        local(0x0006)
+  IL_2488: ldarg.0        
+  IL_2489: ldloc.s        local(0x0006)
+  IL_248b: ldc.i4.1       
+  IL_248c: add            
+  IL_248d: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2492: ldarg.0        
+  IL_2493: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2498: ldc.i4.5       
+  IL_2499: blt.s          9320
+  IL_249b: ldloc.1        
+  IL_249c: ldloc.1        
+  IL_249d: ldfld          FishingMod::old3
+  IL_24a2: stfld          FishingMod::currentRodTexture
+  IL_24a7: ldarg.0        
+  IL_24a8: ldc.i4.0       
+  IL_24a9: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_24ae: br.s           9434
+  IL_24b0: ldarg.0        
+  IL_24b1: ldnull         
+  IL_24b2: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_24b7: ldarg.0        
+  IL_24b8: ldc.i4.s       14
+  IL_24ba: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_24bf: ldc.i4.1       
+  IL_24c0: ret            
+  IL_24c1: ldarg.0        
+  IL_24c2: ldc.i4.m1      
+  IL_24c3: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_24c8: ldarg.0        
+  IL_24c9: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_24ce: stloc.s        local(0x0006)
+  IL_24d0: ldarg.0        
+  IL_24d1: ldloc.s        local(0x0006)
+  IL_24d3: ldc.i4.1       
+  IL_24d4: add            
+  IL_24d5: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_24da: ldarg.0        
+  IL_24db: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_24e0: ldc.i4.5       
+  IL_24e1: blt.s          9392
+  IL_24e3: ldloc.1        
+  IL_24e4: ldloc.1        
+  IL_24e5: ldfld          FishingMod::old4
+  IL_24ea: stfld          FishingMod::currentRodTexture
+  IL_24ef: ldarg.0        
+  IL_24f0: ldc.i4.0       
+  IL_24f1: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_24f6: br.s           9506
+  IL_24f8: ldarg.0        
+  IL_24f9: ldnull         
+  IL_24fa: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_24ff: ldarg.0        
+  IL_2500: ldc.i4.s       15
+  IL_2502: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2507: ldc.i4.1       
+  IL_2508: ret            
+  IL_2509: ldarg.0        
+  IL_250a: ldc.i4.m1      
+  IL_250b: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2510: ldarg.0        
+  IL_2511: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2516: stloc.s        local(0x0006)
+  IL_2518: ldarg.0        
+  IL_2519: ldloc.s        local(0x0006)
+  IL_251b: ldc.i4.1       
+  IL_251c: add            
+  IL_251d: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2522: ldarg.0        
+  IL_2523: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2528: ldc.i4.s       50
+  IL_252a: blt.s          9464
+  IL_252c: ldloc.1        
+  IL_252d: ldloc.1        
+  IL_252e: ldfld          FishingMod::old3
+  IL_2533: stfld          FishingMod::currentRodTexture
+  IL_2538: ldarg.0        
+  IL_2539: ldc.i4.0       
+  IL_253a: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_253f: br.s           9579
+  IL_2541: ldarg.0        
+  IL_2542: ldnull         
+  IL_2543: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2548: ldarg.0        
+  IL_2549: ldc.i4.s       16
+  IL_254b: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2550: ldc.i4.1       
+  IL_2551: ret            
+  IL_2552: ldarg.0        
+  IL_2553: ldc.i4.m1      
+  IL_2554: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2559: ldarg.0        
+  IL_255a: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_255f: stloc.s        local(0x0006)
+  IL_2561: ldarg.0        
+  IL_2562: ldloc.s        local(0x0006)
+  IL_2564: ldc.i4.1       
+  IL_2565: add            
+  IL_2566: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_256b: ldarg.0        
+  IL_256c: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2571: ldc.i4.s       20
+  IL_2573: blt.s          9537
+  IL_2575: ldloc.1        
+  IL_2576: ldloc.1        
+  IL_2577: ldfld          FishingMod::old2
+  IL_257c: stfld          FishingMod::currentRodTexture
+  IL_2581: ldarg.0        
+  IL_2582: ldc.i4.0       
+  IL_2583: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2588: br.s           9652
+  IL_258a: ldarg.0        
+  IL_258b: ldnull         
+  IL_258c: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2591: ldarg.0        
+  IL_2592: ldc.i4.s       17
+  IL_2594: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_2599: ldc.i4.1       
+  IL_259a: ret            
+  IL_259b: ldarg.0        
+  IL_259c: ldc.i4.m1      
+  IL_259d: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_25a2: ldarg.0        
+  IL_25a3: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_25a8: stloc.s        local(0x0006)
+  IL_25aa: ldarg.0        
+  IL_25ab: ldloc.s        local(0x0006)
+  IL_25ad: ldc.i4.1       
+  IL_25ae: add            
+  IL_25af: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_25b4: ldarg.0        
+  IL_25b5: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_25ba: ldc.i4.s       20
+  IL_25bc: blt.s          9610
+  IL_25be: ldloc.1        
+  IL_25bf: ldloc.1        
+  IL_25c0: ldfld          FishingMod::old1
+  IL_25c5: stfld          FishingMod::currentRodTexture
+  IL_25ca: ldarg.0        
+  IL_25cb: ldc.i4.0       
+  IL_25cc: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_25d1: br.s           9725
+  IL_25d3: ldarg.0        
+  IL_25d4: ldnull         
+  IL_25d5: stfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_25da: ldarg.0        
+  IL_25db: ldc.i4.s       18
+  IL_25dd: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_25e2: ldc.i4.1       
+  IL_25e3: ret            
+  IL_25e4: ldarg.0        
+  IL_25e5: ldc.i4.m1      
+  IL_25e6: stfld          <HoldAndReleaseCoRoutine>d__76::<>1__state
+  IL_25eb: ldarg.0        
+  IL_25ec: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_25f1: stloc.s        local(0x0006)
+  IL_25f3: ldarg.0        
+  IL_25f4: ldloc.s        local(0x0006)
+  IL_25f6: ldc.i4.1       
+  IL_25f7: add            
+  IL_25f8: stfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_25fd: ldarg.0        
+  IL_25fe: ldfld          <HoldAndReleaseCoRoutine>d__76::<i>5__4
+  IL_2603: ldc.i4.5       
+  IL_2604: blt.s          9683
+  IL_2606: ldloc.1        
+  IL_2607: ldfld          FishingMod::RodCasted
+  IL_260c: brfalse.s      9756
+  IL_260e: ldloc.1        
+  IL_260f: ldloc.1        
+  IL_2610: ldfld          FishingMod::fishingRodTexture
+  IL_2615: stfld          FishingMod::currentRodTexture
+  IL_261a: br.s           9768
+  IL_261c: ldloc.1        
+  IL_261d: ldloc.1        
+  IL_261e: ldfld          FishingMod::hookRodTexture
+  IL_2623: stfld          FishingMod::currentRodTexture
+  IL_2628: ldc.i4.0       
+  IL_2629: ret            
+
+---- <HoldAndReleaseCoRoutine>d__76::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=442a
+  maxstack=8 locals_sig=None size=7
+  IL_262b: ldarg.0        
+  IL_262c: ldfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2631: ret            
+
+---- <HoldAndReleaseCoRoutine>d__76::System.Collections.IEnumerator.Reset rva=4432
+  maxstack=8 locals_sig=None size=6
+  IL_2633: newobj         System.NotSupportedException::.ctor
+  IL_2638: throw          
+
+---- <HoldAndReleaseCoRoutine>d__76::System.Collections.IEnumerator.get_Current rva=442a
+  maxstack=8 locals_sig=None size=7
+  IL_262b: ldarg.0        
+  IL_262c: ldfld          <HoldAndReleaseCoRoutine>d__76::<>2__current
+  IL_2631: ret            
+==== TYPE .<LureMotor>d__79 (fields: ['<>1__state', '<>2__current', '<>4__this', '<terrainsToCheck>5__2', '<strength>5__3', '<motorSpeed>5__4', '<dashDirection>5__5', '<dashCooldown>5__6', '<dashStart>5__7', '<dashEnd>5__8', '<dashProgress>5__9', '<fishDashing>5__10', '<dashTimer>5__11', '<dashDistance>5__12', '<dashInterval>5__13', '<dashChance>5__14', '<dashCooldownDuration>5__15', '<closeEnough>5__16', '<timer>5__17', '<rand>5__18', '<nibbleTimer>5__19', '<snapTimer>5__20'])
+
+---- <LureMotor>d__79::.ctor rva=4439
+  maxstack=8 locals_sig=None size=14
+  IL_263a: ldarg.0        
+  IL_263b: call           System.Object::.ctor
+  IL_2640: ldarg.0        
+  IL_2641: ldarg.1        
+  IL_2642: stfld          <LureMotor>d__79::<>1__state
+  IL_2647: ret            
+
+---- <LureMotor>d__79::System.IDisposable.Dispose rva=2072
+  maxstack=8 locals_sig=None size=1
+  IL_0273: ret            
+
+---- <LureMotor>d__79::MoveNext rva=4448
+  maxstack=5 locals_sig=token(0x11000010) size=3804
+  IL_2654: ldarg.0        
+  IL_2655: ldfld          <LureMotor>d__79::<>1__state
+  IL_265a: stloc.0        
+  IL_265b: ldarg.0        
+  IL_265c: ldfld          <LureMotor>d__79::<>4__this
+  IL_2661: stloc.1        
+  IL_2662: ldloc.0        
+  IL_2663: switch         [9858, 12569, 12639, 13052, 13122, 13590]
+  IL_2680: ldc.i4.0       
+  IL_2681: ret            
+  IL_2682: ldarg.0        
+  IL_2683: ldc.i4.m1      
+  IL_2684: stfld          <LureMotor>d__79::<>1__state
+  IL_2689: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_268e: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_2693: stloc.2        
+  IL_2694: ldarg.0        
+  IL_2695: newobj         ::.ctor
+  IL_269a: stfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_269f: ldloc.2        
+  IL_26a0: ldfld          DaggerfallWorkshop.StreamingWorld::MapPixelX
+  IL_26a5: stloc.3        
+  IL_26a6: ldloc.2        
+  IL_26a7: ldfld          DaggerfallWorkshop.StreamingWorld::MapPixelY
+  IL_26ac: stloc.s        local(0x0004)
+  IL_26ae: ldnull         
+  IL_26af: stloc.s        local(0x0005)
+  IL_26b1: ldloc.2        
+  IL_26b2: callvirt       DaggerfallWorkshop.StreamingWorld::get_PlayerTerrainTransform
+  IL_26b7: ldnull         
+  IL_26b8: call           UnityEngine.Object::op_Inequality
+  IL_26bd: brfalse.s      9932
+  IL_26bf: ldloc.2        
+  IL_26c0: callvirt       DaggerfallWorkshop.StreamingWorld::get_PlayerTerrainTransform
+  IL_26c5: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_26ca: stloc.s        local(0x0005)
+  IL_26cc: ldloc.s        local(0x0005)
+  IL_26ce: ldnull         
+  IL_26cf: call           UnityEngine.Object::op_Inequality
+  IL_26d4: brfalse.s      9955
+  IL_26d6: ldarg.0        
+  IL_26d7: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_26dc: ldloc.s        local(0x0005)
+  IL_26de: callvirt       ::Add
+  IL_26e3: ldc.i4.m1      
+  IL_26e4: stloc.s        local(0x0007)
+  IL_26e6: br.s           10064
+  IL_26e8: ldc.i4.m1      
+  IL_26e9: stloc.s        local(0x0008)
+  IL_26eb: br.s           10053
+  IL_26ed: ldloc.s        local(0x0008)
+  IL_26ef: brtrue.s       9973
+  IL_26f1: ldloc.s        local(0x0007)
+  IL_26f3: brfalse.s      10047
+  IL_26f5: ldloc.2        
+  IL_26f6: ldloc.3        
+  IL_26f7: ldloc.s        local(0x0008)
+  IL_26f9: add            
+  IL_26fa: ldloc.s        local(0x0004)
+  IL_26fc: ldloc.s        local(0x0007)
+  IL_26fe: add            
+  IL_26ff: callvirt       DaggerfallWorkshop.StreamingWorld::GetTerrainFromPixel
+  IL_2704: stloc.s        local(0x0009)
+  IL_2706: ldloc.s        local(0x0009)
+  IL_2708: ldnull         
+  IL_2709: call           UnityEngine.Object::op_Inequality
+  IL_270e: brfalse.s      10047
+  IL_2710: ldloc.s        local(0x0009)
+  IL_2712: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_2717: stloc.s        local(0x000A)
+  IL_2719: ldloc.s        local(0x000A)
+  IL_271b: ldnull         
+  IL_271c: call           UnityEngine.Object::op_Inequality
+  IL_2721: brfalse.s      10047
+  IL_2723: ldarg.0        
+  IL_2724: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_2729: ldloc.s        local(0x000A)
+  IL_272b: callvirt       ::Contains
+  IL_2730: brtrue.s       10047
+  IL_2732: ldarg.0        
+  IL_2733: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_2738: ldloc.s        local(0x000A)
+  IL_273a: callvirt       ::Add
+  IL_273f: ldloc.s        local(0x0008)
+  IL_2741: ldc.i4.1       
+  IL_2742: add            
+  IL_2743: stloc.s        local(0x0008)
+  IL_2745: ldloc.s        local(0x0008)
+  IL_2747: ldc.i4.1       
+  IL_2748: ble.s          9965
+  IL_274a: ldloc.s        local(0x0007)
+  IL_274c: ldc.i4.1       
+  IL_274d: add            
+  IL_274e: stloc.s        local(0x0007)
+  IL_2750: ldloc.s        local(0x0007)
+  IL_2752: ldc.i4.1       
+  IL_2753: ble.s          9960
+  IL_2755: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_275a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_275f: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_2764: stloc.s        local(0x0006)
+  IL_2766: ldloc.1        
+  IL_2767: ldfld          FishingMod::lureSpriteGO
+  IL_276c: ldnull         
+  IL_276d: call           UnityEngine.Object::op_Equality
+  IL_2772: brfalse.s      10102
+  IL_2774: ldc.i4.0       
+  IL_2775: ret            
+  IL_2776: ldloc.s        local(0x0006)
+  IL_2778: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD
+  IL_277d: brtrue.s       10113
+  IL_277f: ldc.i4.0       
+  IL_2780: ret            
+  IL_2781: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2786: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_278b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_2790: ldc.i4.s       9
+  IL_2792: ldc.i4         9421
+  IL_2797: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_279c: brfalse.s      10151
+  IL_279e: ldloc.1        
+  IL_279f: ldc.i4.1       
+  IL_27a0: stfld          FishingMod::usingPremium
+  IL_27a5: br.s           10158
+  IL_27a7: ldloc.1        
+  IL_27a8: ldc.i4.0       
+  IL_27a9: stfld          FishingMod::usingPremium
+  IL_27ae: ldarg.0        
+  IL_27af: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_27b4: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_27b9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_27be: ldc.i4.0       
+  IL_27bf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_27c4: stfld          <LureMotor>d__79::<strength>5__3
+  IL_27c9: ldarg.0        
+  IL_27ca: ldc.r4         3.0
+  IL_27cf: stfld          <LureMotor>d__79::<motorSpeed>5__4
+  IL_27d4: ldarg.0        
+  IL_27d5: call           UnityEngine.Vector3::get_zero
+  IL_27da: stfld          <LureMotor>d__79::<dashDirection>5__5
+  IL_27df: ldarg.0        
+  IL_27e0: ldc.r4         0.0
+  IL_27e5: stfld          <LureMotor>d__79::<dashCooldown>5__6
+  IL_27ea: ldarg.0        
+  IL_27eb: call           UnityEngine.Vector3::get_zero
+  IL_27f0: stfld          <LureMotor>d__79::<dashStart>5__7
+  IL_27f5: ldarg.0        
+  IL_27f6: call           UnityEngine.Vector3::get_zero
+  IL_27fb: stfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_2800: ldarg.0        
+  IL_2801: ldc.r4         0.0
+  IL_2806: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_280b: ldarg.0        
+  IL_280c: ldc.i4.0       
+  IL_280d: stfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_2812: ldarg.0        
+  IL_2813: ldc.r4         0.0
+  IL_2818: stfld          <LureMotor>d__79::<dashTimer>5__11
+  IL_281d: ldarg.0        
+  IL_281e: ldc.r4         10.0
+  IL_2823: stfld          <LureMotor>d__79::<dashDistance>5__12
+  IL_2828: ldarg.0        
+  IL_2829: ldc.r4         3.0
+  IL_282e: stfld          <LureMotor>d__79::<dashInterval>5__13
+  IL_2833: ldarg.0        
+  IL_2834: ldc.r4         0.5
+  IL_2839: stfld          <LureMotor>d__79::<dashChance>5__14
+  IL_283e: ldarg.0        
+  IL_283f: ldc.r4         5.0
+  IL_2844: stfld          <LureMotor>d__79::<dashCooldownDuration>5__15
+  IL_2849: ldarg.0        
+  IL_284a: ldc.r4         2.0
+  IL_284f: stfld          <LureMotor>d__79::<closeEnough>5__16
+  IL_2854: ldarg.0        
+  IL_2855: ldc.r4         0.0
+  IL_285a: stfld          <LureMotor>d__79::<timer>5__17
+  IL_285f: ldarg.0        
+  IL_2860: newobj         System.Random::.ctor
+  IL_2865: stfld          <LureMotor>d__79::<rand>5__18
+  IL_286a: ldarg.0        
+  IL_286b: ldc.r4         0.0
+  IL_2870: stfld          <LureMotor>d__79::<nibbleTimer>5__19
+  IL_2875: ldarg.0        
+  IL_2876: ldc.r4         0.0
+  IL_287b: stfld          <LureMotor>d__79::<snapTimer>5__20
+  IL_2880: br             13597
+  IL_2885: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_288a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_288f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2894: ldc.i4.7       
+  IL_2895: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_289a: stloc.s        local(0x000B)
+  IL_289c: ldloc.s        local(0x000B)
+  IL_289e: conv.r4        
+  IL_289f: ldc.r4         2.5
+  IL_28a4: div            
+  IL_28a5: conv.i4        
+  IL_28a6: stloc.s        local(0x000C)
+  IL_28a8: ldc.i4.1       
+  IL_28a9: call           UnityEngine.Input::GetMouseButton
+  IL_28ae: brtrue.s       10420
+  IL_28b0: ldc.i4.s       90
+  IL_28b2: br.s           10422
+  IL_28b4: ldc.i4.s       70
+  IL_28b6: stloc.s        local(0x000D)
+  IL_28b8: ldc.i4.1       
+  IL_28b9: ldloc.s        local(0x000D)
+  IL_28bb: ldloc.s        local(0x000C)
+  IL_28bd: sub            
+  IL_28be: call           UnityEngine.Mathf::Max
+  IL_28c3: stloc.s        local(0x000E)
+  IL_28c5: ldc.r4         25.0
+  IL_28ca: stloc.s        local(0x000F)
+  IL_28cc: ldc.r4         0.10000000149011612
+  IL_28d1: stloc.s        local(0x0010)
+  IL_28d3: ldc.r4         1.0
+  IL_28d8: stloc.s        local(0x0011)
+  IL_28da: ldloc.1        
+  IL_28db: ldfld          FishingMod::lureSpriteGO
+  IL_28e0: callvirt       UnityEngine.GameObject::get_transform
+  IL_28e5: callvirt       UnityEngine.Transform::get_position
+  IL_28ea: stloc.s        local(0x0012)
+  IL_28ec: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_28f1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_28f6: callvirt       UnityEngine.GameObject::get_transform
+  IL_28fb: callvirt       UnityEngine.Transform::get_position
+  IL_2900: stloc.s        local(0x0013)
+  IL_2902: ldloc.s        local(0x0012)
+  IL_2904: ldfld          UnityEngine.Vector3::x
+  IL_2909: ldloc.s        local(0x0013)
+  IL_290b: ldfld          UnityEngine.Vector3::x
+  IL_2910: sub            
+  IL_2911: ldloc.s        local(0x0012)
+  IL_2913: ldfld          UnityEngine.Vector3::z
+  IL_2918: ldloc.s        local(0x0013)
+  IL_291a: ldfld          UnityEngine.Vector3::z
+  IL_291f: sub            
+  IL_2920: newobj         UnityEngine.Vector2::.ctor
+  IL_2925: stloc.s        local(0x0017)
+  IL_2927: ldloca.s       local(0x0017)
+  IL_2929: call           UnityEngine.Vector2::get_magnitude
+  IL_292e: stloc.s        local(0x0014)
+  IL_2930: ldloc.s        local(0x0014)
+  IL_2932: ldloc.s        local(0x000F)
+  IL_2934: bgt.un.s       10568
+  IL_2936: ldloc.s        local(0x0010)
+  IL_2938: ldloc.s        local(0x0011)
+  IL_293a: ldloc.s        local(0x0014)
+  IL_293c: ldloc.s        local(0x000F)
+  IL_293e: div            
+  IL_293f: call           UnityEngine.Mathf::Lerp
+  IL_2944: stloc.s        local(0x0015)
+  IL_2946: br.s           10572
+  IL_2948: ldloc.s        local(0x0011)
+  IL_294a: stloc.s        local(0x0015)
+  IL_294c: ldc.r4         1.0
+  IL_2951: ldloc.s        local(0x000E)
+  IL_2953: conv.r4        
+  IL_2954: div            
+  IL_2955: stloc.s        local(0x0016)
+  IL_2957: ldloc.1        
+  IL_2958: ldfld          FishingMod::usingBait
+  IL_295d: brfalse.s      10606
+  IL_295f: ldloc.s        local(0x0016)
+  IL_2961: ldloc.s        local(0x0015)
+  IL_2963: mul            
+  IL_2964: ldc.r4         3.0
+  IL_2969: mul            
+  IL_296a: stloc.s        local(0x0016)
+  IL_296c: br.s           10613
+  IL_296e: ldloc.s        local(0x0016)
+  IL_2970: ldloc.s        local(0x0015)
+  IL_2972: mul            
+  IL_2973: stloc.s        local(0x0016)
+  IL_2975: ldc.i4.1       
+  IL_2976: call           UnityEngine.Input::GetMouseButton
+  IL_297b: pop            
+  IL_297c: ldarg.0        
+  IL_297d: ldarg.0        
+  IL_297e: ldfld          <LureMotor>d__79::<timer>5__17
+  IL_2983: call           UnityEngine.Time::get_deltaTime
+  IL_2988: add            
+  IL_2989: stfld          <LureMotor>d__79::<timer>5__17
+  IL_298e: ldarg.0        
+  IL_298f: ldfld          <LureMotor>d__79::<timer>5__17
+  IL_2994: ldc.r4         1.0
+  IL_2999: blt.un.s       10759
+  IL_299b: ldloc.1        
+  IL_299c: ldfld          FishingMod::hasNibble
+  IL_29a1: brtrue.s       10759
+  IL_29a3: ldloc.1        
+  IL_29a4: ldfld          FishingMod::fishHooked
+  IL_29a9: brtrue.s       10759
+  IL_29ab: ldarg.0        
+  IL_29ac: ldc.r4         0.0
+  IL_29b1: stfld          <LureMotor>d__79::<timer>5__17
+  IL_29b6: ldarg.0        
+  IL_29b7: ldfld          <LureMotor>d__79::<rand>5__18
+  IL_29bc: callvirt       System.Random::NextDouble
+  IL_29c1: conv.r4        
+  IL_29c2: ldloc.s        local(0x0016)
+  IL_29c4: bgt.un.s       10759
+  IL_29c6: ldloc.1        
+  IL_29c7: ldc.i4.1       
+  IL_29c8: stfld          FishingMod::hasNibble
+  IL_29cd: ldarg.0        
+  IL_29ce: ldc.r4         2.0
+  IL_29d3: stfld          <LureMotor>d__79::<nibbleTimer>5__19
+  IL_29d8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_29dd: ldloc.1        
+  IL_29de: ldfld          FishingMod::messageGotaBite
+  IL_29e3: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_29e8: call           FishingMod::get_UIAudioSource
+  IL_29ed: ldsfld         FishingMod::TugSound
+  IL_29f2: ldc.r4         0.699999988079071
+  IL_29f7: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_29fc: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_2a01: mul            
+  IL_2a02: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_2a07: ldloc.1        
+  IL_2a08: ldfld          FishingMod::hasNibble
+  IL_2a0d: brfalse.s      10805
+  IL_2a0f: ldarg.0        
+  IL_2a10: ldarg.0        
+  IL_2a11: ldfld          <LureMotor>d__79::<nibbleTimer>5__19
+  IL_2a16: call           UnityEngine.Time::get_deltaTime
+  IL_2a1b: sub            
+  IL_2a1c: stfld          <LureMotor>d__79::<nibbleTimer>5__19
+  IL_2a21: ldarg.0        
+  IL_2a22: ldfld          <LureMotor>d__79::<nibbleTimer>5__19
+  IL_2a27: ldc.r4         0.0
+  IL_2a2c: bgt.un.s       10805
+  IL_2a2e: ldloc.1        
+  IL_2a2f: ldc.i4.0       
+  IL_2a30: stfld          FishingMod::hasNibble
+  IL_2a35: ldc.i4.1       
+  IL_2a36: call           UnityEngine.Input::GetMouseButton
+  IL_2a3b: brfalse        11188
+  IL_2a40: ldloc.1        
+  IL_2a41: ldfld          FishingMod::fishHooked
+  IL_2a46: brtrue         11188
+  IL_2a4b: ldloca.s       local(0x0018)
+  IL_2a4d: ldloc.s        local(0x0013)
+  IL_2a4f: ldfld          UnityEngine.Vector3::x
+  IL_2a54: ldloc.s        local(0x0012)
+  IL_2a56: ldfld          UnityEngine.Vector3::y
+  IL_2a5b: ldloc.s        local(0x0013)
+  IL_2a5d: ldfld          UnityEngine.Vector3::z
+  IL_2a62: call           UnityEngine.Vector3::.ctor
+  IL_2a67: ldloc.1        
+  IL_2a68: ldfld          FishingMod::isReelingSoundPlaying
+  IL_2a6d: brtrue.s       10958
+  IL_2a6f: call           FishingMod::get_UIAudioSource
+  IL_2a74: ldnull         
+  IL_2a75: call           UnityEngine.Object::op_Inequality
+  IL_2a7a: brfalse.s      10958
+  IL_2a7c: ldsfld         FishingMod::ReelSound
+  IL_2a81: ldnull         
+  IL_2a82: call           UnityEngine.Object::op_Inequality
+  IL_2a87: brfalse.s      10958
+  IL_2a89: call           FishingMod::get_UIAudioSource
+  IL_2a8e: ldsfld         FishingMod::ReelSound
+  IL_2a93: callvirt       UnityEngine.AudioSource::set_clip
+  IL_2a98: call           FishingMod::get_UIAudioSource
+  IL_2a9d: ldc.i4.1       
+  IL_2a9e: callvirt       UnityEngine.AudioSource::set_loop
+  IL_2aa3: call           FishingMod::get_UIAudioSource
+  IL_2aa8: ldc.r4         0.30000001192092896
+  IL_2aad: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_2ab2: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_2ab7: mul            
+  IL_2ab8: callvirt       UnityEngine.AudioSource::set_volume
+  IL_2abd: call           FishingMod::get_UIAudioSource
+  IL_2ac2: callvirt       UnityEngine.AudioSource::Play
+  IL_2ac7: ldloc.1        
+  IL_2ac8: ldc.i4.1       
+  IL_2ac9: stfld          FishingMod::isReelingSoundPlaying
+  IL_2ace: ldloc.s        local(0x0012)
+  IL_2ad0: ldloc.s        local(0x0018)
+  IL_2ad2: ldarg.0        
+  IL_2ad3: ldfld          <LureMotor>d__79::<motorSpeed>5__4
+  IL_2ad8: call           UnityEngine.Time::get_deltaTime
+  IL_2add: mul            
+  IL_2ade: call           UnityEngine.Vector3::MoveTowards
+  IL_2ae3: stloc.s        local(0x0019)
+  IL_2ae5: ldloc.1        
+  IL_2ae6: ldloc.s        local(0x0019)
+  IL_2ae8: ldarg.0        
+  IL_2ae9: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_2aee: call           FishingMod::IsWaterTileAtPosition
+  IL_2af3: brfalse.s      11017
+  IL_2af5: ldloc.1        
+  IL_2af6: ldfld          FishingMod::lureSpriteGO
+  IL_2afb: callvirt       UnityEngine.GameObject::get_transform
+  IL_2b00: ldloc.s        local(0x0019)
+  IL_2b02: callvirt       UnityEngine.Transform::set_position
+  IL_2b07: br.s           11027
+  IL_2b09: ldstr          "PINGAS"
+  IL_2b0e: call           UnityEngine.Debug::Log
+  IL_2b13: ldloc.1        
+  IL_2b14: ldfld          FishingMod::lureSpriteGO
+  IL_2b19: callvirt       UnityEngine.GameObject::get_transform
+  IL_2b1e: callvirt       UnityEngine.Transform::get_position
+  IL_2b23: ldfld          UnityEngine.Vector3::x
+  IL_2b28: ldloc.s        local(0x0013)
+  IL_2b2a: ldfld          UnityEngine.Vector3::x
+  IL_2b2f: sub            
+  IL_2b30: call           UnityEngine.Mathf::Abs
+  IL_2b35: ldloc.1        
+  IL_2b36: ldfld          FishingMod::lureSpriteGO
+  IL_2b3b: callvirt       UnityEngine.GameObject::get_transform
+  IL_2b40: callvirt       UnityEngine.Transform::get_position
+  IL_2b45: ldfld          UnityEngine.Vector3::z
+  IL_2b4a: ldloc.s        local(0x0013)
+  IL_2b4c: ldfld          UnityEngine.Vector3::z
+  IL_2b51: sub            
+  IL_2b52: call           UnityEngine.Mathf::Abs
+  IL_2b57: stloc.s        local(0x001A)
+  IL_2b59: ldarg.0        
+  IL_2b5a: ldfld          <LureMotor>d__79::<closeEnough>5__16
+  IL_2b5f: bge.un         12298
+  IL_2b64: ldloc.s        local(0x001A)
+  IL_2b66: ldarg.0        
+  IL_2b67: ldfld          <LureMotor>d__79::<closeEnough>5__16
+  IL_2b6c: bge.un         12298
+  IL_2b71: ldloc.1        
+  IL_2b72: ldfld          FishingMod::lureSpriteGO
+  IL_2b77: call           UnityEngine.Object::Destroy
+  IL_2b7c: ldloc.1        
+  IL_2b7d: ldnull         
+  IL_2b7e: stfld          FishingMod::lureSpriteGO
+  IL_2b83: ldloc.1        
+  IL_2b84: ldc.i4.0       
+  IL_2b85: stfld          FishingMod::RodCasted
+  IL_2b8a: ldloc.1        
+  IL_2b8b: ldloc.1        
+  IL_2b8c: ldfld          FishingMod::hookRodTexture
+  IL_2b91: stfld          FishingMod::currentRodTexture
+  IL_2b96: ldloc.1        
+  IL_2b97: ldloc.1        
+  IL_2b98: ldfld          FishingMod::hookPremiumTexture
+  IL_2b9d: stfld          FishingMod::currentPremiumTexture
+  IL_2ba2: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2ba7: ldloc.1        
+  IL_2ba8: ldfld          FishingMod::messageFailtoCatch
+  IL_2bad: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_2bb2: ldc.i4.0       
+  IL_2bb3: ret            
+  IL_2bb4: ldc.i4.1       
+  IL_2bb5: call           UnityEngine.Input::GetMouseButton
+  IL_2bba: brfalse        12298
+  IL_2bbf: ldloc.1        
+  IL_2bc0: ldfld          FishingMod::fishHooked
+  IL_2bc5: brfalse        12298
+  IL_2bca: ldarg.0        
+  IL_2bcb: ldc.i4.1       
+  IL_2bcc: ldarg.0        
+  IL_2bcd: ldfld          <LureMotor>d__79::<strength>5__3
+  IL_2bd2: ldc.i4.s       50
+  IL_2bd4: div            
+  IL_2bd5: add            
+  IL_2bd6: conv.r4        
+  IL_2bd7: stfld          <LureMotor>d__79::<motorSpeed>5__4
+  IL_2bdc: ldloca.s       local(0x001B)
+  IL_2bde: ldloc.s        local(0x0013)
+  IL_2be0: ldfld          UnityEngine.Vector3::x
+  IL_2be5: ldloc.s        local(0x0012)
+  IL_2be7: ldfld          UnityEngine.Vector3::y
+  IL_2bec: ldloc.s        local(0x0013)
+  IL_2bee: ldfld          UnityEngine.Vector3::z
+  IL_2bf3: call           UnityEngine.Vector3::.ctor
+  IL_2bf8: ldloc.1        
+  IL_2bf9: ldfld          FishingMod::isReelingSoundPlaying
+  IL_2bfe: brtrue.s       11359
+  IL_2c00: call           FishingMod::get_UIAudioSource
+  IL_2c05: ldnull         
+  IL_2c06: call           UnityEngine.Object::op_Inequality
+  IL_2c0b: brfalse.s      11359
+  IL_2c0d: ldsfld         FishingMod::ReelSound
+  IL_2c12: ldnull         
+  IL_2c13: call           UnityEngine.Object::op_Inequality
+  IL_2c18: brfalse.s      11359
+  IL_2c1a: call           FishingMod::get_UIAudioSource
+  IL_2c1f: ldsfld         FishingMod::ReelSound
+  IL_2c24: callvirt       UnityEngine.AudioSource::set_clip
+  IL_2c29: call           FishingMod::get_UIAudioSource
+  IL_2c2e: ldc.i4.1       
+  IL_2c2f: callvirt       UnityEngine.AudioSource::set_loop
+  IL_2c34: call           FishingMod::get_UIAudioSource
+  IL_2c39: ldc.r4         0.30000001192092896
+  IL_2c3e: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_2c43: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_2c48: mul            
+  IL_2c49: callvirt       UnityEngine.AudioSource::set_volume
+  IL_2c4e: call           FishingMod::get_UIAudioSource
+  IL_2c53: callvirt       UnityEngine.AudioSource::Play
+  IL_2c58: ldloc.1        
+  IL_2c59: ldc.i4.1       
+  IL_2c5a: stfld          FishingMod::isReelingSoundPlaying
+  IL_2c5f: ldloc.s        local(0x0012)
+  IL_2c61: ldloc.s        local(0x001B)
+  IL_2c63: ldarg.0        
+  IL_2c64: ldfld          <LureMotor>d__79::<motorSpeed>5__4
+  IL_2c69: call           UnityEngine.Time::get_deltaTime
+  IL_2c6e: mul            
+  IL_2c6f: call           UnityEngine.Vector3::MoveTowards
+  IL_2c74: stloc.s        local(0x001C)
+  IL_2c76: ldloc.1        
+  IL_2c77: ldloc.s        local(0x001C)
+  IL_2c79: ldarg.0        
+  IL_2c7a: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_2c7f: call           FishingMod::IsWaterTileAtPosition
+  IL_2c84: brfalse.s      11418
+  IL_2c86: ldloc.1        
+  IL_2c87: ldfld          FishingMod::lureSpriteGO
+  IL_2c8c: callvirt       UnityEngine.GameObject::get_transform
+  IL_2c91: ldloc.s        local(0x001C)
+  IL_2c93: callvirt       UnityEngine.Transform::set_position
+  IL_2c98: br.s           11428
+  IL_2c9a: ldstr          "PINGAS"
+  IL_2c9f: call           UnityEngine.Debug::Log
+  IL_2ca4: ldloc.1        
+  IL_2ca5: ldfld          FishingMod::lureSpriteGO
+  IL_2caa: callvirt       UnityEngine.GameObject::get_transform
+  IL_2caf: callvirt       UnityEngine.Transform::get_position
+  IL_2cb4: ldfld          UnityEngine.Vector3::x
+  IL_2cb9: ldloc.s        local(0x0013)
+  IL_2cbb: ldfld          UnityEngine.Vector3::x
+  IL_2cc0: sub            
+  IL_2cc1: call           UnityEngine.Mathf::Abs
+  IL_2cc6: stloc.s        local(0x001D)
+  IL_2cc8: ldloc.1        
+  IL_2cc9: ldfld          FishingMod::lureSpriteGO
+  IL_2cce: callvirt       UnityEngine.GameObject::get_transform
+  IL_2cd3: callvirt       UnityEngine.Transform::get_position
+  IL_2cd8: ldfld          UnityEngine.Vector3::z
+  IL_2cdd: ldloc.s        local(0x0013)
+  IL_2cdf: ldfld          UnityEngine.Vector3::z
+  IL_2ce4: sub            
+  IL_2ce5: call           UnityEngine.Mathf::Abs
+  IL_2cea: stloc.s        local(0x001E)
+  IL_2cec: ldc.r4         1.0
+  IL_2cf1: ldc.r4         1.5
+  IL_2cf6: ldc.r4         0.5
+  IL_2cfb: ldarg.0        
+  IL_2cfc: ldfld          <LureMotor>d__79::<strength>5__3
+  IL_2d01: conv.r4        
+  IL_2d02: ldc.r4         100.0
+  IL_2d07: div            
+  IL_2d08: call           UnityEngine.Mathf::Clamp01
+  IL_2d0d: call           UnityEngine.Mathf::Lerp
+  IL_2d12: stloc.s        local(0x001F)
+  IL_2d14: ldloc.s        local(0x001F)
+  IL_2d16: mul            
+  IL_2d17: call           UnityEngine.Time::get_deltaTime
+  IL_2d1c: mul            
+  IL_2d1d: call           UnityEngine.Mathf::CeilToInt
+  IL_2d22: stloc.s        local(0x0020)
+  IL_2d24: ldloc.s        local(0x0020)
+  IL_2d26: ldc.i4.0       
+  IL_2d27: ble.s          11580
+  IL_2d29: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2d2e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2d33: ldloc.s        local(0x0020)
+  IL_2d35: ldc.i4.0       
+  IL_2d36: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::DecreaseFatigue
+  IL_2d3b: pop            
+  IL_2d3c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2d41: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2d46: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentFatigue
+  IL_2d4b: ldc.i4.1       
+  IL_2d4c: bgt.s          11723
+  IL_2d4e: ldloc.1        
+  IL_2d4f: ldfld          FishingMod::lureSpriteGO
+  IL_2d54: call           UnityEngine.Object::Destroy
+  IL_2d59: ldloc.1        
+  IL_2d5a: ldnull         
+  IL_2d5b: stfld          FishingMod::lureSpriteGO
+  IL_2d60: ldloc.1        
+  IL_2d61: ldc.i4.0       
+  IL_2d62: stfld          FishingMod::RodCasted
+  IL_2d67: ldloc.1        
+  IL_2d68: ldc.i4.0       
+  IL_2d69: stfld          FishingMod::hasNibble
+  IL_2d6e: ldloc.1        
+  IL_2d6f: ldc.i4.0       
+  IL_2d70: stfld          FishingMod::fishHooked
+  IL_2d75: ldloc.1        
+  IL_2d76: ldc.i4.0       
+  IL_2d77: stfld          FishingMod::usingBait
+  IL_2d7c: ldloc.1        
+  IL_2d7d: ldloc.1        
+  IL_2d7e: ldfld          FishingMod::hookRodTexture
+  IL_2d83: stfld          FishingMod::currentRodTexture
+  IL_2d88: ldloc.1        
+  IL_2d89: ldloc.1        
+  IL_2d8a: ldfld          FishingMod::hookPremiumTexture
+  IL_2d8f: stfld          FishingMod::currentPremiumTexture
+  IL_2d94: ldloc.1        
+  IL_2d95: call           FishingMod::RodDurabilityHandler
+  IL_2d9a: call           FishingMod::get_UIAudioSource
+  IL_2d9f: ldsfld         FishingMod::DashSound
+  IL_2da4: ldc.r4         1.0
+  IL_2da9: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_2dae: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_2db3: mul            
+  IL_2db4: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_2db9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2dbe: ldloc.1        
+  IL_2dbf: ldfld          FishingMod::messageTooTired
+  IL_2dc4: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_2dc9: ldc.i4.0       
+  IL_2dca: ret            
+  IL_2dcb: ldarg.0        
+  IL_2dcc: ldfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_2dd1: brfalse        12027
+  IL_2dd6: ldc.r4         2.0
+  IL_2ddb: ldarg.0        
+  IL_2ddc: ldfld          <LureMotor>d__79::<motorSpeed>5__4
+  IL_2de1: mul            
+  IL_2de2: call           UnityEngine.Time::get_deltaTime
+  IL_2de7: mul            
+  IL_2de8: stloc.s        local(0x0021)
+  IL_2dea: ldarg.0        
+  IL_2deb: ldfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_2df0: ldarg.0        
+  IL_2df1: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_2df6: call           UnityEngine.Vector3::op_Subtraction
+  IL_2dfb: stloc.s        local(0x0024)
+  IL_2dfd: ldloca.s       local(0x0024)
+  IL_2dff: call           UnityEngine.Vector3::get_magnitude
+  IL_2e04: stloc.s        local(0x0022)
+  IL_2e06: ldarg.0        
+  IL_2e07: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_2e0c: ldarg.0        
+  IL_2e0d: ldfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_2e12: ldarg.0        
+  IL_2e13: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_2e18: ldloc.s        local(0x0021)
+  IL_2e1a: ldloc.s        local(0x0022)
+  IL_2e1c: div            
+  IL_2e1d: add            
+  IL_2e1e: call           UnityEngine.Vector3::Lerp
+  IL_2e23: stloc.s        local(0x0023)
+  IL_2e25: ldloc.1        
+  IL_2e26: ldloc.s        local(0x0023)
+  IL_2e28: ldarg.0        
+  IL_2e29: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_2e2e: call           FishingMod::IsWaterTileAtPosition
+  IL_2e33: brfalse.s      11872
+  IL_2e35: ldloc.1        
+  IL_2e36: ldfld          FishingMod::lureSpriteGO
+  IL_2e3b: callvirt       UnityEngine.GameObject::get_transform
+  IL_2e40: ldloc.s        local(0x0023)
+  IL_2e42: callvirt       UnityEngine.Transform::set_position
+  IL_2e47: ldarg.0        
+  IL_2e48: ldarg.0        
+  IL_2e49: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_2e4e: ldloc.s        local(0x0021)
+  IL_2e50: ldloc.s        local(0x0022)
+  IL_2e52: div            
+  IL_2e53: add            
+  IL_2e54: call           UnityEngine.Mathf::Clamp01
+  IL_2e59: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_2e5e: br.s           11879
+  IL_2e60: ldarg.0        
+  IL_2e61: ldc.i4.0       
+  IL_2e62: stfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_2e67: ldarg.0        
+  IL_2e68: ldarg.0        
+  IL_2e69: ldfld          <LureMotor>d__79::<snapTimer>5__20
+  IL_2e6e: call           UnityEngine.Time::get_deltaTime
+  IL_2e73: add            
+  IL_2e74: stfld          <LureMotor>d__79::<snapTimer>5__20
+  IL_2e79: ldarg.0        
+  IL_2e7a: ldfld          <LureMotor>d__79::<snapTimer>5__20
+  IL_2e7f: ldc.r4         0.10000000149011612
+  IL_2e84: blt.un.s       12027
+  IL_2e86: ldarg.0        
+  IL_2e87: ldc.r4         0.0
+  IL_2e8c: stfld          <LureMotor>d__79::<snapTimer>5__20
+  IL_2e91: call           UnityEngine.Random::get_value
+  IL_2e96: ldc.r4         0.20000000298023224
+  IL_2e9b: bge.un.s       12027
+  IL_2e9d: ldloc.1        
+  IL_2e9e: ldfld          FishingMod::lureSpriteGO
+  IL_2ea3: call           UnityEngine.Object::Destroy
+  IL_2ea8: ldloc.1        
+  IL_2ea9: ldnull         
+  IL_2eaa: stfld          FishingMod::lureSpriteGO
+  IL_2eaf: ldloc.1        
+  IL_2eb0: ldc.i4.0       
+  IL_2eb1: stfld          FishingMod::RodCasted
+  IL_2eb6: ldloc.1        
+  IL_2eb7: ldc.i4.0       
+  IL_2eb8: stfld          FishingMod::hasNibble
+  IL_2ebd: ldloc.1        
+  IL_2ebe: ldc.i4.0       
+  IL_2ebf: stfld          FishingMod::fishHooked
+  IL_2ec4: ldloc.1        
+  IL_2ec5: ldc.i4.0       
+  IL_2ec6: stfld          FishingMod::usingBait
+  IL_2ecb: ldloc.1        
+  IL_2ecc: call           FishingMod::RodDurabilityHandler
+  IL_2ed1: ldloc.1        
+  IL_2ed2: ldloc.1        
+  IL_2ed3: ldfld          FishingMod::hookRodTexture
+  IL_2ed8: stfld          FishingMod::currentRodTexture
+  IL_2edd: ldloc.1        
+  IL_2ede: ldloc.1        
+  IL_2edf: ldfld          FishingMod::hookPremiumTexture
+  IL_2ee4: stfld          FishingMod::currentPremiumTexture
+  IL_2ee9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2eee: ldloc.1        
+  IL_2eef: ldfld          FishingMod::messageFeeshgotAway
+  IL_2ef4: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_2ef9: ldc.i4.0       
+  IL_2efa: ret            
+  IL_2efb: ldloc.s        local(0x001D)
+  IL_2efd: ldarg.0        
+  IL_2efe: ldfld          <LureMotor>d__79::<closeEnough>5__16
+  IL_2f03: bge.un         12298
+  IL_2f08: ldloc.s        local(0x001E)
+  IL_2f0a: ldarg.0        
+  IL_2f0b: ldfld          <LureMotor>d__79::<closeEnough>5__16
+  IL_2f10: bge.un         12298
+  IL_2f15: ldloc.1        
+  IL_2f16: ldfld          FishingMod::lureSpriteGO
+  IL_2f1b: call           UnityEngine.Object::Destroy
+  IL_2f20: ldloc.1        
+  IL_2f21: ldnull         
+  IL_2f22: stfld          FishingMod::lureSpriteGO
+  IL_2f27: ldloc.1        
+  IL_2f28: ldc.i4.0       
+  IL_2f29: stfld          FishingMod::RodCasted
+  IL_2f2e: ldloc.1        
+  IL_2f2f: ldc.i4.0       
+  IL_2f30: stfld          FishingMod::hasNibble
+  IL_2f35: ldloc.1        
+  IL_2f36: ldc.i4.0       
+  IL_2f37: stfld          FishingMod::fishHooked
+  IL_2f3c: ldloc.1        
+  IL_2f3d: ldc.i4.0       
+  IL_2f3e: stfld          FishingMod::usingBait
+  IL_2f43: ldloc.1        
+  IL_2f44: ldloc.1        
+  IL_2f45: ldfld          FishingMod::hookRodTexture
+  IL_2f4a: stfld          FishingMod::currentRodTexture
+  IL_2f4f: ldloc.1        
+  IL_2f50: ldloc.1        
+  IL_2f51: ldfld          FishingMod::hookPremiumTexture
+  IL_2f56: stfld          FishingMod::currentPremiumTexture
+  IL_2f5b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2f60: ldloc.1        
+  IL_2f61: ldfld          FishingMod::messageCaughtaFeesh
+  IL_2f66: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_2f6b: ldc.i4.s       9
+  IL_2f6d: ldc.i4         535
+  IL_2f72: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2f77: stloc.s        local(0x0025)
+  IL_2f79: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2f7e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2f83: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_2f88: ldloc.s        local(0x0025)
+  IL_2f8a: ldc.i4.2       
+  IL_2f8b: ldc.i4.0       
+  IL_2f8c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2f91: ldc.i4.s       22
+  IL_2f93: ldc.i4.s       77
+  IL_2f95: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_2f9a: stloc.s        local(0x0026)
+  IL_2f9c: ldc.r4         25.0
+  IL_2fa1: ldc.r4         10.0
+  IL_2fa6: ldloc.s        local(0x000B)
+  IL_2fa8: conv.r4        
+  IL_2fa9: ldc.r4         1.0
+  IL_2fae: sub            
+  IL_2faf: ldc.r4         99.0
+  IL_2fb4: div            
+  IL_2fb5: call           UnityEngine.Mathf::Clamp01
+  IL_2fba: call           UnityEngine.Mathf::Lerp
+  IL_2fbf: stloc.s        local(0x0027)
+  IL_2fc1: ldc.r4         1.0
+  IL_2fc6: ldloc.s        local(0x0027)
+  IL_2fc8: div            
+  IL_2fc9: stloc.s        local(0x0028)
+  IL_2fcb: call           UnityEngine.Random::get_value
+  IL_2fd0: ldloc.s        local(0x0028)
+  IL_2fd2: bge.un.s       12286
+  IL_2fd4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2fd9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2fde: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_2fe3: ldloc.s        local(0x0026)
+  IL_2fe5: ldc.i4.2       
+  IL_2fe6: ldc.i4.0       
+  IL_2fe7: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_2fec: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2ff1: ldloc.1        
+  IL_2ff2: ldfld          FishingMod::messageCaughtaPearl
+  IL_2ff7: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_2ffc: br.s           12296
+  IL_2ffe: ldstr          "[Fishing] No pearl D:"
+  IL_3003: call           UnityEngine.Debug::Log
+  IL_3008: ldc.i4.0       
+  IL_3009: ret            
+  IL_300a: ldloc.1        
+  IL_300b: ldfld          FishingMod::hasNibble
+  IL_3010: brfalse        12714
+  IL_3015: ldc.i4.0       
+  IL_3016: call           UnityEngine.Input::GetMouseButtonDown
+  IL_301b: brfalse        12714
+  IL_3020: ldloc.1        
+  IL_3021: ldc.i4.1       
+  IL_3022: stfld          FishingMod::fishHooked
+  IL_3027: ldloc.1        
+  IL_3028: ldc.i4.0       
+  IL_3029: stfld          FishingMod::hasNibble
+  IL_302e: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_3033: ldloc.1        
+  IL_3034: ldfld          FishingMod::messageFishHooked
+  IL_3039: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_303e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_3043: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_3048: callvirt       UnityEngine.GameObject::get_transform
+  IL_304d: callvirt       UnityEngine.Transform::get_forward
+  IL_3052: stloc.s        local(0x0029)
+  IL_3054: ldc.r4         -90.0
+  IL_3059: ldc.r4         90.0
+  IL_305e: call           UnityEngine.Random::Range
+  IL_3063: call           UnityEngine.Vector3::get_up
+  IL_3068: call           UnityEngine.Quaternion::AngleAxis
+  IL_306d: ldloc.s        local(0x0029)
+  IL_306f: call           UnityEngine.Quaternion::op_Multiply
+  IL_3074: stloc.s        local(0x002A)
+  IL_3076: ldarg.0        
+  IL_3077: ldloca.s       local(0x002A)
+  IL_3079: call           UnityEngine.Vector3::get_normalized
+  IL_307e: stfld          <LureMotor>d__79::<dashDirection>5__5
+  IL_3083: ldarg.0        
+  IL_3084: ldloc.1        
+  IL_3085: ldfld          FishingMod::lureSpriteGO
+  IL_308a: callvirt       UnityEngine.GameObject::get_transform
+  IL_308f: callvirt       UnityEngine.Transform::get_position
+  IL_3094: stfld          <LureMotor>d__79::<dashStart>5__7
+  IL_3099: ldarg.0        
+  IL_309a: ldarg.0        
+  IL_309b: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_30a0: ldarg.0        
+  IL_30a1: ldfld          <LureMotor>d__79::<dashDirection>5__5
+  IL_30a6: ldarg.0        
+  IL_30a7: ldfld          <LureMotor>d__79::<dashDistance>5__12
+  IL_30ac: call           UnityEngine.Vector3::op_Multiply
+  IL_30b1: call           UnityEngine.Vector3::op_Addition
+  IL_30b6: stfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_30bb: ldarg.0        
+  IL_30bc: ldc.r4         0.0
+  IL_30c1: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_30c6: ldarg.0        
+  IL_30c7: ldc.r4         0.0
+  IL_30cc: stfld          <LureMotor>d__79::<dashTimer>5__11
+  IL_30d1: call           FishingMod::get_UIAudioSource
+  IL_30d6: ldnull         
+  IL_30d7: call           UnityEngine.Object::op_Inequality
+  IL_30dc: brfalse        12677
+  IL_30e1: call           FishingMod::get_UIAudioSource
+  IL_30e6: ldsfld         FishingMod::TugSound
+  IL_30eb: ldc.r4         1.5
+  IL_30f0: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_30f5: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_30fa: mul            
+  IL_30fb: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_3100: ldarg.0        
+  IL_3101: ldc.r4         0.20000000298023224
+  IL_3106: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_310b: stfld          <LureMotor>d__79::<>2__current
+  IL_3110: ldarg.0        
+  IL_3111: ldc.i4.1       
+  IL_3112: stfld          <LureMotor>d__79::<>1__state
+  IL_3117: ldc.i4.1       
+  IL_3118: ret            
+  IL_3119: ldarg.0        
+  IL_311a: ldc.i4.m1      
+  IL_311b: stfld          <LureMotor>d__79::<>1__state
+  IL_3120: call           FishingMod::get_UIAudioSource
+  IL_3125: ldsfld         FishingMod::DashSound
+  IL_312a: ldc.r4         1.0
+  IL_312f: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_3134: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_3139: mul            
+  IL_313a: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_313f: ldarg.0        
+  IL_3140: ldc.i4.1       
+  IL_3141: stfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_3146: ldarg.0        
+  IL_3147: ldc.r4         0.5
+  IL_314c: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_3151: stfld          <LureMotor>d__79::<>2__current
+  IL_3156: ldarg.0        
+  IL_3157: ldc.i4.2       
+  IL_3158: stfld          <LureMotor>d__79::<>1__state
+  IL_315d: ldc.i4.1       
+  IL_315e: ret            
+  IL_315f: ldarg.0        
+  IL_3160: ldc.i4.m1      
+  IL_3161: stfld          <LureMotor>d__79::<>1__state
+  IL_3166: call           FishingMod::get_UIAudioSource
+  IL_316b: ldsfld         FishingMod::DashSound
+  IL_3170: ldc.r4         1.0
+  IL_3175: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_317a: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_317f: mul            
+  IL_3180: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_3185: ldstr          "[Fishing] Fish dashes away by {0} units in direction {1}"
+  IL_318a: ldarg.0        
+  IL_318b: ldfld          <LureMotor>d__79::<dashDistance>5__12
+  IL_3190: box            typeref:System.Single
+  IL_3195: ldarg.0        
+  IL_3196: ldfld          <LureMotor>d__79::<dashDirection>5__5
+  IL_319b: box            typeref:UnityEngine.Vector3
+  IL_31a0: call           System.String::Format
+  IL_31a5: call           UnityEngine.Debug::Log
+  IL_31aa: ldloc.1        
+  IL_31ab: ldfld          FishingMod::fishHooked
+  IL_31b0: brfalse        13160
+  IL_31b5: ldarg.0        
+  IL_31b6: ldfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_31bb: brtrue         13160
+  IL_31c0: ldarg.0        
+  IL_31c1: ldarg.0        
+  IL_31c2: ldfld          <LureMotor>d__79::<dashCooldown>5__6
+  IL_31c7: call           UnityEngine.Time::get_deltaTime
+  IL_31cc: add            
+  IL_31cd: stfld          <LureMotor>d__79::<dashCooldown>5__6
+  IL_31d2: ldarg.0        
+  IL_31d3: ldfld          <LureMotor>d__79::<dashCooldown>5__6
+  IL_31d8: ldarg.0        
+  IL_31d9: ldfld          <LureMotor>d__79::<dashCooldownDuration>5__15
+  IL_31de: blt.un         13160
+  IL_31e3: ldarg.0        
+  IL_31e4: ldarg.0        
+  IL_31e5: ldfld          <LureMotor>d__79::<dashTimer>5__11
+  IL_31ea: call           UnityEngine.Time::get_deltaTime
+  IL_31ef: add            
+  IL_31f0: stfld          <LureMotor>d__79::<dashTimer>5__11
+  IL_31f5: ldarg.0        
+  IL_31f6: ldfld          <LureMotor>d__79::<dashTimer>5__11
+  IL_31fb: ldarg.0        
+  IL_31fc: ldfld          <LureMotor>d__79::<dashInterval>5__13
+  IL_3201: blt.un         13160
+  IL_3206: ldarg.0        
+  IL_3207: ldc.r4         0.0
+  IL_320c: stfld          <LureMotor>d__79::<dashTimer>5__11
+  IL_3211: call           UnityEngine.Random::get_value
+  IL_3216: ldarg.0        
+  IL_3217: ldfld          <LureMotor>d__79::<dashChance>5__14
+  IL_321c: bge.un         13160
+  IL_3221: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_3226: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_322b: callvirt       UnityEngine.GameObject::get_transform
+  IL_3230: callvirt       UnityEngine.Transform::get_forward
+  IL_3235: stloc.s        local(0x002B)
+  IL_3237: ldc.r4         -90.0
+  IL_323c: ldc.r4         90.0
+  IL_3241: call           UnityEngine.Random::Range
+  IL_3246: call           UnityEngine.Vector3::get_up
+  IL_324b: call           UnityEngine.Quaternion::AngleAxis
+  IL_3250: ldloc.s        local(0x002B)
+  IL_3252: call           UnityEngine.Quaternion::op_Multiply
+  IL_3257: stloc.s        local(0x002C)
+  IL_3259: ldarg.0        
+  IL_325a: ldloca.s       local(0x002C)
+  IL_325c: call           UnityEngine.Vector3::get_normalized
+  IL_3261: stfld          <LureMotor>d__79::<dashDirection>5__5
+  IL_3266: ldarg.0        
+  IL_3267: ldloc.1        
+  IL_3268: ldfld          FishingMod::lureSpriteGO
+  IL_326d: callvirt       UnityEngine.GameObject::get_transform
+  IL_3272: callvirt       UnityEngine.Transform::get_position
+  IL_3277: stfld          <LureMotor>d__79::<dashStart>5__7
+  IL_327c: ldarg.0        
+  IL_327d: ldarg.0        
+  IL_327e: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_3283: ldarg.0        
+  IL_3284: ldfld          <LureMotor>d__79::<dashDirection>5__5
+  IL_3289: ldarg.0        
+  IL_328a: ldfld          <LureMotor>d__79::<dashDistance>5__12
+  IL_328f: call           UnityEngine.Vector3::op_Multiply
+  IL_3294: call           UnityEngine.Vector3::op_Addition
+  IL_3299: stfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_329e: ldarg.0        
+  IL_329f: ldc.r4         0.0
+  IL_32a4: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_32a9: ldarg.0        
+  IL_32aa: ldc.r4         0.0
+  IL_32af: stfld          <LureMotor>d__79::<dashCooldown>5__6
+  IL_32b4: call           FishingMod::get_UIAudioSource
+  IL_32b9: ldnull         
+  IL_32ba: call           UnityEngine.Object::op_Inequality
+  IL_32bf: brfalse        13160
+  IL_32c4: call           FishingMod::get_UIAudioSource
+  IL_32c9: ldsfld         FishingMod::TugSound
+  IL_32ce: ldc.r4         1.5
+  IL_32d3: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_32d8: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_32dd: mul            
+  IL_32de: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_32e3: ldarg.0        
+  IL_32e4: ldc.r4         0.20000000298023224
+  IL_32e9: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_32ee: stfld          <LureMotor>d__79::<>2__current
+  IL_32f3: ldarg.0        
+  IL_32f4: ldc.i4.3       
+  IL_32f5: stfld          <LureMotor>d__79::<>1__state
+  IL_32fa: ldc.i4.1       
+  IL_32fb: ret            
+  IL_32fc: ldarg.0        
+  IL_32fd: ldc.i4.m1      
+  IL_32fe: stfld          <LureMotor>d__79::<>1__state
+  IL_3303: call           FishingMod::get_UIAudioSource
+  IL_3308: ldsfld         FishingMod::DashSound
+  IL_330d: ldc.r4         1.0
+  IL_3312: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_3317: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_331c: mul            
+  IL_331d: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_3322: ldarg.0        
+  IL_3323: ldc.i4.1       
+  IL_3324: stfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_3329: ldarg.0        
+  IL_332a: ldc.r4         0.5
+  IL_332f: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_3334: stfld          <LureMotor>d__79::<>2__current
+  IL_3339: ldarg.0        
+  IL_333a: ldc.i4.4       
+  IL_333b: stfld          <LureMotor>d__79::<>1__state
+  IL_3340: ldc.i4.1       
+  IL_3341: ret            
+  IL_3342: ldarg.0        
+  IL_3343: ldc.i4.m1      
+  IL_3344: stfld          <LureMotor>d__79::<>1__state
+  IL_3349: call           FishingMod::get_UIAudioSource
+  IL_334e: ldsfld         FishingMod::DashSound
+  IL_3353: ldc.r4         1.0
+  IL_3358: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_335d: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_3362: mul            
+  IL_3363: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_3368: ldarg.0        
+  IL_3369: ldfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_336e: brfalse        13444
+  IL_3373: ldc.r4         2.0
+  IL_3378: ldarg.0        
+  IL_3379: ldfld          <LureMotor>d__79::<motorSpeed>5__4
+  IL_337e: mul            
+  IL_337f: call           UnityEngine.Time::get_deltaTime
+  IL_3384: mul            
+  IL_3385: stloc.s        local(0x002D)
+  IL_3387: ldarg.0        
+  IL_3388: ldfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_338d: ldarg.0        
+  IL_338e: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_3393: call           UnityEngine.Vector3::op_Subtraction
+  IL_3398: stloc.s        local(0x0024)
+  IL_339a: ldloca.s       local(0x0024)
+  IL_339c: call           UnityEngine.Vector3::get_magnitude
+  IL_33a1: stloc.s        local(0x002E)
+  IL_33a3: ldarg.0        
+  IL_33a4: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_33a9: stloc.s        local(0x002F)
+  IL_33ab: ldloc.s        local(0x002E)
+  IL_33ad: ldc.r4         0.0
+  IL_33b2: ble.un.s       13246
+  IL_33b4: ldloc.s        local(0x002F)
+  IL_33b6: ldloc.s        local(0x002D)
+  IL_33b8: ldloc.s        local(0x002E)
+  IL_33ba: div            
+  IL_33bb: add            
+  IL_33bc: stloc.s        local(0x002F)
+  IL_33be: ldloc.s        local(0x002F)
+  IL_33c0: call           UnityEngine.Mathf::Clamp01
+  IL_33c5: stloc.s        local(0x002F)
+  IL_33c7: ldarg.0        
+  IL_33c8: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_33cd: ldarg.0        
+  IL_33ce: ldfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_33d3: ldloc.s        local(0x002F)
+  IL_33d5: call           UnityEngine.Vector3::Lerp
+  IL_33da: stloc.s        local(0x0030)
+  IL_33dc: ldloc.1        
+  IL_33dd: ldloc.s        local(0x0030)
+  IL_33df: ldarg.0        
+  IL_33e0: ldfld          <LureMotor>d__79::<terrainsToCheck>5__2
+  IL_33e5: call           FishingMod::IsWaterTileAtPosition
+  IL_33ea: brfalse.s      13320
+  IL_33ec: ldloc.1        
+  IL_33ed: ldfld          FishingMod::lureSpriteGO
+  IL_33f2: callvirt       UnityEngine.GameObject::get_transform
+  IL_33f7: ldloc.s        local(0x0030)
+  IL_33f9: callvirt       UnityEngine.Transform::set_position
+  IL_33fe: ldarg.0        
+  IL_33ff: ldloc.s        local(0x002F)
+  IL_3401: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_3406: br.s           13327
+  IL_3408: ldarg.0        
+  IL_3409: ldc.i4.0       
+  IL_340a: stfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_340f: ldloc.1        
+  IL_3410: ldfld          FishingMod::lureSpriteGO
+  IL_3415: ldnull         
+  IL_3416: call           UnityEngine.Object::op_Inequality
+  IL_341b: brfalse.s      13444
+  IL_341d: ldloc.s        local(0x002E)
+  IL_341f: ldc.r4         0.0
+  IL_3424: ble.un.s       13368
+  IL_3426: ldarg.0        
+  IL_3427: ldarg.0        
+  IL_3428: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_342d: ldloc.s        local(0x002D)
+  IL_342f: ldloc.s        local(0x002E)
+  IL_3431: div            
+  IL_3432: add            
+  IL_3433: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_3438: ldarg.0        
+  IL_3439: ldarg.0        
+  IL_343a: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_343f: call           UnityEngine.Mathf::Clamp01
+  IL_3444: stfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_3449: ldloc.1        
+  IL_344a: ldfld          FishingMod::lureSpriteGO
+  IL_344f: callvirt       UnityEngine.GameObject::get_transform
+  IL_3454: ldarg.0        
+  IL_3455: ldfld          <LureMotor>d__79::<dashStart>5__7
+  IL_345a: ldarg.0        
+  IL_345b: ldfld          <LureMotor>d__79::<dashEnd>5__8
+  IL_3460: ldarg.0        
+  IL_3461: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_3466: call           UnityEngine.Vector3::Lerp
+  IL_346b: callvirt       UnityEngine.Transform::set_position
+  IL_3470: ldarg.0        
+  IL_3471: ldfld          <LureMotor>d__79::<dashProgress>5__9
+  IL_3476: ldc.r4         1.0
+  IL_347b: blt.un.s       13444
+  IL_347d: ldarg.0        
+  IL_347e: ldc.i4.0       
+  IL_347f: stfld          <LureMotor>d__79::<fishDashing>5__10
+  IL_3484: ldloc.1        
+  IL_3485: ldfld          FishingMod::fishHooked
+  IL_348a: brfalse.s      13477
+  IL_348c: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_3491: ldloc.1        
+  IL_3492: ldfld          FishingMod::ActivationKey
+  IL_3497: ldc.i4.1       
+  IL_3498: callvirt       DaggerfallWorkshop.Game.InputManager::GetKeyDown
+  IL_349d: brfalse.s      13477
+  IL_349f: ldloc.1        
+  IL_34a0: call           FishingMod::RodDurabilityHandler
+  IL_34a5: ldloc.1        
+  IL_34a6: ldfld          FishingMod::showFishingRod
+  IL_34ab: brtrue.s       13574
+  IL_34ad: ldloc.1        
+  IL_34ae: ldloc.1        
+  IL_34af: ldfld          FishingMod::hookRodTexture
+  IL_34b4: stfld          FishingMod::currentRodTexture
+  IL_34b9: ldloc.1        
+  IL_34ba: ldloc.1        
+  IL_34bb: ldfld          FishingMod::hookPremiumTexture
+  IL_34c0: stfld          FishingMod::currentPremiumTexture
+  IL_34c5: ldloc.1        
+  IL_34c6: ldfld          FishingMod::lureSpriteGO
+  IL_34cb: call           UnityEngine.Object::Destroy
+  IL_34d0: ldloc.1        
+  IL_34d1: ldnull         
+  IL_34d2: stfld          FishingMod::lureSpriteGO
+  IL_34d7: ldloc.1        
+  IL_34d8: ldc.i4.0       
+  IL_34d9: stfld          FishingMod::RodCasted
+  IL_34de: ldloc.1        
+  IL_34df: ldc.i4.0       
+  IL_34e0: stfld          FishingMod::hasNibble
+  IL_34e5: ldloc.1        
+  IL_34e6: ldfld          FishingMod::fishHooked
+  IL_34eb: brfalse.s      13572
+  IL_34ed: ldloc.1        
+  IL_34ee: ldc.i4.0       
+  IL_34ef: stfld          FishingMod::fishHooked
+  IL_34f4: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_34f9: ldloc.1        
+  IL_34fa: ldfld          FishingMod::messageFeeshgotAway
+  IL_34ff: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopupMessage
+  IL_3504: ldc.i4.0       
+  IL_3505: ret            
+  IL_3506: ldarg.0        
+  IL_3507: ldnull         
+  IL_3508: stfld          <LureMotor>d__79::<>2__current
+  IL_350d: ldarg.0        
+  IL_350e: ldc.i4.5       
+  IL_350f: stfld          <LureMotor>d__79::<>1__state
+  IL_3514: ldc.i4.1       
+  IL_3515: ret            
+  IL_3516: ldarg.0        
+  IL_3517: ldc.i4.m1      
+  IL_3518: stfld          <LureMotor>d__79::<>1__state
+  IL_351d: ldloc.1        
+  IL_351e: ldfld          FishingMod::lureSpriteGO
+  IL_3523: ldnull         
+  IL_3524: call           UnityEngine.Object::op_Inequality
+  IL_3529: brtrue         10373
+  IL_352e: ldc.i4.0       
+  IL_352f: ret            
+
+---- <LureMotor>d__79::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=5330
+  maxstack=8 locals_sig=None size=7
+  IL_3531: ldarg.0        
+  IL_3532: ldfld          <LureMotor>d__79::<>2__current
+  IL_3537: ret            
+
+---- <LureMotor>d__79::System.Collections.IEnumerator.Reset rva=4432
+  maxstack=8 locals_sig=None size=6
+  IL_2633: newobj         System.NotSupportedException::.ctor
+  IL_2638: throw          
+
+---- <LureMotor>d__79::System.Collections.IEnumerator.get_Current rva=5330
+  maxstack=8 locals_sig=None size=7
+  IL_3531: ldarg.0        
+  IL_3532: ldfld          <LureMotor>d__79::<>2__current
+  IL_3537: ret            
+==== TYPE .<>c__DisplayClass80_0 (fields: ['maxHP'])
+
+---- <>c__DisplayClass80_0::.ctor rva=5338
+  maxstack=8 locals_sig=None size=7
+  IL_3539: ldarg.0        
+  IL_353a: call           System.Object::.ctor
+  IL_353f: ret            
+
+---- <>c__DisplayClass80_0::<RodDurabilityHandler>b__2 rva=5340
+  maxstack=8 locals_sig=None size=15
+  IL_3541: ldarg.1        
+  IL_3542: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_3547: ldarg.0        
+  IL_3548: ldfld          <>c__DisplayClass80_0::maxHP
+  IL_354d: ceq            
+  IL_354f: ret            
+==== TYPE .<>c__DisplayClass80_1 (fields: ['maxHP'])
+
+---- <>c__DisplayClass80_1::.ctor rva=5338
+  maxstack=8 locals_sig=None size=7
+  IL_3539: ldarg.0        
+  IL_353a: call           System.Object::.ctor
+  IL_353f: ret            
+
+---- <>c__DisplayClass80_1::<RodDurabilityHandler>b__5 rva=5350
+  maxstack=8 locals_sig=None size=15
+  IL_3551: ldarg.1        
+  IL_3552: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_3557: ldarg.0        
+  IL_3558: ldfld          <>c__DisplayClass80_1::maxHP
+  IL_355d: ceq            
+  IL_355f: ret            
+==== TYPE .<>c (fields: ['<>9', '<>9__80_0', '<>9__80_1', '<>9__80_3', '<>9__80_4'])
+
+---- <>c::.cctor rva=5360
+  maxstack=8 locals_sig=None size=11
+  IL_3561: newobj         <>c::.ctor
+  IL_3566: stsfld         <>c::<>9
+  IL_356b: ret            
+
+---- <>c::.ctor rva=5338
+  maxstack=8 locals_sig=None size=7
+  IL_3539: ldarg.0        
+  IL_353a: call           System.Object::.ctor
+  IL_353f: ret            
+
+---- <>c::<RodDurabilityHandler>b__80_0 rva=536c
+  maxstack=8 locals_sig=None size=11
+  IL_356d: ldarg.1        
+  IL_356e: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_3573: ldc.i4.s       100
+  IL_3575: clt            
+  IL_3577: ret            
+
+---- <>c::<RodDurabilityHandler>b__80_1 rva=5378
+  maxstack=8 locals_sig=None size=7
+  IL_3579: ldarg.1        
+  IL_357a: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_357f: ret            
+
+---- <>c::<RodDurabilityHandler>b__80_3 rva=5380
+  maxstack=8 locals_sig=None size=11
+  IL_3581: ldarg.1        
+  IL_3582: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_3587: ldc.i4.s       50
+  IL_3589: clt            
+  IL_358b: ret            
+
+---- <>c::<RodDurabilityHandler>b__80_4 rva=5378
+  maxstack=8 locals_sig=None size=7
+  IL_3579: ldarg.1        
+  IL_357a: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_357f: ret            
+==== TYPE .__StaticArrayInitTypeSize=24 (fields: [])

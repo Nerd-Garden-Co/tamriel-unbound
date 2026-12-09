@@ -1,0 +1,234 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP008
+-- Written for Daggerfall Unity by Harbinger451
+Quest: TGPAP008
+DisplayName: Take Care of a Gang of Thugs
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a certain gang o' thugs that
+<ce> 'ave been beatin' up our prostitutes
+<ce> an' stealin' from 'em. 
+<ce> They seem to get a kick out o' it, the cowards.
+<ce> We need someone to teach 'em a lesson.
+<ce> Might that someone be you?
+
+RefuseQuest:  [1001]
+<ce> Your attitude disappoints me, %pcn.
+<ce> You do understand 'ow this guild operates, don't you.
+<ce> Oh, nevermind. I'll find someone else.
+
+AcceptQuest:  [1002]
+<ce> Go see _prostitute_ at _tavern_
+<ce> here in __tavern_ an' find out all ya
+<ce> can about the scum that beat an' robbed %g2.
+<ce> No one treats our prostitutes like that
+<ce> an' lives to brag about it. Find out who
+<ce> they are, %pcn an' give 'em a good kickin'
+<ce> for us all. I'll give ya =traveltime_ days t'
+<ce> get the job done an' come back 'ere with
+<ce> the news o' your vengefull exploits.
+
+QuestFail:  [1003]
+<ce> You have failed to get revenge for the
+<ce> prostitute beatings and report back to
+<ce> _qgiver_ in time.
+<ce> 
+<ce> You have gone down in the estimation of
+<ce> the Thieves Guild.
+
+QuestComplete:  [1004]
+<ce> Ya wrapped that up quite nicely, %pcf.
+<ce> It was the Wharf Rats, ya say? They really
+<ce> are becomin' a thorn in our side. Well, ya
+<ce> dealt with it.
+<ce> Perhaps now we can get back t' the business o'
+<ce> thieving, eh? Anyway, here's your reward,
+<ce> you deserve it.
+
+RumorsDuringQuest:  [1005]
+I hear some prostitutes got beaten up and robbed by a gang of thugs. Occupational hazard I would have thought.
+<--->
+There must be something in the air, the prostitutes are busier than ever.
+<--->
+The Wharf Rats are really starting to encroach on Thieves Guild territory... might get ugly.
+
+RumorsPostsuccess:  [1007]
+_prostitute_ finally got %g2 revenge on that gang of thugs that beat %g2 up. What scumbags they were!
+<--->
+I don't know what the Empire's been putting in the oats lately, but the prostitutes are doing a roaring trade.
+<--->
+The Wharf Rats took a knock back in their battle with the Thieves Guild... it's gonna get ugly.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. Ya did a good job dealing with that gang of thugs.
+
+QuestLogEntry:  [1010]
+%qdt
+The Thieves Guild of ___qgiver_
+asked me to find the gang of thugs that's been
+beating up and robbing prostitutes in town.
+I should talk to one of the victims, _prostitute_
+in _tavern_ of __tavern_.
+I have =traveltime_ days to teach this gang
+a lesson and get back to _qgiver_.
+
+Message:  1011
+<ce> You 'ere to find them thugs?
+<ce> I 'ope you make 'em suffer!
+<ce> Can't tell you much, except there were three
+<ce> of 'em! You need to talk to
+<ce> _prostitute2_ in _tavern2_,
+<ce> %g1 was the victim before me. Reckons %g1'd
+<ce> seen 'em before. Go talk to %g2.
+
+Message:  1012
+%qdt
+The Thieves Guild of ___qgiver_
+asked me find the gang of thugs that's been
+beating up and robbing prostitutes in town.
+I talked to _prostitute_ in _tavern_,
+one of the victims, and %g1 told me to talk to
+_prostitute2_ in _tavern2_,
+another victim, who might know where the thugs 
+are based. I have =traveltime_ days to teach this 
+gang a lesson and get back to _qgiver_.
+
+Message:  1013
+<ce> You tracking down them thugs? Good!
+<ce> Make 'em pay!
+<ce> Yeah, I seen 'em before!
+<ce> Seen 'em coming and going from a few places
+<ce> 'ere in town...
+<ce> _hideout1_, _hideout2_ and
+<ce> _hideout3_.
+<ce> I'll write 'em down for ya, they're all
+<ce> 'ouses not far from 'ere. 
+<ce> I ain't gonna forget those three
+<ce> ruffians after what they did t' me.
+<ce> Get at 'em, %pcf!
+
+Message:  1014
+%pcn --
+ 
+ _hideout1_
+ _hideout2_
+ _hideout3_
+ 
+<ce> Give them hell,
+<ce> 
+<ce> _prostitute2_
+
+Message:  1015
+<ce> So, you're from the Thieves Guild and you're
+<ce> gonna teach us a lesson, eh? Ha!
+<ce> We'll show ya not t' mess with the Wharf Rats!
+<ce> Come on lads, let's kill this %ra scum!
+
+Message:  1016
+<ce> You have killed all three of the thugs.
+<ce> You should report your success to 
+<ce> the Thieves Guild.
+
+Message:  1017
+%qdt
+I successfully dealt with a gang of
+Wharf Rat thugs that had been beating up
+prostitutes in __tavern_.
+I was rewarded _reward_ gold pieces by
+the Thieves Guild.
+
+
+QBN:
+
+Person _qgiver_ group Questor
+Person _prostitute_ faction The_Prostitutes
+Person _prostitute2_ faction The_Prostitutes
+
+Place _tavern_ local tavern
+Place _tavern2_ local tavern
+Place _hideout1_ local house
+Place _hideout2_ local house
+Place _hideout3_ local house
+
+Clock _traveltime_ 5.00:00
+
+Item _reward_ gold range 400 to 800
+Item _note_ letter used 1014
+
+Foe _thugs_ is 3 Rogue
+
+-- Quest start-up:
+	start timer _traveltime_
+	log 1010 step 0
+	place npc _prostitute_ at _tavern_
+    place npc _prostitute2_ at _tavern2_
+    pc at _hideout1_ set _inhideout1_
+    pc at _hideout2_ set _inhideout2_
+    pc at _hideout3_ set _inhideout3_
+
+variable _traveltime_ 
+variable _inhideout1_
+variable _inhideout2_
+variable _inhideout3_
+
+_prostituteclicked_ task:
+	clicked npc _prostitute_
+
+_clickprostitute_ task:
+	when _prostituteclicked_
+	say 1011
+    remove log step 0 
+    log 1012 step 1
+
+_prostitute2clicked_ task:
+	clicked npc _prostitute2_
+
+_clickprostitute2_ task:
+	when _prostitute2clicked_
+	say 1013
+    get item _note_
+    add dialog for location _hideout1_
+    add dialog for location _hideout2_
+    add dialog for location _hideout3_
+    pick one of _optionhideout1_ _optionhideout2_ _optionhideout3_
+
+variable _optionhideout1_
+variable _optionhideout2_
+variable _optionhideout3_
+
+_onceinhideout1_ task:
+    when _inhideout1_ and _optionhideout1_
+    create foe _thugs_ every 0 minutes 1 times with 100% success
+
+_onceinhideout2_ task:
+    when _inhideout2_ and _optionhideout2_
+    create foe _thugs_ every 0 minutes 1 times with 100% success
+
+_onceinhideout3_ task:
+    when _inhideout3_ and _optionhideout3_
+    create foe _thugs_ every 0 minutes 1 times with 100% success
+
+_woundedthugs_ task:
+    injured _thugs_ saying 1015
+
+_killedthugs_ task:
+    killed 3 _thugs_
+    say 1016
+
+_qgiverclicked_ task:
+    clicked npc _qgiver_
+
+_success_ task:
+    when _qgiverclicked_ and _killedthugs_
+    give pc _reward_
+    remove log step 1
+    log 1017 step 2
+    end quest
+
+_outoftime_ task:
+    when _traveltime_ and not _success_
+    say 1003
+	remove log step 0
+	remove log step 1
+	end quest

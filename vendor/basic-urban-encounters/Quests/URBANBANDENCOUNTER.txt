@@ -1,0 +1,394 @@
+Quest: URBANBANDENCOUNTER
+DisplayName: Basic Urban Encounters - Friendly Bandits
+
+QRC:
+
+Message:  1017
+<ce> A rough looking group of travelers are making
+<ce> the populace of %cn somewhat uneasy!
+<--->
+<ce> The law abiding citizens of %cn are unsettled
+<ce> by the presence of some very unsavoury characters!
+<--->
+<ce> A suspicious gang of desperate looking ruffians
+<ce> have turned up in %cn, putting the 
+<ce> peace loving citizens very much on edge!
+
+Message:  1019
+<ce> Well met, stranger! Say, don't I know ya from somewhere?
+<ce> %pcn? No, never 'eard o' ya!
+<ce> Oh well, won't cause ya any trouble %pcf.
+<ce> ---
+<ce> Say, we're expecting a trio o' rich merchants coming through
+<ce> 'ere shortly, gonna rob 'em. Perhaps ya'd like t' give us an
+<ce> 'and for a cut o' the take?
+<--->
+<ce> Wait, ya haven't seen a couple of rich types round 'ere
+<ce> 'ave ya? No? Good, we haven't missed 'em then.
+<ce> ---
+<ce> We're hoping t' bush-whack some wealthy merchants ya see.
+<ce> They're due by 'ere any moment. Fancy lending an 'and, we'll
+<ce> split the take, if you're interested?
+
+Message:  1020
+<ce> Killin' is easy for us, fool.
+<ce> Give us 200 gold an' ya get to live a while longer!
+<--->
+<ce> Are you some sort of lunatic, starting it with us?!
+<ce> Fork over 200 gold or ya get sliced an' diced!
+<--->
+<ce> It's dangerous game you're playing, %ra.
+<ce> Hand over 200 gold an' ya won't get cut up!
+<--->
+<ce> Only a fool or an 'ero would take us on alone.
+<ce> Which ever ya are, give us 200 gold an' you're free t' go!
+
+Message:  1021
+<ce> That's great, %pcf. They'll be 'ere any minute.
+<ce> Stay quiet. We'll jump 'em when they get 'ere.
+<--->
+<ce> Good for you, %pcf. They should pass 'ere any
+<ce> minute. Stay low an' we'll ambush 'em as soon
+<ce> as they appear.
+
+Message:  1022
+<ce> No worries. You better make yourself scarce then,
+<ce> But remember, you heard nothing, you saw nothing and
+<ce> you know nothing. Right?!
+<--->
+<ce> If you're not going to help, you're gonna be a
+<ce> hindrance, cause those merchants could be here any
+<ce> minute and I can't risk you ruining everything, so
+<ce> scarper!
+
+Message:  1023
+<ce> You're as stupid as you look, %ra!
+<ce> If ya won't 'and over the gold, I'll just take it
+<ce> from your cold dead corpse!
+
+Message:  1024
+<ce> Glad ya turned out to be someone who can be
+<ce> reasoned with, %pcf. It's good to know that there
+<ce> are still some civil people here in %reg.
+<ce> ---
+<ce> Now you've 'anded over the 200 gold we'll leave
+<ce> ya to continue your business. Happy dealings, friend.
+
+Message:  1025
+<ce> What! Ya don't even 'ave 200 gold!
+<ce> You've annoyed me now, so we'll just take
+<ce> everything ya own from your corpse!
+
+Message:  1026
+<ce> Well done, %pcf. We certainly showed 'em merchants!
+<ce> Unfortunately, we're taking these big bags o' gold!
+<ce> You can help yourself to their equipment, but if ya
+<ce> want more, well ya can whistle my friend.
+<ce> Unless ya fancy trying t' fight us for it.
+
+QBN:
+
+Foe _5barbarian_ is 5 Barbarian
+Foe _3barbarian_ is 3 Barbarian
+Foe _4barbarian_ is 4 Barbarian
+Foe _5rogue_ is 5 Rogue
+Foe _3rogue_ is 3 Rogue
+Foe _4rogue_ is 4 Rogue
+Foe _merchants_ is 4 Healer
+
+Item _gold_ gold range 1000 to 2000 
+
+Clock _waiting_ 00:03
+Clock _leave1_ 00:03
+Clock _timeout_ 03:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+	say 1017
+    restrain foe _5barbarian_
+    restrain foe _3barbarian_
+    restrain foe _4barbarian_
+    restrain foe _5rogue_
+    restrain foe _3rogue_
+    restrain foe _4rogue_
+    start timer _timeout_
+	pick one of _5barbarians_ _3barbarians_ _4barbarians_ _5rogues_ _3rogues_ _4rogues_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_5barbarians_ task:
+	create foe _5barbarian_ every 0 minutes 1 times with 100% success
+
+_3barbarians_ task:
+	create foe _3barbarian_ every 0 minutes 1 times with 100% success
+
+_4barbarians_ task:
+	create foe _4barbarian_ every 0 minutes 1 times with 100% success
+
+_5rogues_ task:
+	create foe _5rogue_ every 0 minutes 1 times with 100% success
+
+_3rogues_ task:
+	create foe _3rogue_ every 0 minutes 1 times with 100% success
+
+_4rogues_ task:
+	create foe _4rogue_ every 0 minutes 1 times with 100% success
+
+_click5barbarian_ task:
+    clicked foe _5barbarian_
+
+_click5rogue_ task:
+    clicked foe _5rogue_
+
+_click3barbarian_ task:
+    clicked foe _3barbarian_
+
+_click3rogue_ task:
+    clicked foe _3rogue_
+
+_click4barbarian_ task:
+    clicked foe _4barbarian_
+
+_click4rogue_ task:
+    clicked foe _4rogue_
+
+_talk5barbarian_ task:
+    when _click5barbarian_ and not _injure5barbarian_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk5rogue_ task:
+    when _click5rogue_ and not _injure5rogue_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3barbarian_ task:
+    when _click3barbarian_ and not _injure3barbarian_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3rogue_ task:
+    when _click3rogue_ and not _injure3rogue_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4barbarian_ task:
+    when _click4barbarian_ and not _injure4barbarian_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4rogue_ task:
+    when _click4rogue_ and not _injure4rogue_
+    prompt 1019 yes _help_ no _donthelp_
+
+_injure5barbarian_ task:
+    injured _5barbarian_
+
+_robbery5barbarian_ task:
+	when _injure5barbarian_ and not _click5barbarian_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure3barbarian_ task:
+    injured _3barbarian_
+
+_robbery3barbarian_ task:
+	when _injure3barbarian_ and not _click3barbarian_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure4barbarian_ task:
+    injured _4barbarian_
+
+_robbery4barbarian_ task:
+	when _injure4barbarian_ and not _click4barbarian_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure5rogue_ task:
+    injured _5rogue_
+
+_robbery5rogue_ task:
+	when _injure5rogue_ and not _click5rogue_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure3rogue_ task:
+    injured _3rogue_
+
+_robbery3rogue_ task:
+	when _injure3rogue_ and not _click3rogue_
+    prompt 1020 yes _rob_ no _attack_
+
+_injure4rogue_ task:
+    injured _4rogue_
+
+_robbery4rogue_ task:
+	when _injure4rogue_ and not _click4rogue_
+    prompt 1020 yes _rob_ no _attack_
+
+_help_ task:
+    say 1021
+	start timer _waiting_
+
+_donthelp_ task:
+	say 1022
+	start timer _waiting_
+
+_waiting_ task:
+	create foe _merchants_ every 0 minutes 1 times with 100% success
+
+_friendlymerchants_ task:
+	when _waiting_ and _donthelp_
+	change foe _merchants_ team 1
+	change foe _5barbarian_ team 0
+	change foe _3barbarian_ team 0
+	change foe _4barbarian_ team 0
+ 	change foe _5rogue_ team 0
+ 	change foe _3rogue_ team 0
+ 	change foe _4rogue_ team 0
+
+_enemymerchants_ task:
+	when _waiting_ and _help_
+	change foe _merchants_ team 0
+
+_rob_ task:
+	pay 200 money do _leave_ otherwise do _pcpoor_
+
+_attack_ task:
+	say 1023
+
+_leave_ task:
+    say 1024
+	remove foe _5barbarian_
+	remove foe _5rogue_
+	remove foe _3barbarian_
+	remove foe _4barbarian_
+	remove foe _3rogue_
+	remove foe _4rogue_
+    end quest
+
+_leave1_ task:
+	remove foe _5barbarian_
+	remove foe _5rogue_
+	remove foe _3barbarian_
+	remove foe _4barbarian_
+	remove foe _3rogue_
+	remove foe _4rogue_
+    end quest
+
+_pcpoor_ task:
+	say 1025
+	change foe _5barbarian_ team 0
+	change foe _3barbarian_ team 0
+	change foe _4barbarian_ team 0
+ 	change foe _5rogue_ team 0
+ 	change foe _3rogue_ team 0
+ 	change foe _4rogue_ team 0
+
+_killmerchants_ task:
+	killed 4 _merchants_
+
+_kill5barbarians_ task:
+	killed 5 _5barbarian_
+
+_kill3barbarians_ task:
+	killed 3 _3barbarian_
+
+_kill4barbarians_ task:
+	killed 4 _4barbarian_
+
+_kill5rogues_ task:
+	killed 5 _5rogue_
+
+_kill3rogues_ task:
+	killed 3 _3rogue_
+
+_kill4rogues_ task:
+	killed 4 _4rogue_
+
+_killbandits_ task:
+	when _kill5barbarians_ or _kill5rogues_ or _kill3barbarians_ or _kill3rogues_ or _kill4barbarians_ or _kill4rogues_
+
+_killedmerchants_ task:
+	when _killmerchants_ and not _killbandits_
+	say 1026
+	start timer _leave1_
+
+_gold5barbarians_ task:
+	when _killedmerchants_ and _5barbarians_
+	give item _gold_ to _5barbarian_
+
+_gold5rogues_ task:
+	when _killedmerchants_ and _5rogues_
+	give item _gold_ to _5rogue_
+
+_gold3barbarians_ task:
+	when _killedmerchants_ and _3barbarians_
+	give item _gold_ to _3barbarian_
+
+_gold3rogues_ task:
+	when _killedmerchants_ and _3rogues_
+	give item _gold_ to _3rogue_
+
+_gold4barbarians_ task:
+	when _killedmerchants_ and _4barbarians_
+	give item _gold_ to _4barbarian_
+
+_gold4rogues_ task:
+	when _killedmerchants_ and _4rogues_
+	give item _gold_ to _4rogue_
+
+_killedbandits_ task:
+	when _killbandits_ and not _killmerchants_
+	give item _gold_ to _merchants_
+
+_failsafe_ task:
+    when _timeout_
+    end quest

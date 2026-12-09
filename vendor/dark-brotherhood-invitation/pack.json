@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "dark-brotherhood-invitation",
+  "title": "Receive a Dark Brotherhood Invitation",
+  "version": "1.0",
+  "author": "Jehuty",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "Asks every new character whether they want a Dark Brotherhood invitation; a yes sends the classic letter soon after. Off, the Brotherhood finds you the classic way."
+  },
+  "online": "player",
+  "credits": {
+    "what": "1 quest and 1 quest list, verbatim out of `Mods/receive a dark brotherhood invitation.dfmod`",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Jehuty (Jay_H; Nexus Jayh2971)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/917"
+  },
+  "registry": {
+    "takes": "the 1 quest and 1 quest list, verbatim",
+    "upstream": "Jehuty (Jay_H)",
+    "readFrom": "shipped `Receive a Dark Brotherhood Invitation-917-1-0-1736755534.zip`, text assets out of `Mods/receive a dark brotherhood invitation.dfmod`",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-Q1",
+    "sourceRecord": "-"
+  }
+}

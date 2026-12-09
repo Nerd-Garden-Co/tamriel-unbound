@@ -1,0 +1,2079 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .UsableStartingEquipment (fields: ['mod', '<Instance>k__BackingField', 'gameStart', 'forbiddenIron', 'forbiddenSteel', 'forbiddenSilver', 'forbiddenElven', 'forbiddenDwarven', 'forbiddenMithril', 'forbiddenAdam', 'forbiddenEbony', 'forbiddenOrcish', 'forbiddenDaedric', 'forbiddenPlate', 'forbiddenChain', 'forbiddenLeather', 'time', 'playerEntity'])
+
+---- UsableStartingEquipment::get_Instance rva=2050
+  maxstack=8 locals_sig=None size=6
+  IL_0251: ldsfld         UsableStartingEquipment::<Instance>k__BackingField
+  IL_0256: ret            
+
+---- UsableStartingEquipment::set_Instance rva=2057
+  maxstack=8 locals_sig=None size=7
+  IL_0258: ldarg.0        
+  IL_0259: stsfld         UsableStartingEquipment::<Instance>k__BackingField
+  IL_025e: ret            
+
+---- UsableStartingEquipment::Init rva=2060
+  maxstack=3 locals_sig=None size=79
+  IL_026c: ldarg.0        
+  IL_026d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0272: stsfld         UsableStartingEquipment::mod
+  IL_0277: ldsfld         UsableStartingEquipment::mod
+  IL_027c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0281: newobj         UnityEngine.GameObject::.ctor
+  IL_0286: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_028b: call           UsableStartingEquipment::set_Instance
+  IL_0290: ldsfld         DaggerfallWorkshop.Game.Utility.StartGameBehaviour::OnStartGame
+  IL_0295: ldnull         
+  IL_0296: ldftn          UsableStartingEquipment::StartDetection_OnStartGame
+  IL_029c: newobj         System.EventHandler::.ctor
+  IL_02a1: call           System.Delegate::Combine
+  IL_02a6: castclass      typeref:System.EventHandler
+  IL_02ab: stsfld         DaggerfallWorkshop.Game.Utility.StartGameBehaviour::OnStartGame
+  IL_02b0: ldstr          "[Usable Starting Equipment] Mod Init"
+  IL_02b5: call           UnityEngine.Debug::Log
+  IL_02ba: ret            
+
+---- UsableStartingEquipment::Awake rva=20bb
+  maxstack=8 locals_sig=None size=22
+  IL_02bc: ldsfld         UsableStartingEquipment::mod
+  IL_02c1: ldc.i4.1       
+  IL_02c2: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02c7: ldstr          "[Usable Starting Equipment] Mod isReady"
+  IL_02cc: call           UnityEngine.Debug::Log
+  IL_02d1: ret            
+
+---- UsableStartingEquipment::Start rva=20d2
+  maxstack=8 locals_sig=None size=6
+  IL_02d3: call           UsableStartingEquipment::RegisterUSECommands
+  IL_02d8: ret            
+
+---- UsableStartingEquipment::Update rva=20dc
+  maxstack=3 locals_sig=None size=103
+  IL_02e8: ldsfld         UsableStartingEquipment::gameStart
+  IL_02ed: brfalse.s      846
+  IL_02ef: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_02f4: brtrue.s       790
+  IL_02f6: ldsfld         UsableStartingEquipment::time
+  IL_02fb: brtrue.s       790
+  IL_02fd: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0302: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0307: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_030c: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToSeconds
+  IL_0311: stsfld         UsableStartingEquipment::time
+  IL_0316: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_031b: brtrue.s       846
+  IL_031d: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0322: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0327: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_032c: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToSeconds
+  IL_0331: ldsfld         UsableStartingEquipment::time
+  IL_0336: ldc.i4.s       10
+  IL_0338: conv.i8        
+  IL_0339: add            
+  IL_033a: ble.un.s       846
+  IL_033c: ldc.i4.0       
+  IL_033d: conv.i8        
+  IL_033e: stsfld         UsableStartingEquipment::time
+  IL_0343: ldc.i4.0       
+  IL_0344: stsfld         UsableStartingEquipment::gameStart
+  IL_0349: call           UsableStartingEquipment::ConvertEquipment
+  IL_034e: ret            
+
+---- UsableStartingEquipment::StartDetection_OnStartGame rva=214f
+  maxstack=8 locals_sig=None size=7
+  IL_0350: ldc.i4.1       
+  IL_0351: stsfld         UsableStartingEquipment::gameStart
+  IL_0356: ret            
+
+---- UsableStartingEquipment::ConvertEquipment rva=2158
+  maxstack=3 locals_sig=token(0x11000001) size=260
+  IL_0364: ldstr          "[Usable Starting Equipment] convertEquipment()"
+  IL_0369: call           UnityEngine.Debug::Log
+  IL_036e: call           UsableStartingEquipment::SetBools
+  IL_0373: newobj         ::.ctor
+  IL_0378: stloc.0        
+  IL_0379: ldc.i4.0       
+  IL_037a: stloc.1        
+  IL_037b: br.s           952
+  IL_037d: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0382: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0387: ldloc.1        
+  IL_0388: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_038d: stloc.2        
+  IL_038e: ldloc.2        
+  IL_038f: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_0394: ldc.i4.2       
+  IL_0395: beq.s          941
+  IL_0397: ldloc.2        
+  IL_0398: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_039d: ldc.i4.3       
+  IL_039e: bne.un.s       948
+  IL_03a0: ldloc.2        
+  IL_03a1: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_03a6: ldc.i4         131
+  IL_03ab: beq.s          948
+  IL_03ad: ldloc.0        
+  IL_03ae: ldloc.2        
+  IL_03af: callvirt       ::Add
+  IL_03b4: ldloc.1        
+  IL_03b5: ldc.i4.1       
+  IL_03b6: add            
+  IL_03b7: stloc.1        
+  IL_03b8: ldloc.1        
+  IL_03b9: ldsfld         UsableStartingEquipment::playerEntity
+  IL_03be: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_03c3: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_03c8: blt.s          893
+  IL_03ca: ldloc.0        
+  IL_03cb: callvirt       ::GetEnumerator
+  IL_03d0: stloc.3        
+  IL_03d1: br.s           1099
+  IL_03d3: ldloca.s       local(0x0003)
+  IL_03d5: call           ::get_Current
+  IL_03da: stloc.s        local(0x0004)
+  IL_03dc: ldstr          "[Usable Starting Equipment] Trying "
+  IL_03e1: ldloc.s        local(0x0004)
+  IL_03e3: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_03e8: call           System.String::Concat
+  IL_03ed: call           UnityEngine.Debug::Log
+  IL_03f2: ldloc.s        local(0x0004)
+  IL_03f4: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEnchanted
+  IL_03f9: brfalse.s      1045
+  IL_03fb: ldloc.s        local(0x0004)
+  IL_03fd: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0402: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0407: ldloc.s        local(0x0004)
+  IL_0409: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::GetDyeColor
+  IL_040e: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_0413: br.s           1099
+  IL_0415: ldloc.s        local(0x0004)
+  IL_0417: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_041c: ldc.i4.2       
+  IL_041d: bne.un.s       1082
+  IL_041f: ldloc.s        local(0x0004)
+  IL_0421: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsShield
+  IL_0426: brfalse.s      1073
+  IL_0428: ldloc.s        local(0x0004)
+  IL_042a: call           UsableStartingEquipment::ConvertShield
+  IL_042f: br.s           1099
+  IL_0431: ldloc.s        local(0x0004)
+  IL_0433: call           UsableStartingEquipment::ConvertArmor
+  IL_0438: br.s           1099
+  IL_043a: ldloc.s        local(0x0004)
+  IL_043c: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_0441: ldc.i4.3       
+  IL_0442: bne.un.s       1099
+  IL_0444: ldloc.s        local(0x0004)
+  IL_0446: call           UsableStartingEquipment::ConvertWeapon
+  IL_044b: ldloca.s       local(0x0003)
+  IL_044d: call           ::MoveNext
+  IL_0452: brtrue         979
+  IL_0457: leave.s        1127
+  IL_0459: ldloca.s       local(0x0003)
+  IL_045b: constrained.   typespec:1b000002
+  IL_0461: callvirt       System.IDisposable::Dispose
+  IL_0466: endfinally     
+  IL_0467: ret            
+
+---- UsableStartingEquipment::SetBools rva=2278
+  maxstack=2 locals_sig=None size=289
+  IL_0484: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0489: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_048e: ldc.i4.1       
+  IL_048f: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_0494: stsfld         UsableStartingEquipment::forbiddenIron
+  IL_0499: ldsfld         UsableStartingEquipment::playerEntity
+  IL_049e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_04a3: ldc.i4.2       
+  IL_04a4: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_04a9: stsfld         UsableStartingEquipment::forbiddenSteel
+  IL_04ae: ldsfld         UsableStartingEquipment::playerEntity
+  IL_04b3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_04b8: ldc.i4.4       
+  IL_04b9: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_04be: stsfld         UsableStartingEquipment::forbiddenSilver
+  IL_04c3: ldsfld         UsableStartingEquipment::playerEntity
+  IL_04c8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_04cd: ldc.i4.8       
+  IL_04ce: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_04d3: stsfld         UsableStartingEquipment::forbiddenElven
+  IL_04d8: ldsfld         UsableStartingEquipment::playerEntity
+  IL_04dd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_04e2: ldc.i4.s       16
+  IL_04e4: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_04e9: stsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_04ee: ldsfld         UsableStartingEquipment::playerEntity
+  IL_04f3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_04f8: ldc.i4.s       32
+  IL_04fa: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_04ff: stsfld         UsableStartingEquipment::forbiddenMithril
+  IL_0504: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0509: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_050e: ldc.i4.s       64
+  IL_0510: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_0515: stsfld         UsableStartingEquipment::forbiddenAdam
+  IL_051a: ldsfld         UsableStartingEquipment::playerEntity
+  IL_051f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0524: ldc.i4         128
+  IL_0529: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_052e: stsfld         UsableStartingEquipment::forbiddenEbony
+  IL_0533: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0538: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_053d: ldc.i4         256
+  IL_0542: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_0547: stsfld         UsableStartingEquipment::forbiddenOrcish
+  IL_054c: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0551: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0556: ldc.i4         512
+  IL_055b: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_0560: stsfld         UsableStartingEquipment::forbiddenDaedric
+  IL_0565: ldsfld         UsableStartingEquipment::playerEntity
+  IL_056a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_056f: ldc.i4.4       
+  IL_0570: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0575: stsfld         UsableStartingEquipment::forbiddenPlate
+  IL_057a: ldsfld         UsableStartingEquipment::playerEntity
+  IL_057f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0584: ldc.i4.2       
+  IL_0585: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_058a: stsfld         UsableStartingEquipment::forbiddenChain
+  IL_058f: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0594: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0599: ldc.i4.1       
+  IL_059a: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_059f: stsfld         UsableStartingEquipment::forbiddenLeather
+  IL_05a4: ret            
+
+---- UsableStartingEquipment::ConvertArmor rva=23a8
+  maxstack=5 locals_sig=token(0x11000002) size=1811
+  IL_05b4: ldarg.0        
+  IL_05b5: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_05ba: stloc.0        
+  IL_05bb: ldsfld         UsableStartingEquipment::playerEntity
+  IL_05c0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_05c5: ldc.i4.2       
+  IL_05c6: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_05cb: brfalse.s      1498
+  IL_05cd: ldarg.0        
+  IL_05ce: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_05d3: ldc.i4         513
+  IL_05d8: beq.s          1534
+  IL_05da: ldsfld         UsableStartingEquipment::playerEntity
+  IL_05df: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_05e4: ldc.i4.1       
+  IL_05e5: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_05ea: brfalse.s      1531
+  IL_05ec: ldarg.0        
+  IL_05ed: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_05f2: ldc.i4         512
+  IL_05f7: ceq            
+  IL_05f9: br.s           1535
+  IL_05fb: ldc.i4.0       
+  IL_05fc: br.s           1535
+  IL_05fe: ldc.i4.1       
+  IL_05ff: pop            
+  IL_0600: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0605: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_060a: ldc.i4.4       
+  IL_060b: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0610: brfalse.s      1569
+  IL_0612: ldarg.0        
+  IL_0613: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_0618: ldc.i4         259
+  IL_061d: cgt            
+  IL_061f: br.s           1570
+  IL_0621: ldc.i4.0       
+  IL_0622: stloc.1        
+  IL_0623: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0628: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_062d: ldc.i4.2       
+  IL_062e: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0633: brfalse.s      1604
+  IL_0635: ldarg.0        
+  IL_0636: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_063b: ldc.i4.0       
+  IL_063c: ble.s          1604
+  IL_063e: ldloc.1        
+  IL_063f: ldc.i4.0       
+  IL_0640: ceq            
+  IL_0642: br.s           1605
+  IL_0644: ldc.i4.0       
+  IL_0645: stloc.2        
+  IL_0646: ldsfld         UsableStartingEquipment::playerEntity
+  IL_064b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0650: ldc.i4.1       
+  IL_0651: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0656: brfalse.s      1641
+  IL_0658: ldarg.0        
+  IL_0659: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_065e: brtrue.s       1641
+  IL_0660: ldloc.1        
+  IL_0661: brtrue.s       1641
+  IL_0663: ldloc.2        
+  IL_0664: ldc.i4.0       
+  IL_0665: ceq            
+  IL_0667: br.s           1642
+  IL_0669: ldc.i4.0       
+  IL_066a: stloc.3        
+  IL_066b: ldc.i4.1       
+  IL_066c: stloc.s        local(0x0004)
+  IL_066e: ldc.i4.1       
+  IL_066f: stloc.s        local(0x0005)
+  IL_0671: ldarg.0        
+  IL_0672: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_0677: stloc.s        local(0x0006)
+  IL_0679: ldloc.s        local(0x0006)
+  IL_067b: brfalse.s      1681
+  IL_067d: ldloc.s        local(0x0006)
+  IL_067f: ldc.i4         256
+  IL_0684: beq.s          1686
+  IL_0686: ldloc.s        local(0x0006)
+  IL_0688: ldc.i4         259
+  IL_068d: beq.s          1686
+  IL_068f: br.s           1691
+  IL_0691: ldc.i4.1       
+  IL_0692: stloc.s        local(0x0005)
+  IL_0694: br.s           1694
+  IL_0696: ldc.i4.2       
+  IL_0697: stloc.s        local(0x0005)
+  IL_0699: br.s           1694
+  IL_069b: ldc.i4.4       
+  IL_069c: stloc.s        local(0x0005)
+  IL_069e: ldloc.0        
+  IL_069f: ldc.i4         256
+  IL_06a4: bgt.s          1715
+  IL_06a6: ldloc.0        
+  IL_06a7: brfalse.s      1777
+  IL_06a9: ldloc.0        
+  IL_06aa: ldc.i4         256
+  IL_06af: beq.s          1777
+  IL_06b1: br.s           1840
+  IL_06b3: ldloc.0        
+  IL_06b4: ldc.i4         259
+  IL_06b9: beq.s          1777
+  IL_06bb: ldloc.0        
+  IL_06bc: ldc.i4         512
+  IL_06c1: sub            
+  IL_06c2: switch         [1777, 1782, 1787, 1792, 1797, 1803, 1809, 1815, 1824, 1833]
+  IL_06ef: br.s           1840
+  IL_06f1: ldc.i4.1       
+  IL_06f2: stloc.s        local(0x0004)
+  IL_06f4: br.s           1840
+  IL_06f6: ldc.i4.2       
+  IL_06f7: stloc.s        local(0x0004)
+  IL_06f9: br.s           1840
+  IL_06fb: ldc.i4.4       
+  IL_06fc: stloc.s        local(0x0004)
+  IL_06fe: br.s           1840
+  IL_0700: ldc.i4.8       
+  IL_0701: stloc.s        local(0x0004)
+  IL_0703: br.s           1840
+  IL_0705: ldc.i4.s       16
+  IL_0707: stloc.s        local(0x0004)
+  IL_0709: br.s           1840
+  IL_070b: ldc.i4.s       32
+  IL_070d: stloc.s        local(0x0004)
+  IL_070f: br.s           1840
+  IL_0711: ldc.i4.s       64
+  IL_0713: stloc.s        local(0x0004)
+  IL_0715: br.s           1840
+  IL_0717: ldc.i4         128
+  IL_071c: stloc.s        local(0x0004)
+  IL_071e: br.s           1840
+  IL_0720: ldc.i4         256
+  IL_0725: stloc.s        local(0x0004)
+  IL_0727: br.s           1840
+  IL_0729: ldc.i4         512
+  IL_072e: stloc.s        local(0x0004)
+  IL_0730: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0735: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_073a: ldloc.s        local(0x0005)
+  IL_073c: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0741: brfalse.s      1966
+  IL_0743: ldloc.s        local(0x0005)
+  IL_0745: ldc.i4.2       
+  IL_0746: beq.s          1935
+  IL_0748: ldloc.s        local(0x0005)
+  IL_074a: ldc.i4.4       
+  IL_074b: bne.un         3149
+  IL_0750: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0755: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_075a: ldc.i4.2       
+  IL_075b: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0760: brtrue.s       1904
+  IL_0762: ldc.i4         256
+  IL_0767: stloc.0        
+  IL_0768: ldc.i4.1       
+  IL_0769: stloc.s        local(0x0004)
+  IL_076b: br             3149
+  IL_0770: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0775: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_077a: ldc.i4.1       
+  IL_077b: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_0780: brtrue         3149
+  IL_0785: ldc.i4.0       
+  IL_0786: stloc.0        
+  IL_0787: ldc.i4.1       
+  IL_0788: stloc.s        local(0x0004)
+  IL_078a: br             3149
+  IL_078f: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0794: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0799: ldc.i4.1       
+  IL_079a: callvirt       DaggerfallConnect.DFCareer::IsArmorForbidden
+  IL_079f: brtrue         3149
+  IL_07a4: ldc.i4.0       
+  IL_07a5: stloc.0        
+  IL_07a6: ldc.i4.1       
+  IL_07a7: stloc.s        local(0x0004)
+  IL_07a9: br             3149
+  IL_07ae: ldsfld         UsableStartingEquipment::playerEntity
+  IL_07b3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_07b8: ldloc.s        local(0x0004)
+  IL_07ba: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_07bf: brfalse        3149
+  IL_07c4: ldloc.s        local(0x0004)
+  IL_07c6: ldc.i4.s       32
+  IL_07c8: bgt.s          2060
+  IL_07ca: ldloc.s        local(0x0004)
+  IL_07cc: ldc.i4.8       
+  IL_07cd: bgt.s          2037
+  IL_07cf: ldloc.s        local(0x0004)
+  IL_07d1: ldc.i4.1       
+  IL_07d2: sub            
+  IL_07d3: switch         [3133, 3100, 3149, 3052]
+  IL_07e8: ldloc.s        local(0x0004)
+  IL_07ea: ldc.i4.8       
+  IL_07eb: beq            2983
+  IL_07f0: br             3149
+  IL_07f5: ldloc.s        local(0x0004)
+  IL_07f7: ldc.i4.s       16
+  IL_07f9: beq            2884
+  IL_07fe: ldloc.s        local(0x0004)
+  IL_0800: ldc.i4.s       32
+  IL_0802: beq            2767
+  IL_0807: br             3149
+  IL_080c: ldloc.s        local(0x0004)
+  IL_080e: ldc.i4         128
+  IL_0813: bgt.s          2095
+  IL_0815: ldloc.s        local(0x0004)
+  IL_0817: ldc.i4.s       64
+  IL_0819: beq            2632
+  IL_081e: ldloc.s        local(0x0004)
+  IL_0820: ldc.i4         128
+  IL_0825: beq            2479
+  IL_082a: br             3149
+  IL_082f: ldloc.s        local(0x0004)
+  IL_0831: ldc.i4         256
+  IL_0836: beq            2308
+  IL_083b: ldloc.s        local(0x0004)
+  IL_083d: ldc.i4         512
+  IL_0842: bne.un         3149
+  IL_0847: ldsfld         UsableStartingEquipment::forbiddenOrcish
+  IL_084c: brtrue.s       2137
+  IL_084e: ldc.i4         520
+  IL_0853: stloc.0        
+  IL_0854: br             3149
+  IL_0859: ldsfld         UsableStartingEquipment::forbiddenEbony
+  IL_085e: brtrue.s       2155
+  IL_0860: ldc.i4         519
+  IL_0865: stloc.0        
+  IL_0866: br             3149
+  IL_086b: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_0870: brtrue.s       2173
+  IL_0872: ldc.i4         518
+  IL_0877: stloc.0        
+  IL_0878: br             3149
+  IL_087d: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_0882: brtrue.s       2191
+  IL_0884: ldc.i4         517
+  IL_0889: stloc.0        
+  IL_088a: br             3149
+  IL_088f: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_0894: brtrue.s       2209
+  IL_0896: ldc.i4         516
+  IL_089b: stloc.0        
+  IL_089c: br             3149
+  IL_08a1: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_08a6: brtrue.s       2227
+  IL_08a8: ldc.i4         515
+  IL_08ad: stloc.0        
+  IL_08ae: br             3149
+  IL_08b3: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_08b8: brtrue.s       2245
+  IL_08ba: ldc.i4         514
+  IL_08bf: stloc.0        
+  IL_08c0: br             3149
+  IL_08c5: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_08ca: brtrue.s       2263
+  IL_08cc: ldc.i4         513
+  IL_08d1: stloc.0        
+  IL_08d2: br             3149
+  IL_08d7: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_08dc: brtrue.s       2281
+  IL_08de: ldc.i4         512
+  IL_08e3: stloc.0        
+  IL_08e4: br             3149
+  IL_08e9: ldloc.2        
+  IL_08ea: brtrue.s       2295
+  IL_08ec: ldc.i4         256
+  IL_08f1: stloc.0        
+  IL_08f2: br             3149
+  IL_08f7: ldloc.3        
+  IL_08f8: brtrue         3149
+  IL_08fd: ldc.i4.0       
+  IL_08fe: stloc.0        
+  IL_08ff: br             3149
+  IL_0904: ldsfld         UsableStartingEquipment::forbiddenEbony
+  IL_0909: brtrue.s       2326
+  IL_090b: ldc.i4         519
+  IL_0910: stloc.0        
+  IL_0911: br             3149
+  IL_0916: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_091b: brtrue.s       2344
+  IL_091d: ldc.i4         518
+  IL_0922: stloc.0        
+  IL_0923: br             3149
+  IL_0928: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_092d: brtrue.s       2362
+  IL_092f: ldc.i4         517
+  IL_0934: stloc.0        
+  IL_0935: br             3149
+  IL_093a: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_093f: brtrue.s       2380
+  IL_0941: ldc.i4         516
+  IL_0946: stloc.0        
+  IL_0947: br             3149
+  IL_094c: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_0951: brtrue.s       2398
+  IL_0953: ldc.i4         515
+  IL_0958: stloc.0        
+  IL_0959: br             3149
+  IL_095e: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0963: brtrue.s       2416
+  IL_0965: ldc.i4         514
+  IL_096a: stloc.0        
+  IL_096b: br             3149
+  IL_0970: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0975: brtrue.s       2434
+  IL_0977: ldc.i4         513
+  IL_097c: stloc.0        
+  IL_097d: br             3149
+  IL_0982: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0987: brtrue.s       2452
+  IL_0989: ldc.i4         512
+  IL_098e: stloc.0        
+  IL_098f: br             3149
+  IL_0994: ldloc.2        
+  IL_0995: brtrue.s       2466
+  IL_0997: ldc.i4         256
+  IL_099c: stloc.0        
+  IL_099d: br             3149
+  IL_09a2: ldloc.3        
+  IL_09a3: brtrue         3149
+  IL_09a8: ldc.i4.0       
+  IL_09a9: stloc.0        
+  IL_09aa: br             3149
+  IL_09af: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_09b4: brtrue.s       2497
+  IL_09b6: ldc.i4         518
+  IL_09bb: stloc.0        
+  IL_09bc: br             3149
+  IL_09c1: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_09c6: brtrue.s       2515
+  IL_09c8: ldc.i4         517
+  IL_09cd: stloc.0        
+  IL_09ce: br             3149
+  IL_09d3: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_09d8: brtrue.s       2533
+  IL_09da: ldc.i4         516
+  IL_09df: stloc.0        
+  IL_09e0: br             3149
+  IL_09e5: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_09ea: brtrue.s       2551
+  IL_09ec: ldc.i4         515
+  IL_09f1: stloc.0        
+  IL_09f2: br             3149
+  IL_09f7: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_09fc: brtrue.s       2569
+  IL_09fe: ldc.i4         514
+  IL_0a03: stloc.0        
+  IL_0a04: br             3149
+  IL_0a09: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0a0e: brtrue.s       2587
+  IL_0a10: ldc.i4         513
+  IL_0a15: stloc.0        
+  IL_0a16: br             3149
+  IL_0a1b: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0a20: brtrue.s       2605
+  IL_0a22: ldc.i4         512
+  IL_0a27: stloc.0        
+  IL_0a28: br             3149
+  IL_0a2d: ldloc.2        
+  IL_0a2e: brtrue.s       2619
+  IL_0a30: ldc.i4         256
+  IL_0a35: stloc.0        
+  IL_0a36: br             3149
+  IL_0a3b: ldloc.3        
+  IL_0a3c: brtrue         3149
+  IL_0a41: ldc.i4.0       
+  IL_0a42: stloc.0        
+  IL_0a43: br             3149
+  IL_0a48: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_0a4d: brtrue.s       2650
+  IL_0a4f: ldc.i4         517
+  IL_0a54: stloc.0        
+  IL_0a55: br             3149
+  IL_0a5a: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_0a5f: brtrue.s       2668
+  IL_0a61: ldc.i4         516
+  IL_0a66: stloc.0        
+  IL_0a67: br             3149
+  IL_0a6c: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_0a71: brtrue.s       2686
+  IL_0a73: ldc.i4         515
+  IL_0a78: stloc.0        
+  IL_0a79: br             3149
+  IL_0a7e: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0a83: brtrue.s       2704
+  IL_0a85: ldc.i4         514
+  IL_0a8a: stloc.0        
+  IL_0a8b: br             3149
+  IL_0a90: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0a95: brtrue.s       2722
+  IL_0a97: ldc.i4         513
+  IL_0a9c: stloc.0        
+  IL_0a9d: br             3149
+  IL_0aa2: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0aa7: brtrue.s       2740
+  IL_0aa9: ldc.i4         512
+  IL_0aae: stloc.0        
+  IL_0aaf: br             3149
+  IL_0ab4: ldloc.2        
+  IL_0ab5: brtrue.s       2754
+  IL_0ab7: ldc.i4         256
+  IL_0abc: stloc.0        
+  IL_0abd: br             3149
+  IL_0ac2: ldloc.3        
+  IL_0ac3: brtrue         3149
+  IL_0ac8: ldc.i4.0       
+  IL_0ac9: stloc.0        
+  IL_0aca: br             3149
+  IL_0acf: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_0ad4: brtrue.s       2785
+  IL_0ad6: ldc.i4         516
+  IL_0adb: stloc.0        
+  IL_0adc: br             3149
+  IL_0ae1: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_0ae6: brtrue.s       2803
+  IL_0ae8: ldc.i4         515
+  IL_0aed: stloc.0        
+  IL_0aee: br             3149
+  IL_0af3: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0af8: brtrue.s       2821
+  IL_0afa: ldc.i4         514
+  IL_0aff: stloc.0        
+  IL_0b00: br             3149
+  IL_0b05: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0b0a: brtrue.s       2839
+  IL_0b0c: ldc.i4         513
+  IL_0b11: stloc.0        
+  IL_0b12: br             3149
+  IL_0b17: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0b1c: brtrue.s       2857
+  IL_0b1e: ldc.i4         512
+  IL_0b23: stloc.0        
+  IL_0b24: br             3149
+  IL_0b29: ldloc.2        
+  IL_0b2a: brtrue.s       2871
+  IL_0b2c: ldc.i4         256
+  IL_0b31: stloc.0        
+  IL_0b32: br             3149
+  IL_0b37: ldloc.3        
+  IL_0b38: brtrue         3149
+  IL_0b3d: ldc.i4.0       
+  IL_0b3e: stloc.0        
+  IL_0b3f: br             3149
+  IL_0b44: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_0b49: brtrue.s       2902
+  IL_0b4b: ldc.i4         515
+  IL_0b50: stloc.0        
+  IL_0b51: br             3149
+  IL_0b56: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0b5b: brtrue.s       2920
+  IL_0b5d: ldc.i4         514
+  IL_0b62: stloc.0        
+  IL_0b63: br             3149
+  IL_0b68: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0b6d: brtrue.s       2938
+  IL_0b6f: ldc.i4         513
+  IL_0b74: stloc.0        
+  IL_0b75: br             3149
+  IL_0b7a: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0b7f: brtrue.s       2956
+  IL_0b81: ldc.i4         512
+  IL_0b86: stloc.0        
+  IL_0b87: br             3149
+  IL_0b8c: ldloc.2        
+  IL_0b8d: brtrue.s       2970
+  IL_0b8f: ldc.i4         256
+  IL_0b94: stloc.0        
+  IL_0b95: br             3149
+  IL_0b9a: ldloc.3        
+  IL_0b9b: brtrue         3149
+  IL_0ba0: ldc.i4.0       
+  IL_0ba1: stloc.0        
+  IL_0ba2: br             3149
+  IL_0ba7: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0bac: brtrue.s       3001
+  IL_0bae: ldc.i4         514
+  IL_0bb3: stloc.0        
+  IL_0bb4: br             3149
+  IL_0bb9: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0bbe: brtrue.s       3019
+  IL_0bc0: ldc.i4         513
+  IL_0bc5: stloc.0        
+  IL_0bc6: br             3149
+  IL_0bcb: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0bd0: brtrue.s       3034
+  IL_0bd2: ldc.i4         512
+  IL_0bd7: stloc.0        
+  IL_0bd8: br.s           3149
+  IL_0bda: ldloc.2        
+  IL_0bdb: brtrue.s       3045
+  IL_0bdd: ldc.i4         256
+  IL_0be2: stloc.0        
+  IL_0be3: br.s           3149
+  IL_0be5: ldloc.3        
+  IL_0be6: brtrue.s       3149
+  IL_0be8: ldc.i4.0       
+  IL_0be9: stloc.0        
+  IL_0bea: br.s           3149
+  IL_0bec: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0bf1: brtrue.s       3067
+  IL_0bf3: ldc.i4         513
+  IL_0bf8: stloc.0        
+  IL_0bf9: br.s           3149
+  IL_0bfb: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0c00: brtrue.s       3082
+  IL_0c02: ldc.i4         512
+  IL_0c07: stloc.0        
+  IL_0c08: br.s           3149
+  IL_0c0a: ldloc.2        
+  IL_0c0b: brtrue.s       3093
+  IL_0c0d: ldc.i4         256
+  IL_0c12: stloc.0        
+  IL_0c13: br.s           3149
+  IL_0c15: ldloc.3        
+  IL_0c16: brtrue.s       3149
+  IL_0c18: ldc.i4.0       
+  IL_0c19: stloc.0        
+  IL_0c1a: br.s           3149
+  IL_0c1c: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0c21: brtrue.s       3115
+  IL_0c23: ldc.i4         512
+  IL_0c28: stloc.0        
+  IL_0c29: br.s           3149
+  IL_0c2b: ldloc.2        
+  IL_0c2c: brtrue.s       3126
+  IL_0c2e: ldc.i4         256
+  IL_0c33: stloc.0        
+  IL_0c34: br.s           3149
+  IL_0c36: ldloc.3        
+  IL_0c37: brtrue.s       3149
+  IL_0c39: ldc.i4.0       
+  IL_0c3a: stloc.0        
+  IL_0c3b: br.s           3149
+  IL_0c3d: ldloc.2        
+  IL_0c3e: brtrue.s       3144
+  IL_0c40: ldc.i4         256
+  IL_0c45: stloc.0        
+  IL_0c46: br.s           3149
+  IL_0c48: ldloc.3        
+  IL_0c49: brtrue.s       3149
+  IL_0c4b: ldc.i4.0       
+  IL_0c4c: stloc.0        
+  IL_0c4d: ldloc.2        
+  IL_0c4e: brfalse.s      3170
+  IL_0c50: ldloc.0        
+  IL_0c51: ldc.i4         256
+  IL_0c56: beq.s          3168
+  IL_0c58: ldloc.0        
+  IL_0c59: ldc.i4         259
+  IL_0c5e: bne.un.s       3170
+  IL_0c60: ldc.i4.0       
+  IL_0c61: stloc.0        
+  IL_0c62: ldloc.3        
+  IL_0c63: brfalse.s      3183
+  IL_0c65: ldloc.0        
+  IL_0c66: brtrue.s       3183
+  IL_0c68: ldarg.0        
+  IL_0c69: call           UsableStartingEquipment::ArmorNotPossible
+  IL_0c6e: ret            
+  IL_0c6f: ldloc.0        
+  IL_0c70: ldarg.0        
+  IL_0c71: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_0c76: beq.s          3270
+  IL_0c78: ldc.i4.2       
+  IL_0c79: ldarg.0        
+  IL_0c7a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0c7f: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0c84: stloc.s        local(0x0007)
+  IL_0c86: ldloc.s        local(0x0007)
+  IL_0c88: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0c8d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_0c92: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0c97: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_0c9c: ldloc.0        
+  IL_0c9d: ldc.i4.0       
+  IL_0c9e: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyArmorSettings
+  IL_0ca3: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0ca8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0cad: ldarg.0        
+  IL_0cae: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_0cb3: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0cb8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0cbd: ldloc.s        local(0x0007)
+  IL_0cbf: ldc.i4.2       
+  IL_0cc0: ldc.i4.0       
+  IL_0cc1: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0cc6: ret            
+
+---- UsableStartingEquipment::ConvertShield rva=2ac8
+  maxstack=5 locals_sig=token(0x11000003) size=1756
+  IL_0cd4: ldarg.0        
+  IL_0cd5: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_0cda: stloc.0        
+  IL_0cdb: ldarg.0        
+  IL_0cdc: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0ce1: stloc.1        
+  IL_0ce2: ldc.i4.8       
+  IL_0ce3: stloc.2        
+  IL_0ce4: ldc.i4.1       
+  IL_0ce5: stloc.3        
+  IL_0ce6: ldloc.1        
+  IL_0ce7: ldc.i4.s       109
+  IL_0ce9: sub            
+  IL_0cea: switch         [3325, 3329, 3333]
+  IL_0cfb: br.s           3335
+  IL_0cfd: ldc.i4.1       
+  IL_0cfe: stloc.2        
+  IL_0cff: br.s           3335
+  IL_0d01: ldc.i4.2       
+  IL_0d02: stloc.2        
+  IL_0d03: br.s           3335
+  IL_0d05: ldc.i4.4       
+  IL_0d06: stloc.2        
+  IL_0d07: ldloc.0        
+  IL_0d08: ldc.i4         256
+  IL_0d0d: bgt.s          3356
+  IL_0d0f: ldloc.0        
+  IL_0d10: brfalse.s      3418
+  IL_0d12: ldloc.0        
+  IL_0d13: ldc.i4         256
+  IL_0d18: beq.s          3418
+  IL_0d1a: br.s           3471
+  IL_0d1c: ldloc.0        
+  IL_0d1d: ldc.i4         259
+  IL_0d22: beq.s          3418
+  IL_0d24: ldloc.0        
+  IL_0d25: ldc.i4         512
+  IL_0d2a: sub            
+  IL_0d2b: switch         [3418, 3422, 3426, 3430, 3434, 3439, 3444, 3449, 3457, 3465]
+  IL_0d58: br.s           3471
+  IL_0d5a: ldc.i4.1       
+  IL_0d5b: stloc.3        
+  IL_0d5c: br.s           3471
+  IL_0d5e: ldc.i4.2       
+  IL_0d5f: stloc.3        
+  IL_0d60: br.s           3471
+  IL_0d62: ldc.i4.4       
+  IL_0d63: stloc.3        
+  IL_0d64: br.s           3471
+  IL_0d66: ldc.i4.8       
+  IL_0d67: stloc.3        
+  IL_0d68: br.s           3471
+  IL_0d6a: ldc.i4.s       16
+  IL_0d6c: stloc.3        
+  IL_0d6d: br.s           3471
+  IL_0d6f: ldc.i4.s       32
+  IL_0d71: stloc.3        
+  IL_0d72: br.s           3471
+  IL_0d74: ldc.i4.s       64
+  IL_0d76: stloc.3        
+  IL_0d77: br.s           3471
+  IL_0d79: ldc.i4         128
+  IL_0d7e: stloc.3        
+  IL_0d7f: br.s           3471
+  IL_0d81: ldc.i4         256
+  IL_0d86: stloc.3        
+  IL_0d87: br.s           3471
+  IL_0d89: ldc.i4         512
+  IL_0d8e: stloc.3        
+  IL_0d8f: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0d94: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0d99: ldloc.2        
+  IL_0d9a: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0d9f: brfalse        3643
+  IL_0da4: ldloc.2        
+  IL_0da5: ldc.i4.2       
+  IL_0da6: beq.s          3622
+  IL_0da8: ldloc.2        
+  IL_0da9: ldc.i4.4       
+  IL_0daa: beq.s          3576
+  IL_0dac: ldloc.2        
+  IL_0dad: ldc.i4.8       
+  IL_0dae: bne.un         3643
+  IL_0db3: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0db8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0dbd: ldc.i4.4       
+  IL_0dbe: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0dc3: brtrue.s       3530
+  IL_0dc5: ldc.i4.s       111
+  IL_0dc7: stloc.1        
+  IL_0dc8: br.s           3643
+  IL_0dca: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0dcf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0dd4: ldc.i4.2       
+  IL_0dd5: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0dda: brtrue.s       3553
+  IL_0ddc: ldc.i4.s       110
+  IL_0dde: stloc.1        
+  IL_0ddf: br.s           3643
+  IL_0de1: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0de6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0deb: ldc.i4.1       
+  IL_0dec: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0df1: brtrue.s       3643
+  IL_0df3: ldc.i4.s       109
+  IL_0df5: stloc.1        
+  IL_0df6: br.s           3643
+  IL_0df8: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0dfd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0e02: ldc.i4.2       
+  IL_0e03: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0e08: brtrue.s       3599
+  IL_0e0a: ldc.i4.s       110
+  IL_0e0c: stloc.1        
+  IL_0e0d: br.s           3643
+  IL_0e0f: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0e14: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0e19: ldc.i4.1       
+  IL_0e1a: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0e1f: brtrue.s       3643
+  IL_0e21: ldc.i4.s       109
+  IL_0e23: stloc.1        
+  IL_0e24: br.s           3643
+  IL_0e26: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0e2b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0e30: ldc.i4.1       
+  IL_0e31: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_0e36: brtrue.s       3643
+  IL_0e38: ldc.i4.s       109
+  IL_0e3a: stloc.1        
+  IL_0e3b: ldsfld         UsableStartingEquipment::playerEntity
+  IL_0e40: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_0e45: ldloc.3        
+  IL_0e46: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_0e4b: brfalse        4900
+  IL_0e50: ldloc.3        
+  IL_0e51: ldc.i4.s       32
+  IL_0e53: bgt.s          3730
+  IL_0e55: ldloc.3        
+  IL_0e56: ldc.i4.8       
+  IL_0e57: bgt.s          3709
+  IL_0e59: ldloc.3        
+  IL_0e5a: ldc.i4.1       
+  IL_0e5b: sub            
+  IL_0e5c: switch         [4876, 4835, 4900, 4779]
+  IL_0e71: ldloc.3        
+  IL_0e72: ldc.i4.8       
+  IL_0e73: beq            4696
+  IL_0e78: br             4900
+  IL_0e7d: ldloc.3        
+  IL_0e7e: ldc.i4.s       16
+  IL_0e80: beq            4589
+  IL_0e85: ldloc.3        
+  IL_0e86: ldc.i4.s       32
+  IL_0e88: beq            4464
+  IL_0e8d: br             4900
+  IL_0e92: ldloc.3        
+  IL_0e93: ldc.i4         128
+  IL_0e98: bgt.s          3762
+  IL_0e9a: ldloc.3        
+  IL_0e9b: ldc.i4.s       64
+  IL_0e9d: beq            4321
+  IL_0ea2: ldloc.3        
+  IL_0ea3: ldc.i4         128
+  IL_0ea8: beq            4160
+  IL_0ead: br             4900
+  IL_0eb2: ldloc.3        
+  IL_0eb3: ldc.i4         256
+  IL_0eb8: beq            3981
+  IL_0ebd: ldloc.3        
+  IL_0ebe: ldc.i4         512
+  IL_0ec3: bne.un         4900
+  IL_0ec8: ldsfld         UsableStartingEquipment::forbiddenOrcish
+  IL_0ecd: brtrue.s       3802
+  IL_0ecf: ldc.i4         520
+  IL_0ed4: stloc.0        
+  IL_0ed5: br             4900
+  IL_0eda: ldsfld         UsableStartingEquipment::forbiddenEbony
+  IL_0edf: brtrue.s       3820
+  IL_0ee1: ldc.i4         519
+  IL_0ee6: stloc.0        
+  IL_0ee7: br             4900
+  IL_0eec: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_0ef1: brtrue.s       3838
+  IL_0ef3: ldc.i4         518
+  IL_0ef8: stloc.0        
+  IL_0ef9: br             4900
+  IL_0efe: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_0f03: brtrue.s       3856
+  IL_0f05: ldc.i4         517
+  IL_0f0a: stloc.0        
+  IL_0f0b: br             4900
+  IL_0f10: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_0f15: brtrue.s       3874
+  IL_0f17: ldc.i4         516
+  IL_0f1c: stloc.0        
+  IL_0f1d: br             4900
+  IL_0f22: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_0f27: brtrue.s       3892
+  IL_0f29: ldc.i4         515
+  IL_0f2e: stloc.0        
+  IL_0f2f: br             4900
+  IL_0f34: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0f39: brtrue.s       3910
+  IL_0f3b: ldc.i4         514
+  IL_0f40: stloc.0        
+  IL_0f41: br             4900
+  IL_0f46: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0f4b: brtrue.s       3928
+  IL_0f4d: ldc.i4         513
+  IL_0f52: stloc.0        
+  IL_0f53: br             4900
+  IL_0f58: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_0f5d: brtrue.s       3946
+  IL_0f5f: ldc.i4         512
+  IL_0f64: stloc.0        
+  IL_0f65: br             4900
+  IL_0f6a: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_0f6f: brtrue.s       3964
+  IL_0f71: ldc.i4         256
+  IL_0f76: stloc.0        
+  IL_0f77: br             4900
+  IL_0f7c: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_0f81: brtrue         4900
+  IL_0f86: ldc.i4.0       
+  IL_0f87: stloc.0        
+  IL_0f88: br             4900
+  IL_0f8d: ldsfld         UsableStartingEquipment::forbiddenEbony
+  IL_0f92: brtrue.s       3999
+  IL_0f94: ldc.i4         519
+  IL_0f99: stloc.0        
+  IL_0f9a: br             4900
+  IL_0f9f: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_0fa4: brtrue.s       4017
+  IL_0fa6: ldc.i4         518
+  IL_0fab: stloc.0        
+  IL_0fac: br             4900
+  IL_0fb1: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_0fb6: brtrue.s       4035
+  IL_0fb8: ldc.i4         517
+  IL_0fbd: stloc.0        
+  IL_0fbe: br             4900
+  IL_0fc3: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_0fc8: brtrue.s       4053
+  IL_0fca: ldc.i4         516
+  IL_0fcf: stloc.0        
+  IL_0fd0: br             4900
+  IL_0fd5: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_0fda: brtrue.s       4071
+  IL_0fdc: ldc.i4         515
+  IL_0fe1: stloc.0        
+  IL_0fe2: br             4900
+  IL_0fe7: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_0fec: brtrue.s       4089
+  IL_0fee: ldc.i4         514
+  IL_0ff3: stloc.0        
+  IL_0ff4: br             4900
+  IL_0ff9: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_0ffe: brtrue.s       4107
+  IL_1000: ldc.i4         513
+  IL_1005: stloc.0        
+  IL_1006: br             4900
+  IL_100b: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1010: brtrue.s       4125
+  IL_1012: ldc.i4         512
+  IL_1017: stloc.0        
+  IL_1018: br             4900
+  IL_101d: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_1022: brtrue.s       4143
+  IL_1024: ldc.i4         256
+  IL_1029: stloc.0        
+  IL_102a: br             4900
+  IL_102f: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_1034: brtrue         4900
+  IL_1039: ldc.i4.0       
+  IL_103a: stloc.0        
+  IL_103b: br             4900
+  IL_1040: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_1045: brtrue.s       4178
+  IL_1047: ldc.i4         518
+  IL_104c: stloc.0        
+  IL_104d: br             4900
+  IL_1052: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_1057: brtrue.s       4196
+  IL_1059: ldc.i4         517
+  IL_105e: stloc.0        
+  IL_105f: br             4900
+  IL_1064: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_1069: brtrue.s       4214
+  IL_106b: ldc.i4         516
+  IL_1070: stloc.0        
+  IL_1071: br             4900
+  IL_1076: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_107b: brtrue.s       4232
+  IL_107d: ldc.i4         515
+  IL_1082: stloc.0        
+  IL_1083: br             4900
+  IL_1088: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_108d: brtrue.s       4250
+  IL_108f: ldc.i4         514
+  IL_1094: stloc.0        
+  IL_1095: br             4900
+  IL_109a: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_109f: brtrue.s       4268
+  IL_10a1: ldc.i4         513
+  IL_10a6: stloc.0        
+  IL_10a7: br             4900
+  IL_10ac: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_10b1: brtrue.s       4286
+  IL_10b3: ldc.i4         512
+  IL_10b8: stloc.0        
+  IL_10b9: br             4900
+  IL_10be: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_10c3: brtrue.s       4304
+  IL_10c5: ldc.i4         256
+  IL_10ca: stloc.0        
+  IL_10cb: br             4900
+  IL_10d0: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_10d5: brtrue         4900
+  IL_10da: ldc.i4.0       
+  IL_10db: stloc.0        
+  IL_10dc: br             4900
+  IL_10e1: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_10e6: brtrue.s       4339
+  IL_10e8: ldc.i4         517
+  IL_10ed: stloc.0        
+  IL_10ee: br             4900
+  IL_10f3: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_10f8: brtrue.s       4357
+  IL_10fa: ldc.i4         516
+  IL_10ff: stloc.0        
+  IL_1100: br             4900
+  IL_1105: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_110a: brtrue.s       4375
+  IL_110c: ldc.i4         515
+  IL_1111: stloc.0        
+  IL_1112: br             4900
+  IL_1117: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_111c: brtrue.s       4393
+  IL_111e: ldc.i4         514
+  IL_1123: stloc.0        
+  IL_1124: br             4900
+  IL_1129: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_112e: brtrue.s       4411
+  IL_1130: ldc.i4         513
+  IL_1135: stloc.0        
+  IL_1136: br             4900
+  IL_113b: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1140: brtrue.s       4429
+  IL_1142: ldc.i4         512
+  IL_1147: stloc.0        
+  IL_1148: br             4900
+  IL_114d: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_1152: brtrue.s       4447
+  IL_1154: ldc.i4         256
+  IL_1159: stloc.0        
+  IL_115a: br             4900
+  IL_115f: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_1164: brtrue         4900
+  IL_1169: ldc.i4.0       
+  IL_116a: stloc.0        
+  IL_116b: br             4900
+  IL_1170: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_1175: brtrue.s       4482
+  IL_1177: ldc.i4         516
+  IL_117c: stloc.0        
+  IL_117d: br             4900
+  IL_1182: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_1187: brtrue.s       4500
+  IL_1189: ldc.i4         515
+  IL_118e: stloc.0        
+  IL_118f: br             4900
+  IL_1194: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_1199: brtrue.s       4518
+  IL_119b: ldc.i4         514
+  IL_11a0: stloc.0        
+  IL_11a1: br             4900
+  IL_11a6: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_11ab: brtrue.s       4536
+  IL_11ad: ldc.i4         513
+  IL_11b2: stloc.0        
+  IL_11b3: br             4900
+  IL_11b8: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_11bd: brtrue.s       4554
+  IL_11bf: ldc.i4         512
+  IL_11c4: stloc.0        
+  IL_11c5: br             4900
+  IL_11ca: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_11cf: brtrue.s       4572
+  IL_11d1: ldc.i4         256
+  IL_11d6: stloc.0        
+  IL_11d7: br             4900
+  IL_11dc: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_11e1: brtrue         4900
+  IL_11e6: ldc.i4.0       
+  IL_11e7: stloc.0        
+  IL_11e8: br             4900
+  IL_11ed: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_11f2: brtrue.s       4607
+  IL_11f4: ldc.i4         515
+  IL_11f9: stloc.0        
+  IL_11fa: br             4900
+  IL_11ff: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_1204: brtrue.s       4625
+  IL_1206: ldc.i4         514
+  IL_120b: stloc.0        
+  IL_120c: br             4900
+  IL_1211: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_1216: brtrue.s       4643
+  IL_1218: ldc.i4         513
+  IL_121d: stloc.0        
+  IL_121e: br             4900
+  IL_1223: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1228: brtrue.s       4661
+  IL_122a: ldc.i4         512
+  IL_122f: stloc.0        
+  IL_1230: br             4900
+  IL_1235: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_123a: brtrue.s       4679
+  IL_123c: ldc.i4         256
+  IL_1241: stloc.0        
+  IL_1242: br             4900
+  IL_1247: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_124c: brtrue         4900
+  IL_1251: ldc.i4.0       
+  IL_1252: stloc.0        
+  IL_1253: br             4900
+  IL_1258: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_125d: brtrue.s       4714
+  IL_125f: ldc.i4         514
+  IL_1264: stloc.0        
+  IL_1265: br             4900
+  IL_126a: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_126f: brtrue.s       4732
+  IL_1271: ldc.i4         513
+  IL_1276: stloc.0        
+  IL_1277: br             4900
+  IL_127c: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1281: brtrue.s       4750
+  IL_1283: ldc.i4         512
+  IL_1288: stloc.0        
+  IL_1289: br             4900
+  IL_128e: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_1293: brtrue.s       4768
+  IL_1295: ldc.i4         256
+  IL_129a: stloc.0        
+  IL_129b: br             4900
+  IL_12a0: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_12a5: brtrue.s       4900
+  IL_12a7: ldc.i4.0       
+  IL_12a8: stloc.0        
+  IL_12a9: br.s           4900
+  IL_12ab: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_12b0: brtrue.s       4794
+  IL_12b2: ldc.i4         513
+  IL_12b7: stloc.0        
+  IL_12b8: br.s           4900
+  IL_12ba: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_12bf: brtrue.s       4809
+  IL_12c1: ldc.i4         512
+  IL_12c6: stloc.0        
+  IL_12c7: br.s           4900
+  IL_12c9: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_12ce: brtrue.s       4824
+  IL_12d0: ldc.i4         256
+  IL_12d5: stloc.0        
+  IL_12d6: br.s           4900
+  IL_12d8: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_12dd: brtrue.s       4900
+  IL_12df: ldc.i4.0       
+  IL_12e0: stloc.0        
+  IL_12e1: br.s           4900
+  IL_12e3: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_12e8: brtrue.s       4850
+  IL_12ea: ldc.i4         512
+  IL_12ef: stloc.0        
+  IL_12f0: br.s           4900
+  IL_12f2: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_12f7: brtrue.s       4865
+  IL_12f9: ldc.i4         256
+  IL_12fe: stloc.0        
+  IL_12ff: br.s           4900
+  IL_1301: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_1306: brtrue.s       4900
+  IL_1308: ldc.i4.0       
+  IL_1309: stloc.0        
+  IL_130a: br.s           4900
+  IL_130c: ldsfld         UsableStartingEquipment::forbiddenChain
+  IL_1311: brtrue.s       4891
+  IL_1313: ldc.i4         256
+  IL_1318: stloc.0        
+  IL_1319: br.s           4900
+  IL_131b: ldsfld         UsableStartingEquipment::forbiddenLeather
+  IL_1320: brtrue.s       4900
+  IL_1322: ldc.i4.0       
+  IL_1323: stloc.0        
+  IL_1324: ldloc.0        
+  IL_1325: ldarg.0        
+  IL_1326: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_132b: bne.un.s       4918
+  IL_132d: ldloc.1        
+  IL_132e: ldarg.0        
+  IL_132f: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1334: beq.s          4997
+  IL_1336: ldc.i4.2       
+  IL_1337: ldarg.0        
+  IL_1338: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_133d: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_1342: stloc.s        local(0x0004)
+  IL_1344: ldloc.s        local(0x0004)
+  IL_1346: ldsfld         UsableStartingEquipment::playerEntity
+  IL_134b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_1350: ldsfld         UsableStartingEquipment::playerEntity
+  IL_1355: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_135a: ldc.i4.0       
+  IL_135b: ldc.i4.0       
+  IL_135c: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyArmorSettings
+  IL_1361: ldsfld         UsableStartingEquipment::playerEntity
+  IL_1366: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_136b: ldarg.0        
+  IL_136c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1371: ldsfld         UsableStartingEquipment::playerEntity
+  IL_1376: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_137b: ldloc.s        local(0x0004)
+  IL_137d: ldc.i4.2       
+  IL_137e: ldc.i4.0       
+  IL_137f: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_1384: ret            
+  IL_1385: ldsfld         UsableStartingEquipment::playerEntity
+  IL_138a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_138f: ldloc.2        
+  IL_1390: callvirt       DaggerfallConnect.DFCareer::IsShieldForbidden
+  IL_1395: brtrue.s       5033
+  IL_1397: ldsfld         UsableStartingEquipment::playerEntity
+  IL_139c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_13a1: ldloc.3        
+  IL_13a2: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_13a7: brfalse.s      5039
+  IL_13a9: ldarg.0        
+  IL_13aa: call           UsableStartingEquipment::ShieldNotPossible
+  IL_13af: ret            
+
+---- UsableStartingEquipment::ConvertWeapon rva=31b0
+  maxstack=4 locals_sig=token(0x11000004) size=983
+  IL_13bc: ldstr          "[Usable Starting Equipment] ConvertWeapon"
+  IL_13c1: call           UnityEngine.Debug::Log
+  IL_13c6: ldarg.0        
+  IL_13c7: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_13cc: stloc.0        
+  IL_13cd: ldc.i4.1       
+  IL_13ce: stloc.1        
+  IL_13cf: ldarg.0        
+  IL_13d0: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillUsed
+  IL_13d5: ldsfld         UsableStartingEquipment::playerEntity
+  IL_13da: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_13df: ldfld          DaggerfallConnect.DFCareer::ForbiddenProficiencies
+  IL_13e4: and            
+  IL_13e5: ldc.i4.0       
+  IL_13e6: cgt.un         
+  IL_13e8: stloc.2        
+  IL_13e9: ldloc.0        
+  IL_13ea: switch         [5145, 5149, 5153, 5157, 5161, 5166, 5171, 5176, 5184, 5192]
+  IL_1417: br.s           5198
+  IL_1419: ldc.i4.1       
+  IL_141a: stloc.1        
+  IL_141b: br.s           5198
+  IL_141d: ldc.i4.2       
+  IL_141e: stloc.1        
+  IL_141f: br.s           5198
+  IL_1421: ldc.i4.4       
+  IL_1422: stloc.1        
+  IL_1423: br.s           5198
+  IL_1425: ldc.i4.8       
+  IL_1426: stloc.1        
+  IL_1427: br.s           5198
+  IL_1429: ldc.i4.s       16
+  IL_142b: stloc.1        
+  IL_142c: br.s           5198
+  IL_142e: ldc.i4.s       32
+  IL_1430: stloc.1        
+  IL_1431: br.s           5198
+  IL_1433: ldc.i4.s       64
+  IL_1435: stloc.1        
+  IL_1436: br.s           5198
+  IL_1438: ldc.i4         128
+  IL_143d: stloc.1        
+  IL_143e: br.s           5198
+  IL_1440: ldc.i4         256
+  IL_1445: stloc.1        
+  IL_1446: br.s           5198
+  IL_1448: ldc.i4         512
+  IL_144d: stloc.1        
+  IL_144e: ldsfld         UsableStartingEquipment::playerEntity
+  IL_1453: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_1458: ldloc.1        
+  IL_1459: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_145e: brfalse        5930
+  IL_1463: ldloc.1        
+  IL_1464: ldc.i4.s       16
+  IL_1466: bgt.s          5267
+  IL_1468: ldloc.1        
+  IL_1469: ldc.i4.4       
+  IL_146a: bgt.s          5247
+  IL_146c: ldloc.1        
+  IL_146d: ldc.i4.2       
+  IL_146e: beq            5921
+  IL_1473: ldloc.1        
+  IL_1474: ldc.i4.4       
+  IL_1475: beq            5899
+  IL_147a: br             5930
+  IL_147f: ldloc.1        
+  IL_1480: ldc.i4.8       
+  IL_1481: beq            5866
+  IL_1486: ldloc.1        
+  IL_1487: ldc.i4.s       16
+  IL_1489: beq            5822
+  IL_148e: br             5930
+  IL_1493: ldloc.1        
+  IL_1494: ldc.i4.s       64
+  IL_1496: bgt.s          5293
+  IL_1498: ldloc.1        
+  IL_1499: ldc.i4.s       32
+  IL_149b: beq            5758
+  IL_14a0: ldloc.1        
+  IL_14a1: ldc.i4.s       64
+  IL_14a3: beq            5671
+  IL_14a8: br             5930
+  IL_14ad: ldloc.1        
+  IL_14ae: ldc.i4         128
+  IL_14b3: beq            5570
+  IL_14b8: ldloc.1        
+  IL_14b9: ldc.i4         256
+  IL_14be: beq            5455
+  IL_14c3: ldloc.1        
+  IL_14c4: ldc.i4         512
+  IL_14c9: bne.un         5930
+  IL_14ce: ldsfld         UsableStartingEquipment::forbiddenOrcish
+  IL_14d3: brtrue.s       5340
+  IL_14d5: ldc.i4.8       
+  IL_14d6: stloc.0        
+  IL_14d7: br             5930
+  IL_14dc: ldsfld         UsableStartingEquipment::forbiddenEbony
+  IL_14e1: brtrue.s       5354
+  IL_14e3: ldc.i4.7       
+  IL_14e4: stloc.0        
+  IL_14e5: br             5930
+  IL_14ea: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_14ef: brtrue.s       5368
+  IL_14f1: ldc.i4.6       
+  IL_14f2: stloc.0        
+  IL_14f3: br             5930
+  IL_14f8: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_14fd: brtrue.s       5382
+  IL_14ff: ldc.i4.5       
+  IL_1500: stloc.0        
+  IL_1501: br             5930
+  IL_1506: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_150b: brtrue.s       5396
+  IL_150d: ldc.i4.4       
+  IL_150e: stloc.0        
+  IL_150f: br             5930
+  IL_1514: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_1519: brtrue.s       5410
+  IL_151b: ldc.i4.3       
+  IL_151c: stloc.0        
+  IL_151d: br             5930
+  IL_1522: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_1527: brtrue.s       5424
+  IL_1529: ldc.i4.2       
+  IL_152a: stloc.0        
+  IL_152b: br             5930
+  IL_1530: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_1535: brtrue.s       5438
+  IL_1537: ldc.i4.1       
+  IL_1538: stloc.0        
+  IL_1539: br             5930
+  IL_153e: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1543: brtrue         5930
+  IL_1548: ldc.i4.0       
+  IL_1549: stloc.0        
+  IL_154a: br             5930
+  IL_154f: ldsfld         UsableStartingEquipment::forbiddenEbony
+  IL_1554: brtrue.s       5469
+  IL_1556: ldc.i4.7       
+  IL_1557: stloc.0        
+  IL_1558: br             5930
+  IL_155d: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_1562: brtrue.s       5483
+  IL_1564: ldc.i4.6       
+  IL_1565: stloc.0        
+  IL_1566: br             5930
+  IL_156b: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_1570: brtrue.s       5497
+  IL_1572: ldc.i4.5       
+  IL_1573: stloc.0        
+  IL_1574: br             5930
+  IL_1579: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_157e: brtrue.s       5511
+  IL_1580: ldc.i4.4       
+  IL_1581: stloc.0        
+  IL_1582: br             5930
+  IL_1587: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_158c: brtrue.s       5525
+  IL_158e: ldc.i4.3       
+  IL_158f: stloc.0        
+  IL_1590: br             5930
+  IL_1595: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_159a: brtrue.s       5539
+  IL_159c: ldc.i4.2       
+  IL_159d: stloc.0        
+  IL_159e: br             5930
+  IL_15a3: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_15a8: brtrue.s       5553
+  IL_15aa: ldc.i4.1       
+  IL_15ab: stloc.0        
+  IL_15ac: br             5930
+  IL_15b1: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_15b6: brtrue         5930
+  IL_15bb: ldc.i4.0       
+  IL_15bc: stloc.0        
+  IL_15bd: br             5930
+  IL_15c2: ldsfld         UsableStartingEquipment::forbiddenAdam
+  IL_15c7: brtrue.s       5584
+  IL_15c9: ldc.i4.6       
+  IL_15ca: stloc.0        
+  IL_15cb: br             5930
+  IL_15d0: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_15d5: brtrue.s       5598
+  IL_15d7: ldc.i4.5       
+  IL_15d8: stloc.0        
+  IL_15d9: br             5930
+  IL_15de: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_15e3: brtrue.s       5612
+  IL_15e5: ldc.i4.4       
+  IL_15e6: stloc.0        
+  IL_15e7: br             5930
+  IL_15ec: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_15f1: brtrue.s       5626
+  IL_15f3: ldc.i4.3       
+  IL_15f4: stloc.0        
+  IL_15f5: br             5930
+  IL_15fa: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_15ff: brtrue.s       5640
+  IL_1601: ldc.i4.2       
+  IL_1602: stloc.0        
+  IL_1603: br             5930
+  IL_1608: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_160d: brtrue.s       5654
+  IL_160f: ldc.i4.1       
+  IL_1610: stloc.0        
+  IL_1611: br             5930
+  IL_1616: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_161b: brtrue         5930
+  IL_1620: ldc.i4.0       
+  IL_1621: stloc.0        
+  IL_1622: br             5930
+  IL_1627: ldsfld         UsableStartingEquipment::forbiddenMithril
+  IL_162c: brtrue.s       5685
+  IL_162e: ldc.i4.5       
+  IL_162f: stloc.0        
+  IL_1630: br             5930
+  IL_1635: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_163a: brtrue.s       5699
+  IL_163c: ldc.i4.4       
+  IL_163d: stloc.0        
+  IL_163e: br             5930
+  IL_1643: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_1648: brtrue.s       5713
+  IL_164a: ldc.i4.3       
+  IL_164b: stloc.0        
+  IL_164c: br             5930
+  IL_1651: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_1656: brtrue.s       5727
+  IL_1658: ldc.i4.2       
+  IL_1659: stloc.0        
+  IL_165a: br             5930
+  IL_165f: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_1664: brtrue.s       5741
+  IL_1666: ldc.i4.1       
+  IL_1667: stloc.0        
+  IL_1668: br             5930
+  IL_166d: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1672: brtrue         5930
+  IL_1677: ldc.i4.0       
+  IL_1678: stloc.0        
+  IL_1679: br             5930
+  IL_167e: ldsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_1683: brtrue.s       5772
+  IL_1685: ldc.i4.4       
+  IL_1686: stloc.0        
+  IL_1687: br             5930
+  IL_168c: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_1691: brtrue.s       5786
+  IL_1693: ldc.i4.3       
+  IL_1694: stloc.0        
+  IL_1695: br             5930
+  IL_169a: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_169f: brtrue.s       5800
+  IL_16a1: ldc.i4.2       
+  IL_16a2: stloc.0        
+  IL_16a3: br             5930
+  IL_16a8: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_16ad: brtrue.s       5811
+  IL_16af: ldc.i4.1       
+  IL_16b0: stloc.0        
+  IL_16b1: br.s           5930
+  IL_16b3: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_16b8: brtrue.s       5930
+  IL_16ba: ldc.i4.0       
+  IL_16bb: stloc.0        
+  IL_16bc: br.s           5930
+  IL_16be: ldsfld         UsableStartingEquipment::forbiddenElven
+  IL_16c3: brtrue.s       5833
+  IL_16c5: ldc.i4.3       
+  IL_16c6: stloc.0        
+  IL_16c7: br.s           5930
+  IL_16c9: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_16ce: brtrue.s       5844
+  IL_16d0: ldc.i4.2       
+  IL_16d1: stloc.0        
+  IL_16d2: br.s           5930
+  IL_16d4: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_16d9: brtrue.s       5855
+  IL_16db: ldc.i4.1       
+  IL_16dc: stloc.0        
+  IL_16dd: br.s           5930
+  IL_16df: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_16e4: brtrue.s       5930
+  IL_16e6: ldc.i4.0       
+  IL_16e7: stloc.0        
+  IL_16e8: br.s           5930
+  IL_16ea: ldsfld         UsableStartingEquipment::forbiddenSilver
+  IL_16ef: brtrue.s       5877
+  IL_16f1: ldc.i4.2       
+  IL_16f2: stloc.0        
+  IL_16f3: br.s           5930
+  IL_16f5: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_16fa: brtrue.s       5888
+  IL_16fc: ldc.i4.1       
+  IL_16fd: stloc.0        
+  IL_16fe: br.s           5930
+  IL_1700: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1705: brtrue.s       5930
+  IL_1707: ldc.i4.0       
+  IL_1708: stloc.0        
+  IL_1709: br.s           5930
+  IL_170b: ldsfld         UsableStartingEquipment::forbiddenSteel
+  IL_1710: brtrue.s       5910
+  IL_1712: ldc.i4.1       
+  IL_1713: stloc.0        
+  IL_1714: br.s           5930
+  IL_1716: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_171b: brtrue.s       5930
+  IL_171d: ldc.i4.0       
+  IL_171e: stloc.0        
+  IL_171f: br.s           5930
+  IL_1721: ldsfld         UsableStartingEquipment::forbiddenIron
+  IL_1726: brtrue.s       5930
+  IL_1728: ldc.i4.0       
+  IL_1729: stloc.0        
+  IL_172a: ldloc.2        
+  IL_172b: brfalse.s      5940
+  IL_172d: ldarg.0        
+  IL_172e: call           UsableStartingEquipment::WpnNotPossible
+  IL_1733: ret            
+  IL_1734: ldsfld         UsableStartingEquipment::playerEntity
+  IL_1739: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_173e: ldloc.1        
+  IL_173f: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_1744: brfalse.s      6028
+  IL_1746: ldarg.0        
+  IL_1747: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_174c: brtrue.s       5973
+  IL_174e: ldarg.0        
+  IL_174f: call           UsableStartingEquipment::WpnNotPossible
+  IL_1754: ret            
+  IL_1755: ldc.i4.3       
+  IL_1756: ldarg.0        
+  IL_1757: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_175c: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_1761: stloc.3        
+  IL_1762: ldloc.3        
+  IL_1763: ldloc.0        
+  IL_1764: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyWeaponMaterial
+  IL_1769: ldsfld         UsableStartingEquipment::playerEntity
+  IL_176e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1773: ldarg.0        
+  IL_1774: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1779: ldsfld         UsableStartingEquipment::playerEntity
+  IL_177e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1783: ldloc.3        
+  IL_1784: ldc.i4.2       
+  IL_1785: ldc.i4.0       
+  IL_1786: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_178b: ret            
+  IL_178c: ldarg.0        
+  IL_178d: call           UsableStartingEquipment::WrongWpnDyeCheck
+  IL_1792: ret            
+
+---- UsableStartingEquipment::ArmorNotPossible rva=3594
+  maxstack=4 locals_sig=token(0x11000005) size=287
+  IL_17a0: ldsfld         UsableStartingEquipment::playerEntity
+  IL_17a5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_17aa: ldarg.0        
+  IL_17ab: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_17b0: ldsfld         UsableStartingEquipment::playerEntity
+  IL_17b5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_17ba: brtrue         6207
+  IL_17bf: ldc.i4         151
+  IL_17c4: ldc.i4         182
+  IL_17c9: call           UnityEngine.Random::Range
+  IL_17ce: stloc.0        
+  IL_17cf: ldarg.0        
+  IL_17d0: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_17d5: stloc.2        
+  IL_17d6: ldloc.2        
+  IL_17d7: ldc.i4.s       102
+  IL_17d9: beq.s          6135
+  IL_17db: ldloc.2        
+  IL_17dc: ldc.i4.s       104
+  IL_17de: beq.s          6153
+  IL_17e0: ldloc.2        
+  IL_17e1: ldc.i4.s       108
+  IL_17e3: bne.un.s       6169
+  IL_17e5: ldc.i4         147
+  IL_17ea: ldc.i4         151
+  IL_17ef: call           UnityEngine.Random::Range
+  IL_17f4: stloc.0        
+  IL_17f5: br.s           6169
+  IL_17f7: ldc.i4         163
+  IL_17fc: ldc.i4         174
+  IL_1801: call           UnityEngine.Random::Range
+  IL_1806: stloc.0        
+  IL_1807: br.s           6169
+  IL_1809: ldc.i4         151
+  IL_180e: ldc.i4         153
+  IL_1813: call           UnityEngine.Random::Range
+  IL_1818: stloc.0        
+  IL_1819: ldloc.0        
+  IL_181a: ldsfld         UsableStartingEquipment::playerEntity
+  IL_181f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1824: ldc.i4.m1      
+  IL_1825: ldc.i4.0       
+  IL_1826: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateMensClothing
+  IL_182b: stloc.1        
+  IL_182c: ldsfld         UsableStartingEquipment::playerEntity
+  IL_1831: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1836: ldloc.1        
+  IL_1837: ldc.i4.2       
+  IL_1838: ldc.i4.0       
+  IL_1839: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_183e: ret            
+  IL_183f: ldc.i4         182
+  IL_1844: ldc.i4         217
+  IL_1849: call           UnityEngine.Random::Range
+  IL_184e: stloc.0        
+  IL_184f: ldarg.0        
+  IL_1850: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1855: stloc.2        
+  IL_1856: ldloc.2        
+  IL_1857: ldc.i4.s       102
+  IL_1859: beq.s          6263
+  IL_185b: ldloc.2        
+  IL_185c: ldc.i4.s       104
+  IL_185e: beq.s          6281
+  IL_1860: ldloc.2        
+  IL_1861: ldc.i4.s       108
+  IL_1863: bne.un.s       6297
+  IL_1865: ldc.i4         186
+  IL_186a: ldc.i4         190
+  IL_186f: call           UnityEngine.Random::Range
+  IL_1874: stloc.0        
+  IL_1875: br.s           6297
+  IL_1877: ldc.i4         200
+  IL_187c: ldc.i4         210
+  IL_1881: call           UnityEngine.Random::Range
+  IL_1886: stloc.0        
+  IL_1887: br.s           6297
+  IL_1889: ldc.i4         190
+  IL_188e: ldc.i4         192
+  IL_1893: call           UnityEngine.Random::Range
+  IL_1898: stloc.0        
+  IL_1899: ldloc.0        
+  IL_189a: ldsfld         UsableStartingEquipment::playerEntity
+  IL_189f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_18a4: ldc.i4.m1      
+  IL_18a5: ldc.i4.0       
+  IL_18a6: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateWomensClothing
+  IL_18ab: stloc.3        
+  IL_18ac: ldsfld         UsableStartingEquipment::playerEntity
+  IL_18b1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_18b6: ldloc.3        
+  IL_18b7: ldc.i4.2       
+  IL_18b8: ldc.i4.0       
+  IL_18b9: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_18be: ret            
+
+---- UsableStartingEquipment::ShieldNotPossible rva=36bf
+  maxstack=8 locals_sig=None size=42
+  IL_18c0: ldsfld         UsableStartingEquipment::playerEntity
+  IL_18c5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_18ca: ldarg.0        
+  IL_18cb: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_18d0: ldsfld         UsableStartingEquipment::playerEntity
+  IL_18d5: dup            
+  IL_18d6: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_GoldPieces
+  IL_18db: ldc.i4.5       
+  IL_18dc: ldc.i4.s       30
+  IL_18de: call           UnityEngine.Random::Range
+  IL_18e3: add            
+  IL_18e4: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_GoldPieces
+  IL_18e9: ret            
+
+---- UsableStartingEquipment::WpnNotPossible rva=36bf
+  maxstack=8 locals_sig=None size=42
+  IL_18c0: ldsfld         UsableStartingEquipment::playerEntity
+  IL_18c5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_18ca: ldarg.0        
+  IL_18cb: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_18d0: ldsfld         UsableStartingEquipment::playerEntity
+  IL_18d5: dup            
+  IL_18d6: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_GoldPieces
+  IL_18db: ldc.i4.5       
+  IL_18dc: ldc.i4.s       30
+  IL_18de: call           UnityEngine.Random::Range
+  IL_18e3: add            
+  IL_18e4: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_GoldPieces
+  IL_18e9: ret            
+
+---- UsableStartingEquipment::WrongWpnDyeCheck rva=36ec
+  maxstack=4 locals_sig=token(0x11000006) size=347
+  IL_18f8: ldstr          "[Usable Starting Equipment] WrongWpnDyeCheck"
+  IL_18fd: call           UnityEngine.Debug::Log
+  IL_1902: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1907: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_190c: stloc.0        
+  IL_190d: ldarg.0        
+  IL_190e: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_1913: stloc.1        
+  IL_1914: ldc.i4.1       
+  IL_1915: stloc.2        
+  IL_1916: ldarg.0        
+  IL_1917: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_191c: stloc.3        
+  IL_191d: ldloc.3        
+  IL_191e: ldc.i4.s       15
+  IL_1920: sub            
+  IL_1921: switch         [6484, 6488, 6556, 6494, 6500, 6506, 6513, 6520, 6527, 6537, 6547]
+  IL_1952: br.s           6556
+  IL_1954: ldc.i4.0       
+  IL_1955: stloc.1        
+  IL_1956: br.s           6556
+  IL_1958: ldc.i4.1       
+  IL_1959: stloc.1        
+  IL_195a: ldc.i4.2       
+  IL_195b: stloc.2        
+  IL_195c: br.s           6556
+  IL_195e: ldc.i4.2       
+  IL_195f: stloc.1        
+  IL_1960: ldc.i4.4       
+  IL_1961: stloc.2        
+  IL_1962: br.s           6556
+  IL_1964: ldc.i4.3       
+  IL_1965: stloc.1        
+  IL_1966: ldc.i4.8       
+  IL_1967: stloc.2        
+  IL_1968: br.s           6556
+  IL_196a: ldc.i4.4       
+  IL_196b: stloc.1        
+  IL_196c: ldc.i4.s       16
+  IL_196e: stloc.2        
+  IL_196f: br.s           6556
+  IL_1971: ldc.i4.5       
+  IL_1972: stloc.1        
+  IL_1973: ldc.i4.s       32
+  IL_1975: stloc.2        
+  IL_1976: br.s           6556
+  IL_1978: ldc.i4.6       
+  IL_1979: stloc.1        
+  IL_197a: ldc.i4.s       64
+  IL_197c: stloc.2        
+  IL_197d: br.s           6556
+  IL_197f: ldc.i4.7       
+  IL_1980: stloc.1        
+  IL_1981: ldc.i4         128
+  IL_1986: stloc.2        
+  IL_1987: br.s           6556
+  IL_1989: ldc.i4.8       
+  IL_198a: stloc.1        
+  IL_198b: ldc.i4         256
+  IL_1990: stloc.2        
+  IL_1991: br.s           6556
+  IL_1993: ldc.i4.s       9
+  IL_1995: stloc.1        
+  IL_1996: ldc.i4         512
+  IL_199b: stloc.2        
+  IL_199c: ldstr          "[Usable Starting Equipment] mat = "
+  IL_19a1: ldloca.s       local(0x0001)
+  IL_19a3: constrained.   typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_19a9: callvirt       System.Object::ToString
+  IL_19ae: call           System.String::Concat
+  IL_19b3: call           UnityEngine.Debug::Log
+  IL_19b8: ldstr          "[Usable Starting Equipment] native = "
+  IL_19bd: ldarg.0        
+  IL_19be: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_19c3: stloc.s        local(0x0004)
+  IL_19c5: ldloca.s       local(0x0004)
+  IL_19c7: constrained.   typeref:DaggerfallWorkshop.Game.Items.WeaponMaterialTypes
+  IL_19cd: callvirt       System.Object::ToString
+  IL_19d2: call           System.String::Concat
+  IL_19d7: call           UnityEngine.Debug::Log
+  IL_19dc: ldloc.0        
+  IL_19dd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_19e2: ldloc.2        
+  IL_19e3: callvirt       DaggerfallConnect.DFCareer::IsMaterialForbidden
+  IL_19e8: brfalse.s      6689
+  IL_19ea: ldc.i4.3       
+  IL_19eb: ldarg.0        
+  IL_19ec: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_19f1: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_19f6: stloc.s        local(0x0005)
+  IL_19f8: ldloc.s        local(0x0005)
+  IL_19fa: ldarg.0        
+  IL_19fb: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_1a00: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyWeaponMaterial
+  IL_1a05: ldloc.0        
+  IL_1a06: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1a0b: ldarg.0        
+  IL_1a0c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1a11: ldloc.0        
+  IL_1a12: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1a17: ldloc.s        local(0x0005)
+  IL_1a19: ldc.i4.2       
+  IL_1a1a: ldc.i4.0       
+  IL_1a1b: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_1a20: ret            
+  IL_1a21: ldc.i4.3       
+  IL_1a22: ldarg.0        
+  IL_1a23: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1a28: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_1a2d: stloc.s        local(0x0006)
+  IL_1a2f: ldloc.s        local(0x0006)
+  IL_1a31: ldloc.1        
+  IL_1a32: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyWeaponMaterial
+  IL_1a37: ldloc.0        
+  IL_1a38: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1a3d: ldarg.0        
+  IL_1a3e: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1a43: ldloc.0        
+  IL_1a44: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1a49: ldloc.s        local(0x0006)
+  IL_1a4b: ldc.i4.2       
+  IL_1a4c: ldc.i4.0       
+  IL_1a4d: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_1a52: ret            
+
+---- UsableStartingEquipment::RegisterUSECommands rva=3854
+  maxstack=5 locals_sig=token(0x11000007) size=69
+  IL_1a60: ldstr          "[Usable Starting Equipment] Trying to register console commands."
+  IL_1a65: call           UnityEngine.Debug::Log
+  IL_1a6a: ldsfld         ConvertItems::name
+  IL_1a6f: ldsfld         ConvertItems::description
+  IL_1a74: ldsfld         ConvertItems::usage
+  IL_1a79: ldnull         
+  IL_1a7a: ldftn          ConvertItems::Execute
+  IL_1a80: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_1a85: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_1a8a: leave.s        6820
+  IL_1a8c: stloc.0        
+  IL_1a8d: ldstr          "Error Registering UsableStartingEquipment Console commands: {0}"
+  IL_1a92: ldloc.0        
+  IL_1a93: callvirt       System.Exception::get_Message
+  IL_1a98: call           System.String::Format
+  IL_1a9d: call           UnityEngine.Debug::LogError
+  IL_1aa2: leave.s        6820
+  IL_1aa4: ret            
+
+---- UsableStartingEquipment::.ctor rva=38b8
+  maxstack=8 locals_sig=None size=7
+  IL_1ab9: ldarg.0        
+  IL_1aba: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1abf: ret            
+
+---- UsableStartingEquipment::.cctor rva=38c0
+  maxstack=1 locals_sig=None size=107
+  IL_1acc: ldc.i4.0       
+  IL_1acd: stsfld         UsableStartingEquipment::gameStart
+  IL_1ad2: ldc.i4.0       
+  IL_1ad3: stsfld         UsableStartingEquipment::forbiddenIron
+  IL_1ad8: ldc.i4.0       
+  IL_1ad9: stsfld         UsableStartingEquipment::forbiddenSteel
+  IL_1ade: ldc.i4.0       
+  IL_1adf: stsfld         UsableStartingEquipment::forbiddenSilver
+  IL_1ae4: ldc.i4.0       
+  IL_1ae5: stsfld         UsableStartingEquipment::forbiddenElven
+  IL_1aea: ldc.i4.0       
+  IL_1aeb: stsfld         UsableStartingEquipment::forbiddenDwarven
+  IL_1af0: ldc.i4.0       
+  IL_1af1: stsfld         UsableStartingEquipment::forbiddenMithril
+  IL_1af6: ldc.i4.0       
+  IL_1af7: stsfld         UsableStartingEquipment::forbiddenAdam
+  IL_1afc: ldc.i4.0       
+  IL_1afd: stsfld         UsableStartingEquipment::forbiddenEbony
+  IL_1b02: ldc.i4.0       
+  IL_1b03: stsfld         UsableStartingEquipment::forbiddenOrcish
+  IL_1b08: ldc.i4.0       
+  IL_1b09: stsfld         UsableStartingEquipment::forbiddenDaedric
+  IL_1b0e: ldc.i4.0       
+  IL_1b0f: stsfld         UsableStartingEquipment::forbiddenPlate
+  IL_1b14: ldc.i4.0       
+  IL_1b15: stsfld         UsableStartingEquipment::forbiddenChain
+  IL_1b1a: ldc.i4.0       
+  IL_1b1b: stsfld         UsableStartingEquipment::forbiddenLeather
+  IL_1b20: ldc.i4.0       
+  IL_1b21: conv.i8        
+  IL_1b22: stsfld         UsableStartingEquipment::time
+  IL_1b27: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1b2c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1b31: stsfld         UsableStartingEquipment::playerEntity
+  IL_1b36: ret            
+==== TYPE .ConvertItems (fields: ['name', 'description', 'usage'])
+
+---- ConvertItems::Execute rva=3937
+  maxstack=8 locals_sig=None size=11
+  IL_1b38: call           UsableStartingEquipment::ConvertEquipment
+  IL_1b3d: ldstr          "Attempting to Convert Items"
+  IL_1b42: ret            
+
+---- ConvertItems::.cctor rva=3943
+  maxstack=8 locals_sig=None size=31
+  IL_1b44: ldstr          "convert_items"
+  IL_1b49: stsfld         ConvertItems::name
+  IL_1b4e: ldstr          "convert unusable items to usable items"
+  IL_1b53: stsfld         ConvertItems::description
+  IL_1b58: ldstr          "convert_items"
+  IL_1b5d: stsfld         ConvertItems::usage
+  IL_1b62: ret            

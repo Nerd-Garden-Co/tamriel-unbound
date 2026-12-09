@@ -1,0 +1,312 @@
+Quest: TEMPLE4
+DisplayName: Dealer of Cursed Items
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                %pcn, we have a relatively interesting
+<ce>                    task for you. Not so long ago,
+<ce>                %crn was plagued by defective and even
+<ce>              dangerous items of all sorts, distributed
+<ce>              by a shady trader who deceived and harmed
+<ce>                   the people of all walks of life.
+<ce>            Do you want to investigate this case on behalf
+<ce>                 of __questgiver_ and assist others?
+
+RefuseQuest:  [1001]
+<ce>           This is unfortunate, but it is still acceptable.
+<ce>              Our clergy will find someone else to take
+<ce>                         care of this dealer.
+
+AcceptQuest:  [1002]
+<ce>          %pcn, pay close attention now. Court trackers last
+<ce>             observed this dealer in cursed goods inside
+<ce>                    _house1_ located in __house1_.
+<ce>          To find this trader, you must consult the guards'
+<ce>        lookout about the available evidence and gather leads.
+<ce>
+<ce>
+<ce>       [_questgiver_ marks everything you need in your journal]
+<ce>
+<ce>
+<ce>             And last, but not least, refuse anything the
+<ce>              suspect may offer you in exchange for his
+<ce>                        freedom. Best wishes!
+
+QuestComplete:  [1004]
+<ce>               People of %crn and __questgiver_ clergy
+<ce>                 are indebted to you. For refusing to
+<ce>          cooperate with _shadyt_, I shall provide you with
+<ce>        a map to a new site recently discovered by our ardent
+<ce>        pilgrims and one of the trader's confiscated potions.
+
+RumorsDuringQuest:  [1005]
+A lamp in our house has been producing a weird reddish light and recently my dreams have been plagued by something calling itself as dark one.
+
+RumorsPostFailure:  [1006]
+Seems like an affluent trader who distributed cursed crap recently left %crn in search of other fools to deceive.
+
+RumorsPostSuccess:  [1007]
+Someone named _shadyt_ was arrested recently by %crn guards for being suspected of trading cursed items. 
+
+QuestorPostFailure:  [1009]
+What is it now, %ra? Be quick about your business.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ wants me to investigate a
+ trader who's been selling cursed items. 
+ The trader may have left relevant clues in
+ _house1_ located in __house1_. 
+ My first person of interest is the local
+ guard's lookout, who can tell me more 
+ about the current situation. I still 
+ have =timer_ days until 
+ the trader leaves %crn. 
+
+Message:  1011
+<ce>      Hey, %pcn! I have been told about your potential visit by
+<ce>                    a courier from __questgiver_.
+<ce>
+<ce>        [You talk with the lookout for a while, and the guard
+<ce>          presents a small parchment with scribbles written
+<ce>         in an unusual Orcish language, presumably belonging
+<ce>         to the last "customer", according to the signature]
+<ce>
+<ce>        We do not have an Orcish specialist here in __house1_,
+<ce>        but there's one from outside of town on his way as we
+<ce>       speak. You'll need to wait around 6 hours before we can
+<ce>                          continue, friend.
+
+Message:  1012
+<ce>      Hey, %pcn! I have been told about your potential visit by
+<ce>                    a courier froim __questgiver_.
+<ce>
+<ce>        [You talk with the lookout for a while, and the guard
+<ce>        presents a piece of animal skin with scribbles written
+<ce>        in an unusual Giantish language, presumably belonging
+<ce>          to the last "customer", according to what seems to
+<ce>                           be a signature]
+<ce>
+<ce>       We do not have a Giantish specialist here in __house1_,
+<ce>        but there's one from outside of town on his way as we
+<ce>       speak. You'll need to wait around 6 hours before we can
+<ce>                          continue, friend.
+
+Message:  1013
+<ce>     [After a short time examining the parchment, you are able to
+<ce>                 decipher a desired clue by yourself]
+<ce>
+<ce>
+<ce>      It looks like we had no need for a specialist, after all.
+<ce>               You need to travel in __house2_ and look
+<ce>       for _house2_. Be wary of an ambush. Never underestimate
+<ce>              the preparedness of this type of criminal.
+
+Message:  1014
+<ce>   [After a short time examining the skin, you are able to decipher
+<ce>                     a desired clue by yourself]
+<ce>
+<ce>
+<ce>      It looks like we had no need for a specialist, after all.
+<ce>               You need to travel in __house2_ and look
+<ce>       for _house2_. Be wary of an ambush. Never underestimate
+<ce>              the preparedness of this type of criminal.
+
+Message:  1015
+%qdt:
+ The guard's lookout, thanks to my knowledge
+ of languages, has been able to provide clear
+ information on the location of the suspect. 
+ I need to travel to __house2_ and look
+ for _house2_. I still have =timer_ days
+ until the dealer will leave %crn.
+
+Message:  1016
+<ce>  [At last! You are relieved when the linguist arrives at _house1_.
+<ce>               After some time, he is able to decipher
+<ce>                all relevant information and departs.]
+<ce>
+<ce>          Okay, %pcn, you must go to __house2_ and look for
+<ce>        _house2_. Be cautious if you come across our suspect.
+
+Message:  1017
+%qdt:
+ A guard, with the help of a dedicated linguist, has
+ been able to provide clear information on the 
+ suspect's location. I need to travel to __house2_ 
+ and look for _house2_. I still have =timer_ days 
+ until the dealer leaves.
+
+Message:  1018
+<ce>   It seems like you've finally been able to find me, %pcn, and not
+<ce>       much can help me now. Except for one "minor" deal I want
+<ce>                          to make with you.
+<ce>
+<ce>  The details of my transaction are straightforward: you will leave
+<ce>  me alone and cover my retreat out of %crn and in exchange, I will
+<ce>     offer you a diamond from my collection, as well as a magical
+<ce>         trinket, a successful result of my experiments with
+<ce>              cursed apparel. Is it fine with you, %ra?
+
+Message:  1019
+<ce>            It's a pleasure doing business with you, %pcn.
+<ce>
+<ce>               [The dealer gives you what %g1 promised]
+<ce>
+<ce>        It's time for me to depart from this cursed __house2_.
+<ce>               You will most likely never see me again.
+
+Message:  1020
+<ce>               Oh well, your loss. Fortunately for you,
+<ce>              I have no real means of defending myself.
+<ce>              I suppose it's time for me to rot in jail.
+
+Message:  1022
+<ce>   It looks like this is the house you need, based on the evidence.
+<ce>          The lookout should be waiting for you right here.
+
+Message:  1023
+%qdt:
+I need to report back to _questgiver_ in __questgiver_ 
+located in ___questgiver_ in =timer_ days.
+
+QBN:
+Item _reward1_ random_map
+Item _reward2_ potion
+Item _reward3_ diamond
+Item _reward4_ magic_item
+
+Person _questgiver_ group Questor
+Person _guard1_ group Chemist
+Person _guard2_ group Bookseller
+Person _shadyt_ group Pawnbroker
+Place _house1_ remote house1
+Place _house2_ remote house2
+
+Foe _mon1_ is 2 Ranger
+Foe _mon2_ is 2 Rogue
+Foe _mon3_ is 1 Rogue
+
+Clock _timer_ 26.00:00
+Clock _event_ 06:00
+Clock _translate_ 00:05
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 1
+    pick one of _duty1_ _duty2_
+    pc at _house1_ set _inside1_
+    pc at _house2_ set _inside2_
+    place npc _shadyt_ at _house2_
+
+_skill1_ task:
+    when skill Orcish is at least 20
+
+_skill2_ task:
+    when skill Giantish is at least 20
+
+variable _duty1_
+variable _duty2_
+
+_spawn1_ task:
+    when _duty1_
+    place npc _guard1_ at _house1_
+
+_spawn2_ task:
+    when _duty2_
+    place npc _guard2_ at _house1_
+
+_dutycall1_ task:
+    clicked npc _guard1_
+    say 1011
+    start timer _translate_
+
+_dutycall2_ task:
+    clicked npc _guard2_
+    say 1012
+    start timer _translate_
+
+_inside1_ task:
+    say 1022
+
+_translate_ task:
+    start timer _event_
+    start task _ambush_
+
+_ambush_ task:
+    create foe _mon3_ every 55 minutes 5 times with 50% success
+
+_translate1_ task:
+    when _skill1_ and _dutycall1_
+    say 1013
+    log 1015 step 2
+    stop timer _event_
+    unset _ambush_
+    hide npc _guard1_
+
+_translate2_ task:
+    when _skill2_ and _dutycall2_
+    say 1014
+    log 1015 step 3
+    stop timer _event_
+    unset _ambush_
+    hide npc _guard2_
+
+_event_ task:
+    say 1016
+    log 1017 step 4
+    unset _ambush_
+    hide npc _guard1_
+    hide npc _guard2_
+
+_inside2_ task:
+    pick one of _e1_ _e2_
+
+variable _e1_
+variable _e2_
+
+_ene1_ task:
+    when _e1_
+    place foe _mon1_ at _house2_
+
+_ene2_ task:
+    when _e2_
+    place foe _mon2_ at _house2_
+
+_temptation_ task:
+    clicked npc _shadyt_
+    prompt 1018 yes _bribery_ no _success_
+
+_bribery_ task:
+    say 1019
+    get item _reward3_
+    get item _reward4_
+    make _reward3_ permanent
+    make _reward4_ permanent
+    hide npc _shadyt_
+    change repute with _questgiver_ by -3
+    legal repute -2
+    end quest
+
+_success_ task:
+    say 1020
+    hide npc _shadyt_
+    log 1023 step 4
+
+_victory_ task:
+    when _qgclicked_ and _success_
+    give pc _reward1_
+    give pc _reward2_
+    legal repute +1
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _success_
+    clear _qgclicked_ _clearclick_

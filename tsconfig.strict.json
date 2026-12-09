@@ -1,0 +1,7 @@
+{
+  // TYPES-8 (2026-11-14): the seams under `noImplicitAny` - the wire, the save envelope, the account client and the
+  // settings tables. `npm run types:strict`. Everything else is parsed for inference and never reported here either.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noImplicitAny": true },
+  "include": ["src/net/**/*.js", "src/formats/save/**/*.js", "src/systems/settings/**/*.js"]
+}

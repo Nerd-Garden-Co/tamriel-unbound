@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "lively-cities",
+  "title": "Lively Cities",
+  "version": "1.3.4",
+  "author": "Cliffworms",
+  "licence": "the author's own words, in the shipped readme: \"The mod may be distributed/translated without my authorization as long as I am credited as the author. Spread the love!\"; permission also on the owner's record (2026-11-29, DIRECTIVE 42)",
+  "kind": "world",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Street people in Daggerfall's cities and villages - beggars, patrons, priests, children, minstrels, acrobats - with a day/night and weather schedule, 117 edited building records and the two Marketplace blocks (119 world-data files) (Nexus 239)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "86 flat pictures, seven billboard-scale xml files, 120 world-data records (118 buildings and the two MARKAA blocks) and the mod's assembly, verbatim out of `lively cities.dfmod`; the flat-replacement table out of the shipped `FlatReplacements/` folder, converted into the port's rule shape",
+    "terms": "The author's readme grants distribution with credit; permission also recorded by the owner 2026-11-29",
+    "contact": "Cliffworms (Nexus 239)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/239"
+  },
+  "registry": {
+    "takes": "the pictures, xml, the 119 world-data files and the assembly byte for byte; the schedule law re-written from the assembly's IL (src/world/livelyCities.js); the seven flat-replacement rows as a rule pack (FlatRules/10-lively-cities.json)",
+    "upstream": "Cliffworms",
+    "readFrom": "shipped archive `Lively Cities-239-1-3-4-1775337525`, bundle `Mods/lively cities.dfmod` read with the client's own unityBundle.js; `FlatReplacements/LivelyCitiesFlatReplacements.json` read as data",
+    "permission": "granted - the author's readme (credit required) and the owner's record 2026-11-29 (DIRECTIVE 42)",
+    "slice": "M2-8 (DIRECTIVE 42 g) - vendored, rule pack converted, schedule law ported; M2-8b - the 119 world-data files (117 building records, the whole MARKAA00/MARKAA01 blocks) through the world-data door behind the switch, priority 5, under the MARKAA00 rule (the Red Lantern Guild's block above, priority 6)",
+    "sourceRecord": "-"
+  }
+}

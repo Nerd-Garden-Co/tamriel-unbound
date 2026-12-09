@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "rosys-namegen",
+  "title": "Rosy's NameGen (with the Argonian banks, Jel and Tamrielic, and the No Special Characters twins)",
+  "version": "0.8.5",
+  "author": "RosyTheRascal",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "character",
+  "switch": { "default": true, "excludes": ["names-of-tamriel"], "description": "Rosy's name banks for every race, with Argonian names in the bank Daggerfall gives Argonians (Jel and Tamrielic forms drawn as one pool), spelled with their accents where the font can show them and from the No Special Characters files where it cannot (Nexus 938). Online the server names everyone, so the switch reaches offline names only until the ruleset ships the same banks." },
+  "online": "player",
+  "credits": {
+    "what": "The four name-bank files (Text/NameGen*.txt) verbatim out of the four shipped archives of Nexus 938: Rosy's NameGen Jel and Tamrielic (0.8.5), No Special Characters Jel and Tamrielic (1.0)",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "RosyTheRascal (Nexus 938)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/938"
+  },
+  "registry": {
+    "takes": "the four name-bank files byte for byte (`Text/NameGen.txt` Rosy's Jel, `NameGen-tamrielic.txt` Rosy's Tamrielic, `NameGen.ascii.txt` / `NameGen-tamrielic.ascii.txt` the No Special Characters twins); the Jel and Tamrielic Argonian banks drawn as one pool (`characters.names.pool.baseWeight`), the accented spelling primary and the plain twin per name where the font lacks a glyph (DIRECTIVE 42 f)",
+    "upstream": "RosyTheRascal (the mod's title; the archives name no author)",
+    "readFrom": "shipped `.rar` archives `Rosy's NameGen - Jel Argonians-938-0-8-5-1739973814`, `Rosy's NameGen - Tamrielic Argonians-938-0-8-5-1739973724`, `No Special Characters - Jel Argonians-938-1-0-1761598609`, `No Special Characters - Tamrielic Argonians-938-1-0-1761598576` (Nexus 938), one file each copied byte for byte",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archives",
+    "slice": "M2-1 (DIRECTIVE 42) - vendored; MB-B's name-bank door with the pool and glyph-coverage laws (characters/namePool.js, characters/nameGlyphs.js; tuo-characters people/name_pool.rs, people/name_glyphs.rs)",
+    "sourceRecord": "-"
+  }
+}

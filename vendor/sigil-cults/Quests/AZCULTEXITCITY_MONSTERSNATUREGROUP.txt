@@ -1,0 +1,73 @@
+Quest: AZCULTEXITCITY_MONSTERSNATUREGROUP
+    DisplayName: SIGIL Magical Nature Related Monster Group (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN: 
+
+Clock _cooldown_ 00:20
+
+Foe _monster_ is Lizard_Man	
+Foe _monster2_ is Imp
+Foe _monster3_ is Spriggan
+Foe _monster4_ is Centaur
+Foe _monster5_ is Wolf
+
+---- Quest startup
+
+setvar _chancecheck_
+
+_cooldown_ task:
+	end quest
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _monster_ infighting true
+    change foe _monster_ team 0
+    change foe _monster2_ infighting true
+    change foe _monster2_ team 0
+    change foe _monster3_ infighting true
+    change foe _monster3_ team 0
+	change foe _monster4_ infighting true
+    change foe _monster4_ team 0
+    change foe _monster5_ infighting true
+    change foe _monster5_ team 0
+    clear _teamfight_
+
+_chancecheck_ task:
+    pick one of _spawn1_ _spawn2_ _spawn3_ _spawn4_ _spawn1_ 
+
+_spawn1_ task:
+	create foe _monster_ every 0 minutes 1 times with 100% success
+	create foe _monster4_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_spawn2_ task:
+	create foe _monster_ every 0 minutes 1 times with 100% success
+	create foe _monster5_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_spawn3_ task:
+	create foe _monster3_ every 0 minutes 1 times with 100% success
+	create foe _monster2_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_spawn4_ task:
+	create foe _monster4_ every 0 minutes 1 times with 100% success
+	create foe _monster5_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_

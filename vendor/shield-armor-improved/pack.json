@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "shield-armor-improved",
+  "title": "Shield Armor Improved",
+  "version": "1.0",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "combat",
+  "switch": {
+    "default": true,
+    "description": "A shield's armour rating scales by its material as well as its size: Buckler/Round/Kite/Tower 1-4, plus chain 1, iron 2, steel and silver 3, elven 4, dwarven 5, mithril and adamantium 6, ebony 7, orcish 8, daedric 9 (Nexus 912)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The two shipped C# sources, the manifest and the readme table, verbatim; the law is restated in src/systems/shieldArmor/ and crates/tuo-entity/src/items/shield_armor.rs",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/912"
+  },
+  "registry": {
+    "takes": "the GetShieldArmorValue table (ShieldArmorImproved.cs ShieldArmorImprovedArmorValue) as a law behind the switch; the DLL-less bundle carries the sources, so no IL dump",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Shield Armor Improved-912-1-0-1735936353.zip` (Nexus 912), the bundle `shield armor improved.dfmod` read with the tree's UnityFS reader",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-I1",
+    "sourceRecord": "-"
+  }
+}

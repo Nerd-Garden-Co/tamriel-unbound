@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "potions-iliac-bay",
+  "title": "Potions of Illiac Bay",
+  "version": "1.13",
+  "author": "azimovhaas8",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "loot",
+  "switch": {
+    "default": true,
+    "description": "Twelve more potions at the mixers, on the sellers' shelves and in loot: Acrobat (climbing), Arcane Protection, Emissary (comprehend languages), Exorcism, Forge, Holy Aura, Jumping, Magicka Regeneration, Magicka Renewal, Regeneration, Shielding and Spell Absorption (Nexus 142)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The manifest and the DLL's IL dump (the bundle carries no source); the twelve recipes and the two new effects are restated in src/systems/potionsIliacBay.js and crates/tuo-entity/src/effects/potions_iliac.rs",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "azimovhaas8 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/142"
+  },
+  "registry": {
+    "takes": "each PotionOf*.SetPotionProperties recipe (display key, price, ingredients off the static arrays, texture record), the HealSpellPointsLogic and RegenerateSpellPoints effects, read off the IL",
+    "upstream": "azimovhaas8",
+    "readFrom": "shipped `.zip` `Potions of Illiac Bay 1.13 for DFU 0.12.3-142-1-13-163338616.zip` (Nexus 142), the bundle `potions of illiac bay.dfmod` read with the tree's UnityFS reader",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-I2",
+    "sourceRecord": "-"
+  }
+}

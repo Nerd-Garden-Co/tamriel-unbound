@@ -1,0 +1,872 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "dungeon-traps",
+ "version": "1.2.1",
+ "law": "src/systems/dungeon/traps/place.js placeTraps - one law, two placers: the seed walk over the dungeon's markers (placed_by seed) and the hand-placed record (placed_by rw). A hand-placed trap skips pickSites (the author chose the spot) and still asks its kind's own fit probe.",
+ "record": {
+  "placed_by": "rw",
+  "kit": "<id>",
+  "at": "[x, y, z] (the dungeon frame the rw- runtime resolves to scene units = metres)",
+  "rot": "number optional (degrees about up; the kinds that need a direction take it from their own probe when this is left out)",
+  "attach": "one of the kit's attach words, with the thing it attaches to: { to: \"door\", id } / { to: \"room\", center, half } / { to: \"dungeon\", from, to } (a boulder run: its two ends) / { to: \"chest\", id }",
+  "seed": "int optional - the trap's own seed; left out, the rw- runtime draws it from the dungeon seed and the record's index so the hand-placed dungeon still replays",
+  "settings": "{ per the kit's settings schema } optional - each key overrides the player's setting for this one trap"
+ },
+ "sounds": [
+  "vendor/dungeon-traps/Sound/2848.ogg",
+  "vendor/dungeon-traps/Sound/2849.ogg",
+  "vendor/dungeon-traps/Sound/2850.ogg"
+ ],
+ "kits": [
+  {
+   "id": "dungeon-traps.spikes",
+   "kind": "trap",
+   "title": "spike trap (Spikes)",
+   "description": "Small round holes pock the floor here.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Spikes row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor"
+   ],
+   "target": "a floor point + its normal (the trigger plate)",
+   "requires": "floor.js floorAt - a level 1.6 m plate with head room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 10
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.arrows",
+   "kind": "trap",
+   "title": "pressure plate (Arrows)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Arrows row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "wall"
+   ],
+   "target": "a floor point + a wall point to shoot from",
+   "requires": "floor.js findWall - a wall 2.5-9 m away at 1.1 m, not a door",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 8
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.blade",
+   "kind": "trap",
+   "title": "pressure plate (Blades)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Blade row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": false,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "ceiling"
+   ],
+   "target": "a ceiling pivot + a swing direction",
+   "requires": "fits.js bladeSwing - a ceiling with 1.2 m of arm and a 30-55 degree clear swing",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.crusher",
+   "kind": "trap",
+   "title": "pressure plate (Crushers)",
+   "description": "A wide flagstone, its edges a little too clean.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Crusher row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 2.4,
+   "attach": [
+    "floor",
+    "ceiling"
+   ],
+   "target": "a floor point + the ceiling over it",
+   "requires": "fits.js crusherCeiling - a flat ceiling 2.2-5 m up over the whole platform",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 2
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.boulder",
+   "kind": "trap",
+   "title": "trip wire (Boulders)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Boulder row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Pickpocket",
+   "triggerSize": 1.6,
+   "attach": [
+    "dungeon"
+   ],
+   "target": "a corridor's two ends + the wire's place along it",
+   "requires": "runs.js findRuns - a walled corridor 15 m+ with an escape to the side; the hand-placed record names the corridor by its two ends",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 1
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.rockfall",
+   "kind": "trap",
+   "title": "pressure plate (Rockfall)",
+   "description": "A flagstone sits loose in the floor. Cracks run across the ceiling above it.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Rockfall row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "ceiling"
+   ],
+   "target": "a floor point + the ceiling over it",
+   "requires": "fits.js rockfallCeiling - a ceiling 2.4 m+ over the spot and its four Area points",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.log",
+   "kind": "trap",
+   "title": "pressure plate (Logs)",
+   "description": "A flagstone sits loose in the floor. Above, a heavy log hangs on chains, pulled back to the ceiling.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Log row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "ceiling"
+   ],
+   "target": "a ceiling pivot + a swing direction",
+   "requires": "fits.js logSwing - a ceiling 2.3-5 m up with room for a 1.2-2.4 m log to swing 70 degrees each way",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.glyph",
+   "kind": "trap",
+   "title": "glowing glyph (Glyphs)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Glyph row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Mysticism",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor"
+   ],
+   "target": "a floor point + its normal (the trigger plate)",
+   "requires": "floor.js floorAt - a level 1.6 m plate with head room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    },
+    "Silence": {
+     "type": "bool",
+     "default": true
+    },
+    "Curse": {
+     "type": "bool",
+     "default": true
+    },
+    "Blindness": {
+     "type": "bool",
+     "default": true
+    },
+    "Teleport": {
+     "type": "bool",
+     "default": true
+    }
+   },
+   "assets": [],
+   "spells": [
+    "fire",
+    "frost",
+    "shock",
+    "paralysis",
+    "silence",
+    "curse",
+    "blindness",
+    "teleport"
+   ]
+  },
+  {
+   "id": "dungeon-traps.gas",
+   "kind": "trap",
+   "title": "vent (GasVents)",
+   "description": "An iron vent is set into the floor. Something hisses faintly beneath it.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Gas row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.2,
+   "attach": [
+    "floor"
+   ],
+   "target": "a floor point + its normal (the trigger plate)",
+   "requires": "floor.js floorAt - a level 1.6 m plate with head room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.squareceiling",
+   "kind": "trap",
+   "title": "pressure plate (SquareCeilings)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the SquareCeiling row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": false,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "room"
+   ],
+   "target": "a room's centre, half extents and its doors",
+   "requires": "rooms.js findRooms - a closed room 3-12 m across and 2.4-6 m high with every gap a door; the hand-placed record names the room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 1
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.rectceiling",
+   "kind": "trap",
+   "title": "pressure plate (RectCeilings)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the RectCeiling row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": false,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "room"
+   ],
+   "target": "a room's centre, half extents and its doors",
+   "requires": "rooms.js findRooms - a closed room 3-12 m across and 2.4-6 m high with every gap a door; the hand-placed record names the room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 1
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.beartrap",
+   "kind": "trap",
+   "title": "bear trap (BearTraps)",
+   "description": "Toothed iron jaws lie open on the floor, half hidden in the grime.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the BearTrap row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 0.75,
+   "attach": [
+    "floor"
+   ],
+   "target": "a floor point + its normal (the trigger plate)",
+   "requires": "floor.js floorAt - a level 1.6 m plate with head room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.dart",
+   "kind": "trap",
+   "title": "pressure plate (PoisonDarts)",
+   "description": "A flagstone sits a little loose in the floor. A tiny hole is bored into a nearby wall.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Dart row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "wall"
+   ],
+   "target": "a floor point + a wall point to shoot from",
+   "requires": "floor.js findWall - a wall 2.5-9 m away at 1.1 m, not a door",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 4
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.alarm",
+   "kind": "trap",
+   "title": "alarm plate (AlarmPlates)",
+   "description": "A flagstone sits a little loose in the floor. A thin chain runs from it into a crack in the wall.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Alarm row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor"
+   ],
+   "target": "a floor point + its normal (the trigger plate)",
+   "requires": "floor.js floorAt - a level 1.6 m plate with head room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.net",
+   "kind": "trap",
+   "title": "trip wire (Nets)",
+   "description": "A thin wire is stretched low across the floor. High above, something bundled hangs in the dark.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Net row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Pickpocket",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "ceiling"
+   ],
+   "target": "a floor point + the ceiling over it",
+   "requires": "fits.js rockfallCeiling - the same ceiling the rockfall asks for",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.flamejet",
+   "kind": "trap",
+   "title": "pressure plate (FlameJets)",
+   "description": "A flagstone sits a little loose in the floor. The wall beside it is scorched black around an iron nozzle.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the FlameJet row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "wall"
+   ],
+   "target": "a floor point + a wall point to jet from",
+   "requires": "floor.js findWall - a wall 1.5-4.5 m away at 1.0 m",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.spearwall",
+   "kind": "trap",
+   "title": "pressure plate (SpearWalls)",
+   "description": "A flagstone sits a little loose in the floor. Three dark holes are bored into the wall beside it.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the SpearWall row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "wall"
+   ],
+   "target": "a floor point + a wall point to thrust from",
+   "requires": "floor.js findWall - a wall 1-2.6 m away at 1.05 m",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.chest",
+   "kind": "trap",
+   "title": "trapped chest / mimic (TrappedChests)",
+   "description": "A sturdy chest, bound in iron.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the Chest row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "floor",
+    "chest"
+   ],
+   "target": "a treasure pile + the floor under it",
+   "requires": "place.js placeChests - a treasure pile with open floor round it; the hand-placed record names the loot pile",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    },
+    "MimicPercent": {
+     "type": "int",
+     "min": 0,
+     "max": 100,
+     "default": 35
+    },
+    "MimicSounds": {
+     "type": "enum",
+     "options": [
+      "Mimic Voice",
+      "Vanilla sounds"
+     ],
+     "default": 0
+    },
+    "MimicTextures": {
+     "type": "enum",
+     "options": [
+      "Low resolution",
+      "Standard resolution",
+      "HD"
+     ],
+     "default": 1
+    }
+   },
+   "assets": [
+    "vendor/dungeon-traps/Textures/2848_0-0.png",
+    "vendor/dungeon-traps/Textures/2848_0-1.png",
+    "vendor/dungeon-traps/Textures/2848_0-2.png",
+    "vendor/dungeon-traps/Textures/2848_0-3.png",
+    "vendor/dungeon-traps/Textures/2848_1-0.png",
+    "vendor/dungeon-traps/Textures/2848_1-1.png",
+    "vendor/dungeon-traps/Textures/2848_1-2.png",
+    "vendor/dungeon-traps/Textures/2848_1-3.png",
+    "vendor/dungeon-traps/Textures/2848_2-0.png",
+    "vendor/dungeon-traps/Textures/2848_2-1.png",
+    "vendor/dungeon-traps/Textures/2848_2-2.png",
+    "vendor/dungeon-traps/Textures/2848_2-3.png",
+    "vendor/dungeon-traps/Textures/2848_3-0.png",
+    "vendor/dungeon-traps/Textures/2848_3-1.png",
+    "vendor/dungeon-traps/Textures/2848_3-2.png",
+    "vendor/dungeon-traps/Textures/2848_3-3.png",
+    "vendor/dungeon-traps/Textures/2848_4-0.png",
+    "vendor/dungeon-traps/Textures/2848_4-1.png",
+    "vendor/dungeon-traps/Textures/2848_4-2.png",
+    "vendor/dungeon-traps/Textures/2848_4-3.png",
+    "vendor/dungeon-traps/Textures/2848_5-0.png",
+    "vendor/dungeon-traps/Textures/2848_5-1.png",
+    "vendor/dungeon-traps/Textures/2848_5-2.png",
+    "vendor/dungeon-traps/Textures/2848_5-3.png",
+    "vendor/dungeon-traps/Textures/2848_5-4.png",
+    "vendor/dungeon-traps/Textures/2848_6-0.png",
+    "vendor/dungeon-traps/Textures/2848_6-1.png",
+    "vendor/dungeon-traps/Textures/2848_6-2.png",
+    "vendor/dungeon-traps/Textures/2848_6-3.png",
+    "vendor/dungeon-traps/Textures/2848_6-4.png",
+    "vendor/dungeon-traps/Textures/2848_7-0.png",
+    "vendor/dungeon-traps/Textures/2848_7-1.png",
+    "vendor/dungeon-traps/Textures/2848_7-2.png",
+    "vendor/dungeon-traps/Textures/2848_7-3.png",
+    "vendor/dungeon-traps/Textures/2848_7-4.png",
+    "vendor/dungeon-traps/Textures/2848_8-0.png",
+    "vendor/dungeon-traps/Textures/2848_8-1.png",
+    "vendor/dungeon-traps/Textures/2848_8-2.png",
+    "vendor/dungeon-traps/Textures/2848_8-3.png",
+    "vendor/dungeon-traps/Textures/2848_8-4.png",
+    "vendor/dungeon-traps/Textures/2848_9-0.png",
+    "vendor/dungeon-traps/Textures/2848_9-1.png",
+    "vendor/dungeon-traps/Textures/2848_9-2.png",
+    "vendor/dungeon-traps/Textures/2848_9-3.png",
+    "vendor/dungeon-traps/Textures/2848_9-4.png",
+    "vendor/dungeon-traps/Textures/2848_10-0.png",
+    "vendor/dungeon-traps/Textures/2848_10-1.png",
+    "vendor/dungeon-traps/Textures/2848_11-0.png",
+    "vendor/dungeon-traps/Textures/2848_11-1.png",
+    "vendor/dungeon-traps/Textures/2848_12-0.png",
+    "vendor/dungeon-traps/Textures/2848_12-1.png",
+    "vendor/dungeon-traps/Textures/2848_13-0.png",
+    "vendor/dungeon-traps/Textures/2848_13-1.png",
+    "vendor/dungeon-traps/Textures/2848_14-0.png",
+    "vendor/dungeon-traps/Textures/2848_14-1.png",
+    "vendor/dungeon-traps/Textures/2848_15-0.png",
+    "vendor/dungeon-traps/Textures/2848_15-1.png",
+    "vendor/dungeon-traps/Textures/2848_15-2.png",
+    "vendor/dungeon-traps/Textures/2848_15-3.png",
+    "vendor/dungeon-traps/Textures/2848_16-0.png",
+    "vendor/dungeon-traps/Textures/2848_16-1.png",
+    "vendor/dungeon-traps/Textures/2848_16-2.png",
+    "vendor/dungeon-traps/Textures/2848_16-3.png",
+    "vendor/dungeon-traps/Textures/2848_17-0.png",
+    "vendor/dungeon-traps/Textures/2848_17-1.png",
+    "vendor/dungeon-traps/Textures/2848_17-2.png",
+    "vendor/dungeon-traps/Textures/2848_17-3.png",
+    "vendor/dungeon-traps/Textures/2848_18-0.png",
+    "vendor/dungeon-traps/Textures/2848_18-1.png",
+    "vendor/dungeon-traps/Textures/2848_18-2.png",
+    "vendor/dungeon-traps/Textures/2848_18-3.png",
+    "vendor/dungeon-traps/Textures/2848_19-0.png",
+    "vendor/dungeon-traps/Textures/2848_19-1.png",
+    "vendor/dungeon-traps/Textures/2848_19-2.png",
+    "vendor/dungeon-traps/Textures/2848_19-3.png",
+    "vendor/dungeon-traps/Textures/2848_20-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_0-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_0-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_0-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_0-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_1-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_1-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_1-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_1-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_2-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_2-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_2-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_2-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_3-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_3-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_3-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_3-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_4-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_4-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_4-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_4-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_5-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_5-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_5-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_5-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_5-4.png",
+    "vendor/dungeon-traps/Textures/Low/2851_6-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_6-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_6-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_6-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_6-4.png",
+    "vendor/dungeon-traps/Textures/Low/2851_7-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_7-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_7-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_7-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_7-4.png",
+    "vendor/dungeon-traps/Textures/Low/2851_8-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_8-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_8-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_8-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_8-4.png",
+    "vendor/dungeon-traps/Textures/Low/2851_9-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_9-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_9-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_9-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_9-4.png",
+    "vendor/dungeon-traps/Textures/Low/2851_10-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_10-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_11-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_11-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_12-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_12-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_13-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_13-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_14-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_14-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_15-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_15-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_15-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_15-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_16-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_16-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_16-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_16-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_17-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_17-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_17-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_17-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_18-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_18-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_18-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_18-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_19-0.png",
+    "vendor/dungeon-traps/Textures/Low/2851_19-1.png",
+    "vendor/dungeon-traps/Textures/Low/2851_19-2.png",
+    "vendor/dungeon-traps/Textures/Low/2851_19-3.png",
+    "vendor/dungeon-traps/Textures/Low/2851_20-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_0-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_0-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_0-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_0-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_1-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_1-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_1-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_1-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_2-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_2-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_2-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_2-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_3-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_3-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_3-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_3-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_4-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_4-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_4-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_4-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_5-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_5-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_5-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_5-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_5-4.png",
+    "vendor/dungeon-traps/Textures/HD/2852_6-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_6-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_6-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_6-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_6-4.png",
+    "vendor/dungeon-traps/Textures/HD/2852_7-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_7-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_7-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_7-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_7-4.png",
+    "vendor/dungeon-traps/Textures/HD/2852_8-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_8-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_8-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_8-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_8-4.png",
+    "vendor/dungeon-traps/Textures/HD/2852_9-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_9-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_9-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_9-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_9-4.png",
+    "vendor/dungeon-traps/Textures/HD/2852_10-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_10-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_11-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_11-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_12-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_12-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_13-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_13-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_14-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_14-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_15-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_15-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_15-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_15-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_16-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_16-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_16-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_16-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_17-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_17-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_17-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_17-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_18-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_18-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_18-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_18-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_19-0.png",
+    "vendor/dungeon-traps/Textures/HD/2852_19-1.png",
+    "vendor/dungeon-traps/Textures/HD/2852_19-2.png",
+    "vendor/dungeon-traps/Textures/HD/2852_19-3.png",
+    "vendor/dungeon-traps/Textures/HD/2852_20-0.png",
+    "vendor/dungeon-traps/Sound/2848.ogg",
+    "vendor/dungeon-traps/Sound/2849.ogg",
+    "vendor/dungeon-traps/Sound/2850.ogg"
+   ],
+   "note": "The mimic draws archives 2848 / 2851 / 2852 and the three cries; which archive is the MimicTextures setting. Every other kind is built from the dungeon's own floor and wall material, so it carries no art of its own."
+  },
+  {
+   "id": "dungeon-traps.closingwalls",
+   "kind": "trap",
+   "title": "pressure plate (ClosingWalls)",
+   "description": "A flagstone sits a little loose in the floor.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the ClosingWalls row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": false,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "room"
+   ],
+   "target": "a room's centre, half extents and its doors",
+   "requires": "rooms.js findRooms - a closed room 3-12 m across and 2.4-6 m high with every gap a door; the hand-placed record names the room",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 1
+    }
+   },
+   "assets": []
+  },
+  {
+   "id": "dungeon-traps.trappeddoor",
+   "kind": "trap",
+   "title": "door trap (TrappedDoors)",
+   "description": "A hair-thin wire runs from the edge of this door into the frame.",
+   "law": "src/systems/dungeon/traps/place.js placeTraps -> the TrappedDoor row; the Rust twin crates/tuo-stages/src/dungeon_traps/place.rs",
+   "hideable": true,
+   "disarmSkill": "Lockpicking",
+   "triggerSize": 1.6,
+   "attach": [
+    "door"
+   ],
+   "target": "an action door",
+   "requires": "place.js placeDoors - a closed plain action door; the hand-placed record names the door",
+   "settings": {
+    "Enabled": {
+     "type": "bool",
+     "default": true
+    },
+    "MaxPerDungeon": {
+     "type": "int",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   },
+   "assets": []
+  }
+ ]
+}

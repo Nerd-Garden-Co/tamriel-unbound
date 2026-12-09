@@ -1,0 +1,66 @@
+Quest: AZCULTEXITDEXTERIORS_DESOL1
+    DisplayName: SIGIL Desolation Event 1 (Near Ruins) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You have an unexpected find in the form of a _item1_
+<ce> that lies a stone's throw from a dead crow.
+<--->
+<ce> You have an unexpected find in the form of a _item1_
+<ce> that lies near the skull of a large beast. 
+<--->
+<ce> You have an unexpected find in the form of a _item1_
+<ce> that lies close to worn out and torn clothes
+<ce> of unlucky adventurer.
+
+Message:  1021
+<ce> You have an unexpected find in the form of a _item2_
+<ce> that lies a stone's throw from a dead crow.
+<--->
+<ce> You have an unexpected find in the form of a _item2_
+<ce> that lies near the skull of a large beast. 
+<--->
+<ce> You have an unexpected find in the form of a _item2_
+<ce> that lies close to worn out and torn clothes
+<ce> of unlucky adventurer.
+
+QBN:
+
+Item _item1_ gem
+Item _item2_ deed
+
+Clock _cooldown_ 00:02
+
+---- Quest startup
+play sound whistling_wind_3 every 0 minutes 1 times
+pick one of _luckyfind1_ _luckyfind2_
+start timer _cooldown_
+
+_luckyfind1_ task:
+    say 1020
+    get item _item1_
+    make _item1_ permanent
+
+_luckyfind2_ task:
+    say 1021
+    get item _item2_
+    make _item2_ permanent
+
+_cooldown_ task:
+    end quest

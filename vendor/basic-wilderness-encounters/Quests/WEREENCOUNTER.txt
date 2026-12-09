@@ -1,0 +1,69 @@
+Quest: WEREENCOUNTER
+DisplayName: Basic Wilderness Encounters - Were-creatures
+
+QRC:
+
+Message:  1017
+<ce> You get the feeling a monstrous beast is hunting you!
+<--->
+<ce> You sense you're being stalked by some monstrous beast!
+<--->
+<ce> A primal fear suddenly overwhelms you!
+
+QBN:
+
+Foe _werewolf_ is Werewolf
+Foe _wereboar_ is Wereboar
+Foe _2werewolf_ is 2 Werewolf
+Foe _2wereboar_ is 2 Wereboar
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _werewolves_ _wereboars_ _2werewolves_ _2wereboars_ _3werewolves_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _werewolf_ infighting true
+    change foe _werewolf_ team 9
+    change foe _wereboar_ infighting true
+    change foe _wereboar_ team 9
+    change foe _2werewolf_ infighting true
+    change foe _2werewolf_ team 9
+    change foe _2wereboar_ infighting true
+    change foe _2wereboar_ team 9
+    clear _infighting_
+
+
+_werewolves_ task:
+	create foe _werewolf_ every 0 minutes 1 times with 100% success
+
+_wereboars_ task:
+	create foe _wereboar_ every 0 minutes 1 times with 100% success
+
+_2werewolves_ task:
+	create foe _2werewolf_ every 0 minutes 1 times with 100% success
+
+_2wereboars_ task:
+	create foe _2wereboar_ every 0 minutes 1 times with 100% success
+
+_3werewolves_ task:
+	create foe _2werewolf_ every 0 minutes 1 times with 100% success
+	create foe _werewolf_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

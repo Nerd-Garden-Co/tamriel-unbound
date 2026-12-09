@@ -1,0 +1,221 @@
+Quest: TEMPLE15
+DisplayName: Icons for Ceremony
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>       Glad to see a friendly face in our humble temple, %pcf!
+<ce>      An important ceremony is scheduled for one of the wealthy
+<ce>       patrons of the __questgiver_ and we need 2 Holy Icons to
+<ce>                      complete the preparations.
+<ce>     Unfortunately, we don't have any Holy Icons left at hand and
+<ce>    a new batch from the icon painter will not be available until
+<ce>         a month after the ceremony, so we need to find what
+<ce>              we're looking for right in ___questgiver_.
+<ce>       Are you ready to become a helping hand for the brethren?
+
+RefuseQuest:  [1001]
+<ce>         Apparently finding items for the needs of the temple
+<ce>                   is too important for you, %pcf.
+
+AcceptQuest:  [1002]
+<ce>              You have three places where you can go for
+<ce>              the icons we need. The first is in _house_
+<ce>          where a Thieves Guild agent recently made a small
+<ce>              cache. The second is in the _tavern_ where
+<ce>                a priest from another region can give
+<ce>           the icon if you convince him. The third icon is
+<ce>             in _shop_ with an owner who has become very
+<ce>            afraid of the walking dead in the last month.
+<ce>          Remember, we only need two icons. Good luck, %pcf.
+
+QuestComplete:  [1004]
+<ce>        Good! The abbot of the temple gave his blessing to you
+<ce>  and payment for helping with the ceremony as a valuable assistant.
+<ce>                 Good luck with your endeavors, %pcn.
+
+QuestLogEntry:  [1010]
+%qdt:
+ __questgiver_ want me to bring
+ two holy icons from three possible 
+ locations: _house_ that probably
+ have enemies being prepared for
+ potential intruders, _tavern_ 
+ with a cleric that needs to be persuaded
+ or _shop_ with shopkeeper being
+ afraid of the undead.
+ Choice of action and potential
+ order is mine, but I have only
+ =timer_ days left.
+
+Message:  1011
+<ce>          You speak to a priest from another region and talk
+<ce>            about the mission of your temple. After that,
+<ce>             you smoothly move on to a conversation about
+<ce>              the need for a ceremonial icon in a local
+<ce>             church. The priest proudly gives the icon to
+<ce>                         you and blesses it.
+
+Message:  1012
+<ce>              You speak to a priest from another region
+<ce>              and talk about the mission of your temple.
+<ce>               The conversation goes well at first, but
+<ce>                 the priest calmly and gently changes
+<ce>               the subject when you say that the local
+<ce>              temple needs an icon for the celebration.
+<ce>                       You leave with nothing.
+
+Message:  1013
+<ce>       Two thieves see you and prepare to defend their hideout.
+
+Message:  1014
+<ce>         The thieves are dead and the icon you needed was in
+<ce>              the backpack of one of the dead criminals.
+
+Message:  1015
+<ce>               The seller you want is numb with horror.
+<ce>            After a small pause, the skeleton attacks you.
+
+Message:  1016
+<ce>               The seller you want is numb with horror.
+<ce>             After a small pause, the ghost attacks you.
+
+Message:  1017
+<ce>        Praise the %god that you were here at this time, %ra!
+<ce>  I think the icon will be more useful to the __questgiver_ than to
+<ce>  me, and I give it to you as a reward from the bottom of my heart.
+<ce>                              Good luck!
+
+Message:  1018
+<ce>              You found the two icons the temple needed.
+
+Message:  1019
+%qdt:
+ I need to return to _questgiver_ in __questgiver_ as quick
+ as possible for the reward.
+
+QBN:
+Place _house_ local house
+Place _tavern_ local tavern
+Place _shop_ local shop
+Person _questgiver_ group Questor male
+Person _cleric_ group Cleric male
+
+Foe _th_ is 2 Burglar
+Foe _un1_ is 1 Skeletal_warrior
+Foe _un2_ is 1 Ghost
+Item _icon1_ item class 10 subclass 8
+Item _icon2_ item class 10 subclass 8
+Item _icon3_ item class 10 subclass 8
+Item _reward_ gold range 200 to 220
+
+Clock _timer_ 2.00:00
+Clock _thftimer_ 00:00
+Clock _untimer_ 00:00
+Clock _jobdone_ 00:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _cleric_ at _tavern_
+    pc at _house_ set _insidetf_
+    pc at _shop_ set _insideun_
+    pick one of _A1_ _A2_
+
+_check1_ task:
+    when skill Etiquette is at least 20
+
+variable _insidetf_
+variable _insideun_
+variable _A1_
+variable _A2_
+variable _untimer_
+
+_timer_ task:
+    change repute with _questgiver_ by -1
+    end quest
+
+_click1_ task:
+    clicked npc _cleric_
+
+_outcome1_ task:
+    when _click1_ and _check1_
+    say 1011
+    get item _icon1_
+    hide npc _cleric_
+
+_outcome2_ task:
+    when _click1_ and not _check1_
+    say 1012
+    hide npc _cleric_
+
+_ambthf_ task:
+    when _insidetf_
+    start timer _thftimer_
+
+_thftimer_ task:
+    say 1013
+    create foe _th_ every 0 minutes 1 times with 100% success
+
+_kill1_ task:
+    killed 2 _th_
+    say 1014
+    get item _icon2_
+
+_ambun_ task:
+    when _insideun_
+    start timer _untimer_
+
+_spawnskel_ task:
+    when _untimer_ and _A1_
+    say 1015
+    create foe _un1_ every 0 minutes 1 times with 100% success
+
+_spawnghos_ task:
+    when _untimer_ and _A2_
+    say 1016
+    create foe _un2_ every 0 minutes 1 times with 100% success
+
+_killun1_ task:
+    killed 1 _un1_
+
+_killun2_ task:
+    killed 1 _un2_
+
+_kill2_ task:
+    when _killun1_ or _killun2_
+    say 1017
+    get item _icon3_
+
+_remark1_ task:
+    when _outcome1_ and _kill1_
+    start timer _jobdone_
+    clear _insideun_
+
+_remark2_ task:
+    when _outcome1_ and _kill2_
+    start timer _jobdone_
+    clear _insidetf_
+
+_remark3_ task:
+    when _kill1_ and _kill2_
+    start timer _jobdone_
+    hide npc _cleric_
+
+_jobdone_ task:
+    say 1018
+    log 1019 step 1
+    remove log step 0
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_victory_ task:
+    when _qgclicked_ and _jobdone_
+    give pc _reward_
+    change repute with _questgiver_ by +2
+    end quest
+
+_clearclick1_ task:
+    when _qgclicked_ and not _jobdone_
+    clear _qgclicked_ _clearclick1_

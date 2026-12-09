@@ -1,0 +1,178 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE LivelyCities.LivelyCitiesMod (fields: ['npcFlagHideDay', 'npcFlagHideNight', 'npcFlagHideWeather', 'mod'])
+
+---- LivelyCitiesMod::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         LivelyCitiesMod::mod
+  IL_025c: ldsfld         LivelyCitiesMod::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- LivelyCitiesMod::Awake rva=2072
+  maxstack=8 locals_sig=None size=17
+  IL_0273: call           LivelyCitiesMod::InitMod
+  IL_0278: ldsfld         LivelyCitiesMod::mod
+  IL_027d: ldc.i4.1       
+  IL_027e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0283: ret            
+
+---- LivelyCitiesMod::InitMod rva=2084
+  maxstack=2 locals_sig=None size=136
+  IL_0290: ldstr          "Begin mod init: LivelyCities"
+  IL_0295: call           UnityEngine.Debug::Log
+  IL_029a: ldnull         
+  IL_029b: ldftn          LivelyCitiesMod::UpdateExteriorNPCs_OnEnterLocationRect
+  IL_02a1: newobj         OnEnterLocationRectEventHandler::.ctor
+  IL_02a6: call           DaggerfallWorkshop.PlayerGPS::add_OnEnterLocationRect
+  IL_02ab: ldnull         
+  IL_02ac: ldftn          LivelyCitiesMod::UpdateExteriorNPCs_OnWeatherChange
+  IL_02b2: newobj         OnWeatherChangeHandler::.ctor
+  IL_02b7: call           DaggerfallWorkshop.Game.WeatherManager::add_OnWeatherChange
+  IL_02bc: ldnull         
+  IL_02bd: ldftn          LivelyCitiesMod::UpdateExteriorNPCs
+  IL_02c3: newobj         OnDawnEventHandler::.ctor
+  IL_02c8: call           DaggerfallWorkshop.WorldTime::add_OnDawn
+  IL_02cd: ldnull         
+  IL_02ce: ldftn          LivelyCitiesMod::UpdateExteriorNPCs
+  IL_02d4: newobj         OnDuskEventHandler::.ctor
+  IL_02d9: call           DaggerfallWorkshop.WorldTime::add_OnDusk
+  IL_02de: ldsfld         DaggerfallWorkshop.Utility.RDBLayout::NPCFlatArchives
+  IL_02e3: ldc.i4         1200
+  IL_02e8: callvirt       ::Add
+  IL_02ed: ldsfld         DaggerfallWorkshop.Utility.RDBLayout::NPCFlatArchives
+  IL_02f2: ldc.i4         10015
+  IL_02f7: callvirt       ::Contains
+  IL_02fc: brtrue.s       781
+  IL_02fe: ldsfld         DaggerfallWorkshop.Utility.RDBLayout::NPCFlatArchives
+  IL_0303: ldc.i4         10015
+  IL_0308: callvirt       ::Add
+  IL_030d: ldstr          "Finished mod init: LivelyCities"
+  IL_0312: call           UnityEngine.Debug::Log
+  IL_0317: ret            
+
+---- LivelyCitiesMod::UpdateExteriorNPCs_OnEnterLocationRect rva=2118
+  maxstack=8 locals_sig=None size=6
+  IL_0319: call           LivelyCitiesMod::UpdateExteriorNPCs
+  IL_031e: ret            
+
+---- LivelyCitiesMod::UpdateExteriorNPCs_OnWeatherChange rva=2118
+  maxstack=8 locals_sig=None size=6
+  IL_0319: call           LivelyCitiesMod::UpdateExteriorNPCs
+  IL_031e: ret            
+
+---- LivelyCitiesMod::UpdateExteriorNPCs rva=2120
+  maxstack=3 locals_sig=token(0x11000001) size=269
+  IL_032c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0331: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0336: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_033b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0340: stloc.0        
+  IL_0341: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0346: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_034b: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_0350: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_IsDay
+  IL_0355: stloc.1        
+  IL_0356: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_035b: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeatherManager
+  IL_0360: callvirt       DaggerfallWorkshop.Game.WeatherManager::get_IsRaining
+  IL_0365: stloc.2        
+  IL_0366: ldc.i4.0       
+  IL_0367: ldc.i4.1       
+  IL_0368: callvirt       DaggerfallWorkshop.PlayerGPS::IsPlayerInTown
+  IL_036d: brfalse        1080
+  IL_0372: ldnull         
+  IL_0373: stloc.3        
+  IL_0374: ldloc.0        
+  IL_0375: ldfld          DaggerfallWorkshop.Game.PlayerEnterExit::ExteriorParent
+  IL_037a: ldc.i4.1       
+  IL_037b: callvirt       methodspec:UnityEngine.GameObject::GetComponentsInChildren
+  IL_0380: stloc.s        local(0x0004)
+  IL_0382: ldc.i4.0       
+  IL_0383: stloc.s        local(0x0005)
+  IL_0385: br             1069
+  IL_038a: ldloc.s        local(0x0004)
+  IL_038c: ldloc.s        local(0x0005)
+  IL_038e: ldelem.ref     
+  IL_038f: stloc.s        local(0x0006)
+  IL_0391: ldloc.s        local(0x0006)
+  IL_0393: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_0398: stloc.3        
+  IL_0399: ldloc.3        
+  IL_039a: ldnull         
+  IL_039b: call           UnityEngine.Object::op_Inequality
+  IL_03a0: brfalse        1063
+  IL_03a5: ldloc.3        
+  IL_03a6: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_03ab: ldfld          NPCData::factionID
+  IL_03b0: brfalse.s      1063
+  IL_03b2: ldloc.3        
+  IL_03b3: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_03b8: ldfld          NPCData::flags
+  IL_03bd: ldc.i4.4       
+  IL_03be: and            
+  IL_03bf: ldc.i4.0       
+  IL_03c0: cgt.un         
+  IL_03c2: ldloc.2        
+  IL_03c3: and            
+  IL_03c4: stloc.s        local(0x0007)
+  IL_03c6: ldloc.3        
+  IL_03c7: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_03cc: ldfld          NPCData::flags
+  IL_03d1: ldc.i4.1       
+  IL_03d2: and            
+  IL_03d3: brfalse.s      1006
+  IL_03d5: ldloc.s        local(0x0006)
+  IL_03d7: callvirt       UnityEngine.Component::get_gameObject
+  IL_03dc: ldloc.1        
+  IL_03dd: brtrue.s       998
+  IL_03df: ldloc.s        local(0x0007)
+  IL_03e1: ldc.i4.0       
+  IL_03e2: ceq            
+  IL_03e4: br.s           999
+  IL_03e6: ldc.i4.0       
+  IL_03e7: callvirt       UnityEngine.GameObject::SetActive
+  IL_03ec: br.s           1063
+  IL_03ee: ldloc.3        
+  IL_03ef: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_03f4: ldfld          NPCData::flags
+  IL_03f9: ldc.i4.2       
+  IL_03fa: and            
+  IL_03fb: brfalse.s      1046
+  IL_03fd: ldloc.s        local(0x0006)
+  IL_03ff: callvirt       UnityEngine.Component::get_gameObject
+  IL_0404: ldloc.1        
+  IL_0405: brfalse.s      1038
+  IL_0407: ldloc.s        local(0x0007)
+  IL_0409: ldc.i4.0       
+  IL_040a: ceq            
+  IL_040c: br.s           1039
+  IL_040e: ldc.i4.0       
+  IL_040f: callvirt       UnityEngine.GameObject::SetActive
+  IL_0414: br.s           1063
+  IL_0416: ldloc.s        local(0x0006)
+  IL_0418: callvirt       UnityEngine.Component::get_gameObject
+  IL_041d: ldloc.s        local(0x0007)
+  IL_041f: ldc.i4.0       
+  IL_0420: ceq            
+  IL_0422: callvirt       UnityEngine.GameObject::SetActive
+  IL_0427: ldloc.s        local(0x0005)
+  IL_0429: ldc.i4.1       
+  IL_042a: add            
+  IL_042b: stloc.s        local(0x0005)
+  IL_042d: ldloc.s        local(0x0005)
+  IL_042f: ldloc.s        local(0x0004)
+  IL_0431: ldlen          
+  IL_0432: conv.i4        
+  IL_0433: blt            906
+  IL_0438: ret            
+
+---- LivelyCitiesMod::.ctor rva=2239
+  maxstack=8 locals_sig=None size=7
+  IL_043a: ldarg.0        
+  IL_043b: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0440: ret            

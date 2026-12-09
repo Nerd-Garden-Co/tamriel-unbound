@@ -1,0 +1,21 @@
+Quest: test
+DisplayName: Test
+-- Message panels
+QRC:
+
+
+
+
+
+QBN:
+Clock _delay_ 0:01
+
+Person _person_ named Lady_Northbridge
+
+--   Quest start-up:
+      start timer _delay_
+      add _person_ face
+
+_delay_ task:
+      drop _person_ face
+      end quest

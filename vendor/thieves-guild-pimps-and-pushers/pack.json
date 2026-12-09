@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "thieves-guild-pimps-and-pushers",
+  "title": "Thieves Guild Pimps And Pushers",
+  "version": "2.0",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "adult": true,
+  "switch": { "default": false, "description": "The Thieves Guild's prostitution and drug-running quests (Nexus 716). Adult: the pack reads only behind the Player Nudity setting and, online, a room that allows adult packs. The eight drug items, their pictures, spell icons and screen effect are a later lane's; the quests that sell drugs name item class 0 subclass 560-567." },
+  "online": "player",
+  "credits": {
+    "what": "The 17 quests TGPAP000-014, 017, 018 and the list QuestList-ThievesGuildPimpsAndPushers, verbatim out of the shipped zip; the drug items, pictures, icons, shader and script are not carried here",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/716"
+  },
+  "registry": {
+    "takes": "the 17 quests (`Quests/TGPAP000-014.txt`, `TGPAP017-018.txt`; 015/016 are the author's \"still to come\") and the list (`Quests/QuestList-ThievesGuildPimpsAndPushers.txt`, rows flag 0 - the pack's own `adult: true` gates them) byte for byte, and the author's readme; switch default off. NOT here: the bundle `Mods/thieves guild pimps and pushers.dfmod` (`ItemTemplates` 1560-1567, the drug pictures, `DrugSpellIcons`, `ScreenFx.shader`, the three scripts) - MB-I1's",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Thieves Guild Pimps And Pushers-716-2-0-1774467278` (Nexus 716), the `QuestPacks/Harbinger451/ThievesGuildPimpsAndPushers Quests` folder flattened to `Quests/`",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-Q3 (DIRECTIVE 40); the items and law MB-I1",
+    "sourceRecord": "-"
+  }
+}

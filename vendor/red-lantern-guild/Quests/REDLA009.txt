@@ -1,0 +1,208 @@
+-- Quest: Red Lantern Guild Quest REDLA009
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA009
+DisplayName: Deliver an Item of Questionable Provenance
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                     %pcf, I got a job for you if
+<ce>                 you're interested. We have an item of
+<ce>              questionable provenance that needs delivering
+<ce>                             to __tavern_.
+<ce>                            What do you say?
+                                     <--->
+<ce>                We need someone to deliver a certain item
+<ce>                 of questionable provenance to __tavern_.
+<ce>                      It needs to be done quickly.
+<ce>                         Can you manage that?
+
+RefuseQuest:  [1001]
+<ce>                    No matter. We always have someone
+<ce>                      more eager to take your place.
+
+AcceptQuest:  [1002]
+<ce>                  Great. Here's the item, a rare _item_.
+<ce>                 I can't tell you how we aquired it, from
+<ce>                whom or from where, suffice to say we need
+<ce>                  the Thieves Guild to fence it for us.
+<ce>                       It needs to be in __tavern_
+<ce>                  as soon as possible. _contact1_ will
+<ce>                   meet you there in _tavern_ and will
+<ce>                          pay you for the item.
+<ce> 
+<ce>                     Take the payment as your reward.
+<ce>               Frankly, we'll be glad to be rid of the thing.
+<ce>                      Be careful. There are various
+<ce>                    parties interested in getting this
+<ce>                     item for themselves, you may have
+<ce>                        a bit of trouble with their
+<ce>                      representatives, so be careful.
+
+QuestFail:  [1003]
+<ce>                  You have failed to get the _item_ to the
+<ce>                       Thieves Guild contact in time.
+
+QuestComplete:  [1004]
+<ce>                  I'm glad you made it through. These
+<ce>                 amateurs don't stand a chance against
+<ce>               our two organizations. Here's _gold_ gold,
+<ce>                that should suffice as payment. Good job.
+
+RumorsDuringQuest:  [1005]
+ I hear that _noble_ has had a very rare _item_ stolen. Is paying a bunch of cutthroats to get it back for %g2.
+ <--->
+ They say the Wharf Rats are after some rare _item_ that was stolen. Want it for themselves. Don't care who they have to kill to get it.
+ <--->
+ I'd hate to be the fool thief that stole that _item_ from _noble_. Everyone is after it. Hotter than a baked potato.
+ <--->
+ Someone stole _noble_'s _item_. Ha! Good! I hear %g1's a rotten scoundrel anyway. I'd shake the thief's hand.
+ <--->
+ _noble_ has offered a reward for the return of a stolen _item_. 1000 gold... can you believe it? Like anyone would trust %g2 to pay.
+
+RumorsPostfailure:  [1006]
+ _noble_'s _item_ just vanished into thin air it seems.
+
+RumorsPostsuccess:  [1007]
+ _noble_'s _item_ just vanished into thin air it seems.
+
+QuestorPostsuccess:  [1008]
+ Oh its you, %pcn. My reliable courier who can deliver anything against the odds.
+
+QuestorPostfailure:  [1009]
+ So, the courier who can't deliver the goods returns. What do you want?
+
+Message:  1020
+%qdt:
+ I am on my way to __tavern_
+ with an illicit _item_
+ for _contact1_, who will
+ meet me in _tavern_.
+ I was warned to watch out
+ for other interested parties
+ who also desire the item.
+
+Message:  1021
+%qdt:
+ I just got a note from _contact1_
+ saying %g was unable to meet me in
+ __tavern_, %g told me to
+ go to __safehouse_ instead,
+ and deliver the item to a
+ =contact2_ in _safehouse_.
+
+Message:  1022
+%qdt:
+ I managed to get the stolen _item_ to
+ a Thieves Guild contact for _questgiver_ 
+ of __questgiver_ in ___questgiver_
+ and was rewarded _gold_ gold.
+
+Message:  1023
+<ce>                           Are you still here?
+<ce>                     What part of "as soon as possible"
+<ce>                          didn't you understand?
+
+Message:  1030
+%pcn --
+ 
+ Sorry I couldn't meet you in __tavern_
+ as planned. The heat got too intense for me
+ to wait around. I've arranged an alternate
+ drop in __safehouse_. Look for a =contact2_
+ waiting for you in _safehouse_.
+ 
+ Watch your back,
+<ce> _contact1_
+
+Message:  1031
+<ce>                  A beautiful young woman bumps into you.
+<ce>              With a wink, she surreptitiously hands you a note,
+<ce>                then walks away as if nothing had happened.
+
+Message:  1035
+<ce>                   The Wharf Rats claim that _item_, you
+<ce>                       no good Thieves Guild stooge!
+
+Message:  1036
+<ce>                     _noble_ wants %g3 _item_ back you
+<ce>                             worthless thief!
+
+QBN:
+Item _item_ magic_item
+Item _note_ letter used 1030
+Item _gold_ gold
+
+Person _questgiver_ group Questor
+Person _contact1_ faction The_Thieves_Guild
+Person _contact2_ faction The_Thieves_Guild
+Person _noble_ group Noble remote
+
+Place _tavern_ remote tavern
+Place _safehouse_ remote house2
+
+Clock _deadline1_ 1.00:00 2.18:40
+Clock _deadline2_ 16.00:00 20.00:00
+
+Foe _enemy1_ is Thief
+Foe _enemy2_ is Warrior
+
+--	Quest start-up:
+	start timer _deadline1_ 
+	start timer _deadline2_ 
+	place npc _contact1_ at _tavern_
+	place npc _contact2_ at _safehouse_
+	log 1020 step 0 
+	get item _item_ 
+	create foe _enemy1_ every 60 minutes 30 times with 10% success
+	have _item_ set _haveitem_
+
+variable _haveitem_
+
+_deadline1_ task:
+	create foe _enemy2_ every 60 minutes 30 times with 10% success 
+	hide npc _contact1_ 
+	give pc _note_ notify 1031 
+	_note_ used do _readnote_ 
+
+variable _deadline2_
+
+_qgclicked_ task:
+	clicked npc _questgiver_
+	say 1023
+
+_readnote_ task:
+	remove log step 0
+	log 1021 step 1
+
+_contact1clicked_ task:
+	clicked npc _contact1_
+
+_contact2clicked_ task:
+	clicked npc _contact2_
+
+_success_ task:
+	when _haveitem_ and _contact1clicked_ or _contact2clicked_ 
+	give pc _gold_ 
+	change repute with _contact1_ by +5
+	remove log step 0
+	remove log step 1
+	log 1022 step 2
+	end quest 
+
+_injuredenemy1_ task:
+	injured _enemy1_ 
+	say 1035 
+
+_injuredenemy2_ task:
+	injured _enemy2_
+	say 1036
+
+_failure_ task:
+	when _deadline2_ and not _success_
+	say 1003
+	make _item_ permanent
+	change repute with _contact2_ by -2
+	remove log step 0
+	remove log step 1
+	end quest 

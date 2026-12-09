@@ -1,0 +1,133 @@
+Quest: AZCULTEXITCITY_CULTOFADEEP
+    DisplayName: SIGIL New Cults - Cult of the Deep (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Nice to meet you, %ra. I'm a member of a Cult 
+<ce> of the Deep. We try to perfect our skills as 
+<ce> healers and seers in hopes to eventually become part 
+<ce> of the Mages Guild. We see the ocean as true place
+<ce> where the world and Illiac Bay in particular been born  
+<ce> and treat waves with respect.
+<ce>
+<ce> Actually, if you can cast a spell allowing you to breathe water 
+<ce> I can give you a small mission to go to _location_ in 
+<ce> __location_ a place where other member of a Cult resides. 
+<ce> When you're inside cast breathe  water spell as special sign easily 
+<ce> recognizable by members of our cult, then give a package. 
+
+Message:  1021
+<ce> Fair enough. Still, hope nothing will make your travel dangerous, %ra. 
+
+Message:  1022
+<ce> You come across a resting traveler. This particular adventurer wear
+<ce> robes being decorated with pictures of Illiac Bay rivers and lakes. 
+
+Message:  1023
+<ce> Great! Remember: go to _location_ located in __location_, cast water 
+<ce> breathe spell near our member and give package when required.
+<ce> Our member will wait only for 11 days, so be careful.
+<ce> Good luck.
+
+Message:  1024
+%qdt:
+ I need to go to __location_ and when inside 
+ _location_ cast a water breathe spell.
+ My time is limited to 11 days.
+
+Message:  1025
+<ce> Seems like _person_ got a courier, instead of going here by himself.
+<ce> Anyway, thank you for doing this important work and helping our organization.
+<ce> Here is your payment as well.
+
+QBN:
+Place _location_ remote temple
+Person _person_ faction The_Mercenary_Mages
+Item _gold_ gold range 480 to 880
+Item _pack_ small_sack
+Foe _cult1_ is 1 Healer
+Foe _cult2_ is 1 Spellsword
+Foe _cultsum_ is 1 Ice_atronach
+
+Clock _cooldown_ 00:18
+Clock _wait_ 11.00:00
+Clock _notice_ 00:00
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _talking_ 
+    start timer _cooldown_
+    create foe _cult1_ every 0 minutes 1 times with 100% success
+    restrain foe _cult1_
+    pc at _location_ set _inside_
+
+_talking_ task:
+    say 1022
+
+_talk_ task:
+    clicked foe _cult1_
+    prompt 1020 yes _mission_ no _no_
+
+_no_ task:
+    say 1021
+    remove foe _cult1_
+
+_cooldown_ task:
+    end quest
+
+_mission_ task:
+    say 1023
+    stop timer _cooldown_
+    start timer _wait_
+    get item _pack_
+    log 1024 step 0
+    remove foe _cult1_
+
+_wait_ task:
+    end quest
+
+_inside_ task:
+    create foe _cult2_ every 0 minutes 1 times with 100% success
+    restrain foe _cult2_
+    cast WaterBreathing effect do _sign_
+
+_sign_ task:
+    start timer _notice_
+
+_notice_ task:
+    say 1025
+    take _pack_ from pc
+    get item _gold_
+    make _gold_ permanent
+    end quest
+
+_injury1_ task:
+    injured _cult1_
+    cast Heal spell on _cult1_
+    cast Shield spell on _cult1_
+    create foe _cultsum_ every 0 minutes 1 times with 100% success
+    end quest
+
+_injury2_ task:
+    injured _cult2_
+    cast Heal spell on _cult2_
+    cast Shield spell on _cult2_
+    cast Feet_of_Notorgo spell on _cult2_
+    end quest
+

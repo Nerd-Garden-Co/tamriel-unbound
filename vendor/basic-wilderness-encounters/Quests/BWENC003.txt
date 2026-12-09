@@ -1,0 +1,102 @@
+Quest: BWENC003
+DisplayName: Basic Wilderness Encounters By Night
+
+QRC:
+  
+
+QBN:
+
+Clock _end_ 00:01
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _end_
+    setvar _active_
+
+variable _active_
+
+_teleportcheck_ task:
+	end quest
+
+_entersanywhere_ task:
+	when pc enters city
+	when pc enters village
+	when pc enters farmhome
+	when pc enters hamlet
+	when pc enters cult
+	when pc enters templehome
+	when pc enters wealthyhome
+	when pc enters tavernhome
+	when pc enters poorhome
+	when pc enters graveyard
+	when pc enters keep
+	when pc enters labyrinth
+	when pc enters ruin
+	when pc enters coven
+	end quest
+
+_ocean_ task:
+    climate ocean
+
+_landencounters_ task:
+    when _active_ and not _ocean_
+    pick one of _one_ _one_ _one_ _two_ _two_ _three_
+
+_one_ task:
+    pick one of _humans_ _vermin_ _orcs_ _undead_ _werecreatures_
+
+_two_ task:
+    pick one of _humans_ _vermin_ _orcs_ _undead_ _werecreatures_
+    pick one of _humans_ _vermin_ _undead_ _werecreatures_ _magics_
+
+_three_ task:
+    pick one of _humans_ _vermin_ _undead_ _werecreatures_ _magics_
+    pick one of _undead_ _werecreatures_ _magics_ _monsters_ _daedra_ _witches_
+
+_humans_ task:
+    pick one of _thieves0_ _assassins0_ _mercenaries0_ _sorcerers0_ _rangers_ _necromancers0_
+
+_thieves0_ task:
+    start quest THIEENCOUNTER0
+
+_assassins0_ task:
+    start quest ASSAENCOUNTER0
+
+_mercenaries0_ task:
+    start quest MERCENCOUNTER0
+
+_rangers_ task:
+    start quest RANGENCOUNTER
+
+_sorcerers0_ task:
+    start quest SORCENCOUNTER0
+
+_necromancers0_ task:
+    start quest NECRENCOUNTER0
+
+_vermin_ task:
+    start quest VERMENCOUNTER
+
+_orcs_ task:
+    start quest ORCSENCOUNTER
+
+_undead_ task:
+    start quest UNDEENCOUNTER
+
+_monsters_ task:
+    start quest MONSENCOUNTER
+
+_werecreatures_ task:
+    start quest WEREENCOUNTER
+
+_magics_ task:
+    start quest MAGIENCOUNTER
+
+_daedra_ task:
+    start quest DAEDENCOUNTER
+
+_witches_ task:
+    start quest WITCENCOUNTER0
+
+_end_ task:
+    end quest

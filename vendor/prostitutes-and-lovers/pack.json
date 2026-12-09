@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "prostitutes-and-lovers",
+  "title": "Prostitutes And Lovers",
+  "version": "1.9",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "adult": true,
+  "switch": { "default": false, "description": "Assignations with prostitutes, commoners, nobles and courtesans, Dibella's rites, love affairs (Nexus 102). Adult: every quest is flagged X, so the pack reads only behind the Player Nudity setting and, online, a room that allows adult packs." },
+  "online": "player",
+  "credits": {
+    "what": "The 24 quests PROST000-023 and the list QuestList-ProstitutesAndLovers, verbatim out of the shipped zip",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/102"
+  },
+  "registry": {
+    "takes": "the 24 quests (`Quests/PROST000-023.txt`) and the list (`Quests/QuestList-ProstitutesAndLovers.txt`, every row flag X) byte for byte, and the author's readme; an adult pack - `adult: true`, switch default off",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Prostitutes And Lovers-102-1-9-1746037799` (Nexus 102), the `QuestPacks/Harbinger451/ProstitutesAndLovers Quests` folder flattened to `Quests/`",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-Q3 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

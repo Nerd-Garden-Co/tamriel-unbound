@@ -1,0 +1,181 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 3 of 8 - the delve. Started by the line's runner: Idrenn's letter,
+-- then the Ember Hall, a circle of the Scions of the Razor in a remote dungeon as a Mages Guild quest sends one
+-- (M0B30Y04's `reveal` and `place foe`): slay their Razor-Bearer, take the ash-sigil he carries (`give item` to a foe
+-- before it is placed, as B0B81Y02's map). The branch is the player's, asked when the sigil is in hand: carry it to
+-- the Wardkeepers, or sell it to a conjurer of the Mages Guild who has been asking after Dagon's marks (the Mages
+-- Guild's standing on the sheet - the Guild's interest in the doors begins here, before any book is written).
+Quest: QLOT03
+DisplayName: The Ember Hall
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        The Scions have moved their circle. Idrenn Saule
+<ce>                   has stopped waiting.
+
+QuestComplete:  [1004]
+<ce>        "For the Hall," Idrenn says, and pays _gold_ gold.
+
+QuestLogEntry:  [1010]
+%qdt:
+ Idrenn Saule's watchers have found the Ember
+ Hall: a circle of the Scions of the Razor in
+ __hall_, led by a Razor-Bearer, =bearer_. I am to
+ break the circle, take the sigil the Bearer
+ carries, and bring it to Idrenn at _temple_ in
+ __temple_.
+
+Message:  1011
+%pcn,
+
+     The name you brought was a true one. My
+ watchers followed the sigil-buyers to __hall_,
+ and came back with burns. The circle is led by
+ one they call the Razor-Bearer. He carries the
+ sigil the others are stamped from. Take it from
+ him and bring it to me.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>        The temple runner again, with a letter and a
+<ce>        warning: "She says the deep places are warm."
+
+Message:  1013
+<ce>       =bearer_, Razor-Bearer of the Scions, is dead. The
+<ce>        braziers gutter one by one, and the chant that
+<ce>                  was under them stops.
+
+Message:  1014
+Idrenn Saule? She sent watchers into the deep places. Not all came back.
+<--->
+The Scions of the Razor? Fire-cultists. They say Dagon owes them a door.
+<--->
+A conjurer of the Mages Guild has been paying for ash-sigils, they say. Paying well.
+
+Message:  1015
+<ce>        Heat, where there should be cold stone. Braziers
+<ce>        in a ring, and a chant in a tongue the Bay forgot.
+<ce>                   The Ember Hall is here.
+
+Message:  1016
+<ce>       In the Bearer's hand: a disc of fired ash the size
+<ce>       of a palm, a razor's edge cut into its face. The
+<ce>       sigil the Scions stamp their own from. It is warm,
+<ce>                  and it does not cool.
+
+Message:  1017
+<ce>       A disc of fired ash with a razor cut into its face,
+<ce>       warm as a hearthstone. The Scions' own sigil.
+
+Message:  1018
+%qdt:
+ I have the Scions' sigil. A conjurer of the Mages
+ Guild has been paying for such things; the Order
+ has not. Idrenn Saule is waiting at _temple_ in
+ __temple_.
+
+Message:  1020
+<ce>       The sigil is warm in your hand. A Mages Guild
+<ce>       courier has been following you since the road,
+<ce>        and names a price for it. The Wardkeepers have
+<ce>                     named none.
+
+Message:  1021
+Carry it to Idrenn Saule and the Wardkeepers.
+
+Message:  1022
+Sell it to the Mages Guild's conjurer. The Order can read a copy.
+
+Message:  1026
+<ce>       Idrenn takes the sigil in a cloth and does not
+<ce>       touch it. "The Bearer's own. They will not stamp
+<ce>        another soon." She sets the cloth on the altar
+<ce>        beside her candle. "The Order owes you. That is
+<ce>                  not a thing it says often."
+
+Message:  1027
+<ce>       The courier pays in Guild coin and is gone with
+<ce>       the sigil before the heat has left your palm. A
+<ce>       week later a temple runner brings Idrenn's purse
+<ce>        and a single line: "The Guild has it. I hope
+<ce>                   they know what it is."
+
+-- Symbols used in the QRC file:
+--
+--               %pcn occurs 1 time.
+--               %qdt occurs 2 times.
+--             _gold_ occurs 1 time.
+--           _temple_ occurs 3 times.
+--          __temple_ occurs 3 times.
+--            __hall_ occurs 2 times.
+--           =bearer_ occurs 2 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _sigil_ talisman used 1017
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+
+Place _temple_ remote temple
+Place _hall_ remote dungeon
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+Foe _bearer_ is Sorcerer
+Foe _initiate_ is Mage
+Foe _initiate2_ is Mage
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	place npc _idrenn_ at _temple_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	reveal _hall_
+	give item _sigil_ to _bearer_
+	place foe _bearer_ at _hall_
+	place foe _initiate_ at _hall_
+	place foe _initiate2_ at _hall_
+	pc at _hall_ set _athall_ saying 1015
+	have _sigil_ set _hassigil_
+	start timer _wait_
+
+variable _athall_
+
+_slain_ task:
+	killed 1 _bearer_ saying 1013
+
+_hassigil_ task:
+	say 1016
+	log 1018 step 1
+	ask 1020 choices 1021 _tokeepers_ 1022 _toguild_
+
+variable _tokeepers_
+variable _toguild_
+
+_handed_ task:
+	toting _sigil_ and _idrenn_ clicked
+
+_paidkeep_ task:
+	when _handed_ and _tokeepers_
+	say 1026
+	outcome _kept_
+	give pc _gold_
+	end quest
+
+_soldway_ task:
+	when _toguild_
+	take _sigil_ from pc
+	say 1027
+	outcome _sold_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

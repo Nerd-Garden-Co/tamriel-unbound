@@ -1,0 +1,144 @@
+-- Edited by Harbinger451
+-- StartsBy: NPC
+-- Questee: member
+-- Questor: thief
+-- Repute: level 3
+Quest: O0B2XY08
+DisplayName: A Prized Herb
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                         _qgiver_ is my name.
+<ce>                      This one is a little touchy,
+<ce>                        %pcf. I have _gold_ gold
+<ce>                       for you if you will steal
+<ce>                         some drugs for me. I
+<ce>                      assume you know what drugs
+<ce>                      is? It's a highly addictive
+<ce>                       herb. Do you want the job?
+
+RefuseQuest:  [1001]
+<ce>                       If word leaks out of this
+<ce>                      job, you know who I'll come
+<ce>                           looking for %pcn.
+
+AcceptQuest:  [1002]
+<ce>                           Go to __mansion_.
+<ce>                            Find _mansion_.
+<ce>                  Steal the drugs, but they'll only
+<ce>                be there during the hours of darkness.
+<ce>                Bring it back within =traveltime_ days,
+<ce>                          and you'll get paid.
+
+QuestComplete:  [1004]
+<ce>                     Just slip them into my pocket.
+<ce>                     Good. I don't think anyone saw
+<ce>                     you do it. Here's your _gold_
+<ce>                              gold, %pcn.
+
+RumorsDuringQuest:  [1005]
+Everyone's wondering where the _drugs_ trade in __mansion_ is coming from.
+
+RumorsPostfailure:  [1006]
+There was a _drugs_ dealer living in _mansion_ in __mansion_ but he's moved.
+
+RumorsPostsuccess:  [1007]
+_mansion_ in __mansion_ was robbed, but the owner isn't going to the magistrate.
+
+QuestorPostsuccess:  [1008]
+Just be casual, %pcf. The _drugs_ deal is still hot in the air.
+
+QuestorPostfailure:  [1009]
+%oth, %pcf. I thought I could trust you to get me that _drugs_. Apparently, if you want a job done right, kill the %ra involved first. Go to Oblivion, kid.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _qgiver_ of the
+ Thieves Guild in  ___qgiver_
+ will pay me to steal some
+ drugs from _mansion_
+ in __mansion_.
+ They'll only be there at night.
+ I have to get back to him in
+ =traveltime_ days with the drugs 
+ so I can be paid my money.
+
+Message:  1011
+%qdt:
+ _qgiver_ of the
+ Thieves Guild in  ___qgiver_
+ paid me to steal some
+ drugs from _mansion_
+ in __mansion_.
+ I earned _gold_ gold for
+ doing this deed.
+
+Message:  1040
+<ce> This is the drugs you have been sent to steal!
+<ce> You also find a nice stash of _stash_ gold
+<ce> yours for the taking.
+
+
+QBN:
+Item _drugs_ drug
+Item _gold_ gold
+Item _stash_ gold range 500 to 1000
+
+Person _qgiver_ group Questor
+
+Place _mansion_ remote house1
+
+Clock _traveltime_ 00:00 0 flag 17 range 0 2
+
+Foe _F.00_ is Rogue
+Foe _F.01_ is Assassin
+Foe _F.02_ is Thief
+Foe _F.03_ is Rogue
+
+--	Quest start-up:
+	start timer _traveltime_ 
+	log 1010 step 0 
+	pc at _mansion_ set _inside_ 
+
+variable _inside_
+
+variable _traveltime_
+
+_daytime_ task:
+	daily from 06:00 to 18:00
+
+_nighttime_ task:
+	when _inside_ and not _daytime_
+	create foe _F.00_ every 0 minutes 1 times with 100% success 
+	place item _drugs_ at _mansion_ 
+	pick one of _guard2_ _guard3_ _guard4_ 
+
+_questdone_ task:
+	toting _drugs_ and _qgiver_ clicked 
+	give pc _gold_ 
+	remove log step 0 
+	log 1011 step 1
+	end quest 
+
+_guard2_ task:
+	create foe _F.01_ every 1 minutes 1 times with 35% success 
+
+_guard3_ task:
+	create foe _F.02_ every 1 minutes 1 times with 35% success 
+
+_guard4_ task:
+	create foe _F.03_ every 1 minutes 1 times with 35% success 
+
+_pickup_ task:
+	clicked item _drugs_ 
+	get item _stash_ saying 1040
+
+_timeout1_ task:
+	when _pickup_ and _traveltime_ 
+	make _drugs_ permanent 
+	end quest 
+
+_timeout2_ task:
+	when _traveltime_ and not _pickup_
+	end quest 

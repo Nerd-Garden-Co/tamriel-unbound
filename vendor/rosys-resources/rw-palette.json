@@ -1,0 +1,4375 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "rosys-resources",
+ "version": "1.1",
+ "law": "src/world/rosysResources.js (the pack on the vendored-prefab door + the loose texture door); src/systems/housing/ (the hotspot catalogue reads each fixture entry's `housing` block)",
+ "record": {
+  "placed_by": "rw",
+  "model": "<id> (a fixture)",
+  "flat": "[archive, record] (a flat)",
+  "at": "[x, y, z] (room frame)",
+  "settings": "{ per the entry }"
+ },
+ "note": "The prefabs are furniture and props the DIEP mods lay in homes (Rosy's Residences places them by id). What each is FOR is not in the archive: an entry says what it is made of and how big it is, and the housing law bands it by size. The beds and the two cell doors are named from the assembly's own activation table.",
+ "bundle": "vendor/rosys-resources/RosysResources - Windows.dfmod.json",
+ "textures": [
+  "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png",
+  "vendor/rosys-resources/Textures/1-handpainted plain wood texture.png",
+  "vendor/rosys-resources/Textures/1210_24-0.png",
+  "vendor/rosys-resources/Textures/13-0.png",
+  "vendor/rosys-resources/Textures/5-0.png",
+  "vendor/rosys-resources/Textures/5-1B.png",
+  "vendor/rosys-resources/Textures/5-1Br.png",
+  "vendor/rosys-resources/Textures/5-1G.png",
+  "vendor/rosys-resources/Textures/5-1O.png",
+  "vendor/rosys-resources/Textures/5-1P.png",
+  "vendor/rosys-resources/Textures/5-1Y.png",
+  "vendor/rosys-resources/Textures/56790_1-0.png",
+  "vendor/rosys-resources/Textures/56790_10-0.png",
+  "vendor/rosys-resources/Textures/56790_11-0.png",
+  "vendor/rosys-resources/Textures/56790_12-0.png",
+  "vendor/rosys-resources/Textures/56790_13-0.png",
+  "vendor/rosys-resources/Textures/56790_14-0.png",
+  "vendor/rosys-resources/Textures/56790_15-0.png",
+  "vendor/rosys-resources/Textures/56790_16-0.png",
+  "vendor/rosys-resources/Textures/56790_17-0.png",
+  "vendor/rosys-resources/Textures/56790_18-0.png",
+  "vendor/rosys-resources/Textures/56790_19-0.png",
+  "vendor/rosys-resources/Textures/56790_2-0.png",
+  "vendor/rosys-resources/Textures/56790_20-0.png",
+  "vendor/rosys-resources/Textures/56790_21-0.png",
+  "vendor/rosys-resources/Textures/56790_22-0.png",
+  "vendor/rosys-resources/Textures/56790_23-0.png",
+  "vendor/rosys-resources/Textures/56790_24-0.png",
+  "vendor/rosys-resources/Textures/56790_25-0.png",
+  "vendor/rosys-resources/Textures/56790_26-0.png",
+  "vendor/rosys-resources/Textures/56790_27-0.png",
+  "vendor/rosys-resources/Textures/56790_27-1.png",
+  "vendor/rosys-resources/Textures/56790_27-2.png",
+  "vendor/rosys-resources/Textures/56790_27-3.png",
+  "vendor/rosys-resources/Textures/56790_28-0.png",
+  "vendor/rosys-resources/Textures/56790_28-1.png",
+  "vendor/rosys-resources/Textures/56790_28-2.png",
+  "vendor/rosys-resources/Textures/56790_28-3.png",
+  "vendor/rosys-resources/Textures/56790_3-0.png",
+  "vendor/rosys-resources/Textures/56790_4-0.png",
+  "vendor/rosys-resources/Textures/56790_5-0.png",
+  "vendor/rosys-resources/Textures/56790_6-0.png",
+  "vendor/rosys-resources/Textures/56790_7-0.png",
+  "vendor/rosys-resources/Textures/56790_8-0.png",
+  "vendor/rosys-resources/Textures/56790_9-0.png",
+  "vendor/rosys-resources/Textures/6-0.png",
+  "vendor/rosys-resources/Textures/6-1B.png",
+  "vendor/rosys-resources/Textures/6-1Br.png",
+  "vendor/rosys-resources/Textures/6-1G.png",
+  "vendor/rosys-resources/Textures/6-1O.png",
+  "vendor/rosys-resources/Textures/6-1P.png",
+  "vendor/rosys-resources/Textures/6-1Y.png",
+  "vendor/rosys-resources/Textures/69420.png",
+  "vendor/rosys-resources/Textures/69421.png",
+  "vendor/rosys-resources/Textures/69422.png",
+  "vendor/rosys-resources/Textures/69423.png",
+  "vendor/rosys-resources/Textures/69424.png",
+  "vendor/rosys-resources/Textures/69425.png",
+  "vendor/rosys-resources/Textures/69426.png",
+  "vendor/rosys-resources/Textures/69427.png",
+  "vendor/rosys-resources/Textures/69428.png",
+  "vendor/rosys-resources/Textures/69429.png",
+  "vendor/rosys-resources/Textures/69430.png",
+  "vendor/rosys-resources/Textures/69431.png",
+  "vendor/rosys-resources/Textures/69432.png",
+  "vendor/rosys-resources/Textures/69433.png",
+  "vendor/rosys-resources/Textures/69434.png",
+  "vendor/rosys-resources/Textures/69435.png",
+  "vendor/rosys-resources/Textures/69436.png",
+  "vendor/rosys-resources/Textures/69437.png",
+  "vendor/rosys-resources/Textures/69438.png",
+  "vendor/rosys-resources/Textures/69439.png",
+  "vendor/rosys-resources/Textures/69440.png",
+  "vendor/rosys-resources/Textures/69441.png",
+  "vendor/rosys-resources/Textures/69442.png",
+  "vendor/rosys-resources/Textures/69443.png",
+  "vendor/rosys-resources/Textures/69444.png",
+  "vendor/rosys-resources/Textures/69445.png",
+  "vendor/rosys-resources/Textures/69446.png",
+  "vendor/rosys-resources/Textures/69447.png",
+  "vendor/rosys-resources/Textures/69448.png",
+  "vendor/rosys-resources/Textures/69449.png",
+  "vendor/rosys-resources/Textures/69450.png",
+  "vendor/rosys-resources/Textures/69451.png",
+  "vendor/rosys-resources/Textures/69452.png",
+  "vendor/rosys-resources/Textures/69453.png",
+  "vendor/rosys-resources/Textures/69454.png",
+  "vendor/rosys-resources/Textures/69455.png",
+  "vendor/rosys-resources/Textures/69456.png",
+  "vendor/rosys-resources/Textures/69457.png",
+  "vendor/rosys-resources/Textures/69458.png",
+  "vendor/rosys-resources/Textures/69459.png",
+  "vendor/rosys-resources/Textures/69460.png",
+  "vendor/rosys-resources/Textures/69461.png",
+  "vendor/rosys-resources/Textures/69462.png",
+  "vendor/rosys-resources/Textures/69463.png",
+  "vendor/rosys-resources/Textures/69464.png",
+  "vendor/rosys-resources/Textures/69465.png",
+  "vendor/rosys-resources/Textures/69467.png",
+  "vendor/rosys-resources/Textures/69468.png",
+  "vendor/rosys-resources/Textures/69469.png",
+  "vendor/rosys-resources/Textures/69471.png",
+  "vendor/rosys-resources/Textures/69472.png",
+  "vendor/rosys-resources/Textures/69473.png",
+  "vendor/rosys-resources/Textures/7-0.png",
+  "vendor/rosys-resources/Textures/7-1B.png",
+  "vendor/rosys-resources/Textures/7-1Br.png",
+  "vendor/rosys-resources/Textures/7-1G.png",
+  "vendor/rosys-resources/Textures/7-1O.png",
+  "vendor/rosys-resources/Textures/7-1P.png",
+  "vendor/rosys-resources/Textures/7-1Y.png",
+  "vendor/rosys-resources/Textures/AltmerFemale0.png",
+  "vendor/rosys-resources/Textures/AltmerMale0.png",
+  "vendor/rosys-resources/Textures/AltmerMale1.png",
+  "vendor/rosys-resources/Textures/BosmerFemale0.png",
+  "vendor/rosys-resources/Textures/BosmerMale0.png",
+  "vendor/rosys-resources/Textures/BosmerMale1.png",
+  "vendor/rosys-resources/Textures/DunmerFemale0.png",
+  "vendor/rosys-resources/Textures/DunmerMale0.png",
+  "vendor/rosys-resources/Textures/DunmerMale1.png",
+  "vendor/rosys-resources/Textures/DunmerMale2.png",
+  "vendor/rosys-resources/Textures/DunmerMale3.png",
+  "vendor/rosys-resources/Textures/GreyHeaderButtons.png",
+  "vendor/rosys-resources/Textures/Khajiit.png",
+  "vendor/rosys-resources/Textures/LeftGrey.png",
+  "vendor/rosys-resources/Textures/LeftYellow.png",
+  "vendor/rosys-resources/Textures/TEXTURE.000_77.png",
+  "vendor/rosys-resources/Textures/TEXTURE.000_78.png",
+  "vendor/rosys-resources/Textures/TEXTURE.000_79.png",
+  "vendor/rosys-resources/Textures/TEXTURE.000_81.png",
+  "vendor/rosys-resources/Textures/TEXTURE.000_82.png",
+  "vendor/rosys-resources/Textures/TEXTURE.000_83.png",
+  "vendor/rosys-resources/Textures/TEXTURE.067_0.png",
+  "vendor/rosys-resources/Textures/TEXTURE.067_15.png",
+  "vendor/rosys-resources/Textures/TEXTURE.090_5.png",
+  "vendor/rosys-resources/Textures/TEXTURE.090_6.png",
+  "vendor/rosys-resources/Textures/TEXTURE.090_7.png",
+  "vendor/rosys-resources/Textures/TEXTURE.128_0.png",
+  "vendor/rosys-resources/Textures/TEXTURE.128_1.png",
+  "vendor/rosys-resources/Textures/TEXTURE.138_1.png",
+  "vendor/rosys-resources/Textures/TEXTURE.140_0.png",
+  "vendor/rosys-resources/Textures/TEXTURE.140_1.png",
+  "vendor/rosys-resources/Textures/TEXTURE.142_1.png",
+  "vendor/rosys-resources/Textures/frame-map.png",
+  "vendor/rosys-resources/Textures/frame-map-hd.png",
+  "vendor/rosys-resources/Textures/map-Iliac_bay.png",
+  "vendor/rosys-resources/Textures/map-Iliac_bay-hd.png"
+ ],
+ "sounds": [
+  "vendor/rosys-resources/Sound/Organ.ogg"
+ ],
+ "models": [
+  "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+  "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+  "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+  "vendor/rosys-resources/Models/meshes/2ef803264320c172.bin",
+  "vendor/rosys-resources/Models/meshes/31ab19d11cc12992.bin",
+  "vendor/rosys-resources/Models/meshes/3400f16bfb3a74a2.bin",
+  "vendor/rosys-resources/Models/meshes/39a17fc2405447a5.bin",
+  "vendor/rosys-resources/Models/meshes/3ff399be833542ed.bin",
+  "vendor/rosys-resources/Models/meshes/40e6960078e56fd7.bin",
+  "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+  "vendor/rosys-resources/Models/meshes/68564f82121231aa.bin",
+  "vendor/rosys-resources/Models/meshes/7bc9429e87656b1c.bin",
+  "vendor/rosys-resources/Models/meshes/9e90624d06d46259.bin",
+  "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+  "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+  "vendor/rosys-resources/Models/meshes/cfdaf6e6a22f0d5b.bin",
+  "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+  "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+  "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+  "vendor/rosys-resources/Models/meshes/f084d66bbef2df8c.bin",
+  "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin"
+ ],
+ "fixtures": [
+  {
+   "id": "rosys-resources.model-42069",
+   "kind": "fixture",
+   "title": "Bed 41000 in blue cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1B.png",
+    "vendor/rosys-resources/Textures/7-1B.png",
+    "vendor/rosys-resources/Textures/5-1B.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1B.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42069,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.205,
+     0.482,
+     1.619
+    ],
+    "radius": 1.389,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41000 re-meshed with the pack's blue cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42070",
+   "kind": "fixture",
+   "title": "Bed 41001 in blue cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1B.png",
+    "vendor/rosys-resources/Textures/7-1B.png",
+    "vendor/rosys-resources/Textures/6-1B.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1B.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42070,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     2.067,
+     0.613,
+     1.045
+    ],
+    "radius": 1.198,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41001 re-meshed with the pack's blue cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42071",
+   "kind": "fixture",
+   "title": "Bed 41002 in blue cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1B.png",
+    "vendor/rosys-resources/Textures/5-1B.png",
+    "vendor/rosys-resources/Textures/7-1B.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1B.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42071,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.411,
+     2.126,
+     1.331
+    ],
+    "radius": 1.74,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41002 re-meshed with the pack's blue cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42072",
+   "kind": "fixture",
+   "title": "Bed 41000 in brown cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1Br.png",
+    "vendor/rosys-resources/Textures/7-1Br.png",
+    "vendor/rosys-resources/Textures/5-1Br.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Br.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42072,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.205,
+     0.482,
+     1.619
+    ],
+    "radius": 1.389,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41000 re-meshed with the pack's brown cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42073",
+   "kind": "fixture",
+   "title": "Bed 41001 in brown cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1Br.png",
+    "vendor/rosys-resources/Textures/7-1Br.png",
+    "vendor/rosys-resources/Textures/6-1Br.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1Br.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42073,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     2.067,
+     0.613,
+     1.045
+    ],
+    "radius": 1.198,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41001 re-meshed with the pack's brown cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42074",
+   "kind": "fixture",
+   "title": "Bed 41002 in brown cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1Br.png",
+    "vendor/rosys-resources/Textures/5-1Br.png",
+    "vendor/rosys-resources/Textures/7-1Br.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Br.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42074,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.411,
+     2.126,
+     1.331
+    ],
+    "radius": 1.74,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41002 re-meshed with the pack's brown cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42075",
+   "kind": "fixture",
+   "title": "Bed 41000 in green cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1G.png",
+    "vendor/rosys-resources/Textures/7-1G.png",
+    "vendor/rosys-resources/Textures/5-1G.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1G.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42075,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.205,
+     0.482,
+     1.619
+    ],
+    "radius": 1.389,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41000 re-meshed with the pack's green cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42076",
+   "kind": "fixture",
+   "title": "Bed 41001 in green cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1G.png",
+    "vendor/rosys-resources/Textures/7-1G.png",
+    "vendor/rosys-resources/Textures/6-1G.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1G.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42076,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     2.067,
+     0.613,
+     1.045
+    ],
+    "radius": 1.198,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41001 re-meshed with the pack's green cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42077",
+   "kind": "fixture",
+   "title": "Bed 41002 in green cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1G.png",
+    "vendor/rosys-resources/Textures/5-1G.png",
+    "vendor/rosys-resources/Textures/7-1G.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1G.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42077,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.411,
+     2.126,
+     1.331
+    ],
+    "radius": 1.74,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41002 re-meshed with the pack's green cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42078",
+   "kind": "fixture",
+   "title": "Bed 41000 in orange cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1O.png",
+    "vendor/rosys-resources/Textures/7-1O.png",
+    "vendor/rosys-resources/Textures/5-1O.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1O.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42078,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.205,
+     0.482,
+     1.619
+    ],
+    "radius": 1.389,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41000 re-meshed with the pack's orange cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42079",
+   "kind": "fixture",
+   "title": "Bed 41001 in orange cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1O.png",
+    "vendor/rosys-resources/Textures/7-1O.png",
+    "vendor/rosys-resources/Textures/6-1O.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1O.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42079,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     2.067,
+     0.613,
+     1.045
+    ],
+    "radius": 1.198,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41001 re-meshed with the pack's orange cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42080",
+   "kind": "fixture",
+   "title": "Bed 41002 in orange cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1O.png",
+    "vendor/rosys-resources/Textures/5-1O.png",
+    "vendor/rosys-resources/Textures/7-1O.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1O.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42080,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.411,
+     2.126,
+     1.331
+    ],
+    "radius": 1.74,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41002 re-meshed with the pack's orange cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42081",
+   "kind": "fixture",
+   "title": "Bed 41000 in purple cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1P.png",
+    "vendor/rosys-resources/Textures/7-1P.png",
+    "vendor/rosys-resources/Textures/5-1P.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1P.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42081,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.205,
+     0.482,
+     1.619
+    ],
+    "radius": 1.389,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41000 re-meshed with the pack's purple cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42082",
+   "kind": "fixture",
+   "title": "Bed 41001 in purple cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1P.png",
+    "vendor/rosys-resources/Textures/7-1P.png",
+    "vendor/rosys-resources/Textures/6-1P.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1P.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42082,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     2.067,
+     0.613,
+     1.045
+    ],
+    "radius": 1.198,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41001 re-meshed with the pack's purple cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42083",
+   "kind": "fixture",
+   "title": "Bed 41002 in purple cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1P.png",
+    "vendor/rosys-resources/Textures/5-1P.png",
+    "vendor/rosys-resources/Textures/7-1P.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1P.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42083,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.411,
+     2.126,
+     1.331
+    ],
+    "radius": 1.74,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41002 re-meshed with the pack's purple cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42084",
+   "kind": "fixture",
+   "title": "Bed 41000 in yellow cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/a501149f04329496.bin",
+    "vendor/rosys-resources/Textures/6-1Y.png",
+    "vendor/rosys-resources/Textures/7-1Y.png",
+    "vendor/rosys-resources/Textures/5-1Y.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Y.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42084,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.205,
+     0.482,
+     1.619
+    ],
+    "radius": 1.389,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41000 re-meshed with the pack's yellow cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42085",
+   "kind": "fixture",
+   "title": "Bed 41001 in yellow cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/26436c37ba29df90.bin",
+    "vendor/rosys-resources/Textures/5-1Y.png",
+    "vendor/rosys-resources/Textures/7-1Y.png",
+    "vendor/rosys-resources/Textures/6-1Y.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/5-1Y.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42085,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     2.067,
+     0.613,
+     1.045
+    ],
+    "radius": 1.198,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41001 re-meshed with the pack's yellow cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-42086",
+   "kind": "fixture",
+   "title": "Bed 41002 in yellow cloth",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e114d2606ea73002.bin",
+    "vendor/rosys-resources/Textures/6-1Y.png",
+    "vendor/rosys-resources/Textures/5-1Y.png",
+    "vendor/rosys-resources/Textures/7-1Y.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/6-1Y.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 42086,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     2.411,
+     2.126,
+     1.331
+    ],
+    "radius": 1.74,
+    "placement": "floor",
+    "act": "sleep",
+    "what": "Daggerfall's bed 41002 re-meshed with the pack's yellow cloth (TEXTURE.090 records 5-7 recoloured); rests the player as the bed does (SleepActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69420",
+   "kind": "fixture",
+   "title": "Piece 69420",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+    "vendor/rosys-resources/Textures/69420.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69420.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69420,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     0.984,
+     1.3
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69420 wearing 69420"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69421",
+   "kind": "fixture",
+   "title": "Piece 69421",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+    "vendor/rosys-resources/Textures/69421.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69421.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69421,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     0.984,
+     1.3
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69421 wearing 69421"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69422",
+   "kind": "fixture",
+   "title": "Piece 69422",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/39a17fc2405447a5.bin",
+    "vendor/rosys-resources/Textures/69422.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69422.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69422,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     0.855,
+     1
+    ],
+    "radius": 0.658,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69422 wearing 69422"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69423",
+   "kind": "fixture",
+   "title": "Piece 69423",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f084d66bbef2df8c.bin",
+    "vendor/rosys-resources/Textures/69423.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69423.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69423,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     0.829,
+     1
+    ],
+    "radius": 0.649,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69423 wearing 69423"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69424",
+   "kind": "fixture",
+   "title": "Piece 69424",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/9e90624d06d46259.bin",
+    "vendor/rosys-resources/Textures/69424.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69424.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69424,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.827,
+     1,
+     0
+    ],
+    "radius": 0.649,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69424 wearing 69424"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69425",
+   "kind": "fixture",
+   "title": "Piece 69425",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/cfdaf6e6a22f0d5b.bin",
+    "vendor/rosys-resources/Textures/69425.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69425.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69425,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     0.754,
+     1
+    ],
+    "radius": 0.626,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69425 wearing 69425"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69426",
+   "kind": "fixture",
+   "title": "Piece 69426",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/40e6960078e56fd7.bin",
+    "vendor/rosys-resources/Textures/69426.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69426.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69426,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.316,
+     1,
+     0
+    ],
+    "radius": 0.826,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69426 wearing 69426"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69427",
+   "kind": "fixture",
+   "title": "Piece 69427",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/3400f16bfb3a74a2.bin",
+    "vendor/rosys-resources/Textures/69427.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69427.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69427,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     1.25,
+     1
+    ],
+    "radius": 0.8,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69427 wearing 69427"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69428",
+   "kind": "fixture",
+   "title": "Piece 69428",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/31ab19d11cc12992.bin",
+    "vendor/rosys-resources/Textures/69428.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69428.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69428,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.231,
+     1,
+     0
+    ],
+    "radius": 0.793,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69428 wearing 69428"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69429",
+   "kind": "fixture",
+   "title": "Piece 69429",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69429.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69429.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69429,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.364,
+     1,
+     0
+    ],
+    "radius": 0.846,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69429 wearing 69429"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69430",
+   "kind": "fixture",
+   "title": "Piece 69430",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/68564f82121231aa.bin",
+    "vendor/rosys-resources/Textures/69430.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69430.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69430,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.777,
+     0,
+     1
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69430 wearing 69430"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69431",
+   "kind": "fixture",
+   "title": "Piece 69431",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69431.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69431.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69431,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69431 wearing 69431"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69432",
+   "kind": "fixture",
+   "title": "Piece 69432",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+    "vendor/rosys-resources/Textures/69432.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69432.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69432,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     0,
+     1
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69432 wearing 69432"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69433",
+   "kind": "fixture",
+   "title": "Piece 69433",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+    "vendor/rosys-resources/Textures/69433.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69433.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69433,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     0,
+     1
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69433 wearing 69433"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69434",
+   "kind": "fixture",
+   "title": "Piece 69434",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/d23c783a42a7867d.bin",
+    "vendor/rosys-resources/Textures/69434.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69434.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69434,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     0,
+     1
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69434 wearing 69434"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69435",
+   "kind": "fixture",
+   "title": "Piece 69435",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69435.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69435.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69435,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.287,
+     1,
+     0
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69435 wearing 69435"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69436",
+   "kind": "fixture",
+   "title": "Piece 69436",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69436.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69436.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69436,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69436 wearing 69436"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69437",
+   "kind": "fixture",
+   "title": "Piece 69437",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69437.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69437.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69437,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69437 wearing 69437"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69438",
+   "kind": "fixture",
+   "title": "Piece 69438",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69438.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69438.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69438,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69438 wearing 69438"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69439",
+   "kind": "fixture",
+   "title": "Piece 69439",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69439.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69439.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69439,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69439 wearing 69439"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69440",
+   "kind": "fixture",
+   "title": "Piece 69440",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69440.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69440.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69440,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69440 wearing 69440"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69441",
+   "kind": "fixture",
+   "title": "Piece 69441",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69441.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69441.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69441,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69441 wearing 69441"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69442",
+   "kind": "fixture",
+   "title": "Piece 69442",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69442.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69442.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69442,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69442 wearing 69442"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69443",
+   "kind": "fixture",
+   "title": "Piece 69443",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/54d949e3a6a76113.bin",
+    "vendor/rosys-resources/Textures/69443.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69443.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69443,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0,
+     0.984,
+     1.3
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69443 wearing 69443"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69444",
+   "kind": "fixture",
+   "title": "Piece 69444",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69444.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69444.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69444,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69444 wearing 69444"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69445",
+   "kind": "fixture",
+   "title": "Piece 69445",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69445.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69445.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69445,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.287,
+     1,
+     0
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69445 wearing 69445"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69446",
+   "kind": "fixture",
+   "title": "Piece 69446",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69446.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69446.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69446,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69446 wearing 69446"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69447",
+   "kind": "fixture",
+   "title": "Piece 69447",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69447.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69447.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69447,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.287,
+     1,
+     0
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69447 wearing 69447"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69448",
+   "kind": "fixture",
+   "title": "Piece 69448",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69448.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69448.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69448,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.364,
+     1,
+     0
+    ],
+    "radius": 0.846,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69448 wearing 69448"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69449",
+   "kind": "fixture",
+   "title": "Piece 69449",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69449.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69449.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69449,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.364,
+     1,
+     0
+    ],
+    "radius": 0.846,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69449 wearing 69449"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69450",
+   "kind": "fixture",
+   "title": "Piece 69450",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69450.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69450.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69450,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69450 wearing 69450"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69451",
+   "kind": "fixture",
+   "title": "Piece 69451",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69451.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69451.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69451,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69451 wearing 69451"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69452",
+   "kind": "fixture",
+   "title": "Piece 69452",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69452.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69452.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69452,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69452 wearing 69452"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69453",
+   "kind": "fixture",
+   "title": "Piece 69453",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69453.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69453.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69453,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69453 wearing 69453"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69454",
+   "kind": "fixture",
+   "title": "Piece 69454",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69454.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69454.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69454,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69454 wearing 69454"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69455",
+   "kind": "fixture",
+   "title": "Piece 69455",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69455.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69455.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69455,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69455 wearing 69455"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69456",
+   "kind": "fixture",
+   "title": "Piece 69456",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69456.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69456.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69456,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69456 wearing 69456"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69457",
+   "kind": "fixture",
+   "title": "Piece 69457",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69457.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69457.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69457,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.287,
+     1,
+     0
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69457 wearing 69457"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69458",
+   "kind": "fixture",
+   "title": "Piece 69458",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/f191228f3b08f51a.bin",
+    "vendor/rosys-resources/Textures/69458.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69458.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69458,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.287,
+     1,
+     0
+    ],
+    "radius": 0.815,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69458 wearing 69458"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69459",
+   "kind": "fixture",
+   "title": "Piece 69459",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69459.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69459.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69459,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69459 wearing 69459"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69460",
+   "kind": "fixture",
+   "title": "Piece 69460",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69460.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69460.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69460,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69460 wearing 69460"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69461",
+   "kind": "fixture",
+   "title": "Piece 69461",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2b47a820f3929f1b.bin",
+    "vendor/rosys-resources/Textures/69461.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69461.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69461,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.364,
+     1,
+     0
+    ],
+    "radius": 0.846,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69461 wearing 69461"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69462",
+   "kind": "fixture",
+   "title": "Piece 69462",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/68564f82121231aa.bin",
+    "vendor/rosys-resources/Textures/69462.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69462.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69462,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.777,
+     0,
+     1
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69462 wearing 69462"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69463",
+   "kind": "fixture",
+   "title": "Piece 69463",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/23cb6611aa801229.bin",
+    "vendor/rosys-resources/Textures/69463.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69463.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69463,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.778,
+     1,
+     0
+    ],
+    "radius": 0.633,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69463 wearing 69463"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69464",
+   "kind": "fixture",
+   "title": "Piece 69464",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/b613a26c4b26372a.bin",
+    "vendor/rosys-resources/Textures/69464.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69464.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69464,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.286,
+     1,
+     0
+    ],
+    "radius": 0.814,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh 69464 wearing 69464"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69465",
+   "kind": "fixture",
+   "title": "Piece 69465",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/2ef803264320c172.bin",
+    "vendor/rosys-resources/Textures/69465.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69465.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69465,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     1.6,
+     3.225,
+     3.2
+    ],
+    "radius": 2.408,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh _69465 wearing 69465"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69466",
+   "kind": "fixture",
+   "title": "Piece 69466",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/3ff399be833542ed.bin",
+    "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png",
+    "vendor/rosys-resources/Textures/1-handpainted plain wood texture.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69466,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     0.379,
+     1.19,
+     1.103
+    ],
+    "radius": 0.833,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh _69466m wearing 1- handpainted plain wood darker, 1-handpainted plain wood texture"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69467",
+   "kind": "fixture",
+   "title": "Piece 69467",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69467.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69467.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69467,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     1.2,
+     5,
+     0
+    ],
+    "radius": 2.571,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh model42502-node#5403183051205257945 wearing 69467"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69468",
+   "kind": "fixture",
+   "title": "Piece 69468",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69468.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69468.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69468,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     1.2,
+     5,
+     0
+    ],
+    "radius": 2.571,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh model42502-node#98838357150187664 wearing 69468"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69469",
+   "kind": "fixture",
+   "title": "Piece 69469",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69469.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69469.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69469,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     1.2,
+     5,
+     0
+    ],
+    "radius": 2.571,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh model42502-node#-1518643351141846491 wearing 69469"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69471",
+   "kind": "fixture",
+   "title": "Cell way in (69471)",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/7bc9429e87656b1c.bin",
+    "vendor/rosys-resources/Textures/69471.png",
+    "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69471.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69471,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.28,
+     0.08,
+     1.28
+    ],
+    "radius": 0.906,
+    "placement": "floor",
+    "act": "cellIn",
+    "what": "a re-export of Daggerfall's model ? with the pack's own picture; activated, steps the player to the nearest TEXTURE.199 record 13 marker (EnterActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69472",
+   "kind": "fixture",
+   "title": "Cell way out (69472)",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/7bc9429e87656b1c.bin",
+    "vendor/rosys-resources/Textures/69472.png",
+    "vendor/rosys-resources/Textures/1- handpainted plain wood darker.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69472.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69472,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "medium",
+    "dims": [
+     1.28,
+     0.08,
+     1.28
+    ],
+    "radius": 0.906,
+    "placement": "floor",
+    "act": "cellOut",
+    "what": "a re-export of Daggerfall's model ? with the pack's own picture; activated, steps the player to the nearest TEXTURE.199 record 14 marker (ExitActivator)"
+   }
+  },
+  {
+   "id": "rosys-resources.model-69473",
+   "kind": "fixture",
+   "title": "Piece 69473",
+   "law": "src/world/rosysResources.js installRosysResources (the vendored-prefab door, world/vendoredPrefabs.js) - a hand-placed record is a model record at `at` with `yaw`",
+   "assets": [
+    "vendor/rosys-resources/Models/meshes/e2c48ad0efd323e5.bin",
+    "vendor/rosys-resources/Textures/69473.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/69473.png",
+   "target": "a point of a room or a yard, the model stood on its lowest vertex",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "yaw": {
+     "type": "float",
+     "min": 0,
+     "max": 360,
+     "default": 0
+    },
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "model": 69473,
+    "placed_by": "rw"
+   },
+   "housing": {
+    "size": "large",
+    "dims": [
+     1.2,
+     5,
+     0
+    ],
+    "radius": 2.571,
+    "placement": "floor",
+    "act": null,
+    "what": "the pack's own mesh model42502-node#603534309269103817 wearing 69473"
+   }
+  }
+ ],
+ "flats": [
+  {
+   "id": "rosys-resources.flat-1210_24",
+   "kind": "flat",
+   "title": "Flat 1210/24 (56x37, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/1210_24-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/1210_24-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 0.6
+    }
+   },
+   "record": {
+    "flat": [
+     1210,
+     24
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_1",
+   "kind": "flat",
+   "title": "Flat 56790/1 (18x18, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_1-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_1-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     1
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_2",
+   "kind": "flat",
+   "title": "Flat 56790/2 (17x19, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_2-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_2-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     2
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_3",
+   "kind": "flat",
+   "title": "Flat 56790/3 (10x25, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_3-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_3-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     3
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_4",
+   "kind": "flat",
+   "title": "Flat 56790/4 (24x60, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_4-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_4-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     4
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_5",
+   "kind": "flat",
+   "title": "Flat 56790/5 (30x50, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_5-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_5-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     5
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_6",
+   "kind": "flat",
+   "title": "Flat 56790/6 (18x18, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_6-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_6-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     6
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_7",
+   "kind": "flat",
+   "title": "Flat 56790/7 (20x14, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_7-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_7-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     7
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_8",
+   "kind": "flat",
+   "title": "Flat 56790/8 (20x30, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_8-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_8-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     8
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_9",
+   "kind": "flat",
+   "title": "Flat 56790/9 (27x42, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_9-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_9-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     9
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_10",
+   "kind": "flat",
+   "title": "Flat 56790/10 (14x50, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_10-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_10-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     10
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_11",
+   "kind": "flat",
+   "title": "Flat 56790/11 (13x38, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_11-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_11-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     11
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_12",
+   "kind": "flat",
+   "title": "Flat 56790/12 (14x45, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_12-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_12-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     12
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_13",
+   "kind": "flat",
+   "title": "Flat 56790/13 (12x50, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_13-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_13-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     13
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_14",
+   "kind": "flat",
+   "title": "Flat 56790/14 (17x38, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_14-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_14-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     14
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_15",
+   "kind": "flat",
+   "title": "Flat 56790/15 (51x49, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_15-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_15-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     15
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_16",
+   "kind": "flat",
+   "title": "Flat 56790/16 (31x26, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_16-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_16-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 0.7
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     16
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_17",
+   "kind": "flat",
+   "title": "Flat 56790/17 (39x35, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_17-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_17-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     17
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_18",
+   "kind": "flat",
+   "title": "Flat 56790/18 (20x16, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_18-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_18-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     18
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_19",
+   "kind": "flat",
+   "title": "Flat 56790/19 (19x15, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_19-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_19-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     19
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_20",
+   "kind": "flat",
+   "title": "Flat 56790/20 (19x15, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_20-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_20-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     20
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_21",
+   "kind": "flat",
+   "title": "Flat 56790/21 (19x15, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_21-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_21-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     21
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_22",
+   "kind": "flat",
+   "title": "Flat 56790/22 (22x34, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_22-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_22-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     22
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_23",
+   "kind": "flat",
+   "title": "Flat 56790/23 (32x36, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_23-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_23-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     23
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_24",
+   "kind": "flat",
+   "title": "Flat 56790/24 (29x46, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_24-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_24-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 0.9
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     24
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_25",
+   "kind": "flat",
+   "title": "Flat 56790/25 (10x25, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_25-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_25-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     25
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_26",
+   "kind": "flat",
+   "title": "Flat 56790/26 (56x37, 1 frame)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_26-0.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_26-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 0.6
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     26
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_27",
+   "kind": "flat",
+   "title": "Flat 56790/27 (29x24, 4 frames)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_27-0.png",
+    "vendor/rosys-resources/Textures/56790_27-1.png",
+    "vendor/rosys-resources/Textures/56790_27-2.png",
+    "vendor/rosys-resources/Textures/56790_27-3.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_27-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     27
+    ],
+    "placed_by": "rw"
+   }
+  },
+  {
+   "id": "rosys-resources.flat-56790_28",
+   "kind": "flat",
+   "title": "Flat 56790/28 (56x40, 4 frames)",
+   "law": "src/systems/packTextures.js (the loose texture door) - a billboard of archive 56790 drawn from the pack's picture; a hand-placed record is a flat record at `at`",
+   "assets": [
+    "vendor/rosys-resources/Textures/56790_28-0.png",
+    "vendor/rosys-resources/Textures/56790_28-1.png",
+    "vendor/rosys-resources/Textures/56790_28-2.png",
+    "vendor/rosys-resources/Textures/56790_28-3.png"
+   ],
+   "preview": "vendor/rosys-resources/Textures/56790_28-0.png",
+   "target": "a point of a room, the billboard stood on its foot",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "settings": {
+    "scale": {
+     "type": "float",
+     "min": 0.25,
+     "max": 4,
+     "default": 1
+    }
+   },
+   "record": {
+    "flat": [
+     56790,
+     28
+    ],
+    "placed_by": "rw"
+   }
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+Quest: AZCULTEXITGRAVE_PILGRIM
+    DisplayName: SIGIL Pilgrim Encounter (near graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You see tired pilgrim quietly resting after praying for peace and
+<ce> comfort of fellow %god believer being buried in %crn %loc 
+<ce> fresh grave after a recent disease outbreak.
+<ce> Thankfully pilgrim does not seem hostile and can welcome a 
+<ce> company of benevolent %ra.
+<--->
+<ce> You see footworn pilgrim quietly resting after praying for peace and
+<ce> comfort of fellow %god believer being buried in %crn %loc 
+<ce> motherland after death in one of many recent military conflicts. 
+<ce> Thankfully pilgrim does not seem hostile and can welcome a 
+<ce> company of righteous %ra.
+<--->
+<ce> You see exhausted pilgrim quietly resting after praying for peace and
+<ce> comfort of fellow %god believer being buried in %crn %loc
+<ce> homeland after being killed in bandit's ambush.
+<ce> Thankfully pilgrim does not seem hostile and can welcome a 
+<ce> company of righteous %ra.
+<--->
+<ce> You see aweary pilgrim quietly resting after praying for peace and
+<ce> comfort of fellow %god believer being buried in %crn %loc
+<ce> family crypt after old age taking away yet another life.
+<ce> Thankfully pilgrim does not seem hostile and can welcome a 
+<ce> company of benevolent %ra.
+
+Message:  1021
+<ce> Hello! It is a rare and nice thing to see anybody friendly  
+<ce> enough near these old and usually haunted churchyards. 
+<ce> Some abominable cults and deranged marauders also like to 
+<ce> lurk nearby too. 
+<ce> As my sign of friendliness and appreciation let me pray to Gods
+<ce> for your safety and luck for the rest of your road, good %ra! 
+<ce> After a short time spent in prayer, 
+<ce> the pilgrim continues his journey.
+<ce>
+<ce> Maybe the Gods will smile on you today?
+
+
+Message:  1022
+<ce> You found a small sack full of potions laying in the open field.
+<ce> After closer inspection seems like potions are safe to drink.  
+
+Message:  1023
+<ce> You found a semi-buried cache full of items related to the Shrine of
+<ce> %god, judging by the cover of a book inside.
+
+Message:  1024
+<ce> Ohh! You almost stepped on the finely made picture with almost no signs of 
+<ce> old age and without visible defects.
+
+Message:  1025
+<ce> You found a small cache related to the life (and death) of the long-forgotten saint.
+
+Message:  1026
+<ce> Small sack full of herbs lies in a broken and half-buried chest.
+
+Message:  1027
+<ce> After noticing and searching the skeleton of a long-dead adventurer 
+<ce> you found a rare map along with a strangely well-oiled lantern. 
+
+Message:  1028
+<ce> Ohh! You found the book along with blood traces and torn parts of clothes
+<ce> lying on the ground.
+
+Message:  1029
+<ce> You found an ominous-looking bag soaked in blood
+<ce> and oozing with slimy odor. 
+
+Message:  1030
+<ce> Something went very wrong and for some reason your presence
+<ce> attracted angry undead.
+
+QBN:
+
+Foe _pil_ is 1 Monk
+Foe _und1_ is 1 Ghost
+Foe _und2_ is 1 Zombie
+Foe _und3_ is 1 Skeletal_warrior
+
+Clock _cooldown_ 00:25
+Clock _start_ 00:00
+Clock _clock1_ 00:10
+Clock _clock2_ 00:10
+Clock _clock3_ 00:10
+Clock _clock4_ 00:10
+
+Item _potion1_ potion
+Item _potion2_ potion
+Item _rel1_ religious
+Item _rel2_ religious
+Item _rel3_ religious
+Item _paint_ painting
+Item _rel4_ religious
+Item _rel5_ religious
+Item _rel6_ daedra_heart
+Item _plant1_ small_plant
+Item _plant2_ large_plant
+Item _plant3_ random_recipe
+Item _plant4_ small_plant
+Item _misc1_ random_map
+Item _misc2_ lantern
+Item _book1_ book2
+Item _book2_ cloth_amulet
+Item _junk1_ organs
+
+
+---- Quest startup
+create foe _pil_ every 0 minutes 1 times with 100% success
+restrain foe _pil_
+start timer _start_
+start timer _cooldown_
+
+_start_ task:
+    say 1020
+
+_cooldown_ task:
+    remove foe _pil_
+    end quest
+    
+_luck_ task:
+    when attribute Luck is at least 50
+
+_myst_ task:
+    when skill Mysticism is at least 20
+
+_injury1_ task:
+    injured _pil_
+    cast Heal spell on _pil_
+    cast Orc_Strength spell on _pil_
+
+_kill1_ task:
+    killed 1 _pil_
+    end quest
+
+_piltalk_ task:
+    clicked foe _pil_
+
+_blesseffgood_ task:
+    pick one of _potion_ _religious1_ _portrait_ _potion_
+
+_blesseffneutral_ task:
+    pick one of _religious2_ _plants_ _misc_ _combook_ 
+
+_blesseffbad_ task:
+    pick one of _junk_ _enemyspawn1_ _enemyspawn2_ _junk_ _enemyspawn3_ _misc_
+
+_bless1_ task:
+    when _myst_ and _luck_ and _piltalk_
+    say 1021
+    start timer _clock1_
+    remove foe _pil_
+
+_clock1_ task:
+    pick one of _blesseffgood_ _blesseffneutral_ _blesseffgood_
+
+_bless2_ task:
+    when _myst_ and _piltalk_
+    say 1021
+    start timer _clock2_
+    remove foe _pil_
+
+_clock2_ task:
+    pick one of _blesseffneutral_ _blesseffgood_ _blesseffbad_ _blesseffneutral_ 
+
+_bless3_ task:
+    when not _myst_ and _luck_ and _piltalk_
+    say 1021
+    start timer _clock3_
+    remove foe _pil_
+
+_clock3_ task:
+    pick one of _blesseffbad_ _blesseffneutral_ _blesseffneutral_ 
+
+_bless4_ task:
+    when not _myst_ and not _luck_ and _piltalk_
+    say 1021
+    start timer _clock4_
+    remove foe _pil_
+
+_clock4_ task:
+    pick one of _blesseffbad_ _blesseffneutral_
+
+_potion_ task:
+    say 1022
+    get item _potion1_
+    make _potion1_ permanent
+    get item _potion2_
+    make _potion2_ permanent
+    end quest
+
+_religious1_ task:
+    say 1023
+    get item _rel1_
+    make _rel1_ permanent
+    get item _rel2_
+    make _rel2_ permanent
+    get item _rel3_
+    make _rel3_ permanent
+    end quest
+
+_portrait_ task:
+    say 1024
+    get item _paint_
+    make _paint_ permanent
+    end quest
+
+_religious2_ task:
+    say 1025
+    get item _rel4_
+    make _rel4_ permanent
+    get item _rel5_
+    make _rel5_ permanent
+    get item _rel6_
+    make _rel6_ permanent
+    end quest   
+
+_plants_ task:
+    say 1026
+    get item _plant1_
+    make _plant1_ permanent
+    get item _plant2_
+    make _plant2_ permanent
+    get item _plant3_
+    make _plant3_ permanent
+    end quest   
+
+_misc_ task:
+    say 1027
+    get item _misc1_
+    make _misc1_ permanent
+    get item _misc2_
+    make _misc2_ permanent
+    end quest 
+
+_combook_ task:
+    say 1028
+    get item _book1_
+    make _book1_ permanent
+    get item _book2_
+    make _book2_ permanent
+    end quest 
+
+_junk_ task:
+    say 1029
+    get item _junk1_
+    make _junk1_ permanent
+    get item _plant4_
+    make _plant4_ permanent
+    end quest 
+
+_enemyspawn1_ task:
+    say 1030
+    create foe _und1_ every 0 minutes 1 times with 100% success
+
+_enemyspawn2_ task:
+    say 1030
+    create foe _und2_ every 0 minutes 1 times with 100% success
+
+_enemyspawn3_ task:
+    say 1030
+    create foe _und3_ every 0 minutes 1 times with 100% success

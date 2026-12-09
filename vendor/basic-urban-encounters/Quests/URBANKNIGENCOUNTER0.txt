@@ -1,0 +1,128 @@
+Quest: URBANKNIGENCOUNTER0
+DisplayName: Basic Urban Encounters - Enemy Knights
+
+QRC:
+
+Message:  1017
+<ce> A group of drunken soldiers have had a huge bust
+<ce> up and started to brawl with any and every bystander
+<ce> they see in the %ct of %cn!
+<--->
+<ce> A drunk and boisterous gang of soldiers have
+<ce> taken offence at being asked to leave a
+<ce> local tavern and are now attacking the innocent
+<ce> citizens of %cn!
+<--->
+<ce> Some overexcited soldiers enjoying some down
+<ce> time are starting to cause trouble in the
+<ce> %ct of %cn and are
+<ce> harassing the populace!
+
+QBN:
+
+Foe _2knight_ is 2 Knight
+Foe _3knight_ is 3 Knight
+Foe _4knight_ is 4 Knight
+Foe _2battlemage_ is 2 Battle_mage
+Foe _3battlemage_ is 3 Battle_mage
+Foe _4battlemage_ is 4 Battle_mage
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _2knights_ _3knights _4knights_ _2battlemages_ _3battlemages_ _4battlemages_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+_infighting_ task:
+	daily from 00:00 to 23:59
+    change foe _2knight_ infighting true
+    change foe _2knight_ team 21
+    change foe _3knight_ infighting true
+    change foe _3knight_ team 21
+    change foe _4knight_ infighting true
+    change foe _4knight_ team 21
+    change foe _2battlemage_ infighting true
+    change foe _2battlemage_ team 21
+    change foe _3battlemage_ infighting true
+    change foe _3battlemage_ team 21
+    change foe _4battlemage_ infighting true
+    change foe _4battlemage_ team 21
+    clear _infighting_
+
+_2knights_ task:
+	create foe _2knight_ every 0 minutes 1 times with 100% success
+
+_3knights task:
+	create foe _3knight_ every 0 minutes 1 times with 100% success
+
+_4knights_ task:
+	create foe _4knight_ every 0 minutes 1 times with 100% success
+
+_2battlemages_ task:
+	create foe _2battlemage_ every 0 minutes 1 times with 100% success
+
+_3battlemages_ task:
+	create foe _3battlemage_ every 0 minutes 1 times with 100% success
+
+_4battlemages_ task:
+	create foe _4battlemage_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

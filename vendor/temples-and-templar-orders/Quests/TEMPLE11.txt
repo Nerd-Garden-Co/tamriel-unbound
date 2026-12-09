@@ -1,0 +1,228 @@
+Quest: TEMPLE11
+DisplayName: Crimson Raid
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>             %pcn, you may not be aware of the rumors in
+<ce>         __questgiver_, but we need your help and very soon.
+<ce>            A formerly cautious sect of vampires has grown
+<ce>          desperate for blood and plans to capture a hamlet
+<ce>                    this week for a mass feeding.
+<ce>       __questgiver_ militia has already dispatched defenders,
+<ce>            but your help as a trusted member and skilled
+<ce>            soldier in your own right may tip the balance.
+<ce>
+<ce>                       Do you agree to help us?
+
+RefuseQuest:  [1001]
+<ce>         Even someone with your power can fear a bloodthirsty
+<ce>                     vampire, as it seems to me.
+
+AcceptQuest:  [1002]
+<ce>            Very good. Now travel to __hamlet_ as fast as
+<ce>              you can and talk to the local commander in
+<ce>                       _hamlet_. _leader_ will
+<ce>                 provide an update on the situation.
+
+QuestComplete:  [1004]
+<ce>           It seems that the bloodsuckers are leaving with
+<ce>          nothing and losing plenty. Great job with helping
+<ce>             us, %ra. __questgiver_'s treasurer provided
+<ce>                 me with spare resources that I will
+<ce>                        gladly share with you.
+
+RumorsDuringQuest:  [1005]
+ A group of starving vampires is about to raid __hamlet_!
+
+RumorsPostFailure:  [1006]
+ The future of __hamlet_ is unknown, but many villagers have fled!
+
+RumorsPostSuccess:  [1007]
+ __questgiver_ came to the defense of __hamlet_ and drove off a vampire raid.
+
+QuestorPostSuccess:  [1008]
+<ce>                 We need more people like you, %pcn.
+
+QuestorPostFailure:  [1009]
+<ce>           Your cowardice is already well known here, %pcn.
+
+QuestLogEntry:  [1010]
+%qdt:
+ My task is to travel to __hamlet_ 
+ and talk with _leader_ at
+ _hamlet_ about the current
+ situation. I need to prepare for
+ heavy resistance. 
+ My time is limited 
+ to =timer_ days.
+
+Message:  1011
+<ce>              Hiding away from danger will not help your
+<ce>                    reputation with __questgiver_.
+
+Message:  1012
+<ce>             Really nice to see you, %ra. I was expecting
+<ce>          you sooner, but this is alright. The vampires are
+<ce>         already on the move, so I prepared a line of defense
+<ce>              for __hamlet_. By the way, our scout team
+<ce>         has just returned to the field tents. We can deploy
+<ce>      them to the line of defense immediately or they can search
+<ce>       the tents for some potions to aid your personal combat.
+<ce>                  There's not enough time for both.
+<ce>
+<ce>       [Do you prefer a stronger line of defense for __hamlet_
+<ce>                   or more supplies for yourself?]
+
+Message:  1013
+<ce>         Splendid! Scout team will return as quickly as they
+<ce>                            possibly can.
+
+Message:  1014
+<ce>       Champion's choice! We will provide you with two potions
+<ce>                      from our alchemical tent.
+
+Message:  1015
+<ce>             [You and _leader_ notice an ancient vampire
+<ce>           in the distance conjuring dark and thick clouds
+<ce>          above their heads. It seems that the bloodsuckers
+<ce>                 were prepared for a desperate charge
+<ce>                         in broad daylight.]
+
+Message:  1016
+<ce>              [You see the hunger on their faces as they
+<ce>            sprint towards their prey. The brave defenders
+<ce>                           fear the worst.]
+
+Message:  1017
+<ce>               [The vampire horde refuses to back down,
+<ce>         even as reinforcements arrive to defend __hamlet_.]
+
+Message:  1018
+<ce>             [In a last-ditch effort, the ancient vampire
+<ce>                     throws himself into battle.]
+
+Message:  1019
+<ce>              [The death of the ancient one has all but
+<ce>           ended the raid on __hamlet_. The other vampires
+<ce>            retreat in savage despair for any underground
+<ce>                      sanctuary they can find.]
+
+QBN:
+Item _reward_ magic_item
+Item _reward2_ gold
+Item _achoice1_ potion
+Item _achoice2_ potion
+
+Person _questgiver_ group Questor male
+Person _leader_ faction Generic_Knightly_Order male
+
+Place _hamlet_ remote house5
+
+Foe _kni_ is 2 Battle_mage
+Foe _scou_ is 3 Nightblade
+Foe _monk_ is 2 Mage
+Foe _vamp1_ is 2 Vampire
+Foe _vamp2_ is 1 Ancient_vampire
+
+Clock _timer_ 7.15:00
+Clock _timer2_ 00:04
+Clock _timer3_ 00:02
+Clock _reinforce_ 00:10
+Clock _timer4_ 00:03
+Clock _timer22_ 00:03
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _leader_ at _hamlet_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _kni_ infighting true
+    change foe _scou_ infighting true
+    change foe _monk_ infighting true
+    change foe _vamp1_ infighting true
+    change foe _vamp2_ infighting true
+    change foe _kni_ team 1
+    change foe _scou_ team 1
+    change foe _monk_ team 1
+    change foe _vamp1_ team 0
+    change foe _vamp2_ team 0
+    clear _teamfight_
+
+_preparation_ task:
+    clicked npc _leader_
+    prompt 1012 yes _A1_ no _A2_
+
+_A1_ task:
+    say 1013
+    start timer _timer22_
+    change repute with _questgiver_ by +1
+    hide npc _leader_
+    start timer _timer2_
+
+_timer22_ task:
+    create foe _scou_ every 0 minutes 1 times with 100% success
+
+_A2_ task:
+    say 1014
+    get item _achoice1_
+    make _achoice1_ permanent
+    get item _achoice2_
+    make _achoice2_ permanent
+    hide npc _leader_
+    start timer _timer2_
+
+_timer2_ task:
+    say 1015
+    start timer _timer3_
+
+_timer3_ task:
+    say 1016
+    start task _spawnout_
+
+_spawnout_ task:
+    start timer _reinforce_
+    create foe _kni_ every 2 minutes indefinitely with 50% success
+    create foe _monk_ every 2 minutes indefinitely with 50% success
+    create foe _vamp1_ every 2 minutes indefinitely with 60% success
+
+_reinforce_ task:
+    say 1017
+    create foe _scou_ every 0 minutes 1 times with 100% success
+    clear _spawnout_
+
+_baddy_ task:
+    killed 3 _vamp1_
+    say 1018
+    create foe _vamp2_ every 0 minutes 1 times with 100% success
+    cast Orc_Strength spell on _vamp2_
+
+_victory_ task:
+    killed 1 _vamp2_
+    remove foe _vamp1_
+    start timer _timer4_
+
+_timer4_ task:
+    say 1019
+    give pc _reward_
+    give pc _reward2_
+    legal repute +2
+    remove foe _kni_
+    remove foe _monk_
+    remove foe _scou_
+    end quest
+
+variable _slain_
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    say 1011
+    change repute with _questgiver_ by -1
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _slain_
+    clear _qgclicked_ _clearclick_

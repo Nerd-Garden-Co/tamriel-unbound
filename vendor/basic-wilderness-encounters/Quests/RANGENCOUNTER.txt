@@ -1,0 +1,282 @@
+Quest: RANGENCOUNTER
+DisplayName: Basic Wilderness Encounters - Rangers
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1018
+%qdt
+ Met some Rangers in the wilderness, they were getting
+ ready to ambush some bandits so I agreed to help.
+
+Message:  1019
+<ce> Well met, stranger! You probably don't want to hang around
+<ce> here, we're about to ambush some bandits and it's gonna
+<ce> get ugly... unless you'd like to help us with that?
+<--->
+<ce> Greetings traveler. We're about to bushwhack some
+<ce> bandits, so you probably should move on sharpish...
+<ce> unless you'd like to lend a hand so to speak?
+<--->
+<ce> We're about to ambush some bandits, friend, so you
+<ce> should probably get away from here before things get
+<ce> violent... unless you'd like to join in the fun of course?
+
+Message:  1020
+<ce> You do? That's great! You're really helping us out!
+<ce> The bandits will be along shortly, so just stay quiet
+<ce> till they appear and then we'll have at it.
+<--->
+<ce> That's music to my ears, %pcn.
+<ce> These bandits are notoriously violent so keep quiet
+<ce> till they come by and then we'll show them what
+<ce> true violence looks like.
+<--->
+<ce> You're a life saver, %pcn.
+<ce> These bandits are notorious in %reg so this has been
+<ce> a long time coming. Stay silent till they come by and
+<ce> then we'll give them a surprise to remember.
+
+Message:  1021
+<ce> Well done, %pcf! You really saved our bacon!
+<ce> Can't really pay you for your efforts, but I can give
+<ce> some information that you may be able to use.
+<ce> ---
+<ce> There's a substantial bounty on the head of a certain
+<ce> Nightblade called =nightblade_. I have it on good authority that
+<ce> this wanted thief and murderer can be found in _tavern_
+<ce> of __tavern_ most nights. I'm unable to do
+<ce> anything about it because I'm tied up here hunting bandits,
+<ce> but you... well, you're a free agent.
+<ce> ---
+<ce> If you get this Nightblade, and by get I mean kill, go
+<ce> see _banker_ at _bank_
+<ce> in __bank_ before =timeout_ days is out to
+<ce> claim the reward %g1 put up.
+
+Message:  1022
+%qdt
+ Helped some Rangers in the wilderness to ambush a group
+ bandits. As payment they told me of a substantial bounty
+ on a Nightblade called =nightblade_ who can be found
+ most nights in _tavern_ of __tavern_.
+ 
+ If I kill this Nightblade I can collect the reward from
+ _banker_ at _bank_ in __bank_.
+ I have =timeout_ days to claim the reward.
+
+Message:  1023
+<ce> You have killed the wanted thief and murderer!
+<ce> Now report to _banker_ to claim your reward.
+
+Message:  1024
+<ce> You managed to kill that scoundrel =nightblade_!
+<ce> Splendid news, %g1's been a scourge on this bank and it's
+<ce> employees for months now.
+<ce> ---
+<ce> Yes, I will happily pay you the reward of _reward_ gold pieces,
+<ce> you've done us a great service. Thank you so much, %pcf.
+
+Message:  1025
+%qdt
+ Following a tip off from some Rangers in the wilderness
+ I managed to kill the wanted thief and murderer =nightblade_.
+ I claimed a reward of _reward_ gold pieces from _banker_
+ in _bank_ of __bank_.
+
+Message:  1026
+<ce> I quite understand, %ra.
+<ce> Why should you get your hands dirty.
+<ce> You just go on your way and ignore us.
+
+QBN:
+
+Person _banker_ group Banker
+
+Foe _3ranger_ is 3 Ranger
+Foe _4ranger_ is 4 Ranger
+Foe _5ranger_ is 5 Ranger
+Foe _2rogue_ is 2 Rogue
+Foe _3rogue_ is 3 Rogue
+Foe _4rogue_ is 4 Rogue
+Foe _nightblade_ is Nightblade
+
+Place _tavern_ remote tavern
+Place _bank_ remote bank
+
+Item _reward_ gold range 3000 to 60000
+
+Clock _traveltime_ 16.00:00 24.00:00
+Clock _wait_ 00:03 00:10
+Clock _leave1_ 00:03
+Clock _leave2_ 00:03
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+    restrain foe _3ranger_
+    restrain foe _4ranger_
+    restrain foe _5ranger_
+    pc at _tavern_ set _inside_
+	pick one of _2rangers_ _3rangers_ _4rangers_
+
+variable _timeout_
+variable _inside_
+
+_2rangers_ task:
+	create foe _3ranger_ every 0 minutes 1 times with 100% success
+
+_3rangers_ task:
+	create foe _4ranger_ every 0 minutes 1 times with 100% success
+
+_4rangers_ task:
+	create foe _5ranger_ every 0 minutes 1 times with 100% success
+
+_click2ranger_ task:
+    clicked foe _3ranger_
+
+_click3ranger_ task:
+    clicked foe _4ranger_
+
+_click4ranger_ task:
+    clicked foe _5ranger_
+
+_wound2ranger_ task:
+    injured _3ranger_
+
+_wound3ranger_ task:
+    injured _4ranger_
+
+_wound4ranger_ task:
+    injured _5ranger_
+
+_talk2ranger_ task:
+    when _click2ranger_ and not _wound2ranger_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3ranger_ task:
+    when _click3ranger_ and not _wound3ranger_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk4ranger_ task:
+    when _click4ranger_ and not _wound4ranger_
+    prompt 1019 yes _help_ no _donthelp_
+
+_help_ task:
+    say 1020
+    start timer _wait_
+    log 1018 step 0
+    pick one of _2rogues_ _3rogues_ _4rogues_
+
+variable _wait_
+variable _2rogues_
+variable _3rogues_
+variable _4rogues_
+
+_2roguesattack_ task:
+    when _2rogues_ and _wait_
+   	create foe _2rogue_ every 0 minutes 1 times with 100% success
+
+_3roguesattack_ task:
+    when _3rogues_ and _wait_
+   	create foe _3rogue_ every 0 minutes 1 times with 100% success
+
+_4roguesattack_ task:
+    when _4rogues_ and _wait_
+   	create foe _4rogue_ every 0 minutes 1 times with 100% success
+
+_killed2rogue_ task:
+    killed 2 _2rogue_
+
+_killed3rogue_ task:
+    killed 3 _3rogue_
+
+_killed4rogue_ task:
+    killed 4 _4rogue_
+
+_killed3ranger_ task:
+    killed 3 _3ranger_
+
+_killed4ranger_ task:
+    killed 4 _4ranger_
+
+_killed5ranger_ task:
+    killed 5 _5ranger_
+
+_roguesdead_ task:
+    when _killed2rogue_ or _killed3rogue_ or _killed4rogue_
+
+_rangersdead_ task:
+    when _killed3ranger_ or _killed4ranger_ or _killed5ranger_
+
+_helped_ task:
+    when _roguesdead_ and not _rangersdead_
+    say 1021
+    place npc _banker_ at _bank_
+    remove log step 0
+    log 1022 step 1
+    start timer _leave1_
+    start timer _traveltime_
+
+_daytime_ task:
+    daily from 05:30 to 17:30
+
+_placenightblade_ task:
+    when _inside_ and not _daytime_
+    place foe _nightblade_ at _tavern_
+
+_killednightblade_ task:
+    killed _nightblade_
+
+_nightbladedead_ task:
+    when _killednightblade_
+    say 1023
+
+_bankerclicked_ task:
+    clicked npc _banker_
+
+_success_ task:
+    when _bankerclicked_ and _nightbladedead_
+    say 1024
+    give pc _reward_
+    remove log step 1
+    log 1025 step 2
+    end quest
+
+_donthelp_ task:
+    say 1026
+    start timer _leave2_
+
+_leave1_ task:
+	remove foe _3ranger_
+	remove foe _4ranger_
+	remove foe _5ranger_
+
+_leave2_ task:
+	remove foe _3ranger_
+	remove foe _4ranger_
+	remove foe _5ranger_
+    end quest
+
+_failsafe_ task:
+    when _timeout_ and not _leave1_
+    end quest
+
+_traveltime_ task:
+    end quest

@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "field-alchemical-kit",
+  "title": "Field Alchemical Kit",
+  "version": "1.12",
+  "author": "azimovhaas8",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "loot",
+  "switch": {
+    "default": true,
+    "description": "A Field Alchemy Kit (18 kg, 900 gold, 140 condition) sold by alchemists: using it opens the potion maker anywhere, and every mix wears it by 10 until it breaks (Nexus 156)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The item row (ItemTemplates.json), the kit's own picture 901_0-0 (out of the bundle at its own size), the manifest and the DLL's IL dump; the law is restated in src/systems/fieldAlchemicalKit.js and crates/tuo-entity/src/items/field_kit.rs",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "azimovhaas8 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/156"
+  },
+  "registry": {
+    "takes": "template 901 (group 21), the use handler (open the maker while the condition holds), MixCauldron's wear of 10 and the broken-kit box (RSC 29), read off the IL",
+    "upstream": "azimovhaas8",
+    "readFrom": "shipped `.zip` `Field Alchemical Kit 1.12-156-1-12-1629065193.zip` (Nexus 156), the bundle `field alchemical kit .dfmod` read with the tree's UnityFS reader",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-I1",
+    "sourceRecord": "-"
+  }
+}

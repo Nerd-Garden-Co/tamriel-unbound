@@ -1,0 +1,84 @@
+Quest: LIZAENCOUNTER
+DisplayName: Basic Wilderness Encounters - Lizard Men
+
+QRC:
+
+Message:  1017
+<ce> You sense that something is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+QBN:
+
+Foe _1lizardman_ is Lizard_Man
+Foe _2lizardman_ is 2 Lizard_Man
+Foe _3lizardman_ is 3 Lizard_Man
+Foe _1lizardwarrior_ is Lizard_Warrior
+Foe _2lizardwarrior_ is 2 Lizard_Warrior
+Foe _3lizardwarrior_ is 3 Lizard_Warrior
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _1lizardmans_ _2lizardmans_ _3lizardmans_ _4lizardmans_ _5lizardmans_ _6lizardmans_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1lizardman_ infighting true
+    change foe _1lizardman_ team 15
+    change foe _2lizardman_ infighting true
+    change foe _2lizardman_ team 15
+    change foe _3lizardman_ infighting true
+    change foe _3lizardman_ team 15
+    change foe _1lizardwarrior_ infighting true
+    change foe _1lizardwarrior_ team 15
+    change foe _2lizardwarrior_ infighting true
+    change foe _2lizardwarrior_ team 15
+    change foe _3lizardwarrior_ infighting true
+    change foe _3lizardwarrior_ team 15
+    clear _infighting_
+
+_1lizardmans_ task:
+	create foe _1lizardman_ every 0 minutes 1 times with 100% success
+
+_2lizardmans_ task:
+	create foe _2lizardman_ every 0 minutes 1 times with 100% success
+
+_3lizardmans_ task:
+	create foe _3lizardman_ every 0 minutes 1 times with 100% success
+
+_4lizardmans_ task:
+	create foe _3lizardman_ every 0 minutes 1 times with 100% success
+	create foe _1lizardwarrior_ every 0 minutes 1 times with 100% success
+
+_5lizardmans_ task:
+	create foe _3lizardman_ every 0 minutes 1 times with 100% success
+	create foe _2lizardwarrior_ every 0 minutes 1 times with 100% success
+
+_6lizardmans_ task:
+	create foe _3lizardman_ every 0 minutes 1 times with 100% success
+	create foe _3lizardwarrior_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "khajiit-suit-paperdoll",
+  "title": "Khajiit Suit Paperdoll",
+  "version": "0.1.0",
+  "author": "author not named in the archive (Nexus 248)",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "textures",
+  "switch": { "default": false, "description": "A black full-body suit drawn over the paperdoll body of eight races (BODY00-07 and BODY10-17): a modesty cover, not Daggerfall art, so it ships OFF (Nexus 248)." },
+  "online": "player",
+  "credits": {
+    "what": "The sixteen paperdoll body pictures (Textures/Img/BODY<nn>I0.IMG.png) byte for byte as the archive ships them; one file renamed from its double-dotted name",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "the mod's author (Nexus 248, not named in the archive)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/248"
+  },
+  "registry": {
+    "takes": "the 16 BODY*I0.IMG pictures (eight races, both sexes; BODY08/09 and the I1 clothed sheets are not in the mod), byte for byte",
+    "upstream": "author not named in the archive (Nexus 248)",
+    "readFrom": "shipped `.zip` `Khajiit Suit Paperdoll-248-0-1-0-1635976349` (Nexus 248), the loose Textures/Img files copied; `BODY03I0.IMG..png` carried as `BODY03I0.IMG.png` (same bytes)",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-W (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

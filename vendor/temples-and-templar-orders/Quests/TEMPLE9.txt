@@ -1,0 +1,252 @@
+Quest: TEMPLE9
+DisplayName: Prisoner to Oblivion
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>            I hope you are well in body and spirit, %pcn.
+<ce>         One of the most enlightened monks of __questgiver_,
+<ce>          _monk_, is missing. We have no clear answers right
+<ce>            now, but commoners noticed something emitting
+<ce>                darkness and cold in _monk_ residence.
+<ce>
+<ce>                   Can we count on your help, %pcn?
+
+RefuseQuest:  [1001]
+<ce>               Hopefully, our other trusted brother can
+<ce>            find _monk_, but I have a strange feeling that
+<ce>                      we have lost him forever.
+
+AcceptQuest:  [1002]
+<ce>         %pcn, it is great to hear that such a trusted member
+<ce>             of __questgiver_ will help us. _monk_ was in
+<ce>          _house1_, located in __house1_, relatively nearby.
+<ce>           Investigate _house1_ as quickly as possible and
+<ce>            if you notice something unusual, consider the
+<ce>         situation carefully and exercise your best judgment.
+<ce>
+<ce>           Oblivion forces may be involved. I wish I could
+<ce>                tell you more, %pcn. %god be with you.
+
+QuestComplete:  [1004]
+<ce>           Ohhh, you returned with _monk_! This is awesome,
+<ce>                      but what exactly happened?
+<ce>
+<ce>                       [You tell a full story.]
+<ce>
+<ce>           Certainly a difficult choice in this situation,
+<ce>           but you rescued _monk_ and made it out of _dung_
+<ce>             alive, so I cannot blame you. Take this from
+<ce>        __questgiver_ treasury, as a sign of our recognition.
+
+RumorsDuringQuest:  [1005]
+ %pcn, did you hear about _monk_? He's been missing for a week. So many folks have disappeared in the past month.
+
+RumorsPostSuccess:  [1007]
+ Some heroic %ra rescued _monk_ from who knows where. Probably from yet another dungeon, I guess.
+
+QuestorPostSuccess:  [1008]
+<ce>          Hope you do not see this particular Daedra Lord in
+<ce>                          your dreams, %pcn.
+
+QuestorPostFailure:  [1009]
+<ce>         Your actions resulted in our beloved monk being lost
+<ce>                         forever to us, %pcn.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ wants an investigation of
+ _house1_ in __house1_ for any
+ clues to the whereabouts 
+ of _monk_. 
+ I have =timer_ days to go.
+
+Message:  1011
+<ce>              Come closer, fleshling, so I can see your
+<ce>            face.. My name, or your name for that matter,
+<ce>          is not important. I know you have come for _monk_.
+<ce>        The worthless monk would rather die than help me, but
+<ce>        now that your sweaty masters are determined to rescue
+<ce>            that skin, we can finally reach an agreement.
+<ce>
+<ce>         You come with me to a dungeon and help me to slay a
+<ce>            rival from Oblivion; then, the monk will live.
+<ce>             Do you agree to this proposition, fleshling?
+
+Message:  1012
+<ce>                        Bad answer, fleshling.
+
+Message:  1013
+<ce>            While the Daedra is killed, at least for now,
+<ce>              _monk_ fate is sealed and my task is over.
+
+Message:  1014
+<ce>        Good answer, fleshling. I have some “personal matters”
+<ce>                 at the palace in __palace_ for now.
+<ce>          Meet me there as quick as you can; then, we begin.
+
+Message:  1015
+%qdt:
+ Something unexpected happened. A Daedra Lord
+ wants to take me to an unmarked dungeon to slay
+ a Daedric rival, but visiting the palace
+ in __palace_ is my vital next step. 
+ Still, =timer_ days to go.
+
+Message:  1016
+<ce>           [Just after you step into the palace, the mighty
+<ce>                Daedra Lord notices your presence and
+<ce>                        swiftly moves nearby.]
+<ce>
+<ce>               Great. Now we will move into __dung_ and
+<ce>                         you WILL assist me.
+
+Message:  1017
+<ce>                       Keep moving, fleshling.
+<ce>               I will wait here and cover the entrance,
+<ce>                        so nobody will enter.
+
+Message:  1018
+<ce>                              Well done.
+<ce>                Of course, _monk_ will be free from my
+<ce>                pocket realm. Now I must go, fleshling
+
+Message:  1019
+<ce>              Ohhh, I'm alive! You're a true hero, %ra.
+<ce>             But we need to move out of this bleak place
+<ce>                and return to __questgiver_, so i can
+<ce>                       talk with _questgiver_.
+
+Message:  1020
+<ce>          _monk_ fate is sealed and my task is over by now.
+
+Message:  1021
+<ce>                  Arrggghh, %ra, do you really want
+<ce>               to waste your life on a petty feud from
+<ce>                          a sleazy schemer?
+ 
+ 
+
+QBN:
+Item _reward_ gold
+Item _reward2_ magic_item
+Item _reward3_ magic_item
+
+Person _questgiver_ group Questor male
+Person _monk_ faction Generic_Temple male
+Place _house1_ remote house2
+Place _dung_ remote dungeon
+Place _palace_ remote palace
+
+Clock _timer_ 00:00 0 flag 17 range 0 3
+Clock _timer2_ 00:03
+
+Foe _demon_ is 1 Daedra_lord
+Foe _opponent_ is 1 Daedra_lord
+Foe _copy_ is 1 Daedra_lord
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    pc at _house1_ set _inside_
+    pc at _palace_ set _inside2_
+    pc at _dung_ set _inside3_
+    place foe _opponent_ at _dung_
+    place foe _demon_ at _house1_
+    restrain foe _demon_
+
+variable _inside_
+
+_click1_ task:
+    clicked foe _demon_
+
+_coercion_ task:
+    when _click1_ and _inside_
+    prompt 1011 yes _task_ no _die_
+
+variable _task_
+variable _die_
+
+_die1_ task:
+    when _die_ and _coercion_
+    say 1012
+    enemies makehostile
+    cast Orc_Strength spell on _demon_
+    cast Shield spell on _demon_
+    cast Nimbleness spell on _demon_
+
+_slay1_ task:
+    killed _demon_
+    say 1013
+    get item _reward3_
+    make _reward3_ permanent
+    end quest
+
+_task1_ task:
+    when _task_ and _coercion_
+    say 1014
+    log 1015 step 1
+    remove foe _demon_
+
+variable _inside2_
+
+_coercion2_ task:
+    when _click1_ and _inside2_
+    say 1016
+    teleport pc to _dung_
+
+variable _inside3_
+
+_spawn2_ task:
+    when _inside3_ and _click1_
+    start timer _timer2_
+
+_timer2_ task:
+    create foe _copy_ every 0 minutes 1 times with 100% success
+
+_pacify_ task:
+    when _timer2_
+    say 1017
+    change foe _copy_ infighting true
+    change foe _copy_ team 1
+
+_angry_ task:
+    injured _copy_
+    cast Troll's_Blood spell on _copy_
+    clear _angry_
+
+_annoyed_ task:
+    injured _opponent_
+    say 1021
+    cast Orc_Strength spell on _opponent_
+    cast Hand_of_Decay spell on _opponent_
+
+_slay2_ task:
+    killed _opponent_
+    say 1018
+    place npc _monk_ at _dung_
+    remove foe _copy_
+
+_rescuing_ task:
+    clicked npc _monk_
+    say 1019
+    add _monk_ face
+    hide npc _monk_
+
+_victory_ task:
+    when _qgclicked_ and _rescuing_
+    change repute with _questgiver_ by +1
+    give pc _reward_
+    give pc _reward2_
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    say 1020
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _rescuing_
+    clear _qgclicked_ _clearclick_

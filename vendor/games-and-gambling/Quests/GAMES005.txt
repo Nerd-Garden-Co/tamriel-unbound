@@ -1,0 +1,506 @@
+-- Quest: C:\QUESTS\WORKING\GAMES005.Qbn.
+-- StartsBy: NPC
+-- Questee: anyone
+-- Questor: peasant
+-- Repute: 0
+-- QuestId: 84
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 34
+Quest: GAMES005
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 Fancy testing your agility against mine?
+                                     <--->
+<ce>           Can I challenge you to a test of agility, young %ra?
+                                     <--->
+<ce>            How would you feel about a quick test of agility?
+                                     <--->
+<ce>             Would a test of agility interest you, my friend?
+                                     <--->
+<ce>                You look like you might like a challenge.
+<ce>             Care to test your agility against mine, friend?
+
+RefuseQuest:  [1001]
+<ce>                    Then stop wasting my time, %ra.
+                                     <--->
+<ce>             It's just a harmless little game, but if you're
+<ce>                    not interested, please move along.
+                                     <--->
+<ce>                Didn't think you would say yes anyway.
+<ce>                         Now begone with you.
+                                     <--->
+<ce>               If you're not up for some harmless sport,
+<ce>              I shan't waste my time on the likes of you.
+
+AcceptQuest:  [1002]
+<ce>                 A simple knife throwing challenge will
+<ce>                  test who is the most agile between us,
+<ce>                 but let us agree a wager amount first.
+                                     <--->
+<ce>          Fancy a wager to see who is the most agile between us two.
+<ce>                A simple knife throwing challenge will suffice.
+<ce>                First we must decide how much to bet on it.
+                                     <--->
+<ce>              I think I'm more agile than you, care to join me in
+<ce>             in a quick knife throwing contest to see if I'm right?
+<ce>        Now, let us decide on the amount to bet on this little challenge!
+
+QuestFail:  [1003]
+<ce>                          Ha! I won, you lost!
+<ce>         Do a bit of training and you might beat me next time, %pcn.
+<ce>                 In the meantime, I'll enjoy your gold.
+                                     <--->
+<ce>                            By %god %g2self!
+<ce>                             Bad luck, %pcn.
+<ce>                    I'm still the most agile in town!
+<ce>                       Now, hand over my winnings!
+                                     <--->
+<ce>                          I won this one, %pcf.
+<ce>                      I'm simply too agile for you.
+<ce>                          Now give me my gold!
+                                     <--->
+<ce>                            Bad luck, %pcf.
+<ce>                Your just not agile enough to take me on.
+<ce>                  In the mean time, I'll take my gold.
+
+QuestComplete:  [1004]
+<ce>                                 %oth!
+<ce>                   You're more agile than you look, %pcn.
+<ce>                            Enjoy your gold.
+                                     <--->
+<ce>                            By %god %g2self!
+<ce>                    You beat me, I can't believe it!
+                                     <--->
+<ce>                         You win this one, %pcf.
+<ce>                  But I'll beat you one day, you'll see.
+
+RumorsPostfailure:  [1006]
+I hear some %ra lost a tidy bit of money to _qgiver_. These rubes never learn.
+<--->
+A wandering %ra agreed a wager with _qgiver_. Needless to say, they lost.
+
+RumorsPostsuccess:  [1007]
+I hear some %ra beat _qgiver_ at %g3 own game. Luck is a fickle mistress.
+<--->
+A wandering %ra took a tidy bit of money from _qgiver_ in a wager. It's about time %g3 luck ran out.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I hope you enjoyed your winnings.
+<--->
+You beat me fare and square in that knife throwing bet so I'm not bitter at all, %pcf.
+
+QuestorPostfailure:  [1009]
+Are you still sulking, %pcf. I beat you fare and square.
+<--->
+You're not still sore about me winning that knife throwing bet are you?
+
+QuestLogEntry:  [1010]
+%qdt
+I made a small wager on a knife throwing challenge
+with _qgiver_ in __qgiver_ of ___qgiver_.
+
+Message:  1011
+<ce>                     How does 90 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1012
+<ce>                     How does 100 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1013
+<ce>                     How does 120 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1014
+<ce>                         What? Too rich for you?
+<ce>                Then move along and stop wasting my time!
+
+Message:  1015
+<ce>                     You go head to head with _qgiver_ 
+<ce>                        in a knife throwing contest...
+<ce>              "Come on then..." %g1 says getting ready to throw.
+<ce>                      "Closest to the bull's eye wins!
+<ce>                                  Right?
+<ce>                              Aaaand, I throw!
+<ce>                                  Ooooh!
+<ce>                              It's close, %pcf
+<ce>                        It's... oh... so... close!"
+
+Message:  1016
+<ce>                    Now it's your turn to throw, %pcn.
+<ce>                 Remember, closest to the bull's eye wins!
+<ce>                            Aaaand, %g1 throws!
+<ce>                       Ooooh, it's a close run thing!
+<ce>                                  %oth!
+<ce>                                 You win!
+
+Message:  1017
+<ce>                    Now it's your turn to throw, %pcn.
+<ce>                 Remember, closest to the bull's eye wins!
+<ce>                            Aaaand, %g1 throws!
+<ce>                       Ooooh, it's a close run thing!
+<ce>                               YES! I win!
+<ce>                                You lose!
+
+Message:  1018
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+90 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1019
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+100 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1020
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+120 gold and I have 12 hours to get the money
+before %g3 friend comes and collects.
+
+Message:  1021
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 90 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1022
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 100 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1023
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 120 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              A friend of mine will track you down to collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1024
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 90 gold coins I owed for our wager
+on a knife throwing contest.
+
+Message:  1025
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 100 gold coins I owed for our wager
+on a knife throwing contest.
+
+Message:  1026
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 120 gold coins I owed for our wager
+on a knife throwing contest.
+
+Message:  1027
+_qgiver_ is fuming that some dishonorable %ra named %pcf refused to honor a wager. Wait, was that you?
+
+Message:  1028
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ gave me
+the 90 gold %g1 owed for our wager
+on a knife throwing contest.
+
+Message:  1029
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ gave me
+the 100 gold %g1 owed for our wager
+on a knife throwing contest.
+
+Message:  1030
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ gave me
+the 120 gold %g1 owed for our wager
+on a knife throwing contest.
+
+Message: 1031
+<ce>           I've forcibly collected the money owed to _qgiver_
+<ce>            and will now leave you bruised, but in one piece.
+
+Message: 1032
+<ce>           You still do not have the money owed to _qgiver_
+<ce>          so I'll teach you a lesson you won't easily forget!
+
+Message: 1033
+<ce>           Your debt to _qgiver_ of __qgiver_ in ___qgiver_
+<ce>            has been passed to us for collection with interest
+<ce>         plus our fees and expenses. You now owe 320 gold pieces.
+<ce>                              -----
+<ce>           Thank you for your payment, your debt is cleared.
+
+Message: 1034
+<ce>           Your debt to _qgiver_ of __qgiver_ in ___qgiver_
+<ce>            has been passed to us for collection with interest
+<ce>         plus our fees and expenses. You now owe 320 gold pieces.
+<ce>                              -----
+<ce>          What?! You don't have enough money to clear this debt?
+<ce>     Then we'll kill you and recoup what's owed by selling your gear!
+<ce>                       Prepare to die, FOOL!
+
+QBN:
+
+Item _gold1_ gold range 90 to 90
+Item _gold2_ gold range 100 to 100
+Item _gold3_ gold range 120 to 120
+
+Person _qgiver_ group Questor
+
+Clock _paywindow_ 12:00
+Clock _debtcollection_ 20.00:00 30.00:00
+Clock _cooloff_ 5.12:00
+
+Foe _rogue_ is Rogue
+Foe _collector_ is 2 Warrior
+
+-- Quest start-up:
+	pick one of _amount1_ _amount2_ _amount3_
+	log 1010 step 0 
+
+_amount1_ task:
+	prompt 1011 yes _play1_ no _quit_
+
+_amount2_ task:
+	prompt 1012 yes _play2_ no _quit_
+
+_amount3_ task:
+	prompt 1013 yes _play3_ no _quit_
+
+_quit_ task:
+	say 1014
+	remove log step 0
+	change repute with _qgiver_ by -5
+	end quest
+
+_weak_ task:
+	when attribute Agility is at least 0
+
+_even_ task:
+	when attribute Agility is at least 40
+
+_strong_ task:
+	when attribute Agility is at least 60
+
+_verystrong_ task:
+	when attribute Agility is at least 80
+
+_worstchance_ task:
+	when _weak_ not _even_
+
+_evenchance_ task:
+	when _even_ not _strong_
+
+_goodchance_ task:
+	when _strong_ not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_play1_ task:
+	say 1015
+
+_play2_ task:
+	say 1015
+
+_play3_ task:
+	say 1015
+
+_play1worst_ task:
+	when _play1_ and _worstchance_
+	pick one of _win1_ _lose1_ _lose1_
+
+_play1even_ task:
+	when _play1_ and _evenchance_
+	pick one of _win1_ _lose1_
+
+_play1good_ task:
+	when _play1_ and _goodchance_
+	pick one of _win1_ _win1_ _lose1_
+
+_play1best_ task:
+	when _play1_ and _bestchance_
+	pick one of _win1_ _win1_ _win1_ _lose1_
+
+_play2worst_ task:
+	when _play2_ and _worstchance_
+	pick one of _win2_ _lose2_ _lose2_
+
+_play2even_ task:
+	when _play2_ and _evenchance_
+	pick one of _win2_ _lose2_
+
+_play2good_ task:
+	when _play2_ and _goodchance_
+	pick one of _win2_ _win2_ _lose2_
+
+_play2best_ task:
+	when _play2_ and _bestchance_
+	pick one of _win2_ _win2_ _win2_ _lose2_
+
+_play3worst_ task:
+	when _play3_ and _worstchance_
+	pick one of _win3_ _lose3_ _lose3_
+
+_play3even_ task:
+	when _play3_ and _evenchance_
+	pick one of _win3_ _lose3_
+
+_play3good_ task:
+	when _play3_ and _goodchance_
+	pick one of _win3_ _win3_ _lose3_
+
+_play3best_ task:
+	when _play3_ and _bestchance_
+	pick one of _win3_ _win3_ _win3_ _lose3_
+
+_win1_ task:
+	say 1016
+	give pc _gold1_
+	remove log step 0
+	log 1028 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_win2_ task:
+	say 1016
+	give pc _gold2_
+	remove log step 0
+	log 1029 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_win3_ task:
+	say 1016
+	give pc _gold3_
+	remove log step 0
+	log 1030 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_lose1_ task:
+	remove log step 0
+	log 1018 step 1
+
+_lose2_ task:
+	remove log step 0
+	log 1019 step 1
+
+_lose3_ task:
+	remove log step 0
+	log 1020 step 1
+
+_pcpay90_ task:
+	when _qgiverclicked_ and _lose1_
+	say 1017
+	pay 90 money do _pcpaid90_ otherwise do _pcpoor90_
+
+_pcpaid90_ task:
+	say 1003
+	clear _pcpay90_
+	change repute with _qgiver_ by +7
+	remove log step 1
+	log 1024 step 2
+	end quest
+
+_pcpay100_ task:
+	when _qgiverclicked_ and _lose2_
+	say 1017
+	pay 100 money do _pcpaid100_ otherwise do _pcpoor100_
+
+_pcpaid100_ task:
+	say 1003
+	clear _pcpay100_
+	change repute with _qgiver_ by +7
+	remove log step 1
+	log 1025 step 2
+	end quest
+
+_pcpay120_ task:
+	when _qgiverclicked_ and _lose3_
+	say 1017
+	pay 120 money do _pcpaid120_ otherwise do _pcpoor120_
+
+_pcpaid120_ task:
+	say 1003
+	clear _pcpay120_
+	change repute with _qgiver_ by +7
+	remove log step 1
+	log 1026 step 2
+	end quest
+
+_pcpoor90_ task:
+	say 1021
+	start timer _paywindow_ 
+
+_pcpoor100_ task:
+	say 1022
+	start timer _paywindow_ 
+
+_pcpoor120_ task:
+	say 1023
+	start timer _paywindow_ 
+
+_paywindow_ task:
+	create foe _rogue_ every 0 minutes 1 times with 100% success
+
+_injurerogue_ task:
+	injured _rogue_ 
+	
+_payrogue90_ task:
+	when _injurerogue_ and _pcpoor90_
+    pay 90 money do _roguepaid_ otherwise do _attack_
+
+_payrogue100_ task:
+	when _injurerogue_ and _pcpoor100_
+    pay 100 money do _roguepaid_ otherwise do _attack_
+
+_payrogue120_ task:
+	when _injurerogue_ and _pcpoor120_
+    pay 120 money do _roguepaid_ otherwise do _attack_
+
+_roguepaid_ task:
+	say 1031
+	remove foe _rogue_
+	remove log step 1
+	end quest
+
+_attack_ task:
+	say 1032
+	rumor mill 1027
+	change repute with _qgiver_ by -15
+	remove log step 1
+	start timer _debtcollection_
+
+_debtcollection_ task:
+	create foe _collector_ every 1440 minutes 5 times with 50% success
+
+_injuredcollector_ task:
+	injured _collector_
+
+_paycollector_ task:
+	when _injuredcollector_
+    pay 320 money do _collectorpaid_ otherwise do _collectorattack_
+
+_collectorpaid_ task:
+	say 1033
+	remove foe _collector_
+	end quest
+
+_collectorattack_ task:
+	say 1034
+	change repute with _qgiver_ by -10
+	start timer _cooloff_
+
+_cooloff_ task:
+	end quest

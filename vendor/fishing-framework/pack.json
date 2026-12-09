@@ -1,0 +1,47 @@
+{
+  "format": "tuo-pack",
+  "name": "fishing-framework",
+  "title": "Fishing Framework",
+  "version": "1.0",
+  "author": "RosyTheRascal",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "textures",
+  "group": "sight",
+  "switch": {
+    "default": true,
+    "description": "The Fishing Framework's own pictures on the texture door - the lure at the hook and the three item icons of its archive 56791 (Nexus 1224). The fishing law itself is the ruleset's switch (fishing.enabled / entity.fishing.enabled, M2-6); this pack rides with it as a ruleset row (FISH-H2), never the player's."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The four pictures of archive 56791 (the lure, the Old Rod, the Good Rod and the Fish Bait icons) and the fourteen first-person rod pictures, read out of `Fishing Framework.dll`'s bundle by tools/fishingFrameworkExtract.mjs; the law is ported off the IL (src/systems/fishing/, src/scenes/fishingFramework/)",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "RosyTheRascal (Lysandus Tomb DfU Server; Nexus 1224)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1224"
+  },
+  "textures": {
+    "named": [
+      "Animations/1-0",
+      "Animations/1-1",
+      "Animations/1-2",
+      "Animations/1-3",
+      "Animations/1-4",
+      "Animations/3-0",
+      "Animations/3-1",
+      "Animations/3-2",
+      "Animations/3-3",
+      "Animations/3-4",
+      "FishingRodTexture",
+      "PremiumRodTexture",
+      "hookPremiumTexture",
+      "hookRodTexture"
+    ]
+  },
+  "registry": {
+    "takes": "the four archive pictures through the packs tier (both trees); the fourteen rod pictures are read by name by the rod widget and are listed under textures.named so the record door passes them by without a word",
+    "upstream": "RosyTheRascal",
+    "readFrom": "shipped archive `Fishing-Framework-1224-1-0-1774154380.zip` (Nexus 1224), bundle `Fishing Framework.dll` read with tools/fishingFrameworkExtract.mjs",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive",
+    "slice": "M2-6 (DIRECTIVE 42) - vendored and the law ported; FISH-H - the hosts; FISH-H2 - this manifest, so the Rust rgba tier sees archive 56791",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,20 @@
+{
+    "ModTitle": "Locations_Overhauled_Privateers_Hold",
+    "ModVersion": "2.1",
+    "ModAuthor": "dotWayton",
+    "ContactInfo": "Lysandus Tomb Discord/Nexus",
+    "DFUnity_Version": "1.1",
+    "ModDescription": "Overhauls the Privateers Hold Exterrior Location as apart of the locations overhauled mod series.",
+    "GUID": "fae2054c-2234-4f11-b24a-09fb066b04ec",
+    "Files": [
+        "Assets/Game/Mods/LO_Privateers_Hold.dfmod.json",
+        "Assets/Game/Mods/LO_Privateers_Hold/WorldData/CUSTAA30.RMB.json"
+    ],
+    "Dependencies": [
+        {
+            "Name": "rmb resource pack",
+            "IsOptional": false,
+            "IsPeer": false
+        }
+    ]
+}

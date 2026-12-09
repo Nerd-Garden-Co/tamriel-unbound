@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "elves-beastfolk",
+  "title": "Elves & Beastfolk - Resources",
+  "version": "1.1",
+  "author": "WilhelmBlack",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "textures",
+  "group": "sight",
+  "switch": { "default": true, "description": "Flat pictures of elf and beast-race townsfolk (archives 1300-1308) and the talk portrait that goes with each, for the flat-replacer rules and for Raven Wright to hand-place (Nexus 509). The pack is resources only: it paints nobody until a rule pack or an author puts one of its people somewhere." },
+  "online": "player",
+  "credits": {
+    "what": "63 flat pictures (archives 1300-1308), 43 talk portraits (TFAC00I0.RCI) and the two billboard-scale xml files, verbatim out of `elves & beastfolk - resources.dfmod`",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "WilhelmBlack (Lysandus' Tomb Discord; Nexus 509)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/509"
+  },
+  "registry": {
+    "takes": "the 106 pictures and the two xml scale files byte for byte; no law (the mod ships none)",
+    "upstream": "WilhelmBlack",
+    "readFrom": "shipped archive `Elves and Beastfolk Resources-509-1-1-1761414383`, bundle `Mods/elves & beastfolk - resources.dfmod`, read with the client's own unityBundle.js",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive",
+    "slice": "M2-8 (DIRECTIVE 42 g) - vendored with an rw-palette (DIRECTIVE 41); the flat-replacer rules that would place its people by region are NOT written (nothing in the pack says which archive is which race - see README)",
+    "sourceRecord": "-"
+  }
+}

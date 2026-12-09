@@ -1,0 +1,814 @@
+-- Quest: Bards And Balladeers Quest BARDS009
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 27
+Quest: BARDS008
+DisplayName: Perform For A Warlord
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a rather infamous warlord in %reg.
+<ce> Apparently they're obsessed with a certain
+<ce> ballad, and are looking for a decent bard to perform it.
+<ce> Sounds like something you might be interested in?
+<--->
+<ce> A warlord of some renown in %reg is asking for
+<ce> a bard to perform a certain ballad for them.
+<ce> Is willing to pay such a bard very well.
+<ce> Would that interest you?
+<--->
+<ce> I hear there's an infamous warlord in %reg.
+<ce> A connoisseur of fine ballads, by all accounts.
+<ce> Is offering a substantial fee to any decent bard
+<ce> willing to come and perform for them.
+<ce> Perhaps you could do this task?
+<--->
+<ce> There's a notorious warlord in %reg.
+<ce> Hugely wealthy apparently.
+<ce> Offering a large amount of gold to any half
+<ce> decent bard willing to perform for them.
+<ce> Might that interest you?
+
+RefuseQuest:  [1001]
+<ce> Yeah, you're right, %pcf.
+<ce> Sounds like a risky proposition.
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> Warlords beneath you, eh?
+<--->
+<ce> I don't blame you, travelling all that way
+<ce> for a notorious warlord. Sounds dangerous.
+<--->
+<ce> Probably for the best, %pcf.
+<ce> Sounds like more risk than its worth.
+
+AcceptQuest:  [1002]
+<ce> So this warlord wants a bard to perform at a
+<ce> certain stronghold within =traveltime_ days.
+<ce> I'm not going to lie, this could be dangerous.
+<ce> They sent a letter to the guild with all the
+<ce> details. Here it is...
+<--->
+<ce> The warlord is a bit of a tricky individual
+<ce> by all accounts, and will be at a certain
+<ce> stronghold for the next =traveltime_ days.
+<ce> Here's a letter they sent with all the details.
+<--->
+<ce> For the next =traveltime_ days this warlord
+<ce> will be at some specified stronghold. They sent
+<ce> a letter to the guild with the details. This is going to
+<ce> be a tricky asignment however you look at it. Anyway,
+<ce> here's the letter and, you know, watch your back.
+<--->
+<ce> You are required to perform in a fairly dangerous
+<ce> location. A stronghold to be precise.
+<ce> The warlord will be there for the next =traveltime_ days.
+<ce> They sent this letter, it tells you all you need to know!
+
+QuestFail:  [1003]
+<ce> %oth!
+<ce> You managed to butcher that ballad.
+<ce> You're going to have to pay for this slight with your life!
+<--->
+<ce> You insult me, %pcn!
+<ce> That performance was the worst I've heard!
+<ce> I can't let you live after that!
+<--->
+<ce> Damn and blast it!
+<ce> I trusted you, %pcn, but your 
+<ce> performance was appallingly bad! You must
+<ce> pay for this slight with the blood in your veins!
+<--->
+<ce> Woe! Woe! Woe is me!
+<ce> I am appalled by that travesty of a performance!
+<ce> You must now die to make up for it?
+
+QuestComplete:  [1004]
+<ce> All praise to you, %pcn!
+<ce> Thank you ever so much!
+<ce> You did that ballad such justice!
+<ce> Here's your well deserved reward.
+<--->
+<ce> %oth!
+<ce> Bless you, %pcn! Some how
+<ce> you made a great ballad even greater,
+<ce> and deserve this reward ten-fold!
+<--->
+<ce> Praise you, %pcf.
+<ce> This meagre reward is but a trifle compared
+<ce> to my inestimable esteem and gratitude
+<ce> for that performance! BRAVO!
+<--->
+<ce> All thanks be upon you, %pcn!
+<ce> If I had my way, your place among the divines
+<ce> would be guaranteed indeed!
+
+RumorsDuringQuest:  [1005]
+Am I the only one who finds it weird that a notoriously violent warlord has a penchant for ballads?
+<--->
+Some warlord is offering a large fee to any bard willing to perform a certain ballad. You have to wonder what the catch is?
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+
+RumorsPostsuccess:  [1007]
+You're that famous Bard, %pcn. Oooh... I'm a bit star-struck now.
+<--->
+Everyone is full of how good a bard %pcn is. Raking it in, they say... Hey! Isn't that's you?
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard your performance for that warlord went down well. Good for you!
+<--->
+So you got away with your life after performing for that warlord, %pcf. Well done!
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. I heard your performance for that warlord didn't go down too well, but you survived, so... good for you!
+<--->
+So you got away with your life after performing for that warlord, %pcf. Well done!
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ 
+has pointed me to a ballad loving warlord knight called
+ =warlord1_. Apparently %g1'll be in
+___stronghold1_ for the next =traveltime_ days.
+This warlord is willing to pay a large amount of
+gold for the performace of %g3 most beloved ballad.
+Sounds like easy money.
+
+Message:  1011
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ 
+has pointed me to a ballad loving barbarian warlord called
+ =warlord2_. Apparently %g1'll be in
+___stronghold2_ for the next =traveltime_ days.
+This warlord is willing to pay a large amount of
+gold for the performace of %g3 favorite ballad.
+Sounds like easy money.
+
+Message:  1012
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ 
+has pointed me to a ballad loving orc warlord called
+ =warlord3_. Apparently %g1'll be in
+___stronghold3_ for the next =traveltime_ days.
+This warlord is willing to pay a large amount of
+gold for the performace of a much cherished ballad.
+Sounds like easy money.
+
+Message:  1013
+Excuse me? Oh yes, I'm =warlord1_!
+You're a Bard come to perform for me?
+Well it's about time you showed!
+You better do the ballad justice!
+I won't be held responsible for my actions if you do not!
+
+Message:  1014
+What? Yes, I'm =warlord2_!
+You're a Bard come to perform for me?
+Well it's about time!
+You better be good!
+I won't be held responsible for my actions if you're not!
+
+Message:  1015
+Wot? Yes, me =warlord3_!
+You Bard come perform for me?
+Well it about time!
+You better be good!
+Me not responsible for actions if you not!
+
+Message:  1016
+<ce> The warlord quickly hands you some lyrics and you give them a read.
+<ce> You clear your throat as the place becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> The warlord hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the place.
+<ce> You start to sing...
+<--->
+<ce> The warlord hands you some lyrics and you give them a quick read.
+<ce> The place falls silent as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> The warlord eagerly hands you some lyrics and you give them a read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1017
+<ce> (Ballad Number Nineteen)
+<ce>
+ Lilies that fester smell worse than weed
+ I starve though from thy hand I feed
+ O Mara, thy cruel law I must heed
+ Follow, dear, the path I lead
+ From the blade of lust my soul doth bleed
+ To thee, fair Mara, thy mercy I plead
+ Eat good food and drink fine mead
+ Thou may find thou gets what thou need
+ Come water of Rains Hand, come with speed
+ Thou noblest specie, thou finest breed
+ Love is my religion, but sorrow my creed
+ Take me as thine, for love not for greed
+ Rain is aplenty in the month of First Seed
+ Strong like an ox, and swift as a steed
+ Your pride I swear I would never mislead
+ Foul laws of men doth true love impede
+ Your beauty and grace none can exceed.
+
+Message:  1018
+<ce> (Ballad Number Twenty)
+<ce>
+ By Mara, I think my love rare
+ Flying like strong falcons high in the air
+ Like truth, I would see thy body bare
+ I kiss your lips and your neck so fair
+ Love makes us reckless, without care
+ Such boldness of passion do I dare
+ And how, my love, doth thou fare?
+ Sunshine in Mid Year shines your hair
+ He was her stallion, she his mare
+ Together, they walk down to the square
+ You never have seen a prettier pair!
+ O goddess Mara, acknowledge my prayer!
+ Bathed in sunlight, sunlight to wear
+ On moonlight and stars, lovers do swear
+ My love to thee I do sadly declare
+ To a spring dawn, I would not compare
+ My life is in agony, I am filled with despair
+ I remember that melancholy affair
+ My darling love, let the buyer beware.
+
+Message:  1019
+<ce> You stammered some of the words and the warlord's
+<ce> band of ruffians is not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rocks and trash flying your way.
+<ce> 
+<ce> The warlord is not at all pleased with you...
+<--->
+<ce> The warlord's henchmen stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A knife flies past your ear.
+<ce> 
+<ce> The warlord is furious at you...
+<--->
+<ce> The warlord's gang errupt in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<ce> 
+<ce> The warlord is fuming at your performance...
+<--->
+<ce> After some laughs from the warlord's men, they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The gang of riffians laugh even more.
+<ce> 
+<ce> The warlord. though, is not laughing...
+<--->
+<ce> The warlord's band of followers stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of them take the phrase up as a chant.
+<ce> 
+<ce> The warlord is not amused at your performance...
+
+Message:  1020
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the warlord's followers to throw you a few coins.
+<ce> 
+<ce> The warlord, though, is not at all pleased...
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way
+<ce> from the warlord's gang of ruffians.
+<ce> 
+<ce> The warlord, though, is furious...
+<--->
+<ce> The warlord's henchmen aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins from them.
+<ce> 
+<ce> The warlord, though, is fuming...
+
+Message:  1021
+<ce> You get a decent enough reception from the
+<ce> warlord's gang of followers.
+<ce> They even applaud your efforts and a good few
+<ce> coins are tossed your way.
+<ce> 
+<ce> The warlord seems pleased with your performance...
+<--->
+<ce> You get a small round of applause from the
+<ce> warlord's gathered henchmen and they throw a
+<ce> respectable amount of coin to show their appreciation.
+<ce> 
+<ce> The warlord seems happy with your performance...
+<--->
+<ce> You get a warm round of applause from the
+<ce> warlord's band of ruffians and a
+<ce> decent amount of coin is thrown in appreciation.
+<ce> 
+<ce> The warlord seems appreciative of your performance...
+
+Message:  1022
+<ce> You get a standing ovation from the warlord's
+<ce> band of ruffians and earn a very respectable
+<ce> amount of coin from their purses.
+<ce> 
+<ce> The warlord seems very pleased with your performance...
+<--->
+<ce> The warlord's followers cheer your performance
+<ce> and give you a riotous round of applause.
+<ce> You earn a good amount of coin in tips from them.
+<ce> 
+<ce> The warlord seems very happy with your performance...
+<--->
+<ce> The warlord's gang errupt into shouts of praise.
+<ce> You get a standing ovation and earn a large
+<ce> purse-full of coins from them.
+<ce> 
+<ce> The warlord seems very appreciative of your performance...
+<--->
+<ce> The warlord's henchmen stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", 
+<ce> and you get a deafoning round of applause.
+<ce> Some of the others take up your name as a chant,
+<ce> and you earn a sack-full of coins in tips and
+<ce> appreciation from them.
+<ce> 
+<ce> The warlord seems over the moons with your performance...
+
+Message:  1023
+<ce> You have attacked the warlord you
+<ce> were meant to perform for!
+<ce> That quest is now over!
+
+Message:  1024
+%qdt:
+I performed a ballad in ___stronghold1_
+for the warlord knight =warlord1_.
+It went well and I was rewarded
+generously with _reward_ gold pieces.
+
+Message:  1025
+%qdt:
+I performed a ballad in ___stronghold2_
+for the barbarian warlord =warlord2_.
+It went well and I was rewarded
+generously with _reward_ gold pieces.
+
+Message:  1026
+%qdt:
+I performed a ballad in ___stronghold3_
+for the orc warlord =warlord3_.
+It went well and I was rewarded
+generously with _reward_ gold pieces.
+
+Message:  1027
+%qdt:
+I performed a ballad in ___stronghold1_
+for the warlord knight =warlord1_.
+It didn't go well and I was lucky to
+escape with my life.
+
+Message:  1028
+%qdt:
+I performed a ballad in ___stronghold2_
+for the barbarian warlord =warlord2_.
+It didn't go well and I was lucky to
+escape with my life.
+
+Message:  1029
+%qdt:
+I performed a ballad in ___stronghold3_
+for the orc warlord =warlord3_.
+It didn't go well and I was lucky to
+escape with my life.
+
+Message:  1030
+<ce> You the Bard?
+<ce> Finally!
+<ce> The Warlord is getting impatient!
+<ce> You better hurry!
+
+Message:  1031
+<ce> You the Bard we been waiting for?
+<ce> About time!
+<ce> Quick! See the Warlord!
+<ce> Or your life will mean nothing!
+
+Message:  1032
+ To the Bards Guild of %reg
+ 
+ Please send one of your finest bards
+ for the performance of a cherished ballad
+ at ___stronghold1_. Said bard will be
+ generously rewarded with a sum of _reward_
+ gold pieces should the performace prove
+ satisfactory. My loyal band have instructions
+ to allow safe passage through the stronghold,
+ though I cannot vouch for the conduct of
+ those not under my power. I will only be at
+ ___stronghold1_ for =traveltime_ days,
+ so do not delay.
+ 
+ Your's in anticipation,
+<ce> =warlord1_
+
+Message:  1033
+ To the Bards Guild of %reg
+ 
+ Please send one of your finest bards
+ for the performance of a certain ballad
+ at ___stronghold2_. The bard will be
+ rewarded generously with the sum of _reward_
+ gold pieces should the performace be of
+ my taste. My loyal band have instructions
+ to allow safe passage through the stronghold,
+ though I cannot vouch for the conduct of
+ those I do not lead. I will only be at
+ ___stronghold2_ for =traveltime_ days,
+ so do not waist time.
+ 
+ Your's in anticipation,
+<ce> =warlord2_
+
+Message:  1034
+ %reg's Bards Guilds
+ 
+ Send best bard
+ to sing ballad good
+ at ___stronghold3_.
+ Reward _reward_ gold pieces
+ if be good.
+ My soldiers not attack
+ but let bard pass.
+ Only there =traveltime_ days,
+ do not be late.
+ 
+<ce> =warlord3_
+
+QuestTimeLapse:   [1045]
+<ce> You have failed to get to the warlord
+<ce> in time to perform for them.
+<ce> That quest is over!
+
+QBN:
+
+Item _letter1_ letter used 1032
+Item _letter2_ letter used 1033
+Item _letter3_ letter used 1034
+Item _song1_ book key 798760919
+Item _song2_ book key 798760920
+Item _reward_ gold range 1000 to 2000
+
+Person _qgiver_ group Questor
+
+Place _stronghold1_ remote dungeon2
+Place _stronghold2_ remote dungeon15
+Place _stronghold3_ remote dungeon1
+
+Clock _traveltime_ 12.00:00 18.00:00
+Clock _delay1_ 02:30
+Clock _delay2_ 02:30
+Clock _delay3_ 02:30
+Clock _cooloff_ 01:00
+
+Foe _warlord1_ is Knight
+Foe _warlord2_ is Barbarian
+Foe _warlord3_ is Orc_warlord
+Foe _warrior_ is Warrior
+Foe _warriors_ is 3 Warrior
+Foe _archer_ is Archer
+Foe _archers_ is 2 Archer
+Foe _rogue_ is Rogue
+Foe _rogues_ is 3 Rogue
+Foe _thief_ is Thief
+Foe _thieves_ is 2 Thief
+Foe _orc_ is Orc
+Foe _orcs_ is 3 Orc
+Foe _sergeant_ is Orc_sergeant
+Foe _sergeants_ is 2 Orc_sergeant
+
+-- Quest start-up:
+	place foe _warlord1_ at _stronghold1_
+	place foe _warlord2_ at _stronghold2_
+	place foe _warlord3_ at _stronghold3_
+	restrain foe _warlord1_
+	restrain foe _warlord2_
+	restrain foe _warlord3_
+	make _song1_ permanent
+	make _song2_ permanent
+	pc at _stronghold1_ set _inside1_
+	pc at _stronghold2_ set _inside2_
+	pc at _stronghold3_ set _inside3_
+	start timer _traveltime_
+	pick one of _setup1_ _setup2_ _setup3_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+	
+_setup1_ task:
+	get item _letter1_
+	reveal _stronghold1_
+	log 1010 step 0
+	remove foe _warlord2_
+	remove foe _warlord3_
+	remove foe _thieves_
+	remove foe _sergeants_
+
+_setup2_ task:
+	get item _letter2_
+	reveal _stronghold2_
+	log 1011 step 0
+	remove foe _warlord1_
+	remove foe _warlord3_
+	remove foe _archers_
+	remove foe _sergeants_
+
+_setup3_ task:
+	get item _letter3_
+	reveal _stronghold3_
+	log 1012 step 0
+	remove foe _warlord1_
+	remove foe _warlord2_
+	remove foe _archers_
+	remove foe _thieves_
+
+_randonenemies1_ task:
+	when _inside1_ and _setup1_
+	start timer _delay1_
+	create foe _warrior_ every 30 minutes 5 times with 50% success
+	change foe _warrior_ team 1
+	
+_randonenemies2_ task:
+	when _inside2_ and _setup2_
+	start timer _delay2_
+	create foe _rogue_ every 30 minutes 5 times with 50% success
+	change foe _rogue_ team 1
+	
+_randonenemies3_ task:
+	when _inside3_ and _setup3_
+	start timer _delay3_
+	create foe _orc_ every 30 minutes 5 times with 50% success
+	change foe _orc_ team 1
+
+variable _delay1_
+variable _delay2_
+variable _delay3_
+
+_randonenemies4_ task:
+	when _delay1_ and _inside1_
+	create foe _archer_ every 30 minutes 5 times with 50% success
+	change foe _archer_ team 1
+	
+_randonenemies5_ task:
+	when _delay2_ and _inside2_
+	create foe _thief_ every 30 minutes 5 times with 50% success
+	change foe _thief_ team 1
+	
+_randonenemies6_ task:
+	when _delay3_ and _inside3_
+	create foe _sergeant_ every 30 minutes 5 times with 50% success
+	change foe _sergeant_ team 1
+
+_warriorsclicked_ task:
+	clicked foe _warrior_
+
+_roguesclicked_ task:
+	clicked foe _rogue_
+
+_orcsclicked_ task:
+	clicked foe _orc_
+
+_talk1_ task:
+	when _warriorsclicked_ or _roguesclicked_ or _orcsclicked_
+	say 1030
+
+_archersclicked_ task:
+	clicked foe _archer_
+
+_thievesclicked_ task:
+	clicked foe _thief_
+
+_sergeantsclicked_ task:
+	clicked foe _sergeant_
+
+_talk2_ task:
+	when _archersclicked_ or _thievesclicked_ or _sergeantsclicked_
+	say 1031
+
+_warlord1clicked_ task:
+	clicked foe _warlord1_
+
+_warlord2clicked_ task:
+	clicked foe _warlord2_
+
+_warlord3clicked_ task:
+	clicked foe _warlord3_
+
+_talkwarlord1_ task:
+	when _warlord1clicked_
+	say 1013
+	create foe _warriors_ every 0 minutes 1 times with 100% success
+	change foe _warriors_ team 1
+	create foe _archers_ every 0 minutes 1 times with 100% success
+	change foe _archers_ team 1
+	pick one of _sing1_ _sing2_
+
+_talkwarlord2_ task:
+	when _warlord2clicked_
+	say 1014
+	create foe _rogues_ every 0 minutes 1 times with 100% success
+	change foe _rogues_ team 1
+	create foe _thieves_ every 0 minutes 1 times with 100% success
+	change foe _thieves_ team 1
+	pick one of _sing1_ _sing2_
+
+_talkwarlord3_ task:
+	when _warlord3clicked_
+	say 1015
+	create foe _orcs_ every 0 minutes 1 times with 100% success
+	change foe _orcs_ team 1
+	create foe _sergeants_ every 0 minutes 1 times with 100% success
+	change foe _sergeants_ team 1
+	pick one of _sing1_ _sing2_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 60
+
+_strong_ task:
+	when attribute Personality is at least 75
+
+_verystrong_ task:
+	when attribute Personality is at least 90
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_sing1_ task:
+	say 1016
+	get item _song1_
+
+_sing2_ task:
+	say 1016
+	get item _song2_
+
+_ballad1worst_ task:
+	when _sing1_ and _worstchance_
+	say 1017
+	pick one of _disaster_ _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad1even_ task:
+	when _sing1_ and _evenchance_
+	say 1017
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad1good_ task:
+	when _sing1_ and _goodchance_
+	say 1017
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad1best_ task:
+	when _sing1_ and _bestchance_
+	say 1017
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_ _reallywell_
+
+_ballad2worst_ task:
+	when _sing2_ and _worstchance_
+	say 1018
+	pick one of _disaster_ _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad2even_ task:
+	when _sing2_ and _evenchance_
+	say 1018
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad2good_ task:
+	when _sing2_ and _goodchance_
+	say 1018
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad2best_ task:
+	when _sing2_ and _bestchance_
+	say 1018
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_ _reallywell_
+
+_disaster_ task:
+	say 1019
+
+_fairlywell_ task:
+	say 1020
+
+_moderatelywell_ task:
+	say 1021
+
+_reallywell_ task:
+	say 1022
+
+_success1_ task:
+	when _talkwarlord1_ and _reallywell_ or _moderatelywell_
+	give pc _reward_
+	remove log step 0
+	log 1024 step 1
+	end quest
+
+_success2_ task:
+	when _talkwarlord2_ and _reallywell_ or _moderatelywell_
+	give pc _reward_
+	remove log step 0
+	log 1025 step 1
+	end quest
+
+_success3_ task:
+	when _talkwarlord3_ and _reallywell_ or _moderatelywell_
+	give pc _reward_
+	remove log step 0
+	log 1026 step 1
+	end quest
+
+_injurewarlord1_ task:
+	injured _warlord1_
+
+_injurewarlord2_ task:
+	injured _warlord2_
+
+_injurewarlord3_ task:
+	injured _warlord3_
+
+_injuredwarlord1_ task:
+	when _injurewarlord1_ and not _talkwarlord1_
+	say 1023
+	change foe _warrior_ team 0
+	change foe _archer_ team 0
+	create foe _warriors_ every 0 minutes 1 times with 100% success
+	create foe _archers_ every 0 minutes 1 times with 100% success
+	remove log step 0
+	start timer _cooloff_
+
+_injuredwarlord2_ task:
+	when _injurewarlord2_ and not _talkwarlord2_
+	say 1023
+	change foe _rogue_ team 0
+	change foe _thief_ team 0
+	create foe _rogues_ every 0 minutes 1 times with 100% success
+	create foe _thieves_ every 0 minutes 1 times with 100% success
+	remove log step 0
+	start timer _cooloff_
+
+_injuredwarlord3_ task:
+	when _injurewarlord3_ and not _talkwarlord3_
+	say 1023
+	change foe _orc_ team 0
+	change foe _sergeant_ team 0
+	create foe _orcs_ every 0 minutes 1 times with 100% success
+	create foe _sergeants_ every 0 minutes 1 times with 100% success
+	remove log step 0
+	start timer _cooloff_
+
+_failure1_ task:
+	when _talkwarlord1_ and _disaster_ or _fairlywell_
+	say 1003
+	change foe _warrior_ team 0
+	change foe _archer_ team 0
+	change foe _warriors_ team 0
+	change foe _archers_ team 0
+	remove log step 0
+	log 1027 step 1
+
+_failure2_ task:
+	when _talkwarlord2_ and _disaster_ or _fairlywell_
+	say 1003
+	change foe _rogue_ team 0
+	change foe _thief_ team 0
+	change foe _rogues_ team 0
+	change foe _thieves_ team 0
+	remove log step 0
+	log 1028 step 1
+
+_failure3_ task:
+	when _talkwarlord3_ and _disaster_ or _fairlywell_
+	say 1003
+	change foe _orc_ team 0
+	change foe _sergeant_ team 0
+	change foe _orcs_ team 0
+	change foe _sergeants_ team 0
+	remove log step 0
+	log 1029 step 1
+
+_cooloff_ task:
+	end quest
+
+_traveltime_ task:
+	remove log step 0
+	end quest

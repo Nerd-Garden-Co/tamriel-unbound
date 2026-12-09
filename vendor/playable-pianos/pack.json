@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "playable-pianos",
+  "title": "Playable Pianos",
+  "version": "1.0",
+  "author": "John Locke",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "sound",
+  "switch": {
+    "default": true,
+    "description": "John Locke's Playable Pianos: click a pipe organ (model 41120) and it plays the next note of an eight-note scale, up and down (Nexus 478)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "the eight piano_N notes out of playable pianos.dfmod, remuxed to Ogg untouched; the manifest and PlayablePianos.cs verbatim",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "John Locke (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/478"
+  },
+  "registry": {
+    "takes": "the 8 AudioClips (FSB5 Vorbis remuxed to Ogg, tools/playablePianosExtract.mjs), the manifest and the shipped C# source verbatim; the click law ported (src/systems/playablePianos.js)",
+    "upstream": "John Locke",
+    "readFrom": "shipped .zip Playable Pianos Windows v1.0-478-1-0-1686627053 (sha256 564fc6f622026676...), bundle playable pianos.dfmod (sha256 f1c0060cff1f5ac5...)",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-A1 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

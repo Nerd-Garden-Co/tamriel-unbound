@@ -1,0 +1,230 @@
+Quest: AZCULTEXITFARM_FARMHOMEBAD3
+    DisplayName: SIGIL Farmhomes Encounter 3 - Bad
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Three farmworkers on their way back to __location_ 
+<ce> seem to attract the wrong kind of attention from local
+<ce> bandit gang. You better run away from the bloodbath.
+
+Message:  1021
+<ce> Thanks for your help, %ra. %god bless you.
+<--->
+<ce> Traveling around the %crn without attracting
+<ce> attention is getting harder and harder.
+<--->
+<ce> Thanks a lot!
+<--->
+<ce> I'll need a drink in __place_ after that.
+
+
+QBN:
+Place _location_ remote farmhome
+Place _place_ remote tavern
+Foe _ally1_ is Ranger
+Foe _ally2_ is Ranger
+Foe _ally3_ is Archer
+Foe _foe1_ is 2 Spellsword
+Foe _foe2_ is 3 Rogue
+Foe _foe3_ is 2 Nightblade
+Foe _foe4_ is 2 Assassin
+
+Clock _cooldown_ 00:18
+Clock _wave_ 00:01
+
+---- Quest startup
+    start timer _cooldown_
+    start timer _wave_
+    create foe _ally1_ every 0 minutes 1 times with 100% success
+    create foe _ally2_ every 0 minutes 1 times with 100% success
+    create foe _ally3_ every 0 minutes 1 times with 100% success
+    pick one of _A1_ _A2_ _A3_ _A4_ 
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _ally1_ infighting true
+    change foe _ally1_ team 1
+    change foe _ally2_ infighting true
+    change foe _ally2_ team 1
+    change foe _ally3_ infighting true
+    change foe _ally3_ team 1
+    clear _teamfight1_
+
+variable _wave_ 
+variable _A1_ 
+variable _A2_ 
+variable _A3_ 
+variable _A4_ 
+
+_cooldown_ task:
+    end quest
+
+_outcome1_ task:
+    when _wave_ and _A1_ 
+    say 1020
+    start task _teamfight2_
+    create foe _foe1_ every 0 minutes 1 times with 100% success
+    create foe _foe2_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _foe1_ infighting true
+    change foe _foe1_ team 0
+    change foe _foe2_ infighting true
+    change foe _foe2_ team 0
+    clear _teamfight2_
+
+_outcome2_ task:
+    when _wave_ and _A2_
+    say 1020
+    start task _teamfight3_
+    create foe _foe3_ every 0 minutes 1 times with 100% success
+    create foe _foe2_ every 0 minutes 1 times with 100% success
+
+_teamfight3_ task:
+    daily from 00:00 to 23:59
+    change foe _foe3_ infighting true
+    change foe _foe3_ team 0
+    change foe _foe2_ infighting true
+    change foe _foe2_ team 0
+    clear _teamfight3_
+
+_outcome3_ task:
+    when _wave_ and _A3_ 
+    say 1020
+    start task _teamfight4_
+    create foe _foe3_ every 0 minutes 1 times with 100% success
+    create foe _foe4_ every 0 minutes 1 times with 100% success
+
+_teamfight4_ task:
+    daily from 00:00 to 23:59
+    change foe _foe3_ infighting true
+    change foe _foe3_ team 0
+    change foe _foe4_ infighting true
+    change foe _foe4_ team 0
+    clear _teamfight4_
+
+_outcome4_ task:
+    when _wave_ and _A4_
+    say 1020
+    start task _teamfight5_
+    create foe _foe3_ every 0 minutes 1 times with 100% success
+    create foe _foe1_ every 0 minutes 1 times with 100% success
+
+_teamfight5_ task:
+    daily from 00:00 to 23:59
+    change foe _foe3_ infighting true
+    change foe _foe3_ team 0
+    change foe _foe1_ infighting true
+    change foe _foe1_ team 0
+    clear _teamfight5_
+
+_click1_ task:
+    clicked foe _ally1_
+
+_click2_ task:
+    clicked foe _ally2_
+
+_click3_ task:
+    clicked foe _ally3_
+
+_killen1_ task:
+    killed 2 _foe1_ 
+
+_killen2_ task:
+    killed 3 _foe2_
+
+_killen3_ task:
+    killed 2 _foe3_
+
+_killen4_ task:
+    killed 2 _foe4_
+
+_kill1_ task:
+    when _killen1_ and _killen2_
+
+_kill2_ task:
+    when _killen3_ and _killen2_
+
+_kill3_ task:
+    when _killen3_ and _killen4_
+
+_kill4_ task:
+    when _killen3_ and _killen1_
+
+_pac_ task:
+    when _kill1_ or _kill2_ or _kill3_ or _kill4_
+    restrain foe _ally1_
+    restrain foe _ally2_
+    restrain foe _ally3_
+
+_talk1_ task:
+    when _kill1_ or _kill2_ or _kill3_ or _kill4_ and _click1_
+    say 1021
+    clear _talk1_
+
+_talk2_ task:
+    when _kill1_ or _kill2_ or _kill3_ or _kill4_ and _click2_
+    say 1021
+    clear _talk2_
+
+_talk3_ task:
+    when _kill1_ or _kill2_ or _kill3_ or _kill4_ and _click3_
+    say 1021
+    clear _talk3_
+
+_injury1_ task:
+    injured _foe1_
+    cast Feet_of_Notorgo spell on _foe1_
+    cast Heal spell on _foe1_
+    cast Shield spell on _foe1_
+    cast Nimbleness spell on _foe1_
+
+_injury2_ task:
+    injured _foe2_
+    cast Feet_of_Notorgo spell on _foe2_
+    cast Heal spell on _foe2_
+    cast Shield spell on _foe2_
+    cast Nimbleness spell on _foe2_
+
+_injury3_ task:
+    injured _foe3_
+    cast Feet_of_Notorgo spell on _foe3_
+    cast Heal spell on _foe3_
+    cast Shield spell on _foe3_
+    cast Nimbleness spell on _foe3_
+
+_injury4_ task:
+    injured _foe4_
+    cast Feet_of_Notorgo spell on _foe4_
+    cast Heal spell on _foe4_
+    cast Shield spell on _foe4_
+    cast Nimbleness spell on _foe4_
+
+_injury5_ task:
+    injured _ally1_ 
+    cast Balyna's_Balm spell on _ally1_
+
+_injury6_ task:
+    injured _ally2_ 
+    cast Balyna's_Balm spell on _ally2_
+
+_injury7_ task:
+    injured _ally3_ 
+    cast Balyna's_Balm spell on _ally3_

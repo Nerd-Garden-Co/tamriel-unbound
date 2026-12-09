@@ -1,0 +1,467 @@
+-- Quest: C:\QUESTS\WORKING\GAMES002.Qbn.
+-- StartsBy: NPC
+-- Questee: anyone
+-- Questor: royalty
+-- Repute: 0
+-- QuestId: 95
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 32
+Quest: GAMES002
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>            You look like you might be up for a little wager?
+                                     <--->
+<ce>             Can I interest you in a small bet, young %ra?
+                                     <--->
+<ce>            How would you feel about a quick game of chance?
+                                     <--->
+<ce>             Would a game of chance interest you, my friend?
+                                     <--->
+<ce>                You look like you might chance your luck.
+<ce>              Care to make a tiny wager with me, my friend?
+
+RefuseQuest:  [1001]
+<ce>                    Then stop wasting my time, %ra.
+                                     <--->
+<ce>             It's just a harmless little game, but if you're
+<ce>                    not interested, please move along.
+                                     <--->
+<ce>                Didn't think you would say yes anyway.
+<ce>                         Now begone with you.
+                                     <--->
+<ce>               If you're not up for some harmless sport,
+<ce>              I shan't waste my time on the likes of you.
+
+AcceptQuest:  [1002]
+<ce>               A small game of which hand holds this _gem_
+<ce>                 gives you a 50-50 chance of winning,
+<ce>                but let us agree the wager amount first.
+                                     <--->
+<ce>              I'll wager this _gem_ against some of your gold if
+<ce>                     you can guess which hand it's in.
+<ce>                First we must decide how much you will bet.
+                                     <--->
+<ce>               I want to see if you can guess which hand
+<ce>                     hides this _gem_. But first,
+<ce>               let us decide on the amount you will bet!
+                                     <--->
+<ce>                     This lovely _gem_ will show us
+<ce>                the difference between winning and loosing.
+<ce>              If you can guess which hand it is in, it's yours.
+<ce>               Now we must agree on the amount you will wager!
+
+QuestFail:  [1003]
+<ce>                          Ha! I won, you lost!
+<ce>                      Better luck next time, %pcn.
+<ce>                          I'll enjoy your gold.
+                                     <--->
+<ce>                            By %god %g2self!
+<ce>                             Bad luck, %pcn.
+<ce>                     I'm on a winning streak today!
+<ce>                       Now, hand over my winnings!
+                                     <--->
+<ce>                          I won this one, %pcf.
+<ce>                    But your luck will change one day.
+<ce>                          Now give me my gold!
+                                     <--->
+<ce>                            Bad luck, %pcf.
+<ce>                     Your luck will change one day,
+<ce>                        As, I'm sure, will mine.
+<ce>                  In the mean time, I'll take my gold.
+
+QuestComplete:  [1004]
+<ce>                                 %oth!
+<ce>                  You're luckier than you look, %pcn.
+<ce>                            Enjoy your _gem_.
+                                     <--->
+<ce>                            By %god %g2self!
+<ce>            My luck will change one day, you mark my words!
+                                     <--->
+<ce>                         You win this one, %pcf.
+<ce>                    But your luck will change one day.
+                                     <--->
+<ce>                        Damn and blast you, %pcf.
+<ce>                     Your luck will change one day,
+<ce>                     and I hope I'm there to see it.
+
+RumorsPostfailure:  [1006]
+I hear some %ra lost a tidy bit of money to _qgiver_. These rubes never learn.
+<--->
+A wandering %ra agreed a wager with _qgiver_. Needless to say, they lost.
+
+RumorsPostsuccess:  [1007]
+I hear some %ra beat _qgiver_ at %g3 own game. Luck is a fickle mistress.
+<--->
+A wandering %ra took a tidy bit of money from _qgiver_ in a wager. It's about time %g3 luck ran out.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I hope you enjoyed your winnings.
+<--->
+You beat me fare and square in that guess which hand bet so I'm not bitter at all, %pcf.
+
+QuestorPostfailure:  [1009]
+Are you still sulking, %pcf. I beat you fare and square.
+<--->
+You're not still sore about me winning that guess which hand bet are you?
+
+QuestLogEntry:  [1010]
+%qdt
+I made a small wager on the game of Guess Which Hand
+with _qgiver_ in __qgiver_ of ___qgiver_.
+
+Message:  1011
+<ce>                     How does 100 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1012
+<ce>                     How does 125 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1013
+<ce>                     How does 150 gold pieces sound
+<ce>                    for this friendly wager of ours?
+
+Message:  1014
+<ce>                         What? Too rich for you?
+<ce>                Then move along and stop wasting my time!
+
+Message:  1015
+<ce>                     While holding the _gem_, _qgiver_ 
+<ce>               puts both hands behind their back and shuffles
+<ce>               a little before presenting you with both hands.
+<ce>                         "Which hand is it in?"
+<ce>                   You indicate your choice. They say,
+<ce>               "So, you are picking left, is that correct?"
+
+Message:  1018
+<ce>                  Very well then, you choose the left hand...
+<ce>                                and...
+<ce>                       in the left hand it is!
+<ce>                               You win!
+
+Message:  1019
+<ce>                  Very well then, you choose the left hand...
+<ce>                                and...
+<ce>                   it's not there! It's in the right, look!"
+<ce>                              You loose!
+
+Message:  1020
+<ce>                  Very well then, you choose the right hand...
+<ce>                                and...
+<ce>                         the right hand it is!
+<ce>                               You win!
+
+Message:  1021
+<ce>                   Very well then, you choose the right hand...
+<ce>                                and...
+<ce>                    it's not there! It's in the left, look!
+<ce>                              You loose!
+
+Message:  1022
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+100 gold and I have 12 hours to get the money
+before one of %g3 guards comes to collect it.
+
+Message:  1023
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+125 gold and I have 12 hours to get the money
+before one of %g3 guards comes to collect it.
+
+Message:  1024
+%qdt
+I owe _qgiver_ in __qgiver_ of ___qgiver_
+150 gold and I have 12 hours to get the money
+before one of %g3 guards comes to collect it.
+
+Message:  1025
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 100 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              I'll send a guard to track you down and collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1026
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 125 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              I'll send a guard to track you down and collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1027
+<ce>                    What! You don't have enough gold?.
+<ce>                     You owe me 150 gold pieces, %pcf. 
+<ce>                   You have 12 hours to get what's owed.
+<ce>              I'll send a guard to track you down and collect,
+<ce>               or I tell everyone you're not to be trusted!
+
+Message:  1028
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 100 gold coins I owed for our wager
+on a game of Guess Which Hand.
+
+Message:  1029
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 125 gold coins I owed for our wager
+on a game of Guess Which Hand.
+
+Message:  1030
+%qdt
+I paid _qgiver_ in __qgiver_ of ___qgiver_
+the 150 gold coins I owed for our wager
+on a game of Guess Which Hand.
+
+Message:  1031
+_qgiver_ is fuming that some dishonorable %ra named %pcf refused to honor a wager. Wait, was that you?
+
+Message:  1032
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ gave me
+a _gem_ %g1 owed for our wager
+on a game of Guess Which Hand.
+
+Message: 1033
+<ce>           I've forcibly collected the money owed to _qgiver_
+<ce>            and will now leave you bruised, but in one piece.
+
+Message: 1034
+<ce>           You still do not have the money owed to _qgiver_
+<ce>          so I'll teach you a lesson you won't easily forget!
+
+QBN:
+
+Item _gem_ gem
+
+Person _qgiver_ group Questor
+
+Clock _paywindow_ 12:00
+
+Foe _guard_ is Knight
+
+-- Quest start-up:
+	pick one of _amount1_ _amount2_ _amount3_
+	log 1010 step 0 
+
+_amount1_ task:
+	prompt 1011 yes _play1_ no _quit_
+
+_amount2_ task:
+	prompt 1012 yes _play2_ no _quit_
+
+_amount3_ task:
+	prompt 1013 yes _play3_ no _quit_
+
+_quit_ task:
+	say 1014
+	remove log step 0
+	change repute with _qgiver_ by -5
+	end quest
+
+_play1_ task:
+	prompt 1015 yes _left1_ no _right1_
+
+_play2_ task:
+	prompt 1015 yes _left2_ no _right2_
+
+_play3_ task:
+	prompt 1015 yes _left3_ no _right3_
+
+_left1_ task:
+	pick one of _leftwin1_ _rightlose1_
+
+_left2_ task:
+	pick one of _leftwin2_ _rightlose2_
+
+_left3_ task:
+	pick one of _leftwin3_ _rightlose3_
+
+_right1_ task:
+	pick one of _rightwin1_ _leftlose1_
+
+_right2_ task:
+	pick one of _rightwin2_ _leftlose2_
+
+_right3_ task:
+	pick one of _rightwin3_ _leftlose3_
+
+_leftwin1_ task:
+	say 1018
+	give pc _gem_
+	remove log step 0
+	log 1032 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_leftwin2_ task:
+	say 1018
+	give pc _gem_
+	remove log step 0
+	log 1032 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_leftwin3_ task:
+	say 1018
+	give pc _gem_
+	remove log step 0
+	log 1032 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_rightwin1_ task:
+	say 1020
+	give pc _gem_
+	remove log step 0
+	log 1032 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_rightwin2_ task:
+	say 1020
+	give pc _gem_
+	remove log step 0
+	log 1032 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_rightwin3_ task:
+	say 1020
+	give pc _gem_
+	remove log step 0
+	log 1032 step 1
+	change repute with _qgiver_ by -5 
+	end quest
+
+_qgiverclicked_ task:
+	clicked npc _qgiver_
+
+_rightlose1_ task:
+	remove log step 0
+	log 1022 step 1
+
+_rightlose2_ task:
+	remove log step 0
+	log 1023 step 1
+
+_rightlose3_ task:
+	remove log step 0
+	log 1024 step 1
+
+_leftlose1_ task:
+	remove log step 0
+	log 1022 step 1
+
+_leftlose2_ task:
+	remove log step 0
+	log 1023 step 1
+
+_leftlose3_ task:
+	remove log step 0
+	log 1024 step 1
+
+_pcpay100right_ task:
+	when _qgiverclicked_ and _rightlose1_
+	say 1019
+	pay 100 money do _pcpaid100_ otherwise do _pcpoor100_
+
+_pcpay100left_ task:
+	when _qgiverclicked_ and _leftlose1_
+	say 1021
+	pay 100 money do _pcpaid100_ otherwise do _pcpoor100_
+
+_pcpaid100_ task:
+	say 1003
+	clear _pcpay100right_
+	clear _pcpay100left_
+	change repute with _qgiver_ by +7
+	remove log step 1
+	log 1028 step 2
+	end quest
+
+_pcpay125right_ task:
+	when _qgiverclicked_ and _rightlose2_
+	say 1019
+	pay 125 money do _pcpaid125_ otherwise do _pcpoor125_
+
+_pcpay125left_ task:
+	when _qgiverclicked_ and _leftlose2_
+	say 1021
+	pay 125 money do _pcpaid125_ otherwise do _pcpoor125_
+
+_pcpaid125_ task:
+	say 1003
+	clear _pcpay125right_
+	clear _pcpay125left_
+	change repute with _qgiver_ by +7
+	remove log step 1
+	log 1029 step 2
+	end quest
+
+_pcpay150right_ task:
+	when _qgiverclicked_ and _rightlose3_
+	say 1019
+	pay 150 money do _pcpaid150_ otherwise do _pcpoor150_
+
+_pcpay150left_ task:
+	when _qgiverclicked_ and _leftlose3_
+	say 1021
+	pay 150 money do _pcpaid150_ otherwise do _pcpoor150_
+
+_pcpaid150_ task:
+	say 1003
+	clear _pcpay150right_
+	clear _pcpay150left_
+	change repute with _qgiver_ by +7
+	remove log step 1
+	log 1030 step 2
+	end quest
+
+_pcpoor100_ task:
+	say 1025
+	start timer _paywindow_ 
+
+_pcpoor125_ task:
+	say 1026
+	start timer _paywindow_ 
+
+_pcpoor150_ task:
+	say 1027
+	start timer _paywindow_ 
+
+_paywindow_ task:
+	create foe _guard_ every 0 minutes 1 times with 100% success
+
+_knightinjured_ task:
+	injured _guard_
+
+_payrogue100_ task:
+	when _knightinjured_ and _pcpoor100_
+    pay 100 money do _roguepaid_ otherwise do _attack_
+
+_payrogue125_ task:
+	when _knightinjured_ and _pcpoor125_
+    pay 125 money do _roguepaid_ otherwise do _attack_
+
+_payrogue150_ task:
+	when _knightinjured_ and _pcpoor150_
+    pay 150 money do _roguepaid_ otherwise do _attack_
+
+_roguepaid_ task:
+	say 1033
+	remove foe _guard_
+	remove log step 1
+	end quest
+
+_attack_ task:
+	say 1034
+	rumor mill 1031
+	change repute with _qgiver_ by -15
+	remove log step 1
+	end quest
+
+

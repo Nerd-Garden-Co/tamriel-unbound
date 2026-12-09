@@ -1,0 +1,825 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST011
+DisplayName: A Noble Love Affair
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                         Well hello, beautiful!
+<ce>            That certainly is a large weapon you have there,
+<ce>                           can I touch it?
+                                     <--->
+<ce>                   My, but you are a fine looking %ra!
+<ce>            I would love to get to know you more intimately?
+                                     <--->
+<ce>           You certainly caught my eye when you walked in the room.
+<ce>                   The question is, did I catch yours?
+                                     <--->
+<ce>            I think there could be something special between us.
+<ce>                          Do you feel it too?
+
+RefuseQuest:  [1001]
+<ce>                        You are missing out, %ra.
+<ce>                                As am I.
+                                     <--->
+<ce>                          Your loss, not mine.
+<ce>               Actually that's not true. It is my loss too.
+                                     <--->
+<ce>                I'm always here, if you change your mind.
+<ce>                        Please change your mind.
+                                     <--->
+<ce>                   Oh. How embarrassing. Forget I asked.
+
+AcceptQuest:  [1002]
+<ce>                     I knew it the moment I saw you.
+<ce>                 That %pct is something special, I thought.
+                                     <--->
+<ce>                 How fantastic, I knew you'd be up for it.
+<ce>               That twinkle in your eye was a dead give-away.
+                                     <--->
+<ce>                       Wait! What? You said yes?
+<ce>                     How delightful. You honor me.
+                                     <--->
+<ce>                       I'm so glad you said yes?
+<ce>               I think we are kindred spirits, you and I.
+
+QuestFail:  [1003]
+<ce>                     %oth! You're turning me down!
+<ce>                     I am very disappointed, %pcf!
+<ce>                          Very disappointed!
+<ce>                   So disappointed in fact... Guards!
+<ce>                Get this filthy peasant out of my sight!
+                                     <--->
+<ce>                 I didn't have you pegged as a cad, %pcf.
+<ce>                   You've made me angry now... so angry!
+<ce>        Guards! Give this peasant a good, old fashioned, beating. Now!
+                                     <--->
+<ce>                  What? Turned down by a mere peasant?
+<ce>                 Of all the nerve! You'll pay for that!
+<ce>                     Guards! Teach this dog a lesson!
+                                     <--->
+<ce>                   You do realize I could have my men
+<ce>                      hunt you down for sport!
+<ce>              In fact. Guards! Teach this blaggard a lesson!
+
+QuestComplete:  [1004]
+<ce>                 That was amazing! You were amazing, %pcf!
+<ce>            And please take this small token to remember me by.
+                                     <--->
+<ce>               Well, that was a glorious experience, %pcf.
+<ce>          Let me give you this _reward_ as a small token of my love.
+                                     <--->
+<ce>             That was the best ever! You are the best ever, %pcf.
+<ce>           Please accept this _reward_ as a symbol of my affection.
+                                     <--->
+<ce>                Well that certainly brightened the day, %pcf.
+<ce>                      You really are the greatest.
+<ce>         Take this _reward_ as a little reminder of my undying love.
+
+RumorsPostsuccess:  [1007]
+Some dashing %ra had a real good time with _qgiver_ recently. There's a scandal brewing there, I'm sure.
+<--->
+_qgiver_'s been distracted lately. %g1's been slumming it with a bit of %ra rough, apparently.
+<--->
+A certain %pcn has been breaking hearts across the Iliac Bay ... wait a minute, that's you! Oh my, you wicked %ra.
+<--->
+I don't know what the Empire's been putting in the oats lately, but it seems everyone's in the mood for love.
+
+QuestorPostsuccess:  [1008]
+Oh %pcf, my love. I missed you so much. I'm glad you're still in one piece.
+<--->
+Well aren't you a sight for sore eyes, %pcf. My love is obviously protecting you.
+<--->
+Sweet %pcf, the love of my life. Know that my heart will always be with you.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ 
+of ___qgiver_ wants to make love.
+
+Message:  1011
+%qdt:
+I indulged in some ecstatic lovemaking with 
+_qgiver_ in __qgiver_ of ___qgiver_
+and %g1 gave me a _reward_ as a love token.
+Regrettably, I feel %g1 may have also infected me with the pox.
+
+Message:  1012
+<ce>                      Now ravish me, %pcf. I'm yours?
+                                     <--->
+<ce>                Now make love to me like there's no tomorrow!
+                                     <--->
+<ce>               So... do you want to get wild as much as I do?
+                                     <--->
+<ce>               Let's do something we can both be ashamed of.
+
+Message:  1013
+<ce>                       Excellent, lets get down to
+<ce>                       the serious business of love.
+<ce>                                  ...
+<ce>                        Oh, yes! Take me! Take me!
+<ce>                  %oth! You really know what you're doing.
+<ce>                                  ...
+<ce>                        Faster! Harder! Yes! Yes!
+<ce>                                  ...
+<ce>                        Don't stop! I'm melting!
+<ce>                                  ...
+<ce>                         Yes! Yes! YES! Aaaah!
+<ce>                                  ...
+<ce>                    By all the gods and daedra, %pcf,
+<ce>                 you'd make even Dibella herself blush!
+                                     <--->
+<ce>                          Quick, lets get this
+<ce>                       delicious dalliance going.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                   %oth! You really know what's what.
+<ce>                                  ...
+<ce>                        Oh my! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm melting! I'm melting!
+<ce>                                  ...
+<ce>                      Yes! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                    By %god that was amazing, %pcf.
+<ce>                      I can barely stop blushing!
+                                     <--->
+<ce>                             Excellent news!
+<ce>                                  ...
+<ce>                 Don't hold back, %pcf. Time to get this
+<ce>                         pleasure party going.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm All yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Dibella that was incredible, %pcf.
+<ce>                      My knees are still trembling.
+
+Message:  1014
+%qdt:
+I indulged in some ecstatic lovemaking with 
+_qgiver_ in __qgiver_ of ___qgiver_
+and %g1 gave me a _reward_ as a love token.
+
+Message:  1015
+<ce>                 That was amazing! You were amazing, %pcf!
+<ce>           Please accept this little something to remember me by
+<ce>               and to remind you that I'll always be waiting.
+<ce>                   You will come back to me, won't you?
+                                     <--->
+<ce>               Well, that was a stupendous experience, %pcf.
+<ce>          Let me give you this _reward_ as a small token of my love.
+<ce>                  You will come see me again, won't you?.
+                                     <--->
+<ce>                You can come again and again with me, %pcf.
+<ce>           Please accept this _reward_ as a symbol of my affection,
+<ce>                 and please tell me that I will see you again?
+
+Message:  1016
+<ce> You will! That is fantastic!
+<ce> I can not wait to see you again.
+<ce> We have something special, you and I.
+<--->
+<ce> Oh, thank the Divines, every last one of them!
+<ce> I love you so much. Being apart will
+<ce> break my heart, but I will wait patiently
+<ce> for your return.
+<--->
+<ce> %oth!
+<ce> Tis like a dream come true!
+<ce> I will wait here patiently, but the suspense
+<ce> will be killing me. Don't be gone long.
+<--->
+<ce> %oth!
+<ce> You are the best %pcf!
+<ce> I can not wait to see you again.
+
+Message:  1017
+%qdt:
+I indulged in some ecstatic lovemaking with 
+_qgiver_ in __qgiver_ of ___qgiver_
+and %g1 gave me a _reward_ as a love token.
+They really want me to come back and see them
+again ... maybe I will ... I'll let %g2 wait
+a bit though. Absence makes the heart grow
+fonder after all.
+
+Message:  1018
+<ce> You've broke my heart %pcf, but what do
+<ce> you care. Love 'em and leave 'em, eh?
+<ce> That's your motto!
+<--->
+<ce> I knew you were too good to be true!
+<ce> Just like all those other fly-by-night
+<ce> heart breakers!
+<--->
+<ce> That's fine! It's fine!
+<ce> I won't shed a tear ... not over you!
+<ce> I'll just cry myself to sleep tonight.
+<ce> Not for you though, it'll be for me.
+<ce> Poor, poor me.
+<--->
+<ce> %oth!
+<ce> You're nothing but a low down rotten scoundrel!
+<ce> Good riddance to ya!
+
+Message:  1019
+<ce> A small boy with a cheeky grin runs up to
+<ce> you and pushes a folded note into your hand
+<ce> before running away.
+<--->
+<ce> A young girl with a sweet smile runs up to
+<ce> you and pushes a folded note into your hand
+<ce> before running away.
+<--->
+<ce> A young man with a sheepish grin sidles up to you
+<ce> and hands over a folded note before sidling away.
+<--->
+<ce> A young woman with a sweet smile approaches
+<ce> you and passes a folded note into your hand
+<ce> before moving quickly away.
+
+
+Message:  1020
+My darling %pcf:
+ After our little dalliance I can not wait to
+ see you again. I can't stop thinking about you.
+ I love you more than you can know... I just
+ want to show you exactly how much.
+ Yours forever ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My dearest %pcf:
+ I can not wait to see you again. Please come see
+ me as soon as you can. I long for the sound of
+ your voice. I can't stop thinking about you.
+ I need your touch more than ever ... I can't
+ bare to be without you.
+ Faithfully yours ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My sweet, sweet %pcf:
+ Please have mercy on my aching heart and
+ find your way back to me as soon as you can.
+ Your gaze, your kiss, your love are all I live for.
+ Yours ever lovingly ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+
+Message:  1021
+<ce> A small boy with a cheeky grin runs up to
+<ce> you and pushes a small package into your hands
+<ce> before running away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift1_.
+<--->
+<ce> A young girl with a sweet smile runs up to
+<ce> you and pushes a small package into your hands
+<ce> before running away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift1_.
+<--->
+<ce> A young man with a sheepish grin sidles up to you
+<ce> and hands over a small package before sidling away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift1_.
+<--->
+<ce> A young woman with a sweet smile approaches
+<ce> you and passes a small package into your hands
+<ce> before moving quickly away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift1_.
+
+Message:  1022
+My darling %pcf:
+ I hope this letter finds you well.
+ I am doing well, though I miss you terribly.
+ I have enclosed a _gift1_ in the hope
+ that it helps you in your adventures. Please
+ hurry back to me the first chance you get.
+ Yours forever ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My dearest %pcf:
+ I hope your adventures are proving profitable.
+ I miss you so much and long for your return.
+ Here is a _gift1_ I found, perhaps
+ you can find a use for it while on the road.
+ I long to be in your arms again.
+ Faithfully yours ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My sweet, sweet %pcf:
+ Please look after yourself while out in the
+ wilds. The world is such a dangerous place
+ for someone as gentle as you. I worry about you
+ so much so have sent a wee _gift1_
+ that might help you in a time of need.
+ Yours ever lovingly ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+
+Message:  1023
+My darling %pcf:
+ I am not sure if my letters are finding you,
+ but I hope this one does. It has been about two
+ months since I saw you... and I miss you so much!
+ Please hurry back to me and take care of yourself.
+ Yours forever ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My dearest %pcf:
+ This is my third letter to you, I hope this and
+ the others have found their way to you and that
+ you are well. Please come see me as soon as you
+ are able. I miss you more than ever, but my
+ love is still going strong.
+ Faithfully yours ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My sweet, sweet %pcf:
+ I love you more than ever. Did you get that
+ _gift1_ I sent? I hope so, 
+ and that you found a use for it.
+ I miss you like crazy and hope you will return
+ soon so I can show you the love you deserve.
+ Yours ever lovingly ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+
+Message:  1024
+<ce> A small boy with a cheeky grin runs up to
+<ce> you and pushes a package into your hands
+<ce> before running away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift2_.
+<--->
+<ce> A young girl with a sweet smile runs up to
+<ce> you and pushes a package into your hands
+<ce> before running away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift2_.
+<--->
+<ce> A young man with a sheepish grin sidles up to you
+<ce> and hands over a package before sidling away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift2_.
+<--->
+<ce> A young woman with a sweet smile approaches
+<ce> you and passes a package into your hands
+<ce> before moving quickly away.
+<ce> 
+<ce> You open the package and find that it
+<ce> contains a note and a _gift2_.
+
+Message:  1025
+My darling %pcf:
+ I hope this letter finds you, I'm not sure if
+ any of my letters are getting through.
+ Please come back to me soon. I can't bare being
+ without you. I've enclosed a _gift2_ 
+ in the hope that it keeps you safe and makes
+ your journey back to me swift and sure.
+ Yours forever ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My dearest %pcf:
+ I hope you get this package intact.
+ I miss you so much and long for your return.
+ It includes a _gift2_, hopefully
+ it will aid you while on the road back to me.
+ I long to be in your arms again.
+ Faithfully yours ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+My sweet, sweet %pcf:
+ I am missing you more than ever, I'm so lonely
+ without you. Please keep yourself safe and
+ don't get involved in anything too dangerous.
+ I worry about you so much so have sent a wee
+ _gift2_ that hopefully will help
+ you back to me as soon as possible.
+ Yours ever lovingly ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+
+Message:  1026
+Dear %pcn:
+ I have wasted enough time waiting for you to return
+ to me. It has been about four months since we were
+ last together and I have decided I can wait no longer,
+ so it is over between us. I hope I never see you again.
+ Yours sincerely ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+%pcn:
+ I am afraid that in the four months that you have been
+ away I have found someone else. They love me enough
+ to actually stay around, unlike you.
+ I hope I never see your ugly mug again.
+ Yours ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+<--->
+%pcn:
+ You could be dead for all I know, but dead or not,
+ I realised I no longer care! It is over between us 
+ and in fact I hope that you ARE dead. At least
+ that would be a good reason for you not coming back
+ to me. If you are not dead, I hope you have the good
+ grace to die soon and good riddance to you ...
+<ce> _qgiver_
+<ce> __qgiver_
+<ce> ___qgiver_
+<ce> ____qgiver_
+
+Message:  1027
+<ce> Back so soon, %pcf?! I must be blessed.
+<ce> Please tell me you are here for some good loving?
+<---> 
+<ce> %oth!
+<ce> You couldn't stay away from me could you, %pcf!
+<ce> Come here and give me some good loving?
+<--->
+<ce> My, but you weren't gone long, were you %pcf.
+<ce> I expected you to be off adventuring for a while.
+<ce> Not that I am complaining, come to me my love?
+<--->
+<ce> I knew you couldn't stay away for long.
+<ce> Lets make some sweet, sweet love?
+
+Message:  1028
+<ce> That was amazing! You are amazing, %pcf!
+<ce> You will come back to me, won't you?
+<--->
+<ce> Well, that was a stupendous experience, %pcf.
+<ce> Please tell me that you'll come back to me.
+<ce> You will won't you?.
+<--->
+<ce> You can come again and again with me, %pcf.
+<ce> Please tell me that I will see you again?
+
+Message:  1029
+%qdt:
+I ended my love affair with _qgiver_
+in __qgiver_ of ___qgiver_.
+They were heart-broken of course, but I just got
+tired of them. Time to move on with my love life.
+
+Message:  1030
+<ce> Well, you are a sight for sore eyes!
+<ce> Please tell me you are here for some more
+<ce> hot lovings?
+<--->
+<ce> It has been a while %pcn!
+<ce> I can not keep all this love bottled up forever
+<ce> you know. Hope you are ready for some mad
+<ce> passionate love again?
+<--->
+<ce> %oth!
+<ce> Am I glad to see you again.
+<ce> I missed you so much. Let us make up for lost
+<ce> time and get back to making sweet, sweet love?
+<--->
+<ce> By %god, it is good to see you again %pcf!
+<ce> Do you want to take things up where we left off ...
+<ce> and have a mad hot romp here and now?
+
+Message:  1031
+<ce> Well, I was sure you had come a cropper in some
+<ce> dark dungeon somewhere!
+<ce> Please tell me you are here to reprise our
+<ce> hot loving sessions?
+<--->
+<ce> You are not dead then, %pcn!
+<ce> I had just about given up hope of seeing you
+<ce> again. So, are you ready to dive into our
+<ce> passionate love affair once more?
+<--->
+<ce> %oth!
+<ce> It has been a long while %pcf! Thought you must have
+<ce> got yourself killed, or even worse - found a new lover!
+<ce> Lets make up for lost time and get back to making
+<ce> sweet, sweet love?
+<--->
+<ce> By %god, I had almost given up hope of
+<ce> seeing you again %pcf!
+<ce> Do you want to take things up where we left off ...
+<ce> and have a mad hot romp here and now?
+
+
+QBN:
+
+Item _reward_ gem
+Item _gift1_ magic_item
+Item _gift2_ magic_item
+Item _note1_ letter used 1020
+Item _note2_ letter used 1022
+Item _note3_ letter used 1023
+Item _note4_ letter used 1025
+Item _note5_ letter used 1026
+
+Person _qgiver_ group Questor
+
+Clock _lovewindow_ 05:00
+Clock _1day_ 24:00
+Clock _1week_ 7.00:00
+Clock _1month_ 28.00:00
+Clock _2month_ 56.00:00
+Clock _3month_ 84.00:00
+Clock _4month_ 112.00:00
+Clock _end_ 01:00
+
+Foe _guard1_ is Knight
+Foe _guard2_ is Knight
+
+-- Quest start-up:
+    start timer _lovewindow_
+    pc at any tavern set _attavern_
+    prompt 1012 yes _pcgame_ no _pcprude_ 
+    log 1010 step 0 
+
+variable _lovewindow_
+variable _attavern_
+variable _1day_
+variable _1week_
+variable _1month_
+variable _2month_
+variable _3month_
+variable _4month_
+
+_lovewindowfail_ task:
+    when _lovewindow_ and not _pcgame_
+    remove log step 0
+    change repute with _qgiver_ by -5 
+    end quest
+
+_pcgame_ task:
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1013
+    train pc Etiquette
+    give pc _reward_
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1013
+    train pc Etiquette
+    give pc _reward_
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1013
+    train pc Etiquette
+    give pc _reward_
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1013
+    train pc Etiquette
+    pick one of _affair_ _noaffair_
+
+_pcprude_ task:
+    say 1003
+    create foe _guard1_ every 0 minutes 1 times with 100% success
+    create foe _guard2_ every 0 minutes 1 times with 100% success
+    remove log step 0
+    end quest
+
+_noaffair_ task:
+    give pc _reward_
+    remove log step 0
+    log 1014 step 1
+    end quest
+
+_affair_ task:
+    prompt 1015 yes _affairon_ no _affairoff_
+
+_affairon_ task:
+    say 1016
+    get item _reward_
+    make _reward_ permanent
+    change repute with _qgiver_ by +2
+    remove log step 0
+    log 1017 step 1
+    start timer _1day_
+    start timer _1week_
+    start timer _1month_
+    start timer _2month_
+    start timer _3month_
+    start timer _4month_
+
+_affairoff_ task:
+    get item _reward_ saying 1018
+    make _reward_ permanent
+    change repute with _qgiver_ by -5
+    remove log step 0
+    log 1014 step 1
+    end quest
+
+_qgiverclicked_ task:
+    clicked npc _qgiver_
+
+_cooloff_ task:
+    when _1day_
+    clear _qgiverclicked_
+
+_1stnotesetup_ task:
+    when _1week_ and not _1month_
+
+_2ndnotesetup_ task:
+    when _1month_ and not _2month_
+
+_3rdnotesetup_ task:
+    when _2month_ and not _3month_
+
+_4thnotesetup_ task:
+    when _3month_ and not _4month_
+
+_5thnotesetup_ task:
+    when _4month_
+
+_1stnote_ task:
+    when _attavern_ and _1stnotesetup_ and not _1stnoterecieved_
+    get item _note1_ saying 1019
+    setvar _1stnoterecieved_
+
+variable _1stnoterecieved_
+
+_2ndnote_ task:
+    when _attavern_ and _2ndnotesetup_ and not _2ndnoterecieved_
+    get item _note2_ saying 1021
+    get item _gift1_
+    make _gift1_ permanent
+    setvar _2ndnoterecieved_
+
+variable _2ndnoterecieved_
+
+_3rdnote_ task:
+    when _attavern_ and _3rdnotesetup_ and not _3rdnoterecieved_
+    get item _note3_ saying 1019
+    setvar _3rdnoterecieved_
+
+variable _3rdnoterecieved_
+
+_4thnote_ task:
+    when _attavern_ and _4thnotesetup_ and not _4thnoterecieved_
+    get item _note4_ saying 1024
+    get item _gift2_
+    make _gift2_ permanent
+    setvar _4thnoterecieved_
+
+variable _4thnoterecieved_
+
+_5thnote_ task:
+    when _attavern_ and _5thnotesetup_ and not _5thnoterecieved_
+    get item _note5_ saying 1019
+    change repute with _qgiver_ by -5
+    start timer _end_
+    setvar _5thnoterecieved_
+
+variable _5thnoterecieved_
+
+_end_ task:
+    end quest
+
+_clickwithin1week_ task:
+    when _qgiverclicked_ and _1day_ and not _1week_
+    prompt 1027 yes _letsdothis_ no _itsover_
+
+_clickwithin1month_ task:
+    when _qgiverclicked_ and _1week_ and not _1month_
+    prompt 1030 yes _letsdothis_ no _itsover_
+
+_clickwithin2month_ task:
+    when _qgiverclicked_ and _1month_ and not _2month_
+    prompt 1030 yes _letsdothis_ no _itsover_
+
+_clickwithin3month_ task:
+    when _qgiverclicked_ and _2month_ and not _3month_
+    prompt 1030 yes _letsdothis_ no _itsover_
+
+_clickwithin4month_ task:
+    when _qgiverclicked_ and _3month_ and not _4month_
+    prompt 1031 yes _letsdothis_ no _itsover_
+
+_letsdothis_ task:
+    say 1013
+    train pc Streetwise
+    clear _1day_
+    clear _1week_
+    clear _1month_
+    clear _2month_
+    clear _3month_
+    clear _4month_
+    clear _1stnotesetup_
+    clear _2ndnotesetup_
+    clear _3rdnotesetup_
+    clear _4thnotesetup_
+    clear _5thnotesetup_
+    clear _1stnoterecieved_
+    clear _2ndnoterecieved_
+    clear _3rdnoterecieved_
+    clear _4thnoterecieved_
+    clear _5thnoterecieved_
+    clear _1stnote_
+    clear _2ndnote_
+    clear _3rdnote_
+    clear _4thnote_
+    clear _5thnote_
+
+_isiton_ task:
+    when _letsdothis_
+    prompt 1028 yes _continue_ no _itsover_
+    clear _letsdothis_
+    clear _clickwithin1week_
+    clear _clickwithin1month_
+    clear _clickwithin2month_
+    clear _clickwithin3month_
+    clear _clickwithin4month_
+
+_continue_ task:
+    say 1016
+    change repute with _qgiver_ by +2
+    start timer _1day_
+    start timer _1week_
+    start timer _1month_
+    start timer _2month_
+    start timer _3month_
+    start timer _4month_
+
+_itsover_ task:
+    say 1018
+    change repute with _qgiver_ by -5
+    remove log step 1
+    log 1029 step 2
+    end quest

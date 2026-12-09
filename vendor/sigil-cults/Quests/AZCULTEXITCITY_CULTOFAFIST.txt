@@ -1,0 +1,121 @@
+Quest: AZCULTEXITCITY_CULTOFAFIST
+    DisplayName: SIGIL New Cults - Cult of the Fist (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Halt! I have been following you for some time, %ra and
+<ce> want to propose a small contest of strength. We, followers
+<ce> of the Fist, love to test ourselves and others. Our community
+<ce> is based around the idea of a connection between the spirit and the body
+<ce> so by perfecting our physical capabilities we also growing confident
+<ce> spirit. Some folks dislike our community, but we are not interested 
+<ce> in fools!
+<ce> Anyway if you can beat me in a fair arm-wrestling contest I will   
+<ce> share an item giving enough power to survive even winter in the mountain. 
+<ce> You're free to decline an offer like a coward if you wish! 
+
+Message:  1021
+<ce> Uhhh, you're indeed a tough one. But the deal is the deal. 
+<ce> Hope you will make good use out of this gift.
+<ce> Farewell, %ra! 
+
+Message:  1022
+<ce> You need to train your body harder, %ra. Item of interest 
+<ce> will not leave my pockets today. Anyway, good luck in your travel.
+
+Message:  1023  
+<ce> You want to die?
+
+Message:  1024
+<ce>  You see a well-built traveler in raw hides. 
+<ce> The traveler does not look hostile.
+
+QBN:
+
+Foe _fist_ is 1 Barbarian
+Item _item1_ item class 4 subclass 13
+Item _item2_ item class 4 subclass 24
+
+Clock _cooldown_ 00:18
+Clock _talking_ 00:00
+
+---- Quest startup
+    create foe _fist_ every 0 minutes 1 times with 100% success
+    restrain foe _fist_
+    start timer _cooldown_
+    start timer _talking_ 
+    pick one of _A1_ _A2_
+    pick one of _lucky_ _unlucky_ 
+
+_talking_ task:
+    say 1024
+
+_fistchallenge_ task:
+    clicked foe _fist_
+    prompt 1020 yes _contest_ no _coward_
+
+_cooldown_ task:
+    remove foe _fist_
+    end quest
+
+_skill1_ task:
+    when attribute Strength is at least 70
+
+variable _contest_
+variable _A1_
+variable _A2_
+variable _lucky_
+variable _unlucky_
+
+_success1_ task:
+    when _contest_ and _skill1_ and _A1_ and _lucky_
+    say 1021
+    get item _item1_
+    make _item1_ permanent
+
+_success2_ task:
+    when _contest_ and _skill1_ and _A2_ and _lucky_ 
+    say 1021
+    get item _item2_
+    make _item2_ permanent
+
+_notsuccess1_ task:
+    when _contest_ and _skill1_ and _A1_ and _unlucky_
+    say 1022
+
+_notsuccess2_ task:
+    when _contest_ and _skill1_ and _A2_ and _unlucky_
+    say 1022
+
+_failure_ task:
+    when _contest_ and not _skill1_
+    say 1022
+
+variable _coward_
+
+_injury_ task:
+    injured _fist_
+    say 1023
+    cast Orc_Strength spell on _fist_
+    cast Heal spell on _fist_
+    cast Nimbleness spell on _fist_
+
+_killed_ task:
+    killed _fist_
+    end quest

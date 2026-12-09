@@ -1,0 +1,1823 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .BankExpanded (fields: ['BankDepositDate', 'RemainedDays', 'BonusRewarded', 'Quality'])
+
+---- BankExpanded::.ctor rva=2050
+  maxstack=8 locals_sig=None size=44
+  IL_0251: ldarg.0        
+  IL_0252: call           System.Object::.ctor
+  IL_0257: ldarg.0        
+  IL_0258: ldc.i4.s       -2
+  IL_025a: ldc.i4.3       
+  IL_025b: call           UnityEngine.Random::Range
+  IL_0260: call           BankExpanded::SetQuality
+  IL_0265: ldarg.0        
+  IL_0266: ldc.i4.0       
+  IL_0267: conv.i8        
+  IL_0268: call           BankExpanded::SetBankDepositDate
+  IL_026d: ldarg.0        
+  IL_026e: ldc.i4.0       
+  IL_026f: conv.i8        
+  IL_0270: call           BankExpanded::SetRemainedDays
+  IL_0275: ldarg.0        
+  IL_0276: ldc.i4.0       
+  IL_0277: call           BankExpanded::SetBonusRewarded
+  IL_027c: ret            
+
+---- BankExpanded::GetBankDepositDate rva=207d
+  maxstack=8 locals_sig=None size=7
+  IL_027e: ldarg.0        
+  IL_027f: ldfld          BankExpanded::BankDepositDate
+  IL_0284: ret            
+
+---- BankExpanded::GetRemainedDays rva=2085
+  maxstack=8 locals_sig=None size=7
+  IL_0286: ldarg.0        
+  IL_0287: ldfld          BankExpanded::RemainedDays
+  IL_028c: ret            
+
+---- BankExpanded::IsBonusRewarded rva=208d
+  maxstack=8 locals_sig=None size=7
+  IL_028e: ldarg.0        
+  IL_028f: ldfld          BankExpanded::BonusRewarded
+  IL_0294: ret            
+
+---- BankExpanded::GetQualityType rva=2095
+  maxstack=8 locals_sig=None size=7
+  IL_0296: ldarg.0        
+  IL_0297: ldfld          BankExpanded::Quality
+  IL_029c: ret            
+
+---- BankExpanded::SetBankDepositDate rva=209d
+  maxstack=8 locals_sig=None size=8
+  IL_029e: ldarg.0        
+  IL_029f: ldarg.1        
+  IL_02a0: stfld          BankExpanded::BankDepositDate
+  IL_02a5: ret            
+
+---- BankExpanded::SetRemainedDays rva=20a6
+  maxstack=8 locals_sig=None size=8
+  IL_02a7: ldarg.0        
+  IL_02a8: ldarg.1        
+  IL_02a9: stfld          BankExpanded::RemainedDays
+  IL_02ae: ret            
+
+---- BankExpanded::SetBonusRewarded rva=20af
+  maxstack=8 locals_sig=None size=8
+  IL_02b0: ldarg.0        
+  IL_02b1: ldarg.1        
+  IL_02b2: stfld          BankExpanded::BonusRewarded
+  IL_02b7: ret            
+
+---- BankExpanded::SetQuality rva=20b8
+  maxstack=8 locals_sig=None size=8
+  IL_02b9: ldarg.0        
+  IL_02ba: ldarg.1        
+  IL_02bb: stfld          BankExpanded::Quality
+  IL_02c0: ret            
+==== TYPE .BankMessageHandler (fields: [])
+
+---- BankMessageHandler::PrintBankQualityMessage rva=20c4
+  maxstack=2 locals_sig=None size=67
+  IL_02d0: ldarg.0        
+  IL_02d1: ldc.i4.s       -2
+  IL_02d3: sub            
+  IL_02d4: switch         [751, 757, 763, 769, 775]
+  IL_02ed: br.s           781
+  IL_02ef: ldstr          "The walls are faded, and a few shelves with records look like they might collapse at any moment. The clerks seem bored, performing their tasks mechanically without much attention. One leans against the counter while another wears down his quill on a scrap of paper. An old guard dozes off in a corner."
+  IL_02f4: ret            
+  IL_02f5: ldstr          "The bank has a cold atmosphere, with old but still sturdy furniture. The clerks work without haste, double-checking documents before approving transactions. A young, somewhat inattentive guard scans the room but seems more concerned about his night shift than security."
+  IL_02fa: ret            
+  IL_02fb: ldstr          "The interior is simple but well-organized. The furniture is clean, without unnecessary decorations. The clerks work efficiently but don’t seem interested in small talk. A guard patrols with an air of routine, while a discreet metal door leads to a storage area."
+  IL_0300: ret            
+  IL_0301: ldstr          "The floor is spotless, and the furniture looks new, though without any extravagance. The clerks serve customers quickly and efficiently, without excessive formalities. A well-equipped guard stands near the entrance, while the bank’s vault is visibly secured behind a metal grate."
+  IL_0306: ret            
+  IL_0307: ldstr          "The room is well-lit, and documents are meticulously organized. The clerks are quick and respectful, wasting no time on unnecessary pleasantries. The guards are well-equipped and switch shifts with precision. A heavy door reinforced with metal bars protects the bank’s vault."
+  IL_030c: ret            
+  IL_030d: ldstr          "Undefined Bank Quality"
+  IL_0312: ret            
+
+---- BankMessageHandler::RegionEventsMessageBad rva=2114
+  maxstack=4 locals_sig=token(0x11000001) size=112
+  IL_0320: ldarg.0        
+  IL_0321: ldstr          " is ravaged by"
+  IL_0326: call           System.String::Concat
+  IL_032b: stloc.0        
+  IL_032c: ldarg.1        
+  IL_032d: ldc.i4.1       
+  IL_032e: and            
+  IL_032f: brfalse.s      829
+  IL_0331: ldloc.0        
+  IL_0332: ldstr          " Lost War "
+  IL_0337: call           System.String::Concat
+  IL_033c: stloc.0        
+  IL_033d: ldarg.1        
+  IL_033e: ldc.i4.1       
+  IL_033f: shr            
+  IL_0340: ldc.i4.1       
+  IL_0341: and            
+  IL_0342: brfalse.s      848
+  IL_0344: ldloc.0        
+  IL_0345: ldstr          " Plague "
+  IL_034a: call           System.String::Concat
+  IL_034f: stloc.0        
+  IL_0350: ldarg.1        
+  IL_0351: ldc.i4.2       
+  IL_0352: shr            
+  IL_0353: ldc.i4.1       
+  IL_0354: and            
+  IL_0355: brfalse.s      867
+  IL_0357: ldloc.0        
+  IL_0358: ldstr          " Famine "
+  IL_035d: call           System.String::Concat
+  IL_0362: stloc.0        
+  IL_0363: ldarg.1        
+  IL_0364: ldc.i4.3       
+  IL_0365: shr            
+  IL_0366: ldc.i4.1       
+  IL_0367: and            
+  IL_0368: brfalse.s      886
+  IL_036a: ldloc.0        
+  IL_036b: ldstr          " Crime Waves "
+  IL_0370: call           System.String::Concat
+  IL_0375: stloc.0        
+  IL_0376: ldloc.0        
+  IL_0377: ldstr          ", you lost "
+  IL_037c: ldarga.s       argument(0x0002)
+  IL_037e: call           System.Int32::ToString
+  IL_0383: ldstr          " gold"
+  IL_0388: call           System.String::Concat
+  IL_038d: stloc.0        
+  IL_038e: ldloc.0        
+  IL_038f: ret            
+
+---- BankMessageHandler::RegionEventsMessageGood rva=2190
+  maxstack=8 locals_sig=None size=50
+  IL_0391: ldc.i4.5       
+  IL_0392: newarr         typeref:System.String
+  IL_0397: dup            
+  IL_0398: ldc.i4.0       
+  IL_0399: ldstr          "War won in "
+  IL_039e: stelem.ref     
+  IL_039f: dup            
+  IL_03a0: ldc.i4.1       
+  IL_03a1: ldarg.0        
+  IL_03a2: stelem.ref     
+  IL_03a3: dup            
+  IL_03a4: ldc.i4.2       
+  IL_03a5: ldstr          ", you got "
+  IL_03aa: stelem.ref     
+  IL_03ab: dup            
+  IL_03ac: ldc.i4.3       
+  IL_03ad: ldarga.s       argument(0x0001)
+  IL_03af: call           System.Int32::ToString
+  IL_03b4: stelem.ref     
+  IL_03b5: dup            
+  IL_03b6: ldc.i4.4       
+  IL_03b7: ldstr          " gold"
+  IL_03bc: stelem.ref     
+  IL_03bd: call           System.String::Concat
+  IL_03c2: ret            
+
+---- BankMessageHandler::GeneralMessageHandler rva=21c4
+  maxstack=4 locals_sig=None size=181
+  IL_03d0: ldarg.0        
+  IL_03d1: switch         [1019, 1042, 1065, 1121, 1127, 1133, 1139, 1145]
+  IL_03f6: br             1151
+  IL_03fb: ldstr          "Bonus deposit gold in "
+  IL_0400: ldarga.s       argument(0x0001)
+  IL_0402: call           System.Int32::ToString
+  IL_0407: ldstr          " day"
+  IL_040c: call           System.String::Concat
+  IL_0411: ret            
+  IL_0412: ldstr          "Bonus deposit gold in "
+  IL_0417: ldarga.s       argument(0x0001)
+  IL_0419: call           System.Int32::ToString
+  IL_041e: ldstr          " days"
+  IL_0423: call           System.String::Concat
+  IL_0428: ret            
+  IL_0429: ldc.i4.5       
+  IL_042a: newarr         typeref:System.String
+  IL_042f: dup            
+  IL_0430: ldc.i4.0       
+  IL_0431: ldstr          "Your Deposit Generated "
+  IL_0436: stelem.ref     
+  IL_0437: dup            
+  IL_0438: ldc.i4.1       
+  IL_0439: ldarga.s       argument(0x0001)
+  IL_043b: call           System.Int32::ToString
+  IL_0440: stelem.ref     
+  IL_0441: dup            
+  IL_0442: ldc.i4.2       
+  IL_0443: ldstr          " Gold with "
+  IL_0448: stelem.ref     
+  IL_0449: dup            
+  IL_044a: ldc.i4.3       
+  IL_044b: ldarga.s       argument(0x0002)
+  IL_044d: call           System.Int32::ToString
+  IL_0452: stelem.ref     
+  IL_0453: dup            
+  IL_0454: ldc.i4.4       
+  IL_0455: ldstr          "% rate"
+  IL_045a: stelem.ref     
+  IL_045b: call           System.String::Concat
+  IL_0460: ret            
+  IL_0461: ldstr          "Failed Deposit"
+  IL_0466: ret            
+  IL_0467: ldstr          "Failed To Load Settings"
+  IL_046c: ret            
+  IL_046d: ldstr          "You Missed The Bonus Gold"
+  IL_0472: ret            
+  IL_0473: ldstr          "Failed To Get Saved Data"
+  IL_0478: ret            
+  IL_0479: ldstr          "Failed To Load Saved Data"
+  IL_047e: ret            
+  IL_047f: ldstr          "Wrong Message Code"
+  IL_0484: ret            
+
+---- BankMessageHandler::PrisonMessageHandler rva=2285
+  maxstack=8 locals_sig=None size=25
+  IL_0486: ldarg.0        
+  IL_0487: brtrue.s       1167
+  IL_0489: ldstr          "Because of your actions, the bank canceled your deposit"
+  IL_048e: ret            
+  IL_048f: ldarg.0        
+  IL_0490: ldc.i4.1       
+  IL_0491: bne.un.s       1177
+  IL_0493: ldstr          "You have been banned from the bank"
+  IL_0498: ret            
+  IL_0499: ldstr          "Error showing prison message"
+  IL_049e: ret            
+
+---- BankMessageHandler::RaceBanMessage rva=22a0
+  maxstack=2 locals_sig=None size=158
+  IL_04ac: ldarg.0        
+  IL_04ad: ldstr          "Breton"
+  IL_04b2: call           System.String::op_Equality
+  IL_04b7: brfalse.s      1215
+  IL_04b9: ldstr          "Dog? You greet me as a breton, mongrel race of Tamriel, motherless lackeys of every great empire that conquered your home land, be gone"
+  IL_04be: ret            
+  IL_04bf: ldarg.0        
+  IL_04c0: ldstr          "Redguard"
+  IL_04c5: call           System.String::op_Equality
+  IL_04ca: brfalse.s      1234
+  IL_04cc: ldstr          "You'll have to do better than that you dust dwelling goat herder pathetic remnant of infamous Yokuda, be gone"
+  IL_04d1: ret            
+  IL_04d2: ldarg.0        
+  IL_04d3: ldstr          "Nord"
+  IL_04d8: call           System.String::op_Equality
+  IL_04dd: brfalse.s      1253
+  IL_04df: ldstr          "You'll have to do better than that you pasty faced mongrel of an upstart race, back to the slave pens where you were bred"
+  IL_04e4: ret            
+  IL_04e5: ldarg.0        
+  IL_04e6: ldstr          "Dark Elf"
+  IL_04eb: call           System.String::op_Equality
+  IL_04f0: brfalse.s      1272
+  IL_04f2: ldstr          "You'll have to do better than that you ashen faced god cursed product of a daedra's bowels, be gone"
+  IL_04f7: ret            
+  IL_04f8: ldarg.0        
+  IL_04f9: ldstr          "High Elf"
+  IL_04fe: call           System.String::op_Equality
+  IL_0503: brfalse.s      1291
+  IL_0505: ldstr          "You'll have to do better than that you yellow faced prig inbred arogant pretender to everything that the mazken hold as your birthright, be gone"
+  IL_050a: ret            
+  IL_050b: ldarg.0        
+  IL_050c: ldstr          "Wood Elf"
+  IL_0511: call           System.String::op_Equality
+  IL_0516: brfalse.s      1310
+  IL_0518: ldstr          "You'll have to do better than that you yellow faced pointy eared monkey, be gone"
+  IL_051d: ret            
+  IL_051e: ldarg.0        
+  IL_051f: ldstr          "Khajiit"
+  IL_0524: call           System.String::op_Equality
+  IL_0529: brfalse.s      1329
+  IL_052b: ldstr          "I expected better from you, are you the one witless khajiit in all the world? Be gone"
+  IL_0530: ret            
+  IL_0531: ldarg.0        
+  IL_0532: ldstr          "Argonian"
+  IL_0537: call           System.String::op_Equality
+  IL_053c: brfalse.s      1348
+  IL_053e: ldstr          "You'll have to do better than that you mud crawling sap licking jumped-up reptile, crawl back to your hole"
+  IL_0543: ret            
+  IL_0544: ldstr          "Criminals like you belong to a cross, be gone"
+  IL_0549: ret            
+
+---- BankMessageHandler::.ctor rva=234a
+  maxstack=8 locals_sig=None size=7
+  IL_054b: ldarg.0        
+  IL_054c: call           System.Object::.ctor
+  IL_0551: ret            
+==== TYPE .BanksRemasteredSaveData (fields: ['bankstruct', 'HasLoan', 'LoadedFirstTime', 'RegionEventsRemainedDays', 'LastCheckoutDate'])
+
+---- BanksRemasteredSaveData::.ctor rva=2352
+  maxstack=8 locals_sig=None size=23
+  IL_0553: ldarg.0        
+  IL_0554: ldsfld         BanksRemastered::BankStructSize
+  IL_0559: newarr         typedef:BankExpanded
+  IL_055e: stfld          BanksRemasteredSaveData::bankstruct
+  IL_0563: ldarg.0        
+  IL_0564: call           System.Object::.ctor
+  IL_0569: ret            
+==== TYPE .BanksRemastered (fields: ['instance', 'ConversionTime', 'MessageDelay', 'DaysForRegionFlagRefresh', 'loanVals', 'BonusRateOffsetVals', '<AutomaticDeposit>k__BackingField', '<RestrictLoanOption>k__BackingField', '<BonusRateWithStats>k__BackingField', '<BankQuality>k__BackingField', '<RegionFactors>k__BackingField', '<ResetDatePunish>k__BackingField', '<BankBan>k__BackingField', '<AllowDepositing>k__BackingField', 'HasLoadedData', 'HasLoan', 'LoadedFirstTime', 'LoadedEventsFirstTime', 'PunishPrisonApplied', 'PunishBanishApplied', '<LoanAmount>k__BackingField', '<DepositDaysNumber>k__BackingField', 'BankStructSize', '<PercentageLost>k__BackingField', '<SpoilsOfWar>k__BackingField', 'DepositDaysDue', 'RegionEventsRemainedDays', 'initialLoanAmount', 'LastCheckoutDate', '<BonusRate>k__BackingField', '<BonusRateOffset>k__BackingField', 'bankstruct', 'playerentity', 'mod'])
+
+---- BanksRemastered::get_AutomaticDeposit rva=236a
+  maxstack=8 locals_sig=None size=6
+  IL_056b: ldsfld         BanksRemastered::<AutomaticDeposit>k__BackingField
+  IL_0570: ret            
+
+---- BanksRemastered::set_AutomaticDeposit rva=2371
+  maxstack=8 locals_sig=None size=7
+  IL_0572: ldarg.0        
+  IL_0573: stsfld         BanksRemastered::<AutomaticDeposit>k__BackingField
+  IL_0578: ret            
+
+---- BanksRemastered::get_RestrictLoanOption rva=2379
+  maxstack=8 locals_sig=None size=6
+  IL_057a: ldsfld         BanksRemastered::<RestrictLoanOption>k__BackingField
+  IL_057f: ret            
+
+---- BanksRemastered::set_RestrictLoanOption rva=2380
+  maxstack=8 locals_sig=None size=7
+  IL_0581: ldarg.0        
+  IL_0582: stsfld         BanksRemastered::<RestrictLoanOption>k__BackingField
+  IL_0587: ret            
+
+---- BanksRemastered::get_BonusRateWithStats rva=2388
+  maxstack=8 locals_sig=None size=6
+  IL_0589: ldsfld         BanksRemastered::<BonusRateWithStats>k__BackingField
+  IL_058e: ret            
+
+---- BanksRemastered::set_BonusRateWithStats rva=238f
+  maxstack=8 locals_sig=None size=7
+  IL_0590: ldarg.0        
+  IL_0591: stsfld         BanksRemastered::<BonusRateWithStats>k__BackingField
+  IL_0596: ret            
+
+---- BanksRemastered::get_BankQuality rva=2397
+  maxstack=8 locals_sig=None size=6
+  IL_0598: ldsfld         BanksRemastered::<BankQuality>k__BackingField
+  IL_059d: ret            
+
+---- BanksRemastered::set_BankQuality rva=239e
+  maxstack=8 locals_sig=None size=7
+  IL_059f: ldarg.0        
+  IL_05a0: stsfld         BanksRemastered::<BankQuality>k__BackingField
+  IL_05a5: ret            
+
+---- BanksRemastered::get_RegionFactors rva=23a6
+  maxstack=8 locals_sig=None size=6
+  IL_05a7: ldsfld         BanksRemastered::<RegionFactors>k__BackingField
+  IL_05ac: ret            
+
+---- BanksRemastered::set_RegionFactors rva=23ad
+  maxstack=8 locals_sig=None size=7
+  IL_05ae: ldarg.0        
+  IL_05af: stsfld         BanksRemastered::<RegionFactors>k__BackingField
+  IL_05b4: ret            
+
+---- BanksRemastered::get_ResetDatePunish rva=23b5
+  maxstack=8 locals_sig=None size=6
+  IL_05b6: ldsfld         BanksRemastered::<ResetDatePunish>k__BackingField
+  IL_05bb: ret            
+
+---- BanksRemastered::set_ResetDatePunish rva=23bc
+  maxstack=8 locals_sig=None size=7
+  IL_05bd: ldarg.0        
+  IL_05be: stsfld         BanksRemastered::<ResetDatePunish>k__BackingField
+  IL_05c3: ret            
+
+---- BanksRemastered::get_BankBan rva=23c4
+  maxstack=8 locals_sig=None size=6
+  IL_05c5: ldsfld         BanksRemastered::<BankBan>k__BackingField
+  IL_05ca: ret            
+
+---- BanksRemastered::set_BankBan rva=23cb
+  maxstack=8 locals_sig=None size=7
+  IL_05cc: ldarg.0        
+  IL_05cd: stsfld         BanksRemastered::<BankBan>k__BackingField
+  IL_05d2: ret            
+
+---- BanksRemastered::get_AllowDepositing rva=23d3
+  maxstack=8 locals_sig=None size=6
+  IL_05d4: ldsfld         BanksRemastered::<AllowDepositing>k__BackingField
+  IL_05d9: ret            
+
+---- BanksRemastered::set_AllowDepositing rva=23da
+  maxstack=8 locals_sig=None size=7
+  IL_05db: ldarg.0        
+  IL_05dc: stsfld         BanksRemastered::<AllowDepositing>k__BackingField
+  IL_05e1: ret            
+
+---- BanksRemastered::get_LoanAmount rva=23e2
+  maxstack=8 locals_sig=None size=6
+  IL_05e3: ldsfld         BanksRemastered::<LoanAmount>k__BackingField
+  IL_05e8: ret            
+
+---- BanksRemastered::set_LoanAmount rva=23e9
+  maxstack=8 locals_sig=None size=7
+  IL_05ea: ldarg.0        
+  IL_05eb: stsfld         BanksRemastered::<LoanAmount>k__BackingField
+  IL_05f0: ret            
+
+---- BanksRemastered::get_DepositDaysNumber rva=23f1
+  maxstack=8 locals_sig=None size=6
+  IL_05f2: ldsfld         BanksRemastered::<DepositDaysNumber>k__BackingField
+  IL_05f7: ret            
+
+---- BanksRemastered::set_DepositDaysNumber rva=23f8
+  maxstack=8 locals_sig=None size=7
+  IL_05f9: ldarg.0        
+  IL_05fa: stsfld         BanksRemastered::<DepositDaysNumber>k__BackingField
+  IL_05ff: ret            
+
+---- BanksRemastered::get_PercentageLost rva=2400
+  maxstack=8 locals_sig=None size=6
+  IL_0601: ldsfld         BanksRemastered::<PercentageLost>k__BackingField
+  IL_0606: ret            
+
+---- BanksRemastered::set_PercentageLost rva=2407
+  maxstack=8 locals_sig=None size=7
+  IL_0608: ldarg.0        
+  IL_0609: stsfld         BanksRemastered::<PercentageLost>k__BackingField
+  IL_060e: ret            
+
+---- BanksRemastered::get_SpoilsOfWar rva=240f
+  maxstack=8 locals_sig=None size=6
+  IL_0610: ldsfld         BanksRemastered::<SpoilsOfWar>k__BackingField
+  IL_0615: ret            
+
+---- BanksRemastered::set_SpoilsOfWar rva=2416
+  maxstack=8 locals_sig=None size=7
+  IL_0617: ldarg.0        
+  IL_0618: stsfld         BanksRemastered::<SpoilsOfWar>k__BackingField
+  IL_061d: ret            
+
+---- BanksRemastered::get_BonusRate rva=241e
+  maxstack=8 locals_sig=None size=6
+  IL_061f: ldsfld         BanksRemastered::<BonusRate>k__BackingField
+  IL_0624: ret            
+
+---- BanksRemastered::set_BonusRate rva=2425
+  maxstack=8 locals_sig=None size=7
+  IL_0626: ldarg.0        
+  IL_0627: stsfld         BanksRemastered::<BonusRate>k__BackingField
+  IL_062c: ret            
+
+---- BanksRemastered::get_BonusRateOffset rva=242d
+  maxstack=8 locals_sig=None size=6
+  IL_062e: ldsfld         BanksRemastered::<BonusRateOffset>k__BackingField
+  IL_0633: ret            
+
+---- BanksRemastered::set_BonusRateOffset rva=2434
+  maxstack=8 locals_sig=None size=7
+  IL_0635: ldarg.0        
+  IL_0636: stsfld         BanksRemastered::<BonusRateOffset>k__BackingField
+  IL_063b: ret            
+
+---- BanksRemastered::Init rva=243c
+  maxstack=4 locals_sig=None size=86
+  IL_0648: ldarg.0        
+  IL_0649: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_064e: stsfld         BanksRemastered::mod
+  IL_0653: ldsfld         BanksRemastered::mod
+  IL_0658: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_065d: newobj         UnityEngine.GameObject::.ctor
+  IL_0662: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0667: pop            
+  IL_0668: ldsfld         BanksRemastered::mod
+  IL_066d: ldsfld         BanksRemastered::instance
+  IL_0672: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_SaveDataInterface
+  IL_0677: ldsfld         BanksRemastered::mod
+  IL_067c: ldstr          "CalculateMaxBankLoan"
+  IL_0681: ldnull         
+  IL_0682: ldftn          BanksRemastered::CalculateMaxBankLoan
+  IL_0688: newobj         ::.ctor
+  IL_068d: call           methodspec:DaggerfallWorkshop.Game.Formulas.FormulaHelper::RegisterOverride
+  IL_0692: ldsfld         BanksRemastered::mod
+  IL_0697: ldc.i4.1       
+  IL_0698: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_069d: ret            
+
+---- BanksRemastered::LoadSettings rva=24a0
+  maxstack=4 locals_sig=token(0x11000002) size=1046
+  IL_06ac: ldarga.s       argument(0x0002)
+  IL_06ae: ldstr          "DepositSettings"
+  IL_06b3: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_06b8: brfalse        2349
+  IL_06bd: call           BanksRemastered::get_AutomaticDeposit
+  IL_06c2: stloc.0        
+  IL_06c3: call           BanksRemastered::get_BankQuality
+  IL_06c8: stloc.1        
+  IL_06c9: call           BanksRemastered::get_AllowDepositing
+  IL_06ce: stloc.2        
+  IL_06cf: ldsfld         BanksRemastered::mod
+  IL_06d4: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_06d9: ldstr          "DepositSettings"
+  IL_06de: ldstr          "AllowDepositing"
+  IL_06e3: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06e8: call           BanksRemastered::set_AllowDepositing
+  IL_06ed: ldsfld         BanksRemastered::mod
+  IL_06f2: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_06f7: ldstr          "DepositSettings"
+  IL_06fc: ldstr          "AllowAutomaticDepositing"
+  IL_0701: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0706: call           BanksRemastered::set_AutomaticDeposit
+  IL_070b: ldsfld         BanksRemastered::mod
+  IL_0710: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0715: ldstr          "DepositSettings"
+  IL_071a: ldstr          "BonusRate"
+  IL_071f: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0724: call           BanksRemastered::set_BonusRate
+  IL_0729: ldsfld         BanksRemastered::mod
+  IL_072e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0733: ldstr          "DepositSettings"
+  IL_0738: ldstr          "DepositDays"
+  IL_073d: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0742: call           BanksRemastered::set_DepositDaysNumber
+  IL_0747: ldsfld         BanksRemastered::mod
+  IL_074c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0751: ldstr          "DepositSettings"
+  IL_0756: ldstr          "AllowBankQuality"
+  IL_075b: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0760: call           BanksRemastered::set_BankQuality
+  IL_0765: ldsfld         BanksRemastered::mod
+  IL_076a: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_076f: ldstr          "DepositSettings"
+  IL_0774: ldstr          "AllowStatsForBonus"
+  IL_0779: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_077e: call           BanksRemastered::set_BonusRateWithStats
+  IL_0783: ldsfld         BanksRemastered::BonusRateOffsetVals
+  IL_0788: ldsfld         BanksRemastered::mod
+  IL_078d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0792: ldstr          "DepositSettings"
+  IL_0797: ldstr          "BonusRateOffset"
+  IL_079c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_07a1: ldelem.r4      
+  IL_07a2: call           BanksRemastered::set_BonusRateOffset
+  IL_07a7: ldarg.0        
+  IL_07a8: ldc.i4         1440
+  IL_07ad: call           BanksRemastered::get_DepositDaysNumber
+  IL_07b2: mul            
+  IL_07b3: conv.i8        
+  IL_07b4: stfld          BanksRemastered::DepositDaysDue
+  IL_07b9: call           BanksRemastered::get_AutomaticDeposit
+  IL_07be: ldloc.0        
+  IL_07bf: bne.un.s       2004
+  IL_07c1: call           BanksRemastered::get_AllowDepositing
+  IL_07c6: ldloc.2        
+  IL_07c7: bne.un.s       2004
+  IL_07c9: ldarg.0        
+  IL_07ca: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_07cf: brtrue         2267
+  IL_07d4: call           BanksRemastered::get_AutomaticDeposit
+  IL_07d9: brfalse.s      2099
+  IL_07db: call           BanksRemastered::get_AllowDepositing
+  IL_07e0: brfalse.s      2099
+  IL_07e2: ldarg.0        
+  IL_07e3: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_07e8: brfalse.s      2060
+  IL_07ea: ldarg.0        
+  IL_07eb: ldftn          BanksRemastered::SetDepositTimer
+  IL_07f1: newobj         Transaction::.ctor
+  IL_07f6: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositGold
+  IL_07fb: ldarg.0        
+  IL_07fc: ldftn          BanksRemastered::SetDepositTimer
+  IL_0802: newobj         Transaction::.ctor
+  IL_0807: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositLOC
+  IL_080c: ldarg.0        
+  IL_080d: ldftn          BanksRemastered::AUTOSetDepositTimer
+  IL_0813: newobj         Transaction::.ctor
+  IL_0818: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::add_OnDepositGold
+  IL_081d: ldarg.0        
+  IL_081e: ldftn          BanksRemastered::AUTOSetDepositTimer
+  IL_0824: newobj         Transaction::.ctor
+  IL_0829: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::add_OnDepositLOC
+  IL_082e: br             2267
+  IL_0833: call           BanksRemastered::get_AutomaticDeposit
+  IL_0838: brtrue.s       2191
+  IL_083a: call           BanksRemastered::get_AllowDepositing
+  IL_083f: brfalse.s      2191
+  IL_0841: ldarg.0        
+  IL_0842: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_0847: brfalse.s      2155
+  IL_0849: ldarg.0        
+  IL_084a: ldftn          BanksRemastered::AUTOSetDepositTimer
+  IL_0850: newobj         Transaction::.ctor
+  IL_0855: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositGold
+  IL_085a: ldarg.0        
+  IL_085b: ldftn          BanksRemastered::AUTOSetDepositTimer
+  IL_0861: newobj         Transaction::.ctor
+  IL_0866: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositLOC
+  IL_086b: ldarg.0        
+  IL_086c: ldftn          BanksRemastered::SetDepositTimer
+  IL_0872: newobj         Transaction::.ctor
+  IL_0877: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::add_OnDepositGold
+  IL_087c: ldarg.0        
+  IL_087d: ldftn          BanksRemastered::SetDepositTimer
+  IL_0883: newobj         Transaction::.ctor
+  IL_0888: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::add_OnDepositLOC
+  IL_088d: br.s           2267
+  IL_088f: ldarg.0        
+  IL_0890: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_0895: brfalse.s      2267
+  IL_0897: ldarg.0        
+  IL_0898: ldftn          BanksRemastered::AUTOSetDepositTimer
+  IL_089e: newobj         Transaction::.ctor
+  IL_08a3: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositGold
+  IL_08a8: ldarg.0        
+  IL_08a9: ldftn          BanksRemastered::AUTOSetDepositTimer
+  IL_08af: newobj         Transaction::.ctor
+  IL_08b4: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositLOC
+  IL_08b9: ldarg.0        
+  IL_08ba: ldftn          BanksRemastered::SetDepositTimer
+  IL_08c0: newobj         Transaction::.ctor
+  IL_08c5: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositGold
+  IL_08ca: ldarg.0        
+  IL_08cb: ldftn          BanksRemastered::SetDepositTimer
+  IL_08d1: newobj         Transaction::.ctor
+  IL_08d6: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnDepositLOC
+  IL_08db: call           BanksRemastered::get_BankQuality
+  IL_08e0: ldloc.1        
+  IL_08e1: bne.un.s       2291
+  IL_08e3: call           BanksRemastered::get_AllowDepositing
+  IL_08e8: ldloc.2        
+  IL_08e9: bne.un.s       2291
+  IL_08eb: ldarg.0        
+  IL_08ec: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_08f1: brtrue.s       2349
+  IL_08f3: call           BanksRemastered::get_BankQuality
+  IL_08f8: brfalse.s      2324
+  IL_08fa: call           BanksRemastered::get_AllowDepositing
+  IL_08ff: brfalse.s      2324
+  IL_0901: ldarg.0        
+  IL_0902: ldftn          BanksRemastered::HandleTransitionToInterior
+  IL_0908: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_090d: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionInterior
+  IL_0912: br.s           2349
+  IL_0914: ldarg.0        
+  IL_0915: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_091a: brfalse.s      2349
+  IL_091c: ldarg.0        
+  IL_091d: ldftn          BanksRemastered::HandleTransitionToInterior
+  IL_0923: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_0928: call           DaggerfallWorkshop.Game.PlayerEnterExit::remove_OnTransitionInterior
+  IL_092d: ldarga.s       argument(0x0002)
+  IL_092f: ldstr          "LoanSettings"
+  IL_0934: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0939: brfalse        2550
+  IL_093e: call           BanksRemastered::get_RestrictLoanOption
+  IL_0943: stloc.3        
+  IL_0944: ldsfld         BanksRemastered::mod
+  IL_0949: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_094e: ldstr          "LoanSettings"
+  IL_0953: ldstr          "AllowLoanRestriction"
+  IL_0958: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_095d: call           BanksRemastered::set_RestrictLoanOption
+  IL_0962: ldsfld         BanksRemastered::loanVals
+  IL_0967: ldsfld         BanksRemastered::mod
+  IL_096c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0971: ldstr          "LoanSettings"
+  IL_0976: ldstr          "LoanMaxPerLevel"
+  IL_097b: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_0980: ldelem.i4      
+  IL_0981: call           BanksRemastered::set_LoanAmount
+  IL_0986: ldarg.0        
+  IL_0987: call           BanksRemastered::get_LoanAmount
+  IL_098c: stfld          BanksRemastered::initialLoanAmount
+  IL_0991: call           BanksRemastered::get_RestrictLoanOption
+  IL_0996: ldloc.3        
+  IL_0997: bne.un.s       2465
+  IL_0999: ldarg.0        
+  IL_099a: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_099f: brtrue.s       2550
+  IL_09a1: call           BanksRemastered::get_RestrictLoanOption
+  IL_09a6: brfalse.s      2508
+  IL_09a8: ldarg.0        
+  IL_09a9: ldftn          BanksRemastered::RestrictLoaning
+  IL_09af: newobj         Transaction::.ctor
+  IL_09b4: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::add_OnBorrowLoan
+  IL_09b9: ldarg.0        
+  IL_09ba: ldftn          BanksRemastered::EnableLoaning
+  IL_09c0: newobj         Transaction::.ctor
+  IL_09c5: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::add_OnRepayLoan
+  IL_09ca: br.s           2550
+  IL_09cc: ldarg.0        
+  IL_09cd: ldfld          BanksRemastered::LoadedEventsFirstTime
+  IL_09d2: brfalse.s      2550
+  IL_09d4: ldarg.0        
+  IL_09d5: ldftn          BanksRemastered::RestrictLoaning
+  IL_09db: newobj         Transaction::.ctor
+  IL_09e0: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnBorrowLoan
+  IL_09e5: ldarg.0        
+  IL_09e6: ldftn          BanksRemastered::EnableLoaning
+  IL_09ec: newobj         Transaction::.ctor
+  IL_09f1: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::remove_OnRepayLoan
+  IL_09f6: ldarga.s       argument(0x0002)
+  IL_09f8: ldstr          "RegionEventsSettings"
+  IL_09fd: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0a02: brfalse.s      2654
+  IL_0a04: ldsfld         BanksRemastered::mod
+  IL_0a09: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0a0e: ldstr          "RegionEventsSettings"
+  IL_0a13: ldstr          "AllowRegionFactors"
+  IL_0a18: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0a1d: call           BanksRemastered::set_RegionFactors
+  IL_0a22: ldsfld         BanksRemastered::mod
+  IL_0a27: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0a2c: ldstr          "RegionEventsSettings"
+  IL_0a31: ldstr          "GoldPercentageLost"
+  IL_0a36: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0a3b: call           BanksRemastered::set_PercentageLost
+  IL_0a40: ldsfld         BanksRemastered::mod
+  IL_0a45: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0a4a: ldstr          "RegionEventsSettings"
+  IL_0a4f: ldstr          "SpoilsOfWarPercentage"
+  IL_0a54: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0a59: call           BanksRemastered::set_SpoilsOfWar
+  IL_0a5e: ldarga.s       argument(0x0002)
+  IL_0a60: ldstr          "PrisonConsequencesSettings"
+  IL_0a65: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0a6a: brfalse.s      2728
+  IL_0a6c: ldsfld         BanksRemastered::mod
+  IL_0a71: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0a76: ldstr          "PrisonConsequencesSettings"
+  IL_0a7b: ldstr          "AllowDepositDateReset"
+  IL_0a80: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0a85: call           BanksRemastered::set_ResetDatePunish
+  IL_0a8a: ldsfld         BanksRemastered::mod
+  IL_0a8f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0a94: ldstr          "PrisonConsequencesSettings"
+  IL_0a99: ldstr          "AllowBankBanning"
+  IL_0a9e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0aa3: call           BanksRemastered::set_BankBan
+  IL_0aa8: ldarg.0        
+  IL_0aa9: ldc.i4.1       
+  IL_0aaa: stfld          BanksRemastered::LoadedEventsFirstTime
+  IL_0aaf: leave.s        2753
+  IL_0ab1: pop            
+  IL_0ab2: ldc.i4.4       
+  IL_0ab3: ldc.i4.0       
+  IL_0ab4: ldc.i4.0       
+  IL_0ab5: call           BankMessageHandler::GeneralMessageHandler
+  IL_0aba: call           UnityEngine.Debug::LogError
+  IL_0abf: leave.s        2753
+  IL_0ac1: ret            
+
+---- BanksRemastered::Awake rva=28e0
+  maxstack=8 locals_sig=None size=7
+  IL_0ae1: ldarg.0        
+  IL_0ae2: stsfld         BanksRemastered::instance
+  IL_0ae7: ret            
+
+---- BanksRemastered::Start rva=28e8
+  maxstack=8 locals_sig=None size=50
+  IL_0ae9: ldsfld         BanksRemastered::mod
+  IL_0aee: ldarg.0        
+  IL_0aef: ldftn          BanksRemastered::LoadSettings
+  IL_0af5: newobj         ::.ctor
+  IL_0afa: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0aff: ldsfld         BanksRemastered::mod
+  IL_0b04: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_0b09: ldarg.0        
+  IL_0b0a: ldftn          BanksRemastered::<Start>b__79_0
+  IL_0b10: newobj         OnStartLoadEventHandler::.ctor
+  IL_0b15: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnStartLoad
+  IL_0b1a: ret            
+
+---- BanksRemastered::Update rva=291c
+  maxstack=3 locals_sig=token(0x11000003) size=170
+  IL_0b28: ldarg.0        
+  IL_0b29: ldfld          BanksRemastered::HasLoadedData
+  IL_0b2e: brfalse        3025
+  IL_0b33: ldarg.0        
+  IL_0b34: ldfld          BanksRemastered::LoadedFirstTime
+  IL_0b39: brtrue.s       2911
+  IL_0b3b: ldc.i4.0       
+  IL_0b3c: stloc.0        
+  IL_0b3d: br.s           2896
+  IL_0b3f: ldarg.0        
+  IL_0b40: ldfld          BanksRemastered::bankstruct
+  IL_0b45: ldloc.0        
+  IL_0b46: newobj         BankExpanded::.ctor
+  IL_0b4b: stelem.ref     
+  IL_0b4c: ldloc.0        
+  IL_0b4d: ldc.i4.1       
+  IL_0b4e: add            
+  IL_0b4f: stloc.0        
+  IL_0b50: ldloc.0        
+  IL_0b51: ldsfld         BanksRemastered::BankStructSize
+  IL_0b56: blt.s          2879
+  IL_0b58: ldarg.0        
+  IL_0b59: ldc.i4.1       
+  IL_0b5a: stfld          BanksRemastered::LoadedFirstTime
+  IL_0b5f: call           BanksRemastered::get_RegionFactors
+  IL_0b64: brfalse.s      2924
+  IL_0b66: ldarg.0        
+  IL_0b67: call           BanksRemastered::WriteRegionFlags
+  IL_0b6c: call           BanksRemastered::get_ResetDatePunish
+  IL_0b71: brfalse.s      2937
+  IL_0b73: ldarg.0        
+  IL_0b74: call           BanksRemastered::PunishPrison
+  IL_0b79: call           BanksRemastered::get_BankBan
+  IL_0b7e: brfalse.s      2950
+  IL_0b80: ldarg.0        
+  IL_0b81: call           BanksRemastered::PunishBanishment
+  IL_0b86: call           BanksRemastered::get_AutomaticDeposit
+  IL_0b8b: brfalse.s      2972
+  IL_0b8d: call           BanksRemastered::get_AllowDepositing
+  IL_0b92: brfalse.s      2972
+  IL_0b94: ldarg.0        
+  IL_0b95: call           BanksRemastered::AUTORewardBonusDeposit
+  IL_0b9a: br.s           2992
+  IL_0b9c: call           BanksRemastered::get_AutomaticDeposit
+  IL_0ba1: brtrue.s       2992
+  IL_0ba3: call           BanksRemastered::get_AllowDepositing
+  IL_0ba8: brfalse.s      2992
+  IL_0baa: ldarg.0        
+  IL_0bab: call           BanksRemastered::RewardBonusDeposit
+  IL_0bb0: call           BanksRemastered::get_RestrictLoanOption
+  IL_0bb5: brfalse.s      3025
+  IL_0bb7: ldarg.0        
+  IL_0bb8: ldfld          BanksRemastered::HasLoan
+  IL_0bbd: brfalse.s      3014
+  IL_0bbf: ldc.i4.0       
+  IL_0bc0: call           BanksRemastered::set_LoanAmount
+  IL_0bc5: ret            
+  IL_0bc6: ldarg.0        
+  IL_0bc7: ldfld          BanksRemastered::initialLoanAmount
+  IL_0bcc: call           BanksRemastered::set_LoanAmount
+  IL_0bd1: ret            
+
+---- BanksRemastered::RestrictLoaning rva=29d2
+  maxstack=8 locals_sig=None size=11
+  IL_0bd3: ldarg.2        
+  IL_0bd4: brtrue.s       3037
+  IL_0bd6: ldarg.0        
+  IL_0bd7: ldc.i4.1       
+  IL_0bd8: stfld          BanksRemastered::HasLoan
+  IL_0bdd: ret            
+
+---- BanksRemastered::EnableLoaning rva=29e0
+  maxstack=2 locals_sig=token(0x11000003) size=43
+  IL_0bec: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bf1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0bf6: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0bfb: stloc.0        
+  IL_0bfc: ldarg.2        
+  IL_0bfd: brtrue.s       3079
+  IL_0bff: ldloc.0        
+  IL_0c00: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::HasLoan
+  IL_0c05: brfalse.s      3087
+  IL_0c07: ldarg.2        
+  IL_0c08: ldc.i4         294
+  IL_0c0d: bne.un.s       3094
+  IL_0c0f: ldarg.0        
+  IL_0c10: ldc.i4.0       
+  IL_0c11: stfld          BanksRemastered::HasLoan
+  IL_0c16: ret            
+
+---- BanksRemastered::CalculateMaxBankLoan rva=2a17
+  maxstack=8 locals_sig=None size=17
+  IL_0c18: ldsfld         BanksRemastered::playerentity
+  IL_0c1d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Level
+  IL_0c22: call           BanksRemastered::get_LoanAmount
+  IL_0c27: mul            
+  IL_0c28: ret            
+
+---- BanksRemastered::HandleTransitionToInterior rva=2a2c
+  maxstack=3 locals_sig=token(0x11000003) size=77
+  IL_0c38: ldarg.0        
+  IL_0c39: ldfld          BanksRemastered::HasLoadedData
+  IL_0c3e: brfalse.s      3204
+  IL_0c40: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c45: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0c4a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingType
+  IL_0c4f: ldc.i4.3       
+  IL_0c50: bne.un.s       3204
+  IL_0c52: ldc.i4.3       
+  IL_0c53: call           DaggerfallWorkshop.Game.PlayerActivate::IsBuildingOpen
+  IL_0c58: brfalse.s      3204
+  IL_0c5a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c5f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0c64: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0c69: stloc.0        
+  IL_0c6a: ldarg.0        
+  IL_0c6b: ldfld          BanksRemastered::bankstruct
+  IL_0c70: ldloc.0        
+  IL_0c71: ldelem.ref     
+  IL_0c72: callvirt       BankExpanded::GetQualityType
+  IL_0c77: call           BankMessageHandler::PrintBankQualityMessage
+  IL_0c7c: ldc.i4.1       
+  IL_0c7d: ldnull         
+  IL_0c7e: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0c83: pop            
+  IL_0c84: ret            
+
+---- BanksRemastered::SetDepositTimer rva=2a88
+  maxstack=3 locals_sig=token(0x11000004) size=124
+  IL_0c94: ldarg.2        
+  IL_0c95: brtrue.s       3330
+  IL_0c97: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c9c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0ca1: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0ca6: stloc.0        
+  IL_0ca7: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0cac: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0cb1: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_0cb6: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_0cbb: conv.u8        
+  IL_0cbc: ldc.i4         518400
+  IL_0cc1: conv.i8        
+  IL_0cc2: add            
+  IL_0cc3: stloc.1        
+  IL_0cc4: ldarg.0        
+  IL_0cc5: ldfld          BanksRemastered::bankstruct
+  IL_0cca: ldloc.0        
+  IL_0ccb: ldelem.ref     
+  IL_0ccc: ldloc.1        
+  IL_0ccd: callvirt       BankExpanded::SetBankDepositDate
+  IL_0cd2: ldarg.0        
+  IL_0cd3: ldfld          BanksRemastered::bankstruct
+  IL_0cd8: ldloc.0        
+  IL_0cd9: ldelem.ref     
+  IL_0cda: ldc.i4.0       
+  IL_0cdb: callvirt       BankExpanded::SetBonusRewarded
+  IL_0ce0: call           BanksRemastered::get_DepositDaysNumber
+  IL_0ce5: ldc.i4.1       
+  IL_0ce6: beq.s          3307
+  IL_0ce8: ldc.i4.1       
+  IL_0ce9: br.s           3308
+  IL_0ceb: ldc.i4.0       
+  IL_0cec: call           BanksRemastered::get_DepositDaysNumber
+  IL_0cf1: ldc.i4.0       
+  IL_0cf2: call           BankMessageHandler::GeneralMessageHandler
+  IL_0cf7: ldc.r4         6.0
+  IL_0cfc: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0d01: ret            
+  IL_0d02: ldc.i4.3       
+  IL_0d03: ldc.i4.0       
+  IL_0d04: ldc.i4.0       
+  IL_0d05: call           BankMessageHandler::GeneralMessageHandler
+  IL_0d0a: call           UnityEngine.Debug::Log
+  IL_0d0f: ret            
+
+---- BanksRemastered::RewardBonusDeposit rva=2b10
+  maxstack=3 locals_sig=token(0x11000005) size=183
+  IL_0d1c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d21: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0d26: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0d2b: stloc.0        
+  IL_0d2c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0d31: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0d36: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_0d3b: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_0d40: conv.u8        
+  IL_0d41: ldc.i4         518400
+  IL_0d46: conv.i8        
+  IL_0d47: add            
+  IL_0d48: stloc.1        
+  IL_0d49: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_0d4e: ldloc.0        
+  IL_0d4f: ldelem.ref     
+  IL_0d50: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0d55: brfalse.s      3538
+  IL_0d57: ldloc.1        
+  IL_0d58: ldarg.0        
+  IL_0d59: ldfld          BanksRemastered::bankstruct
+  IL_0d5e: ldloc.0        
+  IL_0d5f: ldelem.ref     
+  IL_0d60: callvirt       BankExpanded::GetBankDepositDate
+  IL_0d65: ldarg.0        
+  IL_0d66: ldfld          BanksRemastered::DepositDaysDue
+  IL_0d6b: add            
+  IL_0d6c: blt.s          3538
+  IL_0d6e: ldarg.0        
+  IL_0d6f: ldfld          BanksRemastered::bankstruct
+  IL_0d74: ldloc.0        
+  IL_0d75: ldelem.ref     
+  IL_0d76: callvirt       BankExpanded::IsBonusRewarded
+  IL_0d7b: brtrue.s       3538
+  IL_0d7d: ldarg.0        
+  IL_0d7e: ldfld          BanksRemastered::bankstruct
+  IL_0d83: ldloc.0        
+  IL_0d84: ldelem.ref     
+  IL_0d85: callvirt       BankExpanded::GetBankDepositDate
+  IL_0d8a: brfalse.s      3538
+  IL_0d8c: ldarg.0        
+  IL_0d8d: ldloc.0        
+  IL_0d8e: call           BanksRemastered::CalculateBonusRate
+  IL_0d93: stloc.2        
+  IL_0d94: ldarg.0        
+  IL_0d95: ldloc.0        
+  IL_0d96: ldloc.2        
+  IL_0d97: call           BanksRemastered::CalculateBonusGold
+  IL_0d9c: stloc.3        
+  IL_0d9d: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_0da2: ldloc.0        
+  IL_0da3: ldelem.ref     
+  IL_0da4: dup            
+  IL_0da5: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0daa: ldloc.3        
+  IL_0dab: add            
+  IL_0dac: stfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0db1: ldc.i4.2       
+  IL_0db2: ldloc.3        
+  IL_0db3: ldloc.2        
+  IL_0db4: conv.i4        
+  IL_0db5: call           BankMessageHandler::GeneralMessageHandler
+  IL_0dba: ldc.r4         6.0
+  IL_0dbf: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0dc4: ldarg.0        
+  IL_0dc5: ldfld          BanksRemastered::bankstruct
+  IL_0dca: ldloc.0        
+  IL_0dcb: ldelem.ref     
+  IL_0dcc: ldc.i4.1       
+  IL_0dcd: callvirt       BankExpanded::SetBonusRewarded
+  IL_0dd2: ret            
+
+---- BanksRemastered::AUTOSetDepositTimer rva=2bd4
+  maxstack=3 locals_sig=token(0x11000004) size=125
+  IL_0de0: ldarg.2        
+  IL_0de1: brtrue.s       3663
+  IL_0de3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0de8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0ded: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0df2: stloc.0        
+  IL_0df3: ldarg.0        
+  IL_0df4: ldfld          BanksRemastered::bankstruct
+  IL_0df9: ldloc.0        
+  IL_0dfa: ldelem.ref     
+  IL_0dfb: callvirt       BankExpanded::GetBankDepositDate
+  IL_0e00: brtrue.s       3676
+  IL_0e02: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0e07: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0e0c: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_0e11: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_0e16: conv.u8        
+  IL_0e17: ldc.i4         518400
+  IL_0e1c: conv.i8        
+  IL_0e1d: add            
+  IL_0e1e: stloc.1        
+  IL_0e1f: ldarg.0        
+  IL_0e20: ldfld          BanksRemastered::bankstruct
+  IL_0e25: ldloc.0        
+  IL_0e26: ldelem.ref     
+  IL_0e27: ldloc.1        
+  IL_0e28: callvirt       BankExpanded::SetBankDepositDate
+  IL_0e2d: call           BanksRemastered::get_DepositDaysNumber
+  IL_0e32: ldc.i4.1       
+  IL_0e33: beq.s          3640
+  IL_0e35: ldc.i4.1       
+  IL_0e36: br.s           3641
+  IL_0e38: ldc.i4.0       
+  IL_0e39: call           BanksRemastered::get_DepositDaysNumber
+  IL_0e3e: ldc.i4.0       
+  IL_0e3f: call           BankMessageHandler::GeneralMessageHandler
+  IL_0e44: ldc.r4         6.0
+  IL_0e49: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0e4e: ret            
+  IL_0e4f: ldc.i4.3       
+  IL_0e50: ldc.i4.0       
+  IL_0e51: ldc.i4.0       
+  IL_0e52: call           BankMessageHandler::GeneralMessageHandler
+  IL_0e57: call           UnityEngine.Debug::Log
+  IL_0e5c: ret            
+
+---- BanksRemastered::AUTORewardBonusDeposit rva=2c60
+  maxstack=5 locals_sig=token(0x11000006) size=329
+  IL_0e6c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e71: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0e76: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0e7b: stloc.0        
+  IL_0e7c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0e81: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0e86: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_0e8b: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_0e90: conv.u8        
+  IL_0e91: ldc.i4         518400
+  IL_0e96: conv.i8        
+  IL_0e97: add            
+  IL_0e98: stloc.1        
+  IL_0e99: ldarg.0        
+  IL_0e9a: ldfld          BanksRemastered::bankstruct
+  IL_0e9f: ldloc.0        
+  IL_0ea0: ldelem.ref     
+  IL_0ea1: callvirt       BankExpanded::GetBankDepositDate
+  IL_0ea6: ldarg.0        
+  IL_0ea7: ldfld          BanksRemastered::DepositDaysDue
+  IL_0eac: add            
+  IL_0ead: ldarg.0        
+  IL_0eae: ldfld          BanksRemastered::bankstruct
+  IL_0eb3: ldloc.0        
+  IL_0eb4: ldelem.ref     
+  IL_0eb5: callvirt       BankExpanded::GetRemainedDays
+  IL_0eba: sub            
+  IL_0ebb: stloc.2        
+  IL_0ebc: ldloc.1        
+  IL_0ebd: ldloc.2        
+  IL_0ebe: blt            4020
+  IL_0ec3: ldarg.0        
+  IL_0ec4: ldfld          BanksRemastered::bankstruct
+  IL_0ec9: ldloc.0        
+  IL_0eca: ldelem.ref     
+  IL_0ecb: callvirt       BankExpanded::GetBankDepositDate
+  IL_0ed0: brfalse        4020
+  IL_0ed5: ldloc.1        
+  IL_0ed6: ldarg.0        
+  IL_0ed7: ldfld          BanksRemastered::bankstruct
+  IL_0edc: ldloc.0        
+  IL_0edd: ldelem.ref     
+  IL_0ede: callvirt       BankExpanded::GetBankDepositDate
+  IL_0ee3: sub            
+  IL_0ee4: ldarg.0        
+  IL_0ee5: ldfld          BanksRemastered::bankstruct
+  IL_0eea: ldloc.0        
+  IL_0eeb: ldelem.ref     
+  IL_0eec: callvirt       BankExpanded::GetRemainedDays
+  IL_0ef1: add            
+  IL_0ef2: stloc.3        
+  IL_0ef3: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_0ef8: ldloc.0        
+  IL_0ef9: ldelem.ref     
+  IL_0efa: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0eff: stloc.s        local(0x0004)
+  IL_0f01: ldloc.s        local(0x0004)
+  IL_0f03: brtrue.s       3865
+  IL_0f05: ldc.i4.5       
+  IL_0f06: ldc.i4.0       
+  IL_0f07: ldc.i4.0       
+  IL_0f08: call           BankMessageHandler::GeneralMessageHandler
+  IL_0f0d: ldc.r4         6.0
+  IL_0f12: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0f17: br.s           3960
+  IL_0f19: ldarg.0        
+  IL_0f1a: ldloc.0        
+  IL_0f1b: call           BanksRemastered::CalculateBonusRate
+  IL_0f20: stloc.s        local(0x0005)
+  IL_0f22: ldc.i4.1       
+  IL_0f23: stloc.s        local(0x0006)
+  IL_0f25: br.s           3913
+  IL_0f27: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_0f2c: ldloc.0        
+  IL_0f2d: ldelem.ref     
+  IL_0f2e: dup            
+  IL_0f2f: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0f34: ldarg.0        
+  IL_0f35: ldloc.0        
+  IL_0f36: ldloc.s        local(0x0005)
+  IL_0f38: call           BanksRemastered::CalculateBonusGold
+  IL_0f3d: add            
+  IL_0f3e: stfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0f43: ldloc.s        local(0x0006)
+  IL_0f45: ldc.i4.1       
+  IL_0f46: add            
+  IL_0f47: stloc.s        local(0x0006)
+  IL_0f49: ldloc.s        local(0x0006)
+  IL_0f4b: conv.i8        
+  IL_0f4c: ldloc.3        
+  IL_0f4d: ldarg.0        
+  IL_0f4e: ldfld          BanksRemastered::DepositDaysDue
+  IL_0f53: div            
+  IL_0f54: ble.s          3879
+  IL_0f56: ldc.i4.2       
+  IL_0f57: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_0f5c: ldloc.0        
+  IL_0f5d: ldelem.ref     
+  IL_0f5e: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_0f63: ldloc.s        local(0x0004)
+  IL_0f65: sub            
+  IL_0f66: ldloc.s        local(0x0005)
+  IL_0f68: conv.i4        
+  IL_0f69: call           BankMessageHandler::GeneralMessageHandler
+  IL_0f6e: ldc.r4         6.0
+  IL_0f73: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0f78: ldarg.0        
+  IL_0f79: ldfld          BanksRemastered::bankstruct
+  IL_0f7e: ldloc.0        
+  IL_0f7f: ldelem.ref     
+  IL_0f80: ldloc.1        
+  IL_0f81: callvirt       BankExpanded::SetBankDepositDate
+  IL_0f86: ldloc.3        
+  IL_0f87: ldarg.0        
+  IL_0f88: ldfld          BanksRemastered::DepositDaysDue
+  IL_0f8d: blt.s          4005
+  IL_0f8f: ldarg.0        
+  IL_0f90: ldfld          BanksRemastered::bankstruct
+  IL_0f95: ldloc.0        
+  IL_0f96: ldelem.ref     
+  IL_0f97: ldloc.3        
+  IL_0f98: ldarg.0        
+  IL_0f99: ldfld          BanksRemastered::DepositDaysDue
+  IL_0f9e: rem            
+  IL_0f9f: callvirt       BankExpanded::SetRemainedDays
+  IL_0fa4: ret            
+  IL_0fa5: ldarg.0        
+  IL_0fa6: ldfld          BanksRemastered::bankstruct
+  IL_0fab: ldloc.0        
+  IL_0fac: ldelem.ref     
+  IL_0fad: ldc.i4.0       
+  IL_0fae: conv.i8        
+  IL_0faf: callvirt       BankExpanded::SetBankDepositDate
+  IL_0fb4: ret            
+
+---- BanksRemastered::CalculateBonusRate rva=2db8
+  maxstack=5 locals_sig=token(0x11000007) size=135
+  IL_0fc4: call           BanksRemastered::get_BonusRate
+  IL_0fc9: stloc.0        
+  IL_0fca: call           BanksRemastered::get_BankQuality
+  IL_0fcf: brfalse.s      4097
+  IL_0fd1: ldloc.0        
+  IL_0fd2: ldarg.0        
+  IL_0fd3: ldfld          BanksRemastered::bankstruct
+  IL_0fd8: ldarg.1        
+  IL_0fd9: ldelem.ref     
+  IL_0fda: callvirt       BankExpanded::GetQualityType
+  IL_0fdf: conv.r4        
+  IL_0fe0: add            
+  IL_0fe1: ldc.r4         1.0
+  IL_0fe6: blt.un.s       4091
+  IL_0fe8: ldloc.0        
+  IL_0fe9: ldarg.0        
+  IL_0fea: ldfld          BanksRemastered::bankstruct
+  IL_0fef: ldarg.1        
+  IL_0ff0: ldelem.ref     
+  IL_0ff1: callvirt       BankExpanded::GetQualityType
+  IL_0ff6: conv.r4        
+  IL_0ff7: add            
+  IL_0ff8: stloc.0        
+  IL_0ff9: br.s           4097
+  IL_0ffb: ldc.r4         1.0
+  IL_1000: stloc.0        
+  IL_1001: call           BanksRemastered::get_BonusRateWithStats
+  IL_1006: brfalse.s      4169
+  IL_1008: ldloc.0        
+  IL_1009: call           BanksRemastered::get_BonusRateOffset
+  IL_100e: ldsfld         BanksRemastered::playerentity
+  IL_1013: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1018: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentPersonality
+  IL_101d: ldsfld         BanksRemastered::playerentity
+  IL_1022: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1027: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_PermanentLuck
+  IL_102c: mul            
+  IL_102d: ldsfld         BanksRemastered::playerentity
+  IL_1032: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1037: ldc.i4.s       14
+  IL_1039: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetPermanentSkillValue
+  IL_103e: mul            
+  IL_103f: conv.r4        
+  IL_1040: ldc.r4         1000000.0
+  IL_1045: div            
+  IL_1046: add            
+  IL_1047: mul            
+  IL_1048: stloc.0        
+  IL_1049: ldloc.0        
+  IL_104a: ret            
+
+---- BanksRemastered::CalculateBonusGold rva=2e4b
+  maxstack=8 locals_sig=None size=23
+  IL_104c: ldarg.2        
+  IL_104d: ldc.r4         100.0
+  IL_1052: div            
+  IL_1053: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_1058: ldarg.1        
+  IL_1059: ldelem.ref     
+  IL_105a: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_105f: conv.r4        
+  IL_1060: mul            
+  IL_1061: conv.i4        
+  IL_1062: ret            
+
+---- BanksRemastered::WriteRegionFlags rva=2e64
+  maxstack=3 locals_sig=token(0x11000008) size=358
+  IL_1070: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1075: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_107a: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_107f: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_1084: conv.u8        
+  IL_1085: ldc.i4         518400
+  IL_108a: conv.i8        
+  IL_108b: add            
+  IL_108c: stloc.0        
+  IL_108d: ldloc.0        
+  IL_108e: ldarg.0        
+  IL_108f: ldfld          BanksRemastered::LastCheckoutDate
+  IL_1094: sub            
+  IL_1095: ldarg.0        
+  IL_1096: ldfld          BanksRemastered::RegionEventsRemainedDays
+  IL_109b: add            
+  IL_109c: stloc.1        
+  IL_109d: ldloc.1        
+  IL_109e: ldc.i4         55500
+  IL_10a3: conv.i8        
+  IL_10a4: blt            4565
+  IL_10a9: ldc.i4.0       
+  IL_10aa: stloc.2        
+  IL_10ab: br             4533
+  IL_10b0: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_10b5: ldloc.2        
+  IL_10b6: ldelem.ref     
+  IL_10b7: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_10bc: stloc.3        
+  IL_10bd: ldloc.3        
+  IL_10be: ldc.i4.0       
+  IL_10bf: ble            4528
+  IL_10c4: ldsfld         BanksRemastered::playerentity
+  IL_10c9: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RegionData
+  IL_10ce: ldloc.2        
+  IL_10cf: ldelema        typeref:RegionDataRecord
+  IL_10d4: ldfld          RegionDataRecord::Flags
+  IL_10d9: stloc.s        local(0x0004)
+  IL_10db: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_10e0: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ContentReader
+  IL_10e5: callvirt       DaggerfallWorkshop.Utility.ContentReader::get_MapFileReader
+  IL_10ea: ldloc.2        
+  IL_10eb: callvirt       DaggerfallConnect.Arena2.MapsFile::GetRegionName
+  IL_10f0: stloc.s        local(0x0005)
+  IL_10f2: ldloc.s        local(0x0004)
+  IL_10f4: ldc.i4.3       
+  IL_10f5: ldelem.u1      
+  IL_10f6: brtrue.s       4363
+  IL_10f8: ldloc.s        local(0x0004)
+  IL_10fa: ldc.i4.5       
+  IL_10fb: ldelem.u1      
+  IL_10fc: brtrue.s       4363
+  IL_10fe: ldloc.s        local(0x0004)
+  IL_1100: ldc.i4.8       
+  IL_1101: ldelem.u1      
+  IL_1102: brtrue.s       4363
+  IL_1104: ldloc.s        local(0x0004)
+  IL_1106: ldc.i4.s       11
+  IL_1108: ldelem.u1      
+  IL_1109: brfalse.s      4470
+  IL_110b: ldloc.s        local(0x0004)
+  IL_110d: ldc.i4.3       
+  IL_110e: ldelem.u1      
+  IL_110f: brtrue.s       4372
+  IL_1111: ldc.i4.0       
+  IL_1112: br.s           4373
+  IL_1114: ldc.i4.1       
+  IL_1115: ldloc.s        local(0x0004)
+  IL_1117: ldc.i4.5       
+  IL_1118: ldelem.u1      
+  IL_1119: brtrue.s       4382
+  IL_111b: ldc.i4.0       
+  IL_111c: br.s           4383
+  IL_111e: ldc.i4.1       
+  IL_111f: ldc.i4.1       
+  IL_1120: shl            
+  IL_1121: or             
+  IL_1122: ldloc.s        local(0x0004)
+  IL_1124: ldc.i4.8       
+  IL_1125: ldelem.u1      
+  IL_1126: brtrue.s       4395
+  IL_1128: ldc.i4.0       
+  IL_1129: br.s           4396
+  IL_112b: ldc.i4.1       
+  IL_112c: ldc.i4.2       
+  IL_112d: shl            
+  IL_112e: or             
+  IL_112f: ldloc.s        local(0x0004)
+  IL_1131: ldc.i4.s       11
+  IL_1133: ldelem.u1      
+  IL_1134: brtrue.s       4409
+  IL_1136: ldc.i4.0       
+  IL_1137: br.s           4410
+  IL_1139: ldc.i4.1       
+  IL_113a: ldc.i4.3       
+  IL_113b: shl            
+  IL_113c: or             
+  IL_113d: conv.u1        
+  IL_113e: stloc.s        local(0x0006)
+  IL_1140: ldloc.3        
+  IL_1141: call           BanksRemastered::get_PercentageLost
+  IL_1146: mul            
+  IL_1147: ldc.i4.s       100
+  IL_1149: div            
+  IL_114a: stloc.s        local(0x0007)
+  IL_114c: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_1151: ldloc.2        
+  IL_1152: ldelem.ref     
+  IL_1153: dup            
+  IL_1154: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_1159: ldloc.s        local(0x0007)
+  IL_115b: sub            
+  IL_115c: stfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_1161: ldloc.s        local(0x0005)
+  IL_1163: ldloc.s        local(0x0006)
+  IL_1165: ldloc.s        local(0x0007)
+  IL_1167: call           BankMessageHandler::RegionEventsMessageBad
+  IL_116c: ldc.r4         6.0
+  IL_1171: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1176: ldloc.s        local(0x0004)
+  IL_1178: ldc.i4.2       
+  IL_1179: ldelem.u1      
+  IL_117a: brfalse.s      4528
+  IL_117c: ldloc.3        
+  IL_117d: call           BanksRemastered::get_SpoilsOfWar
+  IL_1182: mul            
+  IL_1183: ldc.i4.s       100
+  IL_1185: div            
+  IL_1186: stloc.s        local(0x0008)
+  IL_1188: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::get_BankAccounts
+  IL_118d: ldloc.2        
+  IL_118e: ldelem.ref     
+  IL_118f: dup            
+  IL_1190: ldfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_1195: ldloc.s        local(0x0008)
+  IL_1197: add            
+  IL_1198: stfld          DaggerfallWorkshop.Game.Serialization.BankRecordData_v1::accountGold
+  IL_119d: ldloc.s        local(0x0005)
+  IL_119f: ldloc.s        local(0x0008)
+  IL_11a1: call           BankMessageHandler::RegionEventsMessageGood
+  IL_11a6: ldc.r4         6.0
+  IL_11ab: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_11b0: ldloc.2        
+  IL_11b1: ldc.i4.1       
+  IL_11b2: add            
+  IL_11b3: conv.u1        
+  IL_11b4: stloc.2        
+  IL_11b5: ldloc.2        
+  IL_11b6: ldsfld         BanksRemastered::BankStructSize
+  IL_11bb: blt            4272
+  IL_11c0: ldarg.0        
+  IL_11c1: ldloc.1        
+  IL_11c2: ldc.i4         55500
+  IL_11c7: conv.i8        
+  IL_11c8: rem            
+  IL_11c9: stfld          BanksRemastered::RegionEventsRemainedDays
+  IL_11ce: ldarg.0        
+  IL_11cf: ldloc.0        
+  IL_11d0: stfld          BanksRemastered::LastCheckoutDate
+  IL_11d5: ret            
+
+---- BanksRemastered::PunishBanishment rva=2fd8
+  maxstack=3 locals_sig=token(0x11000009) size=299
+  IL_11e4: ldsfld         BanksRemastered::playerentity
+  IL_11e9: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Arrested
+  IL_11ee: brfalse.s      4664
+  IL_11f0: ldarg.0        
+  IL_11f1: ldfld          BanksRemastered::PunishBanishApplied
+  IL_11f6: brtrue.s       4664
+  IL_11f8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11fd: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_1202: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_1207: stloc.0        
+  IL_1208: ldsfld         BanksRemastered::playerentity
+  IL_120d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RegionData
+  IL_1212: ldloc.0        
+  IL_1213: ldelema        typeref:RegionDataRecord
+  IL_1218: ldfld          RegionDataRecord::SeverePunishmentFlags
+  IL_121d: ldc.i4.1       
+  IL_121e: bne.un.s       4707
+  IL_1220: ldarg.0        
+  IL_1221: ldfld          BanksRemastered::bankstruct
+  IL_1226: ldloc.0        
+  IL_1227: ldelem.ref     
+  IL_1228: ldc.i4.0       
+  IL_1229: conv.i8        
+  IL_122a: callvirt       BankExpanded::SetBankDepositDate
+  IL_122f: ldarg.0        
+  IL_1230: ldc.i4.1       
+  IL_1231: stfld          BanksRemastered::PunishBanishApplied
+  IL_1236: br.s           4707
+  IL_1238: ldsfld         BanksRemastered::playerentity
+  IL_123d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Arrested
+  IL_1242: brtrue.s       4707
+  IL_1244: ldarg.0        
+  IL_1245: ldfld          BanksRemastered::PunishBanishApplied
+  IL_124a: brfalse.s      4707
+  IL_124c: ldarg.0        
+  IL_124d: ldc.i4.0       
+  IL_124e: stfld          BanksRemastered::PunishBanishApplied
+  IL_1253: ldc.i4.1       
+  IL_1254: call           BankMessageHandler::PrisonMessageHandler
+  IL_1259: ldc.r4         6.0
+  IL_125e: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_1263: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1268: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_126d: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingType
+  IL_1272: ldc.i4.3       
+  IL_1273: bne.un         4878
+  IL_1278: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_127d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_1282: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_1287: stloc.1        
+  IL_1288: ldsfld         BanksRemastered::playerentity
+  IL_128d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RegionData
+  IL_1292: ldloc.1        
+  IL_1293: ldelema        typeref:RegionDataRecord
+  IL_1298: ldfld          RegionDataRecord::SeverePunishmentFlags
+  IL_129d: ldc.i4.1       
+  IL_129e: bne.un.s       4878
+  IL_12a0: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_12a5: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::get_LastNPCClicked
+  IL_12aa: ldnull         
+  IL_12ab: call           UnityEngine.Object::op_Inequality
+  IL_12b0: brfalse.s      4878
+  IL_12b2: call           DaggerfallWorkshop.Game.Questing.QuestMachine::get_Instance
+  IL_12b7: callvirt       DaggerfallWorkshop.Game.Questing.QuestMachine::get_LastNPCClicked
+  IL_12bc: stloc.2        
+  IL_12bd: ldloc.2        
+  IL_12be: callvirt       UnityEngine.Component::get_gameObject
+  IL_12c3: callvirt       UnityEngine.GameObject::get_activeSelf
+  IL_12c8: brfalse.s      4878
+  IL_12ca: ldloc.2        
+  IL_12cb: callvirt       DaggerfallWorkshop.Game.StaticNPC::get_Data
+  IL_12d0: ldfld          NPCData::factionID
+  IL_12d5: ldc.i4         510
+  IL_12da: bne.un.s       4878
+  IL_12dc: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_12e1: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_12e6: ldloc.2        
+  IL_12e7: callvirt       UnityEngine.Component::get_gameObject
+  IL_12ec: ldc.i4.0       
+  IL_12ed: callvirt       UnityEngine.GameObject::SetActive
+  IL_12f2: ldsfld         BanksRemastered::playerentity
+  IL_12f7: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_12fc: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::Name
+  IL_1301: call           BankMessageHandler::RaceBanMessage
+  IL_1306: ldc.i4.1       
+  IL_1307: ldnull         
+  IL_1308: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_130d: pop            
+  IL_130e: ret            
+
+---- BanksRemastered::PunishPrison rva=3110
+  maxstack=2 locals_sig=token(0x11000003) size=118
+  IL_131c: ldsfld         BanksRemastered::playerentity
+  IL_1321: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_InPrison
+  IL_1326: brfalse.s      4966
+  IL_1328: ldarg.0        
+  IL_1329: ldfld          BanksRemastered::PunishPrisonApplied
+  IL_132e: brtrue.s       4966
+  IL_1330: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1335: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_133a: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_133f: stloc.0        
+  IL_1340: ldarg.0        
+  IL_1341: ldfld          BanksRemastered::bankstruct
+  IL_1346: ldloc.0        
+  IL_1347: ldelem.ref     
+  IL_1348: callvirt       BankExpanded::GetBankDepositDate
+  IL_134d: brfalse.s      5009
+  IL_134f: ldarg.0        
+  IL_1350: ldfld          BanksRemastered::bankstruct
+  IL_1355: ldloc.0        
+  IL_1356: ldelem.ref     
+  IL_1357: ldc.i4.0       
+  IL_1358: conv.i8        
+  IL_1359: callvirt       BankExpanded::SetBankDepositDate
+  IL_135e: ldarg.0        
+  IL_135f: ldc.i4.1       
+  IL_1360: stfld          BanksRemastered::PunishPrisonApplied
+  IL_1365: ret            
+  IL_1366: ldsfld         BanksRemastered::playerentity
+  IL_136b: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_InPrison
+  IL_1370: brtrue.s       5009
+  IL_1372: ldarg.0        
+  IL_1373: ldfld          BanksRemastered::PunishPrisonApplied
+  IL_1378: brfalse.s      5009
+  IL_137a: ldc.i4.0       
+  IL_137b: call           BankMessageHandler::PrisonMessageHandler
+  IL_1380: ldc.r4         6.0
+  IL_1385: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_138a: ldarg.0        
+  IL_138b: ldc.i4.0       
+  IL_138c: stfld          BanksRemastered::PunishPrisonApplied
+  IL_1391: ret            
+
+---- BanksRemastered::get_SaveDataType rva=3192
+  maxstack=8 locals_sig=None size=11
+  IL_1393: ldtoken        typedef:BanksRemasteredSaveData
+  IL_1398: call           System.Type::GetTypeFromHandle
+  IL_139d: ret            
+
+---- BanksRemastered::NewSaveData rva=319e
+  maxstack=8 locals_sig=None size=52
+  IL_139f: newobj         BanksRemasteredSaveData::.ctor
+  IL_13a4: dup            
+  IL_13a5: ldsfld         BanksRemastered::BankStructSize
+  IL_13aa: newarr         typedef:BankExpanded
+  IL_13af: stfld          BanksRemasteredSaveData::bankstruct
+  IL_13b4: dup            
+  IL_13b5: ldc.i4.0       
+  IL_13b6: stfld          BanksRemasteredSaveData::HasLoan
+  IL_13bb: dup            
+  IL_13bc: ldc.i4.0       
+  IL_13bd: stfld          BanksRemasteredSaveData::LoadedFirstTime
+  IL_13c2: dup            
+  IL_13c3: ldc.i4.0       
+  IL_13c4: conv.i8        
+  IL_13c5: stfld          BanksRemasteredSaveData::RegionEventsRemainedDays
+  IL_13ca: dup            
+  IL_13cb: ldc.i4.0       
+  IL_13cc: conv.i8        
+  IL_13cd: stfld          BanksRemasteredSaveData::LastCheckoutDate
+  IL_13d2: ret            
+
+---- BanksRemastered::GetSaveData rva=31d4
+  maxstack=4 locals_sig=token(0x1100000A) size=124
+  IL_13e0: newobj         BanksRemasteredSaveData::.ctor
+  IL_13e5: dup            
+  IL_13e6: ldsfld         BanksRemastered::BankStructSize
+  IL_13eb: newarr         typedef:BankExpanded
+  IL_13f0: stfld          BanksRemasteredSaveData::bankstruct
+  IL_13f5: stloc.0        
+  IL_13f6: ldc.i4.0       
+  IL_13f7: stloc.1        
+  IL_13f8: br.s           5134
+  IL_13fa: ldloc.0        
+  IL_13fb: ldfld          BanksRemasteredSaveData::bankstruct
+  IL_1400: ldloc.1        
+  IL_1401: ldarg.0        
+  IL_1402: ldfld          BanksRemastered::bankstruct
+  IL_1407: ldloc.1        
+  IL_1408: ldelem.ref     
+  IL_1409: stelem.ref     
+  IL_140a: ldloc.1        
+  IL_140b: ldc.i4.1       
+  IL_140c: add            
+  IL_140d: stloc.1        
+  IL_140e: ldloc.1        
+  IL_140f: ldsfld         BanksRemastered::BankStructSize
+  IL_1414: blt.s          5114
+  IL_1416: ldloc.0        
+  IL_1417: ldarg.0        
+  IL_1418: ldfld          BanksRemastered::HasLoan
+  IL_141d: stfld          BanksRemasteredSaveData::HasLoan
+  IL_1422: ldloc.0        
+  IL_1423: ldarg.0        
+  IL_1424: ldfld          BanksRemastered::LoadedFirstTime
+  IL_1429: stfld          BanksRemasteredSaveData::LoadedFirstTime
+  IL_142e: ldloc.0        
+  IL_142f: ldarg.0        
+  IL_1430: ldfld          BanksRemastered::RegionEventsRemainedDays
+  IL_1435: stfld          BanksRemasteredSaveData::RegionEventsRemainedDays
+  IL_143a: ldloc.0        
+  IL_143b: ldarg.0        
+  IL_143c: ldfld          BanksRemastered::LastCheckoutDate
+  IL_1441: stfld          BanksRemasteredSaveData::LastCheckoutDate
+  IL_1446: ldloc.0        
+  IL_1447: stloc.2        
+  IL_1448: leave.s        5210
+  IL_144a: pop            
+  IL_144b: ldc.i4.6       
+  IL_144c: box            typedef:MessageState
+  IL_1451: call           UnityEngine.Debug::LogError
+  IL_1456: ldnull         
+  IL_1457: stloc.2        
+  IL_1458: leave.s        5210
+  IL_145a: ldloc.2        
+  IL_145b: ret            
+
+---- BanksRemastered::RestoreSaveData rva=326c
+  maxstack=4 locals_sig=token(0x1100000B) size=129
+  IL_1478: ldarg.1        
+  IL_1479: castclass      typedef:BanksRemasteredSaveData
+  IL_147e: stloc.0        
+  IL_147f: ldarg.0        
+  IL_1480: ldsfld         BanksRemastered::BankStructSize
+  IL_1485: newarr         typedef:BankExpanded
+  IL_148a: stfld          BanksRemastered::bankstruct
+  IL_148f: ldc.i4.0       
+  IL_1490: stloc.1        
+  IL_1491: br.s           5287
+  IL_1493: ldarg.0        
+  IL_1494: ldfld          BanksRemastered::bankstruct
+  IL_1499: ldloc.1        
+  IL_149a: ldloc.0        
+  IL_149b: ldfld          BanksRemasteredSaveData::bankstruct
+  IL_14a0: ldloc.1        
+  IL_14a1: ldelem.ref     
+  IL_14a2: stelem.ref     
+  IL_14a3: ldloc.1        
+  IL_14a4: ldc.i4.1       
+  IL_14a5: add            
+  IL_14a6: stloc.1        
+  IL_14a7: ldloc.1        
+  IL_14a8: ldsfld         BanksRemastered::BankStructSize
+  IL_14ad: blt.s          5267
+  IL_14af: ldarg.0        
+  IL_14b0: ldloc.0        
+  IL_14b1: ldfld          BanksRemasteredSaveData::HasLoan
+  IL_14b6: stfld          BanksRemastered::HasLoan
+  IL_14bb: ldarg.0        
+  IL_14bc: ldloc.0        
+  IL_14bd: ldfld          BanksRemasteredSaveData::LoadedFirstTime
+  IL_14c2: stfld          BanksRemastered::LoadedFirstTime
+  IL_14c7: ldarg.0        
+  IL_14c8: ldloc.0        
+  IL_14c9: ldfld          BanksRemasteredSaveData::RegionEventsRemainedDays
+  IL_14ce: stfld          BanksRemastered::RegionEventsRemainedDays
+  IL_14d3: ldarg.0        
+  IL_14d4: ldloc.0        
+  IL_14d5: ldfld          BanksRemasteredSaveData::LastCheckoutDate
+  IL_14da: stfld          BanksRemastered::LastCheckoutDate
+  IL_14df: ldarg.0        
+  IL_14e0: ldc.i4.1       
+  IL_14e1: stfld          BanksRemastered::HasLoadedData
+  IL_14e6: leave.s        5368
+  IL_14e8: pop            
+  IL_14e9: ldc.i4.7       
+  IL_14ea: ldc.i4.0       
+  IL_14eb: ldc.i4.0       
+  IL_14ec: call           BankMessageHandler::GeneralMessageHandler
+  IL_14f1: call           UnityEngine.Debug::LogError
+  IL_14f6: leave.s        5368
+  IL_14f8: ret            
+
+---- BanksRemastered::.ctor rva=330c
+  maxstack=8 locals_sig=None size=57
+  IL_150d: ldarg.0        
+  IL_150e: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1513: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_1518: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_151d: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_1522: conv.u8        
+  IL_1523: ldc.i4         518400
+  IL_1528: conv.i8        
+  IL_1529: add            
+  IL_152a: stfld          BanksRemastered::LastCheckoutDate
+  IL_152f: ldarg.0        
+  IL_1530: ldsfld         BanksRemastered::BankStructSize
+  IL_1535: newarr         typedef:BankExpanded
+  IL_153a: stfld          BanksRemastered::bankstruct
+  IL_153f: ldarg.0        
+  IL_1540: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1545: ret            
+
+---- BanksRemastered::.cctor rva=3348
+  maxstack=3 locals_sig=None size=87
+  IL_1554: ldc.i4.s       9
+  IL_1556: newarr         typeref:System.Int32
+  IL_155b: dup            
+  IL_155c: ldtoken        <PrivateImplementationDetails>::928671AED565C61F0CD53644FD1CAC8824D8C8E8FF922BC9B00F702FA7DCAD57
+  IL_1561: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_1566: stsfld         BanksRemastered::loanVals
+  IL_156b: ldc.i4.s       11
+  IL_156d: newarr         typeref:System.Single
+  IL_1572: dup            
+  IL_1573: ldtoken        <PrivateImplementationDetails>::2A7081E34FDDE69CF878B4A695B7BA618BEA1632DAB3DD1177446D673AAAD056
+  IL_1578: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_157d: stsfld         BanksRemastered::BonusRateOffsetVals
+  IL_1582: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1587: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ContentReader
+  IL_158c: callvirt       DaggerfallWorkshop.Utility.ContentReader::get_MapFileReader
+  IL_1591: callvirt       DaggerfallConnect.Arena2.MapsFile::get_RegionCount
+  IL_1596: stsfld         BanksRemastered::BankStructSize
+  IL_159b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_15a0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_15a5: stsfld         BanksRemastered::playerentity
+  IL_15aa: ret            
+
+---- BanksRemastered::<Start>b__79_0 rva=33ab
+  maxstack=8 locals_sig=None size=8
+  IL_15ac: ldarg.0        
+  IL_15ad: ldc.i4.0       
+  IL_15ae: stfld          BanksRemastered::HasLoadedData
+  IL_15b3: ret            
+==== TYPE .UnitySourceGeneratedAssemblyMonoScriptTypes_v1 (fields: [])
+
+---- UnitySourceGeneratedAssemblyMonoScriptTypes_v1::Get rva=33b4
+  maxstack=4 locals_sig=token(0x1100000C) size=87
+  IL_15c0: ldloca.s       local(0x0000)
+  IL_15c2: initobj        typedef:MonoScriptData
+  IL_15c8: ldloca.s       local(0x0000)
+  IL_15ca: ldc.i4         189
+  IL_15cf: newarr         typeref:System.Byte
+  IL_15d4: dup            
+  IL_15d5: ldtoken        <PrivateImplementationDetails>::DECE3D35762A2A44DC30EB7890902273ADF2429F60371C9448BFA4D48F2DC083
+  IL_15da: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_15df: stfld          MonoScriptData::FilePathsData
+  IL_15e4: ldloca.s       local(0x0000)
+  IL_15e6: ldc.i4.s       92
+  IL_15e8: newarr         typeref:System.Byte
+  IL_15ed: dup            
+  IL_15ee: ldtoken        <PrivateImplementationDetails>::B5532B9EA26A59A67B2844D7047CE07C59B58A8BCD6F6A27CE3C80FC96AB9F3B
+  IL_15f3: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_15f8: stfld          MonoScriptData::TypesData
+  IL_15fd: ldloca.s       local(0x0000)
+  IL_15ff: ldc.i4.3       
+  IL_1600: stfld          MonoScriptData::TotalFiles
+  IL_1605: ldloca.s       local(0x0000)
+  IL_1607: ldc.i4.4       
+  IL_1608: stfld          MonoScriptData::TotalTypes
+  IL_160d: ldloca.s       local(0x0000)
+  IL_160f: ldc.i4.0       
+  IL_1610: stfld          MonoScriptData::IsEditorOnly
+  IL_1615: ldloc.0        
+  IL_1616: ret            
+
+---- UnitySourceGeneratedAssemblyMonoScriptTypes_v1::.ctor rva=234a
+  maxstack=8 locals_sig=None size=7
+  IL_054b: ldarg.0        
+  IL_054c: call           System.Object::.ctor
+  IL_0551: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['2A7081E34FDDE69CF878B4A695B7BA618BEA1632DAB3DD1177446D673AAAD056', '928671AED565C61F0CD53644FD1CAC8824D8C8E8FF922BC9B00F702FA7DCAD57', 'B5532B9EA26A59A67B2844D7047CE07C59B58A8BCD6F6A27CE3C80FC96AB9F3B', 'DECE3D35762A2A44DC30EB7890902273ADF2429F60371C9448BFA4D48F2DC083'])
+==== TYPE .QualityType (fields: ['value__', 'UNDEFINED', 'WORST', 'POOR', 'AVERAGE', 'GOOD', 'BEST'])
+==== TYPE .MessageState (fields: ['value__', 'DEPOSIT_ONE_DAY', 'DEPOSIT', 'REWARD', 'FAILED_DEPOSIT', 'FAILED_LOAD_SETTINGS', 'MISSED_DEPOSIT', 'GET_SAVE_ERROR', 'LOAD_SAVE_ERROR'])
+==== TYPE .PrisonMessage (fields: ['value__', 'PRISON', 'BANISH'])
+==== TYPE .MonoScriptData (fields: ['FilePathsData', 'TypesData', 'TotalTypes', 'TotalFiles', 'IsEditorOnly'])
+==== TYPE .__StaticArrayInitTypeSize=36 (fields: [])
+==== TYPE .__StaticArrayInitTypeSize=44 (fields: [])
+==== TYPE .__StaticArrayInitTypeSize=92 (fields: [])
+==== TYPE .__StaticArrayInitTypeSize=189 (fields: [])

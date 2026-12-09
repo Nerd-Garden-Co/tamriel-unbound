@@ -1,0 +1,45 @@
+{
+  "Version": "1",
+  "Sections": [
+    {
+      "Name": "MovementSpeed",
+      "Description": "Independent horse and wagon movement speed multipliers.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Min": 1,
+          "Max": 50,
+          "Value": 10,
+          "Name": "HorseSpeedMultiplier",
+          "Description": "10 = vanilla horse speed (1.00x). Each step changes speed by 0.10x; 1 = 0.10x and 50 = 5.00x.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+        },
+        {
+          "Min": 1,
+          "Max": 50,
+          "Value": 10,
+          "Name": "WagonSpeedMultiplier",
+          "Description": "10 = vanilla wagon speed (1.00x). Each step changes speed by 0.10x; 1 = 0.10x and 50 = 5.00x.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+        },
+        {
+          "Value": true,
+          "Name": "NormalizeSpeedNearEnemies",
+          "Description": "Return horse and wagon speed to vanilla while DFU considers enemies close enough to prevent resting.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "ShowEnemySpeedMessages",
+          "Description": "Show a top-of-screen message when nearby enemies suppress configured speed and when speed resumes.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        }
+      ],
+      "$version": "v1"
+    }
+  ]
+}

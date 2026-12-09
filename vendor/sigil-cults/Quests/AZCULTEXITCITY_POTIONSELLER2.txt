@@ -1,0 +1,120 @@
+ Quest: AZCULTEXITCITY_POTIONSELLER2
+    DisplayName: SIGIL Potion Seller Encounter Variant 2 (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+<ce>  A _potion1_ and _potion2_ now are yours!
+<--->
+<ce>  Hope these mixtures will help you along your journey.
+<--->
+<ce>  Both potions have a slightly acidic odor, but this
+<ce>  does not make any of the mixtures poisonous. 
+
+Message: 1020
+<ce> Hello, fine-looking %ra! My name is _seller_ if you
+<ce> was interested and I am an alchemist on my way to a __location_.
+<ce> My pockets are running lower than I expected at the moment so 
+<ce> let me propose a deal for you: two potions from my collection 
+<ce> for a rather small price of 250 gold pieces.
+<ce> Deal?
+    <--->
+<ce> Hello, adventurous %ra! My name is _seller_ if you
+<ce> was interested I am an alchemist on my way to a __location_.
+<ce> I still need much more spare money for new ingredients so let me
+<ce> propose a deal for you: two potions from my collection for a rather
+<ce> small price of 250 gold pieces.
+<ce> Deal?
+
+Message:  1022
+<ce>  Very bad decision on your part, %ra. 
+
+Message:  1023
+<ce>   Well, decision is yours.
+                                    <--->
+<ce> This is fine, %ra. Potions are not the most essential things for an adventurer.
+                                     <--->
+<ce>              Maybe next time you will purchase potions.
+                                     <--->
+<ce>      This is understandable. Take care of your own needs, %ra.
+
+Message:  1024
+<ce>                      No money, no deal. Sorry.
+                                     <--->
+<ce>            Sorry, but you better help yourself first.
+                                     <--->
+<ce>            My tasks do not include charity for poor folks, %ra.
+
+Message:  1025
+<ce>     You notice a figure in robes nearby, but this %crn traveler does not
+<ce>     seem to be hostile. Talking with a traveler seems to be the best option.
+    <---> 
+<ce>    You notice someone resembling a healer or an alchemist nearby and this
+<ce>   particular traveler does not seem to be hostile. Talking with a traveler 
+<ce>   seems to be the best option.
+
+QBN:
+
+Place _location_ remote apothecary
+Person _seller_ faction The_Merchants
+Item _potion1_ potion
+Item _potion2_ potion
+Foe _seller1_ is 1 Healer
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+
+-- Quest start-up:
+    start timer _talking_ 
+    start timer _cooldown_
+    create foe _seller1_ every 0 minutes 1 times with 100% success
+    restrain foe _seller1_
+
+_talking_ task:
+    say 1025
+
+_cooldown_ task:
+	end quest
+
+_sellerclicked_ task:
+    clicked foe _seller1_
+    prompt 1020 yes _give_ no _no_
+    clear _sellerclicked_
+
+_no_ task:
+    say 1023
+
+_give_ task:
+    pay 250 money do _wares_ otherwise do _poor_
+    clear _give_
+
+_poor_ task:
+    say 1024
+
+_wares_ task:
+    give pc _potion1_
+    give pc _potion2_
+    remove foe _seller1_
+    end quest
+
+_injury_ task:
+    injured _seller1_
+    say 1022
+    cast Shield spell on _seller1_
+    cast Heal spell on _seller1_
+
+_killed_ task:
+    killed _seller1_
+    end quest

@@ -1,0 +1,294 @@
+Quest: URBANMERCENCOUNTER
+DisplayName: Basic Urban Encounters - Friendly Mercenaries
+
+QRC:
+
+Message:  1017
+<ce> A group of hard-bitten mercenaries traveling through
+<ce> %reg are spending some time in
+<ce> %cn.
+<--->
+<ce> A band of travel weary mercenaries are spending
+<ce> some quiet time in %cn 
+<ce> between their more dangerous adventures.
+<--->
+<ce> After hard fought adventures some mercenaries
+<ce> are taking advantage of the amenities in
+<ce> %cn.
+<--->
+<ce> Some mercenary adventurers have stopped off in
+<ce> %cn during their epic journey across %reg.
+
+Message:  1018
+<ce> Well met, stranger! Nice to see a friendly face for a
+<ce> change. Boy, have we been through some scrapes!
+<ce> ---
+<ce> Say, we're running a little short on funds. I don't suppose
+<ce> you'd like to trade some coin for the exact location of a
+<ce> potentially very profitable dungeon?
+<--->
+<ce> Listen! We're in desperate need of some coin, I don't suppose
+<ce> you'd be interested in exchanging a few gold pieces for
+<ce> the location of a booty rich dungeon I know of?
+<--->
+<ce> Hey, I'm sure I know you ... aren't you %n?
+<ce> %pcn! That's it!
+<ce> I never forget a name or a face.
+<ce> ---
+<ce> Listen! Bit strapped for cash at the moment, I don't suppose
+<ce> I can sell you the location of a dungeon full of loot at an
+<ce> absolute bargain? I wouldn't ask if we didn't need the funds,
+<ce> but we're desperate and that dungeon is way out of our way.
+
+Message:  1019
+%qdt
+ Met some mercenaries at %cn in %reg,
+ they revealed the location of ___dungeon_
+ on my map for a small fee of 100 gold pieces.
+
+Message:  1020
+<ce> That's great, you're really helping us out!
+<ce> Let's say 100 gold coins and I'll mark the location
+<ce> of ___dungeon_ on your map?
+<--->
+<ce> Ah, music to my ears.
+<ce> How about 100 gold coins and I'll mark the location
+<ce> of ___dungeon_ on your map?
+<--->
+<ce> You're a life saver, %pcn.
+<ce> Give me 100 gold coins and I'll mark the location
+<ce> of ___dungeon_ on your map?
+
+Message:  1021
+<ce> %oth!
+<ce> Oh well, it's a shame you can't spare it, but if you
+<ce> can't, you can't. I guess we'll be moving on soon
+<ce> anyways. Good luck in your adventures, %pcn.
+<--->
+<ce> That's fine! It's fine!
+<ce> We'll just stay poor shall we?
+<ce> Oh, nevermind! I didn't want the gold anyways.
+<ce> Curses be upon you, %pcn!
+
+Message:  1022
+<ce> You are a true hero, %pcf.
+<ce> Thank you for the 100 gold, and the location of
+<ce> ___dungeon_ is there on your map.
+<ce> ---
+<ce> Oh well. Best be off soon.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Pleasure doing business with you, %pcf.
+<ce> I'll take my 100 gold, and the location of
+<ce> ___dungeon_ is now there on your map.
+<ce> ---
+<ce> Gotta be going soon. Maybe we'll meet again.
+<ce> May your adventures prove profitable, %pcf.
+
+Message:  1023
+<ce> Hey, what are you trying to pull?
+<ce> You don't even have 100 gold!
+<ce> %oth!
+<ce> Oh well, I can't be angry with someone as poor
+<ce> as I am, %pcf.
+<ce> Anyhow, got to be going soon.
+<ce> May your adventures prove profitable, friend.
+<--->
+<ce> What! You don't even have 100 gold!
+<ce> %oth!
+<ce> Luck is just not with us these days.
+<ce> Guess we'll be moving on then.
+<ce> May luck bless YOU at least, %pcf. 
+
+QBN:
+
+Foe _2warrior_ is 2 Warrior
+Foe _3warrior_ is 3 Warrior
+Foe _4warrior_ is 4 Warrior
+Foe _2archer_ is 2 Archer
+Foe _3archer_ is 3 Archer
+Foe _4archer_ is 4 Archer
+
+Clock _leave1_ 00:03
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _dungeon_ remote dungeon
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    restrain foe _2warrior_
+    restrain foe _3warrior_
+    restrain foe _4warrior_
+    restrain foe _2archer_
+    restrain foe _3archer_
+    restrain foe _4archer_
+    start timer _timeout_
+	pick one of _2warriors_ _3warriors_ _4warriors_ _2archers_ _3archers_ _4archers_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_2warriors_ task:
+	create foe _2warrior_ every 0 minutes 1 times with 100% success
+
+_3warriors_ task:
+	create foe _3warrior_ every 0 minutes 1 times with 100% success
+
+_4warriors_ task:
+	create foe _4warrior_ every 0 minutes 1 times with 100% success
+
+_2archers_ task:
+	create foe _2archer_ every 0 minutes 1 times with 100% success
+
+_3archers_ task:
+	create foe _3archer_ every 0 minutes 1 times with 100% success
+
+_4archers_ task:
+	create foe _4archer_ every 0 minutes 1 times with 100% success
+
+_injure2warrior_ task:
+    injured _2warrior_
+
+_injure2archer_ task:
+    injured _2archer_
+
+_injure3warrior_ task:
+    injured _3warrior_
+
+_injure3archer_ task:
+    injured _3archer_
+
+_injure4warrior_ task:
+    injured _4warrior_
+
+_injure4archer_ task:
+    injured _4archer_
+
+_click2warrior_ task:
+    clicked foe _2warrior_
+
+_click2archer_ task:
+    clicked foe _2archer_
+
+_click3warrior_ task:
+    clicked foe _3warrior_
+
+_click3archer_ task:
+    clicked foe _3archer_
+
+_click4warrior_ task:
+    clicked foe _4warrior_
+
+_click4archer_ task:
+    clicked foe _4archer_
+
+_talk2warrior_ task:
+    when _click2warrior_ and not _injure2warrior_
+    prompt 1018 yes _sale_ no _nosale_
+
+_talk2archer_ task:
+    when _click2archer_ and not _injure2archer_
+    prompt 1018 yes _sale_ no _nosale_
+
+_talk3warrior_ task:
+    when _click3warrior_ and not _injure3warrior_
+    prompt 1018 yes _sale_ no _nosale_
+
+_talk3archer_ task:
+    when _click3archer_ and not _injure3archer_
+    prompt 1018 yes _sale_ no _nosale_
+
+_talk4warrior_ task:
+    when _click4warrior_ and not _injure4warrior_
+    prompt 1018 yes _sale_ no _nosale_
+
+_talk4archer_ task:
+    when _click4archer_ and not _injure4archer_
+    prompt 1018 yes _sale_ no _nosale_
+
+_sale_ task:
+    prompt 1020 yes _pay_ no _nosale_
+
+_nosale_ task:
+    say 1021
+    start timer _leave1_
+
+_pay_ task:
+	pay 100 money do _saledone_ otherwise do _pcpoor1_
+
+_saledone_ task:
+    say 1022
+    reveal _dungeon_
+	log 1019 step 0
+    start timer _leave1_
+
+_pcpoor1_ task:
+    say 1023
+    start timer _leave1_
+
+_leave1_ task:
+	remove foe _2warrior_
+	remove foe _2archer_
+	remove foe _3warrior_
+	remove foe _4warrior_
+	remove foe _3archer_
+	remove foe _4archer_
+    end quest
+
+_failsafe_ task:
+    when _timeout_
+    end quest

@@ -1,0 +1,115 @@
+Quest: TEMPLE14
+DisplayName: A Delivery of Books
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>             Welcome to our temple, %pcf. You are not one
+<ce>              of us, but we can entrust you with a small
+<ce>              assignment of minimal consequence. This is
+<ce>                  a delivery of books for neophytes.
+<ce>
+<ce>             Are you interested in serving __questgiver_
+<ce>                            as a courier?
+
+RefuseQuest:  [1001]
+<ce>           I guess we have nothing to talk about with your
+<ce>                       attitude for work, %ra.
+
+AcceptQuest:  [1002]
+<ce>               Good. These two books contain the words
+<ce>              of the Saint that the novices must learn.
+<ce>           One of them lives in _house_, and the other has
+<ce>           rented a room in the _tavern_. You will receive
+<ce>          small offerings from them as a sign that you have
+<ce>               delivered the books to the right people.
+
+QuestComplete:  [1004]
+<ce>      Great! The offerings you received from the novices are your
+<ce>      reward for delivery. Along with the good reputation inside
+<ce>          the __questgiver_ and a little handout, of course.
+
+QuestorPostfailure:  [1009]
+<ce>                           You again, %ra?
+
+QuestLogEntry:  [1010]
+%qdt:
+ __questgiver_ gave me a task to bring books on religious topics to 
+ two neophytes who are located here, in ___questgiver_,
+ to _house_ and _tavern_ during 1 day.
+
+Message:  1011
+<ce>            [The neophyte calmly takes the book and gives
+<ce>       _item2_ with a smile. Your task in _tavern_ is complete]
+
+Message:  1012
+<ce>     [The neophyte happily takes the scriptures and gives _item1_
+<ce>       in return as a formal offering and quickly says goodbye.
+<ce>                Your delivery to _house_ is complete]
+
+Message:  1013
+%qdt:
+ I need to return to _questgiver_ in __questgiver_ as quick
+ as possible.
+
+QBN:
+
+Item _book1_ item class 10 subclass 12
+Item _book2_ item class 10 subclass 12
+Place _house_ local house2
+Place _tavern_ local tavern
+Item _item1_ large_plant
+Item _item2_ religious
+Item _reward_ gold range 20 to 35
+
+Person _questgiver_ group Questor male
+Person _neop1_ group Cleric
+Person _neop2_ group Cleric
+Clock _timer_ 1.00:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _neop2_ at _house_
+    place npc _neop1_ at _tavern_
+    get item _book1_
+    get item _book2_
+
+_delivery1_ task:
+    toting _book1_ and _neop1_ clicked
+    take _book1_ from pc
+    say 1011
+    get item _item2_
+    hide npc _neop1_
+
+_delivery2_ task:
+    toting _book2_ and _neop2_ clicked
+    take _book2_ from pc
+    say 1012
+    get item _item1_
+    hide npc _neop2_
+
+_update_ task:
+    when _delivery2_ and _delivery1_
+    log 1013 step 1
+    remove log step 0
+
+_victory_ task:
+    when _qgclicked_ and _delivery1_ and _delivery2_
+    make _item1_ permanent
+    make _item2_ permanent
+    change repute with _questgiver_ by +2
+    give pc _reward_
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    change repute with _questgiver_ by -3
+    end quest
+
+_clearclick1_ task:
+    when _qgclicked_ and not _update_
+    clear _qgclicked_ _clearclick1_
+

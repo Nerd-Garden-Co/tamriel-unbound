@@ -1,0 +1,685 @@
+-- Quest: Bards And Balladeers Quest BARDS010
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 29
+Quest: BARDS010
+DisplayName: Help A Famous Balladeer
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a balladeer in town, looking for someone to
+<ce> parform the latest ballad they wrote.
+<ce> Fancy your chances?
+<--->
+<ce> Some famous ballad writer is supposed to be in town.
+<ce> Calls themself a balladeer... I know! So pretentious!
+<ce> They're looking for a bard to perform their latest ballad.
+<ce> You should give it a go?
+<--->
+<ce> I hear there's a famous balladeer in town.
+<ce> Has written some of the most popular ballads apparently.
+<ce> Needs a bard to perform their latest. How about you?
+<--->
+<ce> There's a balladeer of some renown in town.
+<ce> Hugely popular. They make a bundle apparently.
+<ce> Need a bard to perform their latest, if you're interested?
+<--->
+<ce> Heard there's a famous balladeer staying in a local tavern.
+<ce> Need a bard to perform their latest ballad apparently!
+<ce> You should try out for it?
+<--->
+<ce> They say there's a balladeer of some renown in town.
+<ce> Touring the taverns of %reg, looking for a bard
+<ce> to perform their latest ballad.
+<ce> Perhaps you could do it?
+
+RefuseQuest:  [1001]
+<ce> Yeah, you're right, %pcf.
+<ce> No one wants to hear you sing!
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> I was just trying to do you a favor.
+<ce> No need to be so rude about it!
+<--->
+<ce> I don't blame you, sounds like hard work.
+<--->
+<ce> Probably for the best, %pcf.
+<ce> Your voice IS quite grating, now you mention it!
+
+AcceptQuest:  [1002]
+<ce> So this balladeer is called _balladeer_,
+<ce> %g1'll be at _tavern1_ in __tavern1_
+<ce> for the next =traveltime_ days.
+<ce> I'm a big fan of %g3 writing, go see %g2,
+<ce> %g1's offering a substantial reward for a bard.
+<ce> You might have a hit on your hands.
+<--->
+<ce> _balladeer_ is a truly wonderfull balladeer, but
+<ce> %g1 needs to find a worthy bard apparently.
+<ce> They'll be at _tavern1_ in __tavern1_ for =traveltime_ days.
+<ce> Will pay big if %g1 finds the right bard for %g3 new ballad.
+<ce> Go see %g2, please! You might be able to help. 
+<--->
+<ce> Try _tavern1_ in __tavern1_, this balladeer will
+<ce> will be there for =traveltime_ days. Called 
+<ce> _balladeer_ %g1 is, quite the sensation.
+<ce> Is offering a reward to anyone able to bring %g2 a worthy bard.
+<ce> Try out for %g2, you never know. 
+<--->
+<ce> _balladeer_, I'm sure you've heard of %g2,
+<ce> will be in _tavern1_ in __tavern1_ for =traveltime_ days.
+<ce> Such a wonderful writer, it's a shame %g1 can't seem to
+<ce> find a bard worthy of %g3 ballads. Is willing to pay well.
+<ce> Go see if you can help somehow!
+<ce> You'll be helping someone that matters for a change!
+<ce> _balladeer_ is an artiste, for the sake of art... do something!
+
+QuestComplete:  [1004]
+<ce> ( _balladeer_ slaps you on the back )
+<ce> Well done, %pcn! You found me the perfect bard for my work.
+<ce> Thank you ever so much!
+<ce> Here's your well deserved reward.
+<--->
+<ce> %oth!
+<ce> Good job, %pcn!
+<ce> You've saved my career
+<ce> and deserve this reward ten-fold!
+<--->
+<ce> Thank you, %pcf.
+<ce> This meagre reward is but a trifle compared
+<ce> to my inestimable esteem and gratitude!
+<--->
+<ce> Well done, %pcn!
+<ce> If I had my way, your place among the divines
+<ce> would be guaranteed indeed!
+
+RumorsDuringQuest:  [1005]
+They say the great balladeer _balladeer_ is looking for a bard worthy of his work.
+<--->
+These balladeers are so temperamental. _balladeer_ broke down the other day. Says %g1 can't find the right bard for %g3 new ballad.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+<--->
+Did you hear about the renown balladeer, _balladeer_? Is looking for the perfect bard apparently.
+<--->
+Barding can be a lucrative pastime. Quite a stressful life though, it's a very cut-throat business.
+<--->
+They say _balladeer_ is some sort of ballad writing genius. I'd never heard of %g2 before now!
+
+RumorsPostsuccess:  [1007]
+I hear the balladeer _balladeer_ is back on form. Is only writing for that bard _bard_ and the two of them are raking it in.
+<--->
+The famous balladeer _balladeer_ has found a new gimmick. Only letting one bard sing %g3 new ballads. It's gonna make them rich, they say.
+<--->
+Everyone is full of how good a writer of ballads that _balladeer_ is. Making a bundle with some new bard, they say.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard you helped the balladeer _balladeer_ after all. Good for you!
+<--->
+I hear _balladeer_ is back on form with %g3 new bard. Thank you for helping them, %pcf. Well done!
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ says
+there's a famous balladeer called _balladeer_ in
+_tavern1_ of __tavern1_ for the next =traveltime_ days.
+The balladeer is willing to pay big in a search for a bard
+of %g3 standards. I should offer to help.
+
+Message:  1011
+%qdt:
+I tried out for the balladeer _balladeer_ 
+in _tavern1_ of __tavern1_
+and it went really well. 
+I earned _gold1_ gold pieces from the patrons.
+Wasn't up to %g2 standards though. 
+Now %g1 wants me to find a bard who IS up to the task.
+They've heard of a likely one, _bard_, who can be found
+in _tavern2_ of __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1012
+%qdt:
+I tried out for the balladeer _balladeer_ 
+in _tavern1_ of __tavern1_.
+It went moderately well.
+I earned _gold2_ gold pieces from the patrons.
+Wasn't up to %g2 standards though. 
+Now %g1 wants me to find a bard who IS up to the task.
+They've heard of a likely one, _bard_, who can be found
+in _tavern2_ of __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1013
+%qdt:
+I tried out for the balladeer _balladeer_
+in _tavern1_ of __tavern1_.
+At least I didn't embarrass myself. 
+I earned _gold3_ gold pieces from the patrons.
+Wasn't up to %g2 standards though. 
+Now %g1 wants me to find a bard who IS up to the task.
+They've heard of a likely one, _bard_, who can be found
+in _tavern2_ of __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1014
+%qdt:
+I tried out for the balladeer _balladeer_
+ in _tavern1_ of __tavern1_.
+It was a disaster. I earned zero gold pieces from the patrons.
+Now %g1 wants me to find a bard who IS up to the task.
+They've heard of a likely one, _bard_, who can be found
+in _tavern2_ of __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1015
+<ce> My, but you've got a strong voice!
+<ce> Will you audition for me right now!
+<ce> Go on! Go on! Go on! Give it a go? 
+
+Message:  1016
+<ce> _balladeer_ quickly hands you some lyrics and you give them a quick read.
+<ce> You clear your throat as the tavern becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> _balladeer_ quickly hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the tavern.
+<ce> You start to sing...
+<--->
+<ce> _balladeer_ quickly hands you some lyrics and you give them a quick read.
+<ce> The tavern becomes quiet as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> _balladeer_ quickly hands you some lyrics and you give them a quick read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1017
+<ce> (Ballad Number Twenty One)
+<ce>
+ Reach with thy white hands out to me
+ Where jealousy walks, there sorrow be
+ I hold the locket, and thou hast the key
+ On thy bonny hair, I spy a flea
+ When thou seest love, do not flee
+ My goddess, O Mara, I do plea
+ What does it mean to be truly free?
+ Add one to us, love, and make three
+ Birds chatter love songs in their tree
+ But you, my love, are far across the sea
+ You give yourself and I give myself to thee
+ So it was stated by Mara's decree
+ No fool doth love ever guarantee
+ What a sight my eyes do see!
+ You drowned within the raging sea
+ I brought your soul inside of me.
+
+Message:  1018
+<ce> (Ballad Number Twenty Two)
+<ce>
+ I got me flowers to strew thy way
+ Thy hair night-black, thy eyes bright as day
+ With a nonny, nonny, nonny, nonny, hey!
+ On a bough of flowers, my body lay
+ Like children, in gold fields we play
+ What price for love we fools do pay!
+ Like clouds fore the storm, I turn gray
+ My darling, beside me please stay!
+ My love like a strong branch ne'er will sway
+ Flowers you pluck to make your bouquet
+ The dancers begin their sad ballet
+ Now let us sport while we may
+ My love, thou art so far far away
+ A thousand wasted hours every day
+ Would thou simply throw me away?
+
+Message:  1019
+<ce> You stammered some of the words and the tavern patrons are not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rotten tomatoes flying your way.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A rotten tomato flies past your ear.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an apologetic smile
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons errupt in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<ce> ----
+<ce> _balladeer_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> After some laughs from the patrons in the tavern they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The audience laugh even more.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of the audience take the phrase up as a chant.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1020
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the patrons of the tavern to throw you a few coins.
+<ce> ----
+<ce> _balladeer_ shakes your hand with a sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way
+<ce> from the patrons of the tavern.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1021
+<ce> You get a warm enough reception from the tavern's patrons.
+<ce> They applaud your efforts and you get a good few coins tossed your way.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> You get a decent round of applause from the patrons at the tavern
+<ce> and they throw a respectable amount of coin to show their appreciation.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> You get a warm round of applause from the patrons of the tavern
+<ce> and a decent amount of coin in appreciation.
+<ce> ----
+<ce> _balladeer_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1022
+<ce> You get a standing ovation from the patrons in the tavern and you
+<ce> earn a very respectable amount of coin from the appreciative audience.
+<ce> ----
+<ce> _balladeer_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself by taking up the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The patrons in the tavern cheer your performance and give you a
+<ce> riotous round of applause. You earn a good amount of coin in tips.
+<ce> ----
+<ce> _balladeer_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself by taking up the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The patrons of the tavern errupt in shouts of praise.
+<ce> You get a standing ovation and earn a large purse-full of coins.
+<ce> ----
+<ce> _balladeer_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself by taking up the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The patrons in the tavern stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", and you get a deafoning round of applause.
+<ce> Some of the audience take up your name as a chant.
+<ce> You earn a sack-full of coins in tips and appreciation.
+<ce> ----
+<ce> _balladeer_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself by taking up the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The tavern patrons errupt in a chorus of adulation.
+<ce> "Bravo!" "Well done!" "Genius!" "Fantastic!"
+<ce> You are weighed down by the coins you've earned.
+<ce> ----
+<ce> _balladeer_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself by taking up the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+
+Message:  1023
+<ce> %oth! What am I to do?
+<ce> Forgive me! I know it was unreasonable of me to ask
+<ce> that of you. But perhaps you can help me some other way?
+
+Message:  1024
+<ce> I understand. Why would you help me?
+<ce> Don't worry. I'm sure I'll find some other schmo to do
+<ce> the leg work for me and find a worthy bard!
+
+Message:  1025
+<ce> I have heard that there is a bard above all the others
+<ce> in the region of %reg. This bard is a certain _bard_.
+<ce> Last I heard, %g1 was staying in __tavern2_.
+<ce> If you could find %g2 and bring %g2 to me before I leave
+<ce> in =traveltime_ days, I would be eternally grateful.
+
+Message:  1026
+%qdt:
+Balladeer _balladeer_ in _tavern1_ of __tavern1_
+wants me to find a bard good enough to do %g3 new ballad justice.
+They have heard of such a bard, _bard_.
+Who can be found in __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1027
+<ce> I have heard that there is a bard above all the others
+<ce> in the region of %reg. This bard is a certain _bard_.
+<ce> Last I heard, %g1 was staying in __tavern2_.
+<ce> If you could find them and bring them to me before I leave
+<ce> in =traveltime_ days, I would be eternally grateful.
+<ce> Now don't forget the tips for your performance.
+
+Message:  1028
+<ce> I understand. Why would you help me?
+<ce> Don't worry. I'm sure I'll find some other schmo to do
+<ce> the leg work for me and find a worthy bard!
+<ce> What do you care, though?
+<ce> Don't forget those tips from your performance!
+<ce> Take them, see if I care!
+
+Message:  1029
+<ce> What? you're from _balladeer_!
+<ce> Isn't %g1 some sort of famous balladeer?
+<ce> They want me to audition... be the voice for their new ballads?
+<ce> Of course I'll come with you! This is amazing!
+
+Message:  1030
+_bard_? Never heard of %g2.
+<--->
+_bard_ is a bard, isn't %g1? Always on the move. That's all I know.
+<--->
+I haven't seen _bard_ in some time. Could be anywhere.
+<--->
+_bard_? They say %g1 went to  __tavern3_. Don't know more than that.
+<--->
+Left town some time back. Could be anywhere now.
+<--->
+_bard_? I believe %g1's at _tavern2_ in __tavern2_. Been performing there at least.
+<--->
+Last I heard, they were in __tavern2_.
+<--->
+Last I heard, they've just gone to __tavern3_.
+<--->
+Oh yes. _bard_ is always on the move. Was in __tavern3_ last I heard.
+<--->
+_bard_ has moved on to __tavern3_ apparently. Try there.
+<--->
+_bard_? They're at _tavern3_ in __tavern3_, I believe.
+<--->
+Yeh, I know where they are. Go to _tavern3_ in __tavern3_.
+
+Message:  1031
+%qdt:
+I found the bard, _bard_, and escorted %g2 to
+_balladeer_ in _tavern1_ of __tavern1_.
+I was rewarded generously with _reward_ gold pieces.
+
+Message:  1032
+<ce> Found the lost bard, have you?!
+<ce> _balladeer_ offered quite the tempting reward.
+<ce> A reward we will claim for ourselves!
+<--->
+<ce> Blast you %pcn!
+<ce> That stupid balladeers's reward will be ours!
+<--->
+<ce> Now that you've done all the hard work, %pcn!
+<ce> We will claim that idiot balladeer's reward!
+
+QuestTimeLapse:   [1045]
+<ce> You have failed to get the bard,
+<ce> _bard_, to the famous balladeer in time.
+
+QBN:
+
+Item _gold1_ gold range 51 to 100
+Item _gold2_ gold range 16 to 50
+Item _gold3_ gold range 1 to 15
+Item _song1_ book key 798760921
+Item _song2_ book key 798760922
+Item _reward_ gold range 800 to 1600
+
+Person _qgiver_ group Questor
+Person _balladeer_ group Jeweler
+Person _bard_ faction The_Bards anyInfo 1030
+Person _commoner_ group Resident1
+Person _innkeeper_ group Innkeeper
+
+Place _tavern1_ local tavern
+Place _tavern2_ remote tavern
+Place _tavern3_ remote tavern
+
+Clock _traveltime_ 28.00:00 32.00:00
+
+Foe _foe_ is 3 Rogue
+
+-- Quest start-up:
+	place npc _balladeer_ at _tavern1_
+	place npc _bard_ at _tavern3_
+	make _song1_ permanent
+	make _song2_ permanent
+	dialog link for location _tavern2_
+	dialog link for location _tavern3_ person _bard_ 
+	start timer _traveltime_
+	log 1010 step 0
+
+_balladeertalk_ task:
+	clicked npc _balladeer_
+	prompt 1015 yes _perform_ no _backout_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 70
+
+_strong_ task:
+	when attribute Personality is at least 80
+
+_verystrong_ task:
+	when attribute Personality is at least 90
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_perform_ task:
+	say 1016
+	pick one of _ballad1_ _ballad2_
+
+_ballad1_ task:
+	say 1017
+	get item _song1_
+
+_ballad2_ task:
+	say 1018
+	get item _song2_
+
+_ballad1worst_ task:
+	when _ballad1_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad1even_ task:
+	when _ballad1_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad1good_ task:
+	when _ballad1_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad1best_ task:
+	when _ballad1_ and _bestchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+
+_ballad2worst_ task:
+	when _ballad2_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad2even_ task:
+	when _ballad2_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad2good_ task:
+	when _ballad2_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad2best_ task:
+	when _ballad2_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_ _reallywell_
+
+_disaster_ task:
+	prompt 1019 yes _mission1_ no _backout1_
+
+_fairlywell_ task:
+	prompt 1020 yes _mission2_ no _backout2_
+
+_moderatelywell_ task:
+	prompt 1021 yes _mission3_ no _backout3_
+
+_reallywell_ task:
+	prompt 1022 yes _mission4_ no _backout4_
+
+_backout_ task:
+	prompt 1023 yes _mission5_ no _backout5_
+	
+_mission1_ task:
+	say 1025
+	change repute with _bard_ by +1
+	change repute with _innkeeper_ by -1
+	add dialog for person _bard_
+	remove log step 0
+	log 1014 step 1
+
+_mission2_ task:
+	change repute with _bard_ by +2
+	get item _gold3_ saying 1027
+	add dialog for person _bard_
+	remove log step 0
+	log 1013 step 1
+
+_mission3_ task:
+	change repute with _bard_ by +3
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+	get item _gold2_ saying 1027
+	add dialog for person _bard_
+	remove log step 0
+	log 1012 step 1
+
+_mission4_ task:
+	change repute with _bard_ by +4
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	get item _gold1_ saying 1027
+	add dialog for person _bard_
+	remove log step 0
+	log 1011 step 1
+
+_mission5_ task:
+	say 1025
+	add dialog for person _bard_
+	remove log step 0
+	log 1026 step 1
+
+_backout1_ task:
+	say 1024
+	change repute with _bard_ by +1
+	change repute with _innkeeper_ by -1
+	remove log step 0
+	end quest
+
+_backout2_ task:
+	say 1028
+	change repute with _bard_ by +2
+	get item _gold3_
+	remove log step 0
+	end quest
+
+_backout3_ task:
+	say 1028
+	change repute with _bard_ by +3
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+	get item _gold2_
+	remove log step 0
+	end quest
+
+_backout4_ task:
+	say 1028
+	change repute with _bard_ by +4
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	get item _gold1_
+	remove log step 0
+	end quest
+
+_backout5_ task:
+	say 1024
+	remove log step 0
+	end quest
+
+_bardtalk_ task:
+	clicked npc _bard_
+	say 1029
+	hide npc _bard_
+	add _bard_ face
+
+_foeattack_ task:
+	when _bardtalk_
+	create foe _foe_ every 120 minutes 5 times with 20% success
+
+_foetalk_ task:
+	injured _foe_ saying 1032
+
+_balladeerclicked_ task:
+	clicked npc _balladeer_
+
+_success_ task:
+	when _bardtalk_ and _balladeerclicked_
+	drop _bard_ face
+	place npc _bard_ at _tavern1_
+	give pc _reward_
+	remove log step 1
+	log 1031 step 2
+	end quest
+
+_traveltime_ task:
+	change repute with _bard_ by -5
+	drop _bard_ face
+	remove log step 0
+	remove log step 1
+	end quest

@@ -1,0 +1,222 @@
+{
+    "Version": "1.1",
+    "Sections": [
+        {
+            "Name": "Enemies",
+            "Description": "Each enemy gets its own size and colour when it appears.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "MonsterSize",
+                    "Description": "Non-humanoid creatures (rats, bats, spiders, centaurs...) are bigger or smaller.\rHumanoid-shaped enemies use Human Height instead.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 75,
+                    "Value": 30,
+                    "Name": "MonsterSizePercent",
+                    "Description": "Largest overall size change of non-humanoid creatures.\r75% allows 25% to 175% of normal size. Width applies on top.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "HumanHeight",
+                    "Description": "Humanoid-shaped enemies (people, orcs, skeletons, giants, undead, atronachs...)\rand enabled townspeople are taller or shorter. Width is controlled separately.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 75,
+                    "Value": 15,
+                    "Name": "HumanHeightPercent",
+                    "Description": "Largest humanoid height change, in percent taller or shorter.\r75% allows 25% to 175% of normal height. Townspeople use this too.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Width",
+                    "Description": "Enemies of every kind and enabled townspeople are wider or narrower.\rIndependent of humanoid height and non-humanoid size.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 75,
+                    "Value": 10,
+                    "Name": "WidthPercent",
+                    "Description": "Largest width change, in percent wider or narrower.\r75% allows 25% to 175% of the width after any overall size variation.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Colours",
+                    "Description": "Enable multiply tint (redder, greener, bluer...) for the selected Tint Groups.\rNo colour channel is brightened. Brightness is controlled separately.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": 5,
+                    "Max": 40,
+                    "Value": 25,
+                    "Name": "TintPercent",
+                    "Description": "Strongest colour tint, in percent.\rTownspeople use this too.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Brightness",
+                    "Description": "Randomly darken each enemy and enabled townsperson. Never makes them lighter.\rWorks independently of Colours.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 100,
+                    "Value": 30,
+                    "Name": "BrightnessPercent",
+                    "Description": "Maximum random darkening, from 0% (unchanged) to this percentage darker.\rTownspeople use this too. No brightening is applied.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "TintGroups",
+            "Description": "Choose who receives colour tint. Requires Colours to be enabled.\rThese switches do not affect size, height, width or random darkening.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "Animals",
+                    "Description": "Tint animals such as rats, bats, bears, spiders, scorpions and fish.\rIncludes Enemy Expansion animals such as wolves, dogs, boars and mudcrabs.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Beasts",
+                    "Description": "Tint non-humanoid enemies other than animals, such as centaurs and dragonlings.\rIncludes Enemy Expansion hell hounds, wisps and centurion spheres.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "HumanoidEnemies",
+                    "Description": "Tint humanoid-shaped monsters such as orcs, skeletons, undead, daedra and atronachs.\rIncludes Enemy Expansion goblins, trolls, ogres and other humanoid monsters.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "HumanEnemies",
+                    "Description": "Tint human class enemies such as mages, knights and hostile guards.\rIncludes Enemy Expansion human classes and mounted riders.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": false,
+                    "Name": "Townspeople",
+                    "Description": "Tint the people and city watch who walk the streets.\rAlso requires the main Townspeople switch to be enabled.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "NpcFlats",
+                    "Description": "Tint static NPC billboards. Also requires NPC Flats > Enabled.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "Townspeople",
+            "Description": "The people and city watch who walk the streets.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": false,
+                    "Name": "Townspeople",
+                    "Description": "Townspeople vary using the height, width and darkening switches and amounts above.\rFor colour tint, also enable Townspeople under Tint Groups. Overall Size does not affect them.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "NpcFlats",
+            "Description": "Static NPC billboards inside buildings and dungeons, including quest NPCs.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": false,
+                    "Name": "Enabled",
+                    "Description": "Vary flat NPC height, width and brightness using the existing controls.\rFor multiply tint, also enable Npc Flats under Tint Groups. Selective Hue has its own switch.\rDoes not change interaction colliders. Reload or re-enter to reset existing NPCs.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "SelectiveHue",
+            "Description": "Randomize one colour family on each sprite, independently of the whole-sprite Colours tint.\rApplies to enemies, enabled Townspeople and enabled NPC Flats. Off by default.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": false,
+                    "Name": "Enabled",
+                    "Description": "Enable selective hue variation. Only matching coloured pixels change hue; shading and transparency are retained.\rGhosts and unsupported custom shaders keep their original rendering.\rMatching colours anywhere on the sprite can change, including skin, hair and clothing.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Options": [
+                        "Red",
+                        "Orange",
+                        "Yellow",
+                        "Green",
+                        "Cyan",
+                        "Blue",
+                        "Purple"
+                    ],
+                    "Value": 5,
+                    "Name": "Colour",
+                    "Description": "Source colour to match on the original sprite. Blue is the default.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                },
+                {
+                    "Min": 1,
+                    "Max": 90,
+                    "Value": 30,
+                    "Name": "RangeDegrees",
+                    "Description": "Match hues this many degrees either side of the selected colour, with a soft edge.\rSmaller ranges isolate colours more closely. Near-grey pixels are protected.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 180,
+                    "Value": 180,
+                    "Name": "ShiftDegrees",
+                    "Description": "Largest random hue shift in either direction, in degrees.\r180 allows the full colour wheel; 0 leaves hues unchanged.\rA sprite uses one consistent shift across every frame and facing.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                }
+            ],
+            "$version": "v1"
+        }
+    ]
+}

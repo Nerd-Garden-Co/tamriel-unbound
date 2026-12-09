@@ -1,0 +1,2008 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE SkillBooks.SkillBooks (fields: ['mod', 'playerEntity', 'ReadPrompt'])
+
+---- SkillBooks::Init rva=2050
+  maxstack=4 locals_sig=None size=255
+  IL_025c: ldarg.0        
+  IL_025d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0262: stsfld         SkillBooks::mod
+  IL_0267: ldsfld         SkillBooks::mod
+  IL_026c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0271: newobj         UnityEngine.GameObject::.ctor
+  IL_0276: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027b: pop            
+  IL_027c: ldsfld         SkillBooks::mod
+  IL_0281: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0286: ldstr          "General"
+  IL_028b: ldstr          "ReadingPrompt"
+  IL_0290: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0295: stsfld         SkillBooks::ReadPrompt
+  IL_029a: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_029f: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_02a4: ldc.i4         551
+  IL_02a9: ldc.i4.s       9
+  IL_02ab: ldtoken        typedef:SkillBooks.BasicSkillBook
+  IL_02b0: call           System.Type::GetTypeFromHandle
+  IL_02b5: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_02ba: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_02bf: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_02c4: ldc.i4         552
+  IL_02c9: ldc.i4.s       9
+  IL_02cb: ldtoken        typedef:SkillBooks.AdvancedSkillBook
+  IL_02d0: call           System.Type::GetTypeFromHandle
+  IL_02d5: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_02da: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_02df: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_02e4: ldc.i4         553
+  IL_02e9: ldc.i4.s       9
+  IL_02eb: ldtoken        typedef:SkillBooks.BasicMagicBook
+  IL_02f0: call           System.Type::GetTypeFromHandle
+  IL_02f5: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_02fa: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_02ff: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0304: ldc.i4         554
+  IL_0309: ldc.i4.s       9
+  IL_030b: ldtoken        typedef:SkillBooks.AdvancedMagicBook
+  IL_0310: call           System.Type::GetTypeFromHandle
+  IL_0315: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_031a: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::OnLootSpawned
+  IL_031f: ldnull         
+  IL_0320: ldftn          SkillBooks::AddSkillBooks_OnLootSpawned
+  IL_0326: newobj         ::.ctor
+  IL_032b: call           System.Delegate::Combine
+  IL_0330: castclass      typespec:1b000003
+  IL_0335: stsfld         DaggerfallWorkshop.Game.PlayerActivate::OnLootSpawned
+  IL_033a: ldsfld         DaggerfallWorkshop.Game.EnemyDeath::OnEnemyDeath
+  IL_033f: ldnull         
+  IL_0340: ldftn          SkillBooks::SkillBookLoot_OnEnemyDeath
+  IL_0346: newobj         System.EventHandler::.ctor
+  IL_034b: call           System.Delegate::Combine
+  IL_0350: castclass      typeref:System.EventHandler
+  IL_0355: stsfld         DaggerfallWorkshop.Game.EnemyDeath::OnEnemyDeath
+  IL_035a: ret            
+
+---- SkillBooks::Awake rva=215b
+  maxstack=8 locals_sig=None size=22
+  IL_035c: ldsfld         SkillBooks::mod
+  IL_0361: ldc.i4.1       
+  IL_0362: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0367: ldstr          "[SkillBooks] Ready"
+  IL_036c: call           UnityEngine.Debug::Log
+  IL_0371: ret            
+
+---- SkillBooks::Start rva=2172
+  maxstack=8 locals_sig=None size=6
+  IL_0373: call           SkillBooks::RegisterSBCommands
+  IL_0378: ret            
+
+---- SkillBooks::ReadingBook rva=217c
+  maxstack=5 locals_sig=token(0x11000001) size=1007
+  IL_0388: ldarg.0        
+  IL_0389: call           SkillBooks::GetSkillList
+  IL_038e: newobj         ::.ctor
+  IL_0393: stloc.0        
+  IL_0394: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0399: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_039e: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_03a3: stloc.1        
+  IL_03a4: ldarg.0        
+  IL_03a5: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_03aa: ldc.i4         552
+  IL_03af: beq.s          960
+  IL_03b1: ldarg.0        
+  IL_03b2: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_03b7: ldc.i4         554
+  IL_03bc: ceq            
+  IL_03be: br.s           961
+  IL_03c0: ldc.i4.1       
+  IL_03c1: stloc.2        
+  IL_03c2: ldc.i4.1       
+  IL_03c3: stloc.3        
+  IL_03c4: ldc.i4.0       
+  IL_03c5: stloc.s        local(0x0004)
+  IL_03c7: callvirt       ::GetEnumerator
+  IL_03cc: stloc.s        local(0x0005)
+  IL_03ce: br             1203
+  IL_03d3: ldloca.s       local(0x0005)
+  IL_03d5: call           ::get_Current
+  IL_03da: stloc.s        local(0x0006)
+  IL_03dc: ldc.i4.0       
+  IL_03dd: stloc.s        local(0x0007)
+  IL_03df: ldc.i4.0       
+  IL_03e0: stloc.s        local(0x0008)
+  IL_03e2: ldsfld         SkillBooks::playerEntity
+  IL_03e7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::GetPrimarySkills
+  IL_03ec: ldloc.s        local(0x0006)
+  IL_03ee: callvirt       ::Contains
+  IL_03f3: brfalse.s      1022
+  IL_03f5: ldloc.s        local(0x0007)
+  IL_03f7: ldc.i4.s       70
+  IL_03f9: add            
+  IL_03fa: stloc.s        local(0x0007)
+  IL_03fc: br.s           1085
+  IL_03fe: ldsfld         SkillBooks::playerEntity
+  IL_0403: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::GetMajorSkills
+  IL_0408: ldloc.s        local(0x0006)
+  IL_040a: callvirt       ::Contains
+  IL_040f: brfalse.s      1050
+  IL_0411: ldloc.s        local(0x0007)
+  IL_0413: ldc.i4.s       60
+  IL_0415: add            
+  IL_0416: stloc.s        local(0x0007)
+  IL_0418: br.s           1085
+  IL_041a: ldsfld         SkillBooks::playerEntity
+  IL_041f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::GetMinorSkills
+  IL_0424: ldloc.s        local(0x0006)
+  IL_0426: callvirt       ::Contains
+  IL_042b: brfalse.s      1078
+  IL_042d: ldloc.s        local(0x0007)
+  IL_042f: ldc.i4.s       50
+  IL_0431: add            
+  IL_0432: stloc.s        local(0x0007)
+  IL_0434: br.s           1085
+  IL_0436: ldloc.s        local(0x0007)
+  IL_0438: ldc.i4.s       40
+  IL_043a: add            
+  IL_043b: stloc.s        local(0x0007)
+  IL_043d: ldloc.2        
+  IL_043e: brfalse.s      1102
+  IL_0440: ldloc.s        local(0x0007)
+  IL_0442: ldc.i4.s       20
+  IL_0444: add            
+  IL_0445: stloc.s        local(0x0007)
+  IL_0447: ldloc.s        local(0x0008)
+  IL_0449: ldc.i4.s       40
+  IL_044b: add            
+  IL_044c: stloc.s        local(0x0008)
+  IL_044e: ldsfld         SkillBooks::playerEntity
+  IL_0453: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0458: ldloc.s        local(0x0006)
+  IL_045a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_045f: ldloc.s        local(0x0007)
+  IL_0461: bgt.s          1179
+  IL_0463: ldsfld         SkillBooks::playerEntity
+  IL_0468: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_046d: ldloc.s        local(0x0006)
+  IL_046f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0474: ldloc.s        local(0x0008)
+  IL_0476: blt.s          1179
+  IL_0478: ldc.i4.0       
+  IL_0479: stloc.3        
+  IL_047a: ldloc.s        local(0x0006)
+  IL_047c: ldloc.2        
+  IL_047d: call           SkillBooks::TrainSkill
+  IL_0482: ldloc.0        
+  IL_0483: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0488: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_048d: ldloc.s        local(0x0006)
+  IL_048f: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetSkillName
+  IL_0494: callvirt       ::Add
+  IL_0499: br.s           1203
+  IL_049b: ldsfld         SkillBooks::playerEntity
+  IL_04a0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_04a5: ldloc.s        local(0x0006)
+  IL_04a7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_04ac: ldloc.s        local(0x0007)
+  IL_04ae: blt.s          1203
+  IL_04b0: ldc.i4.1       
+  IL_04b1: stloc.s        local(0x0004)
+  IL_04b3: ldloca.s       local(0x0005)
+  IL_04b5: call           ::MoveNext
+  IL_04ba: brtrue         979
+  IL_04bf: leave.s        1231
+  IL_04c1: ldloca.s       local(0x0005)
+  IL_04c3: constrained.   typespec:1b000006
+  IL_04c9: callvirt       System.IDisposable::Dispose
+  IL_04ce: endfinally     
+  IL_04cf: ldloc.3        
+  IL_04d0: brfalse.s      1256
+  IL_04d2: ldloc.s        local(0x0004)
+  IL_04d4: brtrue.s       1256
+  IL_04d6: ldstr          "This book is too advanced for you."
+  IL_04db: ldc.i4.0       
+  IL_04dc: ldnull         
+  IL_04dd: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_04e2: pop            
+  IL_04e3: br             1723
+  IL_04e8: ldloc.1        
+  IL_04e9: ldc.r4         3600.0
+  IL_04ee: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::RaiseTime
+  IL_04f3: ldloc.0        
+  IL_04f4: callvirt       ::get_Count
+  IL_04f9: stloc.s        local(0x0009)
+  IL_04fb: ldarg.0        
+  IL_04fc: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0501: ldc.i4         553
+  IL_0506: beq.s          1301
+  IL_0508: ldarg.0        
+  IL_0509: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_050e: ldc.i4         554
+  IL_0513: bne.un.s       1330
+  IL_0515: ldsfld         SkillBooks::playerEntity
+  IL_051a: dup            
+  IL_051b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentMagicka
+  IL_0520: ldsfld         SkillBooks::playerEntity
+  IL_0525: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_052a: ldc.i4.4       
+  IL_052b: div            
+  IL_052c: sub            
+  IL_052d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_0532: ldsfld         SkillBooks::playerEntity
+  IL_0537: ldc.i4         990
+  IL_053c: ldc.i4.0       
+  IL_053d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::DecreaseFatigue
+  IL_0542: pop            
+  IL_0543: ldarg.0        
+  IL_0544: dup            
+  IL_0545: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_054a: ldc.i4.1       
+  IL_054b: sub            
+  IL_054c: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0551: ldarg.0        
+  IL_0552: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0557: ldc.i4.0       
+  IL_0558: bgt            1515
+  IL_055d: ldsfld         SkillBooks::playerEntity
+  IL_0562: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0567: ldarg.0        
+  IL_0568: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_056d: brfalse.s      1409
+  IL_056f: ldsfld         SkillBooks::playerEntity
+  IL_0574: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0579: ldarg.0        
+  IL_057a: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_057f: br.s           1425
+  IL_0581: ldsfld         SkillBooks::playerEntity
+  IL_0586: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_WagonItems
+  IL_058b: ldarg.0        
+  IL_058c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_0591: ldarg.0        
+  IL_0592: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0597: ldc.i4         554
+  IL_059c: bne.un.s       1453
+  IL_059e: ldstr          "The tablet cracks, and the magic energies within fades away."
+  IL_05a3: ldc.i4.0       
+  IL_05a4: ldnull         
+  IL_05a5: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_05aa: pop            
+  IL_05ab: br.s           1494
+  IL_05ad: ldarg.0        
+  IL_05ae: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_05b3: ldc.i4         553
+  IL_05b8: bne.un.s       1481
+  IL_05ba: ldstr          "The tomes have become so worn you are no longer able to decipher them."
+  IL_05bf: ldc.i4.0       
+  IL_05c0: ldnull         
+  IL_05c1: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_05c6: pop            
+  IL_05c7: br.s           1494
+  IL_05c9: ldstr          "The book is so old and worn it has become unreadable."
+  IL_05ce: ldc.i4.0       
+  IL_05cf: ldnull         
+  IL_05d0: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_05d5: pop            
+  IL_05d6: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_05db: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_05e0: ldc.i4.1       
+  IL_05e1: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_05e6: br             1723
+  IL_05eb: ldloc.s        local(0x0009)
+  IL_05ed: ldc.i4.3       
+  IL_05ee: bne.un.s       1603
+  IL_05f0: ldc.i4.7       
+  IL_05f1: newarr         typeref:System.String
+  IL_05f6: dup            
+  IL_05f7: ldc.i4.0       
+  IL_05f8: ldstr          "You learn more about the skills "
+  IL_05fd: stelem.ref     
+  IL_05fe: dup            
+  IL_05ff: ldc.i4.1       
+  IL_0600: ldloc.0        
+  IL_0601: ldc.i4.0       
+  IL_0602: callvirt       ::get_Item
+  IL_0607: stelem.ref     
+  IL_0608: dup            
+  IL_0609: ldc.i4.2       
+  IL_060a: ldstr          ", "
+  IL_060f: stelem.ref     
+  IL_0610: dup            
+  IL_0611: ldc.i4.3       
+  IL_0612: ldloc.0        
+  IL_0613: ldc.i4.1       
+  IL_0614: callvirt       ::get_Item
+  IL_0619: stelem.ref     
+  IL_061a: dup            
+  IL_061b: ldc.i4.4       
+  IL_061c: ldstr          " and "
+  IL_0621: stelem.ref     
+  IL_0622: dup            
+  IL_0623: ldc.i4.5       
+  IL_0624: ldloc.0        
+  IL_0625: ldc.i4.2       
+  IL_0626: callvirt       ::get_Item
+  IL_062b: stelem.ref     
+  IL_062c: dup            
+  IL_062d: ldc.i4.6       
+  IL_062e: ldstr          "."
+  IL_0633: stelem.ref     
+  IL_0634: call           System.String::Concat
+  IL_0639: ldc.i4.0       
+  IL_063a: ldnull         
+  IL_063b: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0640: pop            
+  IL_0641: br.s           1723
+  IL_0643: ldloc.s        local(0x0009)
+  IL_0645: ldc.i4.2       
+  IL_0646: bne.un.s       1673
+  IL_0648: ldc.i4.5       
+  IL_0649: newarr         typeref:System.String
+  IL_064e: dup            
+  IL_064f: ldc.i4.0       
+  IL_0650: ldstr          "You learn more about the skills "
+  IL_0655: stelem.ref     
+  IL_0656: dup            
+  IL_0657: ldc.i4.1       
+  IL_0658: ldloc.0        
+  IL_0659: ldc.i4.0       
+  IL_065a: callvirt       ::get_Item
+  IL_065f: stelem.ref     
+  IL_0660: dup            
+  IL_0661: ldc.i4.2       
+  IL_0662: ldstr          " and "
+  IL_0667: stelem.ref     
+  IL_0668: dup            
+  IL_0669: ldc.i4.3       
+  IL_066a: ldloc.0        
+  IL_066b: ldc.i4.1       
+  IL_066c: callvirt       ::get_Item
+  IL_0671: stelem.ref     
+  IL_0672: dup            
+  IL_0673: ldc.i4.4       
+  IL_0674: ldstr          "."
+  IL_0679: stelem.ref     
+  IL_067a: call           System.String::Concat
+  IL_067f: ldc.i4.0       
+  IL_0680: ldnull         
+  IL_0681: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0686: pop            
+  IL_0687: br.s           1723
+  IL_0689: ldloc.s        local(0x0009)
+  IL_068b: ldc.i4.1       
+  IL_068c: bne.un.s       1710
+  IL_068e: ldstr          "You learn more about the skill "
+  IL_0693: ldloc.0        
+  IL_0694: ldc.i4.0       
+  IL_0695: callvirt       ::get_Item
+  IL_069a: ldstr          "."
+  IL_069f: call           System.String::Concat
+  IL_06a4: ldc.i4.0       
+  IL_06a5: ldnull         
+  IL_06a6: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_06ab: pop            
+  IL_06ac: br.s           1723
+  IL_06ae: ldstr          "You spend an hour reading, but learn nothing new."
+  IL_06b3: ldc.i4.0       
+  IL_06b4: ldnull         
+  IL_06b5: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_06ba: pop            
+  IL_06bb: ldarg.0        
+  IL_06bc: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_06c1: ldc.i4.0       
+  IL_06c2: ble            1910
+  IL_06c7: ldarg.0        
+  IL_06c8: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_06cd: ldc.i4         553
+  IL_06d2: bne.un         1910
+  IL_06d7: ldarg.0        
+  IL_06d8: callvirt       System.Object::GetType
+  IL_06dd: ldtoken        typedef:SkillBooks.BasicSkillBook
+  IL_06e2: call           System.Type::GetTypeFromHandle
+  IL_06e7: call           System.Type::op_Equality
+  IL_06ec: brfalse        1910
+  IL_06f1: ldc.i4.s       9
+  IL_06f3: ldc.i4         553
+  IL_06f8: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_06fd: stloc.s        local(0x000A)
+  IL_06ff: ldloc.s        local(0x000A)
+  IL_0701: ldarg.0        
+  IL_0702: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0707: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_070c: ldsfld         SkillBooks::playerEntity
+  IL_0711: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0716: ldarg.0        
+  IL_0717: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Contains
+  IL_071c: brfalse.s      1859
+  IL_071e: ldsfld         SkillBooks::playerEntity
+  IL_0723: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0728: ldarg.0        
+  IL_0729: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_072e: ldsfld         SkillBooks::playerEntity
+  IL_0733: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0738: ldloc.s        local(0x000A)
+  IL_073a: ldc.i4.2       
+  IL_073b: ldc.i4.0       
+  IL_073c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0741: br.s           1894
+  IL_0743: ldsfld         SkillBooks::playerEntity
+  IL_0748: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_WagonItems
+  IL_074d: ldarg.0        
+  IL_074e: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_0753: ldsfld         SkillBooks::playerEntity
+  IL_0758: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_WagonItems
+  IL_075d: ldloc.s        local(0x000A)
+  IL_075f: ldc.i4.2       
+  IL_0760: ldc.i4.0       
+  IL_0761: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0766: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_076b: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_0770: ldc.i4.1       
+  IL_0771: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_0776: ret            
+
+---- SkillBooks::TrainSkill rva=2588
+  maxstack=3 locals_sig=token(0x11000002) size=62
+  IL_0794: ldsfld         SkillBooks::playerEntity
+  IL_0799: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_079e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_07a3: ldc.i4.s       10
+  IL_07a5: div            
+  IL_07a6: stloc.0        
+  IL_07a7: ldarg.1        
+  IL_07a8: brtrue.s       1965
+  IL_07aa: ldc.i4.0       
+  IL_07ab: br.s           1966
+  IL_07ad: ldc.i4.5       
+  IL_07ae: stloc.1        
+  IL_07af: ldarg.0        
+  IL_07b0: call           DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetAdvancementMultiplier
+  IL_07b5: stloc.2        
+  IL_07b6: ldloc.0        
+  IL_07b7: ldc.i4.1       
+  IL_07b8: sub            
+  IL_07b9: ldloc.0        
+  IL_07ba: ldloc.1        
+  IL_07bb: add            
+  IL_07bc: call           UnityEngine.Random::Range
+  IL_07c1: ldloc.2        
+  IL_07c2: mul            
+  IL_07c3: conv.i2        
+  IL_07c4: stloc.3        
+  IL_07c5: ldsfld         SkillBooks::playerEntity
+  IL_07ca: ldarg.0        
+  IL_07cb: ldloc.3        
+  IL_07cc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_07d1: ret            
+
+---- SkillBooks::GetSkillList rva=25d4
+  maxstack=2 locals_sig=token(0x11000003) size=320
+  IL_07e0: newobj         ::.ctor
+  IL_07e5: stloc.0        
+  IL_07e6: ldarg.0        
+  IL_07e7: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_07ec: stloc.1        
+  IL_07ed: ldloc.1        
+  IL_07ee: switch         [2096, 2122, 2148, 2166, 2191, 2208, 2217, 2226, 2236, 2261, 2284, 2293, 2311, 2321]
+  IL_082b: br             2334
+  IL_0830: ldloc.0        
+  IL_0831: ldc.i4.s       31
+  IL_0833: callvirt       ::Add
+  IL_0838: ldloc.0        
+  IL_0839: ldc.i4.s       32
+  IL_083b: callvirt       ::Add
+  IL_0840: ldloc.0        
+  IL_0841: ldc.i4.s       29
+  IL_0843: callvirt       ::Add
+  IL_0848: ldloc.0        
+  IL_0849: ret            
+  IL_084a: ldloc.0        
+  IL_084b: ldc.i4.s       30
+  IL_084d: callvirt       ::Add
+  IL_0852: ldloc.0        
+  IL_0853: ldc.i4.s       28
+  IL_0855: callvirt       ::Add
+  IL_085a: ldloc.0        
+  IL_085b: ldc.i4.s       19
+  IL_085d: callvirt       ::Add
+  IL_0862: ldloc.0        
+  IL_0863: ret            
+  IL_0864: ldloc.0        
+  IL_0865: ldc.i4.s       33
+  IL_0867: callvirt       ::Add
+  IL_086c: ldloc.0        
+  IL_086d: ldc.i4.s       16
+  IL_086f: callvirt       ::Add
+  IL_0874: ldloc.0        
+  IL_0875: ret            
+  IL_0876: ldloc.0        
+  IL_0877: ldc.i4.3       
+  IL_0878: callvirt       ::Add
+  IL_087d: ldloc.0        
+  IL_087e: ldc.i4.s       17
+  IL_0880: callvirt       ::Add
+  IL_0885: ldloc.0        
+  IL_0886: ldc.i4.s       18
+  IL_0888: callvirt       ::Add
+  IL_088d: ldloc.0        
+  IL_088e: ret            
+  IL_088f: ldloc.0        
+  IL_0890: ldc.i4.0       
+  IL_0891: callvirt       ::Add
+  IL_0896: ldloc.0        
+  IL_0897: ldc.i4.s       34
+  IL_0899: callvirt       ::Add
+  IL_089e: ldloc.0        
+  IL_089f: ret            
+  IL_08a0: ldloc.0        
+  IL_08a1: ldc.i4.1       
+  IL_08a2: callvirt       ::Add
+  IL_08a7: ldloc.0        
+  IL_08a8: ret            
+  IL_08a9: ldloc.0        
+  IL_08aa: ldc.i4.2       
+  IL_08ab: callvirt       ::Add
+  IL_08b0: ldloc.0        
+  IL_08b1: ret            
+  IL_08b2: ldloc.0        
+  IL_08b3: ldc.i4.s       14
+  IL_08b5: callvirt       ::Add
+  IL_08ba: ldloc.0        
+  IL_08bb: ret            
+  IL_08bc: ldloc.0        
+  IL_08bd: ldc.i4.s       11
+  IL_08bf: callvirt       ::Add
+  IL_08c4: ldloc.0        
+  IL_08c5: ldc.i4.s       10
+  IL_08c7: callvirt       ::Add
+  IL_08cc: ldloc.0        
+  IL_08cd: ldc.i4.8       
+  IL_08ce: callvirt       ::Add
+  IL_08d3: ldloc.0        
+  IL_08d4: ret            
+  IL_08d5: ldloc.0        
+  IL_08d6: ldc.i4.7       
+  IL_08d7: callvirt       ::Add
+  IL_08dc: ldloc.0        
+  IL_08dd: ldc.i4.5       
+  IL_08de: callvirt       ::Add
+  IL_08e3: ldloc.0        
+  IL_08e4: ldc.i4.6       
+  IL_08e5: callvirt       ::Add
+  IL_08ea: ldloc.0        
+  IL_08eb: ret            
+  IL_08ec: ldloc.0        
+  IL_08ed: ldc.i4.4       
+  IL_08ee: callvirt       ::Add
+  IL_08f3: ldloc.0        
+  IL_08f4: ret            
+  IL_08f5: ldloc.0        
+  IL_08f6: ldc.i4.s       9
+  IL_08f8: callvirt       ::Add
+  IL_08fd: ldloc.0        
+  IL_08fe: ldc.i4.s       12
+  IL_0900: callvirt       ::Add
+  IL_0905: ldloc.0        
+  IL_0906: ret            
+  IL_0907: ldloc.0        
+  IL_0908: ldc.i4.s       13
+  IL_090a: callvirt       ::Add
+  IL_090f: ldloc.0        
+  IL_0910: ret            
+  IL_0911: ldloc.0        
+  IL_0912: call           SkillBooks::GetThreeRandomMagicSkills
+  IL_0917: callvirt       ::AddRange
+  IL_091c: ldloc.0        
+  IL_091d: ret            
+  IL_091e: ldloc.0        
+  IL_091f: ret            
+
+---- SkillBooks::GetMagicSkills rva=2720
+  maxstack=8 locals_sig=None size=8
+  IL_0921: ldc.i4.s       -2
+  IL_0923: newobj         <GetMagicSkills>d__9::.ctor
+  IL_0928: ret            
+
+---- SkillBooks::GetThreeRandomMagicSkills rva=272c
+  maxstack=3 locals_sig=token(0x11000004) size=46
+  IL_0938: newobj         <>c__DisplayClass10_0::.ctor
+  IL_093d: stloc.0        
+  IL_093e: ldloc.0        
+  IL_093f: newobj         System.Random::.ctor
+  IL_0944: stfld          <>c__DisplayClass10_0::rng
+  IL_0949: call           SkillBooks::GetMagicSkills
+  IL_094e: ldloc.0        
+  IL_094f: ldftn          <>c__DisplayClass10_0::<GetThreeRandomMagicSkills>b__0
+  IL_0955: newobj         ::.ctor
+  IL_095a: call           methodspec:System.Linq.Enumerable::OrderBy
+  IL_095f: ldc.i4.3       
+  IL_0960: call           methodspec:System.Linq.Enumerable::Take
+  IL_0965: ret            
+
+---- SkillBooks::SkillBookLoot_OnEnemyDeath rva=2768
+  maxstack=4 locals_sig=token(0x11000005) size=327
+  IL_0974: ldarg.0        
+  IL_0975: isinst         typeref:DaggerfallWorkshop.Game.EnemyDeath
+  IL_097a: stloc.0        
+  IL_097b: ldloc.0        
+  IL_097c: ldnull         
+  IL_097d: call           UnityEngine.Object::op_Inequality
+  IL_0982: brfalse        2746
+  IL_0987: ldloc.0        
+  IL_0988: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_098d: stloc.1        
+  IL_098e: ldloc.1        
+  IL_098f: ldnull         
+  IL_0990: call           UnityEngine.Object::op_Inequality
+  IL_0995: brfalse        2746
+  IL_099a: ldloc.1        
+  IL_099b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_09a0: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_09a5: stloc.2        
+  IL_09a6: ldloc.2        
+  IL_09a7: brfalse        2746
+  IL_09ac: ldloc.2        
+  IL_09ad: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_09b2: ldfld          DaggerfallWorkshop.MobileEnemy::Affinity
+  IL_09b7: ldc.i4.8       
+  IL_09b8: beq.s          2511
+  IL_09ba: ldloc.2        
+  IL_09bb: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_09c0: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_09c5: call           SkillBooks::HumanoidCheck
+  IL_09ca: brfalse        2746
+  IL_09cf: ldc.i4.1       
+  IL_09d0: ldc.i4.s       90
+  IL_09d2: call           UnityEngine.Random::Range
+  IL_09d7: ldsfld         SkillBooks::playerEntity
+  IL_09dc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_09e1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_09e6: ldc.i4.s       10
+  IL_09e8: div            
+  IL_09e9: add            
+  IL_09ea: stloc.3        
+  IL_09eb: ldc.i4.0       
+  IL_09ec: stloc.s        local(0x0004)
+  IL_09ee: ldloc.2        
+  IL_09ef: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_09f4: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_09f9: ldc.i4.s       127
+  IL_09fb: ble.s          2577
+  IL_09fd: ldloc.2        
+  IL_09fe: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_0a03: ldfld          DaggerfallWorkshop.MobileEnemy::ID
+  IL_0a08: ldc.i4         132
+  IL_0a0d: clt            
+  IL_0a0f: br.s           2578
+  IL_0a11: ldc.i4.0       
+  IL_0a12: stloc.s        local(0x0005)
+  IL_0a14: ldloc.s        local(0x0005)
+  IL_0a16: brfalse.s      2589
+  IL_0a18: ldloc.3        
+  IL_0a19: ldc.i4.s       10
+  IL_0a1b: add            
+  IL_0a1c: stloc.3        
+  IL_0a1d: ldloc.3        
+  IL_0a1e: ldc.i4.s       95
+  IL_0a20: ble.s          2638
+  IL_0a22: ldc.i4.1       
+  IL_0a23: ldc.i4.s       20
+  IL_0a25: call           UnityEngine.Random::Range
+  IL_0a2a: stloc.s        local(0x0006)
+  IL_0a2c: ldloc.s        local(0x0005)
+  IL_0a2e: brfalse.s      2614
+  IL_0a30: ldloc.s        local(0x0006)
+  IL_0a32: ldc.i4.2       
+  IL_0a33: add            
+  IL_0a34: stloc.s        local(0x0006)
+  IL_0a36: ldloc.s        local(0x0006)
+  IL_0a38: ldc.i4.s       19
+  IL_0a3a: bge.s          2629
+  IL_0a3c: ldc.i4         552
+  IL_0a41: stloc.s        local(0x0004)
+  IL_0a43: br.s           2685
+  IL_0a45: ldc.i4         554
+  IL_0a4a: stloc.s        local(0x0004)
+  IL_0a4c: br.s           2685
+  IL_0a4e: ldloc.3        
+  IL_0a4f: ldc.i4.s       90
+  IL_0a51: ble.s          2685
+  IL_0a53: ldc.i4.1       
+  IL_0a54: ldc.i4.s       20
+  IL_0a56: call           UnityEngine.Random::Range
+  IL_0a5b: stloc.s        local(0x0007)
+  IL_0a5d: ldloc.s        local(0x0005)
+  IL_0a5f: brfalse.s      2663
+  IL_0a61: ldloc.s        local(0x0007)
+  IL_0a63: ldc.i4.2       
+  IL_0a64: add            
+  IL_0a65: stloc.s        local(0x0007)
+  IL_0a67: ldloc.s        local(0x0007)
+  IL_0a69: ldc.i4.s       19
+  IL_0a6b: bge.s          2678
+  IL_0a6d: ldc.i4         551
+  IL_0a72: stloc.s        local(0x0004)
+  IL_0a74: br.s           2685
+  IL_0a76: ldc.i4         553
+  IL_0a7b: stloc.s        local(0x0004)
+  IL_0a7d: ldloc.s        local(0x0004)
+  IL_0a7f: ldc.i4         550
+  IL_0a84: ble.s          2746
+  IL_0a86: ldc.i4.s       9
+  IL_0a88: ldloc.s        local(0x0004)
+  IL_0a8a: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0a8f: stloc.s        local(0x0008)
+  IL_0a91: ldloc.s        local(0x0008)
+  IL_0a93: dup            
+  IL_0a94: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0a99: ldc.i4.1       
+  IL_0a9a: ldc.i4.5       
+  IL_0a9b: call           UnityEngine.Random::Range
+  IL_0aa0: div            
+  IL_0aa1: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0aa6: ldloc.1        
+  IL_0aa7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_CorpseLootContainer
+  IL_0aac: callvirt       DaggerfallWorkshop.DaggerfallLoot::get_Items
+  IL_0ab1: ldloc.s        local(0x0008)
+  IL_0ab3: ldc.i4.2       
+  IL_0ab4: ldc.i4.0       
+  IL_0ab5: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0aba: ret            
+
+---- SkillBooks::HumanoidCheck rva=28bb
+  maxstack=8 locals_sig=None size=37
+  IL_0abc: ldarg.0        
+  IL_0abd: ldc.i4.s       12
+  IL_0abf: bgt.s          2766
+  IL_0ac1: ldarg.0        
+  IL_0ac2: ldc.i4.7       
+  IL_0ac3: sub            
+  IL_0ac4: ldc.i4.1       
+  IL_0ac5: ble.un.s       2781
+  IL_0ac7: ldarg.0        
+  IL_0ac8: ldc.i4.s       12
+  IL_0aca: beq.s          2781
+  IL_0acc: br.s           2783
+  IL_0ace: ldarg.0        
+  IL_0acf: ldc.i4.s       16
+  IL_0ad1: beq.s          2781
+  IL_0ad3: ldarg.0        
+  IL_0ad4: ldc.i4.s       21
+  IL_0ad6: beq.s          2781
+  IL_0ad8: ldarg.0        
+  IL_0ad9: ldc.i4.s       24
+  IL_0adb: bne.un.s       2783
+  IL_0add: ldc.i4.1       
+  IL_0ade: ret            
+  IL_0adf: ldc.i4.0       
+  IL_0ae0: ret            
+
+---- SkillBooks::AddSkillBooks_OnLootSpawned rva=28e4
+  maxstack=4 locals_sig=token(0x11000006) size=264
+  IL_0af0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0af5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0afa: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_0aff: stloc.0        
+  IL_0b00: ldloc.0        
+  IL_0b01: ldnull         
+  IL_0b02: call           UnityEngine.Object::op_Inequality
+  IL_0b07: brfalse        3063
+  IL_0b0c: ldarg.1        
+  IL_0b0d: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::ContainerType
+  IL_0b12: ldc.i4.4       
+  IL_0b13: bne.un         3063
+  IL_0b18: ldloc.0        
+  IL_0b19: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0b1e: ldfld          BuildingData::BuildingType
+  IL_0b23: ldc.i4.5       
+  IL_0b24: bne.un         3063
+  IL_0b29: ldc.i4.2       
+  IL_0b2a: stloc.1        
+  IL_0b2b: ldloc.0        
+  IL_0b2c: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0b31: ldfld          BuildingData::Quality
+  IL_0b36: stloc.3        
+  IL_0b37: ldloc.3        
+  IL_0b38: ldc.i4.5       
+  IL_0b39: sub            
+  IL_0b3a: switch         [2945, 2945, 2945, 2945, 2949, 2949, 2949, 2949, 2953, 2953, 2953, 2953, 2957, 2957, 2957, 2957]
+  IL_0b7f: br.s           2959
+  IL_0b81: ldc.i4.3       
+  IL_0b82: stloc.1        
+  IL_0b83: br.s           2959
+  IL_0b85: ldc.i4.4       
+  IL_0b86: stloc.1        
+  IL_0b87: br.s           2959
+  IL_0b89: ldc.i4.5       
+  IL_0b8a: stloc.1        
+  IL_0b8b: br.s           2959
+  IL_0b8d: ldc.i4.6       
+  IL_0b8e: stloc.1        
+  IL_0b8f: ldc.i4.0       
+  IL_0b90: ldloc.1        
+  IL_0b91: call           UnityEngine.Random::Range
+  IL_0b96: stloc.2        
+  IL_0b97: br.s           3059
+  IL_0b99: ldc.i4.1       
+  IL_0b9a: ldc.i4.s       101
+  IL_0b9c: call           UnityEngine.Random::Range
+  IL_0ba1: stloc.s        local(0x0004)
+  IL_0ba3: ldc.i4         551
+  IL_0ba8: stloc.s        local(0x0005)
+  IL_0baa: ldloc.s        local(0x0004)
+  IL_0bac: ldc.i4.s       95
+  IL_0bae: ble.s          3001
+  IL_0bb0: ldc.i4         554
+  IL_0bb5: stloc.s        local(0x0005)
+  IL_0bb7: br.s           3029
+  IL_0bb9: ldloc.s        local(0x0004)
+  IL_0bbb: ldc.i4.s       85
+  IL_0bbd: ble.s          3016
+  IL_0bbf: ldc.i4         553
+  IL_0bc4: stloc.s        local(0x0005)
+  IL_0bc6: br.s           3029
+  IL_0bc8: ldloc.s        local(0x0004)
+  IL_0bca: ldc.i4.s       60
+  IL_0bcc: ble.s          3029
+  IL_0bce: ldc.i4         552
+  IL_0bd3: stloc.s        local(0x0005)
+  IL_0bd5: ldc.i4.s       9
+  IL_0bd7: ldloc.s        local(0x0005)
+  IL_0bd9: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0bde: stloc.s        local(0x0006)
+  IL_0be0: ldarg.1        
+  IL_0be1: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::Loot
+  IL_0be6: ldloc.s        local(0x0006)
+  IL_0be8: ldc.i4.2       
+  IL_0be9: ldc.i4.0       
+  IL_0bea: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0bef: ldloc.2        
+  IL_0bf0: ldc.i4.1       
+  IL_0bf1: sub            
+  IL_0bf2: stloc.2        
+  IL_0bf3: ldloc.2        
+  IL_0bf4: ldc.i4.0       
+  IL_0bf5: bgt.s          2969
+  IL_0bf7: ret            
+
+---- SkillBooks::RegisterSBCommands rva=29f8
+  maxstack=5 locals_sig=token(0x11000007) size=101
+  IL_0c04: ldstr          "[SkillBooks] Trying to register console commands."
+  IL_0c09: call           UnityEngine.Debug::Log
+  IL_0c0e: ldsfld         AddBasicSkillBook::command
+  IL_0c13: ldsfld         AddBasicSkillBook::description
+  IL_0c18: ldsfld         AddBasicSkillBook::usage
+  IL_0c1d: ldnull         
+  IL_0c1e: ldftn          AddBasicSkillBook::Execute
+  IL_0c24: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_0c29: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_0c2e: ldsfld         AddAdvSkillBook::command
+  IL_0c33: ldsfld         AddAdvSkillBook::description
+  IL_0c38: ldsfld         AddAdvSkillBook::usage
+  IL_0c3d: ldnull         
+  IL_0c3e: ldftn          AddAdvSkillBook::Execute
+  IL_0c44: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_0c49: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_0c4e: leave.s        3176
+  IL_0c50: stloc.0        
+  IL_0c51: ldstr          "Error Registering SkillBooks Console commands: {0}"
+  IL_0c56: ldloc.0        
+  IL_0c57: callvirt       System.Exception::get_Message
+  IL_0c5c: call           System.String::Format
+  IL_0c61: call           UnityEngine.Debug::LogError
+  IL_0c66: leave.s        3176
+  IL_0c68: ret            
+
+---- SkillBooks::.ctor rva=2a7c
+  maxstack=8 locals_sig=None size=7
+  IL_0c7d: ldarg.0        
+  IL_0c7e: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0c83: ret            
+
+---- SkillBooks::.cctor rva=2a84
+  maxstack=8 locals_sig=None size=22
+  IL_0c85: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c8a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0c8f: stsfld         SkillBooks::playerEntity
+  IL_0c94: ldc.i4.0       
+  IL_0c95: stsfld         SkillBooks::ReadPrompt
+  IL_0c9a: ret            
+==== TYPE SkillBooks.BasicSkillBook (fields: ['playerEntity', 'templateIndex', 'messageSet', 'NAME', 'book', 'bookTitlesList'])
+
+---- BasicSkillBook::.ctor rva=2a9c
+  maxstack=3 locals_sig=None size=89
+  IL_0ca8: ldarg.0        
+  IL_0ca9: ldc.i4.s       9
+  IL_0cab: ldc.i4         551
+  IL_0cb0: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_0cb5: ldsfld         BasicSkillBook::messageSet
+  IL_0cba: ldc.i4.0       
+  IL_0cbb: blt.s          3274
+  IL_0cbd: ldarg.0        
+  IL_0cbe: ldsfld         BasicSkillBook::messageSet
+  IL_0cc3: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0cc8: br.s           3288
+  IL_0cca: ldarg.0        
+  IL_0ccb: ldc.i4.0       
+  IL_0ccc: ldc.i4.s       13
+  IL_0cce: call           UnityEngine.Random::Range
+  IL_0cd3: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0cd8: ldc.i4.m1      
+  IL_0cd9: stsfld         BasicSkillBook::messageSet
+  IL_0cde: ldarg.0        
+  IL_0cdf: ldarg.0        
+  IL_0ce0: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0ce5: call           BasicSkillBook::GetSkillBookName
+  IL_0cea: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0cef: ldc.i4.1       
+  IL_0cf0: ldc.i4.3       
+  IL_0cf1: call           UnityEngine.Random::Range
+  IL_0cf6: ldc.i4.1       
+  IL_0cf7: ble.s          3328
+  IL_0cf9: ldarg.0        
+  IL_0cfa: ldc.i4.2       
+  IL_0cfb: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_0d00: ret            
+
+---- BasicSkillBook::get_ItemName rva=2b01
+  maxstack=8 locals_sig=None size=12
+  IL_0d02: ldarg.0        
+  IL_0d03: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0d08: call           BasicSkillBook::GetSkillBookName
+  IL_0d0d: ret            
+
+---- BasicSkillBook::get_LongName rva=2b01
+  maxstack=8 locals_sig=None size=12
+  IL_0d02: ldarg.0        
+  IL_0d03: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0d08: call           BasicSkillBook::GetSkillBookName
+  IL_0d0d: ret            
+
+---- BasicSkillBook::UseItem rva=2b10
+  maxstack=4 locals_sig=token(0x11000008) size=224
+  IL_0d1c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d21: ldc.i4.1       
+  IL_0d22: ldc.i4.0       
+  IL_0d23: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_0d28: brfalse.s      3385
+  IL_0d2a: ldstr          "There are enemies nearby."
+  IL_0d2f: ldc.i4.0       
+  IL_0d30: ldnull         
+  IL_0d31: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0d36: pop            
+  IL_0d37: ldc.i4.0       
+  IL_0d38: ret            
+  IL_0d39: ldsfld         BasicSkillBook::playerEntity
+  IL_0d3e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0d43: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_0d48: ldc.i4.s       19
+  IL_0d4a: bgt.s          3419
+  IL_0d4c: ldstr          "Your intelligence is too low to learn anything from this book."
+  IL_0d51: ldc.i4.0       
+  IL_0d52: ldnull         
+  IL_0d53: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0d58: pop            
+  IL_0d59: ldc.i4.0       
+  IL_0d5a: ret            
+  IL_0d5b: ldsfld         BasicSkillBook::playerEntity
+  IL_0d60: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentFatigue
+  IL_0d65: ldc.i4         990
+  IL_0d6a: bgt.s          3451
+  IL_0d6c: ldstr          "You do not have the stamina to study."
+  IL_0d71: ldc.i4.0       
+  IL_0d72: ldnull         
+  IL_0d73: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0d78: pop            
+  IL_0d79: ldc.i4.0       
+  IL_0d7a: ret            
+  IL_0d7b: ldarg.0        
+  IL_0d7c: stsfld         BasicSkillBook::book
+  IL_0d81: ldsfld         SkillBooks::ReadPrompt
+  IL_0d86: brfalse.s      3568
+  IL_0d88: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0d8d: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0d92: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_0d97: ldc.i4.0       
+  IL_0d98: ldc.i4.m1      
+  IL_0d99: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_0d9e: stloc.0        
+  IL_0d9f: ldc.i4.1       
+  IL_0da0: newarr         typeref:System.String
+  IL_0da5: dup            
+  IL_0da6: ldc.i4.0       
+  IL_0da7: ldstr          "Do you wish to spend an hour studying?"
+  IL_0dac: stelem.ref     
+  IL_0dad: stloc.1        
+  IL_0dae: ldloc.0        
+  IL_0daf: ldloc.1        
+  IL_0db0: ldnull         
+  IL_0db1: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_0db6: ldloc.0        
+  IL_0db7: ldnull         
+  IL_0db8: ldftn          BasicSkillBook::SkillBookPopup_OnButtonClick
+  IL_0dbe: newobj         OnButtonClickHandler::.ctor
+  IL_0dc3: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_0dc8: ldloc.0        
+  IL_0dc9: ldc.i4.3       
+  IL_0dca: ldc.i4.0       
+  IL_0dcb: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_0dd0: pop            
+  IL_0dd1: ldloc.0        
+  IL_0dd2: ldc.i4.4       
+  IL_0dd3: ldc.i4.1       
+  IL_0dd4: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_0dd9: pop            
+  IL_0dda: ldloc.0        
+  IL_0ddb: ldc.i4.1       
+  IL_0ddc: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_0de1: ldloc.0        
+  IL_0de2: ldc.i4.1       
+  IL_0de3: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_0de8: ldloc.0        
+  IL_0de9: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0dee: br.s           3578
+  IL_0df0: ldsfld         BasicSkillBook::book
+  IL_0df5: call           SkillBooks::ReadingBook
+  IL_0dfa: ldc.i4.1       
+  IL_0dfb: ret            
+
+---- BasicSkillBook::GetSaveData rva=2bfc
+  maxstack=8 locals_sig=None size=28
+  IL_0dfd: ldarg.0        
+  IL_0dfe: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_0e03: dup            
+  IL_0e04: ldtoken        typedef:SkillBooks.BasicSkillBook
+  IL_0e09: call           System.Type::GetTypeFromHandle
+  IL_0e0e: callvirt       System.Object::ToString
+  IL_0e13: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_0e18: ret            
+
+---- BasicSkillBook::GetSkillBookName rva=2c19
+  maxstack=8 locals_sig=None size=23
+  IL_0e1a: ldarg.0        
+  IL_0e1b: ldc.i4.s       13
+  IL_0e1d: bne.un.s       3621
+  IL_0e1f: ldstr          "Tomes Of Magic"
+  IL_0e24: ret            
+  IL_0e25: ldsfld         BasicSkillBook::bookTitlesList
+  IL_0e2a: ldarg.0        
+  IL_0e2b: callvirt       ::get_Item
+  IL_0e30: ret            
+
+---- BasicSkillBook::SkillBookPopup_OnButtonClick rva=2c31
+  maxstack=8 locals_sig=None size=22
+  IL_0e32: ldarg.1        
+  IL_0e33: ldc.i4.3       
+  IL_0e34: bne.un.s       3649
+  IL_0e36: ldsfld         BasicSkillBook::book
+  IL_0e3b: call           SkillBooks::ReadingBook
+  IL_0e40: ret            
+  IL_0e41: ldarg.0        
+  IL_0e42: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_0e47: ret            
+
+---- BasicSkillBook::.cctor rva=2c48
+  maxstack=3 locals_sig=None size=181
+  IL_0e54: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e59: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0e5e: stsfld         BasicSkillBook::playerEntity
+  IL_0e63: ldc.i4.m1      
+  IL_0e64: stsfld         BasicSkillBook::messageSet
+  IL_0e69: ldnull         
+  IL_0e6a: stsfld         BasicSkillBook::book
+  IL_0e6f: newobj         ::.ctor
+  IL_0e74: dup            
+  IL_0e75: ldstr          "The Squires Martial Techniques"
+  IL_0e7a: callvirt       ::Add
+  IL_0e7f: dup            
+  IL_0e80: ldstr          "The Uncouth Combat Primer"
+  IL_0e85: callvirt       ::Add
+  IL_0e8a: dup            
+  IL_0e8b: ldstr          "The Hunters Handbook"
+  IL_0e90: callvirt       ::Add
+  IL_0e95: dup            
+  IL_0e96: ldstr          "A Squires Guide To Physical Improvement"
+  IL_0e9b: callvirt       ::Add
+  IL_0ea0: dup            
+  IL_0ea1: ldstr          "Anatomy of the Tamriel Races"
+  IL_0ea6: callvirt       ::Add
+  IL_0eab: dup            
+  IL_0eac: ldstr          "Good Manners in Polite Society"
+  IL_0eb1: callvirt       ::Add
+  IL_0eb6: dup            
+  IL_0eb7: ldstr          "The Vernacular of the Lower Classes"
+  IL_0ebc: callvirt       ::Add
+  IL_0ec1: dup            
+  IL_0ec2: ldstr          "Haggling: A travelers guide to the Sentinel markets"
+  IL_0ec7: callvirt       ::Add
+  IL_0ecc: dup            
+  IL_0ecd: ldstr          "Languages of the Woodland Creatures vol 1"
+  IL_0ed2: callvirt       ::Add
+  IL_0ed7: dup            
+  IL_0ed8: ldstr          "Languages Of The Mountain Races vol 1"
+  IL_0edd: callvirt       ::Add
+  IL_0ee2: dup            
+  IL_0ee3: ldstr          "The Guttural Sounds of the Pig Children"
+  IL_0ee8: callvirt       ::Add
+  IL_0eed: dup            
+  IL_0eee: ldstr          "Infernal Tongues vol 1"
+  IL_0ef3: callvirt       ::Add
+  IL_0ef8: dup            
+  IL_0ef9: ldstr          "Secure Vaults: The history of locksmithing"
+  IL_0efe: callvirt       ::Add
+  IL_0f03: stsfld         BasicSkillBook::bookTitlesList
+  IL_0f08: ret            
+==== TYPE SkillBooks.AdvancedSkillBook (fields: ['playerEntity', 'templateIndex', 'messageSet', 'NAME', 'book', 'bookTitlesList'])
+
+---- AdvancedSkillBook::.ctor rva=2d0c
+  maxstack=3 locals_sig=None size=89
+  IL_0f18: ldarg.0        
+  IL_0f19: ldc.i4.s       9
+  IL_0f1b: ldc.i4         552
+  IL_0f20: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_0f25: ldsfld         AdvancedSkillBook::messageSet
+  IL_0f2a: ldc.i4.0       
+  IL_0f2b: blt.s          3898
+  IL_0f2d: ldarg.0        
+  IL_0f2e: ldsfld         AdvancedSkillBook::messageSet
+  IL_0f33: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0f38: br.s           3912
+  IL_0f3a: ldarg.0        
+  IL_0f3b: ldc.i4.0       
+  IL_0f3c: ldc.i4.s       13
+  IL_0f3e: call           UnityEngine.Random::Range
+  IL_0f43: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0f48: ldc.i4.m1      
+  IL_0f49: stsfld         AdvancedSkillBook::messageSet
+  IL_0f4e: ldc.i4.1       
+  IL_0f4f: ldc.i4.3       
+  IL_0f50: call           UnityEngine.Random::Range
+  IL_0f55: ldc.i4.1       
+  IL_0f56: ble.s          3935
+  IL_0f58: ldarg.0        
+  IL_0f59: ldc.i4.2       
+  IL_0f5a: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_0f5f: ldarg.0        
+  IL_0f60: ldarg.0        
+  IL_0f61: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0f66: call           AdvancedSkillBook::GetSkillBookName
+  IL_0f6b: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0f70: ret            
+
+---- AdvancedSkillBook::get_ItemName rva=2d71
+  maxstack=8 locals_sig=None size=12
+  IL_0f72: ldarg.0        
+  IL_0f73: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0f78: call           AdvancedSkillBook::GetSkillBookName
+  IL_0f7d: ret            
+
+---- AdvancedSkillBook::get_LongName rva=2d71
+  maxstack=8 locals_sig=None size=12
+  IL_0f72: ldarg.0        
+  IL_0f73: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0f78: call           AdvancedSkillBook::GetSkillBookName
+  IL_0f7d: ret            
+
+---- AdvancedSkillBook::UseItem rva=2d80
+  maxstack=4 locals_sig=token(0x11000008) size=224
+  IL_0f8c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f91: ldc.i4.1       
+  IL_0f92: ldc.i4.0       
+  IL_0f93: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_0f98: brfalse.s      4009
+  IL_0f9a: ldstr          "There are enemies nearby."
+  IL_0f9f: ldc.i4.0       
+  IL_0fa0: ldnull         
+  IL_0fa1: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0fa6: pop            
+  IL_0fa7: ldc.i4.0       
+  IL_0fa8: ret            
+  IL_0fa9: ldsfld         AdvancedSkillBook::playerEntity
+  IL_0fae: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0fb3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_0fb8: ldc.i4.s       49
+  IL_0fba: bgt.s          4043
+  IL_0fbc: ldstr          "Your intelligence is too low to learn anything from this book."
+  IL_0fc1: ldc.i4.0       
+  IL_0fc2: ldnull         
+  IL_0fc3: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0fc8: pop            
+  IL_0fc9: ldc.i4.0       
+  IL_0fca: ret            
+  IL_0fcb: ldsfld         AdvancedSkillBook::playerEntity
+  IL_0fd0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentFatigue
+  IL_0fd5: ldc.i4         990
+  IL_0fda: bgt.s          4075
+  IL_0fdc: ldstr          "You do not have the stamina to study."
+  IL_0fe1: ldc.i4.0       
+  IL_0fe2: ldnull         
+  IL_0fe3: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0fe8: pop            
+  IL_0fe9: ldc.i4.0       
+  IL_0fea: ret            
+  IL_0feb: ldarg.0        
+  IL_0fec: stsfld         AdvancedSkillBook::book
+  IL_0ff1: ldsfld         SkillBooks::ReadPrompt
+  IL_0ff6: brfalse.s      4192
+  IL_0ff8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0ffd: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1002: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_1007: ldc.i4.0       
+  IL_1008: ldc.i4.m1      
+  IL_1009: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_100e: stloc.0        
+  IL_100f: ldc.i4.1       
+  IL_1010: newarr         typeref:System.String
+  IL_1015: dup            
+  IL_1016: ldc.i4.0       
+  IL_1017: ldstr          "Do you wish to spend an hour studying?"
+  IL_101c: stelem.ref     
+  IL_101d: stloc.1        
+  IL_101e: ldloc.0        
+  IL_101f: ldloc.1        
+  IL_1020: ldnull         
+  IL_1021: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_1026: ldloc.0        
+  IL_1027: ldnull         
+  IL_1028: ldftn          AdvancedSkillBook::SkillBookPopup_OnButtonClick
+  IL_102e: newobj         OnButtonClickHandler::.ctor
+  IL_1033: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_1038: ldloc.0        
+  IL_1039: ldc.i4.3       
+  IL_103a: ldc.i4.0       
+  IL_103b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_1040: pop            
+  IL_1041: ldloc.0        
+  IL_1042: ldc.i4.4       
+  IL_1043: ldc.i4.1       
+  IL_1044: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_1049: pop            
+  IL_104a: ldloc.0        
+  IL_104b: ldc.i4.1       
+  IL_104c: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_1051: ldloc.0        
+  IL_1052: ldc.i4.1       
+  IL_1053: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_1058: ldloc.0        
+  IL_1059: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_105e: br.s           4202
+  IL_1060: ldsfld         AdvancedSkillBook::book
+  IL_1065: call           SkillBooks::ReadingBook
+  IL_106a: ldc.i4.1       
+  IL_106b: ret            
+
+---- AdvancedSkillBook::GetSaveData rva=2e6c
+  maxstack=8 locals_sig=None size=28
+  IL_106d: ldarg.0        
+  IL_106e: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_1073: dup            
+  IL_1074: ldtoken        typedef:SkillBooks.AdvancedSkillBook
+  IL_1079: call           System.Type::GetTypeFromHandle
+  IL_107e: callvirt       System.Object::ToString
+  IL_1083: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_1088: ret            
+
+---- AdvancedSkillBook::GetSkillBookName rva=2e89
+  maxstack=8 locals_sig=None size=12
+  IL_108a: ldsfld         AdvancedSkillBook::bookTitlesList
+  IL_108f: ldarg.0        
+  IL_1090: callvirt       ::get_Item
+  IL_1095: ret            
+
+---- AdvancedSkillBook::SkillBookPopup_OnButtonClick rva=2e96
+  maxstack=8 locals_sig=None size=22
+  IL_1097: ldarg.1        
+  IL_1098: ldc.i4.3       
+  IL_1099: bne.un.s       4262
+  IL_109b: ldsfld         AdvancedSkillBook::book
+  IL_10a0: call           SkillBooks::ReadingBook
+  IL_10a5: ret            
+  IL_10a6: ldarg.0        
+  IL_10a7: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_10ac: ret            
+
+---- AdvancedSkillBook::.cctor rva=2eb0
+  maxstack=3 locals_sig=None size=181
+  IL_10bc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_10c1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_10c6: stsfld         AdvancedSkillBook::playerEntity
+  IL_10cb: ldc.i4.m1      
+  IL_10cc: stsfld         AdvancedSkillBook::messageSet
+  IL_10d1: ldnull         
+  IL_10d2: stsfld         AdvancedSkillBook::book
+  IL_10d7: newobj         ::.ctor
+  IL_10dc: dup            
+  IL_10dd: ldstr          "The Knights Martial Techniques"
+  IL_10e2: callvirt       ::Add
+  IL_10e7: dup            
+  IL_10e8: ldstr          "The Crouching Fist and the Hidden Blade"
+  IL_10ed: callvirt       ::Add
+  IL_10f2: dup            
+  IL_10f3: ldstr          "The Art Of The Hunt"
+  IL_10f8: callvirt       ::Add
+  IL_10fd: dup            
+  IL_10fe: ldstr          "The Anatomy of the Athlete"
+  IL_1103: callvirt       ::Add
+  IL_1108: dup            
+  IL_1109: ldstr          "Physicians Lexicon"
+  IL_110e: callvirt       ::Add
+  IL_1113: dup            
+  IL_1114: ldstr          "A Treatise on the Mannerisms of the Courts of the Illiac Bay"
+  IL_1119: callvirt       ::Add
+  IL_111e: dup            
+  IL_111f: ldstr          "Diary of a Footpad"
+  IL_1124: callvirt       ::Add
+  IL_1129: dup            
+  IL_112a: ldstr          "The Theory of Supply and Demand"
+  IL_112f: callvirt       ::Add
+  IL_1134: dup            
+  IL_1135: ldstr          "Languages of the Woodland Creatures vol 2"
+  IL_113a: callvirt       ::Add
+  IL_113f: dup            
+  IL_1140: ldstr          "Languages Of The Mountain Races vol 2"
+  IL_1145: callvirt       ::Add
+  IL_114a: dup            
+  IL_114b: ldstr          "Dining in Orsinium : Common Orcish Phrasebook"
+  IL_1150: callvirt       ::Add
+  IL_1155: dup            
+  IL_1156: ldstr          "Infernal Tongues vol 2"
+  IL_115b: callvirt       ::Add
+  IL_1160: dup            
+  IL_1161: ldstr          "The Locksmiths Index of Lock Variations"
+  IL_1166: callvirt       ::Add
+  IL_116b: stsfld         AdvancedSkillBook::bookTitlesList
+  IL_1170: ret            
+==== TYPE SkillBooks.BasicMagicBook (fields: ['playerEntity', 'templateIndex', 'NAME', 'book'])
+
+---- BasicMagicBook::.ctor rva=2f71
+  maxstack=8 locals_sig=None size=33
+  IL_1172: ldarg.0        
+  IL_1173: ldc.i4.s       9
+  IL_1175: ldc.i4         553
+  IL_117a: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_117f: ldarg.0        
+  IL_1180: ldc.i4.s       13
+  IL_1182: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_1187: ldarg.0        
+  IL_1188: ldstr          "Tomes of Arcane Knowledge"
+  IL_118d: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_1192: ret            
+
+---- BasicMagicBook::get_ItemName rva=2f93
+  maxstack=8 locals_sig=None size=6
+  IL_1194: ldstr          "Tomes of Arcane Knowledge"
+  IL_1199: ret            
+
+---- BasicMagicBook::get_LongName rva=2f93
+  maxstack=8 locals_sig=None size=6
+  IL_1194: ldstr          "Tomes of Arcane Knowledge"
+  IL_1199: ret            
+
+---- BasicMagicBook::UseItem rva=2f9c
+  maxstack=4 locals_sig=token(0x11000008) size=263
+  IL_11a8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11ad: ldc.i4.1       
+  IL_11ae: ldc.i4.0       
+  IL_11af: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_11b4: brfalse.s      4549
+  IL_11b6: ldstr          "There are enemies nearby."
+  IL_11bb: ldc.i4.0       
+  IL_11bc: ldnull         
+  IL_11bd: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_11c2: pop            
+  IL_11c3: ldc.i4.0       
+  IL_11c4: ret            
+  IL_11c5: ldsfld         BasicMagicBook::playerEntity
+  IL_11ca: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_11cf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_11d4: ldc.i4.s       49
+  IL_11d6: bgt.s          4583
+  IL_11d8: ldstr          "Your intelligence is too low to learn anything from this book."
+  IL_11dd: ldc.i4.0       
+  IL_11de: ldnull         
+  IL_11df: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_11e4: pop            
+  IL_11e5: ldc.i4.0       
+  IL_11e6: ret            
+  IL_11e7: ldsfld         BasicMagicBook::playerEntity
+  IL_11ec: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentFatigue
+  IL_11f1: ldc.i4         990
+  IL_11f6: bgt.s          4615
+  IL_11f8: ldstr          "You do not have the stamina to study."
+  IL_11fd: ldc.i4.0       
+  IL_11fe: ldnull         
+  IL_11ff: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_1204: pop            
+  IL_1205: ldc.i4.0       
+  IL_1206: ret            
+  IL_1207: ldsfld         BasicMagicBook::playerEntity
+  IL_120c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentMagicka
+  IL_1211: ldsfld         BasicMagicBook::playerEntity
+  IL_1216: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_121b: ldc.i4.4       
+  IL_121c: div            
+  IL_121d: bgt.s          4654
+  IL_121f: ldstr          "You do not have the magical energies to study."
+  IL_1224: ldc.i4.0       
+  IL_1225: ldnull         
+  IL_1226: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_122b: pop            
+  IL_122c: ldc.i4.0       
+  IL_122d: ret            
+  IL_122e: ldarg.0        
+  IL_122f: stsfld         BasicMagicBook::book
+  IL_1234: ldsfld         SkillBooks::ReadPrompt
+  IL_1239: brfalse.s      4771
+  IL_123b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1240: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_1245: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_124a: ldc.i4.0       
+  IL_124b: ldc.i4.m1      
+  IL_124c: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_1251: stloc.0        
+  IL_1252: ldc.i4.1       
+  IL_1253: newarr         typeref:System.String
+  IL_1258: dup            
+  IL_1259: ldc.i4.0       
+  IL_125a: ldstr          "Do you wish to spend an hour studying?"
+  IL_125f: stelem.ref     
+  IL_1260: stloc.1        
+  IL_1261: ldloc.0        
+  IL_1262: ldloc.1        
+  IL_1263: ldnull         
+  IL_1264: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_1269: ldloc.0        
+  IL_126a: ldnull         
+  IL_126b: ldftn          BasicMagicBook::SkillBookPopup_OnButtonClick
+  IL_1271: newobj         OnButtonClickHandler::.ctor
+  IL_1276: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_127b: ldloc.0        
+  IL_127c: ldc.i4.3       
+  IL_127d: ldc.i4.0       
+  IL_127e: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_1283: pop            
+  IL_1284: ldloc.0        
+  IL_1285: ldc.i4.4       
+  IL_1286: ldc.i4.1       
+  IL_1287: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_128c: pop            
+  IL_128d: ldloc.0        
+  IL_128e: ldc.i4.1       
+  IL_128f: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_1294: ldloc.0        
+  IL_1295: ldc.i4.1       
+  IL_1296: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_129b: ldloc.0        
+  IL_129c: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_12a1: br.s           4781
+  IL_12a3: ldsfld         BasicMagicBook::book
+  IL_12a8: call           SkillBooks::ReadingBook
+  IL_12ad: ldc.i4.1       
+  IL_12ae: ret            
+
+---- BasicMagicBook::GetSaveData rva=30af
+  maxstack=8 locals_sig=None size=28
+  IL_12b0: ldarg.0        
+  IL_12b1: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_12b6: dup            
+  IL_12b7: ldtoken        typedef:SkillBooks.BasicMagicBook
+  IL_12bc: call           System.Type::GetTypeFromHandle
+  IL_12c1: callvirt       System.Object::ToString
+  IL_12c6: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_12cb: ret            
+
+---- BasicMagicBook::SkillBookPopup_OnButtonClick rva=30cc
+  maxstack=8 locals_sig=None size=22
+  IL_12cd: ldarg.1        
+  IL_12ce: ldc.i4.3       
+  IL_12cf: bne.un.s       4828
+  IL_12d1: ldsfld         BasicMagicBook::book
+  IL_12d6: call           SkillBooks::ReadingBook
+  IL_12db: ret            
+  IL_12dc: ldarg.0        
+  IL_12dd: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_12e2: ret            
+
+---- BasicMagicBook::.cctor rva=30e3
+  maxstack=8 locals_sig=None size=22
+  IL_12e4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_12e9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_12ee: stsfld         BasicMagicBook::playerEntity
+  IL_12f3: ldnull         
+  IL_12f4: stsfld         BasicMagicBook::book
+  IL_12f9: ret            
+==== TYPE SkillBooks.AdvancedMagicBook (fields: ['playerEntity', 'templateIndex', 'NAME', 'book'])
+
+---- AdvancedMagicBook::.ctor rva=30fa
+  maxstack=8 locals_sig=None size=33
+  IL_12fb: ldarg.0        
+  IL_12fc: ldc.i4.s       9
+  IL_12fe: ldc.i4         554
+  IL_1303: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_1308: ldarg.0        
+  IL_1309: ldc.i4.s       13
+  IL_130b: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_1310: ldarg.0        
+  IL_1311: ldstr          "Tablet of Arcane Knowledge"
+  IL_1316: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_131b: ret            
+
+---- AdvancedMagicBook::get_ItemName rva=311c
+  maxstack=8 locals_sig=None size=6
+  IL_131d: ldstr          "Tablet of Arcane Knowledge"
+  IL_1322: ret            
+
+---- AdvancedMagicBook::get_LongName rva=311c
+  maxstack=8 locals_sig=None size=6
+  IL_131d: ldstr          "Tablet of Arcane Knowledge"
+  IL_1322: ret            
+
+---- AdvancedMagicBook::UseItem rva=3124
+  maxstack=4 locals_sig=token(0x11000008) size=263
+  IL_1330: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1335: ldc.i4.1       
+  IL_1336: ldc.i4.0       
+  IL_1337: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_133c: brfalse.s      4941
+  IL_133e: ldstr          "There are enemies nearby."
+  IL_1343: ldc.i4.0       
+  IL_1344: ldnull         
+  IL_1345: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_134a: pop            
+  IL_134b: ldc.i4.0       
+  IL_134c: ret            
+  IL_134d: ldsfld         AdvancedMagicBook::playerEntity
+  IL_1352: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1357: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_135c: ldc.i4.s       69
+  IL_135e: bgt.s          4975
+  IL_1360: ldstr          "Your intelligence is too low to learn anything from this book."
+  IL_1365: ldc.i4.0       
+  IL_1366: ldnull         
+  IL_1367: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_136c: pop            
+  IL_136d: ldc.i4.0       
+  IL_136e: ret            
+  IL_136f: ldsfld         AdvancedMagicBook::playerEntity
+  IL_1374: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentFatigue
+  IL_1379: ldc.i4         990
+  IL_137e: bgt.s          5007
+  IL_1380: ldstr          "You do not have the stamina to study."
+  IL_1385: ldc.i4.0       
+  IL_1386: ldnull         
+  IL_1387: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_138c: pop            
+  IL_138d: ldc.i4.0       
+  IL_138e: ret            
+  IL_138f: ldsfld         AdvancedMagicBook::playerEntity
+  IL_1394: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentMagicka
+  IL_1399: ldsfld         AdvancedMagicBook::playerEntity
+  IL_139e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_13a3: ldc.i4.4       
+  IL_13a4: div            
+  IL_13a5: bgt.s          5046
+  IL_13a7: ldstr          "You do not have the magical energies to study."
+  IL_13ac: ldc.i4.0       
+  IL_13ad: ldnull         
+  IL_13ae: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_13b3: pop            
+  IL_13b4: ldc.i4.0       
+  IL_13b5: ret            
+  IL_13b6: ldarg.0        
+  IL_13b7: stsfld         AdvancedMagicBook::book
+  IL_13bc: ldsfld         SkillBooks::ReadPrompt
+  IL_13c1: brfalse.s      5163
+  IL_13c3: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_13c8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_13cd: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_13d2: ldc.i4.0       
+  IL_13d3: ldc.i4.m1      
+  IL_13d4: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_13d9: stloc.0        
+  IL_13da: ldc.i4.1       
+  IL_13db: newarr         typeref:System.String
+  IL_13e0: dup            
+  IL_13e1: ldc.i4.0       
+  IL_13e2: ldstr          "Do you wish to spend an hour studying?"
+  IL_13e7: stelem.ref     
+  IL_13e8: stloc.1        
+  IL_13e9: ldloc.0        
+  IL_13ea: ldloc.1        
+  IL_13eb: ldnull         
+  IL_13ec: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_13f1: ldloc.0        
+  IL_13f2: ldnull         
+  IL_13f3: ldftn          AdvancedMagicBook::SkillBookPopup_OnButtonClick
+  IL_13f9: newobj         OnButtonClickHandler::.ctor
+  IL_13fe: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::add_OnButtonClick
+  IL_1403: ldloc.0        
+  IL_1404: ldc.i4.3       
+  IL_1405: ldc.i4.0       
+  IL_1406: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_140b: pop            
+  IL_140c: ldloc.0        
+  IL_140d: ldc.i4.4       
+  IL_140e: ldc.i4.1       
+  IL_140f: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::AddButton
+  IL_1414: pop            
+  IL_1415: ldloc.0        
+  IL_1416: ldc.i4.1       
+  IL_1417: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_AllowCancel
+  IL_141c: ldloc.0        
+  IL_141d: ldc.i4.1       
+  IL_141e: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_1423: ldloc.0        
+  IL_1424: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_1429: br.s           5173
+  IL_142b: ldsfld         AdvancedMagicBook::book
+  IL_1430: call           SkillBooks::ReadingBook
+  IL_1435: ldc.i4.1       
+  IL_1436: ret            
+
+---- AdvancedMagicBook::GetSaveData rva=3237
+  maxstack=8 locals_sig=None size=28
+  IL_1438: ldarg.0        
+  IL_1439: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_143e: dup            
+  IL_143f: ldtoken        typedef:SkillBooks.AdvancedMagicBook
+  IL_1444: call           System.Type::GetTypeFromHandle
+  IL_1449: callvirt       System.Object::ToString
+  IL_144e: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_1453: ret            
+
+---- AdvancedMagicBook::SkillBookPopup_OnButtonClick rva=3254
+  maxstack=8 locals_sig=None size=22
+  IL_1455: ldarg.1        
+  IL_1456: ldc.i4.3       
+  IL_1457: bne.un.s       5220
+  IL_1459: ldsfld         AdvancedMagicBook::book
+  IL_145e: call           SkillBooks::ReadingBook
+  IL_1463: ret            
+  IL_1464: ldarg.0        
+  IL_1465: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_146a: ret            
+
+---- AdvancedMagicBook::.cctor rva=326b
+  maxstack=8 locals_sig=None size=22
+  IL_146c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1471: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1476: stsfld         AdvancedMagicBook::playerEntity
+  IL_147b: ldnull         
+  IL_147c: stsfld         AdvancedMagicBook::book
+  IL_1481: ret            
+==== TYPE .AddBasicSkillBook (fields: ['command', 'description', 'usage'])
+
+---- AddBasicSkillBook::Execute rva=3284
+  maxstack=4 locals_sig=token(0x11000009) size=159
+  IL_1490: ldc.i4.m1      
+  IL_1491: stloc.0        
+  IL_1492: ldarg.0        
+  IL_1493: ldlen          
+  IL_1494: conv.i4        
+  IL_1495: ldc.i4.1       
+  IL_1496: bge.s          5278
+  IL_1498: ldsfld         AddBasicSkillBook::usage
+  IL_149d: ret            
+  IL_149e: ldarg.0        
+  IL_149f: ldc.i4.0       
+  IL_14a0: ldelem.ref     
+  IL_14a1: ldloca.s       local(0x0000)
+  IL_14a3: call           System.Int32::TryParse
+  IL_14a8: brtrue.s       5304
+  IL_14aa: ldstr          "Could not parse argument `{0}` to a number"
+  IL_14af: ldarg.0        
+  IL_14b0: ldc.i4.0       
+  IL_14b1: ldelem.ref     
+  IL_14b2: call           System.String::Format
+  IL_14b7: ret            
+  IL_14b8: ldloc.0        
+  IL_14b9: ldc.i4.0       
+  IL_14ba: blt.s          5313
+  IL_14bc: ldloc.0        
+  IL_14bd: ldc.i4.s       13
+  IL_14bf: ble.s          5330
+  IL_14c1: ldstr          "Index {0} is out range. Must be 0-13."
+  IL_14c6: ldloc.0        
+  IL_14c7: box            typeref:System.Int32
+  IL_14cc: call           System.String::Format
+  IL_14d1: ret            
+  IL_14d2: ldarg.0        
+  IL_14d3: brfalse.s      5345
+  IL_14d5: ldarg.0        
+  IL_14d6: ldlen          
+  IL_14d7: conv.i4        
+  IL_14d8: ldc.i4.1       
+  IL_14d9: blt.s          5345
+  IL_14db: ldarg.0        
+  IL_14dc: ldlen          
+  IL_14dd: conv.i4        
+  IL_14de: ldc.i4.1       
+  IL_14df: ble.s          5351
+  IL_14e1: ldsfld         AddBasicSkillBook::usage
+  IL_14e6: ret            
+  IL_14e7: ldarg.0        
+  IL_14e8: ldlen          
+  IL_14e9: conv.i4        
+  IL_14ea: ldc.i4.1       
+  IL_14eb: bne.un.s       5417
+  IL_14ed: ldloc.0        
+  IL_14ee: ldc.i4.s       14
+  IL_14f0: bge.s          5417
+  IL_14f2: ldc.i4         553
+  IL_14f7: stloc.1        
+  IL_14f8: ldloc.0        
+  IL_14f9: ldc.i4.s       13
+  IL_14fb: beq.s          5385
+  IL_14fd: ldc.i4         551
+  IL_1502: stloc.1        
+  IL_1503: ldloc.0        
+  IL_1504: stsfld         BasicSkillBook::messageSet
+  IL_1509: ldc.i4.s       9
+  IL_150b: ldloc.1        
+  IL_150c: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_1511: stloc.2        
+  IL_1512: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1517: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_151c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1521: ldloc.2        
+  IL_1522: ldc.i4.2       
+  IL_1523: ldc.i4.0       
+  IL_1524: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_1529: ldstr          "SkillBook added"
+  IL_152e: ret            
+
+---- AddBasicSkillBook::.cctor rva=332f
+  maxstack=8 locals_sig=None size=31
+  IL_1530: ldstr          "add_BasicSkillBook"
+  IL_1535: stsfld         AddBasicSkillBook::command
+  IL_153a: ldstr          "Put basic skillbook in players inventory"
+  IL_153f: stsfld         AddBasicSkillBook::description
+  IL_1544: ldstr          "add_BasicSkillBook (a number 0-13)"
+  IL_1549: stsfld         AddBasicSkillBook::usage
+  IL_154e: ret            
+==== TYPE .AddAdvSkillBook (fields: ['command', 'description', 'usage'])
+
+---- AddAdvSkillBook::Execute rva=3350
+  maxstack=4 locals_sig=token(0x11000009) size=159
+  IL_155c: ldc.i4.m1      
+  IL_155d: stloc.0        
+  IL_155e: ldarg.0        
+  IL_155f: ldlen          
+  IL_1560: conv.i4        
+  IL_1561: ldc.i4.1       
+  IL_1562: bge.s          5482
+  IL_1564: ldsfld         AddAdvSkillBook::usage
+  IL_1569: ret            
+  IL_156a: ldarg.0        
+  IL_156b: ldc.i4.0       
+  IL_156c: ldelem.ref     
+  IL_156d: ldloca.s       local(0x0000)
+  IL_156f: call           System.Int32::TryParse
+  IL_1574: brtrue.s       5508
+  IL_1576: ldstr          "Could not parse argument `{0}` to a number"
+  IL_157b: ldarg.0        
+  IL_157c: ldc.i4.0       
+  IL_157d: ldelem.ref     
+  IL_157e: call           System.String::Format
+  IL_1583: ret            
+  IL_1584: ldloc.0        
+  IL_1585: ldc.i4.0       
+  IL_1586: blt.s          5517
+  IL_1588: ldloc.0        
+  IL_1589: ldc.i4.s       13
+  IL_158b: ble.s          5534
+  IL_158d: ldstr          "Index {0} is out range. Must be 0-13."
+  IL_1592: ldloc.0        
+  IL_1593: box            typeref:System.Int32
+  IL_1598: call           System.String::Format
+  IL_159d: ret            
+  IL_159e: ldarg.0        
+  IL_159f: brfalse.s      5549
+  IL_15a1: ldarg.0        
+  IL_15a2: ldlen          
+  IL_15a3: conv.i4        
+  IL_15a4: ldc.i4.1       
+  IL_15a5: blt.s          5549
+  IL_15a7: ldarg.0        
+  IL_15a8: ldlen          
+  IL_15a9: conv.i4        
+  IL_15aa: ldc.i4.1       
+  IL_15ab: ble.s          5555
+  IL_15ad: ldsfld         AddAdvSkillBook::usage
+  IL_15b2: ret            
+  IL_15b3: ldarg.0        
+  IL_15b4: ldlen          
+  IL_15b5: conv.i4        
+  IL_15b6: ldc.i4.1       
+  IL_15b7: bne.un.s       5621
+  IL_15b9: ldloc.0        
+  IL_15ba: ldc.i4.s       14
+  IL_15bc: bge.s          5621
+  IL_15be: ldc.i4         554
+  IL_15c3: stloc.1        
+  IL_15c4: ldloc.0        
+  IL_15c5: ldc.i4.s       13
+  IL_15c7: beq.s          5589
+  IL_15c9: ldc.i4         552
+  IL_15ce: stloc.1        
+  IL_15cf: ldloc.0        
+  IL_15d0: stsfld         AdvancedSkillBook::messageSet
+  IL_15d5: ldc.i4.s       9
+  IL_15d7: ldloc.1        
+  IL_15d8: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_15dd: stloc.2        
+  IL_15de: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_15e3: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_15e8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_15ed: ldloc.2        
+  IL_15ee: ldc.i4.2       
+  IL_15ef: ldc.i4.0       
+  IL_15f0: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_15f5: ldstr          "SkillBook added"
+  IL_15fa: ret            
+
+---- AddAdvSkillBook::.cctor rva=33fb
+  maxstack=8 locals_sig=None size=31
+  IL_15fc: ldstr          "add_AdvSkillBook"
+  IL_1601: stsfld         AddAdvSkillBook::command
+  IL_1606: ldstr          "Put basic skillbook in players inventory"
+  IL_160b: stsfld         AddAdvSkillBook::description
+  IL_1610: ldstr          "add_AdvSkillBook (a number 0-13)"
+  IL_1615: stsfld         AddAdvSkillBook::usage
+  IL_161a: ret            
+==== TYPE .<GetMagicSkills>d__9 (fields: ['<>1__state', '<>2__current', '<>l__initialThreadId'])
+
+---- <GetMagicSkills>d__9::.ctor rva=341b
+  maxstack=8 locals_sig=None size=25
+  IL_161c: ldarg.0        
+  IL_161d: call           System.Object::.ctor
+  IL_1622: ldarg.0        
+  IL_1623: ldarg.1        
+  IL_1624: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_1629: ldarg.0        
+  IL_162a: call           System.Environment::get_CurrentManagedThreadId
+  IL_162f: stfld          <GetMagicSkills>d__9::<>l__initialThreadId
+  IL_1634: ret            
+
+---- <GetMagicSkills>d__9::System.IDisposable.Dispose rva=3435
+  maxstack=8 locals_sig=None size=1
+  IL_1636: ret            
+
+---- <GetMagicSkills>d__9::MoveNext rva=3438
+  maxstack=2 locals_sig=token(0x1100000A) size=196
+  IL_1644: ldarg.0        
+  IL_1645: ldfld          <GetMagicSkills>d__9::<>1__state
+  IL_164a: stloc.0        
+  IL_164b: ldloc.0        
+  IL_164c: switch         [5743, 5767, 5791, 5815, 5839, 5863, 5887]
+  IL_166d: ldc.i4.0       
+  IL_166e: ret            
+  IL_166f: ldarg.0        
+  IL_1670: ldc.i4.m1      
+  IL_1671: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_1676: ldarg.0        
+  IL_1677: ldc.i4.s       25
+  IL_1679: stfld          <GetMagicSkills>d__9::<>2__current
+  IL_167e: ldarg.0        
+  IL_167f: ldc.i4.1       
+  IL_1680: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_1685: ldc.i4.1       
+  IL_1686: ret            
+  IL_1687: ldarg.0        
+  IL_1688: ldc.i4.m1      
+  IL_1689: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_168e: ldarg.0        
+  IL_168f: ldc.i4.s       22
+  IL_1691: stfld          <GetMagicSkills>d__9::<>2__current
+  IL_1696: ldarg.0        
+  IL_1697: ldc.i4.2       
+  IL_1698: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_169d: ldc.i4.1       
+  IL_169e: ret            
+  IL_169f: ldarg.0        
+  IL_16a0: ldc.i4.m1      
+  IL_16a1: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16a6: ldarg.0        
+  IL_16a7: ldc.i4.s       24
+  IL_16a9: stfld          <GetMagicSkills>d__9::<>2__current
+  IL_16ae: ldarg.0        
+  IL_16af: ldc.i4.3       
+  IL_16b0: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16b5: ldc.i4.1       
+  IL_16b6: ret            
+  IL_16b7: ldarg.0        
+  IL_16b8: ldc.i4.m1      
+  IL_16b9: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16be: ldarg.0        
+  IL_16bf: ldc.i4.s       27
+  IL_16c1: stfld          <GetMagicSkills>d__9::<>2__current
+  IL_16c6: ldarg.0        
+  IL_16c7: ldc.i4.4       
+  IL_16c8: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16cd: ldc.i4.1       
+  IL_16ce: ret            
+  IL_16cf: ldarg.0        
+  IL_16d0: ldc.i4.m1      
+  IL_16d1: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16d6: ldarg.0        
+  IL_16d7: ldc.i4.s       23
+  IL_16d9: stfld          <GetMagicSkills>d__9::<>2__current
+  IL_16de: ldarg.0        
+  IL_16df: ldc.i4.5       
+  IL_16e0: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16e5: ldc.i4.1       
+  IL_16e6: ret            
+  IL_16e7: ldarg.0        
+  IL_16e8: ldc.i4.m1      
+  IL_16e9: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16ee: ldarg.0        
+  IL_16ef: ldc.i4.s       26
+  IL_16f1: stfld          <GetMagicSkills>d__9::<>2__current
+  IL_16f6: ldarg.0        
+  IL_16f7: ldc.i4.6       
+  IL_16f8: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_16fd: ldc.i4.1       
+  IL_16fe: ret            
+  IL_16ff: ldarg.0        
+  IL_1700: ldc.i4.m1      
+  IL_1701: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_1706: ldc.i4.0       
+  IL_1707: ret            
+
+---- <GetMagicSkills>d__9::System.Collections.Generic.IEnumerator<DaggerfallConnect.DFCareer.Skills>.get_Current rva=3508
+  maxstack=8 locals_sig=None size=7
+  IL_1709: ldarg.0        
+  IL_170a: ldfld          <GetMagicSkills>d__9::<>2__current
+  IL_170f: ret            
+
+---- <GetMagicSkills>d__9::System.Collections.IEnumerator.Reset rva=3510
+  maxstack=8 locals_sig=None size=6
+  IL_1711: newobj         System.NotSupportedException::.ctor
+  IL_1716: throw          
+
+---- <GetMagicSkills>d__9::System.Collections.IEnumerator.get_Current rva=3517
+  maxstack=8 locals_sig=None size=12
+  IL_1718: ldarg.0        
+  IL_1719: ldfld          <GetMagicSkills>d__9::<>2__current
+  IL_171e: box            typeref:Skills
+  IL_1723: ret            
+
+---- <GetMagicSkills>d__9::System.Collections.Generic.IEnumerable<DaggerfallConnect.DFCareer.Skills>.GetEnumerator rva=3524
+  maxstack=2 locals_sig=token(0x1100000B) size=43
+  IL_1730: ldarg.0        
+  IL_1731: ldfld          <GetMagicSkills>d__9::<>1__state
+  IL_1736: ldc.i4.s       -2
+  IL_1738: bne.un.s       5970
+  IL_173a: ldarg.0        
+  IL_173b: ldfld          <GetMagicSkills>d__9::<>l__initialThreadId
+  IL_1740: call           System.Environment::get_CurrentManagedThreadId
+  IL_1745: bne.un.s       5970
+  IL_1747: ldarg.0        
+  IL_1748: ldc.i4.0       
+  IL_1749: stfld          <GetMagicSkills>d__9::<>1__state
+  IL_174e: ldarg.0        
+  IL_174f: stloc.0        
+  IL_1750: br.s           5977
+  IL_1752: ldc.i4.0       
+  IL_1753: newobj         <GetMagicSkills>d__9::.ctor
+  IL_1758: stloc.0        
+  IL_1759: ldloc.0        
+  IL_175a: ret            
+
+---- <GetMagicSkills>d__9::System.Collections.IEnumerable.GetEnumerator rva=355b
+  maxstack=8 locals_sig=None size=7
+  IL_175c: ldarg.0        
+  IL_175d: call           <GetMagicSkills>d__9::System.Collections.Generic.IEnumerable<DaggerfallConnect.DFCareer.Skills>.GetEnumerator
+  IL_1762: ret            
+==== TYPE .<>c__DisplayClass10_0 (fields: ['rng'])
+
+---- <>c__DisplayClass10_0::.ctor rva=3563
+  maxstack=8 locals_sig=None size=7
+  IL_1764: ldarg.0        
+  IL_1765: call           System.Object::.ctor
+  IL_176a: ret            
+
+---- <>c__DisplayClass10_0::<GetThreeRandomMagicSkills>b__0 rva=356b
+  maxstack=8 locals_sig=None size=12
+  IL_176c: ldarg.0        
+  IL_176d: ldfld          <>c__DisplayClass10_0::rng
+  IL_1772: callvirt       System.Random::Next
+  IL_1777: ret            

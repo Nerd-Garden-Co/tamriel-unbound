@@ -1,0 +1,209 @@
+Quest: TROUENCOUNTER
+DisplayName: Basic Wilderness Encounters - Troubadours
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1018
+%qdt
+Met a poor traveling troubadour in the wilderness,
+they sold me a _potion_ for only 75 gold.
+
+Message:  1019
+<ce> Well met, stranger! You're not going to rob me are you...
+<ce> Haha ... only joking ... but, please don't rob me!
+<ce> I won't cause you any trouble.
+<ce> ---
+<ce> Say, I'm running a little short on funds. I'm a poor
+<ce> traveling troubador coming from a festival, I don't
+<ce> suppose you could lend me some money for my journey home?
+<--->
+<ce> Wait, wait, wait! I mean you no harm ... and hopefully
+<ce> you will cause me none. I won't delay your travels long.
+<ce> ---
+<ce> I'm just a poor troubador in desperate need of
+<ce> some coin, I don't suppose you'd be interested in throwing a
+<ce> few gold coins in my direction to help fund my journey home?
+
+Message:  1020
+<ce> You are a life saver %pcn?
+<ce> If you could see your way to lending me 100 gold pieces,
+<ce> it will help make sure I arrive home safely?
+<--->
+<ce> You will! That's great! All I require is 100 gold.
+<ce> Please, please, please ... I need it so much?
+
+Message:  1021
+<ce> You won't! Oh my %god, what am I to do.
+<ce> Wait, perhaps we can do a trade of some sort!
+<ce> Let's say 75 gold coins for this magnificent
+<ce> _potion_?
+<--->
+<ce> %oth!
+<ce> How about 75 gold coins for this marvellous
+<ce> _potion_, then?
+<ce> Please! I'm desperate?
+
+Message:  1022
+<ce> You are a life saver, %pcf.
+<ce> Thank you for the 75 gold, and here's the
+<ce> _potion_.
+<ce> ---
+<ce> Oh well. Best be off soon.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Pleasure doing business with you, %pcf.
+<ce> I'll take my 75 gold and you take your
+<ce> _potion_.
+<ce> ---
+<ce> Gotta be going soon. Maybe we'll meet again.
+<ce> May your adventures prove profitable, %pcf.
+
+Message:  1023
+<ce> What, you can't spare 100 gold!
+<ce> %oth!
+<ce> How about 75 gold coins for this marvellous
+<ce> _potion_, then?
+<ce> Please! I'm desperate?
+
+Message:  1024
+<ce> What! You can't even spare 75 gold!
+<ce> Well ain't that a pickle!
+<ce> The way my luck is going I won't even make it
+<ce> to the next town.
+<ce> Oh well, will be moving on soon.
+<ce> May your travels be luckier than mine.
+
+Message:  1025
+<ce> What, you don't have 100 gold!
+<ce> %oth!
+<ce> How about 75 gold coins for this marvellous
+<ce> _potion_? It's a bargain!
+<ce> Please! I need it!
+
+Message:  1026
+<ce> What! You don't even have 75 gold!
+<ce> Well ain't that just typical!
+<ce> The way my luck is going I won't even make it
+<ce> to the next town.
+<ce> Oh well, will be off soon.
+<ce> May your travels be luckier than mine.
+
+Message:  1027
+<ce> Thank you, %pcf. You have a heart of gold.
+<ce> It's good to know that there are still some
+<ce> civilised people out here in the wilds.
+<ce> ---
+<ce> Will be leaving soon to continue my journey. 
+<ce> Happy travels, my friend.
+
+QBN:
+
+Foe _2bard_ is 2 Bard
+Foe _2acrobat_ is 2 Acrobat
+
+Item _potion_ potion
+
+Clock _leave1_ 00:03
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    restrain foe _2bard_
+    restrain foe _2acrobat_
+    start timer _timeout_
+	pick one of _2bards_ _2acrobats_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_2bards_ task:
+	create foe _2bard_ every 0 minutes 1 times with 100% success
+
+_2acrobats_ task:
+	create foe _2acrobat_ every 0 minutes 1 times with 100% success
+
+_injure2bard_ task:
+    injured _2bard_
+
+_injure2acrobat_ task:
+    injured _2acrobat_
+
+_click2bard_ task:
+    clicked foe _2bard_
+
+_click2acrobat_ task:
+    clicked foe _2acrobat_
+
+_talk2bard_ task:
+    when _click2bard_ and not _injure2bard_
+    prompt 1019 yes _give_ no _donotgive_
+
+_talk2acrobat_ task:
+    when _click2acrobat_ and not _injure2acrobat_
+    prompt 1019 yes _give_ no _donotgive_
+
+_give_ task:
+    prompt 1020 yes _pay_ no _donotpay_
+
+_donotgive_ task:
+    prompt 1021 yes _buy_ no _donotbuy_
+
+_pay_ task:
+	pay 100 money do _given_ otherwise do _pcpoor1_
+
+_donotpay_ task:
+	prompt 1023 yes _buy_ no _donotbuy_
+
+_buy_ task:
+	pay 75 money do _bought_ otherwise do _pcpoor2_
+
+_donotbuy_ task:
+	say 1024
+	start timer _leave1_
+
+_given_ task:
+    say 1027
+    start timer _leave1_
+
+_bought_ task:
+    say 1022
+    get item _potion_
+    make _potion_ permanent
+    log 1018 step 0
+    start timer _leave1_
+
+_leave1_ task:
+	remove foe _2bard_
+	remove foe _2acrobat_
+    end quest
+
+_pcpoor1_ task:
+    prompt 1025 yes _buy_ no _donotbuy_
+
+_pcpoor2_ task:
+	say 1026
+    start timer _leave1_
+
+_timeout_ task:
+    end quest

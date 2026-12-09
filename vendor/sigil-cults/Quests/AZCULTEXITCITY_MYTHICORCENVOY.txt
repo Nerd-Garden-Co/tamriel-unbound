@@ -1,0 +1,109 @@
+Quest: AZCULTEXITCITY_MYTHICORCENVOY
+    DisplayName: SIGIL Orc Envoy to Fighter's Guild - Mythic (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Probably it is unusual to see friendly orcs for you, %ra.
+<ce> But some of our kin employ ourselves as mercenaries for 
+<ce> human organizations. 
+<ce> The Guild of Fighters is something especially close to 
+<ce> our heart. 
+<ce> Right now we just resting on our way to __location_ and
+<ce> we wish no coming harm in your way.
+    <--->
+<ce> Probably orcs are savage brutes from your point of view, %ra. 
+<ce> While it is true to an extent, some of our kin employ ourselves  
+<ce> as mercenaries for human organizations. 
+<ce> The Guild of Fighters is something especially close to 
+<ce> our heart. 
+<ce> Right now we just resting on our way to __location_ and
+<ce> I wish only the best of luck in your travel.
+
+Message:  1021
+<ce> Seems like we need to spill blood of %ra, before we can continue 
+<ce> a travel. To arms! 
+
+Message:  1022
+<ce> Small group of orcs set a camp in this area. While all orcs
+<ce> look very well-equipped and dangerous, they do not seem to be
+<ce> hostile and merely rest after a long travel. 
+
+Message:  1023
+<ce> Leader of the group now is dead. In large backpack you found
+<ce> treasury map of sorts, shining _item2_ and a letter from
+<ce> Fighters Guild inviting a group of orcs to meet up with the guild head.
+
+QBN:
+
+Place _location_ remote fighters
+Person _person_ faction The_Fighters_Guild
+Foe _orc1_ is 1 Orc_warlord
+Foe _orc2_ is 2 Orc_sergeant
+Item _item_ random_map
+Item _item2_ magic_item
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:01
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    create foe _orc1_ every 0 minutes 1 times with 100% success
+    create foe _orc2_ every 0 minutes 1 times with 100% success
+    restrain foe _orc1_
+    restrain foe _orc2_
+
+_talking_ task:
+    say 1022
+
+_cooldown_ task:
+    end quest
+
+_talk_ task:
+    clicked foe _orc1_
+    say 1020
+
+_injury1_ task:
+    injured _orc1_
+    say 1021
+    change foe _orc1_ infighting true
+    change foe _orc2_ infighting true
+    change foe _orc1_ team 0
+    change foe _orc2_ team 0
+    cast Orc_Strength spell on _orc1_
+    cast Feet_of_Notorgo spell on _orc1_
+    cast Heal spell on _orc1_
+
+_injury2_ task:
+    injured _orc2_
+    change foe _orc1_ infighting true
+    change foe _orc2_ infighting true
+    change foe _orc1_ team 0
+    change foe _orc2_ team 0
+    cast Orc_Strength spell on _orc2_
+
+_kill_ task:
+    killed _orc1_
+    say 1023
+    get item _item_
+    make _item_ permanent
+    get item _item2_
+    make _item2_ permanent
+    change repute with _person_ by -1
+

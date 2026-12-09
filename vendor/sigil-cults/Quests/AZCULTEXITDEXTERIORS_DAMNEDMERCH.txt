@@ -1,0 +1,203 @@
+Quest: AZCULTEXITDEXTERIORS_DAMNEDMERCH
+    DisplayName: SIGIL Damned Warlock Encounter (Near Ruins) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You see a sinister figure in an ornate robe. How and why this
+<ce> traveler ended up in %crn country near ominous ruins is shrouded 
+<ce> in mystery, but the traveler does not look hostile. When the traveler 
+<ce> himself noticed your presence, he showed refined pouch and waved
+<ce> at you, beckoning for a potential deal.
+<--->
+<ce> You see a portentous figure in a dainty robe. How and why this
+<ce> traveler ended up in %crn country near ancient ruins is shrouded 
+<ce> in mystery, but the traveler does not look hostile. When the traveler 
+<ce> himself noticed your presence, he showed elegant purse and waved
+<ce> at you, beckoning for a potential deal.
+
+Message:  1021
+<ce> The mysterious person introduced himself as a member of a community
+<ce> of magicians engaged in the exploration of remote and abandoned points 
+<ce> of interest and needs an assistant to perform an undisclosed ritual.
+<ce> The only thing that is required from you (according to the sorcerer,
+<ce> at least) is a helping hand for an hour. 
+<ce>   Would you like to take part in the ritual for a decent fee?
+
+Message:  1022
+<ce> The warlock gives you candles and draws a mystical sign. Your
+<ce> orders are to wait until the warlock finishes his preparations and his 
+<ce> completes work to the end.
+
+Message:  1023
+<ce> The warlock calmly nods and leaves in a state of trance, not paying 
+<ce> any attention to you or your surroundings.
+
+Message:  1024
+<ce> The ritual goes on calmly and the warlock thanks you for your
+<ce> participation. The reward is a potion and an enchanted item.
+<ce> Just before repaying the magician, he disappears as if he did 
+<ce> not exist. The feeling that the danger has passed fills the mind.
+
+Message:  1025
+<ce> The ritual goes well until the last minute when a bright flash of
+<ce> red light blinds you and the warlock disappears elsewhere. There are
+<ce> two valuable things lying on the ground, but the feeling that something
+<ce> is watching you fills the mind.
+
+QBN: 
+
+Foe _damm_ is 1 Mage
+Foe _dae1_ is 1 Daedra_lord
+Foe _dae2_ is 1 Daedra_seducer
+Foe _dae3_ is 1 Daedroth
+
+Clock _helptime_ 01:00
+Clock _cooldownq_ 01:30
+Clock _talk_ 00:00
+Clock _ambush1_ 00:05
+Clock _ambush2_ 00:05
+Clock _ambush3_ 00:05
+
+Item _item1_ potion
+Item _item2_ magic_item
+
+---- Quest startup
+start timer _talk_
+create foe _damm_ every 0 minutes 1 times with 100% success
+restrain foe _damm_
+start timer _cooldownq_
+
+_luck_ task:
+    when attribute Luck is at least 70
+
+_lang_ task:
+    when skill Daedric is at least 30
+
+_talk_ task:
+    say 1020
+
+_click1_ task:
+    clicked foe _damm_
+    prompt 1021 yes _help_ no _no_
+
+_help_ task:
+    say 1022
+    start timer _helptime_
+
+_helptime_ task:
+    setvar _act_ 
+
+variable _act_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _dae1_ infighting true
+    change foe _dae1_ team 0
+    change foe _dae2_ infighting true
+    change foe _dae2_ team 0
+    change foe _dae3_ infighting true
+    change foe _dae3_ team 0
+    clear _teamfight_
+
+_selector1_ task:
+    when _act_ and _lang_ and _luck_
+    pick one of _good_ _good_ _daedr1_ _daedr2_ _daedr1_ _good_ _good_ _good_ _good_
+
+_selector2_ task:
+    when _act_ and not _lang_ and _luck_ 
+    pick one of _good_ _good_ _daedr1_ _daedr2_ _daedr3_ _good_
+
+_selector3_ task:
+    when _act_ and not _luck_ and _lang_ 
+    pick one of _good_ _good_ _daedr1_ _daedr2_ _daedr2_ _good_
+
+_selector4_ task:
+    when _act_ and not _luck_ and not _lang_ 
+    pick one of _daedr1_ _daedr2_ _daedr3_ _daedr3_ _good_ _good_
+
+_injury2_ task:
+    injured _dae1_
+    cast Shock spell on _dae1_
+    clear _injury1_
+
+_injury3_ task:
+    injured _dae2_
+    cast Shock spell on _dae2_
+    clear _injury3_
+
+_good_ task:
+    say 1024
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    remove foe _damm_
+
+_daedr1_ task:
+    say 1025
+    remove foe _damm_
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    start timer _ambush1_
+
+_daedr2_ task:
+    say 1025
+    remove foe _damm_
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    start timer _ambush2_
+
+_daedr3_ task:
+    say 1025
+    remove foe _damm_
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    start timer _ambush3_
+
+_ambush1_ task:
+    play sound belltower every 0 minutes 1 times
+    create foe _dae3_ every 0 minutes 1 times with 100% success
+
+_ambush2_ task:
+    play sound belltower every 0 minutes 1 times
+    create foe _dae2_ every 0 minutes 1 times with 100% success
+
+_ambush3_ task:
+    play sound belltower every 0 minutes 1 times
+    create foe _dae1_ every 0 minutes 1 times with 100% success
+
+_no_ task:
+    say 1023
+    remove foe _damm_
+
+_injury1_ task:
+    injured _damm_
+    create foe _dae3_ every 0 minutes 1 times with 100% success
+    play sound belltower every 0 minutes 1 times
+    remove foe _damm_
+    stop timer _helptime_
+
+_cooldownq_ task:
+    end quest

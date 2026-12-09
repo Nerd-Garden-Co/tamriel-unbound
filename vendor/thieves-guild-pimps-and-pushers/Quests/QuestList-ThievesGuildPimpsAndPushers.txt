@@ -1,0 +1,28 @@
+-- Thieves Guild Pimps And Pushers quest list
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar (social: N=any, M=male, F=female)
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+TGPAP000, GeneralPopulace, M, 0, 0, a tavern prostitute is behind on her dues so retrieve it from the rascal that stole it
+TGPAP001, Commoners, N, 0, 0, get Indulcet for a desperate citizen who will pay over the odds if you buy some on their behalf from a Thieves Guild dealer
+TGPAP002, Commoners, N, 0, 0, get Sursum for a desperate citizen who will pay over the odds if you buy some on their behalf from a Thieves Guild dealer
+TGPAP003, Commoners, N, 0, 0, get Quaesto Vil for a desperate citizen who will pay over the odds if you buy some on their behalf from a Thieves Guild dealer
+TGPAP004, Commoners, N, 0, 0, get Aegrotat for a desperate citizen who will pay over the odds if you buy some on their behalf from a Thieves Guild dealer
+TGPAP005, Commoners, N, 0, 0, get Moon Sugar for a desperate citizen who will pay over the odds if you buy some on their behalf from a Thieves Guild dealer
+TGPAP006, GeneralPopulace, M, 1, 0, escort a prostitute from one tavern to another after being harassed by an obsessive client
+TGPAP007, GeneralPopulace, M, 0, 0, deliver assorted drugs to various clients in the local town and collect payments
+TGPAP008, GeneralPopulace, M, 2, 0, take care of a violent gang beating up and stealing from a string of prostitutes
+TGPAP009, GeneralPopulace, M, 1, 0, deliver assorted drugs to various clients throughout the region and collect payments
+TGPAP010, GeneralPopulace, M, 0, 0, sell Indulcet to the Thieves Guild in batches of five for 1200 gold
+TGPAP011, GeneralPopulace, M, 0, 0, sell Sursum to the Thieves Guild in batches of five for 1200 gold
+TGPAP012, GeneralPopulace, M, 0, 0, sell Quaesto Vil to the Thieves Guild in batches of five for 900 gold
+TGPAP013, GeneralPopulace, M, 0, 0, sell Aegrotat to the Thieves Guild in batches of five for 900 gold
+TGPAP014, GeneralPopulace, M, 0, 0, sell Moon Sugar to the Thieves Guild in batches of five for 900 gold
+TGPAP017, Commoners, N, 0, 0, get Skooma for a desperate citizen who will pay over the odds if you buy some on their behalf from a Wharf Rats dealer
+TGPAP018, Commoners, N, 0, 0, sell Skooma in batches of five to a citizen who is desperate for a steady supply but risk the ire of the Wharf Rats

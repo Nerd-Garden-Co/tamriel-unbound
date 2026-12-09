@@ -1,0 +1,21 @@
+<linker>
+  <assembly fullname="Assembly-CSharp">
+  
+    <type fullname="DaggerfallWorkshop.Game.UserInterface.ListBox" preserve="all"/>
+    <type fullname="DaggerfallWorkshop.Game.UserInterface.TextLabel" preserve="all"/>
+
+  
+    <type fullname="CustomStaticNPCMod.CustomStaticNPC" preserve="all"/>
+    <type fullname="CustomNPCBridgeMod.CustomNPCBridge" preserve="all"/>
+    <type fullname="CustomDaggerfallTalkWindowMod.CustomDaggerfallTalkWindow" preserve="all"/>
+    <type fullname="CustomNPCClickHandlerMod.CustomNPCClickHandler" preserve="all"/>
+    <type fullname="CustomTalkManagerMod.CustomTalkManager" preserve="all"/>
+
+
+    <type fullname="DaggerfallWorkshop.Game.StaticNPC" preserve="all"/>
+    <type fullname="DaggerfallWorkshop.Game.UserInterface.Button" preserve="all"/>
+    <type fullname="DaggerfallWorkshop.Game.UserInterface.Panel" preserve="all"/>
+
+
+  </assembly>
+</linker>

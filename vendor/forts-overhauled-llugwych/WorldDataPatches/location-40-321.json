@@ -1,0 +1,23 @@
+{
+ "format": "dfe-worlddata-patch/1",
+ "rebuilds": "location-40-321.json",
+ "base": {
+  "kind": "location",
+  "region": 40,
+  "index": 321,
+  "name": "Castle Llugwych"
+ },
+ "sha256": "6acc7ff709e0416f121514fd3dacb2f8ff344ea3e8754208ad84f383dd7a4e80",
+ "ops": [
+  [
+   "s",
+   [
+    "Exterior",
+    "ExteriorData",
+    "BlockNames",
+    0
+   ],
+   "CUSTAA07.RMB"
+  ]
+ ]
+}

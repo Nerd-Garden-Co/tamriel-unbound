@@ -1,0 +1,138 @@
+Quest: BWENC002
+DisplayName: Basic Wilderness Encounters By Day
+
+QRC:
+  
+
+QBN:
+
+Clock _end_ 00:01
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _end_
+    setvar _active_
+
+variable _active_
+
+_teleportcheck_ task:
+	end quest
+
+_entersanywhere_ task:
+	when pc enters city
+	when pc enters village
+	when pc enters farmhome
+	when pc enters hamlet
+	when pc enters cult
+	when pc enters templehome
+	when pc enters wealthyhome
+	when pc enters tavernhome
+	when pc enters poorhome
+	when pc enters graveyard
+	when pc enters keep
+	when pc enters labyrinth
+	when pc enters ruin
+	when pc enters coven
+	end quest
+
+_ocean_ task:
+    climate ocean
+
+_landencounters_ task:
+    when _active_ and not _ocean_
+    pick one of _one_ _one_ _one_ _two_ _two_ _three_
+
+_one_ task:
+    pick one of _criminals_ _knightsandmages_ _animals_ _animals_ _orcs_ _monsters_ _lizardmen_
+
+_two_ task:
+    pick one of _criminals0_ _knightsandmages_ _animals_ _animals_ _orcs_ _monsters_ _lizardmen_
+    pick one of _criminals0_ _knightsandmages_ _animals_ _orcs_ _monsters_ _magics_ _lizardmen_
+
+_three_ task:
+    pick one of _criminals0_ _knightsandmages_ _animals_ _orcs_ _monsters_ _magics_ _lizardmen_
+    pick one of _knightsandmages_ _animals_ _orcs_ _monsters_ _magics_ _daedra_ _witches_
+
+_criminals_ task:
+    pick one of _thieves_ _assassins_ _bandits_ 
+    
+_criminals0_ task:
+    pick one of _sorcerers0_ _thieves0_ _assassins0_ _bandits0_ _thieves0_ _assassins0_ _bandits0_ _druids0_
+
+_thieves_ task:
+    start quest THIEENCOUNTER
+
+_assassins_ task:
+    start quest ASSAENCOUNTER
+
+_bandits_ task:
+    start quest BANDENCOUNTER
+
+_sorcerers0_ task:
+    start quest SORCENCOUNTER0
+
+_thieves0_ task:
+    start quest THIEENCOUNTER0
+
+_assassins0_ task:
+    start quest ASSAENCOUNTER0
+
+_bandits0_ task:
+    start quest BANDENCOUNTER0
+
+_druids0_ task:
+    start quest DRUIENCOUNTER0
+
+_knightsandmages_ task:
+    pick one of _troubadors_ _pilgrims_ _mercenaries_ _mages_ _rangers_ _knights_ _mercenaries0_ _mages0_ _mercenaries0_ _mages0_ _knights0_
+
+_troubadors_ task:
+    start quest TROUENCOUNTER
+
+_pilgrims_ task:
+    start quest PILGENCOUNTER
+
+_mercenaries_ task:
+    start quest MERCENCOUNTER
+
+_mages_ task:
+    start quest MAGEENCOUNTER
+
+_rangers_ task:
+    start quest RANGENCOUNTER
+
+_knights_ task:
+    start quest KNIGENCOUNTER
+
+_mercenaries0_ task:
+    start quest MERCENCOUNTER0
+
+_mages0_ task:
+    start quest MAGEENCOUNTER0
+
+_knights0_ task:
+    start quest KNIGENCOUNTER0
+
+_animals_ task:
+    start quest ANIMENCOUNTER
+
+_orcs_ task:
+    start quest ORCSENCOUNTER
+
+_monsters_ task:
+    start quest MONSENCOUNTER
+
+_magics_ task:
+    start quest MAGIENCOUNTER
+
+_daedra_ task:
+    start quest DAEDENCOUNTER
+
+_lizardmen_ task:
+    start quest LIZAENCOUNTER
+
+_witches_ task:
+    start quest WITCENCOUNTER0
+
+_end_ task:
+    end quest

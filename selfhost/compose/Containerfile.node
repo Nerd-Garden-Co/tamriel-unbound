@@ -1,0 +1,17 @@
+# The three JavaScript services (server/, server-account/, server-voice/) under node, with the game code they import
+# (src/). No npm install: the Workers never had a dependency, and the node hosts (server/src/node.js,
+# server-account/src/node.js, server-voice/src/node.js) stand on node:sqlite, node:http and node:crypto alone.
+FROM docker.io/library/node:24-alpine
+RUN apk add --no-cache wget tini && adduser -D -u 9000 tuo && mkdir -p /var/lib/tuo && chown tuo:tuo /var/lib/tuo
+WORKDIR /app
+COPY --chown=tuo:tuo package.json ./
+COPY --chown=tuo:tuo src ./src
+# the services import data tables from vendor/ (class-skins/skins.json, dfu-text, ItemTemplates.json ...): without it the account service dies at import
+COPY --chown=tuo:tuo vendor ./vendor
+COPY --chown=tuo:tuo server ./server
+COPY --chown=tuo:tuo server-account ./server-account
+COPY --chown=tuo:tuo server-voice ./server-voice
+ENV NODE_ENV=production
+USER tuo
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["node", "server/src/node.js"]

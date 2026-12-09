@@ -1,0 +1,519 @@
+{
+  "format": "tuo-rw-palette",
+  "pack": "new-canon-locations",
+  "version": "0.38",
+  "law": "src/scenes/modWorldData.js (the loose WorldData arm) - the RW World lane opens and edits the files themselves",
+  "record": {
+    "placed_by": "rw",
+    "kit": "<id>",
+    "edit": "the RW World lane opens the asset file; a saved edit is the file (pack kind world)"
+  },
+  "kits": [
+    {
+      "id": "new-canon-locations.belkarth",
+      "kind": "location",
+      "title": "Belkarth Guard (Dragontail Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-belkarth-1.json"
+      ],
+      "target": "region 1: a new location at map pixel 983,405",
+      "settings": {},
+      "record": {
+        "mapId": 405983,
+        "locationId": 50111,
+        "locationType": "TownCity",
+        "dungeonType": "HumanStronghold",
+        "grid": [
+          6,
+          7
+        ],
+        "buildings": 515,
+        "dungeonBlocks": 12
+      }
+    },
+    {
+      "id": "new-canon-locations.blackwastes",
+      "kind": "location",
+      "title": "Black Wastes (Gavaudon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-blackwastes-57.json"
+      ],
+      "target": "region 57: a new location at map pixel 975,224",
+      "settings": {},
+      "record": {
+        "mapId": 224975,
+        "locationId": 50109,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          2,
+          2
+        ],
+        "buildings": 72,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.camlorn",
+      "kind": "location",
+      "title": "Camlorn (Ykalon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-camlorn-40.json"
+      ],
+      "target": "region 40: a new location at map pixel 381,1",
+      "settings": {},
+      "record": {
+        "mapId": 1381,
+        "locationId": 50101,
+        "locationType": "TownCity",
+        "dungeonType": "RuinedCastle",
+        "grid": [
+          7,
+          7
+        ],
+        "buildings": 410,
+        "dungeonBlocks": 8
+      }
+    },
+    {
+      "id": "new-canon-locations.chasetown",
+      "kind": "location",
+      "title": "Chasetown (Sentinel)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-chasetown-20.json"
+      ],
+      "target": "region 20: a new location at map pixel 375,370",
+      "settings": {},
+      "record": {
+        "mapId": 370375,
+        "locationId": 50113,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          1,
+          4
+        ],
+        "buildings": 75,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.cliffkeep",
+      "kind": "location",
+      "title": "Cliff Keep (Dragontail Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-cliffkeep-1.json"
+      ],
+      "target": "region 1: a new location at map pixel 973,392",
+      "settings": {},
+      "record": {
+        "mapId": 392973,
+        "locationId": 50119,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          3,
+          2
+        ],
+        "buildings": 106,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.cloudspring",
+      "kind": "location",
+      "title": "Cloud Spring (Wrothgarian Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-cloudspring-16.json"
+      ],
+      "target": "region 16: a new location at map pixel 977,56",
+      "settings": {},
+      "record": {
+        "mapId": 56977,
+        "locationId": 50108,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          2,
+          7
+        ],
+        "buildings": 233,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.cryptofheart",
+      "kind": "location",
+      "title": "Crypt of Heart (Gavaudon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-cryptofheart-57.json"
+      ],
+      "target": "region 57: a new location at map pixel 987,269",
+      "settings": {},
+      "record": {
+        "mapId": 269987,
+        "locationId": 50121,
+        "locationType": "DungeonLabyrinth",
+        "dungeonType": "Crypt",
+        "grid": [
+          1,
+          1
+        ],
+        "buildings": 0,
+        "dungeonBlocks": 17
+      }
+    },
+    {
+      "id": "new-canon-locations.dragongate",
+      "kind": "location",
+      "title": "Dragon Gate (Dragontail Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-dragongate-1.json"
+      ],
+      "target": "region 1: a new location at map pixel 986,391",
+      "settings": {},
+      "record": {
+        "mapId": 391986,
+        "locationId": 50128,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          3,
+          2
+        ],
+        "buildings": 119,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.dragonstar",
+      "kind": "location",
+      "title": "Dragonstar (Dragontail Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-dragonstar-1.json"
+      ],
+      "target": "region 1: a new location at map pixel 984,378",
+      "settings": {},
+      "record": {
+        "mapId": 378984,
+        "locationId": 50105,
+        "locationType": "TownCity",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          5,
+          7
+        ],
+        "buildings": 246,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.dunkarnhaven",
+      "kind": "location",
+      "title": "Dunkarn Haven (Gavaudon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-dunkarnhaven-57.json"
+      ],
+      "target": "region 57: a new location at map pixel 983,225",
+      "settings": {},
+      "record": {
+        "mapId": 225983,
+        "locationId": 50110,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          2,
+          2
+        ],
+        "buildings": 53,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.dunlain",
+      "kind": "location",
+      "title": "Dunlain Falls (Wrothgarian Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-dunlain-16.json"
+      ],
+      "target": "region 16: a new location at map pixel 968,73",
+      "settings": {},
+      "record": {
+        "mapId": 73968,
+        "locationId": 50116,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          3,
+          1
+        ],
+        "buildings": 66,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.eaglebrook",
+      "kind": "location",
+      "title": "Eagle Brook (Ykalon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-eaglebrook-40.json"
+      ],
+      "target": "region 40: a new location at map pixel 393,1",
+      "settings": {},
+      "record": {
+        "mapId": 1393,
+        "locationId": 50117,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          3,
+          1
+        ],
+        "buildings": 28,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.ebonwastes",
+      "kind": "location",
+      "title": "Ebon Wastes (Ykalon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-ebonwastes-40.json"
+      ],
+      "target": "region 40: a new location at map pixel 330,28",
+      "settings": {},
+      "record": {
+        "mapId": 28330,
+        "locationId": 50126,
+        "locationType": "TownVillage",
+        "dungeonType": "Cemetery",
+        "grid": [
+          2,
+          3
+        ],
+        "buildings": 59,
+        "dungeonBlocks": 1
+      }
+    },
+    {
+      "id": "new-canon-locations.elinhir",
+      "kind": "location",
+      "title": "Elinhir (Dragontail Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-elinhir-1.json"
+      ],
+      "target": "region 1: a new location at map pixel 979,474",
+      "settings": {},
+      "record": {
+        "mapId": 474979,
+        "locationId": 50114,
+        "locationType": "TownCity",
+        "dungeonType": "Prison",
+        "grid": [
+          4,
+          5
+        ],
+        "buildings": 136,
+        "dungeonBlocks": 5
+      }
+    },
+    {
+      "id": "new-canon-locations.evermore",
+      "kind": "location",
+      "title": "Evermore (Gavaudon)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-evermore-57.json"
+      ],
+      "target": "region 57: a new location at map pixel 978,224",
+      "settings": {},
+      "record": {
+        "mapId": 224978,
+        "locationId": 50120,
+        "locationType": "TownCity",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          7,
+          7
+        ],
+        "buildings": 400,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.fanglair",
+      "kind": "location",
+      "title": "Fang Lair (Mournoth)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-fanglair-52.json"
+      ],
+      "target": "region 52: a new location at map pixel 981,320",
+      "settings": {},
+      "record": {
+        "mapId": 320981,
+        "locationId": 50122,
+        "locationType": "DungeonLabyrinth",
+        "dungeonType": "DragonsDen",
+        "grid": [
+          1,
+          1
+        ],
+        "buildings": 0,
+        "dungeonBlocks": 19
+      }
+    },
+    {
+      "id": "new-canon-locations.farrun",
+      "kind": "location",
+      "title": "Farrun (Wrothgarian Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-farrun-16.json"
+      ],
+      "target": "region 16: a new location at map pixel 961,31",
+      "settings": {},
+      "record": {
+        "mapId": 31961,
+        "locationId": 50130,
+        "locationType": "TownCity",
+        "dungeonType": "OrcStronghold",
+        "grid": [
+          7,
+          7
+        ],
+        "buildings": 562,
+        "dungeonBlocks": 11
+      }
+    },
+    {
+      "id": "new-canon-locations.heldornmount",
+      "kind": "location",
+      "title": "Heldorn Mount (Dragontail Mountains)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-heldornmount-1.json"
+      ],
+      "target": "region 1: a new location at map pixel 977,385",
+      "settings": {},
+      "record": {
+        "mapId": 385977,
+        "locationId": 50118,
+        "locationType": "TownHamlet",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          7,
+          2
+        ],
+        "buildings": 203,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.kelpsyat",
+      "kind": "location",
+      "title": "Kelps Yat (Abibon-Gora)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-kelpsyat-43.json"
+      ],
+      "target": "region 43: a new location at map pixel 147,498",
+      "settings": {},
+      "record": {
+        "mapId": 498147,
+        "locationId": 50129,
+        "locationType": "TownVillage",
+        "dungeonType": "NoDungeon",
+        "grid": [
+          4,
+          1
+        ],
+        "buildings": 77,
+        "dungeonBlocks": 0
+      }
+    },
+    {
+      "id": "new-canon-locations.khuras",
+      "kind": "location",
+      "title": "Mines of Khuras (Dwynnen)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-khuras-5.json"
+      ],
+      "target": "region 5: a new location at map pixel 517,153",
+      "settings": {},
+      "record": {
+        "mapId": 153517,
+        "locationId": 50103,
+        "locationType": "DungeonKeep",
+        "dungeonType": "Mine",
+        "grid": [
+          1,
+          1
+        ],
+        "buildings": 0,
+        "dungeonBlocks": 11
+      }
+    },
+    {
+      "id": "new-canon-locations.kingsguard",
+      "kind": "location",
+      "title": "King's Guard (Phrygias)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-kingsguard-38.json"
+      ],
+      "target": "region 38: a new location at map pixel 461,9",
+      "settings": {},
+      "record": {
+        "mapId": 9461,
+        "locationId": 50124,
+        "locationType": "TownHamlet",
+        "dungeonType": "Mine",
+        "grid": [
+          5,
+          6
+        ],
+        "buildings": 492,
+        "dungeonBlocks": 17
+      }
+    },
+    {
+      "id": "new-canon-locations.stonekeep",
+      "kind": "location",
+      "title": "Stonekeep (Dak'fron)",
+      "law": "worldDataReplacement.js getDFRegionAdditionalLocationData (a new location appended to its region)",
+      "assets": [
+        "vendor/new-canon-locations/WorldData/locationnew-stonekeep-11.json"
+      ],
+      "target": "region 11: a new location at map pixel 723,499",
+      "settings": {},
+      "record": {
+        "mapId": 499723,
+        "locationId": 50106,
+        "locationType": "DungeonLabyrinth",
+        "dungeonType": "RuinedCastle",
+        "grid": [
+          1,
+          1
+        ],
+        "buildings": 0,
+        "dungeonBlocks": 13
+      }
+    }
+  ]
+}

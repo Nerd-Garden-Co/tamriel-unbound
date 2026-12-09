@@ -1,0 +1,123 @@
+Quest: URBANDAEDENCOUNTER
+DisplayName: Basic Urban Encounters - Daedra
+
+QRC:
+
+Message:  1017
+<ce> The air becomes thick with daedric power as
+<ce> someone's magical conjuring has clearly gone wrong!
+<--->
+<ce> A dreadful feeling of insignificance descends upon you
+<ce> and you hear the citizens of %cn start to panic!
+<--->
+<ce> An existential fear suddenly overwhelms you
+<ce> and everyone else in the vicinity!
+<---> 
+<ce> Some inept mage has summoned a daedric entity
+<ce> and lost control of it!
+
+QBN:
+
+Foe _1daedraseducer_ is Daedra_seducer
+Foe _1daedroth_ is Daedroth
+Foe _1firedaedra_ is Fire_daedra
+Foe _1frostdaedra_ is Frost_daedra
+Foe _2knights_ is 2 Knight
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _1daedraseducers_ _1daedroths_ _1firedaedras_ _1frostdaedras_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1daedraseducer_ infighting true
+    change foe _1daedraseducer_ team 17
+    change foe _1daedroth_ infighting true
+    change foe _1daedroth_ team 17
+    change foe _1firedaedra_ infighting true
+    change foe _1firedaedra_ team 17
+    change foe _1frostdaedra_ infighting true
+    change foe _1frostdaedra_ team 17
+    change foe _2knights_ team 21
+    clear _infighting_
+
+_1daedraseducers_ task:
+	create foe _1daedraseducer_ every 0 minutes 1 times with 100% success
+	create foe _2knights_ every 0 minutes 1 times with 100% success
+
+_1daedroths_ task:
+	create foe _1daedroth_ every 0 minutes 1 times with 100% success
+	create foe _2knights_ every 0 minutes 1 times with 100% success
+
+_1firedaedras_ task:
+	create foe _1firedaedra_ every 0 minutes 1 times with 100% success
+	create foe _2knights_ every 0 minutes 1 times with 100% success
+
+_1frostdaedras_ task:
+	create foe _1frostdaedra_ every 0 minutes 1 times with 100% success
+	create foe _2knights_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

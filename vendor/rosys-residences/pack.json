@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "rosys-residences",
+  "title": "DIEP - Rosy's Residences",
+  "version": "1.1",
+  "author": "RosyTheRascal & PRAEst76",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "world",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Rosy's Residences: 4277 furnished residential interiors (houses, taverns, shops) laid as the author dressed them, over Rosy's Resources' furniture and the RMB Resource Pack's (Nexus 1053). A home bought keeps the layout its town was bought in."
+  },
+  "online": "player",
+  "credits": {
+    "what": "4277 building records (`<BLOCK>.RMB-<index>-building<n>`) out of the shipped bundle as a WD3 world-data pack (every file rebuilds the author's, sha256 for sha256), fourteen billboard scales and the manifest verbatim; 69 expansion-folder variants the bundle shadows are listed and not carried",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/rosys-residences/README.md",
+    "contact": "RosyTheRascal & PRAEst76 (DfU Lysandus Tomb Discord Server)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1053"
+  },
+  "registry": {
+    "takes": "4277 building records as a WD3 pack (WorldDataPack/rosys-residences.pack.json.gz), 14 billboard xml (Textures/), the manifest verbatim; the assembly byte for byte (read never run)",
+    "upstream": "RosyTheRascal & PRAEst76",
+    "readFrom": "shipped `.zip` `Rosy's Residences-Windows-1053-1-1-2026-06-21T15-00Z` (Nexus 1053), the TextAssets out of `diep - rosy's residences.dfmod` by tools/rosysResidencesExtract.mjs over the tree's UnityFS reader and tools/worldDataPackBuild.mjs",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive",
+    "slice": "M2-13 (DIRECTIVE 42 d)",
+    "sourceRecord": "-"
+  }
+}

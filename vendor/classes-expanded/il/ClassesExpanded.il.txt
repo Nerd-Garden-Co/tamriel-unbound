@@ -1,0 +1,275 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE ClassesExpandedMod.ClassesExpanded (fields: ['mod'])
+
+---- ClassesExpanded::Init rva=2050
+  maxstack=8 locals_sig=None size=44
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         ClassesExpanded::mod
+  IL_025c: ldsfld         ClassesExpanded::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ldsfld         ClassesExpanded::mod
+  IL_0276: ldc.i4.1       
+  IL_0277: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_027c: ret            
+
+---- ClassesExpanded::Awake rva=207d
+  maxstack=8 locals_sig=None size=31
+  IL_027e: ldsfld         ClassesExpanded::mod
+  IL_0283: ldstr          "ClassesExpanded_Strings.csv"
+  IL_0288: call           ClassesExpandedStringExtender::LoadCsvStrings
+  IL_028d: ldsfld         ClassesExpanded::mod
+  IL_0292: ldstr          "ClassesExpanded_RSC.csv"
+  IL_0297: call           ClassesExpandedStringExtender::LoadRscStrings
+  IL_029c: ret            
+
+---- ClassesExpanded::.ctor rva=209d
+  maxstack=8 locals_sig=None size=7
+  IL_029e: ldarg.0        
+  IL_029f: call           UnityEngine.MonoBehaviour::.ctor
+  IL_02a4: ret            
+==== TYPE Game.Mods.Helper.ClassesExpandedStringExtender (fields: ['keyString', 'valueString', 'trimChars'])
+
+---- ClassesExpandedStringExtender::LoadCsvStrings rva=20a8
+  maxstack=3 locals_sig=token(0x11000001) size=167
+  IL_02b4: call           UnityEngine.Localization.Settings.LocalizationSettings::get_StringDatabase
+  IL_02b9: ldstr          "Internal_Strings"
+  IL_02be: call           UnityEngine.Localization.Tables.TableReference::op_Implicit
+  IL_02c3: ldnull         
+  IL_02c4: callvirt       ::GetTableAsync
+  IL_02c9: stloc.0        
+  IL_02ca: ldloca.s       local(0x0000)
+  IL_02cc: call           ::WaitForCompletion
+  IL_02d1: pop            
+  IL_02d2: ldloca.s       local(0x0000)
+  IL_02d4: call           ::get_IsDone
+  IL_02d9: brfalse.s      858
+  IL_02db: ldloca.s       local(0x0000)
+  IL_02dd: call           ::get_Result
+  IL_02e2: dup            
+  IL_02e3: stloc.1        
+  IL_02e4: brtrue.s       743
+  IL_02e6: ret            
+  IL_02e7: ldarg.0        
+  IL_02e8: ldarg.1        
+  IL_02e9: ldc.i4.0       
+  IL_02ea: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_02ef: callvirt       UnityEngine.TextAsset::get_text
+  IL_02f4: call           ClassesExpandedStringExtender::ParseCsvRows
+  IL_02f9: callvirt       ::GetEnumerator
+  IL_02fe: stloc.2        
+  IL_02ff: br.s           833
+  IL_0301: ldloca.s       local(0x0002)
+  IL_0303: call           ::get_Current
+  IL_0308: stloc.3        
+  IL_0309: ldloc.1        
+  IL_030a: ldloca.s       local(0x0003)
+  IL_030c: call           ::get_Key
+  IL_0311: callvirt       ::GetEntry
+  IL_0316: stloc.s        local(0x0004)
+  IL_0318: ldloc.s        local(0x0004)
+  IL_031a: brfalse.s      812
+  IL_031c: ldloc.s        local(0x0004)
+  IL_031e: ldloca.s       local(0x0003)
+  IL_0320: call           ::get_Value
+  IL_0325: callvirt       UnityEngine.Localization.Tables.StringTableEntry::set_Value
+  IL_032a: br.s           833
+  IL_032c: ldloc.1        
+  IL_032d: ldloca.s       local(0x0003)
+  IL_032f: call           ::get_Key
+  IL_0334: ldloca.s       local(0x0003)
+  IL_0336: call           ::get_Value
+  IL_033b: callvirt       ::AddEntry
+  IL_0340: pop            
+  IL_0341: ldloca.s       local(0x0002)
+  IL_0343: call           ::MoveNext
+  IL_0348: brtrue.s       769
+  IL_034a: leave.s        858
+  IL_034c: ldloca.s       local(0x0002)
+  IL_034e: constrained.   typespec:1b000004
+  IL_0354: callvirt       System.IDisposable::Dispose
+  IL_0359: endfinally     
+  IL_035a: ret            
+
+---- ClassesExpandedStringExtender::LoadRscStrings rva=216c
+  maxstack=3 locals_sig=token(0x11000001) size=167
+  IL_0378: call           UnityEngine.Localization.Settings.LocalizationSettings::get_StringDatabase
+  IL_037d: ldstr          "Internal_RSC"
+  IL_0382: call           UnityEngine.Localization.Tables.TableReference::op_Implicit
+  IL_0387: ldnull         
+  IL_0388: callvirt       ::GetTableAsync
+  IL_038d: stloc.0        
+  IL_038e: ldloca.s       local(0x0000)
+  IL_0390: call           ::WaitForCompletion
+  IL_0395: pop            
+  IL_0396: ldloca.s       local(0x0000)
+  IL_0398: call           ::get_IsDone
+  IL_039d: brfalse.s      1054
+  IL_039f: ldloca.s       local(0x0000)
+  IL_03a1: call           ::get_Result
+  IL_03a6: dup            
+  IL_03a7: stloc.1        
+  IL_03a8: brtrue.s       939
+  IL_03aa: ret            
+  IL_03ab: ldarg.0        
+  IL_03ac: ldarg.1        
+  IL_03ad: ldc.i4.0       
+  IL_03ae: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_03b3: callvirt       UnityEngine.TextAsset::get_text
+  IL_03b8: call           ClassesExpandedStringExtender::ParseCsvRows
+  IL_03bd: callvirt       ::GetEnumerator
+  IL_03c2: stloc.2        
+  IL_03c3: br.s           1029
+  IL_03c5: ldloca.s       local(0x0002)
+  IL_03c7: call           ::get_Current
+  IL_03cc: stloc.3        
+  IL_03cd: ldloc.1        
+  IL_03ce: ldloca.s       local(0x0003)
+  IL_03d0: call           ::get_Key
+  IL_03d5: callvirt       ::GetEntry
+  IL_03da: stloc.s        local(0x0004)
+  IL_03dc: ldloc.s        local(0x0004)
+  IL_03de: brfalse.s      1008
+  IL_03e0: ldloc.s        local(0x0004)
+  IL_03e2: ldloca.s       local(0x0003)
+  IL_03e4: call           ::get_Value
+  IL_03e9: callvirt       UnityEngine.Localization.Tables.StringTableEntry::set_Value
+  IL_03ee: br.s           1029
+  IL_03f0: ldloc.1        
+  IL_03f1: ldloca.s       local(0x0003)
+  IL_03f3: call           ::get_Key
+  IL_03f8: ldloca.s       local(0x0003)
+  IL_03fa: call           ::get_Value
+  IL_03ff: callvirt       ::AddEntry
+  IL_0404: pop            
+  IL_0405: ldloca.s       local(0x0002)
+  IL_0407: call           ::MoveNext
+  IL_040c: brtrue.s       965
+  IL_040e: leave.s        1054
+  IL_0410: ldloca.s       local(0x0002)
+  IL_0412: constrained.   typespec:1b000004
+  IL_0418: callvirt       System.IDisposable::Dispose
+  IL_041d: endfinally     
+  IL_041e: ret            
+
+---- ClassesExpandedStringExtender::ParseCsvRows rva=2230
+  maxstack=3 locals_sig=token(0x11000002) size=130
+  IL_043c: ldarg.0        
+  IL_043d: ldstr          "(?:\n|^)([^",\n]*),((?:"[^"]*")+|[^",\n]*)"
+  IL_0442: call           System.Text.RegularExpressions.Regex::Matches
+  IL_0447: call           methodspec:System.Linq.Enumerable::Cast
+  IL_044c: ldsfld         <>c::<>9__5_0
+  IL_0451: dup            
+  IL_0452: brtrue.s       1131
+  IL_0454: pop            
+  IL_0455: ldsfld         <>c::<>9
+  IL_045a: ldftn          <>c::<ParseCsvRows>b__5_0
+  IL_0460: newobj         ::.ctor
+  IL_0465: dup            
+  IL_0466: stsfld         <>c::<>9__5_0
+  IL_046b: call           methodspec:System.Linq.Enumerable::Select
+  IL_0470: call           methodspec:System.Linq.Enumerable::ToList
+  IL_0475: stloc.0        
+  IL_0476: ldloc.0        
+  IL_0477: callvirt       ::get_Count
+  IL_047c: ldc.i4.0       
+  IL_047d: ble.s          1212
+  IL_047f: ldloc.0        
+  IL_0480: ldc.i4.0       
+  IL_0481: callvirt       ::get_Item
+  IL_0486: stloc.1        
+  IL_0487: ldloca.s       local(0x0001)
+  IL_0489: call           ::get_Key
+  IL_048e: ldstr          "Key"
+  IL_0493: call           System.String::op_Equality
+  IL_0498: brfalse.s      1212
+  IL_049a: ldloc.0        
+  IL_049b: ldc.i4.0       
+  IL_049c: callvirt       ::get_Item
+  IL_04a1: stloc.1        
+  IL_04a2: ldloca.s       local(0x0001)
+  IL_04a4: call           ::get_Value
+  IL_04a9: ldstr          "Value"
+  IL_04ae: call           System.String::op_Equality
+  IL_04b3: brfalse.s      1212
+  IL_04b5: ldloc.0        
+  IL_04b6: ldc.i4.0       
+  IL_04b7: callvirt       ::RemoveAt
+  IL_04bc: ldloc.0        
+  IL_04bd: ret            
+
+---- ClassesExpandedStringExtender::UnescapeCsVvalue rva=22be
+  maxstack=8 locals_sig=None size=53
+  IL_04bf: ldarg.0        
+  IL_04c0: callvirt       System.String::get_Length
+  IL_04c5: ldc.i4.0       
+  IL_04c6: ble.s          1266
+  IL_04c8: ldarg.0        
+  IL_04c9: ldc.i4.0       
+  IL_04ca: callvirt       System.String::get_Chars
+  IL_04cf: ldc.i4.s       34
+  IL_04d1: bne.un.s       1266
+  IL_04d3: ldarg.0        
+  IL_04d4: ldc.i4.1       
+  IL_04d5: ldarg.0        
+  IL_04d6: callvirt       System.String::get_Length
+  IL_04db: ldc.i4.2       
+  IL_04dc: sub            
+  IL_04dd: callvirt       System.String::Substring
+  IL_04e2: ldstr          """"
+  IL_04e7: ldstr          """
+  IL_04ec: callvirt       System.String::Replace
+  IL_04f1: ret            
+  IL_04f2: ldarg.0        
+  IL_04f3: ret            
+
+---- ClassesExpandedStringExtender::.cctor rva=22f4
+  maxstack=8 locals_sig=None size=22
+  IL_04f5: ldc.i4.2       
+  IL_04f6: newarr         typeref:System.Char
+  IL_04fb: dup            
+  IL_04fc: ldc.i4.0       
+  IL_04fd: ldc.i4.s       13
+  IL_04ff: stelem.i2      
+  IL_0500: dup            
+  IL_0501: ldc.i4.1       
+  IL_0502: ldc.i4.s       10
+  IL_0504: stelem.i2      
+  IL_0505: stsfld         ClassesExpandedStringExtender::trimChars
+  IL_050a: ret            
+==== TYPE .<>c (fields: ['<>9', '<>9__5_0'])
+
+---- <>c::.cctor rva=230b
+  maxstack=8 locals_sig=None size=11
+  IL_050c: newobj         <>c::.ctor
+  IL_0511: stsfld         <>c::<>9
+  IL_0516: ret            
+
+---- <>c::.ctor rva=2317
+  maxstack=8 locals_sig=None size=7
+  IL_0518: ldarg.0        
+  IL_0519: call           System.Object::.ctor
+  IL_051e: ret            
+
+---- <>c::<ParseCsvRows>b__5_0 rva=2320
+  maxstack=3 locals_sig=None size=65
+  IL_052c: ldarg.1        
+  IL_052d: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_0532: ldc.i4.1       
+  IL_0533: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_0538: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_053d: ldsfld         ClassesExpandedStringExtender::trimChars
+  IL_0542: callvirt       System.String::Trim
+  IL_0547: ldarg.1        
+  IL_0548: callvirt       System.Text.RegularExpressions.Match::get_Groups
+  IL_054d: ldc.i4.2       
+  IL_054e: callvirt       System.Text.RegularExpressions.GroupCollection::get_Item
+  IL_0553: callvirt       System.Text.RegularExpressions.Capture::get_Value
+  IL_0558: call           ClassesExpandedStringExtender::UnescapeCsVvalue
+  IL_055d: ldsfld         ClassesExpandedStringExtender::trimChars
+  IL_0562: callvirt       System.String::Trim
+  IL_0567: newobj         ::.ctor
+  IL_056c: ret            

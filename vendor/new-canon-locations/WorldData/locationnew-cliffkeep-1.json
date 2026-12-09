@@ -1,0 +1,927 @@
+{
+	"Loaded": true,
+	"Name": "Cliff Keep",
+	"RegionName": "Dragontail Mountains",
+	"HasDungeon": false,
+	"MapTableData": {
+		"MapId": 392973,
+		"Latitude": 13696,
+		"Longitude": 124544,
+		"LocationType": "TownVillage",
+		"DungeonType": "NoDungeon",
+		"Discovered": true,
+		"Key": 16777472
+	},
+	"Exterior": {
+		"RecordElement": {
+			"Header": {
+				"X": 31883264,
+				"Y": 3506176,
+				"IsExterior": 32768,
+				"Unknown2": 0,
+				"LocationId": 50119,
+				"IsInterior": 0,
+				"ExteriorLocationId": 0,
+				"LocationName": "Cliff Keep"
+			}
+		},
+		"BuildingCount": 106,
+		"Buildings": [
+			{
+				"NameSeed": 52948,
+				"FactionId": 41,
+				"BuildingType": "Temple",
+				"Quality": 11,
+				"Sector": 100,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 44921,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 4,
+				"Sector": 101,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 11491,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 15,
+				"Sector": 102,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 48399,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 7,
+				"Sector": 103,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 41269,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 10,
+				"Sector": 104,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 63674,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 18,
+				"Sector": 105,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 22347,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 106,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 54125,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 107,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 36248,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 108,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 1460,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 109,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 7361,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 5,
+				"Sector": 110,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 62531,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 0,
+				"Sector": 110,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 8029,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 16,
+				"Sector": 111,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 3675,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 14,
+				"Sector": 112,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 21721,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 113,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 35755,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 114,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 63938,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 115,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 63333,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 15,
+				"Sector": 116,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 17887,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 117,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 7922,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 118,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 42643,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 119,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 54688,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 8,
+				"Sector": 120,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 60944,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 10,
+				"Sector": 121,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 11144,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 122,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 41030,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 0,
+				"Sector": 123,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 28097,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 124,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 57708,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 125,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 15588,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 9,
+				"Sector": 126,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 20960,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 127,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 42050,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 8,
+				"Sector": 120,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 60602,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 3,
+				"Sector": 121,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 25655,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 122,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 32638,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 18,
+				"Sector": 123,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 47514,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 12,
+				"Sector": 124,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 32354,
+				"FactionId": 0,
+				"BuildingType": "House3",
+				"Quality": 15,
+				"Sector": 125,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 46611,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 126,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 22288,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 3,
+				"Sector": 127,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 57171,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 19,
+				"Sector": 128,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 9483,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 5,
+				"Sector": 129,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 8200,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 6,
+				"Sector": 130,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 31899,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 7,
+				"Sector": 131,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 27601,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 132,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 25974,
+				"FactionId": 0,
+				"BuildingType": "Tavern",
+				"Quality": 11,
+				"Sector": 133,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 55670,
+				"FactionId": 0,
+				"BuildingType": "WeaponSmith",
+				"Quality": 0,
+				"Sector": 134,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 9474,
+				"FactionId": 0,
+				"BuildingType": "WeaponSmith",
+				"Quality": 9,
+				"Sector": 135,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 29083,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 18,
+				"Sector": 136,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 7413,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 3,
+				"Sector": 137,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 21216,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 138,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 40344,
+				"FactionId": 0,
+				"BuildingType": "WeaponSmith",
+				"Quality": 2,
+				"Sector": 139,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 34672,
+				"FactionId": 0,
+				"BuildingType": "HouseForSale",
+				"Quality": 15,
+				"Sector": 140,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 56177,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 141,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 28280,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 12,
+				"Sector": 142,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 27982,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 16,
+				"Sector": 143,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 45019,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 12,
+				"Sector": 144,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 52844,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 12,
+				"Sector": 145,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 63414,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 2,
+				"Sector": 146,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 64250,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 2,
+				"Sector": 147,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 23668,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 19,
+				"Sector": 148,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 30272,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 12,
+				"Sector": 149,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 63043,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 6,
+				"Sector": 150,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 17114,
+				"FactionId": 0,
+				"BuildingType": "House5",
+				"Quality": 12,
+				"Sector": 151,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 61484,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 14,
+				"Sector": 0,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 6285,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 1,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 46290,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 10,
+				"Sector": 2,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 59007,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 17,
+				"Sector": 3,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 3134,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 4,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 19040,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 5,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 1306,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 6,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 60834,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 6,
+				"Sector": 7,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 49053,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 0,
+				"Sector": 8,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 41004,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 9,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 39527,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 16,
+				"Sector": 10,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 19333,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 11,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 64238,
+				"FactionId": 510,
+				"BuildingType": "Alchemist",
+				"Quality": 2,
+				"Sector": 12,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 46727,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 15,
+				"Sector": 13,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 52925,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 10,
+				"Sector": 14,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 38538,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 6,
+				"Sector": 15,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 5655,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 2,
+				"Sector": 10,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 57049,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 11,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 4362,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 20,
+				"Sector": 12,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 55360,
+				"FactionId": 0,
+				"BuildingType": "House3",
+				"Quality": 1,
+				"Sector": 13,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 36793,
+				"FactionId": 0,
+				"BuildingType": "House3",
+				"Quality": 11,
+				"Sector": 14,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 29577,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 15,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 6126,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 17,
+				"Sector": 16,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 45062,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 12,
+				"Sector": 17,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 7849,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 9,
+				"Sector": 18,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 957,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 9,
+				"Sector": 19,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 39053,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 19,
+				"Sector": 20,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 42877,
+				"FactionId": 0,
+				"BuildingType": "House4",
+				"Quality": 6,
+				"Sector": 21,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 40401,
+				"FactionId": 510,
+				"BuildingType": "Tavern",
+				"Quality": 20,
+				"Sector": 22,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 36842,
+				"FactionId": 510,
+				"BuildingType": "GeneralStore",
+				"Quality": 12,
+				"Sector": 23,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 37876,
+				"FactionId": 40,
+				"BuildingType": "GuildHall",
+				"Quality": 1,
+				"Sector": 20,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 61849,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 3,
+				"Sector": 21,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 32650,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 12,
+				"Sector": 22,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 44218,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 0,
+				"Sector": 23,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 22073,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 17,
+				"Sector": 24,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 52026,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 1,
+				"Sector": 25,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 28079,
+				"FactionId": 0,
+				"BuildingType": "House3",
+				"Quality": 15,
+				"Sector": 26,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 18856,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 4,
+				"Sector": 27,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 31954,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 28,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 33563,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 7,
+				"Sector": 29,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 47946,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 18,
+				"Sector": 30,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 11641,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 31,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 55824,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 6,
+				"Sector": 32,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 11203,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 13,
+				"Sector": 33,
+				"LocationId": 50119
+			},
+			{
+				"NameSeed": 2542,
+				"FactionId": 0,
+				"BuildingType": "House2",
+				"Quality": 12,
+				"Sector": 34,
+				"LocationId": 50119
+			}
+		],
+		"ExteriorData": {
+			"AnotherName": "Cliff Keep",
+			"MapId": 392973,
+			"LocationId": 50119,
+			"Width": 3,
+			"Height": 2,
+			"PortTownAndUnknown": 0,
+			"BlockNames": [
+				"FIGHGL00.RMB",
+				"TVRNAM09.RMB",
+				"WEAPAM01.RMB",
+				"ALCHAM02.RMB",
+				"GENRGM00.RMB",
+				"MAGEAA10.RMB"
+			]
+		}
+	},
+	"Dungeon": {
+		"RecordElement": {
+			"Header": {
+				"X": 31883264,
+				"Y": 3506176,
+				"IsExterior": 0,
+				"Unknown2": 0,
+				"LocationId": 50119,
+				"IsInterior": 0,
+				"ExteriorLocationId": 50119,
+				"LocationName": "Cliff Keep"
+			}
+		},
+		"Header": {
+			"BlockCount": 0
+		},
+		"Blocks": null
+	},
+	"Climate": {
+		"WorldClimate": 226,
+		"ClimateType": "Mountain",
+		"NatureSet": "Nature_Mountains",
+		"GroundArchive": 102,
+		"NatureArchive": 510,
+		"SkyBase": 0,
+		"People": "Nord",
+		"Names": null
+	},
+	"Politic": 129,
+	"RegionIndex": 1,
+	"LocationIndex": 0
+}

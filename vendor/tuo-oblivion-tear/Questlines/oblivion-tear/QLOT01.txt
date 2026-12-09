@@ -1,0 +1,95 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 1 of 8 - the offer. A Wardkeeper of the Liminal Seal, a guest of a
+-- temple, wants a stranger who can be sent where the Order's own may not go. Taken where the line is posted (a
+-- temple's door, a notice board): the letter is in hand from the start-up. The Wardkeepers, the Seal and the Scions
+-- of the Razor are the port's own fiction, set in 3E 405 (vendor/tuo-oblivion-tear/README.md).
+Quest: QLOT01
+DisplayName: A Candle at the Temple
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>          Idrenn Saule has left _temple_ without you.
+
+QuestComplete:  [1004]
+<ce>        "For the road," Idrenn says, and presses a purse
+<ce>                 of _gold_ gold into your hand.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I took a letter from Idrenn Saule, a Wardkeeper
+ of the Liminal Seal, who is a guest of _temple_
+ in __temple_. She wants someone the Order does
+ not own, and will say why to my face.
+
+Message:  1011
+%pcn,
+
+     My Order keeps a door shut. It has kept it
+ shut longer than Wayrest has had walls, and no
+ one thanks us for it, which is as it should be.
+
+     Lately the door has begun to warm. I need
+ someone who owes the Order nothing. Come to
+ _temple_ in __temple_. Ask for the Wardkeeper.
+
+<ce>                              Idrenn Saule
+
+Message:  1013
+<ce>       "You came. Sit. The candle is for you - every
+<ce>        Wardkeeper carries one, and tonight so do you."
+<ce>
+<ce>       "In the wilds of the Bay there is a place where
+<ce>        the world wore thin. The warlords of the old
+<ce>        days found it and bled at it, and what they
+<ce>        called through nearly ate them. The ones who
+<ce>        survived sealed it and swore to keep it shut.
+<ce>        That oath is my Order. Not a temple. Not a
+<ce>        guild. A promise, passed hand to hand."
+<ce>
+<ce>       "Someone wants that door open. They call
+<ce>        themselves the Scions of the Razor, and they
+<ce>        pray to Dagon. When I know where they meet, I
+<ce>        will send for you."
+
+Message:  1014
+Idrenn Saule? A priest's guest who keeps odd hours and a lit candle.
+<--->
+The Wardkeeper at _temple_? The priests call her Order a story.
+<--->
+Saule is asking for someone with a sword and no guild to answer to.
+
+-- Symbols used in the QRC file:
+--
+--              %pcn occurs 1 time.
+--              %qdt occurs 1 time.
+--           _temple_ occurs 4 times.
+--          __temple_ occurs 2 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+Place _temple_ remote temple
+
+Clock _wait_ 30.00:00 0 flag 1 range 0 1
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	place npc _idrenn_ at _temple_
+	start task _courier_
+
+_courier_ task:
+	get item _letter_
+	log 1010 step 0
+	start timer _wait_
+
+_met_ task:
+	clicked npc _idrenn_
+	say 1013
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

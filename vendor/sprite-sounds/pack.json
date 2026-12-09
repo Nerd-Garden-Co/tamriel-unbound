@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "sprite-sounds",
+  "title": "DIAAMM2.0 Part 3 Dynamic Immersive Sprite Sounds",
+  "version": "1.2",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "sound",
+  "switch": {
+    "default": true,
+    "description": "Harbinger451's DIAAMM2.0 Part 3: a positional looping sound on over 200 billboard records - fires, forges, bells, flies on corpse piles, crones, monks, cultists, the animals (Nexus 1194, for MasterRoshiHEHE's Sprite Sound Framework)."
+  },
+  "silences": ["AnimalCat", "AnimalCow", "AnimalDog", "AnimalHorse", "AnimalPig"],
+  "online": "player",
+  "credits": {
+    "what": "218 clips under Sound/SpriteSounds, the shipped WAVs transcoded to Ogg Vorbis (the same recordings), and their 209 json envelopes verbatim",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods); the pack's own readme credits MasterRoshiHEHE's Vanilla Objects and NPCs sounds and freely available files from pixabay, freesound and mixkit",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1194"
+  },
+  "registry": {
+    "takes": "Sound/SpriteSounds/<archive>_<record>[-<tune>].ogg (218, wav -> ogg at vendoring, ffmpeg libvorbis q4) + <archive>_<record>.json (209, verbatim); the five silent Animal*.wav carried as the manifest's `silences` switch, not as files; the readme verbatim",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip DIAAMM2.0 Part3 Dynamic Immersive Sprite Sounds 1194 1.2 2026-06-15T15-56Z cB22byGzw (sha256 89f92c38951f52fd...), Sound/ flattened",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-A1 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

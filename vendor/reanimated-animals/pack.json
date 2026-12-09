@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "reanimated-animals",
+  "title": "Reanimated Animals",
+  "version": "1.0",
+  "author": "DaveDraws",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "textures",
+  "switch": { "default": true, "description": "New animation frames for the base game's animals (TEXTURE.201): every animal of the twelve moves in five to nine frames where Daggerfall drew one to four (Nexus 804)." },
+  "online": "player",
+  "credits": {
+    "what": "The 82 animation frames (Textures/201_<record>-<frame>.png) out of the shipped reanimated animals.dfmod, each the author's picture pixel for pixel, re-encoded losslessly from the bundle's texels",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "DaveDraws (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/804"
+  },
+  "registry": {
+    "takes": "the 82 frames for TEXTURE.201 records 0-11 (five to nine frames a record; the classic archive holds one to four) and the manifest verbatim; nothing else is in the bundle",
+    "upstream": "DaveDraws",
+    "readFrom": "shipped `.zip` `Reanimated Animals (Windows)-804-1-0-1726508894` (Nexus 804), the bundle `reanimated animals.dfmod` read with the tree's own UnityFS reader by tools/reanimatedAnimalsExtract.mjs; every frame read back and compared before it was written",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-F (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,4113 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE AffiliationsPlus.AffiliationsPlusMain (fields: ['mod', 'instance', '<Instance>k__BackingField', 'uiManager', 'guildsAndLocalsTokens', 'religiousTokens', 'covensAndClansTokens', 'notablePeopleTokens', 'knightsTokens', 'playerEntity', 'factionFile', 'tab', 'tab1', 'tab2', 'tab3', '<useRawNumbers>k__BackingField', '<textScale>k__BackingField', '<overrideDefaultSettings>k__BackingField', '<twoColumnTabSetting>k__BackingField', '<fourColumnTabSetting1>k__BackingField', '<fourColumnTabSetting2>k__BackingField', '<fourColumnTabSetting3>k__BackingField'])
+
+---- AffiliationsPlusMain::get_Instance rva=2050
+  maxstack=8 locals_sig=None size=6
+  IL_0251: ldsfld         AffiliationsPlusMain::<Instance>k__BackingField
+  IL_0256: ret            
+
+---- AffiliationsPlusMain::set_Instance rva=2057
+  maxstack=8 locals_sig=None size=7
+  IL_0258: ldarg.0        
+  IL_0259: stsfld         AffiliationsPlusMain::<Instance>k__BackingField
+  IL_025e: ret            
+
+---- AffiliationsPlusMain::get_useRawNumbers rva=205f
+  maxstack=8 locals_sig=None size=6
+  IL_0260: ldsfld         AffiliationsPlusMain::<useRawNumbers>k__BackingField
+  IL_0265: ret            
+
+---- AffiliationsPlusMain::set_useRawNumbers rva=2066
+  maxstack=8 locals_sig=None size=7
+  IL_0267: ldarg.0        
+  IL_0268: stsfld         AffiliationsPlusMain::<useRawNumbers>k__BackingField
+  IL_026d: ret            
+
+---- AffiliationsPlusMain::get_textScale rva=206e
+  maxstack=8 locals_sig=None size=6
+  IL_026f: ldsfld         AffiliationsPlusMain::<textScale>k__BackingField
+  IL_0274: ret            
+
+---- AffiliationsPlusMain::set_textScale rva=2075
+  maxstack=8 locals_sig=None size=7
+  IL_0276: ldarg.0        
+  IL_0277: stsfld         AffiliationsPlusMain::<textScale>k__BackingField
+  IL_027c: ret            
+
+---- AffiliationsPlusMain::get_overrideDefaultSettings rva=207d
+  maxstack=8 locals_sig=None size=6
+  IL_027e: ldsfld         AffiliationsPlusMain::<overrideDefaultSettings>k__BackingField
+  IL_0283: ret            
+
+---- AffiliationsPlusMain::set_overrideDefaultSettings rva=2084
+  maxstack=8 locals_sig=None size=7
+  IL_0285: ldarg.0        
+  IL_0286: stsfld         AffiliationsPlusMain::<overrideDefaultSettings>k__BackingField
+  IL_028b: ret            
+
+---- AffiliationsPlusMain::get_twoColumnTabSetting rva=208c
+  maxstack=8 locals_sig=None size=6
+  IL_028d: ldsfld         AffiliationsPlusMain::<twoColumnTabSetting>k__BackingField
+  IL_0292: ret            
+
+---- AffiliationsPlusMain::set_twoColumnTabSetting rva=2093
+  maxstack=8 locals_sig=None size=7
+  IL_0294: ldarg.0        
+  IL_0295: stsfld         AffiliationsPlusMain::<twoColumnTabSetting>k__BackingField
+  IL_029a: ret            
+
+---- AffiliationsPlusMain::get_fourColumnTabSetting1 rva=209b
+  maxstack=8 locals_sig=None size=6
+  IL_029c: ldsfld         AffiliationsPlusMain::<fourColumnTabSetting1>k__BackingField
+  IL_02a1: ret            
+
+---- AffiliationsPlusMain::set_fourColumnTabSetting1 rva=20a2
+  maxstack=8 locals_sig=None size=7
+  IL_02a3: ldarg.0        
+  IL_02a4: stsfld         AffiliationsPlusMain::<fourColumnTabSetting1>k__BackingField
+  IL_02a9: ret            
+
+---- AffiliationsPlusMain::get_fourColumnTabSetting2 rva=20aa
+  maxstack=8 locals_sig=None size=6
+  IL_02ab: ldsfld         AffiliationsPlusMain::<fourColumnTabSetting2>k__BackingField
+  IL_02b0: ret            
+
+---- AffiliationsPlusMain::set_fourColumnTabSetting2 rva=20b1
+  maxstack=8 locals_sig=None size=7
+  IL_02b2: ldarg.0        
+  IL_02b3: stsfld         AffiliationsPlusMain::<fourColumnTabSetting2>k__BackingField
+  IL_02b8: ret            
+
+---- AffiliationsPlusMain::get_fourColumnTabSetting3 rva=20b9
+  maxstack=8 locals_sig=None size=6
+  IL_02ba: ldsfld         AffiliationsPlusMain::<fourColumnTabSetting3>k__BackingField
+  IL_02bf: ret            
+
+---- AffiliationsPlusMain::set_fourColumnTabSetting3 rva=20c0
+  maxstack=8 locals_sig=None size=7
+  IL_02c1: ldarg.0        
+  IL_02c2: stsfld         AffiliationsPlusMain::<fourColumnTabSetting3>k__BackingField
+  IL_02c7: ret            
+
+---- AffiliationsPlusMain::Init rva=20c8
+  maxstack=8 locals_sig=None size=54
+  IL_02c9: ldarg.0        
+  IL_02ca: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_02cf: stsfld         AffiliationsPlusMain::mod
+  IL_02d4: ldstr          "AffiliationsPlus"
+  IL_02d9: newobj         UnityEngine.GameObject::.ctor
+  IL_02de: call           methodspec:UnityEngine.GameObject::AddComponent
+  IL_02e3: stsfld         AffiliationsPlusMain::instance
+  IL_02e8: ldsfld         AffiliationsPlusMain::mod
+  IL_02ed: ldnull         
+  IL_02ee: ldftn          AffiliationsPlusMain::LoadSettings
+  IL_02f4: newobj         ::.ctor
+  IL_02f9: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_02fe: ret            
+
+---- AffiliationsPlusMain::Start rva=2100
+  maxstack=3 locals_sig=token(0x11000001) size=378
+  IL_030c: ldstr          "com.rithessa.affiliationsplus"
+  IL_0311: newobj         HarmonyLib.Harmony::.ctor
+  IL_0316: callvirt       HarmonyLib.Harmony::PatchAll
+  IL_031b: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_0320: brfalse.s      917
+  IL_0322: call           DaggerfallConnect.Arena2.TextFile::get_TabToken
+  IL_0327: stsfld         AffiliationsPlusMain::tab
+  IL_032c: ldsflda        AffiliationsPlusMain::tab
+  IL_0331: call           AffiliationsPlusMain::get_twoColumnTabSetting
+  IL_0336: stfld          Token::x
+  IL_033b: ldsflda        AffiliationsPlusMain::tab1
+  IL_0340: ldc.i4         251
+  IL_0345: stfld          Token::formatting
+  IL_034a: ldsflda        AffiliationsPlusMain::tab1
+  IL_034f: call           AffiliationsPlusMain::get_fourColumnTabSetting1
+  IL_0354: stfld          Token::x
+  IL_0359: ldsflda        AffiliationsPlusMain::tab2
+  IL_035e: ldc.i4         251
+  IL_0363: stfld          Token::formatting
+  IL_0368: ldsflda        AffiliationsPlusMain::tab2
+  IL_036d: call           AffiliationsPlusMain::get_fourColumnTabSetting2
+  IL_0372: stfld          Token::x
+  IL_0377: ldsflda        AffiliationsPlusMain::tab3
+  IL_037c: ldc.i4         251
+  IL_0381: stfld          Token::formatting
+  IL_0386: ldsflda        AffiliationsPlusMain::tab3
+  IL_038b: call           AffiliationsPlusMain::get_fourColumnTabSetting3
+  IL_0390: stfld          Token::x
+  IL_0395: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_039a: brtrue.s       1030
+  IL_039c: call           DaggerfallConnect.Arena2.TextFile::get_TabToken
+  IL_03a1: stsfld         AffiliationsPlusMain::tab
+  IL_03a6: ldsflda        AffiliationsPlusMain::tab
+  IL_03ab: ldc.i4.s       125
+  IL_03ad: stfld          Token::x
+  IL_03b2: ldsflda        AffiliationsPlusMain::tab1
+  IL_03b7: ldc.i4         251
+  IL_03bc: stfld          Token::formatting
+  IL_03c1: ldsflda        AffiliationsPlusMain::tab1
+  IL_03c6: ldc.i4.s       70
+  IL_03c8: stfld          Token::x
+  IL_03cd: ldsflda        AffiliationsPlusMain::tab2
+  IL_03d2: ldc.i4         251
+  IL_03d7: stfld          Token::formatting
+  IL_03dc: ldsflda        AffiliationsPlusMain::tab2
+  IL_03e1: ldc.i4.s       125
+  IL_03e3: stfld          Token::x
+  IL_03e8: ldsflda        AffiliationsPlusMain::tab3
+  IL_03ed: ldc.i4         251
+  IL_03f2: stfld          Token::formatting
+  IL_03f7: ldsflda        AffiliationsPlusMain::tab3
+  IL_03fc: ldc.i4         180
+  IL_0401: stfld          Token::x
+  IL_0406: ldnull         
+  IL_0407: stsfld         AffiliationsPlusMain::factionFile
+  IL_040c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0411: ldnull         
+  IL_0412: call           UnityEngine.Object::op_Inequality
+  IL_0417: brfalse.s      1119
+  IL_0419: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_041e: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ContentReader
+  IL_0423: brfalse.s      1119
+  IL_0425: ldtoken        typeref:DaggerfallWorkshop.Utility.ContentReader
+  IL_042a: call           System.Type::GetTypeFromHandle
+  IL_042f: ldstr          "factionFileReader"
+  IL_0434: ldc.i4.s       36
+  IL_0436: callvirt       System.Type::GetField
+  IL_043b: stloc.0        
+  IL_043c: ldloc.0        
+  IL_043d: ldnull         
+  IL_043e: call           System.Reflection.FieldInfo::op_Inequality
+  IL_0443: brfalse.s      1119
+  IL_0445: ldloc.0        
+  IL_0446: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_044b: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ContentReader
+  IL_0450: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_0455: isinst         typeref:DaggerfallConnect.Arena2.FactionFile
+  IL_045a: stsfld         AffiliationsPlusMain::factionFile
+  IL_045f: ldsfld         AffiliationsPlusMain::factionFile
+  IL_0464: brtrue.s       1137
+  IL_0466: ldstr          "[AffiliationsPlus] FactionFile not available. Cannot process any additional factions."
+  IL_046b: call           UnityEngine.Debug::LogError
+  IL_0470: ret            
+  IL_0471: ldsfld         AffiliationsPlusMain::mod
+  IL_0476: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_047b: ldstr          "[AffiliationsPlus] Started."
+  IL_0480: call           UnityEngine.Debug::Log
+  IL_0485: ret            
+
+---- AffiliationsPlusMain::LoadSettings rva=2288
+  maxstack=3 locals_sig=None size=211
+  IL_0494: ldsfld         AffiliationsPlusMain::mod
+  IL_0499: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_049e: ldstr          "ReputationDisplay"
+  IL_04a3: ldstr          "useRawNumbers"
+  IL_04a8: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_04ad: call           AffiliationsPlusMain::set_useRawNumbers
+  IL_04b2: ldsfld         AffiliationsPlusMain::mod
+  IL_04b7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_04bc: ldstr          "TextDisplay"
+  IL_04c1: ldstr          "textScale"
+  IL_04c6: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_04cb: call           AffiliationsPlusMain::set_textScale
+  IL_04d0: ldsfld         AffiliationsPlusMain::mod
+  IL_04d5: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_04da: ldstr          "TextDisplay"
+  IL_04df: ldstr          "overrideDefaultSettings"
+  IL_04e4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_04e9: call           AffiliationsPlusMain::set_overrideDefaultSettings
+  IL_04ee: ldsfld         AffiliationsPlusMain::mod
+  IL_04f3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_04f8: ldstr          "TextDisplay"
+  IL_04fd: ldstr          "twoColumnTabSetting"
+  IL_0502: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0507: call           AffiliationsPlusMain::set_twoColumnTabSetting
+  IL_050c: ldsfld         AffiliationsPlusMain::mod
+  IL_0511: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0516: ldstr          "TextDisplay"
+  IL_051b: ldstr          "fourColumnTabSetting1"
+  IL_0520: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0525: call           AffiliationsPlusMain::set_fourColumnTabSetting1
+  IL_052a: ldsfld         AffiliationsPlusMain::mod
+  IL_052f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0534: ldstr          "TextDisplay"
+  IL_0539: ldstr          "fourColumnTabSetting2"
+  IL_053e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0543: call           AffiliationsPlusMain::set_fourColumnTabSetting2
+  IL_0548: ldsfld         AffiliationsPlusMain::mod
+  IL_054d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_0552: ldstr          "TextDisplay"
+  IL_0557: ldstr          "fourColumnTabSetting3"
+  IL_055c: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0561: call           AffiliationsPlusMain::set_fourColumnTabSetting3
+  IL_0566: ret            
+
+---- AffiliationsPlusMain::ReplaceAffiliations rva=2368
+  maxstack=2 locals_sig=token(0x11000002) size=230
+  IL_0574: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_0579: brfalse.s      1518
+  IL_057b: call           DaggerfallConnect.Arena2.TextFile::get_TabToken
+  IL_0580: stsfld         AffiliationsPlusMain::tab
+  IL_0585: ldsflda        AffiliationsPlusMain::tab
+  IL_058a: call           AffiliationsPlusMain::get_twoColumnTabSetting
+  IL_058f: stfld          Token::x
+  IL_0594: ldsflda        AffiliationsPlusMain::tab1
+  IL_0599: ldc.i4         251
+  IL_059e: stfld          Token::formatting
+  IL_05a3: ldsflda        AffiliationsPlusMain::tab1
+  IL_05a8: call           AffiliationsPlusMain::get_fourColumnTabSetting1
+  IL_05ad: stfld          Token::x
+  IL_05b2: ldsflda        AffiliationsPlusMain::tab2
+  IL_05b7: ldc.i4         251
+  IL_05bc: stfld          Token::formatting
+  IL_05c1: ldsflda        AffiliationsPlusMain::tab2
+  IL_05c6: call           AffiliationsPlusMain::get_fourColumnTabSetting2
+  IL_05cb: stfld          Token::x
+  IL_05d0: ldsflda        AffiliationsPlusMain::tab3
+  IL_05d5: ldc.i4         251
+  IL_05da: stfld          Token::formatting
+  IL_05df: ldsflda        AffiliationsPlusMain::tab3
+  IL_05e4: call           AffiliationsPlusMain::get_fourColumnTabSetting3
+  IL_05e9: stfld          Token::x
+  IL_05ee: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_05f3: callvirt       ::Clear
+  IL_05f8: call           AffiliationsPlusMain::GetGuildMemberships
+  IL_05fd: call           AffiliationsPlusMain::GetLocalReputation
+  IL_0602: call           AffiliationsPlusMain::GetClassReputations
+  IL_0607: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_060c: callvirt       ::Clear
+  IL_0611: call           AffiliationsPlusMain::GetKnightsTokens
+  IL_0616: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_061b: callvirt       ::Clear
+  IL_0620: call           AffiliationsPlusMain::GetReligiousReputations
+  IL_0625: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_062a: callvirt       ::Clear
+  IL_062f: call           AffiliationsPlusMain::GetCovensAndClansReputations
+  IL_0634: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_0639: callvirt       ::Clear
+  IL_063e: call           AffiliationsPlusMain::GetNotablePeopleTokens
+  IL_0643: ldsfld         AffiliationsPlusMain::uiManager
+  IL_0648: newobj         AffiliationsPlusWindow::.ctor
+  IL_064d: stloc.0        
+  IL_064e: ldsfld         AffiliationsPlusMain::uiManager
+  IL_0653: ldloc.0        
+  IL_0654: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_0659: ret            
+
+---- AffiliationsPlusMain::GetGuildMemberships rva=245c
+  maxstack=6 locals_sig=token(0x11000003) size=413
+  IL_0668: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_066d: callvirt       DaggerfallWorkshop.Game.GameManager::get_GuildManager
+  IL_0672: callvirt       DaggerfallWorkshop.Game.Guilds.GuildManager::GetMemberships
+  IL_0677: stloc.0        
+  IL_0678: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_067d: ldstr          " "
+  IL_0682: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0687: callvirt       ::Add
+  IL_068c: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0691: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0696: callvirt       ::Add
+  IL_069b: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_06a0: ldloca.s       local(0x0001)
+  IL_06a2: initobj        typeref:Token
+  IL_06a8: ldloca.s       local(0x0001)
+  IL_06aa: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_06af: ldstr          "affiliation"
+  IL_06b4: ldc.i4.0       
+  IL_06b5: ldc.i4.0       
+  IL_06b6: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_06bb: stfld          Token::text
+  IL_06c0: ldloca.s       local(0x0001)
+  IL_06c2: ldc.i4.s       -2
+  IL_06c4: stfld          Token::formatting
+  IL_06c9: ldloc.1        
+  IL_06ca: callvirt       ::Add
+  IL_06cf: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_06d4: ldsfld         AffiliationsPlusMain::tab
+  IL_06d9: callvirt       ::Add
+  IL_06de: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_06e3: ldloca.s       local(0x0001)
+  IL_06e5: initobj        typeref:Token
+  IL_06eb: ldloca.s       local(0x0001)
+  IL_06ed: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_06f2: ldstr          "rank"
+  IL_06f7: ldc.i4.0       
+  IL_06f8: ldc.i4.0       
+  IL_06f9: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_06fe: stfld          Token::text
+  IL_0703: ldloca.s       local(0x0001)
+  IL_0705: ldc.i4.s       -2
+  IL_0707: stfld          Token::formatting
+  IL_070c: ldloc.1        
+  IL_070d: callvirt       ::Add
+  IL_0712: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0717: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_071c: callvirt       ::Add
+  IL_0721: ldloc.0        
+  IL_0722: callvirt       ::get_Count
+  IL_0727: brtrue.s       1889
+  IL_0729: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_072e: ldloca.s       local(0x0001)
+  IL_0730: initobj        typeref:Token
+  IL_0736: ldloca.s       local(0x0001)
+  IL_0738: ldstr          "You do not belong to any guilds or groups."
+  IL_073d: stfld          Token::text
+  IL_0742: ldloca.s       local(0x0001)
+  IL_0744: ldc.i4.s       -3
+  IL_0746: stfld          Token::formatting
+  IL_074b: ldloc.1        
+  IL_074c: callvirt       ::Add
+  IL_0751: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0756: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_075b: callvirt       ::Add
+  IL_0760: ret            
+  IL_0761: ldloc.0        
+  IL_0762: callvirt       ::GetEnumerator
+  IL_0767: stloc.2        
+  IL_0768: br.s           2024
+  IL_076a: ldloca.s       local(0x0002)
+  IL_076c: call           ::get_Current
+  IL_0771: stloc.3        
+  IL_0772: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_0777: ldstr          "affiliationFormatString"
+  IL_077c: ldc.i4.0       
+  IL_077d: ldc.i4.0       
+  IL_077e: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_0783: ldloc.3        
+  IL_0784: callvirt       DaggerfallWorkshop.Game.Guilds.IGuild::GetTitle
+  IL_0789: ldloc.3        
+  IL_078a: ldsfld         AffiliationsPlusMain::playerEntity
+  IL_078f: callvirt       DaggerfallWorkshop.Game.Guilds.IGuild::GetReputation
+  IL_0794: stloc.s        local(0x0005)
+  IL_0796: ldloca.s       local(0x0005)
+  IL_0798: call           System.Int32::ToString
+  IL_079d: call           System.String::Format
+  IL_07a2: stloc.s        local(0x0004)
+  IL_07a4: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_07a9: ldloc.3        
+  IL_07aa: callvirt       DaggerfallWorkshop.Game.Guilds.IGuild::GetAffiliation
+  IL_07af: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07b4: callvirt       ::Add
+  IL_07b9: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_07be: ldsfld         AffiliationsPlusMain::tab
+  IL_07c3: callvirt       ::Add
+  IL_07c8: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_07cd: ldloc.s        local(0x0004)
+  IL_07cf: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07d4: callvirt       ::Add
+  IL_07d9: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_07de: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_07e3: callvirt       ::Add
+  IL_07e8: ldloca.s       local(0x0002)
+  IL_07ea: call           ::MoveNext
+  IL_07ef: brtrue         1898
+  IL_07f4: leave.s        2052
+  IL_07f6: ldloca.s       local(0x0002)
+  IL_07f8: constrained.   typespec:1b000004
+  IL_07fe: callvirt       System.IDisposable::Dispose
+  IL_0803: endfinally     
+  IL_0804: ret            
+
+---- AffiliationsPlusMain::GetLocalReputation rva=2618
+  maxstack=3 locals_sig=token(0x11000004) size=977
+  IL_0824: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0829: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_082e: callvirt       ::Add
+  IL_0833: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0838: ldloca.s       local(0x0000)
+  IL_083a: initobj        typeref:Token
+  IL_0840: ldloca.s       local(0x0000)
+  IL_0842: ldstr          "Local Reputation"
+  IL_0847: stfld          Token::text
+  IL_084c: ldloca.s       local(0x0000)
+  IL_084e: ldc.i4.s       -2
+  IL_0850: stfld          Token::formatting
+  IL_0855: ldloc.0        
+  IL_0856: callvirt       ::Add
+  IL_085b: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0860: ldsfld         AffiliationsPlusMain::tab
+  IL_0865: callvirt       ::Add
+  IL_086a: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_086f: ldloca.s       local(0x0000)
+  IL_0871: initobj        typeref:Token
+  IL_0877: ldloca.s       local(0x0000)
+  IL_0879: ldstr          "Reputation"
+  IL_087e: stfld          Token::text
+  IL_0883: ldloca.s       local(0x0000)
+  IL_0885: ldc.i4.s       -2
+  IL_0887: stfld          Token::formatting
+  IL_088c: ldloc.0        
+  IL_088d: callvirt       ::Add
+  IL_0892: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0897: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_089c: callvirt       ::Add
+  IL_08a1: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08a6: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_08ab: ldnull         
+  IL_08ac: call           UnityEngine.Object::op_Inequality
+  IL_08b1: brfalse        3050
+  IL_08b6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08bb: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_08c0: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegion
+  IL_08c5: ldfld          DaggerfallConnect.DFRegion::Name
+  IL_08ca: stloc.1        
+  IL_08cb: ldc.i4.0       
+  IL_08cc: stloc.2        
+  IL_08cd: ldc.i4.0       
+  IL_08ce: stloc.3        
+  IL_08cf: ldloc.1        
+  IL_08d0: ldstr          "Alik'r Desert"
+  IL_08d5: call           System.String::op_Equality
+  IL_08da: brfalse.s      2286
+  IL_08dc: ldstr          "Alikra"
+  IL_08e1: stloc.1        
+  IL_08e2: ldc.i4         590
+  IL_08e7: stloc.2        
+  IL_08e8: ldc.i4         509
+  IL_08ed: stloc.3        
+  IL_08ee: ldloc.1        
+  IL_08ef: ldstr          "Dragontail Mountains"
+  IL_08f4: call           System.String::op_Equality
+  IL_08f9: brfalse.s      2317
+  IL_08fb: ldstr          "Dragontail"
+  IL_0900: stloc.1        
+  IL_0901: ldc.i4         507
+  IL_0906: stloc.2        
+  IL_0907: ldc.i4         506
+  IL_090c: stloc.3        
+  IL_090d: ldloc.1        
+  IL_090e: ldstr          "Wrothgarian Mountains"
+  IL_0913: call           System.String::op_Equality
+  IL_0918: brfalse.s      2348
+  IL_091a: ldstr          "Wrothgaria"
+  IL_091f: stloc.1        
+  IL_0920: ldc.i4         504
+  IL_0925: stloc.2        
+  IL_0926: ldc.i4         503
+  IL_092b: stloc.3        
+  IL_092c: ldloc.1        
+  IL_092d: ldstr          "Orsinium Area"
+  IL_0932: call           System.String::op_Equality
+  IL_0937: brfalse.s      2379
+  IL_0939: ldstr          "Orsinium"
+  IL_093e: stloc.1        
+  IL_093f: ldc.i4         599
+  IL_0944: stloc.2        
+  IL_0945: ldc.i4         598
+  IL_094a: stloc.3        
+  IL_094b: ldloc.1        
+  IL_094c: ldstr          "Isle of Balfiera"
+  IL_0951: call           System.String::op_Equality
+  IL_0956: brfalse.s      2410
+  IL_0958: ldstr          "Isle of Balfiera"
+  IL_095d: stloc.1        
+  IL_095e: ldc.i4         198
+  IL_0963: stloc.2        
+  IL_0964: ldc.i4         244
+  IL_0969: stloc.3        
+  IL_096a: ldstr          "People of "
+  IL_096f: ldloc.1        
+  IL_0970: call           System.String::Concat
+  IL_0975: stloc.s        local(0x0004)
+  IL_0977: ldloc.2        
+  IL_0978: brtrue.s       2439
+  IL_097a: ldsfld         AffiliationsPlusMain::factionFile
+  IL_097f: ldloc.s        local(0x0004)
+  IL_0981: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionID
+  IL_0986: stloc.2        
+  IL_0987: ldloc.2        
+  IL_0988: ldc.i4.0       
+  IL_0989: ble            2589
+  IL_098e: ldsfld         AffiliationsPlusMain::factionFile
+  IL_0993: ldloc.2        
+  IL_0994: ldloca.s       local(0x0006)
+  IL_0996: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionData
+  IL_099b: brfalse        2611
+  IL_09a0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09a5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_09aa: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_09af: ldloc.s        local(0x0006)
+  IL_09b1: ldfld          FactionData::id
+  IL_09b6: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetReputation
+  IL_09bb: stloc.s        local(0x0007)
+  IL_09bd: ldloc.s        local(0x0007)
+  IL_09bf: call           ReputationText::GetReputationRankString
+  IL_09c4: stloc.s        local(0x0008)
+  IL_09c6: call           AffiliationsPlusMain::get_useRawNumbers
+  IL_09cb: brfalse.s      2518
+  IL_09cd: ldloca.s       local(0x0007)
+  IL_09cf: call           System.Int32::ToString
+  IL_09d4: stloc.s        local(0x0008)
+  IL_09d6: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_09db: ldloc.s        local(0x0006)
+  IL_09dd: ldfld          FactionData::name
+  IL_09e2: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_09e7: callvirt       ::Add
+  IL_09ec: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_09f1: ldsfld         AffiliationsPlusMain::tab
+  IL_09f6: callvirt       ::Add
+  IL_09fb: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0a00: ldloc.s        local(0x0008)
+  IL_0a02: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0a07: callvirt       ::Add
+  IL_0a0c: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0a11: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0a16: callvirt       ::Add
+  IL_0a1b: br.s           2611
+  IL_0a1d: ldstr          "[AffiliationsPlus] Could NOT find 'People of' faction for '{0}'. (ID: {1})"
+  IL_0a22: ldloc.1        
+  IL_0a23: ldloc.2        
+  IL_0a24: box            typeref:System.Int32
+  IL_0a29: call           System.String::Format
+  IL_0a2e: call           UnityEngine.Debug::LogWarning
+  IL_0a33: ldstr          "Court of "
+  IL_0a38: ldloc.1        
+  IL_0a39: call           System.String::Concat
+  IL_0a3e: stloc.s        local(0x0005)
+  IL_0a40: ldloc.3        
+  IL_0a41: brtrue.s       2640
+  IL_0a43: ldsfld         AffiliationsPlusMain::factionFile
+  IL_0a48: ldloc.s        local(0x0005)
+  IL_0a4a: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionID
+  IL_0a4f: stloc.3        
+  IL_0a50: ldloc.3        
+  IL_0a51: ldc.i4.0       
+  IL_0a52: ble            2790
+  IL_0a57: ldsfld         AffiliationsPlusMain::factionFile
+  IL_0a5c: ldloc.3        
+  IL_0a5d: ldloca.s       local(0x0009)
+  IL_0a5f: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionData
+  IL_0a64: brfalse        2812
+  IL_0a69: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a6e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0a73: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_0a78: ldloc.s        local(0x0009)
+  IL_0a7a: ldfld          FactionData::id
+  IL_0a7f: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetReputation
+  IL_0a84: stloc.s        local(0x000A)
+  IL_0a86: ldloc.s        local(0x000A)
+  IL_0a88: call           ReputationText::GetReputationRankString
+  IL_0a8d: stloc.s        local(0x000B)
+  IL_0a8f: call           AffiliationsPlusMain::get_useRawNumbers
+  IL_0a94: brfalse.s      2719
+  IL_0a96: ldloca.s       local(0x000A)
+  IL_0a98: call           System.Int32::ToString
+  IL_0a9d: stloc.s        local(0x000B)
+  IL_0a9f: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0aa4: ldloc.s        local(0x0009)
+  IL_0aa6: ldfld          FactionData::name
+  IL_0aab: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0ab0: callvirt       ::Add
+  IL_0ab5: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0aba: ldsfld         AffiliationsPlusMain::tab
+  IL_0abf: callvirt       ::Add
+  IL_0ac4: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0ac9: ldloc.s        local(0x000B)
+  IL_0acb: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0ad0: callvirt       ::Add
+  IL_0ad5: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0ada: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0adf: callvirt       ::Add
+  IL_0ae4: br.s           2812
+  IL_0ae6: ldstr          "[AffiliationsPlus] Could NOT find 'Court of' faction for '{0}'. (ID: {1})"
+  IL_0aeb: ldloc.1        
+  IL_0aec: ldloc.3        
+  IL_0aed: box            typeref:System.Int32
+  IL_0af2: call           System.String::Format
+  IL_0af7: call           UnityEngine.Debug::LogWarning
+  IL_0afc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b01: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0b06: brfalse        3039
+  IL_0b0b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b10: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0b15: ldnull         
+  IL_0b16: call           UnityEngine.Object::op_Inequality
+  IL_0b1b: brfalse        3039
+  IL_0b20: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b25: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0b2a: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentRegionIndex
+  IL_0b2f: stloc.s        local(0x000C)
+  IL_0b31: ldloc.s        local(0x000C)
+  IL_0b33: ldc.i4.0       
+  IL_0b34: blt            3016
+  IL_0b39: ldloc.s        local(0x000C)
+  IL_0b3b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b40: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0b45: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RegionData
+  IL_0b4a: ldlen          
+  IL_0b4b: conv.i4        
+  IL_0b4c: bge.s          3016
+  IL_0b4e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b53: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0b58: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RegionData
+  IL_0b5d: ldloc.s        local(0x000C)
+  IL_0b5f: ldelema        typeref:RegionDataRecord
+  IL_0b64: ldfld          RegionDataRecord::LegalRep
+  IL_0b69: stloc.s        local(0x000D)
+  IL_0b6b: ldloc.s        local(0x000D)
+  IL_0b6d: call           ReputationText::GetLegalReputationRankString
+  IL_0b72: stloc.s        local(0x000E)
+  IL_0b74: call           AffiliationsPlusMain::get_useRawNumbers
+  IL_0b79: brfalse.s      2948
+  IL_0b7b: ldloca.s       local(0x000D)
+  IL_0b7d: call           System.Int16::ToString
+  IL_0b82: stloc.s        local(0x000E)
+  IL_0b84: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0b89: ldstr          "Legal Standing"
+  IL_0b8e: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0b93: callvirt       ::Add
+  IL_0b98: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0b9d: ldsfld         AffiliationsPlusMain::tab
+  IL_0ba2: callvirt       ::Add
+  IL_0ba7: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0bac: ldloc.s        local(0x000E)
+  IL_0bae: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0bb3: callvirt       ::Add
+  IL_0bb8: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0bbd: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0bc2: callvirt       ::Add
+  IL_0bc7: ret            
+  IL_0bc8: ldstr          "[AffiliationsPlus] CurrentRegionDataIndex ({0}) is out of bounds for PlayerEntity.RegionData array. Cannot display Legal Standing."
+  IL_0bcd: ldloc.s        local(0x000C)
+  IL_0bcf: box            typeref:System.Int32
+  IL_0bd4: call           System.String::Format
+  IL_0bd9: call           UnityEngine.Debug::LogWarning
+  IL_0bde: ret            
+  IL_0bdf: ldstr          "[AffiliationsPlus] PlayerEntity or PlayerGPS not available. Cannot display Legal Standing."
+  IL_0be4: call           UnityEngine.Debug::LogWarning
+  IL_0be9: ret            
+  IL_0bea: ldstr          "[AffiliationsPlus] PlayerGPS or CurrentRegion not loaded for dynamic faction lookup."
+  IL_0bef: call           UnityEngine.Debug::LogWarning
+  IL_0bf4: ret            
+
+---- AffiliationsPlusMain::GetClassReputations rva=29f8
+  maxstack=3 locals_sig=token(0x11000005) size=215
+  IL_0c04: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0c09: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0c0e: callvirt       ::Add
+  IL_0c13: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0c18: ldloca.s       local(0x0001)
+  IL_0c1a: initobj        typeref:Token
+  IL_0c20: ldloca.s       local(0x0001)
+  IL_0c22: ldstr          "Class Reputation"
+  IL_0c27: stfld          Token::text
+  IL_0c2c: ldloca.s       local(0x0001)
+  IL_0c2e: ldc.i4.s       -2
+  IL_0c30: stfld          Token::formatting
+  IL_0c35: ldloc.1        
+  IL_0c36: callvirt       ::Add
+  IL_0c3b: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0c40: ldsfld         AffiliationsPlusMain::tab
+  IL_0c45: callvirt       ::Add
+  IL_0c4a: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0c4f: ldloca.s       local(0x0001)
+  IL_0c51: initobj        typeref:Token
+  IL_0c57: ldloca.s       local(0x0001)
+  IL_0c59: ldstr          "Reputation"
+  IL_0c5e: stfld          Token::text
+  IL_0c63: ldloca.s       local(0x0001)
+  IL_0c65: ldc.i4.s       -2
+  IL_0c67: stfld          Token::formatting
+  IL_0c6c: ldloc.1        
+  IL_0c6d: callvirt       ::Add
+  IL_0c72: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0c77: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0c7c: callvirt       ::Add
+  IL_0c81: newobj         ::.ctor
+  IL_0c86: dup            
+  IL_0c87: ldc.i4         510
+  IL_0c8c: callvirt       ::Add
+  IL_0c91: dup            
+  IL_0c92: ldc.i4.s       60
+  IL_0c94: callvirt       ::Add
+  IL_0c99: dup            
+  IL_0c9a: ldc.i4.s       61
+  IL_0c9c: callvirt       ::Add
+  IL_0ca1: dup            
+  IL_0ca2: ldc.i4         802
+  IL_0ca7: callvirt       ::Add
+  IL_0cac: dup            
+  IL_0cad: ldc.i4         512
+  IL_0cb2: callvirt       ::Add
+  IL_0cb7: dup            
+  IL_0cb8: ldc.i4         511
+  IL_0cbd: callvirt       ::Add
+  IL_0cc2: dup            
+  IL_0cc3: ldc.i4         514
+  IL_0cc8: callvirt       ::Add
+  IL_0ccd: stloc.0        
+  IL_0cce: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_0cd3: ldloc.0        
+  IL_0cd4: ldc.i4.0       
+  IL_0cd5: call           AffiliationsPlusMain::PopulateTokens
+  IL_0cda: ret            
+
+---- AffiliationsPlusMain::GetReligiousReputations rva=2adc
+  maxstack=3 locals_sig=token(0x11000006) size=2623
+  IL_0ce8: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0ced: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0cf2: callvirt       ::Add
+  IL_0cf7: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0cfc: ldloca.s       local(0x000B)
+  IL_0cfe: initobj        typeref:Token
+  IL_0d04: ldloca.s       local(0x000B)
+  IL_0d06: ldstr          "The Gods"
+  IL_0d0b: stfld          Token::text
+  IL_0d10: ldloca.s       local(0x000B)
+  IL_0d12: ldc.i4.s       -3
+  IL_0d14: stfld          Token::formatting
+  IL_0d19: ldloc.s        local(0x000B)
+  IL_0d1b: callvirt       ::Add
+  IL_0d20: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0d25: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0d2a: callvirt       ::Add
+  IL_0d2f: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0d34: ldloca.s       local(0x000B)
+  IL_0d36: initobj        typeref:Token
+  IL_0d3c: ldloca.s       local(0x000B)
+  IL_0d3e: ldstr          "Aedra"
+  IL_0d43: stfld          Token::text
+  IL_0d48: ldloca.s       local(0x000B)
+  IL_0d4a: ldc.i4.s       -2
+  IL_0d4c: stfld          Token::formatting
+  IL_0d51: ldloc.s        local(0x000B)
+  IL_0d53: callvirt       ::Add
+  IL_0d58: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0d5d: ldsfld         AffiliationsPlusMain::tab
+  IL_0d62: callvirt       ::Add
+  IL_0d67: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0d6c: ldloca.s       local(0x000B)
+  IL_0d6e: initobj        typeref:Token
+  IL_0d74: ldloca.s       local(0x000B)
+  IL_0d76: ldstr          "Opinion of You"
+  IL_0d7b: stfld          Token::text
+  IL_0d80: ldloca.s       local(0x000B)
+  IL_0d82: ldc.i4.s       -2
+  IL_0d84: stfld          Token::formatting
+  IL_0d89: ldloc.s        local(0x000B)
+  IL_0d8b: callvirt       ::Add
+  IL_0d90: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0d95: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0d9a: callvirt       ::Add
+  IL_0d9f: newobj         ::.ctor
+  IL_0da4: dup            
+  IL_0da5: ldc.i4.s       21
+  IL_0da7: callvirt       ::Add
+  IL_0dac: dup            
+  IL_0dad: ldc.i4.s       22
+  IL_0daf: callvirt       ::Add
+  IL_0db4: dup            
+  IL_0db5: ldc.i4.s       24
+  IL_0db7: callvirt       ::Add
+  IL_0dbc: dup            
+  IL_0dbd: ldc.i4.s       25
+  IL_0dbf: callvirt       ::Add
+  IL_0dc4: dup            
+  IL_0dc5: ldc.i4.s       26
+  IL_0dc7: callvirt       ::Add
+  IL_0dcc: dup            
+  IL_0dcd: ldc.i4.s       27
+  IL_0dcf: callvirt       ::Add
+  IL_0dd4: dup            
+  IL_0dd5: ldc.i4.s       29
+  IL_0dd7: callvirt       ::Add
+  IL_0ddc: dup            
+  IL_0ddd: ldc.i4.s       33
+  IL_0ddf: callvirt       ::Add
+  IL_0de4: dup            
+  IL_0de5: ldc.i4.s       35
+  IL_0de7: callvirt       ::Add
+  IL_0dec: stloc.0        
+  IL_0ded: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0df2: ldloc.0        
+  IL_0df3: ldc.i4.0       
+  IL_0df4: call           AffiliationsPlusMain::PopulateTokens
+  IL_0df9: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0dfe: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0e03: callvirt       ::Add
+  IL_0e08: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0e0d: ldloca.s       local(0x000B)
+  IL_0e0f: initobj        typeref:Token
+  IL_0e15: ldloca.s       local(0x000B)
+  IL_0e17: ldstr          "Daedra"
+  IL_0e1c: stfld          Token::text
+  IL_0e21: ldloca.s       local(0x000B)
+  IL_0e23: ldc.i4.s       -2
+  IL_0e25: stfld          Token::formatting
+  IL_0e2a: ldloc.s        local(0x000B)
+  IL_0e2c: callvirt       ::Add
+  IL_0e31: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0e36: ldsfld         AffiliationsPlusMain::tab
+  IL_0e3b: callvirt       ::Add
+  IL_0e40: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0e45: ldloca.s       local(0x000B)
+  IL_0e47: initobj        typeref:Token
+  IL_0e4d: ldloca.s       local(0x000B)
+  IL_0e4f: ldstr          "Opinion of You"
+  IL_0e54: stfld          Token::text
+  IL_0e59: ldloca.s       local(0x000B)
+  IL_0e5b: ldc.i4.s       -2
+  IL_0e5d: stfld          Token::formatting
+  IL_0e62: ldloc.s        local(0x000B)
+  IL_0e64: callvirt       ::Add
+  IL_0e69: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0e6e: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0e73: callvirt       ::Add
+  IL_0e78: newobj         ::.ctor
+  IL_0e7d: dup            
+  IL_0e7e: ldc.i4.1       
+  IL_0e7f: callvirt       ::Add
+  IL_0e84: dup            
+  IL_0e85: ldc.i4.2       
+  IL_0e86: callvirt       ::Add
+  IL_0e8b: dup            
+  IL_0e8c: ldc.i4.3       
+  IL_0e8d: callvirt       ::Add
+  IL_0e92: dup            
+  IL_0e93: ldc.i4.4       
+  IL_0e94: callvirt       ::Add
+  IL_0e99: dup            
+  IL_0e9a: ldc.i4.5       
+  IL_0e9b: callvirt       ::Add
+  IL_0ea0: dup            
+  IL_0ea1: ldc.i4.6       
+  IL_0ea2: callvirt       ::Add
+  IL_0ea7: dup            
+  IL_0ea8: ldc.i4.7       
+  IL_0ea9: callvirt       ::Add
+  IL_0eae: dup            
+  IL_0eaf: ldc.i4.8       
+  IL_0eb0: callvirt       ::Add
+  IL_0eb5: dup            
+  IL_0eb6: ldc.i4.s       9
+  IL_0eb8: callvirt       ::Add
+  IL_0ebd: dup            
+  IL_0ebe: ldc.i4.s       10
+  IL_0ec0: callvirt       ::Add
+  IL_0ec5: dup            
+  IL_0ec6: ldc.i4.s       11
+  IL_0ec8: callvirt       ::Add
+  IL_0ecd: dup            
+  IL_0ece: ldc.i4.s       12
+  IL_0ed0: callvirt       ::Add
+  IL_0ed5: dup            
+  IL_0ed6: ldc.i4.s       13
+  IL_0ed8: callvirt       ::Add
+  IL_0edd: dup            
+  IL_0ede: ldc.i4.s       14
+  IL_0ee0: callvirt       ::Add
+  IL_0ee5: dup            
+  IL_0ee6: ldc.i4.s       15
+  IL_0ee8: callvirt       ::Add
+  IL_0eed: dup            
+  IL_0eee: ldc.i4.s       16
+  IL_0ef0: callvirt       ::Add
+  IL_0ef5: stloc.1        
+  IL_0ef6: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0efb: ldloc.1        
+  IL_0efc: ldc.i4.0       
+  IL_0efd: call           AffiliationsPlusMain::PopulateTokens
+  IL_0f02: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_0f07: brtrue.s       3873
+  IL_0f09: ldsflda        AffiliationsPlusMain::tab1
+  IL_0f0e: ldc.i4.s       69
+  IL_0f10: stfld          Token::x
+  IL_0f15: ldsflda        AffiliationsPlusMain::tab2
+  IL_0f1a: ldc.i4.s       110
+  IL_0f1c: stfld          Token::x
+  IL_0f21: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0f26: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0f2b: callvirt       ::Add
+  IL_0f30: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0f35: ldloca.s       local(0x000B)
+  IL_0f37: initobj        typeref:Token
+  IL_0f3d: ldloca.s       local(0x000B)
+  IL_0f3f: ldstr          "Temple Orders"
+  IL_0f44: stfld          Token::text
+  IL_0f49: ldloca.s       local(0x000B)
+  IL_0f4b: ldc.i4.s       -3
+  IL_0f4d: stfld          Token::formatting
+  IL_0f52: ldloc.s        local(0x000B)
+  IL_0f54: callvirt       ::Add
+  IL_0f59: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0f5e: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_0f63: callvirt       ::Add
+  IL_0f68: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0f6d: ldloca.s       local(0x000B)
+  IL_0f6f: initobj        typeref:Token
+  IL_0f75: ldloca.s       local(0x000B)
+  IL_0f77: ldstr          "Order"
+  IL_0f7c: stfld          Token::text
+  IL_0f81: ldloca.s       local(0x000B)
+  IL_0f83: ldc.i4.s       -2
+  IL_0f85: stfld          Token::formatting
+  IL_0f8a: ldloc.s        local(0x000B)
+  IL_0f8c: callvirt       ::Add
+  IL_0f91: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0f96: ldsfld         AffiliationsPlusMain::tab1
+  IL_0f9b: callvirt       ::Add
+  IL_0fa0: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0fa5: ldloca.s       local(0x000B)
+  IL_0fa7: initobj        typeref:Token
+  IL_0fad: ldloca.s       local(0x000B)
+  IL_0faf: ldstr          "Reputation"
+  IL_0fb4: stfld          Token::text
+  IL_0fb9: ldloca.s       local(0x000B)
+  IL_0fbb: ldc.i4.s       -2
+  IL_0fbd: stfld          Token::formatting
+  IL_0fc2: ldloc.s        local(0x000B)
+  IL_0fc4: callvirt       ::Add
+  IL_0fc9: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0fce: ldsfld         AffiliationsPlusMain::tab2
+  IL_0fd3: callvirt       ::Add
+  IL_0fd8: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_0fdd: ldloca.s       local(0x000B)
+  IL_0fdf: initobj        typeref:Token
+  IL_0fe5: ldloca.s       local(0x000B)
+  IL_0fe7: ldstr          "Allied To:"
+  IL_0fec: stfld          Token::text
+  IL_0ff1: ldloca.s       local(0x000B)
+  IL_0ff3: ldc.i4.s       -2
+  IL_0ff5: stfld          Token::formatting
+  IL_0ffa: ldloc.s        local(0x000B)
+  IL_0ffc: callvirt       ::Add
+  IL_1001: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1006: ldsfld         AffiliationsPlusMain::tab3
+  IL_100b: callvirt       ::Add
+  IL_1010: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1015: ldloca.s       local(0x000B)
+  IL_1017: initobj        typeref:Token
+  IL_101d: ldloca.s       local(0x000B)
+  IL_101f: ldstr          "Enemy Of:"
+  IL_1024: stfld          Token::text
+  IL_1029: ldloca.s       local(0x000B)
+  IL_102b: ldc.i4.s       -2
+  IL_102d: stfld          Token::formatting
+  IL_1032: ldloc.s        local(0x000B)
+  IL_1034: callvirt       ::Add
+  IL_1039: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_103e: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1043: callvirt       ::Add
+  IL_1048: newobj         ::.ctor
+  IL_104d: dup            
+  IL_104e: ldc.i4.s       82
+  IL_1050: callvirt       ::Add
+  IL_1055: dup            
+  IL_1056: ldc.i4.s       83
+  IL_1058: callvirt       ::Add
+  IL_105d: dup            
+  IL_105e: ldc.i4.s       84
+  IL_1060: callvirt       ::Add
+  IL_1065: dup            
+  IL_1066: ldc.i4.s       85
+  IL_1068: callvirt       ::Add
+  IL_106d: dup            
+  IL_106e: ldc.i4.s       88
+  IL_1070: callvirt       ::Add
+  IL_1075: dup            
+  IL_1076: ldc.i4.s       89
+  IL_1078: callvirt       ::Add
+  IL_107d: dup            
+  IL_107e: ldc.i4.s       90
+  IL_1080: callvirt       ::Add
+  IL_1085: dup            
+  IL_1086: ldc.i4.s       91
+  IL_1088: callvirt       ::Add
+  IL_108d: dup            
+  IL_108e: ldc.i4.s       92
+  IL_1090: callvirt       ::Add
+  IL_1095: dup            
+  IL_1096: ldc.i4.s       93
+  IL_1098: callvirt       ::Add
+  IL_109d: dup            
+  IL_109e: ldc.i4.s       94
+  IL_10a0: callvirt       ::Add
+  IL_10a5: dup            
+  IL_10a6: ldc.i4.s       95
+  IL_10a8: callvirt       ::Add
+  IL_10ad: dup            
+  IL_10ae: ldc.i4.s       98
+  IL_10b0: callvirt       ::Add
+  IL_10b5: dup            
+  IL_10b6: ldc.i4.s       99
+  IL_10b8: callvirt       ::Add
+  IL_10bd: dup            
+  IL_10be: ldc.i4.s       106
+  IL_10c0: callvirt       ::Add
+  IL_10c5: dup            
+  IL_10c6: ldc.i4.s       107
+  IL_10c8: callvirt       ::Add
+  IL_10cd: stloc.2        
+  IL_10ce: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_10d3: ldloc.2        
+  IL_10d4: ldc.i4.1       
+  IL_10d5: call           AffiliationsPlusMain::PopulateTokens
+  IL_10da: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_10df: brtrue.s       4333
+  IL_10e1: ldsflda        AffiliationsPlusMain::tab2
+  IL_10e6: ldc.i4.s       125
+  IL_10e8: stfld          Token::x
+  IL_10ed: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_10f2: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_10f7: callvirt       ::Add
+  IL_10fc: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1101: ldloca.s       local(0x000B)
+  IL_1103: initobj        typeref:Token
+  IL_1109: ldloca.s       local(0x000B)
+  IL_110b: ldstr          "Groups of the Eight"
+  IL_1110: stfld          Token::text
+  IL_1115: ldloca.s       local(0x000B)
+  IL_1117: ldc.i4.s       -3
+  IL_1119: stfld          Token::formatting
+  IL_111e: ldloc.s        local(0x000B)
+  IL_1120: callvirt       ::Add
+  IL_1125: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_112a: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_112f: callvirt       ::Add
+  IL_1134: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1139: ldloca.s       local(0x000B)
+  IL_113b: initobj        typeref:Token
+  IL_1141: ldloca.s       local(0x000B)
+  IL_1143: ldstr          "Akatosh"
+  IL_1148: stfld          Token::text
+  IL_114d: ldloca.s       local(0x000B)
+  IL_114f: ldc.i4.s       -2
+  IL_1151: stfld          Token::formatting
+  IL_1156: ldloc.s        local(0x000B)
+  IL_1158: callvirt       ::Add
+  IL_115d: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1162: ldsfld         AffiliationsPlusMain::tab
+  IL_1167: callvirt       ::Add
+  IL_116c: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1171: ldloca.s       local(0x000B)
+  IL_1173: initobj        typeref:Token
+  IL_1179: ldloca.s       local(0x000B)
+  IL_117b: ldstr          "Reputation"
+  IL_1180: stfld          Token::text
+  IL_1185: ldloca.s       local(0x000B)
+  IL_1187: ldc.i4.s       -2
+  IL_1189: stfld          Token::formatting
+  IL_118e: ldloc.s        local(0x000B)
+  IL_1190: callvirt       ::Add
+  IL_1195: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_119a: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_119f: callvirt       ::Add
+  IL_11a4: newobj         ::.ctor
+  IL_11a9: dup            
+  IL_11aa: ldc.i4         473
+  IL_11af: callvirt       ::Add
+  IL_11b4: dup            
+  IL_11b5: ldc.i4         474
+  IL_11ba: callvirt       ::Add
+  IL_11bf: dup            
+  IL_11c0: ldc.i4         475
+  IL_11c5: callvirt       ::Add
+  IL_11ca: dup            
+  IL_11cb: ldc.i4         247
+  IL_11d0: callvirt       ::Add
+  IL_11d5: stloc.3        
+  IL_11d6: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_11db: ldloc.3        
+  IL_11dc: ldc.i4.0       
+  IL_11dd: call           AffiliationsPlusMain::PopulateTokens
+  IL_11e2: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_11e7: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_11ec: callvirt       ::Add
+  IL_11f1: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_11f6: ldloca.s       local(0x000B)
+  IL_11f8: initobj        typeref:Token
+  IL_11fe: ldloca.s       local(0x000B)
+  IL_1200: ldstr          "Arkay"
+  IL_1205: stfld          Token::text
+  IL_120a: ldloca.s       local(0x000B)
+  IL_120c: ldc.i4.s       -2
+  IL_120e: stfld          Token::formatting
+  IL_1213: ldloc.s        local(0x000B)
+  IL_1215: callvirt       ::Add
+  IL_121a: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_121f: ldsfld         AffiliationsPlusMain::tab
+  IL_1224: callvirt       ::Add
+  IL_1229: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_122e: ldloca.s       local(0x000B)
+  IL_1230: initobj        typeref:Token
+  IL_1236: ldloca.s       local(0x000B)
+  IL_1238: ldstr          "Reputation"
+  IL_123d: stfld          Token::text
+  IL_1242: ldloca.s       local(0x000B)
+  IL_1244: ldc.i4.s       -2
+  IL_1246: stfld          Token::formatting
+  IL_124b: ldloc.s        local(0x000B)
+  IL_124d: callvirt       ::Add
+  IL_1252: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1257: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_125c: callvirt       ::Add
+  IL_1261: newobj         ::.ctor
+  IL_1266: dup            
+  IL_1267: ldc.i4         453
+  IL_126c: callvirt       ::Add
+  IL_1271: dup            
+  IL_1272: ldc.i4         454
+  IL_1277: callvirt       ::Add
+  IL_127c: dup            
+  IL_127d: ldc.i4         455
+  IL_1282: callvirt       ::Add
+  IL_1287: dup            
+  IL_1288: ldc.i4         456
+  IL_128d: callvirt       ::Add
+  IL_1292: dup            
+  IL_1293: ldc.i4         241
+  IL_1298: callvirt       ::Add
+  IL_129d: stloc.s        local(0x0004)
+  IL_129f: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_12a4: ldloc.s        local(0x0004)
+  IL_12a6: ldc.i4.0       
+  IL_12a7: call           AffiliationsPlusMain::PopulateTokens
+  IL_12ac: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_12b1: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_12b6: callvirt       ::Add
+  IL_12bb: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_12c0: ldloca.s       local(0x000B)
+  IL_12c2: initobj        typeref:Token
+  IL_12c8: ldloca.s       local(0x000B)
+  IL_12ca: ldstr          "Dibella"
+  IL_12cf: stfld          Token::text
+  IL_12d4: ldloca.s       local(0x000B)
+  IL_12d6: ldc.i4.s       -2
+  IL_12d8: stfld          Token::formatting
+  IL_12dd: ldloc.s        local(0x000B)
+  IL_12df: callvirt       ::Add
+  IL_12e4: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_12e9: ldsfld         AffiliationsPlusMain::tab
+  IL_12ee: callvirt       ::Add
+  IL_12f3: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_12f8: ldloca.s       local(0x000B)
+  IL_12fa: initobj        typeref:Token
+  IL_1300: ldloca.s       local(0x000B)
+  IL_1302: ldstr          "Reputation"
+  IL_1307: stfld          Token::text
+  IL_130c: ldloca.s       local(0x000B)
+  IL_130e: ldc.i4.s       -2
+  IL_1310: stfld          Token::formatting
+  IL_1315: ldloc.s        local(0x000B)
+  IL_1317: callvirt       ::Add
+  IL_131c: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1321: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1326: callvirt       ::Add
+  IL_132b: newobj         ::.ctor
+  IL_1330: dup            
+  IL_1331: ldc.i4         485
+  IL_1336: callvirt       ::Add
+  IL_133b: dup            
+  IL_133c: ldc.i4         487
+  IL_1341: callvirt       ::Add
+  IL_1346: dup            
+  IL_1347: ldc.i4         488
+  IL_134c: callvirt       ::Add
+  IL_1351: dup            
+  IL_1352: ldc.i4         250
+  IL_1357: callvirt       ::Add
+  IL_135c: stloc.s        local(0x0005)
+  IL_135e: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1363: ldloc.s        local(0x0005)
+  IL_1365: ldc.i4.0       
+  IL_1366: call           AffiliationsPlusMain::PopulateTokens
+  IL_136b: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1370: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1375: callvirt       ::Add
+  IL_137a: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_137f: ldloca.s       local(0x000B)
+  IL_1381: initobj        typeref:Token
+  IL_1387: ldloca.s       local(0x000B)
+  IL_1389: ldstr          "Julianos"
+  IL_138e: stfld          Token::text
+  IL_1393: ldloca.s       local(0x000B)
+  IL_1395: ldc.i4.s       -2
+  IL_1397: stfld          Token::formatting
+  IL_139c: ldloc.s        local(0x000B)
+  IL_139e: callvirt       ::Add
+  IL_13a3: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_13a8: ldsfld         AffiliationsPlusMain::tab
+  IL_13ad: callvirt       ::Add
+  IL_13b2: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_13b7: ldloca.s       local(0x000B)
+  IL_13b9: initobj        typeref:Token
+  IL_13bf: ldloca.s       local(0x000B)
+  IL_13c1: ldstr          "Reputation"
+  IL_13c6: stfld          Token::text
+  IL_13cb: ldloca.s       local(0x000B)
+  IL_13cd: ldc.i4.s       -2
+  IL_13cf: stfld          Token::formatting
+  IL_13d4: ldloc.s        local(0x000B)
+  IL_13d6: callvirt       ::Add
+  IL_13db: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_13e0: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_13e5: callvirt       ::Add
+  IL_13ea: newobj         ::.ctor
+  IL_13ef: dup            
+  IL_13f0: ldc.i4         480
+  IL_13f5: callvirt       ::Add
+  IL_13fa: dup            
+  IL_13fb: ldc.i4         481
+  IL_1400: callvirt       ::Add
+  IL_1405: dup            
+  IL_1406: ldc.i4         482
+  IL_140b: callvirt       ::Add
+  IL_1410: dup            
+  IL_1411: ldc.i4         249
+  IL_1416: callvirt       ::Add
+  IL_141b: stloc.s        local(0x0006)
+  IL_141d: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1422: ldloc.s        local(0x0006)
+  IL_1424: ldc.i4.0       
+  IL_1425: call           AffiliationsPlusMain::PopulateTokens
+  IL_142a: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_142f: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1434: callvirt       ::Add
+  IL_1439: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_143e: ldloca.s       local(0x000B)
+  IL_1440: initobj        typeref:Token
+  IL_1446: ldloca.s       local(0x000B)
+  IL_1448: ldstr          "Kynareth"
+  IL_144d: stfld          Token::text
+  IL_1452: ldloca.s       local(0x000B)
+  IL_1454: ldc.i4.s       -2
+  IL_1456: stfld          Token::formatting
+  IL_145b: ldloc.s        local(0x000B)
+  IL_145d: callvirt       ::Add
+  IL_1462: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1467: ldsfld         AffiliationsPlusMain::tab
+  IL_146c: callvirt       ::Add
+  IL_1471: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1476: ldloca.s       local(0x000B)
+  IL_1478: initobj        typeref:Token
+  IL_147e: ldloca.s       local(0x000B)
+  IL_1480: ldstr          "Reputation"
+  IL_1485: stfld          Token::text
+  IL_148a: ldloca.s       local(0x000B)
+  IL_148c: ldc.i4.s       -2
+  IL_148e: stfld          Token::formatting
+  IL_1493: ldloc.s        local(0x000B)
+  IL_1495: callvirt       ::Add
+  IL_149a: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_149f: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_14a4: callvirt       ::Add
+  IL_14a9: newobj         ::.ctor
+  IL_14ae: dup            
+  IL_14af: ldc.i4         496
+  IL_14b4: callvirt       ::Add
+  IL_14b9: dup            
+  IL_14ba: ldc.i4         497
+  IL_14bf: callvirt       ::Add
+  IL_14c4: dup            
+  IL_14c5: ldc.i4         498
+  IL_14ca: callvirt       ::Add
+  IL_14cf: dup            
+  IL_14d0: ldc.i4         254
+  IL_14d5: callvirt       ::Add
+  IL_14da: stloc.s        local(0x0007)
+  IL_14dc: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_14e1: ldloc.s        local(0x0007)
+  IL_14e3: ldc.i4.0       
+  IL_14e4: call           AffiliationsPlusMain::PopulateTokens
+  IL_14e9: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_14ee: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_14f3: callvirt       ::Add
+  IL_14f8: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_14fd: ldloca.s       local(0x000B)
+  IL_14ff: initobj        typeref:Token
+  IL_1505: ldloca.s       local(0x000B)
+  IL_1507: ldstr          "Mara"
+  IL_150c: stfld          Token::text
+  IL_1511: ldloca.s       local(0x000B)
+  IL_1513: ldc.i4.s       -2
+  IL_1515: stfld          Token::formatting
+  IL_151a: ldloc.s        local(0x000B)
+  IL_151c: callvirt       ::Add
+  IL_1521: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1526: ldsfld         AffiliationsPlusMain::tab
+  IL_152b: callvirt       ::Add
+  IL_1530: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_1535: ldloca.s       local(0x000B)
+  IL_1537: initobj        typeref:Token
+  IL_153d: ldloca.s       local(0x000B)
+  IL_153f: ldstr          "Reputation"
+  IL_1544: stfld          Token::text
+  IL_1549: ldloca.s       local(0x000B)
+  IL_154b: ldc.i4.s       -2
+  IL_154d: stfld          Token::formatting
+  IL_1552: ldloc.s        local(0x000B)
+  IL_1554: callvirt       ::Add
+  IL_1559: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_155e: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1563: callvirt       ::Add
+  IL_1568: newobj         ::.ctor
+  IL_156d: dup            
+  IL_156e: ldc.i4         468
+  IL_1573: callvirt       ::Add
+  IL_1578: dup            
+  IL_1579: ldc.i4         469
+  IL_157e: callvirt       ::Add
+  IL_1583: dup            
+  IL_1584: ldc.i4         470
+  IL_1589: callvirt       ::Add
+  IL_158e: dup            
+  IL_158f: ldc.i4         245
+  IL_1594: callvirt       ::Add
+  IL_1599: stloc.s        local(0x0008)
+  IL_159b: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_15a0: ldloc.s        local(0x0008)
+  IL_15a2: ldc.i4.0       
+  IL_15a3: call           AffiliationsPlusMain::PopulateTokens
+  IL_15a8: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_15ad: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_15b2: callvirt       ::Add
+  IL_15b7: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_15bc: ldloca.s       local(0x000B)
+  IL_15be: initobj        typeref:Token
+  IL_15c4: ldloca.s       local(0x000B)
+  IL_15c6: ldstr          "Stendarr"
+  IL_15cb: stfld          Token::text
+  IL_15d0: ldloca.s       local(0x000B)
+  IL_15d2: ldc.i4.s       -2
+  IL_15d4: stfld          Token::formatting
+  IL_15d9: ldloc.s        local(0x000B)
+  IL_15db: callvirt       ::Add
+  IL_15e0: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_15e5: ldsfld         AffiliationsPlusMain::tab
+  IL_15ea: callvirt       ::Add
+  IL_15ef: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_15f4: ldloca.s       local(0x000B)
+  IL_15f6: initobj        typeref:Token
+  IL_15fc: ldloca.s       local(0x000B)
+  IL_15fe: ldstr          "Reputation"
+  IL_1603: stfld          Token::text
+  IL_1608: ldloca.s       local(0x000B)
+  IL_160a: ldc.i4.s       -2
+  IL_160c: stfld          Token::formatting
+  IL_1611: ldloc.s        local(0x000B)
+  IL_1613: callvirt       ::Add
+  IL_1618: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_161d: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1622: callvirt       ::Add
+  IL_1627: newobj         ::.ctor
+  IL_162c: dup            
+  IL_162d: ldc.i4         490
+  IL_1632: callvirt       ::Add
+  IL_1637: dup            
+  IL_1638: ldc.i4         491
+  IL_163d: callvirt       ::Add
+  IL_1642: dup            
+  IL_1643: ldc.i4         492
+  IL_1648: callvirt       ::Add
+  IL_164d: dup            
+  IL_164e: ldc.i4         252
+  IL_1653: callvirt       ::Add
+  IL_1658: stloc.s        local(0x0009)
+  IL_165a: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_165f: ldloc.s        local(0x0009)
+  IL_1661: ldc.i4.0       
+  IL_1662: call           AffiliationsPlusMain::PopulateTokens
+  IL_1667: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_166c: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1671: callvirt       ::Add
+  IL_1676: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_167b: ldloca.s       local(0x000B)
+  IL_167d: initobj        typeref:Token
+  IL_1683: ldloca.s       local(0x000B)
+  IL_1685: ldstr          "Zenithar"
+  IL_168a: stfld          Token::text
+  IL_168f: ldloca.s       local(0x000B)
+  IL_1691: ldc.i4.s       -2
+  IL_1693: stfld          Token::formatting
+  IL_1698: ldloc.s        local(0x000B)
+  IL_169a: callvirt       ::Add
+  IL_169f: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_16a4: ldsfld         AffiliationsPlusMain::tab
+  IL_16a9: callvirt       ::Add
+  IL_16ae: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_16b3: ldloca.s       local(0x000B)
+  IL_16b5: initobj        typeref:Token
+  IL_16bb: ldloca.s       local(0x000B)
+  IL_16bd: ldstr          "Reputation"
+  IL_16c2: stfld          Token::text
+  IL_16c7: ldloca.s       local(0x000B)
+  IL_16c9: ldc.i4.s       -2
+  IL_16cb: stfld          Token::formatting
+  IL_16d0: ldloc.s        local(0x000B)
+  IL_16d2: callvirt       ::Add
+  IL_16d7: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_16dc: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_16e1: callvirt       ::Add
+  IL_16e6: newobj         ::.ctor
+  IL_16eb: dup            
+  IL_16ec: ldc.i4         462
+  IL_16f1: callvirt       ::Add
+  IL_16f6: dup            
+  IL_16f7: ldc.i4         463
+  IL_16fc: callvirt       ::Add
+  IL_1701: dup            
+  IL_1702: ldc.i4         464
+  IL_1707: callvirt       ::Add
+  IL_170c: dup            
+  IL_170d: ldc.i4         243
+  IL_1712: callvirt       ::Add
+  IL_1717: stloc.s        local(0x000A)
+  IL_1719: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_171e: ldloc.s        local(0x000A)
+  IL_1720: ldc.i4.0       
+  IL_1721: call           AffiliationsPlusMain::PopulateTokens
+  IL_1726: ret            
+
+---- AffiliationsPlusMain::GetCovensAndClansReputations rva=3528
+  maxstack=3 locals_sig=token(0x11000007) size=650
+  IL_1734: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_1739: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_173e: callvirt       ::Add
+  IL_1743: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_1748: ldloca.s       local(0x0002)
+  IL_174a: initobj        typeref:Token
+  IL_1750: ldloca.s       local(0x0002)
+  IL_1752: ldstr          "Vampire Clans"
+  IL_1757: stfld          Token::text
+  IL_175c: ldloca.s       local(0x0002)
+  IL_175e: ldc.i4.s       -2
+  IL_1760: stfld          Token::formatting
+  IL_1765: ldloc.2        
+  IL_1766: callvirt       ::Add
+  IL_176b: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_1770: ldsfld         AffiliationsPlusMain::tab1
+  IL_1775: callvirt       ::Add
+  IL_177a: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_177f: ldloca.s       local(0x0002)
+  IL_1781: initobj        typeref:Token
+  IL_1787: ldloca.s       local(0x0002)
+  IL_1789: ldstr          "Reputation"
+  IL_178e: stfld          Token::text
+  IL_1793: ldloca.s       local(0x0002)
+  IL_1795: ldc.i4.s       -2
+  IL_1797: stfld          Token::formatting
+  IL_179c: ldloc.2        
+  IL_179d: callvirt       ::Add
+  IL_17a2: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_17a7: ldsfld         AffiliationsPlusMain::tab2
+  IL_17ac: callvirt       ::Add
+  IL_17b1: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_17b6: ldloca.s       local(0x0002)
+  IL_17b8: initobj        typeref:Token
+  IL_17be: ldloca.s       local(0x0002)
+  IL_17c0: ldstr          "Allied To:"
+  IL_17c5: stfld          Token::text
+  IL_17ca: ldloca.s       local(0x0002)
+  IL_17cc: ldc.i4.s       -2
+  IL_17ce: stfld          Token::formatting
+  IL_17d3: ldloc.2        
+  IL_17d4: callvirt       ::Add
+  IL_17d9: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_17de: ldsfld         AffiliationsPlusMain::tab3
+  IL_17e3: callvirt       ::Add
+  IL_17e8: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_17ed: ldloca.s       local(0x0002)
+  IL_17ef: initobj        typeref:Token
+  IL_17f5: ldloca.s       local(0x0002)
+  IL_17f7: ldstr          "Enemy Of:"
+  IL_17fc: stfld          Token::text
+  IL_1801: ldloca.s       local(0x0002)
+  IL_1803: ldc.i4.s       -2
+  IL_1805: stfld          Token::formatting
+  IL_180a: ldloc.2        
+  IL_180b: callvirt       ::Add
+  IL_1810: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_1815: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_181a: callvirt       ::Add
+  IL_181f: newobj         ::.ctor
+  IL_1824: dup            
+  IL_1825: ldc.i4         150
+  IL_182a: callvirt       ::Add
+  IL_182f: dup            
+  IL_1830: ldc.i4         151
+  IL_1835: callvirt       ::Add
+  IL_183a: dup            
+  IL_183b: ldc.i4         152
+  IL_1840: callvirt       ::Add
+  IL_1845: dup            
+  IL_1846: ldc.i4         153
+  IL_184b: callvirt       ::Add
+  IL_1850: dup            
+  IL_1851: ldc.i4         154
+  IL_1856: callvirt       ::Add
+  IL_185b: dup            
+  IL_185c: ldc.i4         155
+  IL_1861: callvirt       ::Add
+  IL_1866: dup            
+  IL_1867: ldc.i4         156
+  IL_186c: callvirt       ::Add
+  IL_1871: dup            
+  IL_1872: ldc.i4         157
+  IL_1877: callvirt       ::Add
+  IL_187c: dup            
+  IL_187d: ldc.i4         158
+  IL_1882: callvirt       ::Add
+  IL_1887: stloc.0        
+  IL_1888: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_188d: ldloc.0        
+  IL_188e: ldc.i4.1       
+  IL_188f: call           AffiliationsPlusMain::PopulateTokens
+  IL_1894: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_1899: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_189e: callvirt       ::Add
+  IL_18a3: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_18a8: ldloca.s       local(0x0002)
+  IL_18aa: initobj        typeref:Token
+  IL_18b0: ldloca.s       local(0x0002)
+  IL_18b2: ldstr          "Witch Covens"
+  IL_18b7: stfld          Token::text
+  IL_18bc: ldloca.s       local(0x0002)
+  IL_18be: ldc.i4.s       -2
+  IL_18c0: stfld          Token::formatting
+  IL_18c5: ldloc.2        
+  IL_18c6: callvirt       ::Add
+  IL_18cb: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_18d0: ldsfld         AffiliationsPlusMain::tab1
+  IL_18d5: callvirt       ::Add
+  IL_18da: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_18df: ldloca.s       local(0x0002)
+  IL_18e1: initobj        typeref:Token
+  IL_18e7: ldloca.s       local(0x0002)
+  IL_18e9: ldstr          "Reputation"
+  IL_18ee: stfld          Token::text
+  IL_18f3: ldloca.s       local(0x0002)
+  IL_18f5: ldc.i4.s       -2
+  IL_18f7: stfld          Token::formatting
+  IL_18fc: ldloc.2        
+  IL_18fd: callvirt       ::Add
+  IL_1902: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_1907: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_190c: callvirt       ::Add
+  IL_1911: newobj         ::.ctor
+  IL_1916: dup            
+  IL_1917: ldc.i4         419
+  IL_191c: callvirt       ::Add
+  IL_1921: dup            
+  IL_1922: ldc.i4         420
+  IL_1927: callvirt       ::Add
+  IL_192c: dup            
+  IL_192d: ldc.i4         421
+  IL_1932: callvirt       ::Add
+  IL_1937: dup            
+  IL_1938: ldc.i4         422
+  IL_193d: callvirt       ::Add
+  IL_1942: dup            
+  IL_1943: ldc.i4         423
+  IL_1948: callvirt       ::Add
+  IL_194d: dup            
+  IL_194e: ldc.i4         424
+  IL_1953: callvirt       ::Add
+  IL_1958: dup            
+  IL_1959: ldc.i4         425
+  IL_195e: callvirt       ::Add
+  IL_1963: dup            
+  IL_1964: ldc.i4         426
+  IL_1969: callvirt       ::Add
+  IL_196e: dup            
+  IL_196f: ldc.i4         427
+  IL_1974: callvirt       ::Add
+  IL_1979: dup            
+  IL_197a: ldc.i4         428
+  IL_197f: callvirt       ::Add
+  IL_1984: dup            
+  IL_1985: ldc.i4         429
+  IL_198a: callvirt       ::Add
+  IL_198f: dup            
+  IL_1990: ldc.i4         430
+  IL_1995: callvirt       ::Add
+  IL_199a: dup            
+  IL_199b: ldc.i4         431
+  IL_19a0: callvirt       ::Add
+  IL_19a5: dup            
+  IL_19a6: ldc.i4         432
+  IL_19ab: callvirt       ::Add
+  IL_19b0: stloc.1        
+  IL_19b1: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_19b6: ldloc.1        
+  IL_19b7: ldc.i4.1       
+  IL_19b8: call           AffiliationsPlusMain::PopulateTokens
+  IL_19bd: ret            
+
+---- AffiliationsPlusMain::GetNotablePeopleTokens rva=37c0
+  maxstack=3 locals_sig=token(0x11000008) size=2606
+  IL_19cc: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_19d1: brtrue.s       6635
+  IL_19d3: ldsflda        AffiliationsPlusMain::tab1
+  IL_19d8: ldc.i4.s       70
+  IL_19da: stfld          Token::x
+  IL_19df: ldsflda        AffiliationsPlusMain::tab2
+  IL_19e4: ldc.i4.s       118
+  IL_19e6: stfld          Token::x
+  IL_19eb: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_19f0: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_19f5: callvirt       ::Add
+  IL_19fa: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_19ff: ldloca.s       local(0x0006)
+  IL_1a01: initobj        typeref:Token
+  IL_1a07: ldloca.s       local(0x0006)
+  IL_1a09: ldstr          "High Rock"
+  IL_1a0e: stfld          Token::text
+  IL_1a13: ldloca.s       local(0x0006)
+  IL_1a15: ldc.i4.s       -3
+  IL_1a17: stfld          Token::formatting
+  IL_1a1c: ldloc.s        local(0x0006)
+  IL_1a1e: callvirt       ::Add
+  IL_1a23: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1a28: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1a2d: callvirt       ::Add
+  IL_1a32: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1a37: ldloca.s       local(0x0006)
+  IL_1a39: initobj        typeref:Token
+  IL_1a3f: ldloca.s       local(0x0006)
+  IL_1a41: ldstr          "Person"
+  IL_1a46: stfld          Token::text
+  IL_1a4b: ldloca.s       local(0x0006)
+  IL_1a4d: ldc.i4.s       -2
+  IL_1a4f: stfld          Token::formatting
+  IL_1a54: ldloc.s        local(0x0006)
+  IL_1a56: callvirt       ::Add
+  IL_1a5b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1a60: ldsfld         AffiliationsPlusMain::tab1
+  IL_1a65: callvirt       ::Add
+  IL_1a6a: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1a6f: ldloca.s       local(0x0006)
+  IL_1a71: initobj        typeref:Token
+  IL_1a77: ldloca.s       local(0x0006)
+  IL_1a79: ldstr          "Reputation"
+  IL_1a7e: stfld          Token::text
+  IL_1a83: ldloca.s       local(0x0006)
+  IL_1a85: ldc.i4.s       -2
+  IL_1a87: stfld          Token::formatting
+  IL_1a8c: ldloc.s        local(0x0006)
+  IL_1a8e: callvirt       ::Add
+  IL_1a93: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1a98: ldsfld         AffiliationsPlusMain::tab2
+  IL_1a9d: callvirt       ::Add
+  IL_1aa2: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1aa7: ldloca.s       local(0x0006)
+  IL_1aa9: initobj        typeref:Token
+  IL_1aaf: ldloca.s       local(0x0006)
+  IL_1ab1: ldstr          "Allied To:"
+  IL_1ab6: stfld          Token::text
+  IL_1abb: ldloca.s       local(0x0006)
+  IL_1abd: ldc.i4.s       -2
+  IL_1abf: stfld          Token::formatting
+  IL_1ac4: ldloc.s        local(0x0006)
+  IL_1ac6: callvirt       ::Add
+  IL_1acb: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1ad0: ldsfld         AffiliationsPlusMain::tab3
+  IL_1ad5: callvirt       ::Add
+  IL_1ada: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1adf: ldloca.s       local(0x0006)
+  IL_1ae1: initobj        typeref:Token
+  IL_1ae7: ldloca.s       local(0x0006)
+  IL_1ae9: ldstr          "Enemy Of:"
+  IL_1aee: stfld          Token::text
+  IL_1af3: ldloca.s       local(0x0006)
+  IL_1af5: ldc.i4.s       -2
+  IL_1af7: stfld          Token::formatting
+  IL_1afc: ldloc.s        local(0x0006)
+  IL_1afe: callvirt       ::Add
+  IL_1b03: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1b08: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1b0d: callvirt       ::Add
+  IL_1b12: newobj         ::.ctor
+  IL_1b17: dup            
+  IL_1b18: ldc.i4         364
+  IL_1b1d: callvirt       ::Add
+  IL_1b22: dup            
+  IL_1b23: ldc.i4         365
+  IL_1b28: callvirt       ::Add
+  IL_1b2d: dup            
+  IL_1b2e: ldc.i4         367
+  IL_1b33: callvirt       ::Add
+  IL_1b38: dup            
+  IL_1b39: ldc.i4         377
+  IL_1b3e: callvirt       ::Add
+  IL_1b43: dup            
+  IL_1b44: ldc.i4         501
+  IL_1b49: callvirt       ::Add
+  IL_1b4e: dup            
+  IL_1b4f: ldc.i4         360
+  IL_1b54: callvirt       ::Add
+  IL_1b59: dup            
+  IL_1b5a: ldc.i4         366
+  IL_1b5f: callvirt       ::Add
+  IL_1b64: dup            
+  IL_1b65: ldc.i4         303
+  IL_1b6a: callvirt       ::Add
+  IL_1b6f: dup            
+  IL_1b70: ldc.i4         500
+  IL_1b75: callvirt       ::Add
+  IL_1b7a: dup            
+  IL_1b7b: ldc.i4         363
+  IL_1b80: callvirt       ::Add
+  IL_1b85: dup            
+  IL_1b86: ldc.i4         371
+  IL_1b8b: callvirt       ::Add
+  IL_1b90: dup            
+  IL_1b91: ldc.i4         361
+  IL_1b96: callvirt       ::Add
+  IL_1b9b: dup            
+  IL_1b9c: ldc.i4         362
+  IL_1ba1: callvirt       ::Add
+  IL_1ba6: dup            
+  IL_1ba7: ldc.i4         401
+  IL_1bac: callvirt       ::Add
+  IL_1bb1: dup            
+  IL_1bb2: ldc.i4         400
+  IL_1bb7: callvirt       ::Add
+  IL_1bbc: dup            
+  IL_1bbd: ldc.i4         402
+  IL_1bc2: callvirt       ::Add
+  IL_1bc7: dup            
+  IL_1bc8: ldc.i4         404
+  IL_1bcd: callvirt       ::Add
+  IL_1bd2: dup            
+  IL_1bd3: ldc.i4         359
+  IL_1bd8: callvirt       ::Add
+  IL_1bdd: dup            
+  IL_1bde: ldc.i4         403
+  IL_1be3: callvirt       ::Add
+  IL_1be8: dup            
+  IL_1be9: ldc.i4         390
+  IL_1bee: callvirt       ::Add
+  IL_1bf3: dup            
+  IL_1bf4: ldc.i4         391
+  IL_1bf9: callvirt       ::Add
+  IL_1bfe: dup            
+  IL_1bff: ldc.i4         392
+  IL_1c04: callvirt       ::Add
+  IL_1c09: dup            
+  IL_1c0a: ldc.i4         393
+  IL_1c0f: callvirt       ::Add
+  IL_1c14: dup            
+  IL_1c15: ldc.i4         394
+  IL_1c1a: callvirt       ::Add
+  IL_1c1f: dup            
+  IL_1c20: ldc.i4         395
+  IL_1c25: callvirt       ::Add
+  IL_1c2a: dup            
+  IL_1c2b: ldc.i4         397
+  IL_1c30: callvirt       ::Add
+  IL_1c35: dup            
+  IL_1c36: ldc.i4         398
+  IL_1c3b: callvirt       ::Add
+  IL_1c40: dup            
+  IL_1c41: ldc.i4         396
+  IL_1c46: callvirt       ::Add
+  IL_1c4b: dup            
+  IL_1c4c: ldc.i4         375
+  IL_1c51: callvirt       ::Add
+  IL_1c56: dup            
+  IL_1c57: ldc.i4         378
+  IL_1c5c: callvirt       ::Add
+  IL_1c61: dup            
+  IL_1c62: ldc.i4         357
+  IL_1c67: callvirt       ::Add
+  IL_1c6c: stloc.0        
+  IL_1c6d: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1c72: ldloc.0        
+  IL_1c73: ldc.i4.1       
+  IL_1c74: call           AffiliationsPlusMain::PopulateTokens
+  IL_1c79: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1c7e: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1c83: callvirt       ::Add
+  IL_1c88: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1c8d: ldloca.s       local(0x0006)
+  IL_1c8f: initobj        typeref:Token
+  IL_1c95: ldloca.s       local(0x0006)
+  IL_1c97: ldstr          "Hammerfell"
+  IL_1c9c: stfld          Token::text
+  IL_1ca1: ldloca.s       local(0x0006)
+  IL_1ca3: ldc.i4.s       -3
+  IL_1ca5: stfld          Token::formatting
+  IL_1caa: ldloc.s        local(0x0006)
+  IL_1cac: callvirt       ::Add
+  IL_1cb1: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1cb6: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1cbb: callvirt       ::Add
+  IL_1cc0: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1cc5: ldloca.s       local(0x0006)
+  IL_1cc7: initobj        typeref:Token
+  IL_1ccd: ldloca.s       local(0x0006)
+  IL_1ccf: ldstr          "Person"
+  IL_1cd4: stfld          Token::text
+  IL_1cd9: ldloca.s       local(0x0006)
+  IL_1cdb: ldc.i4.s       -2
+  IL_1cdd: stfld          Token::formatting
+  IL_1ce2: ldloc.s        local(0x0006)
+  IL_1ce4: callvirt       ::Add
+  IL_1ce9: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1cee: ldsfld         AffiliationsPlusMain::tab1
+  IL_1cf3: callvirt       ::Add
+  IL_1cf8: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1cfd: ldloca.s       local(0x0006)
+  IL_1cff: initobj        typeref:Token
+  IL_1d05: ldloca.s       local(0x0006)
+  IL_1d07: ldstr          "Reputation"
+  IL_1d0c: stfld          Token::text
+  IL_1d11: ldloca.s       local(0x0006)
+  IL_1d13: ldc.i4.s       -2
+  IL_1d15: stfld          Token::formatting
+  IL_1d1a: ldloc.s        local(0x0006)
+  IL_1d1c: callvirt       ::Add
+  IL_1d21: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1d26: ldsfld         AffiliationsPlusMain::tab2
+  IL_1d2b: callvirt       ::Add
+  IL_1d30: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1d35: ldloca.s       local(0x0006)
+  IL_1d37: initobj        typeref:Token
+  IL_1d3d: ldloca.s       local(0x0006)
+  IL_1d3f: ldstr          "Allied To:"
+  IL_1d44: stfld          Token::text
+  IL_1d49: ldloca.s       local(0x0006)
+  IL_1d4b: ldc.i4.s       -2
+  IL_1d4d: stfld          Token::formatting
+  IL_1d52: ldloc.s        local(0x0006)
+  IL_1d54: callvirt       ::Add
+  IL_1d59: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1d5e: ldsfld         AffiliationsPlusMain::tab3
+  IL_1d63: callvirt       ::Add
+  IL_1d68: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1d6d: ldloca.s       local(0x0006)
+  IL_1d6f: initobj        typeref:Token
+  IL_1d75: ldloca.s       local(0x0006)
+  IL_1d77: ldstr          "Enemy Of:"
+  IL_1d7c: stfld          Token::text
+  IL_1d81: ldloca.s       local(0x0006)
+  IL_1d83: ldc.i4.s       -2
+  IL_1d85: stfld          Token::formatting
+  IL_1d8a: ldloc.s        local(0x0006)
+  IL_1d8c: callvirt       ::Add
+  IL_1d91: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1d96: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1d9b: callvirt       ::Add
+  IL_1da0: newobj         ::.ctor
+  IL_1da5: dup            
+  IL_1da6: ldc.i4         380
+  IL_1dab: callvirt       ::Add
+  IL_1db0: dup            
+  IL_1db1: ldc.i4         381
+  IL_1db6: callvirt       ::Add
+  IL_1dbb: dup            
+  IL_1dbc: ldc.i4         382
+  IL_1dc1: callvirt       ::Add
+  IL_1dc6: dup            
+  IL_1dc7: ldc.i4         383
+  IL_1dcc: callvirt       ::Add
+  IL_1dd1: dup            
+  IL_1dd2: ldc.i4         386
+  IL_1dd7: callvirt       ::Add
+  IL_1ddc: dup            
+  IL_1ddd: ldc.i4         387
+  IL_1de2: callvirt       ::Add
+  IL_1de7: dup            
+  IL_1de8: ldc.i4         301
+  IL_1ded: callvirt       ::Add
+  IL_1df2: dup            
+  IL_1df3: ldc.i4         302
+  IL_1df8: callvirt       ::Add
+  IL_1dfd: dup            
+  IL_1dfe: ldc.i4         385
+  IL_1e03: callvirt       ::Add
+  IL_1e08: dup            
+  IL_1e09: ldc.i4         379
+  IL_1e0e: callvirt       ::Add
+  IL_1e13: dup            
+  IL_1e14: ldc.i4         405
+  IL_1e19: callvirt       ::Add
+  IL_1e1e: dup            
+  IL_1e1f: ldc.i4         406
+  IL_1e24: callvirt       ::Add
+  IL_1e29: dup            
+  IL_1e2a: ldc.i4         407
+  IL_1e2f: callvirt       ::Add
+  IL_1e34: dup            
+  IL_1e35: ldc.i4         355
+  IL_1e3a: callvirt       ::Add
+  IL_1e3f: stloc.1        
+  IL_1e40: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1e45: ldloc.1        
+  IL_1e46: ldc.i4.1       
+  IL_1e47: call           AffiliationsPlusMain::PopulateTokens
+  IL_1e4c: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1e51: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1e56: callvirt       ::Add
+  IL_1e5b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1e60: ldloca.s       local(0x0006)
+  IL_1e62: initobj        typeref:Token
+  IL_1e68: ldloca.s       local(0x0006)
+  IL_1e6a: ldstr          "Mages Guild"
+  IL_1e6f: stfld          Token::text
+  IL_1e74: ldloca.s       local(0x0006)
+  IL_1e76: ldc.i4.s       -3
+  IL_1e78: stfld          Token::formatting
+  IL_1e7d: ldloc.s        local(0x0006)
+  IL_1e7f: callvirt       ::Add
+  IL_1e84: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1e89: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1e8e: callvirt       ::Add
+  IL_1e93: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1e98: ldloca.s       local(0x0006)
+  IL_1e9a: initobj        typeref:Token
+  IL_1ea0: ldloca.s       local(0x0006)
+  IL_1ea2: ldstr          "Person"
+  IL_1ea7: stfld          Token::text
+  IL_1eac: ldloca.s       local(0x0006)
+  IL_1eae: ldc.i4.s       -2
+  IL_1eb0: stfld          Token::formatting
+  IL_1eb5: ldloc.s        local(0x0006)
+  IL_1eb7: callvirt       ::Add
+  IL_1ebc: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1ec1: ldsfld         AffiliationsPlusMain::tab1
+  IL_1ec6: callvirt       ::Add
+  IL_1ecb: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1ed0: ldloca.s       local(0x0006)
+  IL_1ed2: initobj        typeref:Token
+  IL_1ed8: ldloca.s       local(0x0006)
+  IL_1eda: ldstr          "Reputation"
+  IL_1edf: stfld          Token::text
+  IL_1ee4: ldloca.s       local(0x0006)
+  IL_1ee6: ldc.i4.s       -2
+  IL_1ee8: stfld          Token::formatting
+  IL_1eed: ldloc.s        local(0x0006)
+  IL_1eef: callvirt       ::Add
+  IL_1ef4: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1ef9: ldsfld         AffiliationsPlusMain::tab2
+  IL_1efe: callvirt       ::Add
+  IL_1f03: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1f08: ldloca.s       local(0x0006)
+  IL_1f0a: initobj        typeref:Token
+  IL_1f10: ldloca.s       local(0x0006)
+  IL_1f12: ldstr          "Allied To:"
+  IL_1f17: stfld          Token::text
+  IL_1f1c: ldloca.s       local(0x0006)
+  IL_1f1e: ldc.i4.s       -2
+  IL_1f20: stfld          Token::formatting
+  IL_1f25: ldloc.s        local(0x0006)
+  IL_1f27: callvirt       ::Add
+  IL_1f2c: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1f31: ldsfld         AffiliationsPlusMain::tab3
+  IL_1f36: callvirt       ::Add
+  IL_1f3b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1f40: ldloca.s       local(0x0006)
+  IL_1f42: initobj        typeref:Token
+  IL_1f48: ldloca.s       local(0x0006)
+  IL_1f4a: ldstr          "Enemy Of:"
+  IL_1f4f: stfld          Token::text
+  IL_1f54: ldloca.s       local(0x0006)
+  IL_1f56: ldc.i4.s       -2
+  IL_1f58: stfld          Token::formatting
+  IL_1f5d: ldloc.s        local(0x0006)
+  IL_1f5f: callvirt       ::Add
+  IL_1f64: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1f69: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1f6e: callvirt       ::Add
+  IL_1f73: newobj         ::.ctor
+  IL_1f78: dup            
+  IL_1f79: ldc.i4.s       40
+  IL_1f7b: callvirt       ::Add
+  IL_1f80: dup            
+  IL_1f81: ldc.i4.s       68
+  IL_1f83: callvirt       ::Add
+  IL_1f88: dup            
+  IL_1f89: ldc.i4         369
+  IL_1f8e: callvirt       ::Add
+  IL_1f93: dup            
+  IL_1f94: ldc.i4         376
+  IL_1f99: callvirt       ::Add
+  IL_1f9e: stloc.2        
+  IL_1f9f: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1fa4: ldloc.2        
+  IL_1fa5: ldc.i4.1       
+  IL_1fa6: call           AffiliationsPlusMain::PopulateTokens
+  IL_1fab: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1fb0: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1fb5: callvirt       ::Add
+  IL_1fba: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1fbf: ldloca.s       local(0x0006)
+  IL_1fc1: initobj        typeref:Token
+  IL_1fc7: ldloca.s       local(0x0006)
+  IL_1fc9: ldstr          "Thieves Guild"
+  IL_1fce: stfld          Token::text
+  IL_1fd3: ldloca.s       local(0x0006)
+  IL_1fd5: ldc.i4.s       -3
+  IL_1fd7: stfld          Token::formatting
+  IL_1fdc: ldloc.s        local(0x0006)
+  IL_1fde: callvirt       ::Add
+  IL_1fe3: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1fe8: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_1fed: callvirt       ::Add
+  IL_1ff2: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_1ff7: ldloca.s       local(0x0006)
+  IL_1ff9: initobj        typeref:Token
+  IL_1fff: ldloca.s       local(0x0006)
+  IL_2001: ldstr          "Person"
+  IL_2006: stfld          Token::text
+  IL_200b: ldloca.s       local(0x0006)
+  IL_200d: ldc.i4.s       -2
+  IL_200f: stfld          Token::formatting
+  IL_2014: ldloc.s        local(0x0006)
+  IL_2016: callvirt       ::Add
+  IL_201b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2020: ldsfld         AffiliationsPlusMain::tab1
+  IL_2025: callvirt       ::Add
+  IL_202a: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_202f: ldloca.s       local(0x0006)
+  IL_2031: initobj        typeref:Token
+  IL_2037: ldloca.s       local(0x0006)
+  IL_2039: ldstr          "Reputation"
+  IL_203e: stfld          Token::text
+  IL_2043: ldloca.s       local(0x0006)
+  IL_2045: ldc.i4.s       -2
+  IL_2047: stfld          Token::formatting
+  IL_204c: ldloc.s        local(0x0006)
+  IL_204e: callvirt       ::Add
+  IL_2053: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2058: ldsfld         AffiliationsPlusMain::tab2
+  IL_205d: callvirt       ::Add
+  IL_2062: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2067: ldloca.s       local(0x0006)
+  IL_2069: initobj        typeref:Token
+  IL_206f: ldloca.s       local(0x0006)
+  IL_2071: ldstr          "Allied To:"
+  IL_2076: stfld          Token::text
+  IL_207b: ldloca.s       local(0x0006)
+  IL_207d: ldc.i4.s       -2
+  IL_207f: stfld          Token::formatting
+  IL_2084: ldloc.s        local(0x0006)
+  IL_2086: callvirt       ::Add
+  IL_208b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2090: ldsfld         AffiliationsPlusMain::tab3
+  IL_2095: callvirt       ::Add
+  IL_209a: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_209f: ldloca.s       local(0x0006)
+  IL_20a1: initobj        typeref:Token
+  IL_20a7: ldloca.s       local(0x0006)
+  IL_20a9: ldstr          "Enemy Of:"
+  IL_20ae: stfld          Token::text
+  IL_20b3: ldloca.s       local(0x0006)
+  IL_20b5: ldc.i4.s       -2
+  IL_20b7: stfld          Token::formatting
+  IL_20bc: ldloc.s        local(0x0006)
+  IL_20be: callvirt       ::Add
+  IL_20c3: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_20c8: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_20cd: callvirt       ::Add
+  IL_20d2: newobj         ::.ctor
+  IL_20d7: dup            
+  IL_20d8: ldc.i4.s       42
+  IL_20da: callvirt       ::Add
+  IL_20df: dup            
+  IL_20e0: ldc.i4         373
+  IL_20e5: callvirt       ::Add
+  IL_20ea: dup            
+  IL_20eb: ldc.i4         399
+  IL_20f0: callvirt       ::Add
+  IL_20f5: dup            
+  IL_20f6: ldc.i4         374
+  IL_20fb: callvirt       ::Add
+  IL_2100: dup            
+  IL_2101: ldc.i4         388
+  IL_2106: callvirt       ::Add
+  IL_210b: dup            
+  IL_210c: ldc.i4         389
+  IL_2111: callvirt       ::Add
+  IL_2116: stloc.3        
+  IL_2117: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_211c: ldloc.3        
+  IL_211d: ldc.i4.1       
+  IL_211e: call           AffiliationsPlusMain::PopulateTokens
+  IL_2123: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2128: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_212d: callvirt       ::Add
+  IL_2132: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2137: ldloca.s       local(0x0006)
+  IL_2139: initobj        typeref:Token
+  IL_213f: ldloca.s       local(0x0006)
+  IL_2141: ldstr          "The Blades"
+  IL_2146: stfld          Token::text
+  IL_214b: ldloca.s       local(0x0006)
+  IL_214d: ldc.i4.s       -3
+  IL_214f: stfld          Token::formatting
+  IL_2154: ldloc.s        local(0x0006)
+  IL_2156: callvirt       ::Add
+  IL_215b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2160: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_2165: callvirt       ::Add
+  IL_216a: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_216f: ldloca.s       local(0x0006)
+  IL_2171: initobj        typeref:Token
+  IL_2177: ldloca.s       local(0x0006)
+  IL_2179: ldstr          "Person"
+  IL_217e: stfld          Token::text
+  IL_2183: ldloca.s       local(0x0006)
+  IL_2185: ldc.i4.s       -2
+  IL_2187: stfld          Token::formatting
+  IL_218c: ldloc.s        local(0x0006)
+  IL_218e: callvirt       ::Add
+  IL_2193: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2198: ldsfld         AffiliationsPlusMain::tab1
+  IL_219d: callvirt       ::Add
+  IL_21a2: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_21a7: ldloca.s       local(0x0006)
+  IL_21a9: initobj        typeref:Token
+  IL_21af: ldloca.s       local(0x0006)
+  IL_21b1: ldstr          "Reputation"
+  IL_21b6: stfld          Token::text
+  IL_21bb: ldloca.s       local(0x0006)
+  IL_21bd: ldc.i4.s       -2
+  IL_21bf: stfld          Token::formatting
+  IL_21c4: ldloc.s        local(0x0006)
+  IL_21c6: callvirt       ::Add
+  IL_21cb: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_21d0: ldsfld         AffiliationsPlusMain::tab2
+  IL_21d5: callvirt       ::Add
+  IL_21da: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_21df: ldloca.s       local(0x0006)
+  IL_21e1: initobj        typeref:Token
+  IL_21e7: ldloca.s       local(0x0006)
+  IL_21e9: ldstr          "Allied To:"
+  IL_21ee: stfld          Token::text
+  IL_21f3: ldloca.s       local(0x0006)
+  IL_21f5: ldc.i4.s       -2
+  IL_21f7: stfld          Token::formatting
+  IL_21fc: ldloc.s        local(0x0006)
+  IL_21fe: callvirt       ::Add
+  IL_2203: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2208: ldsfld         AffiliationsPlusMain::tab3
+  IL_220d: callvirt       ::Add
+  IL_2212: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2217: ldloca.s       local(0x0006)
+  IL_2219: initobj        typeref:Token
+  IL_221f: ldloca.s       local(0x0006)
+  IL_2221: ldstr          "Enemy Of:"
+  IL_2226: stfld          Token::text
+  IL_222b: ldloca.s       local(0x0006)
+  IL_222d: ldc.i4.s       -2
+  IL_222f: stfld          Token::formatting
+  IL_2234: ldloc.s        local(0x0006)
+  IL_2236: callvirt       ::Add
+  IL_223b: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2240: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_2245: callvirt       ::Add
+  IL_224a: newobj         ::.ctor
+  IL_224f: dup            
+  IL_2250: ldc.i4         129
+  IL_2255: callvirt       ::Add
+  IL_225a: dup            
+  IL_225b: ldc.i4         352
+  IL_2260: callvirt       ::Add
+  IL_2265: dup            
+  IL_2266: ldc.i4         351
+  IL_226b: callvirt       ::Add
+  IL_2270: stloc.s        local(0x0004)
+  IL_2272: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2277: ldloc.s        local(0x0004)
+  IL_2279: ldc.i4.1       
+  IL_227a: call           AffiliationsPlusMain::PopulateTokens
+  IL_227f: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2284: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_2289: callvirt       ::Add
+  IL_228e: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2293: ldloca.s       local(0x0006)
+  IL_2295: initobj        typeref:Token
+  IL_229b: ldloca.s       local(0x0006)
+  IL_229d: ldstr          "Mysterious Forces"
+  IL_22a2: stfld          Token::text
+  IL_22a7: ldloca.s       local(0x0006)
+  IL_22a9: ldc.i4.s       -3
+  IL_22ab: stfld          Token::formatting
+  IL_22b0: ldloc.s        local(0x0006)
+  IL_22b2: callvirt       ::Add
+  IL_22b7: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_22bc: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_22c1: callvirt       ::Add
+  IL_22c6: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_22cb: ldloca.s       local(0x0006)
+  IL_22cd: initobj        typeref:Token
+  IL_22d3: ldloca.s       local(0x0006)
+  IL_22d5: ldstr          "Person"
+  IL_22da: stfld          Token::text
+  IL_22df: ldloca.s       local(0x0006)
+  IL_22e1: ldc.i4.s       -2
+  IL_22e3: stfld          Token::formatting
+  IL_22e8: ldloc.s        local(0x0006)
+  IL_22ea: callvirt       ::Add
+  IL_22ef: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_22f4: ldsfld         AffiliationsPlusMain::tab1
+  IL_22f9: callvirt       ::Add
+  IL_22fe: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2303: ldloca.s       local(0x0006)
+  IL_2305: initobj        typeref:Token
+  IL_230b: ldloca.s       local(0x0006)
+  IL_230d: ldstr          "Reputation"
+  IL_2312: stfld          Token::text
+  IL_2317: ldloca.s       local(0x0006)
+  IL_2319: ldc.i4.s       -2
+  IL_231b: stfld          Token::formatting
+  IL_2320: ldloc.s        local(0x0006)
+  IL_2322: callvirt       ::Add
+  IL_2327: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_232c: ldsfld         AffiliationsPlusMain::tab2
+  IL_2331: callvirt       ::Add
+  IL_2336: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_233b: ldloca.s       local(0x0006)
+  IL_233d: initobj        typeref:Token
+  IL_2343: ldloca.s       local(0x0006)
+  IL_2345: ldstr          "Allied To:"
+  IL_234a: stfld          Token::text
+  IL_234f: ldloca.s       local(0x0006)
+  IL_2351: ldc.i4.s       -2
+  IL_2353: stfld          Token::formatting
+  IL_2358: ldloc.s        local(0x0006)
+  IL_235a: callvirt       ::Add
+  IL_235f: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2364: ldsfld         AffiliationsPlusMain::tab3
+  IL_2369: callvirt       ::Add
+  IL_236e: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_2373: ldloca.s       local(0x0006)
+  IL_2375: initobj        typeref:Token
+  IL_237b: ldloca.s       local(0x0006)
+  IL_237d: ldstr          "Enemy Of:"
+  IL_2382: stfld          Token::text
+  IL_2387: ldloca.s       local(0x0006)
+  IL_2389: ldc.i4.s       -2
+  IL_238b: stfld          Token::formatting
+  IL_2390: ldloc.s        local(0x0006)
+  IL_2392: callvirt       ::Add
+  IL_2397: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_239c: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_23a1: callvirt       ::Add
+  IL_23a6: newobj         ::.ctor
+  IL_23ab: dup            
+  IL_23ac: ldc.i4         305
+  IL_23b1: callvirt       ::Add
+  IL_23b6: dup            
+  IL_23b7: ldc.i4         306
+  IL_23bc: callvirt       ::Add
+  IL_23c1: dup            
+  IL_23c2: ldc.i4         353
+  IL_23c7: callvirt       ::Add
+  IL_23cc: dup            
+  IL_23cd: ldc.i4         354
+  IL_23d2: callvirt       ::Add
+  IL_23d7: dup            
+  IL_23d8: ldc.i4         356
+  IL_23dd: callvirt       ::Add
+  IL_23e2: dup            
+  IL_23e3: ldc.i4.s       108
+  IL_23e5: callvirt       ::Add
+  IL_23ea: stloc.s        local(0x0005)
+  IL_23ec: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_23f1: ldloc.s        local(0x0005)
+  IL_23f3: ldc.i4.1       
+  IL_23f4: call           AffiliationsPlusMain::PopulateTokens
+  IL_23f9: ret            
+
+---- AffiliationsPlusMain::GetKnightsTokens rva=41fc
+  maxstack=3 locals_sig=token(0x11000007) size=593
+  IL_2408: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_240d: brtrue.s       9255
+  IL_240f: ldsflda        AffiliationsPlusMain::tab1
+  IL_2414: ldc.i4.s       75
+  IL_2416: stfld          Token::x
+  IL_241b: ldsflda        AffiliationsPlusMain::tab2
+  IL_2420: ldc.i4.s       120
+  IL_2422: stfld          Token::x
+  IL_2427: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_242c: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_2431: callvirt       ::Add
+  IL_2436: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_243b: ldloca.s       local(0x0002)
+  IL_243d: initobj        typeref:Token
+  IL_2443: ldloca.s       local(0x0002)
+  IL_2445: ldstr          "Knightly Order"
+  IL_244a: stfld          Token::text
+  IL_244f: ldloca.s       local(0x0002)
+  IL_2451: ldc.i4.s       -2
+  IL_2453: stfld          Token::formatting
+  IL_2458: ldloc.2        
+  IL_2459: callvirt       ::Add
+  IL_245e: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_2463: ldsfld         AffiliationsPlusMain::tab1
+  IL_2468: callvirt       ::Add
+  IL_246d: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_2472: ldloca.s       local(0x0002)
+  IL_2474: initobj        typeref:Token
+  IL_247a: ldloca.s       local(0x0002)
+  IL_247c: ldstr          "Reputation"
+  IL_2481: stfld          Token::text
+  IL_2486: ldloca.s       local(0x0002)
+  IL_2488: ldc.i4.s       -2
+  IL_248a: stfld          Token::formatting
+  IL_248f: ldloc.2        
+  IL_2490: callvirt       ::Add
+  IL_2495: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_249a: ldsfld         AffiliationsPlusMain::tab2
+  IL_249f: callvirt       ::Add
+  IL_24a4: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_24a9: ldloca.s       local(0x0002)
+  IL_24ab: initobj        typeref:Token
+  IL_24b1: ldloca.s       local(0x0002)
+  IL_24b3: ldstr          "Allied To:"
+  IL_24b8: stfld          Token::text
+  IL_24bd: ldloca.s       local(0x0002)
+  IL_24bf: ldc.i4.s       -2
+  IL_24c1: stfld          Token::formatting
+  IL_24c6: ldloc.2        
+  IL_24c7: callvirt       ::Add
+  IL_24cc: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_24d1: ldsfld         AffiliationsPlusMain::tab3
+  IL_24d6: callvirt       ::Add
+  IL_24db: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_24e0: ldloca.s       local(0x0002)
+  IL_24e2: initobj        typeref:Token
+  IL_24e8: ldloca.s       local(0x0002)
+  IL_24ea: ldstr          "Enemy Of:"
+  IL_24ef: stfld          Token::text
+  IL_24f4: ldloca.s       local(0x0002)
+  IL_24f6: ldc.i4.s       -2
+  IL_24f8: stfld          Token::formatting
+  IL_24fd: ldloc.2        
+  IL_24fe: callvirt       ::Add
+  IL_2503: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_2508: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_250d: callvirt       ::Add
+  IL_2512: newobj         ::.ctor
+  IL_2517: dup            
+  IL_2518: ldc.i4         408
+  IL_251d: callvirt       ::Add
+  IL_2522: dup            
+  IL_2523: ldc.i4         409
+  IL_2528: callvirt       ::Add
+  IL_252d: dup            
+  IL_252e: ldc.i4         410
+  IL_2533: callvirt       ::Add
+  IL_2538: dup            
+  IL_2539: ldc.i4         411
+  IL_253e: callvirt       ::Add
+  IL_2543: dup            
+  IL_2544: ldc.i4         412
+  IL_2549: callvirt       ::Add
+  IL_254e: dup            
+  IL_254f: ldc.i4         413
+  IL_2554: callvirt       ::Add
+  IL_2559: dup            
+  IL_255a: ldc.i4         414
+  IL_255f: callvirt       ::Add
+  IL_2564: dup            
+  IL_2565: ldc.i4         415
+  IL_256a: callvirt       ::Add
+  IL_256f: dup            
+  IL_2570: ldc.i4         416
+  IL_2575: callvirt       ::Add
+  IL_257a: dup            
+  IL_257b: ldc.i4         417
+  IL_2580: callvirt       ::Add
+  IL_2585: dup            
+  IL_2586: ldc.i4         418
+  IL_258b: callvirt       ::Add
+  IL_2590: stloc.0        
+  IL_2591: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_2596: ldloc.0        
+  IL_2597: ldc.i4.1       
+  IL_2598: call           AffiliationsPlusMain::PopulateTokens
+  IL_259d: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_25a2: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_25a7: callvirt       ::Add
+  IL_25ac: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_25b1: ldloca.s       local(0x0002)
+  IL_25b3: initobj        typeref:Token
+  IL_25b9: ldloca.s       local(0x0002)
+  IL_25bb: ldstr          "Knight Order Groups"
+  IL_25c0: stfld          Token::text
+  IL_25c5: ldloca.s       local(0x0002)
+  IL_25c7: ldc.i4.s       -2
+  IL_25c9: stfld          Token::formatting
+  IL_25ce: ldloc.2        
+  IL_25cf: callvirt       ::Add
+  IL_25d4: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_25d9: ldsfld         AffiliationsPlusMain::tab1
+  IL_25de: callvirt       ::Add
+  IL_25e3: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_25e8: ldloca.s       local(0x0002)
+  IL_25ea: initobj        typeref:Token
+  IL_25f0: ldloca.s       local(0x0002)
+  IL_25f2: ldstr          "Reputation"
+  IL_25f7: stfld          Token::text
+  IL_25fc: ldloca.s       local(0x0002)
+  IL_25fe: ldc.i4.s       -2
+  IL_2600: stfld          Token::formatting
+  IL_2605: ldloc.2        
+  IL_2606: callvirt       ::Add
+  IL_260b: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_2610: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_2615: callvirt       ::Add
+  IL_261a: newobj         ::.ctor
+  IL_261f: dup            
+  IL_2620: ldc.i4         845
+  IL_2625: callvirt       ::Add
+  IL_262a: dup            
+  IL_262b: ldc.i4         846
+  IL_2630: callvirt       ::Add
+  IL_2635: dup            
+  IL_2636: ldc.i4         847
+  IL_263b: callvirt       ::Add
+  IL_2640: dup            
+  IL_2641: ldc.i4         848
+  IL_2646: callvirt       ::Add
+  IL_264b: stloc.1        
+  IL_264c: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_2651: ldloc.1        
+  IL_2652: ldc.i4.1       
+  IL_2653: call           AffiliationsPlusMain::PopulateTokens
+  IL_2658: ret            
+
+---- AffiliationsPlusMain::PopulateTokens rva=445c
+  maxstack=3 locals_sig=token(0x11000009) size=590
+  IL_2668: ldarg.1        
+  IL_2669: callvirt       ::GetEnumerator
+  IL_266e: stloc.0        
+  IL_266f: br             10393
+  IL_2674: ldloca.s       local(0x0000)
+  IL_2676: call           ::get_Current
+  IL_267b: stloc.1        
+  IL_267c: ldsfld         AffiliationsPlusMain::factionFile
+  IL_2681: ldloc.1        
+  IL_2682: ldloca.s       local(0x0002)
+  IL_2684: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionData
+  IL_2689: brfalse        10372
+  IL_268e: ldloc.2        
+  IL_268f: ldfld          FactionData::name
+  IL_2694: stloc.3        
+  IL_2695: ldstr          ""
+  IL_269a: stloc.s        local(0x0004)
+  IL_269c: ldstr          ""
+  IL_26a1: stloc.s        local(0x0005)
+  IL_26a3: ldloc.2        
+  IL_26a4: ldfld          FactionData::ally1
+  IL_26a9: stloc.s        local(0x0006)
+  IL_26ab: ldloc.2        
+  IL_26ac: ldfld          FactionData::enemy1
+  IL_26b1: stloc.s        local(0x0007)
+  IL_26b3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_26b8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_26bd: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_26c2: ldloc.2        
+  IL_26c3: ldfld          FactionData::id
+  IL_26c8: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetReputation
+  IL_26cd: stloc.s        local(0x0008)
+  IL_26cf: ldstr          ""
+  IL_26d4: stloc.s        local(0x0009)
+  IL_26d6: call           AffiliationsPlusMain::get_useRawNumbers
+  IL_26db: brtrue.s       10025
+  IL_26dd: ldarg.0        
+  IL_26de: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_26e3: beq.s          9965
+  IL_26e5: ldarg.0        
+  IL_26e6: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_26eb: bne.un.s       9974
+  IL_26ed: ldloc.s        local(0x0008)
+  IL_26ef: call           ReputationText::GetReputationRankString
+  IL_26f4: stloc.s        local(0x0009)
+  IL_26f6: ldarg.0        
+  IL_26f7: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_26fc: bne.un.s       9991
+  IL_26fe: ldloc.s        local(0x0008)
+  IL_2700: call           ReputationText::GetKnightlyReputationRankString
+  IL_2705: stloc.s        local(0x0009)
+  IL_2707: ldarg.0        
+  IL_2708: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_270d: bne.un.s       10008
+  IL_270f: ldloc.s        local(0x0008)
+  IL_2711: call           ReputationText::GetCovenAndClanReputationRankString
+  IL_2716: stloc.s        local(0x0009)
+  IL_2718: ldarg.0        
+  IL_2719: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_271e: bne.un.s       10025
+  IL_2720: ldloc.s        local(0x0008)
+  IL_2722: call           ReputationText::GetReligiousReputationRankString
+  IL_2727: stloc.s        local(0x0009)
+  IL_2729: call           AffiliationsPlusMain::get_useRawNumbers
+  IL_272e: brfalse.s      10041
+  IL_2730: ldloca.s       local(0x0008)
+  IL_2732: call           System.Int32::ToString
+  IL_2737: stloc.s        local(0x0009)
+  IL_2739: ldarg.2        
+  IL_273a: brfalse        10323
+  IL_273f: ldsfld         AffiliationsPlusMain::factionFile
+  IL_2744: ldloc.s        local(0x0006)
+  IL_2746: ldloca.s       local(0x000A)
+  IL_2748: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionData
+  IL_274d: brfalse.s      10072
+  IL_274f: ldloc.s        local(0x000A)
+  IL_2751: ldfld          FactionData::name
+  IL_2756: stloc.s        local(0x0004)
+  IL_2758: ldsfld         AffiliationsPlusMain::factionFile
+  IL_275d: ldloc.s        local(0x0007)
+  IL_275f: ldloca.s       local(0x000B)
+  IL_2761: callvirt       DaggerfallConnect.Arena2.FactionFile::GetFactionData
+  IL_2766: brfalse.s      10097
+  IL_2768: ldloc.s        local(0x000B)
+  IL_276a: ldfld          FactionData::name
+  IL_276f: stloc.s        local(0x0005)
+  IL_2771: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_2776: brtrue.s       10138
+  IL_2778: ldarg.1        
+  IL_2779: ldc.i4.s       92
+  IL_277b: callvirt       ::Contains
+  IL_2780: brfalse.s      10138
+  IL_2782: ldsflda        AffiliationsPlusMain::tab1
+  IL_2787: ldc.i4.s       69
+  IL_2789: stfld          Token::x
+  IL_278e: ldsflda        AffiliationsPlusMain::tab2
+  IL_2793: ldc.i4.s       110
+  IL_2795: stfld          Token::x
+  IL_279a: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_279f: brtrue.s       10182
+  IL_27a1: ldarg.1        
+  IL_27a2: ldc.i4         414
+  IL_27a7: callvirt       ::Contains
+  IL_27ac: brfalse.s      10182
+  IL_27ae: ldsflda        AffiliationsPlusMain::tab1
+  IL_27b3: ldc.i4.s       75
+  IL_27b5: stfld          Token::x
+  IL_27ba: ldsflda        AffiliationsPlusMain::tab2
+  IL_27bf: ldc.i4.s       120
+  IL_27c1: stfld          Token::x
+  IL_27c6: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_27cb: brtrue.s       10226
+  IL_27cd: ldarg.1        
+  IL_27ce: ldc.i4         352
+  IL_27d3: callvirt       ::Contains
+  IL_27d8: brfalse.s      10226
+  IL_27da: ldsflda        AffiliationsPlusMain::tab1
+  IL_27df: ldc.i4.s       70
+  IL_27e1: stfld          Token::x
+  IL_27e6: ldsflda        AffiliationsPlusMain::tab2
+  IL_27eb: ldc.i4.s       118
+  IL_27ed: stfld          Token::x
+  IL_27f2: ldarg.0        
+  IL_27f3: ldloc.3        
+  IL_27f4: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_27f9: callvirt       ::Add
+  IL_27fe: ldarg.0        
+  IL_27ff: ldsfld         AffiliationsPlusMain::tab1
+  IL_2804: callvirt       ::Add
+  IL_2809: ldarg.0        
+  IL_280a: ldloc.s        local(0x0009)
+  IL_280c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_2811: callvirt       ::Add
+  IL_2816: ldarg.0        
+  IL_2817: ldsfld         AffiliationsPlusMain::tab2
+  IL_281c: callvirt       ::Add
+  IL_2821: ldarg.0        
+  IL_2822: ldloc.s        local(0x0004)
+  IL_2824: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_2829: callvirt       ::Add
+  IL_282e: ldarg.0        
+  IL_282f: ldsfld         AffiliationsPlusMain::tab3
+  IL_2834: callvirt       ::Add
+  IL_2839: ldarg.0        
+  IL_283a: ldloc.s        local(0x0005)
+  IL_283c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_2841: callvirt       ::Add
+  IL_2846: ldarg.0        
+  IL_2847: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_284c: callvirt       ::Add
+  IL_2851: br.s           10393
+  IL_2853: ldarg.0        
+  IL_2854: ldloc.3        
+  IL_2855: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_285a: callvirt       ::Add
+  IL_285f: ldarg.0        
+  IL_2860: ldsfld         AffiliationsPlusMain::tab
+  IL_2865: callvirt       ::Add
+  IL_286a: ldarg.0        
+  IL_286b: ldloc.s        local(0x0009)
+  IL_286d: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_2872: callvirt       ::Add
+  IL_2877: ldarg.0        
+  IL_2878: call           DaggerfallConnect.Arena2.TextFile::get_NewLineToken
+  IL_287d: callvirt       ::Add
+  IL_2882: br.s           10393
+  IL_2884: ldstr          "[AffiliationsPlus] Could NOT find FactionData for hardcoded ID: {0}. This ID might not exist in your FactionFile."
+  IL_2889: ldloc.1        
+  IL_288a: box            typeref:System.Int32
+  IL_288f: call           System.String::Format
+  IL_2894: call           UnityEngine.Debug::LogWarning
+  IL_2899: ldloca.s       local(0x0000)
+  IL_289b: call           ::MoveNext
+  IL_28a0: brtrue         9844
+  IL_28a5: leave.s        10421
+  IL_28a7: ldloca.s       local(0x0000)
+  IL_28a9: constrained.   typespec:1b000006
+  IL_28af: callvirt       System.IDisposable::Dispose
+  IL_28b4: endfinally     
+  IL_28b5: ret            
+
+---- AffiliationsPlusMain::.ctor rva=46d4
+  maxstack=8 locals_sig=None size=7
+  IL_28d5: ldarg.0        
+  IL_28d6: call           UnityEngine.MonoBehaviour::.ctor
+  IL_28db: ret            
+
+---- AffiliationsPlusMain::.cctor rva=46dc
+  maxstack=1 locals_sig=None size=130
+  IL_28e8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_28ed: stsfld         AffiliationsPlusMain::uiManager
+  IL_28f2: newobj         ::.ctor
+  IL_28f7: stsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_28fc: newobj         ::.ctor
+  IL_2901: stsfld         AffiliationsPlusMain::religiousTokens
+  IL_2906: newobj         ::.ctor
+  IL_290b: stsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_2910: newobj         ::.ctor
+  IL_2915: stsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_291a: newobj         ::.ctor
+  IL_291f: stsfld         AffiliationsPlusMain::knightsTokens
+  IL_2924: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2929: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_292e: stsfld         AffiliationsPlusMain::playerEntity
+  IL_2933: newobj         DaggerfallConnect.Arena2.FactionFile::.ctor
+  IL_2938: stsfld         AffiliationsPlusMain::factionFile
+  IL_293d: ldsflda        AffiliationsPlusMain::tab
+  IL_2942: initobj        typeref:Token
+  IL_2948: ldsflda        AffiliationsPlusMain::tab1
+  IL_294d: initobj        typeref:Token
+  IL_2953: ldsflda        AffiliationsPlusMain::tab2
+  IL_2958: initobj        typeref:Token
+  IL_295e: ldsflda        AffiliationsPlusMain::tab3
+  IL_2963: initobj        typeref:Token
+  IL_2969: ret            
+==== TYPE AffiliationsPlus.AffiliationsButtonPatch (fields: [])
+
+---- AffiliationsButtonPatch::Prefix rva=476a
+  maxstack=8 locals_sig=None size=7
+  IL_296b: call           AffiliationsPlusMain::ReplaceAffiliations
+  IL_2970: ldc.i4.0       
+  IL_2971: ret            
+==== TYPE AffiliationsPlus.ReputationText (fields: [])
+
+---- ReputationText::GetReputationRankString rva=4774
+  maxstack=2 locals_sig=None size=156
+  IL_2980: ldarg.0        
+  IL_2981: ldc.i4.s       100
+  IL_2983: blt.s          10635
+  IL_2985: ldstr          "Kindred"
+  IL_298a: ret            
+  IL_298b: ldarg.0        
+  IL_298c: ldc.i4.s       80
+  IL_298e: ble.s          10646
+  IL_2990: ldstr          "Revered"
+  IL_2995: ret            
+  IL_2996: ldarg.0        
+  IL_2997: ldc.i4.s       60
+  IL_2999: ble.s          10657
+  IL_299b: ldstr          "Esteemed"
+  IL_29a0: ret            
+  IL_29a1: ldarg.0        
+  IL_29a2: ldc.i4.s       40
+  IL_29a4: ble.s          10668
+  IL_29a6: ldstr          "Honored"
+  IL_29ab: ret            
+  IL_29ac: ldarg.0        
+  IL_29ad: ldc.i4.s       20
+  IL_29af: ble.s          10679
+  IL_29b1: ldstr          "Admired"
+  IL_29b6: ret            
+  IL_29b7: ldarg.0        
+  IL_29b8: ldc.i4.s       10
+  IL_29ba: ble.s          10690
+  IL_29bc: ldstr          "Respected"
+  IL_29c1: ret            
+  IL_29c2: ldarg.0        
+  IL_29c3: ldc.i4.0       
+  IL_29c4: ble.s          10700
+  IL_29c6: ldstr          "Dependable"
+  IL_29cb: ret            
+  IL_29cc: ldarg.0        
+  IL_29cd: brtrue.s       10709
+  IL_29cf: ldstr          "Common Citizen"
+  IL_29d4: ret            
+  IL_29d5: ldarg.0        
+  IL_29d6: ldc.i4.s       -80
+  IL_29d8: bge.s          10720
+  IL_29da: ldstr          "Hated"
+  IL_29df: ret            
+  IL_29e0: ldarg.0        
+  IL_29e1: ldc.i4.s       -60
+  IL_29e3: bge.s          10731
+  IL_29e5: ldstr          "Pond Scum"
+  IL_29ea: ret            
+  IL_29eb: ldarg.0        
+  IL_29ec: ldc.i4.s       -40
+  IL_29ee: bge.s          10742
+  IL_29f0: ldstr          "Villain"
+  IL_29f5: ret            
+  IL_29f6: ldarg.0        
+  IL_29f7: ldc.i4.s       -20
+  IL_29f9: bge.s          10753
+  IL_29fb: ldstr          "Criminal"
+  IL_2a00: ret            
+  IL_2a01: ldarg.0        
+  IL_2a02: ldc.i4.s       -10
+  IL_2a04: bge.s          10764
+  IL_2a06: ldstr          "Scoundrel"
+  IL_2a0b: ret            
+  IL_2a0c: ldarg.0        
+  IL_2a0d: ldc.i4.0       
+  IL_2a0e: bge.s          10774
+  IL_2a10: ldstr          "Undependable"
+  IL_2a15: ret            
+  IL_2a16: ldstr          "Unknown Rank"
+  IL_2a1b: ret            
+
+---- ReputationText::GetLegalReputationRankString rva=481c
+  maxstack=2 locals_sig=None size=156
+  IL_2a28: ldarg.0        
+  IL_2a29: ldc.i4.s       80
+  IL_2a2b: ble.s          10803
+  IL_2a2d: ldstr          "Revered"
+  IL_2a32: ret            
+  IL_2a33: ldarg.0        
+  IL_2a34: ldc.i4.s       60
+  IL_2a36: ble.s          10814
+  IL_2a38: ldstr          "Esteemed"
+  IL_2a3d: ret            
+  IL_2a3e: ldarg.0        
+  IL_2a3f: ldc.i4.s       40
+  IL_2a41: ble.s          10825
+  IL_2a43: ldstr          "Honored"
+  IL_2a48: ret            
+  IL_2a49: ldarg.0        
+  IL_2a4a: ldc.i4.s       20
+  IL_2a4c: ble.s          10836
+  IL_2a4e: ldstr          "Admired"
+  IL_2a53: ret            
+  IL_2a54: ldarg.0        
+  IL_2a55: ldc.i4.s       10
+  IL_2a57: ble.s          10847
+  IL_2a59: ldstr          "Respected"
+  IL_2a5e: ret            
+  IL_2a5f: ldarg.0        
+  IL_2a60: ldc.i4.0       
+  IL_2a61: ble.s          10857
+  IL_2a63: ldstr          "Dependable"
+  IL_2a68: ret            
+  IL_2a69: ldarg.0        
+  IL_2a6a: brtrue.s       10866
+  IL_2a6c: ldstr          "Unremarkable"
+  IL_2a71: ret            
+  IL_2a72: ldarg.0        
+  IL_2a73: ldc.i4.s       -100
+  IL_2a75: bge.s          10877
+  IL_2a77: ldstr          "Public Enemy No. 1"
+  IL_2a7c: ret            
+  IL_2a7d: ldarg.0        
+  IL_2a7e: ldc.i4.s       -80
+  IL_2a80: bge.s          10888
+  IL_2a82: ldstr          "Hated"
+  IL_2a87: ret            
+  IL_2a88: ldarg.0        
+  IL_2a89: ldc.i4.s       -60
+  IL_2a8b: bge.s          10899
+  IL_2a8d: ldstr          "Pond Scum"
+  IL_2a92: ret            
+  IL_2a93: ldarg.0        
+  IL_2a94: ldc.i4.s       -40
+  IL_2a96: bge.s          10910
+  IL_2a98: ldstr          "Villain"
+  IL_2a9d: ret            
+  IL_2a9e: ldarg.0        
+  IL_2a9f: ldc.i4.s       -20
+  IL_2aa1: bge.s          10921
+  IL_2aa3: ldstr          "Criminal"
+  IL_2aa8: ret            
+  IL_2aa9: ldarg.0        
+  IL_2aaa: ldc.i4.s       -10
+  IL_2aac: bge.s          10932
+  IL_2aae: ldstr          "Scoundrel"
+  IL_2ab3: ret            
+  IL_2ab4: ldarg.0        
+  IL_2ab5: ldc.i4.0       
+  IL_2ab6: bge.s          10942
+  IL_2ab8: ldstr          "Sketchy"
+  IL_2abd: ret            
+  IL_2abe: ldstr          "Unknown Rank"
+  IL_2ac3: ret            
+
+---- ReputationText::GetKnightlyReputationRankString rva=48c4
+  maxstack=2 locals_sig=None size=167
+  IL_2ad0: ldarg.0        
+  IL_2ad1: ldc.i4.s       100
+  IL_2ad3: blt.s          10971
+  IL_2ad5: ldstr          "Honorary Knight"
+  IL_2ada: ret            
+  IL_2adb: ldarg.0        
+  IL_2adc: ldc.i4.s       80
+  IL_2ade: ble.s          10982
+  IL_2ae0: ldstr          "Revered"
+  IL_2ae5: ret            
+  IL_2ae6: ldarg.0        
+  IL_2ae7: ldc.i4.s       60
+  IL_2ae9: ble.s          10993
+  IL_2aeb: ldstr          "Honored"
+  IL_2af0: ret            
+  IL_2af1: ldarg.0        
+  IL_2af2: ldc.i4.s       40
+  IL_2af4: ble.s          11004
+  IL_2af6: ldstr          "Admired"
+  IL_2afb: ret            
+  IL_2afc: ldarg.0        
+  IL_2afd: ldc.i4.s       20
+  IL_2aff: ble.s          11015
+  IL_2b01: ldstr          "Respected"
+  IL_2b06: ret            
+  IL_2b07: ldarg.0        
+  IL_2b08: ldc.i4.s       10
+  IL_2b0a: ble.s          11026
+  IL_2b0c: ldstr          "Dependable"
+  IL_2b11: ret            
+  IL_2b12: ldarg.0        
+  IL_2b13: ldc.i4.0       
+  IL_2b14: ble.s          11036
+  IL_2b16: ldstr          "Unremarkable"
+  IL_2b1b: ret            
+  IL_2b1c: ldarg.0        
+  IL_2b1d: brtrue.s       11045
+  IL_2b1f: ldstr          "Civilian"
+  IL_2b24: ret            
+  IL_2b25: ldarg.0        
+  IL_2b26: ldc.i4.s       -100
+  IL_2b28: bge.s          11056
+  IL_2b2a: ldstr          "Sworn Enemy"
+  IL_2b2f: ret            
+  IL_2b30: ldarg.0        
+  IL_2b31: ldc.i4.s       -80
+  IL_2b33: bge.s          11067
+  IL_2b35: ldstr          "Hated"
+  IL_2b3a: ret            
+  IL_2b3b: ldarg.0        
+  IL_2b3c: ldc.i4.s       -60
+  IL_2b3e: bge.s          11078
+  IL_2b40: ldstr          "Pond Scum"
+  IL_2b45: ret            
+  IL_2b46: ldarg.0        
+  IL_2b47: ldc.i4.s       -40
+  IL_2b49: bge.s          11089
+  IL_2b4b: ldstr          "Villain"
+  IL_2b50: ret            
+  IL_2b51: ldarg.0        
+  IL_2b52: ldc.i4.s       -20
+  IL_2b54: bge.s          11100
+  IL_2b56: ldstr          "Criminal"
+  IL_2b5b: ret            
+  IL_2b5c: ldarg.0        
+  IL_2b5d: ldc.i4.s       -10
+  IL_2b5f: bge.s          11111
+  IL_2b61: ldstr          "Scoundrel"
+  IL_2b66: ret            
+  IL_2b67: ldarg.0        
+  IL_2b68: ldc.i4.0       
+  IL_2b69: bge.s          11121
+  IL_2b6b: ldstr          "Trifling"
+  IL_2b70: ret            
+  IL_2b71: ldstr          "Unknown Rank"
+  IL_2b76: ret            
+
+---- ReputationText::GetReligiousReputationRankString rva=4978
+  maxstack=2 locals_sig=None size=167
+  IL_2b84: ldarg.0        
+  IL_2b85: ldc.i4.s       100
+  IL_2b87: blt.s          11151
+  IL_2b89: ldstr          "Messiah"
+  IL_2b8e: ret            
+  IL_2b8f: ldarg.0        
+  IL_2b90: ldc.i4.s       80
+  IL_2b92: ble.s          11162
+  IL_2b94: ldstr          "Exalted"
+  IL_2b99: ret            
+  IL_2b9a: ldarg.0        
+  IL_2b9b: ldc.i4.s       60
+  IL_2b9d: ble.s          11173
+  IL_2b9f: ldstr          "Revered"
+  IL_2ba4: ret            
+  IL_2ba5: ldarg.0        
+  IL_2ba6: ldc.i4.s       40
+  IL_2ba8: ble.s          11184
+  IL_2baa: ldstr          "Honored"
+  IL_2baf: ret            
+  IL_2bb0: ldarg.0        
+  IL_2bb1: ldc.i4.s       20
+  IL_2bb3: ble.s          11195
+  IL_2bb5: ldstr          "Accepted"
+  IL_2bba: ret            
+  IL_2bbb: ldarg.0        
+  IL_2bbc: ldc.i4.s       10
+  IL_2bbe: ble.s          11206
+  IL_2bc0: ldstr          "Respected"
+  IL_2bc5: ret            
+  IL_2bc6: ldarg.0        
+  IL_2bc7: ldc.i4.0       
+  IL_2bc8: ble.s          11216
+  IL_2bca: ldstr          "Acknowledged"
+  IL_2bcf: ret            
+  IL_2bd0: ldarg.0        
+  IL_2bd1: brtrue.s       11225
+  IL_2bd3: ldstr          "Ambivalent"
+  IL_2bd8: ret            
+  IL_2bd9: ldarg.0        
+  IL_2bda: ldc.i4.s       -100
+  IL_2bdc: bge.s          11236
+  IL_2bde: ldstr          "Fatwah Issued"
+  IL_2be3: ret            
+  IL_2be4: ldarg.0        
+  IL_2be5: ldc.i4.s       -80
+  IL_2be7: bge.s          11247
+  IL_2be9: ldstr          "Pariah"
+  IL_2bee: ret            
+  IL_2bef: ldarg.0        
+  IL_2bf0: ldc.i4.s       -60
+  IL_2bf2: bge.s          11258
+  IL_2bf4: ldstr          "Condemned"
+  IL_2bf9: ret            
+  IL_2bfa: ldarg.0        
+  IL_2bfb: ldc.i4.s       -40
+  IL_2bfd: bge.s          11269
+  IL_2bff: ldstr          "Disgusted"
+  IL_2c04: ret            
+  IL_2c05: ldarg.0        
+  IL_2c06: ldc.i4.s       -20
+  IL_2c08: bge.s          11280
+  IL_2c0a: ldstr          "Sinful"
+  IL_2c0f: ret            
+  IL_2c10: ldarg.0        
+  IL_2c11: ldc.i4.s       -10
+  IL_2c13: bge.s          11291
+  IL_2c15: ldstr          "Displeased"
+  IL_2c1a: ret            
+  IL_2c1b: ldarg.0        
+  IL_2c1c: ldc.i4.0       
+  IL_2c1d: bge.s          11301
+  IL_2c1f: ldstr          "Ignored"
+  IL_2c24: ret            
+  IL_2c25: ldstr          "Unknown Rank"
+  IL_2c2a: ret            
+
+---- ReputationText::GetCovenAndClanReputationRankString rva=4a2c
+  maxstack=2 locals_sig=None size=167
+  IL_2c38: ldarg.0        
+  IL_2c39: ldc.i4.s       100
+  IL_2c3b: blt.s          11331
+  IL_2c3d: ldstr          "Blood Relative"
+  IL_2c42: ret            
+  IL_2c43: ldarg.0        
+  IL_2c44: ldc.i4.s       80
+  IL_2c46: ble.s          11342
+  IL_2c48: ldstr          "Clankin"
+  IL_2c4d: ret            
+  IL_2c4e: ldarg.0        
+  IL_2c4f: ldc.i4.s       60
+  IL_2c51: ble.s          11353
+  IL_2c53: ldstr          "Wise One"
+  IL_2c58: ret            
+  IL_2c59: ldarg.0        
+  IL_2c5a: ldc.i4.s       40
+  IL_2c5c: ble.s          11364
+  IL_2c5e: ldstr          "Trusted Agent"
+  IL_2c63: ret            
+  IL_2c64: ldarg.0        
+  IL_2c65: ldc.i4.s       20
+  IL_2c67: ble.s          11375
+  IL_2c69: ldstr          "Accepted"
+  IL_2c6e: ret            
+  IL_2c6f: ldarg.0        
+  IL_2c70: ldc.i4.s       10
+  IL_2c72: ble.s          11386
+  IL_2c74: ldstr          "Acknowledged"
+  IL_2c79: ret            
+  IL_2c7a: ldarg.0        
+  IL_2c7b: ldc.i4.0       
+  IL_2c7c: ble.s          11396
+  IL_2c7e: ldstr          "Unremarkable"
+  IL_2c83: ret            
+  IL_2c84: ldarg.0        
+  IL_2c85: brtrue.s       11405
+  IL_2c87: ldstr          "Outsider"
+  IL_2c8c: ret            
+  IL_2c8d: ldarg.0        
+  IL_2c8e: ldc.i4.s       -100
+  IL_2c90: bge.s          11416
+  IL_2c92: ldstr          "Anathema"
+  IL_2c97: ret            
+  IL_2c98: ldarg.0        
+  IL_2c99: ldc.i4.s       -80
+  IL_2c9b: bge.s          11427
+  IL_2c9d: ldstr          "Kinkiller"
+  IL_2ca2: ret            
+  IL_2ca3: ldarg.0        
+  IL_2ca4: ldc.i4.s       -60
+  IL_2ca6: bge.s          11438
+  IL_2ca8: ldstr          "Loathed"
+  IL_2cad: ret            
+  IL_2cae: ldarg.0        
+  IL_2caf: ldc.i4.s       -40
+  IL_2cb1: bge.s          11449
+  IL_2cb3: ldstr          "Despised"
+  IL_2cb8: ret            
+  IL_2cb9: ldarg.0        
+  IL_2cba: ldc.i4.s       -20
+  IL_2cbc: bge.s          11460
+  IL_2cbe: ldstr          "Fresh Meat"
+  IL_2cc3: ret            
+  IL_2cc4: ldarg.0        
+  IL_2cc5: ldc.i4.s       -10
+  IL_2cc7: bge.s          11471
+  IL_2cc9: ldstr          "Displeased"
+  IL_2cce: ret            
+  IL_2ccf: ldarg.0        
+  IL_2cd0: ldc.i4.0       
+  IL_2cd1: bge.s          11481
+  IL_2cd3: ldstr          "Ignored"
+  IL_2cd8: ret            
+  IL_2cd9: ldstr          "Unknown Rank"
+  IL_2cde: ret            
+==== TYPE AffiliationsPlus.AffiliationsPlusWindow (fields: ['mainPanel', 'textPanel', 'scrollingPanel', 'scroller', 'textLabel', 'guildsTabButton', 'religiousTabButton', 'knightsTabButton', 'covensAndClansTabButton', 'notablePeopleTabButton', 'scrollUpButton', 'scrollDownButton', 'exitButton', 'nativeTexture', 'buttonTexture', 'nativeImgName', 'buttonImgName', 'currentY', 'lineHeight'])
+
+---- AffiliationsPlusWindow::.ctor rva=4ae0
+  maxstack=5 locals_sig=None size=105
+  IL_2cec: ldarg.0        
+  IL_2ced: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_2cf2: stfld          AffiliationsPlusWindow::mainPanel
+  IL_2cf7: ldarg.0        
+  IL_2cf8: newobj         DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_2cfd: stfld          AffiliationsPlusWindow::textPanel
+  IL_2d02: ldarg.0        
+  IL_2d03: newobj         ScrollingPanel::.ctor
+  IL_2d08: stfld          AffiliationsPlusWindow::scrollingPanel
+  IL_2d0d: ldarg.0        
+  IL_2d0e: newobj         DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::.ctor
+  IL_2d13: stfld          AffiliationsPlusWindow::scroller
+  IL_2d18: ldarg.0        
+  IL_2d19: newobj         DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel::.ctor
+  IL_2d1e: stfld          AffiliationsPlusWindow::textLabel
+  IL_2d23: ldarg.0        
+  IL_2d24: ldc.i4.s       22
+  IL_2d26: stfld          AffiliationsPlusWindow::currentY
+  IL_2d2b: ldarg.0        
+  IL_2d2c: ldc.i4.5       
+  IL_2d2d: stfld          AffiliationsPlusWindow::lineHeight
+  IL_2d32: ldarg.0        
+  IL_2d33: ldarg.1        
+  IL_2d34: ldnull         
+  IL_2d35: ldc.i4         320
+  IL_2d3a: ldc.i4         200
+  IL_2d3f: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::.ctor
+  IL_2d44: ldarg.0        
+  IL_2d45: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_2d4a: call           UnityEngine.Color::get_clear
+  IL_2d4f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundColor
+  IL_2d54: ret            
+
+---- AffiliationsPlusWindow::Setup rva=4b58
+  maxstack=6 locals_sig=token(0x1100000A) size=1614
+  IL_2d64: ldarg.0        
+  IL_2d65: ldstr          "BOOK00I0.IMG"
+  IL_2d6a: ldc.i4.5       
+  IL_2d6b: ldc.i4.1       
+  IL_2d6c: call           DaggerfallWorkshop.Game.DaggerfallUI::GetTextureFromImg
+  IL_2d71: stfld          AffiliationsPlusWindow::nativeTexture
+  IL_2d76: ldarg.0        
+  IL_2d77: ldfld          AffiliationsPlusWindow::nativeTexture
+  IL_2d7c: call           UnityEngine.Object::op_Implicit
+  IL_2d81: brtrue.s       11662
+  IL_2d83: ldstr          "[AffiliationsPlus] Could not load background texture."
+  IL_2d88: newobj         System.Exception::.ctor
+  IL_2d8d: throw          
+  IL_2d8e: ldstr          "AP_BUTTON_BG"
+  IL_2d93: ldc.i4.1       
+  IL_2d94: ldloca.s       local(0x0000)
+  IL_2d96: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::TryImportTexture
+  IL_2d9b: ldarg.0        
+  IL_2d9c: ldloc.0        
+  IL_2d9d: stfld          AffiliationsPlusWindow::buttonTexture
+  IL_2da2: brfalse.s      11712
+  IL_2da4: ldarg.0        
+  IL_2da5: ldfld          AffiliationsPlusWindow::buttonTexture
+  IL_2daa: ldnull         
+  IL_2dab: call           UnityEngine.Object::op_Inequality
+  IL_2db0: brfalse.s      11712
+  IL_2db2: ldarg.0        
+  IL_2db3: ldfld          AffiliationsPlusWindow::buttonTexture
+  IL_2db8: ldc.i4.0       
+  IL_2db9: callvirt       UnityEngine.Texture::set_filterMode
+  IL_2dbe: br.s           11722
+  IL_2dc0: ldstr          "[AffiliationsPlus] FAILED to load texture: AP_BUTTON_BG. Check path and filename."
+  IL_2dc5: call           UnityEngine.Debug::LogError
+  IL_2dca: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_2dcf: brfalse.s      11784
+  IL_2dd1: ldc.i4.7       
+  IL_2dd2: stloc.s        local(0x0004)
+  IL_2dd4: ldarg.0        
+  IL_2dd5: ldc.i4.1       
+  IL_2dd6: ldloc.s        local(0x0004)
+  IL_2dd8: conv.r4        
+  IL_2dd9: call           AffiliationsPlusMain::get_textScale
+  IL_2dde: mul            
+  IL_2ddf: call           UnityEngine.Mathf::FloorToInt
+  IL_2de4: call           UnityEngine.Mathf::Max
+  IL_2de9: stfld          AffiliationsPlusWindow::lineHeight
+  IL_2dee: ldstr          "[AffiliationsPlus] line height is now {0}"
+  IL_2df3: ldarg.0        
+  IL_2df4: ldfld          AffiliationsPlusWindow::lineHeight
+  IL_2df9: box            typeref:System.Int32
+  IL_2dfe: call           System.String::Format
+  IL_2e03: call           UnityEngine.Debug::Log
+  IL_2e08: ldc.r4         10.0
+  IL_2e0d: stloc.1        
+  IL_2e0e: ldc.r4         20.0
+  IL_2e13: stloc.2        
+  IL_2e14: ldc.r4         8.0
+  IL_2e19: stloc.3        
+  IL_2e1a: ldarg.0        
+  IL_2e1b: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e20: ldc.i4.2       
+  IL_2e21: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_2e26: ldarg.0        
+  IL_2e27: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e2c: ldc.i4.2       
+  IL_2e2d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_2e32: ldarg.0        
+  IL_2e33: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e38: call           UnityEngine.Vector2::get_zero
+  IL_2e3d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2e42: ldarg.0        
+  IL_2e43: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e48: ldarg.0        
+  IL_2e49: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_2e4e: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2e53: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_2e58: ldarg.0        
+  IL_2e59: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e5e: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Outline
+  IL_2e63: call           UnityEngine.Color::get_green
+  IL_2e68: callvirt       DaggerfallWorkshop.Game.UserInterface.Outline::set_Color
+  IL_2e6d: ldarg.0        
+  IL_2e6e: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::get_NativePanel
+  IL_2e73: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_2e78: ldarg.0        
+  IL_2e79: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e7e: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_2e83: ldarg.0        
+  IL_2e84: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2e89: ldc.r4         320.0
+  IL_2e8e: ldc.r4         200.0
+  IL_2e93: newobj         UnityEngine.Vector2::.ctor
+  IL_2e98: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_2e9d: ldarg.0        
+  IL_2e9e: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2ea3: ldarg.0        
+  IL_2ea4: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_2ea9: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2eae: ldfld          UnityEngine.Vector2::x
+  IL_2eb3: ldc.r4         2.0
+  IL_2eb8: div            
+  IL_2eb9: ldarg.0        
+  IL_2eba: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2ebf: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2ec4: ldfld          UnityEngine.Vector2::x
+  IL_2ec9: ldc.r4         2.0
+  IL_2ece: div            
+  IL_2ecf: sub            
+  IL_2ed0: ldarg.0        
+  IL_2ed1: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::get_ParentPanel
+  IL_2ed6: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2edb: ldfld          UnityEngine.Vector2::y
+  IL_2ee0: ldc.r4         2.0
+  IL_2ee5: div            
+  IL_2ee6: ldarg.0        
+  IL_2ee7: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2eec: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2ef1: ldfld          UnityEngine.Vector2::y
+  IL_2ef6: ldc.r4         2.0
+  IL_2efb: div            
+  IL_2efc: sub            
+  IL_2efd: newobj         UnityEngine.Vector2::.ctor
+  IL_2f02: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2f07: ldarg.0        
+  IL_2f08: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2f0d: ldloc.1        
+  IL_2f0e: ldloc.2        
+  IL_2f0f: newobj         UnityEngine.Vector2::.ctor
+  IL_2f14: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2f19: ldarg.0        
+  IL_2f1a: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2f1f: ldarg.0        
+  IL_2f20: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2f25: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2f2a: ldfld          UnityEngine.Vector2::x
+  IL_2f2f: ldc.r4         2.0
+  IL_2f34: ldloc.1        
+  IL_2f35: mul            
+  IL_2f36: sub            
+  IL_2f37: ldloc.3        
+  IL_2f38: sub            
+  IL_2f39: ldc.r4         2.0
+  IL_2f3e: sub            
+  IL_2f3f: ldarg.0        
+  IL_2f40: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2f45: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2f4a: ldfld          UnityEngine.Vector2::y
+  IL_2f4f: ldc.r4         2.0
+  IL_2f54: ldloc.2        
+  IL_2f55: mul            
+  IL_2f56: sub            
+  IL_2f57: newobj         UnityEngine.Vector2::.ctor
+  IL_2f5c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_2f61: ldarg.0        
+  IL_2f62: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2f67: ldarg.0        
+  IL_2f68: ldfld          AffiliationsPlusWindow::nativeTexture
+  IL_2f6d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTexture
+  IL_2f72: ldarg.0        
+  IL_2f73: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2f78: ldc.i4.1       
+  IL_2f79: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTextureLayout
+  IL_2f7e: ldarg.0        
+  IL_2f7f: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2f84: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Outline
+  IL_2f89: call           UnityEngine.Color::get_yellow
+  IL_2f8e: callvirt       DaggerfallWorkshop.Game.UserInterface.Outline::set_Color
+  IL_2f93: ldarg.0        
+  IL_2f94: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_2f99: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_2f9e: ldarg.0        
+  IL_2f9f: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2fa4: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_2fa9: ldarg.0        
+  IL_2faa: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_2faf: ldloc.1        
+  IL_2fb0: ldloc.2        
+  IL_2fb1: newobj         UnityEngine.Vector2::.ctor
+  IL_2fb6: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_2fbb: ldarg.0        
+  IL_2fbc: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_2fc1: ldarg.0        
+  IL_2fc2: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2fc7: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2fcc: ldfld          UnityEngine.Vector2::x
+  IL_2fd1: ldc.r4         35.0
+  IL_2fd6: sub            
+  IL_2fd7: ldarg.0        
+  IL_2fd8: ldfld          AffiliationsPlusWindow::textPanel
+  IL_2fdd: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_2fe2: ldfld          UnityEngine.Vector2::y
+  IL_2fe7: ldc.r4         35.0
+  IL_2fec: sub            
+  IL_2fed: newobj         UnityEngine.Vector2::.ctor
+  IL_2ff2: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_2ff7: ldarg.0        
+  IL_2ff8: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_2ffd: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Outline
+  IL_3002: call           UnityEngine.Color::get_cyan
+  IL_3007: callvirt       DaggerfallWorkshop.Game.UserInterface.Outline::set_Color
+  IL_300c: ldarg.0        
+  IL_300d: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3012: ldc.i4.2       
+  IL_3013: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_3018: ldarg.0        
+  IL_3019: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_301e: ldc.i4.2       
+  IL_301f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_VerticalAlignment
+  IL_3024: ldarg.0        
+  IL_3025: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_302a: ldarg.0        
+  IL_302b: dup            
+  IL_302c: ldvirtftn      AffiliationsPlusWindow::ScrollingPanel_OnMouseScrollUp
+  IL_3032: newobj         OnMouseScrollUpEventHandler::.ctor
+  IL_3037: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseScrollUp
+  IL_303c: ldarg.0        
+  IL_303d: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3042: ldarg.0        
+  IL_3043: dup            
+  IL_3044: ldvirtftn      AffiliationsPlusWindow::ScrollingPanel_OnMouseScrollDown
+  IL_304a: newobj         OnMouseScrollDownEventHandler::.ctor
+  IL_304f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseScrollDown
+  IL_3054: ldarg.0        
+  IL_3055: ldfld          AffiliationsPlusWindow::textPanel
+  IL_305a: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_305f: ldarg.0        
+  IL_3060: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3065: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_306a: ldarg.0        
+  IL_306b: ldfld          AffiliationsPlusWindow::scroller
+  IL_3070: ldarg.0        
+  IL_3071: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3076: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Position
+  IL_307b: ldfld          UnityEngine.Vector2::x
+  IL_3080: ldarg.0        
+  IL_3081: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3086: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_308b: ldfld          UnityEngine.Vector2::x
+  IL_3090: add            
+  IL_3091: ldc.r4         2.0
+  IL_3096: add            
+  IL_3097: ldarg.0        
+  IL_3098: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_309d: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Position
+  IL_30a2: ldfld          UnityEngine.Vector2::y
+  IL_30a7: newobj         UnityEngine.Vector2::.ctor
+  IL_30ac: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_30b1: ldarg.0        
+  IL_30b2: ldfld          AffiliationsPlusWindow::scroller
+  IL_30b7: ldloc.3        
+  IL_30b8: ldarg.0        
+  IL_30b9: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_30be: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_30c3: ldfld          UnityEngine.Vector2::y
+  IL_30c8: newobj         UnityEngine.Vector2::.ctor
+  IL_30cd: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_30d2: ldarg.0        
+  IL_30d3: ldfld          AffiliationsPlusWindow::scroller
+  IL_30d8: ldarg.0        
+  IL_30d9: ldftn          AffiliationsPlusWindow::Scroller_OnScroll
+  IL_30df: newobj         OnScrollHandler::.ctor
+  IL_30e4: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::add_OnScroll
+  IL_30e9: ldarg.0        
+  IL_30ea: ldfld          AffiliationsPlusWindow::textPanel
+  IL_30ef: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_30f4: ldarg.0        
+  IL_30f5: ldfld          AffiliationsPlusWindow::scroller
+  IL_30fa: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_30ff: ldarg.0        
+  IL_3100: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3105: ldc.i4.5       
+  IL_3106: callvirt       ScrollingPanel::set_ScrollTransform
+  IL_310b: ldarg.0        
+  IL_310c: ldfld          AffiliationsPlusWindow::textLabel
+  IL_3111: ldc.r4         0.0
+  IL_3116: ldc.r4         0.0
+  IL_311b: newobj         UnityEngine.Vector2::.ctor
+  IL_3120: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_3125: ldarg.0        
+  IL_3126: ldfld          AffiliationsPlusWindow::textLabel
+  IL_312b: ldarg.0        
+  IL_312c: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3131: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_3136: ldfld          UnityEngine.Vector2::x
+  IL_313b: ldc.r4         10.0
+  IL_3140: sub            
+  IL_3141: ldarg.0        
+  IL_3142: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3147: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_314c: ldfld          UnityEngine.Vector2::y
+  IL_3151: ldc.r4         10.0
+  IL_3156: sub            
+  IL_3157: newobj         UnityEngine.Vector2::.ctor
+  IL_315c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_3161: ldarg.0        
+  IL_3162: ldfld          AffiliationsPlusWindow::textLabel
+  IL_3167: ldc.r4         0.8500000238418579
+  IL_316c: callvirt       DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel::set_TextScale
+  IL_3171: call           AffiliationsPlusMain::get_overrideDefaultSettings
+  IL_3176: brfalse.s      12680
+  IL_3178: ldarg.0        
+  IL_3179: ldfld          AffiliationsPlusWindow::textLabel
+  IL_317e: call           AffiliationsPlusMain::get_textScale
+  IL_3183: callvirt       DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel::set_TextScale
+  IL_3188: ldarg.0        
+  IL_3189: ldfld          AffiliationsPlusWindow::textLabel
+  IL_318e: ldc.i4.2       
+  IL_318f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_HorizontalAlignment
+  IL_3194: ldarg.0        
+  IL_3195: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_319a: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_319f: ldarg.0        
+  IL_31a0: ldfld          AffiliationsPlusWindow::textLabel
+  IL_31a5: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_31aa: ldarg.0        
+  IL_31ab: ldarg.0        
+  IL_31ac: ldstr          "Guilds & Locals"
+  IL_31b1: ldc.r4         10.0
+  IL_31b6: ldc.r4         2.0
+  IL_31bb: newobj         UnityEngine.Vector2::.ctor
+  IL_31c0: ldarg.0        
+  IL_31c1: ldftn          AffiliationsPlusWindow::OnGuildsTabClicked
+  IL_31c7: newobj         System.Action::.ctor
+  IL_31cc: call           AffiliationsPlusWindow::CreateTabButton
+  IL_31d1: stfld          AffiliationsPlusWindow::guildsTabButton
+  IL_31d6: ldarg.0        
+  IL_31d7: ldarg.0        
+  IL_31d8: ldstr          "Knightly Orders"
+  IL_31dd: ldc.r4         70.0
+  IL_31e2: ldc.r4         2.0
+  IL_31e7: newobj         UnityEngine.Vector2::.ctor
+  IL_31ec: ldarg.0        
+  IL_31ed: ldftn          AffiliationsPlusWindow::OnKnightsTabClicked
+  IL_31f3: newobj         System.Action::.ctor
+  IL_31f8: call           AffiliationsPlusWindow::CreateTabButton
+  IL_31fd: stfld          AffiliationsPlusWindow::knightsTabButton
+  IL_3202: ldarg.0        
+  IL_3203: ldarg.0        
+  IL_3204: ldstr          "Deities & Daedra"
+  IL_3209: ldc.r4         130.0
+  IL_320e: ldc.r4         2.0
+  IL_3213: newobj         UnityEngine.Vector2::.ctor
+  IL_3218: ldarg.0        
+  IL_3219: ldftn          AffiliationsPlusWindow::OnReligiousTabClicked
+  IL_321f: newobj         System.Action::.ctor
+  IL_3224: call           AffiliationsPlusWindow::CreateTabButton
+  IL_3229: stfld          AffiliationsPlusWindow::religiousTabButton
+  IL_322e: ldarg.0        
+  IL_322f: ldarg.0        
+  IL_3230: ldstr          "Covens & Clans"
+  IL_3235: ldc.r4         190.0
+  IL_323a: ldc.r4         2.0
+  IL_323f: newobj         UnityEngine.Vector2::.ctor
+  IL_3244: ldarg.0        
+  IL_3245: ldftn          AffiliationsPlusWindow::OnCovensAndClansTabClicked
+  IL_324b: newobj         System.Action::.ctor
+  IL_3250: call           AffiliationsPlusWindow::CreateTabButton
+  IL_3255: stfld          AffiliationsPlusWindow::covensAndClansTabButton
+  IL_325a: ldarg.0        
+  IL_325b: ldarg.0        
+  IL_325c: ldstr          "Notable People"
+  IL_3261: ldc.r4         250.0
+  IL_3266: ldc.r4         2.0
+  IL_326b: newobj         UnityEngine.Vector2::.ctor
+  IL_3270: ldarg.0        
+  IL_3271: ldftn          AffiliationsPlusWindow::OnNotablePeopleTabClicked
+  IL_3277: newobj         System.Action::.ctor
+  IL_327c: call           AffiliationsPlusWindow::CreateTabButton
+  IL_3281: stfld          AffiliationsPlusWindow::notablePeopleTabButton
+  IL_3286: ldarg.0        
+  IL_3287: ldarg.0        
+  IL_3288: ldc.r4         164.0
+  IL_328d: ldc.r4         170.0
+  IL_3292: newobj         UnityEngine.Vector2::.ctor
+  IL_3297: ldarg.0        
+  IL_3298: ldftn          AffiliationsPlusWindow::<Setup>b__20_0
+  IL_329e: newobj         System.Action::.ctor
+  IL_32a3: call           AffiliationsPlusWindow::CreateExitButton
+  IL_32a8: stfld          AffiliationsPlusWindow::scrollUpButton
+  IL_32ad: ldarg.0        
+  IL_32ae: ldarg.0        
+  IL_32af: ldc.r4         192.0
+  IL_32b4: ldc.r4         170.0
+  IL_32b9: newobj         UnityEngine.Vector2::.ctor
+  IL_32be: ldarg.0        
+  IL_32bf: ldftn          AffiliationsPlusWindow::<Setup>b__20_1
+  IL_32c5: newobj         System.Action::.ctor
+  IL_32ca: call           AffiliationsPlusWindow::CreateExitButton
+  IL_32cf: stfld          AffiliationsPlusWindow::scrollDownButton
+  IL_32d4: ldarg.0        
+  IL_32d5: ldarg.0        
+  IL_32d6: ldc.r4         262.0
+  IL_32db: ldc.r4         170.0
+  IL_32e0: newobj         UnityEngine.Vector2::.ctor
+  IL_32e5: ldarg.0        
+  IL_32e6: ldftn          AffiliationsPlusWindow::<Setup>b__20_2
+  IL_32ec: newobj         System.Action::.ctor
+  IL_32f1: call           AffiliationsPlusWindow::CreateExitButton
+  IL_32f6: stfld          AffiliationsPlusWindow::exitButton
+  IL_32fb: ldarg.0        
+  IL_32fc: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_3301: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_3306: ldarg.0        
+  IL_3307: ldfld          AffiliationsPlusWindow::guildsTabButton
+  IL_330c: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_3311: ldarg.0        
+  IL_3312: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_3317: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_331c: ldarg.0        
+  IL_331d: ldfld          AffiliationsPlusWindow::knightsTabButton
+  IL_3322: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_3327: ldarg.0        
+  IL_3328: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_332d: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_3332: ldarg.0        
+  IL_3333: ldfld          AffiliationsPlusWindow::religiousTabButton
+  IL_3338: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_333d: ldarg.0        
+  IL_333e: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_3343: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_3348: ldarg.0        
+  IL_3349: ldfld          AffiliationsPlusWindow::covensAndClansTabButton
+  IL_334e: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_3353: ldarg.0        
+  IL_3354: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_3359: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_335e: ldarg.0        
+  IL_335f: ldfld          AffiliationsPlusWindow::notablePeopleTabButton
+  IL_3364: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_3369: ldarg.0        
+  IL_336a: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_336f: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_3374: ldarg.0        
+  IL_3375: ldfld          AffiliationsPlusWindow::scrollUpButton
+  IL_337a: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_337f: ldarg.0        
+  IL_3380: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_3385: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_338a: ldarg.0        
+  IL_338b: ldfld          AffiliationsPlusWindow::scrollDownButton
+  IL_3390: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_3395: ldarg.0        
+  IL_3396: ldfld          AffiliationsPlusWindow::mainPanel
+  IL_339b: callvirt       DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_33a0: ldarg.0        
+  IL_33a1: ldfld          AffiliationsPlusWindow::exitButton
+  IL_33a6: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::Add
+  IL_33ab: ldarg.0        
+  IL_33ac: call           AffiliationsPlusWindow::OnGuildsTabClicked
+  IL_33b1: ret            
+
+---- AffiliationsPlusWindow::CreateTabButton rva=51b4
+  maxstack=4 locals_sig=token(0x1100000B) size=89
+  IL_33c0: newobj         <>c__DisplayClass21_0::.ctor
+  IL_33c5: stloc.0        
+  IL_33c6: ldloc.0        
+  IL_33c7: ldarg.3        
+  IL_33c8: stfld          <>c__DisplayClass21_0::handler
+  IL_33cd: newobj         DaggerfallWorkshop.Game.UserInterface.Button::.ctor
+  IL_33d2: dup            
+  IL_33d3: ldarg.2        
+  IL_33d4: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_33d9: dup            
+  IL_33da: ldc.r4         56.0
+  IL_33df: ldc.r4         18.0
+  IL_33e4: newobj         UnityEngine.Vector2::.ctor
+  IL_33e9: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_33ee: dup            
+  IL_33ef: callvirt       DaggerfallWorkshop.Game.UserInterface.Button::get_Label
+  IL_33f4: ldarg.1        
+  IL_33f5: callvirt       DaggerfallWorkshop.Game.UserInterface.TextLabel::set_Text
+  IL_33fa: dup            
+  IL_33fb: ldarg.0        
+  IL_33fc: ldfld          AffiliationsPlusWindow::buttonTexture
+  IL_3401: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_BackgroundTexture
+  IL_3406: dup            
+  IL_3407: ldloc.0        
+  IL_3408: ldftn          <>c__DisplayClass21_0::<CreateTabButton>b__0
+  IL_340e: newobj         OnMouseClickHandler::.ctor
+  IL_3413: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_3418: ret            
+
+---- AffiliationsPlusWindow::CreateExitButton rva=521c
+  maxstack=4 locals_sig=token(0x1100000C) size=65
+  IL_3428: newobj         <>c__DisplayClass22_0::.ctor
+  IL_342d: stloc.0        
+  IL_342e: ldloc.0        
+  IL_342f: ldarg.2        
+  IL_3430: stfld          <>c__DisplayClass22_0::handler
+  IL_3435: newobj         DaggerfallWorkshop.Game.UserInterface.Button::.ctor
+  IL_343a: dup            
+  IL_343b: ldarg.1        
+  IL_343c: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_3441: dup            
+  IL_3442: ldc.r4         28.0
+  IL_3447: ldc.r4         10.0
+  IL_344c: newobj         UnityEngine.Vector2::.ctor
+  IL_3451: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Size
+  IL_3456: dup            
+  IL_3457: ldloc.0        
+  IL_3458: ldftn          <>c__DisplayClass22_0::<CreateExitButton>b__0
+  IL_345e: newobj         OnMouseClickHandler::.ctor
+  IL_3463: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseClick
+  IL_3468: ret            
+
+---- AffiliationsPlusWindow::OnGuildsTabClicked rva=5269
+  maxstack=8 locals_sig=None size=7
+  IL_346a: ldarg.0        
+  IL_346b: call           AffiliationsPlusWindow::ShowGuildsText
+  IL_3470: ret            
+
+---- AffiliationsPlusWindow::OnKnightsTabClicked rva=5271
+  maxstack=8 locals_sig=None size=7
+  IL_3472: ldarg.0        
+  IL_3473: call           AffiliationsPlusWindow::ShowKnightsText
+  IL_3478: ret            
+
+---- AffiliationsPlusWindow::OnReligiousTabClicked rva=5279
+  maxstack=8 locals_sig=None size=7
+  IL_347a: ldarg.0        
+  IL_347b: call           AffiliationsPlusWindow::ShowReligiousText
+  IL_3480: ret            
+
+---- AffiliationsPlusWindow::OnCovensAndClansTabClicked rva=5281
+  maxstack=8 locals_sig=None size=7
+  IL_3482: ldarg.0        
+  IL_3483: call           AffiliationsPlusWindow::ShowCovensAndClansText
+  IL_3488: ret            
+
+---- AffiliationsPlusWindow::OnNotablePeopleTabClicked rva=5289
+  maxstack=8 locals_sig=None size=7
+  IL_348a: ldarg.0        
+  IL_348b: call           AffiliationsPlusWindow::ShowNotablePeopleText
+  IL_3490: ret            
+
+---- AffiliationsPlusWindow::ShowGuildsText rva=5291
+  maxstack=8 locals_sig=None size=12
+  IL_3492: ldarg.0        
+  IL_3493: ldsfld         AffiliationsPlusMain::guildsAndLocalsTokens
+  IL_3498: call           AffiliationsPlusWindow::RefreshText
+  IL_349d: ret            
+
+---- AffiliationsPlusWindow::ShowKnightsText rva=529e
+  maxstack=8 locals_sig=None size=12
+  IL_349f: ldarg.0        
+  IL_34a0: ldsfld         AffiliationsPlusMain::knightsTokens
+  IL_34a5: call           AffiliationsPlusWindow::RefreshText
+  IL_34aa: ret            
+
+---- AffiliationsPlusWindow::ShowReligiousText rva=52ab
+  maxstack=8 locals_sig=None size=12
+  IL_34ac: ldarg.0        
+  IL_34ad: ldsfld         AffiliationsPlusMain::religiousTokens
+  IL_34b2: call           AffiliationsPlusWindow::RefreshText
+  IL_34b7: ret            
+
+---- AffiliationsPlusWindow::ShowCovensAndClansText rva=52b8
+  maxstack=8 locals_sig=None size=12
+  IL_34b9: ldarg.0        
+  IL_34ba: ldsfld         AffiliationsPlusMain::covensAndClansTokens
+  IL_34bf: call           AffiliationsPlusWindow::RefreshText
+  IL_34c4: ret            
+
+---- AffiliationsPlusWindow::ShowNotablePeopleText rva=52c5
+  maxstack=8 locals_sig=None size=12
+  IL_34c6: ldarg.0        
+  IL_34c7: ldsfld         AffiliationsPlusMain::notablePeopleTokens
+  IL_34cc: call           AffiliationsPlusWindow::RefreshText
+  IL_34d1: ret            
+
+---- AffiliationsPlusWindow::RefreshText rva=52d4
+  maxstack=4 locals_sig=None size=219
+  IL_34e0: ldarg.0        
+  IL_34e1: ldc.i4.0       
+  IL_34e2: stfld          AffiliationsPlusWindow::currentY
+  IL_34e7: ldarg.0        
+  IL_34e8: ldfld          AffiliationsPlusWindow::textLabel
+  IL_34ed: callvirt       DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel::Clear
+  IL_34f2: ldarg.0        
+  IL_34f3: ldfld          AffiliationsPlusWindow::textLabel
+  IL_34f8: call           UnityEngine.Vector2::get_zero
+  IL_34fd: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_3502: ldarg.0        
+  IL_3503: ldarg.1        
+  IL_3504: callvirt       ::ToArray
+  IL_3509: call           AffiliationsPlusWindow::SetText
+  IL_350e: ldarg.0        
+  IL_350f: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3514: ldarg.0        
+  IL_3515: ldfld          AffiliationsPlusWindow::currentY
+  IL_351a: conv.r4        
+  IL_351b: ldarg.0        
+  IL_351c: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3521: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_3526: conv.r4        
+  IL_3527: div            
+  IL_3528: call           UnityEngine.Mathf::Ceil
+  IL_352d: conv.i4        
+  IL_352e: ldarg.0        
+  IL_352f: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3534: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_3539: ldfld          UnityEngine.Vector2::y
+  IL_353e: conv.r4        
+  IL_353f: ldarg.0        
+  IL_3540: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3545: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_354a: conv.r4        
+  IL_354b: div            
+  IL_354c: call           UnityEngine.Mathf::Floor
+  IL_3551: conv.i4        
+  IL_3552: sub            
+  IL_3553: callvirt       ScrollingPanel::set_ScrollSteps
+  IL_3558: ldarg.0        
+  IL_3559: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_355e: callvirt       ScrollingPanel::get_ScrollSteps
+  IL_3563: ldc.i4.0       
+  IL_3564: bge.s          13682
+  IL_3566: ldarg.0        
+  IL_3567: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_356c: ldc.i4.0       
+  IL_356d: callvirt       ScrollingPanel::set_ScrollSteps
+  IL_3572: ldarg.0        
+  IL_3573: ldfld          AffiliationsPlusWindow::scroller
+  IL_3578: ldarg.0        
+  IL_3579: ldfld          AffiliationsPlusWindow::currentY
+  IL_357e: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_TotalUnits
+  IL_3583: ldarg.0        
+  IL_3584: ldfld          AffiliationsPlusWindow::scroller
+  IL_3589: ldarg.0        
+  IL_358a: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_358f: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Size
+  IL_3594: ldfld          UnityEngine.Vector2::y
+  IL_3599: conv.i4        
+  IL_359a: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_DisplayUnits
+  IL_359f: ldarg.0        
+  IL_35a0: ldfld          AffiliationsPlusWindow::scroller
+  IL_35a5: ldc.i4.0       
+  IL_35a6: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_ScrollIndex
+  IL_35ab: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_35b0: ldc.i4         360
+  IL_35b5: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_35ba: ret            
+
+---- AffiliationsPlusWindow::SetText rva=53bc
+  maxstack=3 locals_sig=token(0x1100000D) size=68
+  IL_35c8: ldarg.0        
+  IL_35c9: ldc.i4.0       
+  IL_35ca: stfld          AffiliationsPlusWindow::currentY
+  IL_35cf: ldc.i4.1       
+  IL_35d0: stloc.0        
+  IL_35d1: ldc.i4.0       
+  IL_35d2: stloc.1        
+  IL_35d3: br.s           13803
+  IL_35d5: ldarg.1        
+  IL_35d6: ldloc.1        
+  IL_35d7: ldelema        typeref:Token
+  IL_35dc: ldfld          Token::formatting
+  IL_35e1: brtrue.s       13799
+  IL_35e3: ldloc.0        
+  IL_35e4: ldc.i4.1       
+  IL_35e5: add            
+  IL_35e6: stloc.0        
+  IL_35e7: ldloc.1        
+  IL_35e8: ldc.i4.1       
+  IL_35e9: add            
+  IL_35ea: stloc.1        
+  IL_35eb: ldloc.1        
+  IL_35ec: ldarg.1        
+  IL_35ed: ldlen          
+  IL_35ee: conv.i4        
+  IL_35ef: blt.s          13781
+  IL_35f1: ldarg.0        
+  IL_35f2: ldloc.0        
+  IL_35f3: ldarg.0        
+  IL_35f4: ldfld          AffiliationsPlusWindow::lineHeight
+  IL_35f9: mul            
+  IL_35fa: stfld          AffiliationsPlusWindow::currentY
+  IL_35ff: ldarg.0        
+  IL_3600: ldfld          AffiliationsPlusWindow::textLabel
+  IL_3605: ldarg.1        
+  IL_3606: callvirt       DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel::SetText
+  IL_360b: ret            
+
+---- AffiliationsPlusWindow::Scroller_OnScroll rva=540c
+  maxstack=2 locals_sig=token(0x1100000E) size=37
+  IL_3618: ldarg.0        
+  IL_3619: ldfld          AffiliationsPlusWindow::scroller
+  IL_361e: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::get_ScrollIndex
+  IL_3623: ldarg.0        
+  IL_3624: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3629: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_362e: div            
+  IL_362f: stloc.0        
+  IL_3630: ldarg.0        
+  IL_3631: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3636: ldloc.0        
+  IL_3637: callvirt       ScrollingPanel::set_ScrollIndex
+  IL_363c: ret            
+
+---- AffiliationsPlusWindow::ScrollingPanel_OnMouseScrollDown rva=5440
+  maxstack=3 locals_sig=token(0x1100000E) size=56
+  IL_364c: ldarg.0        
+  IL_364d: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3652: dup            
+  IL_3653: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_3658: stloc.0        
+  IL_3659: ldloc.0        
+  IL_365a: ldc.i4.1       
+  IL_365b: add            
+  IL_365c: callvirt       ScrollingPanel::set_ScrollIndex
+  IL_3661: ldarg.0        
+  IL_3662: ldfld          AffiliationsPlusWindow::scroller
+  IL_3667: ldarg.0        
+  IL_3668: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_366d: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_3672: ldarg.0        
+  IL_3673: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3678: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_367d: mul            
+  IL_367e: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_ScrollIndex
+  IL_3683: ret            
+
+---- AffiliationsPlusWindow::ScrollingPanel_OnMouseScrollUp rva=5484
+  maxstack=3 locals_sig=token(0x1100000E) size=56
+  IL_3690: ldarg.0        
+  IL_3691: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3696: dup            
+  IL_3697: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_369c: stloc.0        
+  IL_369d: ldloc.0        
+  IL_369e: ldc.i4.1       
+  IL_369f: sub            
+  IL_36a0: callvirt       ScrollingPanel::set_ScrollIndex
+  IL_36a5: ldarg.0        
+  IL_36a6: ldfld          AffiliationsPlusWindow::scroller
+  IL_36ab: ldarg.0        
+  IL_36ac: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_36b1: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_36b6: ldarg.0        
+  IL_36b7: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_36bc: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_36c1: mul            
+  IL_36c2: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_ScrollIndex
+  IL_36c7: ret            
+
+---- AffiliationsPlusWindow::OnClickScrollDown rva=54c8
+  maxstack=3 locals_sig=token(0x1100000E) size=71
+  IL_36d4: ldarg.0        
+  IL_36d5: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_36da: dup            
+  IL_36db: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_36e0: stloc.0        
+  IL_36e1: ldloc.0        
+  IL_36e2: ldc.i4.1       
+  IL_36e3: add            
+  IL_36e4: callvirt       ScrollingPanel::set_ScrollIndex
+  IL_36e9: ldarg.0        
+  IL_36ea: ldfld          AffiliationsPlusWindow::scroller
+  IL_36ef: ldarg.0        
+  IL_36f0: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_36f5: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_36fa: ldarg.0        
+  IL_36fb: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3700: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_3705: mul            
+  IL_3706: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_ScrollIndex
+  IL_370b: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_3710: ldc.i4         360
+  IL_3715: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_371a: ret            
+
+---- AffiliationsPlusWindow::OnClickScrollUp rva=551c
+  maxstack=3 locals_sig=token(0x1100000E) size=71
+  IL_3728: ldarg.0        
+  IL_3729: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_372e: dup            
+  IL_372f: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_3734: stloc.0        
+  IL_3735: ldloc.0        
+  IL_3736: ldc.i4.1       
+  IL_3737: sub            
+  IL_3738: callvirt       ScrollingPanel::set_ScrollIndex
+  IL_373d: ldarg.0        
+  IL_373e: ldfld          AffiliationsPlusWindow::scroller
+  IL_3743: ldarg.0        
+  IL_3744: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3749: callvirt       ScrollingPanel::get_ScrollIndex
+  IL_374e: ldarg.0        
+  IL_374f: ldfld          AffiliationsPlusWindow::scrollingPanel
+  IL_3754: callvirt       ScrollingPanel::get_ScrollTransform
+  IL_3759: mul            
+  IL_375a: callvirt       DaggerfallWorkshop.Game.UserInterface.VerticalScrollBar::set_ScrollIndex
+  IL_375f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_3764: ldc.i4         360
+  IL_3769: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_376e: ret            
+
+---- AffiliationsPlusWindow::<Setup>b__20_0 rva=556f
+  maxstack=8 locals_sig=None size=7
+  IL_3770: ldarg.0        
+  IL_3771: call           AffiliationsPlusWindow::OnClickScrollUp
+  IL_3776: ret            
+
+---- AffiliationsPlusWindow::<Setup>b__20_1 rva=5577
+  maxstack=8 locals_sig=None size=7
+  IL_3778: ldarg.0        
+  IL_3779: call           AffiliationsPlusWindow::OnClickScrollDown
+  IL_377e: ret            
+
+---- AffiliationsPlusWindow::<Setup>b__20_2 rva=557f
+  maxstack=8 locals_sig=None size=7
+  IL_3780: ldarg.0        
+  IL_3781: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_3786: ret            
+==== TYPE .ScrollingPanel (fields: ['scrollTransform', 'scrollSteps', 'scrollIndex'])
+
+---- ScrollingPanel::get_ScrollTransform rva=5587
+  maxstack=8 locals_sig=None size=7
+  IL_3788: ldarg.0        
+  IL_3789: ldfld          ScrollingPanel::scrollTransform
+  IL_378e: ret            
+
+---- ScrollingPanel::set_ScrollTransform rva=558f
+  maxstack=8 locals_sig=None size=8
+  IL_3790: ldarg.0        
+  IL_3791: ldarg.1        
+  IL_3792: stfld          ScrollingPanel::scrollTransform
+  IL_3797: ret            
+
+---- ScrollingPanel::get_ScrollSteps rva=5598
+  maxstack=8 locals_sig=None size=7
+  IL_3799: ldarg.0        
+  IL_379a: ldfld          ScrollingPanel::scrollSteps
+  IL_379f: ret            
+
+---- ScrollingPanel::set_ScrollSteps rva=55a0
+  maxstack=8 locals_sig=None size=8
+  IL_37a1: ldarg.0        
+  IL_37a2: ldarg.1        
+  IL_37a3: stfld          ScrollingPanel::scrollSteps
+  IL_37a8: ret            
+
+---- ScrollingPanel::get_ScrollIndex rva=55a9
+  maxstack=8 locals_sig=None size=7
+  IL_37aa: ldarg.0        
+  IL_37ab: ldfld          ScrollingPanel::scrollIndex
+  IL_37b0: ret            
+
+---- ScrollingPanel::set_ScrollIndex rva=55b1
+  maxstack=8 locals_sig=None size=8
+  IL_37b2: ldarg.0        
+  IL_37b3: ldarg.1        
+  IL_37b4: call           ScrollingPanel::SetScrollIndex
+  IL_37b9: ret            
+
+---- ScrollingPanel::SetScrollIndex rva=55ba
+  maxstack=8 locals_sig=None size=20
+  IL_37bb: ldarg.0        
+  IL_37bc: ldarg.1        
+  IL_37bd: ldc.i4.0       
+  IL_37be: ldarg.0        
+  IL_37bf: ldfld          ScrollingPanel::scrollSteps
+  IL_37c4: call           UnityEngine.Mathf::Clamp
+  IL_37c9: stfld          ScrollingPanel::scrollIndex
+  IL_37ce: ret            
+
+---- ScrollingPanel::Draw rva=55d0
+  maxstack=5 locals_sig=token(0x1100000F) size=245
+  IL_37dc: ldarg.0        
+  IL_37dd: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Enabled
+  IL_37e2: brtrue.s       14309
+  IL_37e4: ret            
+  IL_37e5: ldarg.0        
+  IL_37e6: call           DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Rectangle
+  IL_37eb: stloc.0        
+  IL_37ec: ldarg.0        
+  IL_37ed: call           DaggerfallWorkshop.Game.UserInterface.Panel::get_Components
+  IL_37f2: callvirt       DaggerfallWorkshop.Game.UserInterface.ScreenComponentCollection::GetEnumerator
+  IL_37f7: stloc.1        
+  IL_37f8: br             14521
+  IL_37fd: ldloc.1        
+  IL_37fe: callvirt       ::get_Current
+  IL_3803: stloc.2        
+  IL_3804: ldloc.2        
+  IL_3805: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Enabled
+  IL_380a: brfalse        14521
+  IL_380f: ldloc.2        
+  IL_3810: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Position
+  IL_3815: stloc.3        
+  IL_3816: ldloc.2        
+  IL_3817: isinst         typeref:DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel
+  IL_381c: stloc.s        local(0x0004)
+  IL_381e: ldloc.2        
+  IL_381f: dup            
+  IL_3820: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Position
+  IL_3825: ldc.r4         0.0
+  IL_382a: ldarg.0        
+  IL_382b: ldfld          ScrollingPanel::scrollIndex
+  IL_3830: neg            
+  IL_3831: ldarg.0        
+  IL_3832: ldfld          ScrollingPanel::scrollTransform
+  IL_3837: mul            
+  IL_3838: conv.r4        
+  IL_3839: newobj         UnityEngine.Vector2::.ctor
+  IL_383e: call           UnityEngine.Vector2::op_Addition
+  IL_3843: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_3848: ldloc.s        local(0x0004)
+  IL_384a: brfalse.s      14489
+  IL_384c: ldloc.s        local(0x0004)
+  IL_384e: callvirt       DaggerfallWorkshop.Game.UserInterface.MultiFormatTextLabel::get_TextLabels
+  IL_3853: callvirt       ::GetEnumerator
+  IL_3858: stloc.s        local(0x0005)
+  IL_385a: br.s           14464
+  IL_385c: ldloca.s       local(0x0005)
+  IL_385e: call           ::get_Current
+  IL_3863: stloc.s        local(0x0006)
+  IL_3865: ldloc.s        local(0x0006)
+  IL_3867: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Rectangle
+  IL_386c: stloc.s        local(0x0007)
+  IL_386e: ldloca.s       local(0x0000)
+  IL_3870: ldloc.s        local(0x0007)
+  IL_3872: call           UnityEngine.Rect::Overlaps
+  IL_3877: brfalse.s      14464
+  IL_3879: ldloc.s        local(0x0006)
+  IL_387b: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::Draw
+  IL_3880: ldloca.s       local(0x0005)
+  IL_3882: call           ::MoveNext
+  IL_3887: brtrue.s       14428
+  IL_3889: leave.s        14514
+  IL_388b: ldloca.s       local(0x0005)
+  IL_388d: constrained.   typespec:1b000009
+  IL_3893: callvirt       System.IDisposable::Dispose
+  IL_3898: endfinally     
+  IL_3899: ldloc.2        
+  IL_389a: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Rectangle
+  IL_389f: stloc.s        local(0x0008)
+  IL_38a1: ldloca.s       local(0x0000)
+  IL_38a3: ldloc.s        local(0x0008)
+  IL_38a5: call           UnityEngine.Rect::Overlaps
+  IL_38aa: brfalse.s      14514
+  IL_38ac: ldloc.2        
+  IL_38ad: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::Draw
+  IL_38b2: ldloc.2        
+  IL_38b3: ldloc.3        
+  IL_38b4: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_Position
+  IL_38b9: ldloc.1        
+  IL_38ba: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_38bf: brtrue         14333
+  IL_38c4: leave.s        14544
+  IL_38c6: ldloc.1        
+  IL_38c7: brfalse.s      14543
+  IL_38c9: ldloc.1        
+  IL_38ca: callvirt       System.IDisposable::Dispose
+  IL_38cf: endfinally     
+  IL_38d0: ret            
+
+---- ScrollingPanel::.ctor rva=56f0
+  maxstack=8 locals_sig=None size=14
+  IL_38f1: ldarg.0        
+  IL_38f2: ldc.i4.5       
+  IL_38f3: stfld          ScrollingPanel::scrollTransform
+  IL_38f8: ldarg.0        
+  IL_38f9: call           DaggerfallWorkshop.Game.UserInterface.Panel::.ctor
+  IL_38fe: ret            
+==== TYPE .<>c__DisplayClass21_0 (fields: ['handler'])
+
+---- <>c__DisplayClass21_0::.ctor rva=56ff
+  maxstack=8 locals_sig=None size=7
+  IL_3900: ldarg.0        
+  IL_3901: call           System.Object::.ctor
+  IL_3906: ret            
+
+---- <>c__DisplayClass21_0::<CreateTabButton>b__0 rva=5707
+  maxstack=8 locals_sig=None size=12
+  IL_3908: ldarg.0        
+  IL_3909: ldfld          <>c__DisplayClass21_0::handler
+  IL_390e: callvirt       System.Action::Invoke
+  IL_3913: ret            
+==== TYPE .<>c__DisplayClass22_0 (fields: ['handler'])
+
+---- <>c__DisplayClass22_0::.ctor rva=56ff
+  maxstack=8 locals_sig=None size=7
+  IL_3900: ldarg.0        
+  IL_3901: call           System.Object::.ctor
+  IL_3906: ret            
+
+---- <>c__DisplayClass22_0::<CreateExitButton>b__0 rva=5714
+  maxstack=8 locals_sig=None size=12
+  IL_3915: ldarg.0        
+  IL_3916: ldfld          <>c__DisplayClass22_0::handler
+  IL_391b: callvirt       System.Action::Invoke
+  IL_3920: ret            

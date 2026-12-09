@@ -1,0 +1,68 @@
+Quest: AZCULTNEW_GENERICMAIN
+    DisplayName: SIGIL New Generic Events Selector 1 (Near Exteriors) - More Mundane
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:04
+Clock _eventtimecheck_ 00:01
+
+---- Quest startup
+    start timer _eventtimecheck_
+    start timer _cooldown_
+
+variable _eventtrue_
+variable _eventtimepass_
+
+_luck_ task:
+    when attribute Luck is at least 55
+
+_cooldown_ task:
+    end quest
+
+_eventtimecheck_ task:
+    setvar _eventtimepass_
+
+_eventcheck_ task:
+    when _eventtimepass_
+    pick one of _eventtrue_
+
+----------**SelectEventCheck**---
+
+_eventoutcome1_ task:
+    when _eventtrue_ and _luck_
+    pick one of _a1_ _a2_ _a3_
+
+_eventoutcome2_ task:
+    when _eventtrue_ and not _luck_
+    pick one of _a1_ _a2_ _a4_
+
+----------**Outcome Selection**---
+
+_a1_ task:
+    start quest AZCULTNEW_GENERIC2
+
+_a2_ task:
+    start quest AZCULTNEW_GENERIC3
+
+_a3_ task:
+    start quest AZCULTNEW_GENERIC4
+
+_a4_ task:
+    start quest AZCULTNEW_GENERIC1

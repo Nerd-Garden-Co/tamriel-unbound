@@ -1,0 +1,368 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST023
+DisplayName: Visit a Secret Admirer
+-- Message panels
+QRC:
+
+QuestComplete:  [1004]
+<ce> My word!
+<ce> Thank you for the happy ending, %pcf.
+<ce> It was worth every penny.
+<--->
+<ce> I usually last a lot longer than that, %pcf.
+<ce> But you were such a good lover,
+<ce> I couldn't contain myself.
+<--->
+<ce> That was fantastic!
+<ce> Well, it's certainly true that you get
+<ce> what you pay for.
+<--->
+<ce> Good job, %pcf.
+<ce> By %god, that was money well spent!
+
+RumorsDuringQuest:  [1005]
+They say the Thieves Guild run all the tavern prostitutes in Tamriel ... that can't be true, can it?
+<--->
+What, with the tavern prostitutes run by the Thieves Guild and many of the flop house prostitutes being run by House Sanguine, it's getting harder to have some honest fun these days.
+<--->
+There's a rumor going round that _admirer_ likes a bit of rough ... these noble types are incorrigible!
+
+RumorsPostsuccess:  [1007]
+They say the Thieves Guild run all the tavern prostitutes in Tamriel ... that can't be true, can it?
+<--->
+What with the tavern prostitutes run by the Thieves Guild and many of the flop house prostitutes being run by House Sanguine, it's getting harder to have some honest fun these days.
+<--->
+There's a rumor going round that _admirer_ likes a bit of rough ... these noble types are incorrigible!
+
+QuestLogEntry:  [1010]
+%qdt
+A young child approached me in the street
+and handed me a note from a secret admirer.
+A =admirer_ wants to meet me
+in _house_ of __house_ within
+the next 12 hours. They want to show me exactly
+how much they admire me apparently.
+
+Message:  1011
+%qdt:
+I met with my secret admirer, a =admirer_ 
+calling %g2self _admirer_ in _house_
+of __house_ and we had a delightfully
+debauched time.
+Unfortunately, I now have an itch that keeps me awake at night.
+
+Message:  1012
+<ce> How wonderful, you came!
+<ce> But enough of the talking.
+<ce> I'll pay you _reward_ gold pieces
+<ce> to get down and dirty with me.
+<--->
+<ce> You came to me! I knew you would.                      
+<ce> I have _reward_ coins for you, %pcf
+<ce> Now take me, I'm yours.
+<--->
+<ce> Well, aren't you a sight for saw eyes.
+<ce> Now, let's do something we can both be ashamed of.
+<ce> I'll give you _reward_ gold pieces.
+<--->
+<ce> Ah yes. My bit of rough.
+<ce> I have _reward_ gold for you, %pcf
+<ce> Now love me like you've never loved anyone before.
+
+Message:  1013
+<ce> That's what I like to hear, %pcf. 
+<ce> I'm ready when you are.
+<--->
+<ce> That's the spirit, %pcf!
+<ce> Make your move.
+<--->
+<ce> I'm ready and waiting, %pcf.
+<ce> The anticipation is killing me!
+<--->
+<ce> Mount up then, honey.
+<ce> I'll give you a ride like no other!
+
+Message:  1014
+<ce> You didn't strike me as the prudish type.
+<ce> Oh well, stop wasting my time and leave.
+<--->
+<ce> I wouldn't have pegged you as a prude, %pcf.
+<ce> Well move along then, time is precious and I
+<ce> don't want to waste any more of it on you.
+<--->
+<ce> Well, ain't that a shame?
+<ce> I was looking forward to showing you a thing or two.
+<--->
+<ce> What? You're above such carnal pleasures?
+<ce> %oth!
+<ce> Ugh, Divines save me from such righteous do-gooders!
+
+Message:  1015
+<ce>                                 Wahoo!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                        I want my money's worth.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                                  ...
+<ce>                           Phwoar, %pcf! YES!
+<ce>                                  ...
+<ce>                          %oth, that was good.
+                                     <--->
+<ce>                     Tally ho! lets get to the chase.
+<ce>                         Time is money, afterall.
+<ce>                                  ...
+<ce>                           Quick, Touch me.
+<ce>                           Oh, that's good.
+<ce>                                  ...
+<ce>                      Caress me. Yeah, that's right.
+<ce>                                  ...
+<ce>                          There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                               Oooh! Aaah!
+<ce>                                  ...
+<ce>                                 %oth!
+<ce>                     That was the bee's knees, %pcf!
+
+Message:  1016
+%qdt:
+I met with my secret admirer, a =admirer_ 
+calling %g2self _admirer_ in _house_
+of __house_ and we had a delightfully
+debauched time.
+
+Message:  1017
+<ce> A young street urchin runs up to you saying
+<ce> a =admirer_ gave them a note for you.
+<ce> Do you take it?
+<--->
+<ce> A snotty nosed little kid runs up to you saying
+<ce> a =admirer_ gave them a note for you.
+<ce> Do you take it?
+<--->
+<ce> A smirking young boy runs up to you saying
+<ce> a =admirer_ gave them a note to give to you.
+<ce> Do you take it?
+<--->
+<ce> A giggling young girl runs up to you saying
+<ce> a =admirer_ gave them a note to give to you.
+<ce> Do you take it?
+
+
+Message:  1018
+<ce> "No skin off my nose, %ra. I got me a gold piece either way"
+<ce> The young messenger immediately runs off.
+<--->
+<ce> "Take it or leave it, see if I care. I already got paid."
+<ce> The young messenger immediately scampers off.
+<--->
+<ce> "Makes no difference to me, %ra. I been paid already!"
+<ce> The young messenger immediately runs off.
+<--->
+<ce> "Whatever! The =admirer_ paid me, so ... you do you!"
+<ce> The young messenger immediately scampers off.
+
+Message:  1019
+<ce> With a cheeky grin, the young messenger hands you
+<ce> the note before immediately scampering off.
+<--->
+<ce> With a formal bow, the young messenger gives you
+<ce> the note before immediately running off.
+<--->
+<ce> With a formal salute, the young messenger hands you
+<ce> the note before immediately scampering off.
+<--->
+<ce> With a toothy grin, the young messenger gives you
+<ce> the note before immediately running off.
+
+Message:  1020
+Beautiful Stranger,
+ 
+ I saw you in the street today and I really liked
+ what I saw. I would love to get to know you.
+ Please come meet me at _house_ here
+ in __house_. I'll wait for you there
+ for the next twelve hours, and I'll show you what
+ real hospitality looks like. You won't regret it,
+ I am a very wealthy =admirer_,
+ who wishes to remain anonymous and will give
+ gold for your embrace.
+ Yours,
+ 
+<ce> A Secret Admirer.
+<--->
+Attractive Stranger,
+ 
+ I seen you, strutting your stuff in the street today.
+ I really liked what I saw, and would love to get to
+ know you better. Please come see me at _house_ 
+ here in __house_. I'll be waiting for you there
+ during the next twelve hours, and I'll show you what
+ real loving looks like. You won't regret it,
+ I'm a very rich =admirer_, taveling
+ incognito and I'm very generous with my gold.
+ Yours,
+ 
+<ce> A Secret Admirer.
+<--->
+Bold %ra Adventurer,
+ 
+ I saw you in the street today and I really liked
+ the cut of your jib. I would love to get intimate with
+ you. Please come by _house_ here
+ in __house_. I'll wait for you there
+ for the next twelve hours, and I'll show you what real
+ friends can do for each other. You won't regret it,
+ I am a very wealthy =admirer_,
+ who wishes to remain anonymous and will reward
+ you handsomely for your touch.
+ Yours,
+ 
+<ce> A Secret Admirer.
+<--->
+Alluring Adventurer,
+ 
+ I saw you being all mysterious and purposeful in the street
+ today and it really made me fancy the pants off you.
+ Please come meet me at _house_ here
+ in __house_. I'll be waiting for you there
+ for the next twelve hours, and I'll show you exactly how
+ fast I can fancy them pants right off you. You won't regret
+ it, I'm a very rich =admirer_, taveling
+ incognito and I'm very free with my purse strings.
+ Yours,
+ 
+<ce> A Secret Admirer.
+
+Message:  1021
+<ce> %oth!
+<ce> Robbin' is so much easier when the mark
+<ce> comes right t' ya door!
+<--->
+<ce> Ha hahaha!
+<ce> This honey trap robbery caper is so easy!
+<ce> These rubes come straight t' ya like flies t' dung!
+
+
+
+QBN:
+
+Person _admirer_ factiontype Province
+
+Place _house_ local house
+
+Item _note_ letter used 1020
+Item _reward_ gold range 300 to 500
+
+Clock _traveltime_ 12:00
+
+Foe _robbers_ is 2 Rogue
+
+-- Quest start-up:
+	start timer _traveltime_
+    prompt 1017 yes _accept_ no _turndown_
+
+variable _traveltime_ 
+
+_accept_ task:
+    say 1019
+    get item _note_
+	log 1010 step 0
+    pick one of _loving_ _loving_ _loving_ _robbery_
+
+_loving_ task:
+	place npc _admirer_ at _house_
+
+_robbery_ task:
+    place foe _robbers_ at _house_
+
+_turndown_ task:
+    say 1018
+	end quest
+
+_outoftime_ task:
+    when _traveltime_ and not _admirerclicked_
+	remove log step 0
+	end quest
+
+_admirerclicked_ task:
+	clicked npc _admirer_
+
+_successorfailure_ task:
+	when _admirerclicked_
+	prompt 1012 yes _yes_ no _no_
+
+_yes_ task:
+    say 1013
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_no_ task:
+    say 1014
+    change repute with _admirer_ by -2
+    remove log step 0
+    end quest
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1015
+    train pc Etiquette
+    give pc _reward_
+    change repute with _admirer_ by +2
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1015
+    train pc Etiquette
+    give pc _reward_
+    change repute with _admirer_ by +2
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1015
+    train pc Etiquette
+    give pc _reward_
+    change repute with _admirer_ by +2
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1015
+    train pc Etiquette
+    give pc _reward_
+    change repute with _admirer_ by +2
+    remove log step 0
+    log 1016 step 1
+    end quest
+
+_woundrobbers_ task:
+    injured _robbers_ saying 1021
+
+_killrobbers_ task:
+    killed 2 _robbers_
+    remove log step 0
+    end quest

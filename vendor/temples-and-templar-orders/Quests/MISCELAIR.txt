@@ -1,0 +1,138 @@
+Quest: MISCELAIR
+DisplayName: Spirit of Air
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                         ERROR 1000 MISCELAIR
+
+RefuseQuest:  [1001]
+<ce>                         ERROR 1001 MISCELAIR
+
+AcceptQuest:  [1002]
+<ce>                         ERROR 1002 MISCELAIR
+
+QuestFail:  [1003]
+<ce>                         ERROR 1003 MISCELAIR
+
+QuestComplete:  [1004]
+<ce>            The Spirit of Plague Winds has been defeated.
+<ce>                You hear something clang on the floor.
+<ce>             Apparently this apparition found and derived
+<ce>                 some power from the Ring of Khajiit.
+<ce>
+<ce>                          Finders, keepers.
+
+Message:  1010
+<ce>             A rather eccentric preacher ambles about and
+<ce>                   shouts at no one in particular.
+<ce>             "Behold, we of the Cult of _gem_ knew this!
+<ce>        We foretold it! We, far from the eyes of your courts,
+<ce>           have preached of the Old One, ancient spirit of
+<ce>  Plague Winds! To the mortal eye it is merely a flesh atronach, but
+<ce>  it will take on another form should that mortal shell be attacked!
+<ce>             The Cult of _gem_ will flee from ____dung_,
+<ce>          and ye who remain will be known forever as fools!
+<ce>          May you and your posterity forever flee __dung_!"
+<ce>
+<ce>            You hear idle chatter nearby about __dung_ and
+<ce>         its location. You mark it down on your map, in case
+<ce>              you decide to investigate this "Old One."
+
+Message:  1011
+<ce>             You've written a reminder here that __dung_
+<ce>              of ___dung_ is holding some ancient evil,
+<ce>                     the Spirit of Plague Winds.
+<ce>                           Learned on %qdt.
+
+Message:  1012
+<ce>             According to the preacher, somewhere in here
+<ce>                 the Old One of Plague Winds resides.
+
+Message:  1013
+<ce>             No expression of pain comes from this golem.
+<ce>                     Its wounds call forth a pair
+<ce>                 of wraiths to aid their vile master.
+
+Message:  1014
+<ce>               Destroying this form forces the Old One
+<ce>                         to invoke a new one.
+
+Message:  1015
+<ce>         Now that you destroyed this second form, the Old One
+<ce>                    takes on the form of a _foe3_
+<ce>    with summoned ghosts in an attempt to finish you off at last.
+
+QBN:
+Item _reward_ artifact Ring_of_Khajiit
+Item _gem_ gem
+Item _letter_ letter used 1011
+
+Place _dung_ remote dungeon
+
+Foe _foe1_ is 1 Flesh_atronach
+Foe _foe2_ is 1 Gargoyle
+Foe _support1_ is 2 Wraith
+Foe _support2_ is 3 Ghost
+Foe _foe3_ is 1 Harpy
+
+Clock _madman_ 10.00:00 17.00:00
+Clock _fail_ 70.00:00
+Clock _timer2_ 8.00:00
+
+--	Quest start-up:
+    start timer _madman_
+
+_madman_ task:
+    give pc _letter_ notify 1010
+    start timer _timer2_
+    start timer _fail_
+    reveal _dung_
+    pc at _dung_ set _inside_
+    place foe _foe1_ at _dung_
+
+_timer2_ task:
+    take _letter_ from pc
+
+_inside_ task:
+    say 1012
+
+_injury1_ task:
+    injured _foe1_
+    say 1013
+    cast Heal spell on _foe1_
+    cast Shield spell on _foe1_
+    create foe _support1_ every 0 minutes 1 times with 100% success
+
+_injury2_ task:
+    injured _foe2_
+    cast Heal spell on _foe2_
+    cast Orc_Strength spell on _foe2_
+    cast Nimbleness spell on _foe2_
+
+_injury3_ task:
+    injured _foe3_
+    cast Shield spell on _foe3_
+    cast Spider_Touch spell on _foe3_
+    cast Hand_of_Sleep spell on _foe3_
+
+_kill1_ task:
+    killed _foe1_
+    say 1014
+    create foe _foe2_ every 0 minutes 1 times with 100% success
+
+_kill2_ task:
+    killed _foe2_
+    say 1015
+    create foe _foe3_ every 0 minutes 1 times with 100% success
+    create foe _support2_ every 0 minutes 1 times with 100% success
+
+_victory_ task:
+    killed _foe3_
+    give pc _reward_
+    make _reward_ permanent
+    end quest
+
+_fail_ task:
+    end quest
+

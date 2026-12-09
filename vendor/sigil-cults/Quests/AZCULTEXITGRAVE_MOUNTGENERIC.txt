@@ -1,0 +1,129 @@
+Quest: AZCULTEXITGRAVE_MOUNTGENERIC
+    DisplayName: SIGIL Generic Mountains Climate Events (Near Graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020 
+<ce> Monsters coming from sublime mountains and cold  
+<ce> gorges of %crn were waiting for new prey.
+<ce> This prey very well maybe you.
+
+QBN:
+
+Foe _en1_ is 1 Grizzley_bear
+Foe _en2_ is 1 Centaur
+Foe _en3_ is 1 Giant
+Foe _en4_ is 1 Skeletal_warrior
+Foe _en5_ is 1 Ghost
+Foe _en6_ is 1 Centaur
+Foe _en7_ is 1 Giant
+Foe _en8_ is 1 Zombie
+Clock _cooldown_ 00:20
+Clock _spawn_ 00:00
+
+variable _activ_
+variable _v1_ 
+variable _v2_
+variable _v3_ 
+variable _v4_ 
+variable _v5_ 
+variable _v6_ 
+variable _v7_ 
+variable _v8_ 
+variable _v9_ 
+
+---- Quest startup
+say 1020 
+start timer _cooldown_
+start timer _spawn_
+pick one of _v1_ _v2_ _v3_ _v4_ _v5_ _v6_ _v7_ _v8_ _v9_
+
+_spawn_ task:
+    setvar _activ_ 
+
+_cooldown_ task:
+    end quest
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _en1_ infighting true
+    change foe _en2_ infighting true
+    change foe _en3_ infighting true
+    change foe _en4_ infighting true
+    change foe _en5_ infighting true
+    change foe _en6_ infighting true
+    change foe _en7_ infighting true
+    change foe _en8_ infighting true
+    change foe _en1_ team 0
+    change foe _en2_ team 0
+    change foe _en3_ team 0
+    change foe _en4_ team 0
+    change foe _en5_ team 0
+    change foe _en6_ team 0
+    change foe _en7_ team 0
+    change foe _en8_ team 0
+    clear _teamfight_
+
+_spawn1_ task:
+    when _v1_ and _activ_
+    create foe _en1_ every 0 minutes 1 times with 100% success
+    create foe _en4_ every 0 minutes 1 times with 100% success
+
+_spawn2_ task:
+    when _v2_ and _activ_
+    create foe _en2_ every 0 minutes 1 times with 100% success
+    create foe _en4_ every 0 minutes 1 times with 100% success
+
+_spawn3_ task:
+    when _v3_ and _activ_
+    create foe _en3_ every 0 minutes 1 times with 100% success
+    create foe _en4_ every 0 minutes 1 times with 100% success
+
+_spawn4_ task:
+    when _v4_ and _activ_
+    create foe _en1_ every 0 minutes 1 times with 100% success
+    create foe _en5_ every 0 minutes 1 times with 100% success
+
+_spawn5_ task:
+    when _v5_ and _activ_
+    create foe _en2_ every 0 minutes 1 times with 100% success
+    create foe _en5_ every 0 minutes 1 times with 100% success
+
+_spawn6_ task:
+    when _v6_ and _activ_
+    create foe _en1_ every 0 minutes 1 times with 100% success
+    create foe _en8_ every 0 minutes 1 times with 100% success
+    create foe _en4_ every 0 minutes 1 times with 100% success
+
+_spawn7_ task:
+    when _v7_ and _activ_
+    create foe _en1_ every 0 minutes 1 times with 100% success
+    create foe _en7_ every 0 minutes 1 times with 100% success
+    create foe _en5_ every 0 minutes 1 times with 100% success
+
+_spawn8_ task:
+    when _v8_ and _activ_
+    create foe _en3_ every 0 minutes 1 times with 100% success
+    create foe _en5_ every 0 minutes 1 times with 100% success
+    create foe _en4_ every 0 minutes 1 times with 100% success
+
+_spawn9_ task:
+    when _v9_ and _activ_
+    create foe _en2_ every 0 minutes 1 times with 100% success
+    create foe _en6_ every 0 minutes 1 times with 100% success
+    create foe _en8_ every 0 minutes 1 times with 100% success

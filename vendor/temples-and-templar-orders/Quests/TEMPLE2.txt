@@ -1,0 +1,205 @@
+Quest: TEMPLE2
+DisplayName: Protecting the Dead
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>              Blessings upon you, %pcn. I have a special
+<ce>          assignment for you. One of __questgiver_ wealthier
+<ce>             patrons died recently, and we must perform a
+<ce>                purification rite for the spirit prior
+<ce>              to the burial. Your task is to travel to a
+<ce>                   graveyard and assist our priest.
+<ce>                           Will you accept?
+
+RefuseQuest:  [1001]
+<ce>                My time is finite, %ra. Don't ask for
+<ce>                     tasks that you won't accept.
+                                     <--->
+<ce>         That's fine, %ra, though I had been counting on you.
+<ce>                     Let's see what else we have.
+
+AcceptQuest:  [1002]
+<ce>              Take this _item1_ to ___mondung_ and meet
+<ce>             the priest, who should be preparing for the
+<ce>           ceremony. Give him the object and assist as much
+<ce>            as you can. We've noticed that this particular
+<ce>              rite attracts atronachs of various kinds,
+<ce>                 so you'll want to be ready for that.
+<ce>                  Go and return within =timer_ days.
+<ce>                              Good luck.
+
+QuestComplete:  [1004]
+<ce>             Your service is exemplary, %pcn. Take these
+<ce>          gifts as __questgiver_'s reward for your efforts.
+<ce>               You will be remembered among our ranks.
+
+RumorsDuringQuest:  [1005]
+__questgiver_ actually does stuff for the common people. I heard of them doing some funeral rites. Impressive!
+
+RumorsPostFailure:  [1006]
+Some folks tried to do funeral rites in ___mondung_ but they didn't do it right. __questgiver_ is really unhappy with some %ra.
+
+RumorsPostSuccess:  [1007]
+__questgiver_'s funeral rites in ___mondung_ went well. The hired %ra helped them a lot.
+
+QuestorPostsuccess:  [1008]
+It's nice to see you, my child. What do you want this day in __questgiver_?
+
+QuestorPostFailure:  [1009]
+Be quick about your business, %pcn.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ wants me to take some _item1_
+ to ___mondung_ for a ceremony. I must meet a priest
+ there and assist him, and then return within =timer_ days. 
+
+Message:  1011
+<ce>                     "Nice to see you, my child!"
+<ce>
+<ce>               Suddenly, you hear loud noises close by.
+<ce>
+<ce>              "I sense a construct filled with gluttony
+<ce>        following us. Destroy it so we can finish our rites."
+
+Message:  1012
+<ce>                     "Nice to see you, my child!"
+<ce>
+<ce>               Suddenly, you hear loud noises close by.
+<ce>
+<ce>                "I sense a construct filled with anger
+<ce>        following us. Destroy it so we can finish our rites."
+
+Message:  1013
+<ce>                     "Nice to see you, my child!"
+<ce>
+<ce>               Suddenly, you hear loud noises close by.
+<ce>
+<ce>                "I sense a construct filled with envy
+<ce>        following us. Destroy it so we can finish our rites."
+
+Message:  1014
+%qdt:
+ The priest I am helping needs me
+ to destroy a gluttonous atronach.
+
+Message:  1015
+%qdt:
+ The priest I am helping needs me 
+ to destroy a wrathful atronach.
+
+Message:  1016
+%qdt:
+ The priest I am helping needs me
+ to destroy an envious atronach.
+
+Message:  1017
+<ce>                  "Great work! Let me concentrate."
+<ce>
+<ce>               The priest reads some holy sermons, and
+<ce>              you suddenly feel safe and full of energy.
+<ce>
+<ce>        "Now report back to _questgiver_ as fast as you can."
+
+Message:  1018
+%qdt:
+ I have protected the priest and
+ delivered the _item1_.
+ I need to return to 
+ __questgiver_ right away.
+
+QBN:
+Item _reward1_ gold
+Item _reward2_ trinket
+Item _item1_ religious
+
+Person _questgiver_ group Questor
+Person _priest_ group Cleric male
+
+Place _mondung_ remote dungeon0
+
+Clock _timer_ 00:00 0 flag 17 range 0 4
+
+Foe _mon1_ is 1 Flesh_atronach
+Foe _mon2_ is 1 Fire_atronach
+Foe _mon3_ is 1 Ice_atronach
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 1
+    reveal _mondung_
+    place npc _priest_ at _mondung_
+    get item _item1_
+    pick one of _fork1_ _fork2_ _fork3_
+
+_clickpriest_ task:
+    clicked npc _priest_
+
+variable _fork1_
+variable _fork2_
+variable _fork3_
+_realtask1_ task:
+    when _clickpriest_ and _fork1_
+    log 1014 step 2
+    say 1011
+
+_realtask2_ task:
+    when _clickpriest_ and _fork2_
+    log 1015 step 3
+    say 1012
+
+_realtask3_ task:
+    when _clickpriest_ and _fork3_
+    log 1016 step 4
+    say 1013
+
+_ambush1_ task:
+    when _realtask1_
+    take _item1_ from pc
+    place foe _mon1_ at _mondung_
+    clear _clickpriest_
+
+_ambush2_ task:
+    when _realtask2_
+    take _item1_ from pc
+    place foe _mon2_ at _mondung_
+    clear _clickpriest_
+
+_ambush3_ task:
+    when _realtask3_
+    take _item1_ from pc
+    place foe _mon3_ at _mondung_
+    clear _clickpriest_
+
+_slay1_ task:
+    killed 1 _mon1_ saying 1017
+    log 1018 step 5
+    hide npc _priest_
+
+_slay2_ task:
+    killed 1 _mon2_ saying 1017
+    log 1018 step 6
+
+_slay3_ task:
+    killed 1 _mon3_ saying 1017
+    log 1018 step 7
+
+_victory_ task:
+    when _qgclicked_ and _slay1_
+    when _qgclicked_ and _slay2_
+    when _qgclicked_ and _slay3_
+    give pc _reward1_
+    give pc _reward2_
+    change repute with _questgiver_ by +3
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _slay1_ and not _slay2_ and not _slay3_
+    clear _qgclicked_ _clearclick_

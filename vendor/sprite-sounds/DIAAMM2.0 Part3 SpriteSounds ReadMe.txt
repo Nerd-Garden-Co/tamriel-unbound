@@ -1,0 +1,115 @@
+DIAAMM2.0 Part 3 Dynamic Immersive Sprite Sounds
+
+A Heady Mix of High Quality Sound Effects for the Sprite Sound Framework mod. Carefully Selected, Edited and Mixed for an even more Dynamic and Immersive Audio Experience.
+
+DESCRIPTION:
+
+Provides dynamic and adaptive sound effects to many sprites in the game thanks to MasterRoshiHeHe's Sprite Sound Framework mod. I made this to be used with my DIAAMM2.0 Part 1 Dynamic Immersive Ambience, but it can also be used without it. The ambient soundscape for Daggerfall will be more dynamic, immersive and dramatic than ever it was before, and the world about you will seem even more alive and lived in.
+
+Well over 200 sprites now have individual sounds associated with them, these will fade in as you approach them and fade out as you move on. You'll hear fires burning, potions boiling, chains rattling, gallows creaking, flies buzzing (around corpse piles etc), smiths hammering, crones cackling, monks intoning, cultists chanting, summoners incanting and many more wonderous things. All domesticated animals will be much more vocal, including many of the animals added by DET. Bards now have a repertoire of up to six musical tunes that they play (I may add more at a later date), though I've placed them in an optional file to the main mod due to the fact that these tunes may clash with whatever soundtrack you use for the game, and not everyone will want that. A full list of sounds and the sprites that use them can be found below.
+
+NB: I've replaced the default domesticated animal sounds in the Sound folder (AnimalCat, AnimalCow, AnimalDog, AnimalHorse, AnimalPig) with silent wav files so they don't interfere with the animal noises added by this mod... so if you uninstall this mod, remember to delete them too.
+
+Required Mods:
+Sprite Sound Framework by MasterRoshiHeHe is a hard requirement (this is a playlist for that mod and will not work without it).
+
+Recommended Mods (that add extra layers of high quality audio ambience):
+Dynamic Ambience by numidium3rd (allows for adding in an ambient soundtrack separate from the music soundtrack)
+DIAAMM2.0 Part 1 Dynamic Immersive Ambience by me, Harbinger451 (adds immersive background ambience as a playlist for Dynamic Ambience)
+DREAM by King of Worms (specifically for the DREAM Sounds dfmod and its upscaled sound effects, but obviously you can use the rest as you see fit)
+Better Ambience by joshcamas (with everything turned off or minimised as far as they go except Dungeon Reverb (set to Low) and the Footsteps/Armor sounds (volume set to 0.4/0.6 respectively) - it's well worth it just for those few things)
+Daggertalk - Voices for Enemies by Excoriated (for immersive dialogue from and between enemy mobiles)
+
+Mod Assets used in DIAAMM2.0 Part 3 (with permission, whether given tacitly in the mod's permissions or actively by the mod author themselves):
+Vanilla Objects and NPCs for Sprite Sound Framework by MasterRoshiHeHe (I used most of the sounds from this mod but variously changed sound levels and dicked about with them to better blend (or be heard over) the ambience added by DIAAMM2.0 Part 1 - I've left out the South Park sound bites coz I'm not sure they fit).
+
+Other Assets used:
+I've also used (edited and mixed) many freely available sound files downloaded from Youtube, pixabay.com, freesound.org and mixkit.co.
+
+List of Sprite Sounds (and the sprites that use them):
+
+Main Mod (none musical sprite sounds that loop continuously while near them):
+Bells = 182_53, 186_54, 334_12 (a little girl playing bells)
+Blacksmith = 177_5, 182_59, 186_59, 334_14
+Boiling Potion = 208_2, 253_41, 253_48
+Brazier = 100_0, 190_5, 210_0, 210_19, 253_10
+Bull = 10010_20, 10010_60, 10010_72, 10010_82, 10010_83, 10010_91, 10010_95, 10010_99
+Cackling Crone = 183_15, 183_17, 186_45
+Camel = 201_2, 10010_53, 10010_54, 10010_55, 10010_56, 10010_57, 10010_59, 10010_136, 01010_137, 10010_138, 10010_139, 10010_140, 10010_141
+Campfire = 087_0, 100_5, 210_1, 253_22
+Cat = 201_7, 201_8
+Chicken = 10010_4, 10010_5, 10010_6, 10010_7, 10010_9, 10010_10, 10010_12, 10010_13, 10010_14, 10010_21, 10010_22, 10010_23
+Chains Rattling = 100_6, 100_7, 211_5, 211_6
+Chanting Female = 179_0, 179_1, 181_1
+Chanting Male = 176_0, 176_1, 178_2, 178_3, 181_0
+Cow = 201_3, 201_4, 10010_18, 10010_63, 10010_64, 10010_65, 10010_68, 10010_69, 10010_80, 10010_81, 10010_84, 10010_85, 10010_86, 10010_87, 10010_90, 10010_94
+Creaking = 206_36, 211_33, 211_34
+Creaking & Flies = 100_4, 206_26
+Crow = 212_6
+Dog Angry = 201_10, 
+Dog = 201_9, 10010_73, 10010_74, 10010_78 
+Dripping into Water = 195_30, 198_0, 212_0, 212_2
+Dripping = 195_33, 210_21 212_8, 212_9, 213_8, 213_9, 253_67, 253_68
+Flaming Statue = 202_2
+Flies = 100_10, 100_11, 100_12, 100_28, 100_29, 206_12, 206_13, 206_14, 206_15, 206_17, 206_18, 206_22, 206_23, 206_24, 206_35, 211_3, 253_83, 253_84
+Flies & Crow = 206_11, 206_16, 253_82
+Floating Orb = 177_1
+Goose = 10010_103, 10010_104, 10010_106, 10010_107, 10010_108, 10010_109, 10010_110, 10010_111, 10010_113, 10010_114, 10010_115, 10010_116, 10010_120, 10010_121, 10010_123, 10010_124, 10010_125, 10010_126
+Horse = 184_34, 195_24, 201_0, 201_1, 10010_0, 10010_2, 10010_26, 10010_27, 10010_28, 10010_29, 10010_30, 10010_31, 10010_32, 10010_51, 10010_52
+Incanting Male = 176_5, 177_4
+Intoning Male = 181_2
+King of Worms = 178_4
+Magic Orb = 177_3
+Page Turning = 177_2, 186_25, 334_7
+Pen Scratching = 184_2
+Pig = 201_5, 201_6, 10010_34, 10010_35
+Pigeon = 10010_42, 10010_43, 10010_44, 10010_46, 10010_47, 10010_48, 10010_49, 10010_50
+Pulsing Staff = 177_0
+Rooster = 10010_3, 10010_8, 10010_11, 10010_25
+Seagull = 201_11
+Sheep = 10010_15, 10010_16, 10010_17
+Snake Charmer = 182_36, 186_37, 357_5 (will randomly play four different tunes)
+Squeaky Sign = 212_4, 212_5 
+Torch = 101_12, 190_3, 210_6, 210_16, 210_17, 210_18, 210_20, 253_77
+Transforming Witch = 179_2
+Vulture = 10009_3
+
+Addendum 1: Musical Bards
+
+Musical sprite sounds that synchronise with each other (randomly playing six tunes on their particular instrument):
+Drum = 182_52, 186_53, 346_18
+Flute = 182_50, 184_3, 186_51, 357_9
+Lute = 182_51, 186_52, 334_11
+Woodwind = 182_37, 186_38, 346_12
+
+In the future:
+
+I may add more tunes to the bard sprites, and I hope to add further non spoken sounds to more NPC sprites if I can find suitable ones. I may also consider adding spoken sound bytes to some NPCs, though decent sounding ones are quite difficult to source and they have to be fairly non specific coz many sprites get used in lots of different scenarios. I'm open to suggestions, so if you have any ideas, please post a comment.
+
+VERSIONS:
+
+MAIN MOD:
+
+DIAAMM2.0 Part 3 Dynamic Immersive Sprite Sounds:
+Version 1.0: Initial Release for Playtesting.
+Version 1.1: Adjusted volume and distance on Braziers, Campfires, Torches, the bubbling Alchemy Equipment and on some Mage Guild NPCs. Added dripping noise to the animated dripping Candle on a stick Sprite and reduced all "dry" dripping sounds slightly.
+Version 1.2: Optimized file sizes for better performance without appreciable loss of quality. Reduced volume and distance on the intoning monk/priest, the various cat and dog sprites and the seagull. Added little girl ringing bells and snake charmer sprite sounds.
+
+OPTIONAL FILES:
+
+DIAAMM2.0 Part 3 Addendum 1 Musical Bards:
+WARNING: may clash with whatever musical soundtrack you use, but it's here as an option for those who just want ambient music in their game.
+Version 1.0: Adds musical tunes to bard sprites.
+Version 1.1: Synchronised musical tunes for the bard sprites. Optimized file sizes for better performance without appreciable loss of quality. Moved the unsynchronised little girl ringing bells and the snake charmer sprite sounds to the main mod.
+
+
+DOWNLOADING AND INSTALLATION:
+
+Download from NEXUS. Unzip or paste the download's contents into your StreamingAssets folder and let it overwrite if requested. VORTEX, if you use it, should do this automatically. 
+
+This mod is a collection of loose files, there is no dfmod to be enabled, but you must make sure the required Sprite Sound Framework dfmod is installed and enabled.
+
+
+PROBLEMS AND CONFLICTS:
+
+If you come across any problems or spot any mistakes please leave a comment on the appropriate Nexus page. Ask yourself whether it can be considered a feature before reporting it as a bug.

@@ -1,0 +1,840 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE PaintsAndDyes.Paint (fields: ['playerEntity', 'uiManager', 'validPaintItems', 'templateIndex', 'color', 'paintBeingUsed', 'collectionBeingUsed'])
+
+---- Paint::.ctor rva=2050
+  maxstack=3 locals_sig=token(0x11000001) size=116
+  IL_025c: ldarg.0        
+  IL_025d: newobj         ::.ctor
+  IL_0262: stfld          Paint::validPaintItems
+  IL_0267: ldarg.0        
+  IL_0268: ldc.i4.s       9
+  IL_026a: ldc.i4         555
+  IL_026f: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_0274: ldc.i4.s       15
+  IL_0276: ldc.i4.s       26
+  IL_0278: call           UnityEngine.Random::Range
+  IL_027d: stloc.0        
+  IL_027e: ldsfld         Paint::color
+  IL_0283: brfalse.s      658
+  IL_0285: ldarg.0        
+  IL_0286: ldsfld         Paint::color
+  IL_028b: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_0290: br.s           685
+  IL_0292: ldloc.0        
+  IL_0293: ldc.i4.s       17
+  IL_0295: beq.s          668
+  IL_0297: ldloc.0        
+  IL_0298: ldc.i4.s       18
+  IL_029a: bne.un.s       678
+  IL_029c: ldarg.0        
+  IL_029d: ldc.i4.s       18
+  IL_029f: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_02a4: br.s           685
+  IL_02a6: ldarg.0        
+  IL_02a7: ldloc.0        
+  IL_02a8: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_02ad: ldc.i4.0       
+  IL_02ae: stsfld         Paint::color
+  IL_02b3: ldarg.0        
+  IL_02b4: ldarg.0        
+  IL_02b5: ldarg.0        
+  IL_02b6: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_02bb: call           Paint::PaintName
+  IL_02c0: ldstr          " Paint"
+  IL_02c5: call           System.String::Concat
+  IL_02ca: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_02cf: ret            
+
+---- Paint::get_ItemName rva=20d0
+  maxstack=8 locals_sig=None size=23
+  IL_02d1: ldarg.0        
+  IL_02d2: ldarg.0        
+  IL_02d3: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_02d8: call           Paint::PaintName
+  IL_02dd: ldstr          " Paint"
+  IL_02e2: call           System.String::Concat
+  IL_02e7: ret            
+
+---- Paint::get_LongName rva=20d0
+  maxstack=8 locals_sig=None size=23
+  IL_02d1: ldarg.0        
+  IL_02d2: ldarg.0        
+  IL_02d3: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_02d8: call           Paint::PaintName
+  IL_02dd: ldstr          " Paint"
+  IL_02e2: call           System.String::Concat
+  IL_02e7: ret            
+
+---- Paint::UseItem rva=20e8
+  maxstack=4 locals_sig=token(0x11000002) size=262
+  IL_02f4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02f9: ldc.i4.0       
+  IL_02fa: ldc.i4.0       
+  IL_02fb: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_0300: brfalse.s      785
+  IL_0302: ldstr          "Can't use that with enemies around."
+  IL_0307: ldc.i4.0       
+  IL_0308: ldnull         
+  IL_0309: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_030e: pop            
+  IL_030f: ldc.i4.1       
+  IL_0310: ret            
+  IL_0311: ldarg.0        
+  IL_0312: stsfld         Paint::paintBeingUsed
+  IL_0317: ldarg.1        
+  IL_0318: stsfld         Paint::collectionBeingUsed
+  IL_031d: ldsfld         Paint::uiManager
+  IL_0322: ldsfld         Paint::uiManager
+  IL_0327: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_032c: ldnull         
+  IL_032d: ldc.i4.0       
+  IL_032e: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_0333: stloc.0        
+  IL_0334: ldloc.0        
+  IL_0335: ldarg.0        
+  IL_0336: ldftn          Paint::Paint_OnItemPicked
+  IL_033c: newobj         OnItemPickedEventHandler::.ctor
+  IL_0341: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_0346: ldarg.0        
+  IL_0347: ldfld          Paint::validPaintItems
+  IL_034c: callvirt       ::Clear
+  IL_0351: ldc.i4.0       
+  IL_0352: stloc.1        
+  IL_0353: br.s           958
+  IL_0355: ldsfld         Paint::playerEntity
+  IL_035a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_035f: ldloc.1        
+  IL_0360: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_0365: stloc.2        
+  IL_0366: ldloc.2        
+  IL_0367: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemGroup
+  IL_036c: ldc.i4.2       
+  IL_036d: bne.un.s       954
+  IL_036f: ldloc.2        
+  IL_0370: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_0375: brfalse.s      954
+  IL_0377: ldarg.0        
+  IL_0378: ldfld          Paint::validPaintItems
+  IL_037d: ldloc.2        
+  IL_037e: callvirt       ::Add
+  IL_0383: ldloc.2        
+  IL_0384: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0389: stloc.3        
+  IL_038a: ldloc.2        
+  IL_038b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_0390: brfalse.s      940
+  IL_0392: ldloc.0        
+  IL_0393: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_0398: ldloc.3        
+  IL_0399: ldstr          " (equipped)"
+  IL_039e: call           System.String::Concat
+  IL_03a3: ldc.i4.m1      
+  IL_03a4: ldnull         
+  IL_03a5: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_03aa: br.s           954
+  IL_03ac: ldloc.0        
+  IL_03ad: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_03b2: ldloc.3        
+  IL_03b3: ldc.i4.m1      
+  IL_03b4: ldnull         
+  IL_03b5: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_03ba: ldloc.1        
+  IL_03bb: ldc.i4.1       
+  IL_03bc: add            
+  IL_03bd: stloc.1        
+  IL_03be: ldloc.1        
+  IL_03bf: ldsfld         Paint::playerEntity
+  IL_03c4: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_03c9: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_03ce: blt.s          853
+  IL_03d0: ldloc.0        
+  IL_03d1: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_03d6: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_03db: ldc.i4.0       
+  IL_03dc: ble.s          1003
+  IL_03de: ldsfld         Paint::uiManager
+  IL_03e3: ldloc.0        
+  IL_03e4: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::PushWindow
+  IL_03e9: br.s           1016
+  IL_03eb: ldstr          "You have no armor or weapons to paint."
+  IL_03f0: ldc.i4.0       
+  IL_03f1: ldnull         
+  IL_03f2: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_03f7: pop            
+  IL_03f8: ldc.i4.1       
+  IL_03f9: ret            
+
+---- Paint::Paint_OnItemPicked rva=21fc
+  maxstack=2 locals_sig=None size=91
+  IL_0408: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_040d: ldc.i4         360
+  IL_0412: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_0417: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_041c: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_0421: ldarg.0        
+  IL_0422: ldfld          Paint::validPaintItems
+  IL_0427: ldarg.1        
+  IL_0428: callvirt       ::get_Item
+  IL_042d: ldsfld         Paint::paintBeingUsed
+  IL_0432: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_0437: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_043c: ldsfld         Paint::collectionBeingUsed
+  IL_0441: brfalse.s      1106
+  IL_0443: ldsfld         Paint::collectionBeingUsed
+  IL_0448: ldsfld         Paint::paintBeingUsed
+  IL_044d: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_0452: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0457: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_045c: ldc.i4.1       
+  IL_045d: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_0462: ret            
+
+---- Paint::PaintName rva=2263
+  maxstack=8 locals_sig=None size=36
+  IL_0464: ldarg.1        
+  IL_0465: ldc.i4.s       18
+  IL_0467: bne.un.s       1135
+  IL_0469: ldstr          "Silver"
+  IL_046e: ret            
+  IL_046f: ldarg.1        
+  IL_0470: ldc.i4.s       18
+  IL_0472: bne.un.s       1146
+  IL_0474: ldstr          "Silver"
+  IL_0479: ret            
+  IL_047a: ldarga.s       argument(0x0001)
+  IL_047c: constrained.   typeref:DaggerfallWorkshop.DyeColors
+  IL_0482: callvirt       System.Object::ToString
+  IL_0487: ret            
+
+---- Paint::GetSaveData rva=2288
+  maxstack=8 locals_sig=None size=28
+  IL_0489: ldarg.0        
+  IL_048a: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_048f: dup            
+  IL_0490: ldtoken        typedef:PaintsAndDyes.Paint
+  IL_0495: call           System.Type::GetTypeFromHandle
+  IL_049a: callvirt       System.Object::ToString
+  IL_049f: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_04a4: ret            
+
+---- Paint::.cctor rva=22a5
+  maxstack=8 locals_sig=None size=49
+  IL_04a6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04ab: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_04b0: stsfld         Paint::playerEntity
+  IL_04b5: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_04ba: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_04bf: stsfld         Paint::uiManager
+  IL_04c4: ldc.i4.0       
+  IL_04c5: stsfld         Paint::color
+  IL_04ca: ldnull         
+  IL_04cb: stsfld         Paint::paintBeingUsed
+  IL_04d0: ldnull         
+  IL_04d1: stsfld         Paint::collectionBeingUsed
+  IL_04d6: ret            
+==== TYPE PaintsAndDyes.PaintsAndDyes (fields: ['mod', 'playerEntity', 'rriArmors'])
+
+---- PaintsAndDyes::Init rva=22d8
+  maxstack=4 locals_sig=None size=161
+  IL_04e4: ldarg.0        
+  IL_04e5: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_04ea: stsfld         PaintsAndDyes::mod
+  IL_04ef: ldsfld         PaintsAndDyes::mod
+  IL_04f4: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_04f9: newobj         UnityEngine.GameObject::.ctor
+  IL_04fe: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0503: pop            
+  IL_0504: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0509: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_050e: ldc.i4         555
+  IL_0513: ldc.i4.s       9
+  IL_0515: ldtoken        typedef:PaintsAndDyes.Paint
+  IL_051a: call           System.Type::GetTypeFromHandle
+  IL_051f: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_0524: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0529: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_052e: ldc.i4         556
+  IL_0533: ldc.i4.s       9
+  IL_0535: ldtoken        typedef:PaintsAndDyes.Dye
+  IL_053a: call           System.Type::GetTypeFromHandle
+  IL_053f: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_0544: ldsfld         DaggerfallWorkshop.Game.Utility.StartGameBehaviour::OnStartGame
+  IL_0549: ldnull         
+  IL_054a: ldftn          PaintsAndDyes::PaintsAndDyes_OnStartGame
+  IL_0550: newobj         System.EventHandler::.ctor
+  IL_0555: call           System.Delegate::Combine
+  IL_055a: castclass      typeref:System.EventHandler
+  IL_055f: stsfld         DaggerfallWorkshop.Game.Utility.StartGameBehaviour::OnStartGame
+  IL_0564: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::OnLootSpawned
+  IL_0569: ldnull         
+  IL_056a: ldftn          PaintsAndDyes::AddPaintsDyes_OnLootSpawned
+  IL_0570: newobj         ::.ctor
+  IL_0575: call           System.Delegate::Combine
+  IL_057a: castclass      typespec:1b000002
+  IL_057f: stsfld         DaggerfallWorkshop.Game.PlayerActivate::OnLootSpawned
+  IL_0584: ret            
+
+---- PaintsAndDyes::Awake rva=2388
+  maxstack=3 locals_sig=token(0x11000003) size=67
+  IL_0594: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0599: ldstr          "RoleplayRealism-Items"
+  IL_059e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetMod
+  IL_05a3: stloc.0        
+  IL_05a4: ldloc.0        
+  IL_05a5: brfalse.s      1473
+  IL_05a7: ldloc.0        
+  IL_05a8: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_05ad: ldstr          "Modules"
+  IL_05b2: ldstr          "newArmor"
+  IL_05b7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_05bc: stsfld         PaintsAndDyes::rriArmors
+  IL_05c1: ldsfld         PaintsAndDyes::mod
+  IL_05c6: ldc.i4.1       
+  IL_05c7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_05cc: ldstr          "[SkillBooks] Ready"
+  IL_05d1: call           UnityEngine.Debug::Log
+  IL_05d6: ret            
+
+---- PaintsAndDyes::Start rva=23d7
+  maxstack=8 locals_sig=None size=6
+  IL_05d8: call           PaintsAndDyes::RegisterSBCommands
+  IL_05dd: ret            
+
+---- PaintsAndDyes::Update rva=23de
+  maxstack=8 locals_sig=None size=1
+  IL_05df: ret            
+
+---- PaintsAndDyes::PaintsAndDyes_OnStartGame rva=23e0
+  maxstack=8 locals_sig=None size=28
+  IL_05e1: ldsfld         PaintsAndDyes::playerEntity
+  IL_05e6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_05eb: ldc.i4.s       24
+  IL_05ed: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_05f2: call           DaggerfallWorkshop.Game.Items.ItemBuilder::RandomClothingDye
+  IL_05f7: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_05fc: ret            
+
+---- PaintsAndDyes::AddPaintsDyes_OnLootSpawned rva=2400
+  maxstack=4 locals_sig=token(0x11000004) size=199
+  IL_060c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0611: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0616: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_061b: stloc.0        
+  IL_061c: ldloc.0        
+  IL_061d: ldnull         
+  IL_061e: call           UnityEngine.Object::op_Inequality
+  IL_0623: brfalse        1746
+  IL_0628: ldarg.1        
+  IL_0629: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::ContainerType
+  IL_062e: ldc.i4.4       
+  IL_062f: bne.un         1746
+  IL_0634: ldloc.0        
+  IL_0635: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_063a: ldfld          BuildingData::BuildingType
+  IL_063f: brfalse.s      1618
+  IL_0641: ldloc.0        
+  IL_0642: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0647: ldfld          BuildingData::BuildingType
+  IL_064c: ldc.i4.6       
+  IL_064d: bne.un         1746
+  IL_0652: ldc.i4.0       
+  IL_0653: ldloc.0        
+  IL_0654: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0659: ldfld          BuildingData::Quality
+  IL_065e: call           UnityEngine.Random::Range
+  IL_0663: ldc.i4.1       
+  IL_0664: ldc.i4.s       12
+  IL_0666: call           UnityEngine.Mathf::Clamp
+  IL_066b: stloc.1        
+  IL_066c: br.s           1677
+  IL_066e: ldc.i4.s       9
+  IL_0670: ldc.i4         556
+  IL_0675: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_067a: stloc.3        
+  IL_067b: ldarg.1        
+  IL_067c: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::Loot
+  IL_0681: ldloc.3        
+  IL_0682: ldc.i4.2       
+  IL_0683: ldc.i4.0       
+  IL_0684: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0689: ldloc.1        
+  IL_068a: ldc.i4.1       
+  IL_068b: sub            
+  IL_068c: stloc.1        
+  IL_068d: ldloc.1        
+  IL_068e: ldc.i4.0       
+  IL_068f: bgt.s          1646
+  IL_0691: ldc.i4.0       
+  IL_0692: ldloc.0        
+  IL_0693: callvirt       DaggerfallWorkshop.DaggerfallInterior::get_BuildingData
+  IL_0698: ldfld          BuildingData::Quality
+  IL_069d: call           UnityEngine.Random::Range
+  IL_06a2: ldc.i4.1       
+  IL_06a3: ldc.i4.s       12
+  IL_06a5: call           UnityEngine.Mathf::Clamp
+  IL_06aa: stloc.2        
+  IL_06ab: br.s           1742
+  IL_06ad: ldc.i4.s       9
+  IL_06af: ldc.i4         555
+  IL_06b4: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_06b9: stloc.s        local(0x0004)
+  IL_06bb: ldarg.1        
+  IL_06bc: ldfld          DaggerfallWorkshop.Game.ContainerLootSpawnedEventArgs::Loot
+  IL_06c1: ldloc.s        local(0x0004)
+  IL_06c3: ldc.i4.2       
+  IL_06c4: ldc.i4.0       
+  IL_06c5: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_06ca: ldloc.2        
+  IL_06cb: ldc.i4.1       
+  IL_06cc: sub            
+  IL_06cd: stloc.2        
+  IL_06ce: ldloc.2        
+  IL_06cf: ldc.i4.0       
+  IL_06d0: bgt.s          1709
+  IL_06d2: ret            
+
+---- PaintsAndDyes::RegisterSBCommands rva=24d4
+  maxstack=5 locals_sig=token(0x11000005) size=101
+  IL_06e0: ldstr          "[PaintsAndDyes] Trying to register console commands."
+  IL_06e5: call           UnityEngine.Debug::Log
+  IL_06ea: ldsfld         AddPaint::command
+  IL_06ef: ldsfld         AddPaint::description
+  IL_06f4: ldsfld         AddPaint::usage
+  IL_06f9: ldnull         
+  IL_06fa: ldftn          AddPaint::Execute
+  IL_0700: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_0705: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_070a: ldsfld         AddDye::command
+  IL_070f: ldsfld         AddDye::description
+  IL_0714: ldsfld         AddDye::usage
+  IL_0719: ldnull         
+  IL_071a: ldftn          AddDye::Execute
+  IL_0720: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_0725: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_072a: leave.s        1860
+  IL_072c: stloc.0        
+  IL_072d: ldstr          "Error Registering SkillBooks Console commands: {0}"
+  IL_0732: ldloc.0        
+  IL_0733: callvirt       System.Exception::get_Message
+  IL_0738: call           System.String::Format
+  IL_073d: call           UnityEngine.Debug::LogError
+  IL_0742: leave.s        1860
+  IL_0744: ret            
+
+---- PaintsAndDyes::.ctor rva=2558
+  maxstack=8 locals_sig=None size=7
+  IL_0759: ldarg.0        
+  IL_075a: call           UnityEngine.MonoBehaviour::.ctor
+  IL_075f: ret            
+
+---- PaintsAndDyes::.cctor rva=2560
+  maxstack=8 locals_sig=None size=16
+  IL_0761: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0766: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_076b: stsfld         PaintsAndDyes::playerEntity
+  IL_0770: ret            
+==== TYPE PaintsAndDyes.Dye (fields: ['playerEntity', 'uiManager', 'validDyeItems', 'templateIndex', 'color', 'dyeBeingUsed', 'collectionBeingUsed'])
+
+---- Dye::.ctor rva=2574
+  maxstack=3 locals_sig=None size=96
+  IL_0780: ldarg.0        
+  IL_0781: newobj         ::.ctor
+  IL_0786: stfld          Dye::validDyeItems
+  IL_078b: ldarg.0        
+  IL_078c: ldc.i4.s       9
+  IL_078e: ldc.i4         556
+  IL_0793: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_0798: ldsfld         Dye::color
+  IL_079d: ldc.i4.s       15
+  IL_079f: beq.s          1966
+  IL_07a1: ldarg.0        
+  IL_07a2: ldsfld         Dye::color
+  IL_07a7: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_07ac: br.s           1980
+  IL_07ae: ldarg.0        
+  IL_07af: ldc.i4.0       
+  IL_07b0: ldc.i4.s       10
+  IL_07b2: call           UnityEngine.Random::Range
+  IL_07b7: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_07bc: ldc.i4.s       15
+  IL_07be: stsfld         Dye::color
+  IL_07c3: ldarg.0        
+  IL_07c4: ldarg.0        
+  IL_07c5: ldarg.0        
+  IL_07c6: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_07cb: call           Dye::DyeName
+  IL_07d0: ldstr          " Dye"
+  IL_07d5: call           System.String::Concat
+  IL_07da: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_07df: ret            
+
+---- Dye::get_ItemName rva=25e0
+  maxstack=8 locals_sig=None size=23
+  IL_07e1: ldarg.0        
+  IL_07e2: ldarg.0        
+  IL_07e3: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_07e8: call           Dye::DyeName
+  IL_07ed: ldstr          " Dye"
+  IL_07f2: call           System.String::Concat
+  IL_07f7: ret            
+
+---- Dye::get_LongName rva=25e0
+  maxstack=8 locals_sig=None size=23
+  IL_07e1: ldarg.0        
+  IL_07e2: ldarg.0        
+  IL_07e3: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_07e8: call           Dye::DyeName
+  IL_07ed: ldstr          " Dye"
+  IL_07f2: call           System.String::Concat
+  IL_07f7: ret            
+
+---- Dye::UseItem rva=25f8
+  maxstack=4 locals_sig=token(0x11000002) size=253
+  IL_0804: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0809: ldc.i4.0       
+  IL_080a: ldc.i4.0       
+  IL_080b: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_0810: brfalse.s      2081
+  IL_0812: ldstr          "Can't use that with enemies around."
+  IL_0817: ldc.i4.0       
+  IL_0818: ldnull         
+  IL_0819: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_081e: pop            
+  IL_081f: ldc.i4.1       
+  IL_0820: ret            
+  IL_0821: ldarg.0        
+  IL_0822: stsfld         Dye::dyeBeingUsed
+  IL_0827: ldarg.1        
+  IL_0828: stsfld         Dye::collectionBeingUsed
+  IL_082d: ldsfld         Dye::uiManager
+  IL_0832: ldsfld         Dye::uiManager
+  IL_0837: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_083c: ldnull         
+  IL_083d: ldc.i4.0       
+  IL_083e: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::.ctor
+  IL_0843: stloc.0        
+  IL_0844: ldloc.0        
+  IL_0845: ldarg.0        
+  IL_0846: ldftn          Dye::Dye_OnItemPicked
+  IL_084c: newobj         OnItemPickedEventHandler::.ctor
+  IL_0851: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::add_OnItemPicked
+  IL_0856: ldarg.0        
+  IL_0857: ldfld          Dye::validDyeItems
+  IL_085c: callvirt       ::Clear
+  IL_0861: ldc.i4.0       
+  IL_0862: stloc.1        
+  IL_0863: br.s           2245
+  IL_0865: ldsfld         Dye::playerEntity
+  IL_086a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_086f: ldloc.1        
+  IL_0870: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_0875: stloc.2        
+  IL_0876: ldloc.2        
+  IL_0877: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsClothing
+  IL_087c: brfalse.s      2241
+  IL_087e: ldarg.0        
+  IL_087f: ldfld          Dye::validDyeItems
+  IL_0884: ldloc.2        
+  IL_0885: callvirt       ::Add
+  IL_088a: ldloc.2        
+  IL_088b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_LongName
+  IL_0890: stloc.3        
+  IL_0891: ldloc.2        
+  IL_0892: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_0897: brfalse.s      2227
+  IL_0899: ldloc.0        
+  IL_089a: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_089f: ldloc.3        
+  IL_08a0: ldstr          " (equipped)"
+  IL_08a5: call           System.String::Concat
+  IL_08aa: ldc.i4.m1      
+  IL_08ab: ldnull         
+  IL_08ac: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_08b1: br.s           2241
+  IL_08b3: ldloc.0        
+  IL_08b4: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_08b9: ldloc.3        
+  IL_08ba: ldc.i4.m1      
+  IL_08bb: ldnull         
+  IL_08bc: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::AddItem
+  IL_08c1: ldloc.1        
+  IL_08c2: ldc.i4.1       
+  IL_08c3: add            
+  IL_08c4: stloc.1        
+  IL_08c5: ldloc.1        
+  IL_08c6: ldsfld         Dye::playerEntity
+  IL_08cb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_08d0: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_08d5: blt.s          2149
+  IL_08d7: ldloc.0        
+  IL_08d8: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallListPickerWindow::get_ListBox
+  IL_08dd: callvirt       DaggerfallWorkshop.Game.UserInterface.ListBox::get_Count
+  IL_08e2: ldc.i4.0       
+  IL_08e3: ble.s          2290
+  IL_08e5: ldsfld         Dye::uiManager
+  IL_08ea: ldloc.0        
+  IL_08eb: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::PushWindow
+  IL_08f0: br.s           2303
+  IL_08f2: ldstr          "You have no clothing to dye."
+  IL_08f7: ldc.i4.0       
+  IL_08f8: ldnull         
+  IL_08f9: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_08fe: pop            
+  IL_08ff: ldc.i4.1       
+  IL_0900: ret            
+
+---- Dye::Dye_OnItemPicked rva=2704
+  maxstack=2 locals_sig=None size=91
+  IL_0910: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0915: ldc.i4         360
+  IL_091a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PlayOneShot
+  IL_091f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0924: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PopWindow
+  IL_0929: ldarg.0        
+  IL_092a: ldfld          Dye::validDyeItems
+  IL_092f: ldarg.1        
+  IL_0930: callvirt       ::get_Item
+  IL_0935: ldsfld         Dye::dyeBeingUsed
+  IL_093a: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_093f: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::dyeColor
+  IL_0944: ldsfld         Dye::collectionBeingUsed
+  IL_0949: brfalse.s      2394
+  IL_094b: ldsfld         Dye::collectionBeingUsed
+  IL_0950: ldsfld         Dye::dyeBeingUsed
+  IL_0955: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_095a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_095f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_InventoryWindow
+  IL_0964: ldc.i4.1       
+  IL_0965: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallInventoryWindow::Refresh
+  IL_096a: ret            
+
+---- Dye::DyeName rva=276b
+  maxstack=8 locals_sig=None size=34
+  IL_096c: ldarg.1        
+  IL_096d: ldc.i4.3       
+  IL_096e: bne.un.s       2422
+  IL_0970: ldstr          "Dark Brown"
+  IL_0975: ret            
+  IL_0976: ldarg.1        
+  IL_0977: ldc.i4.5       
+  IL_0978: bne.un.s       2432
+  IL_097a: ldstr          "Light Brown"
+  IL_097f: ret            
+  IL_0980: ldarga.s       argument(0x0001)
+  IL_0982: constrained.   typeref:DaggerfallWorkshop.DyeColors
+  IL_0988: callvirt       System.Object::ToString
+  IL_098d: ret            
+
+---- Dye::GetSaveData rva=278e
+  maxstack=8 locals_sig=None size=28
+  IL_098f: ldarg.0        
+  IL_0990: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_0995: dup            
+  IL_0996: ldtoken        typedef:PaintsAndDyes.Dye
+  IL_099b: call           System.Type::GetTypeFromHandle
+  IL_09a0: callvirt       System.Object::ToString
+  IL_09a5: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_09aa: ret            
+
+---- Dye::.cctor rva=27ab
+  maxstack=8 locals_sig=None size=50
+  IL_09ac: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09b1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_09b6: stsfld         Dye::playerEntity
+  IL_09bb: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_09c0: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_09c5: stsfld         Dye::uiManager
+  IL_09ca: ldc.i4.s       15
+  IL_09cc: stsfld         Dye::color
+  IL_09d1: ldnull         
+  IL_09d2: stsfld         Dye::dyeBeingUsed
+  IL_09d7: ldnull         
+  IL_09d8: stsfld         Dye::collectionBeingUsed
+  IL_09dd: ret            
+==== TYPE .AddPaint (fields: ['command', 'description', 'usage'])
+
+---- AddPaint::Execute rva=27e0
+  maxstack=4 locals_sig=token(0x11000006) size=179
+  IL_09ec: ldc.i4.m1      
+  IL_09ed: stloc.0        
+  IL_09ee: ldarg.0        
+  IL_09ef: ldlen          
+  IL_09f0: conv.i4        
+  IL_09f1: ldc.i4.1       
+  IL_09f2: bge.s          2554
+  IL_09f4: ldsfld         AddPaint::usage
+  IL_09f9: ret            
+  IL_09fa: ldarg.0        
+  IL_09fb: ldc.i4.0       
+  IL_09fc: ldelem.ref     
+  IL_09fd: ldloca.s       local(0x0000)
+  IL_09ff: call           System.Int32::TryParse
+  IL_0a04: brtrue.s       2580
+  IL_0a06: ldstr          "Could not parse argument `{0}` to a number"
+  IL_0a0b: ldarg.0        
+  IL_0a0c: ldc.i4.0       
+  IL_0a0d: ldelem.ref     
+  IL_0a0e: call           System.String::Format
+  IL_0a13: ret            
+  IL_0a14: ldloc.0        
+  IL_0a15: ldc.i4.0       
+  IL_0a16: blt.s          2589
+  IL_0a18: ldloc.0        
+  IL_0a19: ldc.i4.s       19
+  IL_0a1b: ble.s          2606
+  IL_0a1d: ldstr          "Index {0} is out range. Must be 0-10."
+  IL_0a22: ldloc.0        
+  IL_0a23: box            typeref:System.Int32
+  IL_0a28: call           System.String::Format
+  IL_0a2d: ret            
+  IL_0a2e: ldarg.0        
+  IL_0a2f: brfalse.s      2621
+  IL_0a31: ldarg.0        
+  IL_0a32: ldlen          
+  IL_0a33: conv.i4        
+  IL_0a34: ldc.i4.1       
+  IL_0a35: blt.s          2621
+  IL_0a37: ldarg.0        
+  IL_0a38: ldlen          
+  IL_0a39: conv.i4        
+  IL_0a3a: ldc.i4.1       
+  IL_0a3b: ble.s          2627
+  IL_0a3d: ldsfld         AddPaint::usage
+  IL_0a42: ret            
+  IL_0a43: ldarg.0        
+  IL_0a44: ldlen          
+  IL_0a45: conv.i4        
+  IL_0a46: ldc.i4.1       
+  IL_0a47: bne.un.s       2693
+  IL_0a49: ldloc.0        
+  IL_0a4a: ldc.i4.s       11
+  IL_0a4c: bge.s          2693
+  IL_0a4e: ldloc.0        
+  IL_0a4f: ldc.i4.s       15
+  IL_0a51: add            
+  IL_0a52: stloc.0        
+  IL_0a53: ldloc.0        
+  IL_0a54: ldc.i4.s       17
+  IL_0a56: bne.un.s       2651
+  IL_0a58: ldc.i4.s       18
+  IL_0a5a: stloc.0        
+  IL_0a5b: ldloc.0        
+  IL_0a5c: stsfld         Paint::color
+  IL_0a61: ldc.i4.s       9
+  IL_0a63: ldc.i4         555
+  IL_0a68: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0a6d: stloc.1        
+  IL_0a6e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a73: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0a78: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0a7d: ldloc.1        
+  IL_0a7e: ldc.i4.2       
+  IL_0a7f: ldc.i4.0       
+  IL_0a80: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0a85: ldloc.0        
+  IL_0a86: stloc.2        
+  IL_0a87: ldloca.s       local(0x0002)
+  IL_0a89: constrained.   typeref:DaggerfallWorkshop.DyeColors
+  IL_0a8f: callvirt       System.Object::ToString
+  IL_0a94: ldstr          " Paint added"
+  IL_0a99: call           System.String::Concat
+  IL_0a9e: ret            
+
+---- AddPaint::.cctor rva=289f
+  maxstack=8 locals_sig=None size=31
+  IL_0aa0: ldstr          "add_paint"
+  IL_0aa5: stsfld         AddPaint::command
+  IL_0aaa: ldstr          "Put basic paint in players inventory"
+  IL_0aaf: stsfld         AddPaint::description
+  IL_0ab4: ldstr          "add_paint (color of paint)"
+  IL_0ab9: stsfld         AddPaint::usage
+  IL_0abe: ret            
+==== TYPE .AddDye (fields: ['command', 'description', 'usage'])
+
+---- AddDye::Execute rva=28c0
+  maxstack=4 locals_sig=token(0x11000006) size=166
+  IL_0acc: ldc.i4.m1      
+  IL_0acd: stloc.0        
+  IL_0ace: ldarg.0        
+  IL_0acf: ldlen          
+  IL_0ad0: conv.i4        
+  IL_0ad1: ldc.i4.1       
+  IL_0ad2: bge.s          2778
+  IL_0ad4: ldsfld         AddDye::usage
+  IL_0ad9: ret            
+  IL_0ada: ldarg.0        
+  IL_0adb: ldc.i4.0       
+  IL_0adc: ldelem.ref     
+  IL_0add: ldloca.s       local(0x0000)
+  IL_0adf: call           System.Int32::TryParse
+  IL_0ae4: brtrue.s       2804
+  IL_0ae6: ldstr          "Could not parse argument `{0}` to a number"
+  IL_0aeb: ldarg.0        
+  IL_0aec: ldc.i4.0       
+  IL_0aed: ldelem.ref     
+  IL_0aee: call           System.String::Format
+  IL_0af3: ret            
+  IL_0af4: ldloc.0        
+  IL_0af5: ldc.i4.0       
+  IL_0af6: blt.s          2813
+  IL_0af8: ldloc.0        
+  IL_0af9: ldc.i4.s       9
+  IL_0afb: ble.s          2830
+  IL_0afd: ldstr          "Index {0} is out range. Must be 0-9."
+  IL_0b02: ldloc.0        
+  IL_0b03: box            typeref:System.Int32
+  IL_0b08: call           System.String::Format
+  IL_0b0d: ret            
+  IL_0b0e: ldarg.0        
+  IL_0b0f: brfalse.s      2845
+  IL_0b11: ldarg.0        
+  IL_0b12: ldlen          
+  IL_0b13: conv.i4        
+  IL_0b14: ldc.i4.1       
+  IL_0b15: blt.s          2845
+  IL_0b17: ldarg.0        
+  IL_0b18: ldlen          
+  IL_0b19: conv.i4        
+  IL_0b1a: ldc.i4.1       
+  IL_0b1b: ble.s          2851
+  IL_0b1d: ldsfld         AddDye::usage
+  IL_0b22: ret            
+  IL_0b23: ldarg.0        
+  IL_0b24: ldlen          
+  IL_0b25: conv.i4        
+  IL_0b26: ldc.i4.1       
+  IL_0b27: bne.un.s       2904
+  IL_0b29: ldloc.0        
+  IL_0b2a: ldc.i4.s       10
+  IL_0b2c: bge.s          2904
+  IL_0b2e: ldloc.0        
+  IL_0b2f: stsfld         Dye::color
+  IL_0b34: ldc.i4.s       9
+  IL_0b36: ldc.i4         556
+  IL_0b3b: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0b40: stloc.1        
+  IL_0b41: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b46: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0b4b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0b50: ldloc.1        
+  IL_0b51: ldc.i4.2       
+  IL_0b52: ldc.i4.0       
+  IL_0b53: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0b58: ldloc.0        
+  IL_0b59: stloc.2        
+  IL_0b5a: ldloca.s       local(0x0002)
+  IL_0b5c: constrained.   typeref:DaggerfallWorkshop.DyeColors
+  IL_0b62: callvirt       System.Object::ToString
+  IL_0b67: ldstr          " Dye added"
+  IL_0b6c: call           System.String::Concat
+  IL_0b71: ret            
+
+---- AddDye::.cctor rva=2972
+  maxstack=8 locals_sig=None size=31
+  IL_0b73: ldstr          "add_dye"
+  IL_0b78: stsfld         AddDye::command
+  IL_0b7d: ldstr          "Put basic dye in players inventory"
+  IL_0b82: stsfld         AddDye::description
+  IL_0b87: ldstr          "add_dye (number of dye)"
+  IL_0b8c: stsfld         AddDye::usage
+  IL_0b91: ret            

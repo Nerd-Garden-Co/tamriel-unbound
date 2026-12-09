@@ -1,0 +1,757 @@
+-- Quest: Bards And Balladeers Quest BARDS011
+-- Edited for Daggerfall Unity by Harbinger451
+Messages: 31
+Quest: BARDS011
+DisplayName: Help An Imperial Talent Scout
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's some sort of talent scout from the Imperial City in town,
+<ce> looking for the best bards in the Empire. They're here trying
+<ce> to find one in particular but can't seem to trace them.
+<ce> You'd be good at that, you should offer your services?
+<--->
+<ce> Some talent scout from Cyrodiil is in town.
+<ce> They're looking for a particular bard they've heard of,
+<ce> but seem to be having some difficulty.
+<ce> Is offering a reward apparently.
+<ce> Maybe you can find this bard for them?
+<--->
+<ce> I hear there's a talent scout in town. Looking for a new Imperial Bard
+<ce> or some such. The bard they're trying to trace has gone missing though.
+<ce> Is offering a reward to anyone who can find them. Maybe you can do it?
+<--->
+<ce> There's an Imperial talent scout of some renown in town.
+<ce> Looking for a particular bard who seems to have disappeared.
+<ce> Offering a big reward, if you're interested?
+<--->
+<ce> Heard there's a talent scout from Cyrodiil staying in a local tavern.
+<ce> Trying to find someone, a potential new Imperial Bard, but they've gone missing!
+<ce> Is offering a huge reward to anyone that can trace them.
+<ce> Maybe you should check it out?
+<--->
+<ce> They say there's an Imperial talent scoout in town.
+<ce> Looking for some bard thats gone missing. Will pay a
+<ce> substantial reward to anyone who can find them.
+<ce> Perhaps you could do it?
+
+RefuseQuest:  [1001]
+<ce> Yeah, you're right, %pcf.
+<ce> Sounds like a wild goose chase!
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> I was just trying to do you a favor.
+<ce> No need to be so rude about it!
+<--->
+<ce> I don't blame you, sounds like hard work.
+<--->
+<ce> Probably for the best, %pcf.
+<ce> It'd be like trying to find a needle in a haystack!
+
+AcceptQuest:  [1002]
+<ce> So this talent scout is called _scout_,
+<ce> %g1'll be at _tavern1_ in __tavern1_
+<ce> for the next =traveltime_ days.
+<ce> Go see %g2. They're offering a
+<ce> substantial reward for this missing bard.
+<ce> You might be able to make some money.
+<--->
+<ce> _scout_ is an Imperial talent scout, but
+<ce> %g1 needs to find a particular bard that has potential
+<ce> to be join the Imperial Bards in Cyrodiil.
+<ce> The scout will be at _tavern1_ 
+<ce> in __tavern1_ for =traveltime_ days.
+<ce> Will pay big to anyone who finds this bard.
+<ce> Go see %g2! You might be able to help. 
+<--->
+<ce> Try _tavern1_ in __tavern1_, 
+<ce> this talent scout will be there
+<ce> for =traveltime_ days. Called 
+<ce> _scout_ %g1 is, quite stuck-up apparently.
+<ce> Is offering a reward to anyone able to find a particular bard.
+<ce> You could do it, I'm sure. 
+<--->
+<ce> _scout_, the Imperial talent scout,
+<ce> will be in _tavern1_ in 
+<ce> __tavern1_ for =traveltime_ days.
+<ce> They're offering a hefty reward for this bard that seems
+<ce> to have gone missing.
+<ce> Go see if you can help somehow!
+
+QuestComplete:  [1004]
+<ce> ( _scout_ slaps you on the back )
+<ce> Well done, %pcn! You found _bard_
+<ce> and brought them safely here.
+<ce> I'd given up hope when I got that ransom demand.
+<ce> The Empire thanks you!
+<ce> Here's your well deserved reward.
+<--->
+<ce> %oth!
+<ce> Good job, %pcn!
+<ce> You've saved my career... I thought it was over when I got
+<ce> that ransom demand. You deserve this reward ten-fold!
+<--->
+<ce> Thank you, %pcf.
+<ce> I thought it was all over when I got that ransom demand.
+<ce> This meagre reward is but a trifle compared
+<ce> to the Empire's esteem and gratitude!
+<--->
+<ce> Well done, %pcn!
+<ce> When I got that threatening ransom demand I thought it
+<ce>  was all over! It is now!
+<ce> The Empire thanks you!
+
+RumorsDuringQuest:  [1005]
+They say some Cyrodiil talent scout is looking for _bard_ the bard, %g1 might be joining the Imperial Bards.
+<--->
+These bards are so temperamental. _bard_ is going to be made an Imperial Bard, but now, no one can find %g2.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+<--->
+Did you hear about the renown bard, _bard_? Gone missing... some say %g1's been kidnapped.
+<--->
+Barding can be a lucrative pastime. Quite a stressful life though, it's a very cut-throat business.
+<--->
+They say some famous bard called _bard_ is being held for ransom. I'd never even heard of %g2 before now!
+
+RumorsPostsuccess:  [1007]
+I hear the bard _bard_ is living a life of luxury in Cyrodiil now.
+<--->
+They say _bard_ has been made an Imperial Bard. It's about time one of our own was recognised.
+<--->
+Everyone is full of how bard _bard_ has made good. Making a bundle after some talent scout took them to Cyrodiil.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard you helped that Imperial talent scout after all. Good for you!
+<--->
+I hear _bard_ is doing well after %g3 ordeal. Thank you for helping %g2, %pcf. Well done!
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_ says
+there's a talent scout called _scout_ in
+_tavern1_ of __tavern1_ for the next =traveltime_ days.
+The scout is willing to pay big to anyone that can find
+a missing bard. I should offer to help.
+
+Message:  1011
+%qdt:
+I tried out for the talent scout _scout_ in 
+_tavern1_ of __tavern1_ and it went really well.
+I earned _gold1_ gold pieces from the patrons.
+Wasn't up to %g2 standards though, and
+now %g1 wants me to find a bard who is,
+but that's missing.
+They heard this bard, _bard_, was last seen in __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1012
+%qdt:
+I tried out for the talent scout _scout_ 
+in _tavern1_ of __tavern1_.
+It went moderately well. 
+I earned _gold2_ gold pieces from the patrons.
+Wasn't up to %g2 standards though, and
+now %g1 wants me to find a bard who is,
+but that's missing.
+They heard this bard, _bard_, was last seen in __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1013
+%qdt:
+I tried out for the talent scout _scout_ 
+in _tavern1_ of __tavern1_.
+At least I didn't embarrass myself. 
+I earned _gold3_ gold pieces from the patrons.
+Wasn't up to %g2 standards though, and
+now %g1 wants me to find a bard who is,
+but that's missing.
+They heard this bard, _bard_, was last seen in __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1014
+%qdt:
+I tried out for the talent scout _scout_ in 
+_tavern1_ of __tavern1_.
+It was a disaster. I earned zero gold pieces from the patrons.
+Now they want me to find a bard that's missing.
+They heard this bard, _bard_, was last seen in __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1015
+<ce> My, but you've got a strong look, personalty and voice!
+<ce> Perhaps the perfect package. Will you audition for me right now!
+<ce> I insist! You must! I demand you perform a ballad now? 
+
+Message:  1016
+<ce> _scout_ quickly hands you some lyrics and you give them a quick read.
+<ce> You clear your throat as the tavern becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> _scout_ quickly hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the tavern.
+<ce> You start to sing...
+<--->
+<ce> _scout_ quickly hands you some lyrics and you give them a quick read.
+<ce> The tavern becomes quiet as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> _scout_ quickly hands you some lyrics and you give them a quick read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1017
+<ce> (Ballad Number Twenty Three)
+<ce>
+ Sweet day, so cool, so calm and bright
+ Shelter yourself from jealousy's bite
+ Peace, my love, I weary of the fight
+ Let us hold our love up to the light
+ Harvests come of plenty and blight
+ Pity not me my sorrowful plight!
+ Struggle we do with all our might
+ She was his lady and he her knight
+ Walketh thou in beauty like the night
+ Thou paineth me of jealous spite
+ I curse my eyes for their sight
+ I spy in the field a horse so white
+ Come my love, come at twilight
+ Of thee, dear, I do delight
+ I am in the room without a light
+ I would give anything to hold you tight
+ I would love to take you home tonight
+ Take me in your arms this very night.
+
+Message:  1018
+<ce> (Ballad Number Twenty Four)
+<ce>
+ Thus sang the uncouth swain
+ Thy love is like a sweet, sweet bane
+ If this be love, I cannot feign
+ Bring me the knife that I be slain
+ Why must love bring so much pain?
+ In my heart a tyrant doth reign
+ Thou left me standing in the rain
+ How, my love, can thou be vain?
+ The fickle moon doth wax and wane
+ My heart is broke again in twain
+ Forces occult, daedric, arcane
+ With words, I to you enchain
+ You look to me with true disdain
+ How can I pray hope regain?
+ Perhaps, my love, I should explain
+ How do lovers from love abstain?
+ Thou came to me like a hurricane
+ I can see through thy legerdemain
+ I am plagued with thoughts inane
+ I only hope I might entertain
+ 'Twere lovers and madmen e'er sane?
+
+Message:  1019
+<ce> You stammered some of the words and the tavern patrons are not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rotten tomatoes flying your way.
+<ce> ----
+<ce> _scout_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A rotten tomato flies past your ear.
+<ce> ----
+<ce> _scout_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons errupt in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<ce> ----
+<ce> _scout_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> After some laughs from the patrons in the tavern they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The audience laugh even more.
+<ce> ----
+<ce> _scout_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of the audience take the phrase up as a chant.
+<ce> ----
+<ce> _scout_ shakes your hand with an apologetic smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1020
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the patrons of the tavern to throw you a few coins.
+<ce> ----
+<ce> _scout_ shakes your hand with a sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way
+<ce> from the patrons of the tavern.
+<ce> ----
+<ce> _scout_ shakes your hand with an sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> The tavern patrons aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins.
+<ce> ----
+<ce> _scout_ shakes your hand with an sheepish smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1021
+<ce> You get a warm enough reception from the tavern's patrons.
+<ce> They applaud your efforts and you get a good few coins tossed your way.
+<ce> ----
+<ce> _scout_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> You get a decent round of applause from the patrons at the tavern
+<ce> and they throw a respectable amount of coin to show their appreciation.
+<ce> ----
+<ce> _scout_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+<--->
+<ce> You get a warm round of applause from the patrons of the tavern
+<ce> and a decent amount of coin in appreciation.
+<ce> ----
+<ce> _scout_ shakes your hand with an appreciative smile.
+<ce> "Forgive me for asking you to do that. It was courageous of you to even try.
+<ce> But such courage makes me think perhaps you can help me another way?"
+
+Message:  1022
+<ce> You get a standing ovation from the patrons in the tavern and you
+<ce> earn a very respectable amount of coin from the appreciative audience.
+<ce> ----
+<ce> _scout_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself up to the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The patrons in the tavern cheer your performance and give you a
+<ce> riotous round of applause. You earn a good amount of coin in tips.
+<ce> ----
+<ce> _scout_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself up to the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The patrons of the tavern errupt in shouts of praise.
+<ce> You get a standing ovation and earn a large purse-full of coins.
+<ce> ----
+<ce> _scout_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself up to the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The patrons in the tavern stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", and you get a deafoning round of applause.
+<ce> Some of the audience take up your name as a chant.
+<ce> You earn a sack-full of coins in tips and appreciation.
+<ce> ----
+<ce> _scout_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself up to the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+<--->
+<ce> The tavern patrons errupt in a chorus of adulation.
+<ce> "Bravo!" "Well done!" "Genius!" "Fantastic!"
+<ce> You are weighed down by the coins you've earned.
+<ce> ----
+<ce> _scout_ eagerly shakes your hand, %g1 grins at you, obviously impressed.
+<ce> "Forgive me for asking you to do that. Though you proved yourself up to the challenge.
+<ce> But not quite up to my exacting standards. Perhaps you can help me with another task?"
+
+Message:  1023
+<ce> %oth! What am I to do?
+<ce> Forgive me! I know it was unreasonable of me to ask
+<ce> that of you. But perhaps you can help me some other way?
+
+Message:  1024
+<ce> I understand. Why would you help me?
+<ce> Don't worry. I'm sure I'll find some other schmo to do
+<ce> the leg work for me and find a worthy bard!
+
+Message:  1025
+<ce> I have heard that there is a bard above all the others
+<ce> in %reg. This bard is a certain _bard_.
+<ce> Has potential to join the Imperial Bards, they say.
+<ce> Last I heard, %g1 was staying in __tavern2_.
+<ce> If you could find %g2 and bring %g3 to me before I leave
+<ce> in =traveltime_ days, I would be eternally grateful.
+
+Message:  1026
+%qdt:
+The Imperial Scout _scout_ 
+in _tavern1_ of __tavern1_
+wants me to find a bard that's missing.
+They heard this bard, _bard_, 
+was last seen in __tavern2_.
+I must find %g2 and bring %g2 to them in =traveltime_ days.
+
+Message:  1027
+<ce> I am in %reg looking for a certain bard called _bard_.
+<ce> Has potential to join the Imperial Bards, they say.
+<ce> Last I heard, %g1 was staying in __tavern2_, but has since gone missing.
+<ce> If you could find %g2 and bring %g2 to me before I leave
+<ce> in =traveltime_ days, I would be eternally grateful.
+<ce> Remember to pick up those tips from your performance!
+
+Message:  1028
+<ce> I understand. Why would you help me?
+<ce> Don't worry. I'm sure I'll find some other hero to
+<ce> find this poor missing bard for me!
+<ce> What do you care, though?
+<ce> Remember to pick up those tips from your performance!
+<ce> Take them, see if I care!
+
+Message:  1029
+<ce> Please! Please, get me out of here!
+<ce> Those ruffians were holding me for ransome!
+<ce> But who would pay anything for me?
+<ce> What? An Imperial talent scout? Really?!
+<ce> Please, just get me out of this hideous place
+<ce> before some random monster kills us both!
+<ce> I am destined for greatness!
+<--->
+<ce> Please don't hurt me! Please!
+<ce> What? You're here to rescue me?
+<ce> %oth! That's good news.
+<ce> Those bastards were holding me for ransom!
+<ce> But who would pay anything for me?
+<ce> What? An Imperial talent scout? Really?!
+<ce> Please, just get me out of this hell hole
+<ce> before my destiny is dashed away again!
+
+Message:  1030
+_bard_? Never heard of %g2.
+<--->
+_bard_ is a bard, isn't %g1? Always on the move. That's all I know.
+<--->
+I haven't seen _bard_ in some time. Could be anywhere.
+<--->
+_bard_? They say %g1 was last seen in  __tavern2_. Don't know more than that.
+<--->
+Left town some time back. Could be anywhere now.
+<--->
+_bard_? I believe %g1's at _tavern2_ in __tavern2_. Been performing there at least.
+<--->
+Last I heard, they were in __tavern2_.
+<--->
+I heard they were snatched from _tavern2_ in __tavern2_ buy a gang of ruffians.
+<--->
+Oh yes. _bard_ is always on the move. Was in __tavern2_ last I heard.
+<--->
+_bard_ has been kidnapped. Talk to _informant_ at _tavern2_ in __tavern2_. They were there when it happened.
+<--->
+_bard_? Oh yes, some freebooter gang is holding %g2 ransom. Go see _informant_ at _tavern2_ in __tavern2_. Thieves Guild aren't happy!
+<--->
+Yeh, I know where they are. Being held in some dungeon somewhere. But you ain't seen me, right!
+
+Message:  1031
+<ce> I was here when _bard_ was kidnapped. A gang of freebooters
+<ce> led by someone calling themself the Flashing Blade
+<ce> performed an unsanctioned smash and grab on %g2.
+<ce> Unsanctioned by the Thieves Guild that is.
+<ce> You'll be doing us a huge favor if you find the bard and
+<ce> take care of the kidnappers. Our Shadow Spies tell us
+<ce> they are hold up deep in ___dungeon_.
+<ce> I don't know why they thought they'd get money for some lowly bard?
+<ce> What? An Imperial talent scout, you say? That makes more sense I suppose.
+<ce> Oh well. I hope we can rely on you to sort things out, %pcf.
+<ce> The Thieves Guild will be very grateful if you do.
+
+Message:  1032
+%qdt:
+_informant_ of the Thieves Guild tells me _bard_ is being
+held in ___dungeon_ by a gang of freebooters.
+The Thieves Guild did not santion this action.
+I have =traveltime_ days to rescue the bard
+and get %g2 to _scout_ in
+_tavern1_ of __tavern1_.
+
+Message:  1033
+%qdt:
+I found the bard, _bard_, and escorted %g2 to
+_scout_ in _tavern1_ of __tavern1_.
+I was rewarded generously with _reward_ gold pieces.
+
+Message:  1034
+<ce> You're clearly not hear to pay the ransom %ra!
+<ce> I am the Flashing Blade and you'll
+<ce> rue the day you crossed swords with me!
+
+Message:  1035
+<ce> You have killed the leader of the kidnap gang!
+
+QuestTimeLapse:   [1045]
+<ce> You have failed in your endeavor to get the missing
+<ce> bard, _bard_, to the Imperial talent scout in time.
+
+QBN:
+
+Item _gold1_ gold range 51 to 100
+Item _gold2_ gold range 16 to 50
+Item _gold3_ gold range 1 to 15
+Item _song1_ book key 798760923
+Item _song2_ book key 798760924
+Item _reward_ gold range 1200 to 1800
+
+Person _qgiver_ group Questor
+Person _scout_ group Jeweler
+Person _informant_ faction The_Thieves_Guild
+Person _bard_ faction The_Bards anyInfo 1030
+Person _commoner_ group Resident1
+Person _innkeeper_ group Innkeeper
+
+Place _tavern1_ local tavern
+Place _tavern2_ remote tavern
+Place _dungeon_ remote dungeon
+
+Clock _traveltime_ 38.00:00 42.00:00
+
+Foe _rogue1_ is Rogue
+Foe _rogue2_ is Rogue
+Foe _barbarian1_ is Barbarian
+Foe _barbarian2_ is Barbarian
+Foe _thief_ is Thief
+Foe _nightblade_ is Nightblade
+
+-- Quest start-up:
+	place npc _scout_ at _tavern1_
+	place npc _informant_ at _tavern2_
+	place npc _bard_ at _dungeon_
+	place foe _rogue1_ at _dungeon_
+	place foe _rogue2_ at _dungeon_
+	place foe _barbarian1_ at _dungeon_
+	place foe _barbarian2_ at _dungeon_
+	place foe _thief_ at _dungeon_
+	place foe _nightblade_ at _dungeon_
+	make _song1_ permanent
+	make _song2_ permanent
+	dialog link for location _tavern2_ person _informant_
+	dialog link for location _dungeon_ person _bard_ 
+	start timer _traveltime_
+	log 1010 step 0
+
+_balladeertalk_ task:
+	clicked npc _scout_
+	prompt 1015 yes _perform_ no _backout_
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 75
+
+_strong_ task:
+	when attribute Personality is at least 85
+
+_verystrong_ task:
+	when attribute Personality is at least 95
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_perform_ task:
+	say 1016
+	pick one of _ballad1_ _ballad2_
+
+_ballad1_ task:
+	say 1017
+	get item _song1_
+
+_ballad2_ task:
+	say 1018
+	get item _song2_
+
+_ballad1worst_ task:
+	when _ballad1_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad1even_ task:
+	when _ballad1_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad1good_ task:
+	when _ballad1_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad1best_ task:
+	when _ballad1_ and _bestchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+
+_ballad2worst_ task:
+	when _ballad2_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad2even_ task:
+	when _ballad2_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad2good_ task:
+	when _ballad2_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_
+	
+_ballad2best_ task:
+	when _ballad2_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_ _reallywell_
+
+_disaster_ task:
+	prompt 1019 yes _mission1_ no _backout1_
+
+_fairlywell_ task:
+	prompt 1020 yes _mission2_ no _backout2_
+
+_moderatelywell_ task:
+	prompt 1021 yes _mission3_ no _backout3_
+
+_reallywell_ task:
+	prompt 1022 yes _mission4_ no _backout4_
+
+_backout_ task:
+	prompt 1023 yes _mission5_ no _backout5_
+	
+_mission1_ task:
+	say 1025
+	change repute with _bard_ by +1
+	change repute with _innkeeper_ by -1
+	add dialog for person _bard_
+	remove log step 0
+	log 1014 step 1
+
+_mission2_ task:
+	change repute with _bard_ by +2
+	get item _gold3_ saying 1027
+	add dialog for person _bard_
+	remove log step 0
+	log 1013 step 1
+
+_mission3_ task:
+	change repute with _bard_ by +3
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+	get item _gold2_ saying 1027
+	add dialog for person _bard_
+	remove log step 0
+	log 1012 step 1
+
+_mission4_ task:
+	change repute with _bard_ by +4
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	get item _gold1_ saying 1027
+	add dialog for person _bard_
+	remove log step 0
+	log 1011 step 1
+
+_mission5_ task:
+	say 1025
+	add dialog for person _bard_
+	remove log step 0
+	log 1026 step 1
+
+_backout1_ task:
+	say 1024
+	change repute with _bard_ by +1
+	change repute with _innkeeper_ by -1
+	remove log step 0
+	end quest
+
+_backout2_ task:
+	say 1028
+	change repute with _bard_ by +2
+	get item _gold3_
+	remove log step 0
+	end quest
+
+_backout3_ task:
+	say 1028
+	change repute with _bard_ by +3
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+	get item _gold2_
+	remove log step 0
+	end quest
+
+_backout4_ task:
+	say 1028
+	change repute with _bard_ by +4
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	get item _gold1_
+	remove log step 0
+	end quest
+
+_backout5_ task:
+	say 1024
+	remove log step 0
+	end quest
+
+_informanttalk_ task:
+	clicked npc _informant_
+	say 1031
+	reveal _dungeon_
+	remove log step 1
+	log 1032 step 2
+
+_injuredflashingblade_ task:
+	injured _nightblade_ saying 1034
+
+_killedflashingblade_ task:
+	killed 1 _nightblade_ saying 1035
+	change repute with _informant_ by +5
+	legal repute +2
+
+_bardtalk_ task:
+	clicked npc _bard_
+	say 1029
+	change repute with _bard_ by +5
+	hide npc _bard_
+	add _bard_ face
+
+_scoutclicked_ task:
+	clicked npc _scout_
+
+_success_ task:
+	when _bardtalk_ and _scoutclicked_
+	drop _bard_ face
+	place npc _bard_ at _tavern1_
+	give pc _reward_
+	remove log step 1
+	remove log step 2
+	log 1033 step 3
+	end quest
+
+_traveltime_ task:
+	change repute with _bard_ by -5
+	drop _bard_ face
+	remove log step 0
+	remove log step 1
+	remove log step 2
+	end quest

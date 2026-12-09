@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "classes-redone",
+  "title": "Classes Redone",
+  "version": "1.8",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "character",
+  "switch": { "default": false, "description": "The eighteen default classes rebalanced - more hit points, weapon expertise and to-hit bonuses, slower levelling - with their descriptions rewritten; human enemy classes toughen with them (Nexus 446). A rebalance: off unless chosen." },
+  "online": "player",
+  "credits": {
+    "what": "The eighteen CLASS00-17.CFG career files and the bundle's ClassesRedone_RSC.csv (the class descriptions 2100-2117) verbatim out of the shipped zip",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/446"
+  },
+  "registry": {
+    "takes": "the 18 career files (`GameFiles/arena2/CLASS00-17.CFG`) byte for byte through the class-file overlay door, the bundle's manifest, its string-table csv (`Text/ClassesRedone_RSC.csv`, 18 Internal_RSC records) verbatim and the IL of its 7 KB string extender (`il/`, which only patches that csv into Internal_RSC)",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Classes Redone-446-1-8-1775137588` (Nexus 446); the CFGs copied, `Mods/classes redone.dfmod` read with the tree's UnityFS reader; the DLL dumped with `tools/ilDump.py`, never run",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-C (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

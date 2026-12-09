@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "unleveled-quests",
+  "title": "Unleveled Quests",
+  "version": "2.11",
+  "author": "Jay_H",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": false,
+    "excludes": ["rebalanced-vanilla-quests"],
+    "description": "Unleveled Quests: 77 UQ* variants of the classic guild quests and a QuestList-Classic that points the guilds at them (harder Knightly Orders, easier Dark Brotherhood and Fighters Guild). Replaces the classic list, so it and Rebalanced Vanilla Quests never read together."
+  },
+  "online": "player",
+  "credits": {
+    "what": "77 UQ* quests, the mod's _TUTOR__ stub and the replacement Tables/QuestList-Classic.txt (the shipped ORIGINAL- copy kept as the record), verbatim out of the loose StreamingAssets folders",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Jay_H (Nexus Jayh2971)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/51"
+  },
+  "registry": {
+    "takes": "the 78 loose quests, the replacement QuestList-Classic (+ the ORIGINAL- record) and the author's readme, verbatim",
+    "upstream": "Jay_H",
+    "readFrom": "shipped `Unleveled Quests-51-2-11-1744509444.zip` (loose `Quests/`, `Tables/`)",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-Q4",
+    "sourceRecord": "-"
+  }
+}

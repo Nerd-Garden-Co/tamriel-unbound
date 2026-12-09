@@ -1,0 +1,221 @@
+Quest: AZCULTEXITGRAVE_CULTARKAYKNIGHTS
+    DisplayName: SIGIL New Cults - Arkay Knights of Circle Combat with Necromancer (Near Graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message: 1019 
+<ce> Small group of expedition members from local Knights of the 
+<ce> Circle outpost made a small camp. Everybody is well-armed and 
+<ce> seemingly prepared for many dangers of %crn wilds.
+<ce>
+<ce> You can sense an aura of dread and fear. 
+<ce> Seems like they prepared for potential bloodshed with
+<ce> enemies of Arkay whoever they are. 
+
+Message:  1020
+<ce> Sizeable group of hostile forces guided by necromancers dark magic 
+<ce> rushed to strike against valiant defenders. 
+
+Message:  1021
+<ce> Thanks for your valiant help, %ra. Arkay bless you.
+<--->
+<ce> Traveling around the %crn without getting
+<ce> attacked by living dead is getting harder and harder.
+<--->
+<ce> Thanks a lot!
+<--->
+<ce> It's all over, but we may not survive another such time.
+
+QBN:
+
+Foe _kn1_ is Knight
+Foe _kn2_ is Knight
+Foe _kn3_ is Spellsword
+Foe _kn4_ is Knight
+Foe _kn5_ is Spellsword
+Foe _nec1_ is Necromancer_Glaivier
+Foe _nec2_ is Skeletal_warrior
+Foe _nec3_ is Skeletal_warrior
+Foe _nec4_ is Necromancer_Acolyte
+Foe _nec5_ is Ghost
+
+Clock _cooldown_ 00:25
+Clock _talking_ 00:00
+Clock _combat_ 00:02
+
+    start timer _talking_
+    create foe _kn1_ every 0 minutes 1 times with 100% success
+    restrain foe _kn1_
+    create foe _kn2_ every 0 minutes 1 times with 100% success
+    restrain foe _kn2_
+    create foe _kn3_ every 0 minutes 1 times with 100% success
+    restrain foe _kn3_
+    create foe _kn4_ every 0 minutes 1 times with 100% success
+    restrain foe _kn4_
+    create foe _kn5_ every 0 minutes 1 times with 100% success
+    restrain foe _kn5_
+    start timer _cooldown_
+    start timer _combat_
+
+_talking_ task:
+    say 1019
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _kn1_ infighting true
+    change foe _kn1_ team 1
+    change foe _kn2_ infighting true
+    change foe _kn2_ team 1
+    change foe _kn3_ infighting true
+    change foe _kn3_ team 1
+    change foe _kn4_ infighting true
+    change foe _kn4_ team 1
+    change foe _kn5_ infighting true
+    change foe _kn5_ team 1
+    clear _teamfight_
+
+_combat_ task:
+    say 1020
+    start task _teamfight2_
+    create foe _nec1_ every 0 minutes 1 times with 100% success
+    create foe _nec2_ every 0 minutes 1 times with 100% success
+    create foe _nec3_ every 0 minutes 1 times with 100% success
+    create foe _nec4_ every 0 minutes 1 times with 100% success
+    create foe _nec5_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _nec1_ infighting true
+    change foe _nec1_ team 0
+    change foe _nec2_ infighting true
+    change foe _nec2_ team 0
+    change foe _nec3_ infighting true
+    change foe _nec3_ team 0
+    change foe _nec4_ infighting true
+    change foe _nec4_ team 0
+    change foe _nec5_ infighting true
+    change foe _nec5_ team 0
+    clear _teamfight2_
+
+_click1_ task:
+    clicked foe _kn1_
+
+_click2_ task:
+    clicked foe _kn2_
+
+_click3_ task:
+    clicked foe _kn3_
+
+_click4_ task:
+    clicked foe _kn4_
+
+_click5_ task:
+    clicked foe _kn5_
+
+_killen1_ task:
+    killed 1 _nec1_
+
+_killen2_ task:
+    killed 1 _nec2_
+
+_killen3_ task:
+    killed 1 _nec3_
+
+_killen4_ task:
+    killed 1 _nec4_
+
+_killen5_ task:
+    killed 1 _nec5_
+
+_pac_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_
+    restrain foe _kn1_
+    restrain foe _kn2_
+    restrain foe _kn3_
+    restrain foe _kn4_
+    restrain foe _kn5_
+
+_talk1_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click1_
+    say 1021
+    clear _talk1_
+
+_talk2_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click2_
+    say 1021
+    clear _talk2_
+
+_talk3_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click3_
+    say 1021
+    clear _talk3_
+
+_talk4_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click4_
+    say 1021
+    clear _talk4_
+
+_talk5_ task:
+    when _killen1_ and _killen2_ and _killen3_ and _killen4_ and _killen5_ and _click5_
+    say 1021
+    clear _talk5_
+
+_injury1_ task:
+    injured _kn1_
+    cast Heal spell on _kn1_
+    cast Orc_Strength spell on _kn1_
+    cast Troll's_Blood spell on _kn1_
+    clear _injury1_
+
+_injury2_ task:
+    injured _kn2_
+    cast Heal spell on _kn2_
+    cast Orc_Strength spell on _kn2_
+    cast Troll's_Blood spell on _kn2_
+    clear _injury2_
+
+_injury3_ task:
+    injured _kn3_
+    cast Heal spell on _kn3_
+    cast Troll's_Blood spell on _kn3_
+    cast Shield spell on _kn3_
+    clear _injury3_
+
+_injury4_ task:
+    injured _kn4_
+    cast Feet_of_Notorgo spell on _kn4_
+    cast Spell_Resistance spell on _kn4_
+    cast Troll's_Blood spell on _kn4_
+    clear _injury4_
+
+_injury5_ task:
+    injured _kn5_
+    cast Shield spell on _kn5_
+    cast Heal spell on _kn5_
+    cast Troll's_Blood spell on _kn5_
+    clear _injury5_
+
+_injury6_ task:
+    injured _nec1_
+    cast Nimbleness spell on _nec1_
+    cast Feet_of_Notorgo spell on _nec1_
+    cast Orc_Strength spell on _nec1_
+    clear _injury6_
+
+_cooldown_ task:
+    end quest

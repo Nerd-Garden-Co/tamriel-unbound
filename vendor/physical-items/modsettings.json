@@ -1,0 +1,899 @@
+{
+  "Version": "1",
+  "Sections": [
+    {
+      "Name": "General",
+      "Description": "Controls physical items.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": true,
+          "Name": "Physical Enemy Drops",
+          "Description": "Show enabled enemy categories in the world. Corpse contents remain unchanged.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": false,
+          "Name": "Pickup Animation",
+          "Description": "After successful direct pickup, briefly pull a visual copy toward the bottom of the screen. Inventory transfer is immediate. Off by default.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": false,
+          "Name": "Character Item Collision",
+          "Description": "Players and enemies push loose items sideways along the ground instead of stepping onto them. Movement speed determines push strength. Items are not character platforms; frozen, pinned and held items are not pushed. Off by default.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Min": 0,
+          "Max": 400,
+          "Value": 200,
+          "Name": "Impulse Strength",
+          "Description": "Enemy launch strength in percent. 200 is the default and slider midpoint (the previous maximum); 400 doubles that launch velocity. 0 adds no launch velocity (items still fall). Does not affect player throws.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Value": false,
+          "Name": "Drop At Zero Health",
+          "Description": "Start enemy drop visuals as health reaches zero. Items become pickable after the native corpse handoff; quest or mod-added loot arrives at that handoff. Requires Physical Enemy Drops. Off by default.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Enemy drops",
+      "Description": "Disabled categories remain lootable in the corpse. Applies to tracked corpses and future deaths. Enchanted equipment and quest-tagged items follow their base category.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": true,
+          "Name": "Weapons",
+          "Description": "Show weapons as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Arrows",
+          "Description": "Show arrows as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Armor",
+          "Description": "Master armor switch. Individual parts can be enabled or disabled under Enemy Armor Parts. Disabled armor stays lootable in the corpse.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Clothing",
+          "Description": "Show clothing as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Ingredients",
+          "Description": "Show ingredients as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Gold",
+          "Description": "Show gold as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Potions",
+          "Description": "Show potions as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Books",
+          "Description": "Show books as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Gems",
+          "Description": "Show gems as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Jewellery",
+          "Description": "Show jewellery as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Maps",
+          "Description": "Show maps as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Magic Items",
+          "Description": "Show magic items as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Religious Items",
+          "Description": "Show religious items as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Quest Items",
+          "Description": "Show quest items as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Transportation",
+          "Description": "Show transportation as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Other Items",
+          "Description": "Show other items as physical enemy drops. Other Items covers remaining and unknown groups.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Enemy Armor Parts",
+      "Description": "Armor master switch in Enemy drops must also be on. Disabled parts remain in the corpse inventory. Paired pauldrons share one control; all shield types share Shields.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": true,
+          "Name": "Helmets",
+          "Description": "Show helmets as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Cuirasses",
+          "Description": "Show cuirasses as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Gauntlets",
+          "Description": "Show gauntlets as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Greaves",
+          "Description": "Show greaves as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Pauldrons",
+          "Description": "Show pauldrons as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Boots",
+          "Description": "Show boots as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Shields",
+          "Description": "Show shields as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "Other Armor",
+          "Description": "Show other armor as physical enemy drops; does not affect player-dropped items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Item Sizes",
+      "Description": "world size in meters",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.8,
+          "Name": "Weapons",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.32,
+          "Name": "Arrows",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.65,
+          "Name": "Armor",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.52,
+          "Name": "Clothing",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Ingredients",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Gold",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Potions",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Books",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Gems",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Jewellery",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Maps",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Magic Items",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Religious Items",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Quest Items",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Transportation",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0.1,
+          "Max": 1.5,
+          "Value": 0.4,
+          "Name": "Other Items",
+          "Description": "world size in meters",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Weapon Sizes",
+      "Description": "Size overrides in metres. 0 inherits Item Sizes. Positive values below 0.10 use 0.10 metres. Reload your save to update existing visuals.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Dagger",
+          "Description": "Override longest visible artwork dimension for dagger. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Tanto",
+          "Description": "Override longest visible artwork dimension for tanto. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Staff",
+          "Description": "Override longest visible artwork dimension for staff. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Shortsword",
+          "Description": "Override longest visible artwork dimension for shortsword. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Wakazashi",
+          "Description": "Override longest visible artwork dimension for wakazashi. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Broadsword",
+          "Description": "Override longest visible artwork dimension for broadsword. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Saber",
+          "Description": "Override longest visible artwork dimension for saber. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Longsword",
+          "Description": "Override longest visible artwork dimension for longsword. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Katana",
+          "Description": "Override longest visible artwork dimension for katana. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Claymore",
+          "Description": "Override longest visible artwork dimension for claymore. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Dai Katana",
+          "Description": "Override longest visible artwork dimension for dai katana. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Mace",
+          "Description": "Override longest visible artwork dimension for mace. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Flail",
+          "Description": "Override longest visible artwork dimension for flail. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Warhammer",
+          "Description": "Override longest visible artwork dimension for warhammer. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Battle Axe",
+          "Description": "Override longest visible artwork dimension for battle axe. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "War Axe",
+          "Description": "Override longest visible artwork dimension for war axe. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Short Bow",
+          "Description": "Override longest visible artwork dimension for short bow. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Long Bow",
+          "Description": "Override longest visible artwork dimension for long bow. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Arrow",
+          "Description": "Override longest visible artwork dimension for arrow. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Armor Sizes",
+      "Description": "Size overrides in metres. 0 inherits Item Sizes. Positive values below 0.10 use 0.10 metres. Reload your save to update existing visuals.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Cuirass",
+          "Description": "Override longest visible artwork dimension for cuirass. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Gauntlets",
+          "Description": "Override longest visible artwork dimension for gauntlets. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Greaves",
+          "Description": "Override longest visible artwork dimension for greaves. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Pauldrons",
+          "Description": "Override longest visible artwork dimension for both left and right pauldrons. 0 uses the Armor category size.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Helm",
+          "Description": "Override longest visible artwork dimension for helm. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Boots",
+          "Description": "Override longest visible artwork dimension for boots. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Buckler",
+          "Description": "Override longest visible artwork dimension for buckler. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Round Shield",
+          "Description": "Override longest visible artwork dimension for round shield. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Kite Shield",
+          "Description": "Override longest visible artwork dimension for kite shield. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        },
+        {
+          "Min": 0,
+          "Max": 1.5,
+          "Value": 0,
+          "Name": "Tower Shield",
+          "Description": "Override longest visible artwork dimension for tower shield. 0 uses the category size; scroll scaling still applies.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Interaction",
+      "Description": "Controls physical-item placement interaction.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": "P",
+          "Name": "Placement Mode Key",
+          "Description": "While holding an item, toggle billboard/fixed placement. Enter a Unity KeyCode name such as P, F10, or Keypad5.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey"
+        },
+        {
+          "Value": "O",
+          "Name": "Freeze Placement Key",
+          "Description": "Freeze a held or targeted item in place without changing billboard/flat mode. Hold Activate to adjust it; release leaves it frozen at the new position. Tap Activate to pick it up directly, even while frozen. Press the freeze key again to restore physics. Enter a Unity KeyCode name.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey"
+        },
+        {
+          "Value": "LeftControl",
+          "Name": "Scroll Mode Key",
+          "Description": "While holding an item, press to toggle the scroll wheel between Scaling and Rotating, with HUD feedback. Rotation tilts the sprite by normally 3 degrees per notch without changing billboard/flat mode. The chosen scroll mode is remembered between grabs and stored with your save. Enter a Unity KeyCode name; either Ctrl key works when set to LeftControl or RightControl.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Tooltip Colors",
+      "Description": "Optional category colors for nearby labels and Physical Items hover labels supplied to World Tooltips 1.11. Armor shares one color across every slot. Enchanted or quest-tagged equipment follows its base category. Does not recolor other mods' labels.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": false,
+          "Name": "Color Coding",
+          "Description": "Enable the category colors below. Off preserves the existing text color.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": {
+            "r": 245,
+            "g": 190,
+            "b": 160,
+            "a": 255
+          },
+          "Name": "Weapons",
+          "Description": "Text color for weapons.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 220,
+            "g": 200,
+            "b": 170,
+            "a": 255
+          },
+          "Name": "Arrows",
+          "Description": "Text color for arrows.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 170,
+            "g": 200,
+            "b": 245,
+            "a": 255
+          },
+          "Name": "Armor",
+          "Description": "Text color for armor.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 220,
+            "g": 175,
+            "b": 235,
+            "a": 255
+          },
+          "Name": "Clothing",
+          "Description": "Text color for clothing.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 150,
+            "g": 220,
+            "b": 150,
+            "a": 255
+          },
+          "Name": "Ingredients",
+          "Description": "Text color for ingredients.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 255,
+            "g": 220,
+            "b": 90,
+            "a": 255
+          },
+          "Name": "Gold",
+          "Description": "Text color for gold.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 235,
+            "g": 145,
+            "b": 170,
+            "a": 255
+          },
+          "Name": "Potions",
+          "Description": "Text color for potions.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 235,
+            "g": 215,
+            "b": 180,
+            "a": 255
+          },
+          "Name": "Books",
+          "Description": "Text color for books.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 135,
+            "g": 230,
+            "b": 235,
+            "a": 255
+          },
+          "Name": "Gems",
+          "Description": "Text color for gems.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 245,
+            "g": 195,
+            "b": 105,
+            "a": 255
+          },
+          "Name": "Jewellery",
+          "Description": "Text color for jewellery.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 210,
+            "g": 215,
+            "b": 160,
+            "a": 255
+          },
+          "Name": "Maps",
+          "Description": "Text color for maps.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 185,
+            "g": 155,
+            "b": 255,
+            "a": 255
+          },
+          "Name": "Magic Items",
+          "Description": "Text color for magic items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 245,
+            "g": 235,
+            "b": 170,
+            "a": 255
+          },
+          "Name": "Religious Items",
+          "Description": "Text color for religious items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 255,
+            "g": 165,
+            "b": 100,
+            "a": 255
+          },
+          "Name": "Quest Items",
+          "Description": "Text color for quest items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 175,
+            "g": 205,
+            "b": 185,
+            "a": 255
+          },
+          "Name": "Transportation",
+          "Description": "Text color for transportation.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        },
+        {
+          "Value": {
+            "r": 230,
+            "g": 230,
+            "b": 230,
+            "a": 255
+          },
+          "Name": "Other Items",
+          "Description": "Text color for other items.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ColorKey"
+        }
+      ],
+      "$version": "v1"
+    }
+  ]
+}

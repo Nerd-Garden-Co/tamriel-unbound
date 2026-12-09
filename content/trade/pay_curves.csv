@@ -1,0 +1,5 @@
+id,k_unmet,k_stocked,floor,cap,note
+default,2,0.5,0.3,3,unmet 100% -> base x k_unmet; stocked past need -> x k_stocked; linear between; clamped
+premium,2.2,0.55,0.33,3.3,a village pays a premium (haggle 1.1)
+garrison,2,0.6,0.4,3,a garrison never pays under 0.4
+barter,2,0.5,0.3,3,the mine's - a share of the pay in ore (npc_buyers pays_in)

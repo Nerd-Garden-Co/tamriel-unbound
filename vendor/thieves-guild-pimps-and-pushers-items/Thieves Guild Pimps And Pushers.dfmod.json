@@ -1,0 +1,40 @@
+{
+    "Contributes": {
+        "SpellIcons": [
+            "DrugSpellIcons"
+        ]
+    },
+    "ModTitle": "Thieves Guild Pimps And Pushers",
+    "ModVersion": "2.0",
+    "ModAuthor": "Harbinger451",
+    "ContactInfo": "",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Expands on the Thieves Guild's involvement in Prostitution and the Drugs Trade. Adds NEW Quests and Drugs, which are now more prevalent, but using, selling or carrying illegal drugs might get you arrested.",
+    "GUID": "8a700b72-1ea0-4153-802a-7a9c9eb028e6",
+    "Files": [
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/ItemTemplates.json",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/SpellIcons/DrugSpellIcons.json",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/SpellIcons/DrugSpellIcons.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1567_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1566_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1564_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1565_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1560_0-0.png",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1563_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1562_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Textures/1561_0-0.PNG",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/ScreenFxEffect.cs",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Shaders/screenfx_perlin_noise.png",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Shaders/ScreenFx.shader",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/ScreenEffect.cs",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/ThievesGuildPimpsAndPushersMain.cs",
+        "Assets/Game/Mods/Thieves Guild Pimps And Pushers/Thieves Guild Pimps And Pushers.dfmod.json"
+    ],
+    "Dependencies": [
+        {
+            "Name": "tail of argonia",
+            "IsOptional": true,
+            "IsPeer": false
+        }
+    ]
+}

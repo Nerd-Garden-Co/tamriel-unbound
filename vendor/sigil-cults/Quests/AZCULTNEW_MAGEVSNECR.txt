@@ -1,0 +1,91 @@
+Quest: AZCULTNEW_MAGEVSNECR
+DisplayName: SIGIL New Encounter (Mages Versus Necromancers) 
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+Message:  1020
+<ce>             Not far from you, a battle has begun between
+<ce>             mage guild agents and necromancers warlocks.
+<ce>              Both are busy destroying their opponents,
+<ce>           but none are particularly friendly towards you.
+
+QBN:
+Foe _nc1_ is 1 Necromancer_Assassin
+Foe _nc2_ is 1 Necromancer_Glaivier
+Foe _nc3_ is 1 Faded_Ghost
+Foe _a1_ is 2 Battle_mage
+Foe _a2_ is 1 Mage
+Foe _a3_ is 1 Grotesque
+
+Clock _cooldown_ 00:18
+Clock _talk_ 00:00
+
+--	Quest start-up:
+    start timer _cooldown_
+    start timer _talk_
+    create foe _nc1_ every 0 minutes 1 times with 100% success
+    create foe _nc2_ every 0 minutes 1 times with 100% success
+    create foe _nc3_ every 0 minutes 1 times with 100% success
+    create foe _a1_ every 0 minutes 1 times with 100% success
+    create foe _a2_ every 0 minutes 1 times with 100% success
+    create foe _a3_ every 0 minutes 1 times with 100% success
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _nc1_ infighting true
+    change foe _nc2_ infighting true
+    change foe _nc3_ infighting true
+    change foe _a1_ infighting true
+    change foe _a2_ infighting true
+    change foe _a3_ infighting true
+    change foe _nc1_ team 0
+    change foe _nc2_ team 0
+    change foe _nc2_ team 0
+    change foe _a1_ team 3
+    change foe _a2_ team 3
+    change foe _a3_ team 3
+    clear _teamfight1_
+
+_injury1_ task:
+    injured _nc1_
+    cast Feet_of_Notorgo spell on _nc1_
+    cast Heal spell on _nc1_
+
+_injury2_ task:
+    injured _nc2_
+    cast Nimbleness spell on _nc2_
+    cast Troll's_Blood spell on _nc2_
+    cast Orc_Strength spell on _nc2_
+
+_injury3_ task:
+    injured _a1_
+    cast Heal spell on _a1_
+    cast Orc_Strength spell on _a1_
+    cast Spell_Resistance spell on _a1_
+
+_injury4_ task:
+    injured _a2_
+    cast Heal spell on _a2_
+    cast Shield spell on _a2_
+    cast Spell_Absorption spell on _a2_
+
+_talk_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest

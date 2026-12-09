@@ -1,0 +1,3744 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .ShieldWidget (fields: ['mod', 'Instance', 'audioSource', 'nativeScreenWidth', 'nativeScreenHeight', 'shieldTexture', 'shieldTextures', 'shieldPositionCurrent', 'shieldPositionTarget', 'curAnimRect', 'screenRect', 'screenRectLast', 'weaponScaleX', 'weaponScaleY', 'weaponOffsetHeight', 'weaponOffsetHeightLast', 'lockAspectRatio', 'stepTransforms', 'stepLength', 'stepCondition', 'offsetX', 'offsetY', 'scale', 'scaleTextureFactor', 'offsetSpeed', 'whenSheathed', 'whenAttacking', 'whenCasting', 'bob', 'bobLength', 'bobOffset', 'bobSizeXMod', 'bobSizeYMod', 'moveSmoothSpeed', 'bobSmoothSpeed', 'bobShape', 'bobWhileIdle', 'inertia', 'inertiaScale', 'inertiaSpeed', 'inertiaSpeedMod', 'inertiaForwardSpeed', 'inertiaForwardScale', 'recoil', 'recoilScale', 'recoilSpeed', 'recoilCondition', 'recoilOffset', 'recoiling', 'animated', 'animationTime', 'animationDirection', 'animating', 'moveSmooth', 'bobSmooth', 'inertiaCurrent', 'inertiaTarget', 'inertiaForwardCurrent', 'inertiaForwardTarget', 'recoilCurrent', '<Tint>k__BackingField', '<Position>k__BackingField', '<Offset>k__BackingField', '<Scale>k__BackingField', 'attacked', 'sheathed', 'spelled', 'lastTemplate', 'flipped', 'conditionPrevious', 'conditionThresholdUpper', 'conditionThresholdLower', 'indexCurrent', 'frameCurrent', 'attackDelayTime', 'attackDelayTimer', 'isInThirdPerson', 'fpsModels', 'fpsModelsAnimator'])
+
+---- ShieldWidget::Init rva=2050
+  maxstack=8 locals_sig=None size=33
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         ShieldWidget::mod
+  IL_025c: ldsfld         ShieldWidget::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ret            
+
+---- ShieldWidget::get_offsetSpeedLive rva=2072
+  maxstack=8 locals_sig=None size=35
+  IL_0273: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0278: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_027d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0282: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveSpeed
+  IL_0287: conv.r4        
+  IL_0288: ldc.r4         100.0
+  IL_028d: div            
+  IL_028e: ldarg.0        
+  IL_028f: ldfld          ShieldWidget::offsetSpeed
+  IL_0294: mul            
+  IL_0295: ret            
+
+---- ShieldWidget::get_animationTimeLive rva=2096
+  maxstack=8 locals_sig=None size=35
+  IL_0297: ldarg.0        
+  IL_0298: ldfld          ShieldWidget::animationTime
+  IL_029d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02a2: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_02a7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_02ac: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveSpeed
+  IL_02b1: conv.r4        
+  IL_02b2: ldc.r4         50.0
+  IL_02b7: div            
+  IL_02b8: div            
+  IL_02b9: ret            
+
+---- ShieldWidget::get_Tint rva=20ba
+  maxstack=8 locals_sig=None size=7
+  IL_02bb: ldarg.0        
+  IL_02bc: ldfld          ShieldWidget::<Tint>k__BackingField
+  IL_02c1: ret            
+
+---- ShieldWidget::set_Tint rva=20c2
+  maxstack=8 locals_sig=None size=8
+  IL_02c3: ldarg.0        
+  IL_02c4: ldarg.1        
+  IL_02c5: stfld          ShieldWidget::<Tint>k__BackingField
+  IL_02ca: ret            
+
+---- ShieldWidget::get_Position rva=20cb
+  maxstack=8 locals_sig=None size=7
+  IL_02cc: ldarg.0        
+  IL_02cd: ldfld          ShieldWidget::<Position>k__BackingField
+  IL_02d2: ret            
+
+---- ShieldWidget::set_Position rva=20d3
+  maxstack=8 locals_sig=None size=8
+  IL_02d4: ldarg.0        
+  IL_02d5: ldarg.1        
+  IL_02d6: stfld          ShieldWidget::<Position>k__BackingField
+  IL_02db: ret            
+
+---- ShieldWidget::get_Offset rva=20dc
+  maxstack=8 locals_sig=None size=7
+  IL_02dd: ldarg.0        
+  IL_02de: ldfld          ShieldWidget::<Offset>k__BackingField
+  IL_02e3: ret            
+
+---- ShieldWidget::set_Offset rva=20e4
+  maxstack=8 locals_sig=None size=8
+  IL_02e5: ldarg.0        
+  IL_02e6: ldarg.1        
+  IL_02e7: stfld          ShieldWidget::<Offset>k__BackingField
+  IL_02ec: ret            
+
+---- ShieldWidget::get_Scale rva=20ed
+  maxstack=8 locals_sig=None size=7
+  IL_02ee: ldarg.0        
+  IL_02ef: ldfld          ShieldWidget::<Scale>k__BackingField
+  IL_02f4: ret            
+
+---- ShieldWidget::set_Scale rva=20f5
+  maxstack=8 locals_sig=None size=8
+  IL_02f6: ldarg.0        
+  IL_02f7: ldarg.1        
+  IL_02f8: stfld          ShieldWidget::<Scale>k__BackingField
+  IL_02fd: ret            
+
+---- ShieldWidget::Awake rva=2100
+  maxstack=5 locals_sig=token(0x11000001) size=322
+  IL_030c: ldsfld         ShieldWidget::mod
+  IL_0311: ldarg.0        
+  IL_0312: ldftn          ShieldWidget::LoadSettings
+  IL_0318: newobj         ::.ctor
+  IL_031d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0322: ldsfld         ShieldWidget::mod
+  IL_0327: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_032c: ldsfld         ShieldWidget::Instance
+  IL_0331: ldnull         
+  IL_0332: call           UnityEngine.Object::op_Equality
+  IL_0337: brfalse.s      831
+  IL_0339: ldarg.0        
+  IL_033a: stsfld         ShieldWidget::Instance
+  IL_033f: ldarg.0        
+  IL_0340: ldfld          ShieldWidget::audioSource
+  IL_0345: ldnull         
+  IL_0346: call           UnityEngine.Object::op_Equality
+  IL_034b: brfalse.s      862
+  IL_034d: ldarg.0        
+  IL_034e: ldarg.0        
+  IL_034f: call           UnityEngine.Component::get_gameObject
+  IL_0354: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0359: stfld          ShieldWidget::audioSource
+  IL_035e: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0363: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_0368: stloc.0        
+  IL_0369: ldloca.s       local(0x0000)
+  IL_036b: call           ::get_HasValue
+  IL_0370: brfalse.s      908
+  IL_0372: ldarg.0        
+  IL_0373: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0378: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_037d: stloc.0        
+  IL_037e: ldloca.s       local(0x0000)
+  IL_0380: call           ::get_Value
+  IL_0385: stfld          ShieldWidget::screenRect
+  IL_038a: br.s           941
+  IL_038c: ldarg.0        
+  IL_038d: ldc.r4         0.0
+  IL_0392: ldc.r4         0.0
+  IL_0397: call           UnityEngine.Screen::get_width
+  IL_039c: conv.r4        
+  IL_039d: call           UnityEngine.Screen::get_height
+  IL_03a2: conv.r4        
+  IL_03a3: newobj         UnityEngine.Rect::.ctor
+  IL_03a8: stfld          ShieldWidget::screenRect
+  IL_03ad: ldarg.0        
+  IL_03ae: ldarg.0        
+  IL_03af: ldfld          ShieldWidget::screenRect
+  IL_03b4: stfld          ShieldWidget::screenRectLast
+  IL_03b9: ldarg.0        
+  IL_03ba: call           ShieldWidget::InitializeShieldTextures
+  IL_03bf: ldarg.0        
+  IL_03c0: call           ShieldWidget::RefreshShield
+  IL_03c5: ldarg.0        
+  IL_03c6: ldarg.0        
+  IL_03c7: ldfld          ShieldWidget::shieldPositionTarget
+  IL_03cc: stfld          ShieldWidget::shieldPositionCurrent
+  IL_03d1: ldarg.0        
+  IL_03d2: ldc.i4.0       
+  IL_03d3: stfld          ShieldWidget::attacked
+  IL_03d8: ldarg.0        
+  IL_03d9: ldc.i4.0       
+  IL_03da: stfld          ShieldWidget::sheathed
+  IL_03df: ldarg.0        
+  IL_03e0: ldc.i4.0       
+  IL_03e1: stfld          ShieldWidget::spelled
+  IL_03e6: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_03eb: callvirt       DaggerfallWorkshop.SettingsManager::get_Handedness
+  IL_03f0: ldc.i4.1       
+  IL_03f1: bne.un.s       1018
+  IL_03f3: ldarg.0        
+  IL_03f4: ldc.i4.1       
+  IL_03f5: stfld          ShieldWidget::flipped
+  IL_03fa: ldarg.0        
+  IL_03fb: ldfld          ShieldWidget::flipped
+  IL_0400: brfalse.s      1059
+  IL_0402: ldarg.0        
+  IL_0403: ldc.r4         1.0
+  IL_0408: ldc.r4         0.0
+  IL_040d: ldc.r4         -1.0
+  IL_0412: ldc.r4         1.0
+  IL_0417: newobj         UnityEngine.Rect::.ctor
+  IL_041c: stfld          ShieldWidget::curAnimRect
+  IL_0421: br.s           1090
+  IL_0423: ldarg.0        
+  IL_0424: ldc.r4         0.0
+  IL_0429: ldc.r4         0.0
+  IL_042e: ldc.r4         1.0
+  IL_0433: ldc.r4         1.0
+  IL_0438: newobj         UnityEngine.Rect::.ctor
+  IL_043d: stfld          ShieldWidget::curAnimRect
+  IL_0442: ldsfld         ShieldWidget::mod
+  IL_0447: ldc.i4.1       
+  IL_0448: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_044d: ret            
+
+---- ShieldWidget::Start rva=224e
+  maxstack=8 locals_sig=None size=7
+  IL_044f: ldarg.0        
+  IL_0450: call           ShieldWidget::ModCompatibilityChecking
+  IL_0455: ret            
+
+---- ShieldWidget::ModCompatibilityChecking rva=2258
+  maxstack=6 locals_sig=token(0x11000002) size=175
+  IL_0464: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0469: ldstr          "2942ea8c-dbd4-42af-bdf9-8199d2f4a0aa"
+  IL_046e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_0473: stloc.0        
+  IL_0474: ldloc.0        
+  IL_0475: brfalse.s      1177
+  IL_0477: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_047c: ldloc.0        
+  IL_047d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0482: ldstr          "onToggleOffset"
+  IL_0487: ldarg.0        
+  IL_0488: ldftn          ShieldWidget::<ModCompatibilityChecking>b__98_0
+  IL_048e: newobj         ::.ctor
+  IL_0493: ldnull         
+  IL_0494: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0499: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_049e: ldstr          "fb086c76-38e7-4d83-91dc-f29e6f1bb17e"
+  IL_04a3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_04a8: stloc.1        
+  IL_04a9: ldloc.1        
+  IL_04aa: brfalse.s      1230
+  IL_04ac: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_04b1: ldloc.1        
+  IL_04b2: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_04b7: ldstr          "onAttackDamageCalculated"
+  IL_04bc: ldarg.0        
+  IL_04bd: ldftn          ShieldWidget::OnAttackDamageCalculated
+  IL_04c3: newobj         ::.ctor
+  IL_04c8: ldnull         
+  IL_04c9: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_04ce: ldarg.0        
+  IL_04cf: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_04d4: ldstr          "41284af0-81c7-4630-bbc5-a976efa162a0"
+  IL_04d9: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_04de: stfld          ShieldWidget::fpsModels
+  IL_04e3: ldarg.0        
+  IL_04e4: ldfld          ShieldWidget::fpsModels
+  IL_04e9: brfalse.s      1298
+  IL_04eb: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_04f0: ldarg.0        
+  IL_04f1: ldfld          ShieldWidget::fpsModels
+  IL_04f6: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_04fb: ldstr          "getAnimator"
+  IL_0500: ldnull         
+  IL_0501: ldarg.0        
+  IL_0502: ldftn          ShieldWidget::<ModCompatibilityChecking>b__98_1
+  IL_0508: newobj         DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::.ctor
+  IL_050d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0512: ret            
+
+---- ShieldWidget::OnAttackDamageCalculated rva=2314
+  maxstack=3 locals_sig=token(0x11000003) size=105
+  IL_0520: ldarg.2        
+  IL_0521: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0526: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_052b: bne.un.s       1333
+  IL_052d: ldarg.0        
+  IL_052e: ldfld          ShieldWidget::recoil
+  IL_0533: brtrue.s       1334
+  IL_0535: ret            
+  IL_0536: ldarg.2        
+  IL_0537: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_053c: ldc.i4.s       21
+  IL_053e: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0543: stloc.0        
+  IL_0544: ldloc.0        
+  IL_0545: brfalse.s      1415
+  IL_0547: ldloc.0        
+  IL_0548: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsShield
+  IL_054d: brfalse.s      1416
+  IL_054f: ldsfld         ShieldWidget::Instance
+  IL_0554: ldfld          ShieldWidget::recoilCondition
+  IL_0559: ldc.i4.2       
+  IL_055a: ble.s          1386
+  IL_055c: ldsfld         ShieldWidget::Instance
+  IL_0561: ldarg.s        argument(0x0005)
+  IL_0563: ldloc.0        
+  IL_0564: callvirt       ShieldWidget::HitShield
+  IL_0569: ret            
+  IL_056a: ldsfld         ShieldWidget::Instance
+  IL_056f: ldloc.0        
+  IL_0570: ldarg.s        argument(0x0004)
+  IL_0572: callvirt       ShieldWidget::IsPartShielded
+  IL_0577: brfalse.s      1416
+  IL_0579: ldsfld         ShieldWidget::Instance
+  IL_057e: ldarg.s        argument(0x0005)
+  IL_0580: ldloc.0        
+  IL_0581: callvirt       ShieldWidget::HitShield
+  IL_0586: ret            
+  IL_0587: ret            
+  IL_0588: ret            
+
+---- ShieldWidget::LoadSettings rva=238c
+  maxstack=5 locals_sig=None size=1034
+  IL_0598: ldarga.s       argument(0x0002)
+  IL_059a: ldstr          "Shield"
+  IL_059f: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_05a4: brfalse        1675
+  IL_05a9: ldarg.0        
+  IL_05aa: ldarg.1        
+  IL_05ab: ldstr          "Shield"
+  IL_05b0: ldstr          "OffsetHorizontal"
+  IL_05b5: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05ba: stfld          ShieldWidget::offsetX
+  IL_05bf: ldarg.0        
+  IL_05c0: ldarg.1        
+  IL_05c1: ldstr          "Shield"
+  IL_05c6: ldstr          "OffsetVertical"
+  IL_05cb: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05d0: stfld          ShieldWidget::offsetY
+  IL_05d5: ldarg.0        
+  IL_05d6: ldarg.1        
+  IL_05d7: ldstr          "Shield"
+  IL_05dc: ldstr          "Scale"
+  IL_05e1: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05e6: stfld          ShieldWidget::scale
+  IL_05eb: ldarg.0        
+  IL_05ec: ldarg.1        
+  IL_05ed: ldstr          "Shield"
+  IL_05f2: ldstr          "Speed"
+  IL_05f7: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05fc: ldc.r4         5000.0
+  IL_0601: mul            
+  IL_0602: stfld          ShieldWidget::offsetSpeed
+  IL_0607: ldarg.0        
+  IL_0608: ldarg.1        
+  IL_0609: ldstr          "Shield"
+  IL_060e: ldstr          "WhenSheathed"
+  IL_0613: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0618: stfld          ShieldWidget::whenSheathed
+  IL_061d: ldarg.0        
+  IL_061e: ldarg.1        
+  IL_061f: ldstr          "Shield"
+  IL_0624: ldstr          "WhenAttacking"
+  IL_0629: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_062e: stfld          ShieldWidget::whenAttacking
+  IL_0633: ldarg.0        
+  IL_0634: ldarg.1        
+  IL_0635: ldstr          "Shield"
+  IL_063a: ldstr          "WhenCasting"
+  IL_063f: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0644: stfld          ShieldWidget::whenCasting
+  IL_0649: ldarg.0        
+  IL_064a: ldarg.1        
+  IL_064b: ldstr          "Shield"
+  IL_0650: ldstr          "LockAspectRatio"
+  IL_0655: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_065a: stfld          ShieldWidget::lockAspectRatio
+  IL_065f: ldarg.0        
+  IL_0660: ldarg.1        
+  IL_0661: ldstr          "Shield"
+  IL_0666: ldstr          "ConditionThresholdUpper"
+  IL_066b: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0670: stfld          ShieldWidget::conditionThresholdUpper
+  IL_0675: ldarg.0        
+  IL_0676: ldarg.1        
+  IL_0677: ldstr          "Shield"
+  IL_067c: ldstr          "ConditionThresholdLower"
+  IL_0681: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0686: stfld          ShieldWidget::conditionThresholdLower
+  IL_068b: ldarga.s       argument(0x0002)
+  IL_068d: ldstr          "Modules"
+  IL_0692: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0697: brfalse.s      1799
+  IL_0699: ldarg.0        
+  IL_069a: ldarg.1        
+  IL_069b: ldstr          "Modules"
+  IL_06a0: ldstr          "Bob"
+  IL_06a5: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06aa: stfld          ShieldWidget::bob
+  IL_06af: ldarg.0        
+  IL_06b0: ldarg.1        
+  IL_06b1: ldstr          "Modules"
+  IL_06b6: ldstr          "Inertia"
+  IL_06bb: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06c0: stfld          ShieldWidget::inertia
+  IL_06c5: ldarg.0        
+  IL_06c6: ldarg.1        
+  IL_06c7: ldstr          "Modules"
+  IL_06cc: ldstr          "Recoil"
+  IL_06d1: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06d6: stfld          ShieldWidget::recoil
+  IL_06db: ldarg.0        
+  IL_06dc: ldarg.1        
+  IL_06dd: ldstr          "Modules"
+  IL_06e2: ldstr          "Step"
+  IL_06e7: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06ec: stfld          ShieldWidget::stepTransforms
+  IL_06f1: ldarg.0        
+  IL_06f2: ldarg.1        
+  IL_06f3: ldstr          "Modules"
+  IL_06f8: ldstr          "Animation"
+  IL_06fd: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0702: stfld          ShieldWidget::animated
+  IL_0707: ldarga.s       argument(0x0002)
+  IL_0709: ldstr          "Bob"
+  IL_070e: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0713: brfalse        2030
+  IL_0718: ldarg.0        
+  IL_0719: ldarg.1        
+  IL_071a: ldstr          "Bob"
+  IL_071f: ldstr          "Length"
+  IL_0724: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0729: conv.r4        
+  IL_072a: ldc.r4         100.0
+  IL_072f: div            
+  IL_0730: stfld          ShieldWidget::bobLength
+  IL_0735: ldarg.0        
+  IL_0736: ldarg.1        
+  IL_0737: ldstr          "Bob"
+  IL_073c: ldstr          "Offset"
+  IL_0741: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0746: stfld          ShieldWidget::bobOffset
+  IL_074b: ldarg.0        
+  IL_074c: ldarg.1        
+  IL_074d: ldstr          "Bob"
+  IL_0752: ldstr          "SizeX"
+  IL_0757: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_075c: ldc.r4         2.0
+  IL_0761: mul            
+  IL_0762: stfld          ShieldWidget::bobSizeXMod
+  IL_0767: ldarg.0        
+  IL_0768: ldarg.1        
+  IL_0769: ldstr          "Bob"
+  IL_076e: ldstr          "SizeY"
+  IL_0773: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0778: ldc.r4         2.0
+  IL_077d: mul            
+  IL_077e: stfld          ShieldWidget::bobSizeYMod
+  IL_0783: ldarg.0        
+  IL_0784: ldarg.1        
+  IL_0785: ldstr          "Bob"
+  IL_078a: ldstr          "SpeedMove"
+  IL_078f: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0794: ldc.r4         4.0
+  IL_0799: mul            
+  IL_079a: stfld          ShieldWidget::moveSmoothSpeed
+  IL_079f: ldarg.0        
+  IL_07a0: ldarg.1        
+  IL_07a1: ldstr          "Bob"
+  IL_07a6: ldstr          "SpeedState"
+  IL_07ab: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_07b0: ldc.r4         500.0
+  IL_07b5: mul            
+  IL_07b6: stfld          ShieldWidget::bobSmoothSpeed
+  IL_07bb: ldarg.0        
+  IL_07bc: ldarg.1        
+  IL_07bd: ldstr          "Bob"
+  IL_07c2: ldstr          "Shape"
+  IL_07c7: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_07cc: conv.r4        
+  IL_07cd: ldc.r4         0.5
+  IL_07d2: mul            
+  IL_07d3: stfld          ShieldWidget::bobShape
+  IL_07d8: ldarg.0        
+  IL_07d9: ldarg.1        
+  IL_07da: ldstr          "Bob"
+  IL_07df: ldstr          "BobWhileIdle"
+  IL_07e4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_07e9: stfld          ShieldWidget::bobWhileIdle
+  IL_07ee: ldarga.s       argument(0x0002)
+  IL_07f0: ldstr          "Inertia"
+  IL_07f5: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_07fa: brfalse.s      2156
+  IL_07fc: ldarg.0        
+  IL_07fd: ldarg.1        
+  IL_07fe: ldstr          "Inertia"
+  IL_0803: ldstr          "Scale"
+  IL_0808: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_080d: ldc.r4         500.0
+  IL_0812: mul            
+  IL_0813: stfld          ShieldWidget::inertiaScale
+  IL_0818: ldarg.0        
+  IL_0819: ldarg.1        
+  IL_081a: ldstr          "Inertia"
+  IL_081f: ldstr          "Speed"
+  IL_0824: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0829: ldc.r4         500.0
+  IL_082e: mul            
+  IL_082f: stfld          ShieldWidget::inertiaSpeed
+  IL_0834: ldarg.0        
+  IL_0835: ldarg.1        
+  IL_0836: ldstr          "Inertia"
+  IL_083b: ldstr          "ForwardDepth"
+  IL_0840: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0845: ldc.r4         0.20000000298023224
+  IL_084a: mul            
+  IL_084b: stfld          ShieldWidget::inertiaForwardScale
+  IL_0850: ldarg.0        
+  IL_0851: ldarg.1        
+  IL_0852: ldstr          "Inertia"
+  IL_0857: ldstr          "ForwardSpeed"
+  IL_085c: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0861: ldc.r4         0.20000000298023224
+  IL_0866: mul            
+  IL_0867: stfld          ShieldWidget::inertiaForwardSpeed
+  IL_086c: ldarga.s       argument(0x0002)
+  IL_086e: ldstr          "Recoil"
+  IL_0873: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0878: brfalse.s      2270
+  IL_087a: ldarg.0        
+  IL_087b: ldarg.1        
+  IL_087c: ldstr          "Recoil"
+  IL_0881: ldstr          "Scale"
+  IL_0886: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_088b: ldc.r4         2.0
+  IL_0890: mul            
+  IL_0891: stfld          ShieldWidget::recoilScale
+  IL_0896: ldarg.0        
+  IL_0897: ldarg.1        
+  IL_0898: ldstr          "Recoil"
+  IL_089d: ldstr          "Offset"
+  IL_08a2: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_08a7: stfld          ShieldWidget::recoilOffset
+  IL_08ac: ldarg.0        
+  IL_08ad: ldarg.1        
+  IL_08ae: ldstr          "Recoil"
+  IL_08b3: ldstr          "Speed"
+  IL_08b8: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_08bd: ldc.r4         0.5
+  IL_08c2: mul            
+  IL_08c3: stfld          ShieldWidget::recoilSpeed
+  IL_08c8: ldarg.0        
+  IL_08c9: ldarg.1        
+  IL_08ca: ldstr          "Recoil"
+  IL_08cf: ldstr          "Condition"
+  IL_08d4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_08d9: stfld          ShieldWidget::recoilCondition
+  IL_08de: ldarga.s       argument(0x0002)
+  IL_08e0: ldstr          "Step"
+  IL_08e5: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_08ea: brfalse.s      2328
+  IL_08ec: ldarg.0        
+  IL_08ed: ldarg.1        
+  IL_08ee: ldstr          "Step"
+  IL_08f3: ldstr          "Length"
+  IL_08f8: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_08fd: stfld          ShieldWidget::stepLength
+  IL_0902: ldarg.0        
+  IL_0903: ldarg.1        
+  IL_0904: ldstr          "Step"
+  IL_0909: ldstr          "Condition"
+  IL_090e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0913: stfld          ShieldWidget::stepCondition
+  IL_0918: ldarga.s       argument(0x0002)
+  IL_091a: ldstr          "Animation"
+  IL_091f: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0924: brfalse.s      2398
+  IL_0926: ldarg.0        
+  IL_0927: ldc.r4         1.0
+  IL_092c: ldarg.1        
+  IL_092d: ldstr          "Animation"
+  IL_0932: ldstr          "Speed"
+  IL_0937: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_093c: ldc.r4         0.5
+  IL_0941: mul            
+  IL_0942: sub            
+  IL_0943: stfld          ShieldWidget::animationTime
+  IL_0948: ldarg.0        
+  IL_0949: ldarg.1        
+  IL_094a: ldstr          "Animation"
+  IL_094f: ldstr          "Direction"
+  IL_0954: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0959: stfld          ShieldWidget::animationDirection
+  IL_095e: ldarga.s       argument(0x0002)
+  IL_0960: ldstr          "Compatibility"
+  IL_0965: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_096a: brfalse.s      2435
+  IL_096c: ldarg.0        
+  IL_096d: ldarg.1        
+  IL_096e: ldstr          "Compatibility"
+  IL_0973: ldstr          "TextureScaleFactor"
+  IL_0978: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_097d: conv.r4        
+  IL_097e: stfld          ShieldWidget::scaleTextureFactor
+  IL_0983: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0988: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_098d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0992: ldc.i4.s       21
+  IL_0994: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0999: brfalse.s      2465
+  IL_099b: ldarg.0        
+  IL_099c: call           ShieldWidget::RefreshShield
+  IL_09a1: ret            
+
+---- ShieldWidget::InitializeShieldTextures rva=27a4
+  maxstack=4 locals_sig=token(0x11000004) size=129
+  IL_09b0: ldarg.0        
+  IL_09b1: ldc.i4         600
+  IL_09b6: newarr         typeref:UnityEngine.Texture2D
+  IL_09bb: stfld          ShieldWidget::shieldTextures
+  IL_09c0: ldc.i4         112360
+  IL_09c5: stloc.0        
+  IL_09c6: ldc.i4.0       
+  IL_09c7: stloc.1        
+  IL_09c8: ldc.i4.0       
+  IL_09c9: stloc.2        
+  IL_09ca: ldc.i4.0       
+  IL_09cb: stloc.3        
+  IL_09cc: br.s           2586
+  IL_09ce: ldloc.0        
+  IL_09cf: ldloc.1        
+  IL_09d0: ldloc.2        
+  IL_09d1: ldloca.s       local(0x0004)
+  IL_09d3: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::TryImportTexture
+  IL_09d8: pop            
+  IL_09d9: ldloc.s        local(0x0004)
+  IL_09db: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_09e0: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_09e5: ldfld          DaggerfallWorkshop.MaterialReader::MainFilterMode
+  IL_09ea: callvirt       UnityEngine.Texture::set_filterMode
+  IL_09ef: ldarg.0        
+  IL_09f0: ldfld          ShieldWidget::shieldTextures
+  IL_09f5: ldloc.3        
+  IL_09f6: ldloc.s        local(0x0004)
+  IL_09f8: stelem.ref     
+  IL_09f9: ldloc.2        
+  IL_09fa: ldc.i4.4       
+  IL_09fb: bne.un.s       2578
+  IL_09fd: ldc.i4.0       
+  IL_09fe: stloc.2        
+  IL_09ff: ldloc.1        
+  IL_0a00: ldc.i4.s       29
+  IL_0a02: bne.un.s       2572
+  IL_0a04: ldc.i4.0       
+  IL_0a05: stloc.1        
+  IL_0a06: ldloc.0        
+  IL_0a07: ldc.i4.1       
+  IL_0a08: add            
+  IL_0a09: stloc.0        
+  IL_0a0a: br.s           2582
+  IL_0a0c: ldloc.1        
+  IL_0a0d: ldc.i4.1       
+  IL_0a0e: add            
+  IL_0a0f: stloc.1        
+  IL_0a10: br.s           2582
+  IL_0a12: ldloc.2        
+  IL_0a13: ldc.i4.1       
+  IL_0a14: add            
+  IL_0a15: stloc.2        
+  IL_0a16: ldloc.3        
+  IL_0a17: ldc.i4.1       
+  IL_0a18: add            
+  IL_0a19: stloc.3        
+  IL_0a1a: ldloc.3        
+  IL_0a1b: ldc.i4         600
+  IL_0a20: blt.s          2510
+  IL_0a22: ldarg.0        
+  IL_0a23: ldarg.0        
+  IL_0a24: ldfld          ShieldWidget::shieldTextures
+  IL_0a29: ldc.i4.0       
+  IL_0a2a: ldelem.ref     
+  IL_0a2b: stfld          ShieldWidget::shieldTexture
+  IL_0a30: ret            
+
+---- ShieldWidget::UpdateShieldTextures rva=2834
+  maxstack=4 locals_sig=token(0x11000005) size=280
+  IL_0a40: ldstr          "Updating shield textures"
+  IL_0a45: call           UnityEngine.Debug::Log
+  IL_0a4a: ldc.i4.0       
+  IL_0a4b: stloc.0        
+  IL_0a4c: ldc.i4.0       
+  IL_0a4d: stloc.1        
+  IL_0a4e: ldarg.1        
+  IL_0a4f: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0a54: stloc.3        
+  IL_0a55: ldloc.3        
+  IL_0a56: ldc.i4.s       109
+  IL_0a58: sub            
+  IL_0a59: switch         [2672, 2676, 2684, 2692]
+  IL_0a6e: br.s           2698
+  IL_0a70: ldc.i4.0       
+  IL_0a71: stloc.0        
+  IL_0a72: br.s           2698
+  IL_0a74: ldc.i4         150
+  IL_0a79: stloc.0        
+  IL_0a7a: br.s           2698
+  IL_0a7c: ldc.i4         300
+  IL_0a81: stloc.0        
+  IL_0a82: br.s           2698
+  IL_0a84: ldc.i4         450
+  IL_0a89: stloc.0        
+  IL_0a8a: ldarg.1        
+  IL_0a8b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_0a90: stloc.3        
+  IL_0a91: ldloc.3        
+  IL_0a92: brfalse.s      2770
+  IL_0a94: ldloc.3        
+  IL_0a95: ldc.i4         256
+  IL_0a9a: beq.s          2774
+  IL_0a9c: ldloc.3        
+  IL_0a9d: ldc.i4         512
+  IL_0aa2: sub            
+  IL_0aa3: switch         [2778, 2782, 2787, 2791, 2796, 2801, 2806, 2811, 2816, 2821]
+  IL_0ad0: br.s           2824
+  IL_0ad2: ldc.i4.0       
+  IL_0ad3: stloc.1        
+  IL_0ad4: br.s           2824
+  IL_0ad6: ldc.i4.0       
+  IL_0ad7: stloc.1        
+  IL_0ad8: br.s           2824
+  IL_0ada: ldc.i4.5       
+  IL_0adb: stloc.1        
+  IL_0adc: br.s           2824
+  IL_0ade: ldc.i4.s       10
+  IL_0ae0: stloc.1        
+  IL_0ae1: br.s           2824
+  IL_0ae3: ldc.i4.0       
+  IL_0ae4: stloc.1        
+  IL_0ae5: br.s           2824
+  IL_0ae7: ldc.i4.s       15
+  IL_0ae9: stloc.1        
+  IL_0aea: br.s           2824
+  IL_0aec: ldc.i4.s       20
+  IL_0aee: stloc.1        
+  IL_0aef: br.s           2824
+  IL_0af1: ldc.i4.s       25
+  IL_0af3: stloc.1        
+  IL_0af4: br.s           2824
+  IL_0af6: ldc.i4.s       30
+  IL_0af8: stloc.1        
+  IL_0af9: br.s           2824
+  IL_0afb: ldc.i4.s       35
+  IL_0afd: stloc.1        
+  IL_0afe: br.s           2824
+  IL_0b00: ldc.i4.s       40
+  IL_0b02: stloc.1        
+  IL_0b03: br.s           2824
+  IL_0b05: ldc.i4.s       45
+  IL_0b07: stloc.1        
+  IL_0b08: ldarg.1        
+  IL_0b09: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ConditionPercentage
+  IL_0b0e: stloc.2        
+  IL_0b0f: ldloc.2        
+  IL_0b10: ldarg.0        
+  IL_0b11: ldfld          ShieldWidget::conditionThresholdLower
+  IL_0b16: bgt.s          2847
+  IL_0b18: ldloc.1        
+  IL_0b19: ldc.i4.s       100
+  IL_0b1b: add            
+  IL_0b1c: stloc.1        
+  IL_0b1d: br.s           2861
+  IL_0b1f: ldloc.2        
+  IL_0b20: ldarg.0        
+  IL_0b21: ldfld          ShieldWidget::conditionThresholdUpper
+  IL_0b26: bgt.s          2861
+  IL_0b28: ldloc.1        
+  IL_0b29: ldc.i4.s       50
+  IL_0b2b: add            
+  IL_0b2c: stloc.1        
+  IL_0b2d: ldarg.0        
+  IL_0b2e: ldloc.2        
+  IL_0b2f: stfld          ShieldWidget::conditionPrevious
+  IL_0b34: ldarg.0        
+  IL_0b35: ldloc.0        
+  IL_0b36: ldloc.1        
+  IL_0b37: add            
+  IL_0b38: stfld          ShieldWidget::indexCurrent
+  IL_0b3d: ldarg.0        
+  IL_0b3e: ldarg.0        
+  IL_0b3f: ldfld          ShieldWidget::shieldTextures
+  IL_0b44: ldarg.0        
+  IL_0b45: ldfld          ShieldWidget::indexCurrent
+  IL_0b4a: ldarg.0        
+  IL_0b4b: ldfld          ShieldWidget::frameCurrent
+  IL_0b50: add            
+  IL_0b51: ldelem.ref     
+  IL_0b52: stfld          ShieldWidget::shieldTexture
+  IL_0b57: ret            
+
+---- ShieldWidget::OnGUI rva=2958
+  maxstack=5 locals_sig=token(0x11000003) size=451
+  IL_0b64: ldarg.0        
+  IL_0b65: ldfld          ShieldWidget::shieldTexture
+  IL_0b6a: ldnull         
+  IL_0b6b: call           UnityEngine.Object::op_Equality
+  IL_0b70: brtrue.s       2950
+  IL_0b72: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b77: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0b7c: brfalse.s      2950
+  IL_0b7e: ldarg.0        
+  IL_0b7f: ldfld          ShieldWidget::isInThirdPerson
+  IL_0b84: brfalse.s      2951
+  IL_0b86: ret            
+  IL_0b87: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b8c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0b91: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0b96: ldc.i4.s       21
+  IL_0b98: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0b9d: stloc.0        
+  IL_0b9e: ldloc.0        
+  IL_0b9f: brfalse        3366
+  IL_0ba4: ldloc.0        
+  IL_0ba5: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsShield
+  IL_0baa: brfalse        3294
+  IL_0baf: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bb4: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_0bb9: ldfld          DaggerfallWorkshop.Game.WeaponManager::EquipCountdownLeftHand
+  IL_0bbe: ldc.r4         0.0
+  IL_0bc3: bgt            3294
+  IL_0bc8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bcd: callvirt       DaggerfallWorkshop.Game.GameManager::get_ClimbingMotor
+  IL_0bd2: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_0bd7: brtrue         3294
+  IL_0bdc: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0be1: brtrue         3294
+  IL_0be6: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_Instance
+  IL_0beb: callvirt       DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_LoadInProgress
+  IL_0bf0: brtrue         3294
+  IL_0bf5: ldarg.0        
+  IL_0bf6: ldfld          ShieldWidget::animated
+  IL_0bfb: brtrue.s       3104
+  IL_0bfd: ldarg.0        
+  IL_0bfe: ldfld          ShieldWidget::whenSheathed
+  IL_0c03: brtrue.s       3104
+  IL_0c05: ldarg.0        
+  IL_0c06: ldfld          ShieldWidget::sheathed
+  IL_0c0b: brfalse.s      3104
+  IL_0c0d: ldarg.0        
+  IL_0c0e: ldfld          ShieldWidget::attacked
+  IL_0c13: brtrue.s       3104
+  IL_0c15: ldarg.0        
+  IL_0c16: ldfld          ShieldWidget::spelled
+  IL_0c1b: brfalse        3294
+  IL_0c20: ldarg.0        
+  IL_0c21: ldfld          ShieldWidget::animated
+  IL_0c26: brfalse.s      3164
+  IL_0c28: ldarg.0        
+  IL_0c29: ldfld          ShieldWidget::whenSheathed
+  IL_0c2e: brfalse.s      3129
+  IL_0c30: ldarg.0        
+  IL_0c31: ldfld          ShieldWidget::whenSheathed
+  IL_0c36: ldc.i4.1       
+  IL_0c37: bne.un.s       3164
+  IL_0c39: ldarg.0        
+  IL_0c3a: ldfld          ShieldWidget::sheathed
+  IL_0c3f: brfalse.s      3164
+  IL_0c41: ldarg.0        
+  IL_0c42: ldfld          ShieldWidget::animating
+  IL_0c47: brtrue.s       3164
+  IL_0c49: ldarg.0        
+  IL_0c4a: ldfld          ShieldWidget::attacked
+  IL_0c4f: brtrue.s       3164
+  IL_0c51: ldarg.0        
+  IL_0c52: ldfld          ShieldWidget::spelled
+  IL_0c57: brfalse        3294
+  IL_0c5c: ldarg.0        
+  IL_0c5d: ldfld          ShieldWidget::animated
+  IL_0c62: brtrue.s       3188
+  IL_0c64: ldarg.0        
+  IL_0c65: ldfld          ShieldWidget::whenAttacking
+  IL_0c6a: brtrue.s       3188
+  IL_0c6c: ldarg.0        
+  IL_0c6d: ldfld          ShieldWidget::attacked
+  IL_0c72: brtrue.s       3294
+  IL_0c74: ldarg.0        
+  IL_0c75: ldfld          ShieldWidget::animated
+  IL_0c7a: brfalse.s      3229
+  IL_0c7c: ldarg.0        
+  IL_0c7d: ldfld          ShieldWidget::whenAttacking
+  IL_0c82: brfalse.s      3213
+  IL_0c84: ldarg.0        
+  IL_0c85: ldfld          ShieldWidget::whenAttacking
+  IL_0c8a: ldc.i4.1       
+  IL_0c8b: bne.un.s       3229
+  IL_0c8d: ldarg.0        
+  IL_0c8e: ldfld          ShieldWidget::attacked
+  IL_0c93: brfalse.s      3229
+  IL_0c95: ldarg.0        
+  IL_0c96: ldfld          ShieldWidget::animating
+  IL_0c9b: brfalse.s      3294
+  IL_0c9d: ldarg.0        
+  IL_0c9e: ldfld          ShieldWidget::animated
+  IL_0ca3: brtrue.s       3253
+  IL_0ca5: ldarg.0        
+  IL_0ca6: ldfld          ShieldWidget::whenCasting
+  IL_0cab: brtrue.s       3253
+  IL_0cad: ldarg.0        
+  IL_0cae: ldfld          ShieldWidget::spelled
+  IL_0cb3: brtrue.s       3294
+  IL_0cb5: ldarg.0        
+  IL_0cb6: ldfld          ShieldWidget::animated
+  IL_0cbb: brfalse.s      3295
+  IL_0cbd: ldarg.0        
+  IL_0cbe: ldfld          ShieldWidget::whenCasting
+  IL_0cc3: brfalse.s      3278
+  IL_0cc5: ldarg.0        
+  IL_0cc6: ldfld          ShieldWidget::whenCasting
+  IL_0ccb: ldc.i4.1       
+  IL_0ccc: bne.un.s       3295
+  IL_0cce: ldarg.0        
+  IL_0ccf: ldfld          ShieldWidget::spelled
+  IL_0cd4: brfalse.s      3295
+  IL_0cd6: ldarg.0        
+  IL_0cd7: ldfld          ShieldWidget::animating
+  IL_0cdc: brtrue.s       3295
+  IL_0cde: ret            
+  IL_0cdf: ldarg.0        
+  IL_0ce0: ldfld          ShieldWidget::fpsModels
+  IL_0ce5: brtrue.s       3366
+  IL_0ce7: call           UnityEngine.Event::get_current
+  IL_0cec: callvirt       UnityEngine.Event::get_type
+  IL_0cf1: ldc.i4.7       
+  IL_0cf2: bne.un.s       3366
+  IL_0cf4: ldc.i4.0       
+  IL_0cf5: call           UnityEngine.GUI::set_depth
+  IL_0cfa: ldarg.0        
+  IL_0cfb: call           ShieldWidget::GetShieldRect
+  IL_0d00: ldarg.0        
+  IL_0d01: ldfld          ShieldWidget::shieldTexture
+  IL_0d06: ldarg.0        
+  IL_0d07: ldfld          ShieldWidget::curAnimRect
+  IL_0d0c: ldc.i4.1       
+  IL_0d0d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d12: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_0d17: ldfld          DaggerfallWorkshop.Game.WeaponManager::ScreenWeapon
+  IL_0d1c: callvirt       DaggerfallWorkshop.Game.FPSWeapon::get_Tint
+  IL_0d21: call           DaggerfallWorkshop.Game.DaggerfallUI::DrawTextureWithTexCoords
+  IL_0d26: ret            
+
+---- ShieldWidget::LateUpdate rva=2b28
+  maxstack=6 locals_sig=token(0x11000006) size=2398
+  IL_0d34: ldarg.0        
+  IL_0d35: call           UnityEngine.Vector2::get_zero
+  IL_0d3a: call           ShieldWidget::set_Position
+  IL_0d3f: ldarg.0        
+  IL_0d40: call           UnityEngine.Vector2::get_zero
+  IL_0d45: call           ShieldWidget::set_Offset
+  IL_0d4a: ldarg.0        
+  IL_0d4b: call           UnityEngine.Vector2::get_zero
+  IL_0d50: call           ShieldWidget::set_Scale
+  IL_0d55: ldarg.0        
+  IL_0d56: ldfld          ShieldWidget::shieldTexture
+  IL_0d5b: ldnull         
+  IL_0d5c: call           UnityEngine.Object::op_Equality
+  IL_0d61: brtrue.s       3439
+  IL_0d63: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d68: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0d6d: brtrue.s       3440
+  IL_0d6f: ret            
+  IL_0d70: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d75: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_0d7a: ldfld          DaggerfallWorkshop.Game.WeaponManager::ScreenWeapon
+  IL_0d7f: callvirt       DaggerfallWorkshop.Game.FPSWeapon::IsAttacking
+  IL_0d84: stloc.0        
+  IL_0d85: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d8a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0d8f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0d94: ldc.i4.s       21
+  IL_0d96: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0d9b: stloc.1        
+  IL_0d9c: ldloc.1        
+  IL_0d9d: brfalse        5770
+  IL_0da2: ldloc.1        
+  IL_0da3: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsShield
+  IL_0da8: brtrue.s       3506
+  IL_0daa: ldarg.0        
+  IL_0dab: ldc.i4.m1      
+  IL_0dac: stfld          ShieldWidget::lastTemplate
+  IL_0db1: ret            
+  IL_0db2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0db7: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_0dbc: ldfld          DaggerfallWorkshop.Game.WeaponManager::EquipCountdownLeftHand
+  IL_0dc1: ldc.r4         0.0
+  IL_0dc6: bgt.s          3564
+  IL_0dc8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0dcd: callvirt       DaggerfallWorkshop.Game.GameManager::get_ClimbingMotor
+  IL_0dd2: callvirt       DaggerfallWorkshop.Game.ClimbingMotor::get_IsClimbing
+  IL_0dd7: brtrue.s       3564
+  IL_0dd9: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0dde: brtrue.s       3564
+  IL_0de0: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_Instance
+  IL_0de5: callvirt       DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_LoadInProgress
+  IL_0dea: brfalse.s      3565
+  IL_0dec: ret            
+  IL_0ded: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0df2: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_0df7: stloc.s        local(0x0007)
+  IL_0df9: ldloca.s       local(0x0007)
+  IL_0dfb: call           ::get_HasValue
+  IL_0e00: brfalse.s      3613
+  IL_0e02: ldarg.0        
+  IL_0e03: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0e08: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_0e0d: stloc.s        local(0x0007)
+  IL_0e0f: ldloca.s       local(0x0007)
+  IL_0e11: call           ::get_Value
+  IL_0e16: stfld          ShieldWidget::screenRect
+  IL_0e1b: br.s           3646
+  IL_0e1d: ldarg.0        
+  IL_0e1e: ldc.r4         0.0
+  IL_0e23: ldc.r4         0.0
+  IL_0e28: call           UnityEngine.Screen::get_width
+  IL_0e2d: conv.r4        
+  IL_0e2e: call           UnityEngine.Screen::get_height
+  IL_0e33: conv.r4        
+  IL_0e34: newobj         UnityEngine.Rect::.ctor
+  IL_0e39: stfld          ShieldWidget::screenRect
+  IL_0e3e: ldarg.0        
+  IL_0e3f: ldc.r4         0.0
+  IL_0e44: stfld          ShieldWidget::weaponOffsetHeight
+  IL_0e49: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0e4e: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_0e53: brfalse.s      3733
+  IL_0e55: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0e5a: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUD
+  IL_0e5f: brfalse.s      3733
+  IL_0e61: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0e66: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUDUndockedOffsetWeapon
+  IL_0e6b: brtrue.s       3705
+  IL_0e6d: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0e72: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUDDocked
+  IL_0e77: brfalse.s      3733
+  IL_0e79: ldarg.0        
+  IL_0e7a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0e7f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_0e84: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::get_LargeHUD
+  IL_0e89: callvirt       DaggerfallWorkshop.Game.UserInterface.HUDLarge::get_ScreenHeight
+  IL_0e8e: conv.i4        
+  IL_0e8f: conv.r4        
+  IL_0e90: stfld          ShieldWidget::weaponOffsetHeight
+  IL_0e95: ldarg.0        
+  IL_0e96: ldfld          ShieldWidget::screenRect
+  IL_0e9b: ldarg.0        
+  IL_0e9c: ldfld          ShieldWidget::screenRectLast
+  IL_0ea1: call           UnityEngine.Rect::op_Inequality
+  IL_0ea6: brtrue.s       3766
+  IL_0ea8: ldarg.0        
+  IL_0ea9: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_0eae: ldarg.0        
+  IL_0eaf: ldfld          ShieldWidget::weaponOffsetHeightLast
+  IL_0eb4: beq.s          3772
+  IL_0eb6: ldarg.0        
+  IL_0eb7: call           ShieldWidget::RefreshShield
+  IL_0ebc: ldarg.0        
+  IL_0ebd: ldarg.0        
+  IL_0ebe: ldfld          ShieldWidget::screenRect
+  IL_0ec3: stfld          ShieldWidget::screenRectLast
+  IL_0ec8: ldarg.0        
+  IL_0ec9: ldarg.0        
+  IL_0eca: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_0ecf: stfld          ShieldWidget::weaponOffsetHeightLast
+  IL_0ed4: ldloc.1        
+  IL_0ed5: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0eda: ldloc.1        
+  IL_0edb: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_0ee0: add            
+  IL_0ee1: stloc.2        
+  IL_0ee2: ldarg.0        
+  IL_0ee3: ldfld          ShieldWidget::lastTemplate
+  IL_0ee8: ldloc.2        
+  IL_0ee9: beq.s          3860
+  IL_0eeb: ldarg.0        
+  IL_0eec: ldloc.1        
+  IL_0eed: call           ShieldWidget::UpdateShieldTextures
+  IL_0ef2: ldarg.0        
+  IL_0ef3: call           ShieldWidget::RefreshShield
+  IL_0ef8: ldarg.0        
+  IL_0ef9: ldloc.2        
+  IL_0efa: stfld          ShieldWidget::lastTemplate
+  IL_0eff: ldarg.0        
+  IL_0f00: ldc.i4.0       
+  IL_0f01: stfld          ShieldWidget::attacked
+  IL_0f06: ldarg.0        
+  IL_0f07: ldc.i4.0       
+  IL_0f08: stfld          ShieldWidget::sheathed
+  IL_0f0d: ldarg.0        
+  IL_0f0e: ldc.i4.0       
+  IL_0f0f: stfld          ShieldWidget::spelled
+  IL_0f14: ldloc.0        
+  IL_0f15: brfalse.s      3923
+  IL_0f17: ldarg.0        
+  IL_0f18: ldfld          ShieldWidget::attacked
+  IL_0f1d: brtrue.s       3978
+  IL_0f1f: ldarg.0        
+  IL_0f20: ldc.i4.1       
+  IL_0f21: stfld          ShieldWidget::attacked
+  IL_0f26: ldarg.0        
+  IL_0f27: ldfld          ShieldWidget::whenAttacking
+  IL_0f2c: ldc.i4.1       
+  IL_0f2d: beq.s          3896
+  IL_0f2f: ldarg.0        
+  IL_0f30: ldfld          ShieldWidget::whenAttacking
+  IL_0f35: ldc.i4.2       
+  IL_0f36: bne.un.s       3904
+  IL_0f38: ldarg.0        
+  IL_0f39: call           ShieldWidget::SetAttack
+  IL_0f3e: br.s           3910
+  IL_0f40: ldarg.0        
+  IL_0f41: call           ShieldWidget::SetGuard
+  IL_0f46: ldarg.0        
+  IL_0f47: ldc.r4         0.0
+  IL_0f4c: stfld          ShieldWidget::attackDelayTimer
+  IL_0f51: br.s           3978
+  IL_0f53: ldarg.0        
+  IL_0f54: ldfld          ShieldWidget::attacked
+  IL_0f59: brfalse.s      3978
+  IL_0f5b: ldarg.0        
+  IL_0f5c: ldfld          ShieldWidget::attackDelayTimer
+  IL_0f61: ldarg.0        
+  IL_0f62: ldfld          ShieldWidget::attackDelayTime
+  IL_0f67: ble.un.s       3960
+  IL_0f69: ldarg.0        
+  IL_0f6a: ldc.i4.0       
+  IL_0f6b: stfld          ShieldWidget::attacked
+  IL_0f70: ldarg.0        
+  IL_0f71: call           ShieldWidget::RefreshShield
+  IL_0f76: br.s           3978
+  IL_0f78: ldarg.0        
+  IL_0f79: ldarg.0        
+  IL_0f7a: ldfld          ShieldWidget::attackDelayTimer
+  IL_0f7f: call           UnityEngine.Time::get_deltaTime
+  IL_0f84: add            
+  IL_0f85: stfld          ShieldWidget::attackDelayTimer
+  IL_0f8a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f8f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerSpellCasting
+  IL_0f94: callvirt       DaggerfallWorkshop.Game.FPSSpellCasting::get_IsPlayingAnim
+  IL_0f99: brtrue.s       4012
+  IL_0f9b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0fa0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0fa5: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::get_HasReadySpell
+  IL_0faa: brfalse.s      4064
+  IL_0fac: ldloc.0        
+  IL_0fad: brtrue.s       4064
+  IL_0faf: ldarg.0        
+  IL_0fb0: ldfld          ShieldWidget::spelled
+  IL_0fb5: brtrue.s       4088
+  IL_0fb7: ldarg.0        
+  IL_0fb8: ldc.i4.1       
+  IL_0fb9: stfld          ShieldWidget::spelled
+  IL_0fbe: ldarg.0        
+  IL_0fbf: ldfld          ShieldWidget::whenCasting
+  IL_0fc4: ldc.i4.1       
+  IL_0fc5: beq.s          4048
+  IL_0fc7: ldarg.0        
+  IL_0fc8: ldfld          ShieldWidget::whenCasting
+  IL_0fcd: ldc.i4.2       
+  IL_0fce: bne.un.s       4056
+  IL_0fd0: ldarg.0        
+  IL_0fd1: call           ShieldWidget::SetAttack
+  IL_0fd6: br.s           4088
+  IL_0fd8: ldarg.0        
+  IL_0fd9: call           ShieldWidget::SetGuard
+  IL_0fde: br.s           4088
+  IL_0fe0: ldloc.0        
+  IL_0fe1: brtrue.s       4088
+  IL_0fe3: ldarg.0        
+  IL_0fe4: ldfld          ShieldWidget::spelled
+  IL_0fe9: brfalse.s      4088
+  IL_0feb: ldarg.0        
+  IL_0fec: ldc.i4.0       
+  IL_0fed: stfld          ShieldWidget::spelled
+  IL_0ff2: ldarg.0        
+  IL_0ff3: call           ShieldWidget::RefreshShield
+  IL_0ff8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ffd: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_1002: ldfld          DaggerfallWorkshop.Game.WeaponManager::Sheathed
+  IL_1007: brfalse.s      4188
+  IL_1009: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_100e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerSpellCasting
+  IL_1013: callvirt       DaggerfallWorkshop.Game.FPSSpellCasting::get_IsPlayingAnim
+  IL_1018: brtrue.s       4188
+  IL_101a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_101f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_1024: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::get_HasReadySpell
+  IL_1029: brtrue.s       4188
+  IL_102b: ldarg.0        
+  IL_102c: ldfld          ShieldWidget::sheathed
+  IL_1031: brtrue.s       4243
+  IL_1033: ldarg.0        
+  IL_1034: ldc.i4.1       
+  IL_1035: stfld          ShieldWidget::sheathed
+  IL_103a: ldarg.0        
+  IL_103b: ldfld          ShieldWidget::whenSheathed
+  IL_1040: ldc.i4.1       
+  IL_1041: beq.s          4172
+  IL_1043: ldarg.0        
+  IL_1044: ldfld          ShieldWidget::whenSheathed
+  IL_1049: ldc.i4.2       
+  IL_104a: bne.un.s       4180
+  IL_104c: ldarg.0        
+  IL_104d: call           ShieldWidget::SetAttack
+  IL_1052: br.s           4243
+  IL_1054: ldarg.0        
+  IL_1055: call           ShieldWidget::SetGuard
+  IL_105a: br.s           4243
+  IL_105c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1061: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerSpellCasting
+  IL_1066: callvirt       DaggerfallWorkshop.Game.FPSSpellCasting::get_IsPlayingAnim
+  IL_106b: brtrue.s       4243
+  IL_106d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1072: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_1077: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::get_HasReadySpell
+  IL_107c: brtrue.s       4243
+  IL_107e: ldarg.0        
+  IL_107f: ldfld          ShieldWidget::sheathed
+  IL_1084: brfalse.s      4243
+  IL_1086: ldarg.0        
+  IL_1087: ldc.i4.0       
+  IL_1088: stfld          ShieldWidget::sheathed
+  IL_108d: ldarg.0        
+  IL_108e: call           ShieldWidget::RefreshShield
+  IL_1093: ldloca.s       local(0x0003)
+  IL_1095: ldarg.0        
+  IL_1096: ldflda         ShieldWidget::shieldPositionCurrent
+  IL_109b: call           UnityEngine.Rect::get_x
+  IL_10a0: ldarg.0        
+  IL_10a1: ldflda         ShieldWidget::shieldPositionCurrent
+  IL_10a6: call           UnityEngine.Rect::get_y
+  IL_10ab: call           UnityEngine.Vector2::.ctor
+  IL_10b0: ldloca.s       local(0x0004)
+  IL_10b2: ldarg.0        
+  IL_10b3: ldflda         ShieldWidget::shieldPositionTarget
+  IL_10b8: call           UnityEngine.Rect::get_x
+  IL_10bd: ldarg.0        
+  IL_10be: ldflda         ShieldWidget::shieldPositionTarget
+  IL_10c3: call           UnityEngine.Rect::get_y
+  IL_10c8: call           UnityEngine.Vector2::.ctor
+  IL_10cd: ldloc.3        
+  IL_10ce: ldloc.s        local(0x0004)
+  IL_10d0: call           UnityEngine.Time::get_deltaTime
+  IL_10d5: ldarg.0        
+  IL_10d6: call           ShieldWidget::get_offsetSpeedLive
+  IL_10db: mul            
+  IL_10dc: call           UnityEngine.Vector2::MoveTowards
+  IL_10e1: stloc.3        
+  IL_10e2: ldarg.0        
+  IL_10e3: ldloc.3        
+  IL_10e4: ldfld          UnityEngine.Vector2::x
+  IL_10e9: ldloc.3        
+  IL_10ea: ldfld          UnityEngine.Vector2::y
+  IL_10ef: ldarg.0        
+  IL_10f0: ldflda         ShieldWidget::shieldPositionTarget
+  IL_10f5: call           UnityEngine.Rect::get_width
+  IL_10fa: ldarg.0        
+  IL_10fb: ldflda         ShieldWidget::shieldPositionTarget
+  IL_1100: call           UnityEngine.Rect::get_height
+  IL_1105: newobj         UnityEngine.Rect::.ctor
+  IL_110a: stfld          ShieldWidget::shieldPositionCurrent
+  IL_110f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1114: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_1119: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_Speed
+  IL_111e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1123: callvirt       DaggerfallWorkshop.Game.GameManager::get_SpeedChanger
+  IL_1128: callvirt       DaggerfallWorkshop.Game.PlayerSpeedChanger::GetBaseSpeed
+  IL_112d: stloc.s        local(0x0005)
+  IL_112f: ldloc.s        local(0x0005)
+  IL_1131: div            
+  IL_1132: stloc.s        local(0x0006)
+  IL_1134: ldarg.0        
+  IL_1135: ldfld          ShieldWidget::bob
+  IL_113a: brfalse        4915
+  IL_113f: call           UnityEngine.Vector2::get_zero
+  IL_1144: stloc.s        local(0x0008)
+  IL_1146: ldloc.0        
+  IL_1147: brtrue         4850
+  IL_114c: ldarg.0        
+  IL_114d: ldfld          ShieldWidget::shieldPositionCurrent
+  IL_1152: ldarg.0        
+  IL_1153: ldfld          ShieldWidget::shieldPositionTarget
+  IL_1158: call           UnityEngine.Rect::op_Equality
+  IL_115d: brfalse        4850
+  IL_1162: ldarg.0        
+  IL_1163: ldfld          ShieldWidget::animating
+  IL_1168: brtrue         4850
+  IL_116d: ldarg.0        
+  IL_116e: ldfld          ShieldWidget::bobShape
+  IL_1173: stloc.s        local(0x0009)
+  IL_1175: ldc.r4         1.0
+  IL_117a: stloc.s        local(0x000A)
+  IL_117c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1181: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_1186: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsGrounded
+  IL_118b: brtrue.s       4500
+  IL_118d: ldc.r4         0.0
+  IL_1192: stloc.s        local(0x000A)
+  IL_1194: ldarg.0        
+  IL_1195: ldarg.0        
+  IL_1196: ldfld          ShieldWidget::moveSmooth
+  IL_119b: ldloc.s        local(0x000A)
+  IL_119d: call           UnityEngine.Time::get_deltaTime
+  IL_11a2: ldarg.0        
+  IL_11a3: ldfld          ShieldWidget::moveSmoothSpeed
+  IL_11a8: mul            
+  IL_11a9: call           UnityEngine.Mathf::MoveTowards
+  IL_11ae: stfld          ShieldWidget::moveSmooth
+  IL_11b3: ldloc.s        local(0x0006)
+  IL_11b5: stloc.s        local(0x000B)
+  IL_11b7: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11bc: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_11c1: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsCrouching
+  IL_11c6: brfalse.s      4562
+  IL_11c8: ldloc.s        local(0x000B)
+  IL_11ca: ldc.r4         0.5
+  IL_11cf: mul            
+  IL_11d0: stloc.s        local(0x000B)
+  IL_11d2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11d7: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_11dc: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsRiding
+  IL_11e1: brfalse.s      4589
+  IL_11e3: ldloc.s        local(0x000B)
+  IL_11e5: ldc.r4         0.5
+  IL_11ea: mul            
+  IL_11eb: stloc.s        local(0x000B)
+  IL_11ed: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11f2: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_11f7: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsStandingStill
+  IL_11fc: brfalse.s      4630
+  IL_11fe: ldarg.0        
+  IL_11ff: ldfld          ShieldWidget::bobWhileIdle
+  IL_1204: brfalse.s      4623
+  IL_1206: ldc.r4         0.10000000149011612
+  IL_120b: stloc.s        local(0x000B)
+  IL_120d: br.s           4630
+  IL_120f: ldc.r4         0.0
+  IL_1214: stloc.s        local(0x000B)
+  IL_1216: ldloc.s        local(0x0005)
+  IL_1218: ldc.r4         1.25
+  IL_121d: mul            
+  IL_121e: ldloc.s        local(0x000B)
+  IL_1220: mul            
+  IL_1221: ldarg.0        
+  IL_1222: ldfld          ShieldWidget::bobLength
+  IL_1227: mul            
+  IL_1228: stloc.s        local(0x000C)
+  IL_122a: ldloc.s        local(0x000C)
+  IL_122c: ldc.r4         2.0
+  IL_1231: mul            
+  IL_1232: stloc.s        local(0x000D)
+  IL_1234: ldc.r4         0.009999999776482582
+  IL_1239: stloc.s        local(0x000E)
+  IL_123b: ldloca.s       local(0x000F)
+  IL_123d: ldarg.0        
+  IL_123e: ldflda         ShieldWidget::screenRect
+  IL_1243: call           UnityEngine.Rect::get_width
+  IL_1248: ldloc.s        local(0x000E)
+  IL_124a: mul            
+  IL_124b: ldloc.s        local(0x000B)
+  IL_124d: mul            
+  IL_124e: ldarg.0        
+  IL_124f: ldfld          ShieldWidget::bobSizeXMod
+  IL_1254: mul            
+  IL_1255: ldarg.0        
+  IL_1256: ldflda         ShieldWidget::screenRect
+  IL_125b: call           UnityEngine.Rect::get_height
+  IL_1260: ldloc.s        local(0x000E)
+  IL_1262: mul            
+  IL_1263: ldloc.s        local(0x000B)
+  IL_1265: mul            
+  IL_1266: ldarg.0        
+  IL_1267: ldfld          ShieldWidget::bobSizeYMod
+  IL_126c: mul            
+  IL_126d: call           UnityEngine.Vector2::.ctor
+  IL_1272: ldc.r4         1.0
+  IL_1277: stloc.s        local(0x0010)
+  IL_1279: ldc.r4         1.0
+  IL_127e: stloc.s        local(0x0011)
+  IL_1280: ldarg.0        
+  IL_1281: ldfld          ShieldWidget::flipped
+  IL_1286: brfalse.s      4754
+  IL_1288: ldloc.s        local(0x0010)
+  IL_128a: ldc.r4         -1.0
+  IL_128f: mul            
+  IL_1290: stloc.s        local(0x0010)
+  IL_1292: ldarg.0        
+  IL_1293: ldfld          ShieldWidget::inertia
+  IL_1298: brfalse.s      4777
+  IL_129a: ldarg.0        
+  IL_129b: ldfld          ShieldWidget::animated
+  IL_12a0: brtrue.s       4777
+  IL_12a2: ldc.r4         0.0
+  IL_12a7: stloc.s        local(0x0010)
+  IL_12a9: ldloca.s       local(0x0008)
+  IL_12ab: ldloc.s        local(0x0010)
+  IL_12ad: ldarg.0        
+  IL_12ae: ldfld          ShieldWidget::bobOffset
+  IL_12b3: call           UnityEngine.Time::get_time
+  IL_12b8: ldloc.s        local(0x000C)
+  IL_12ba: mul            
+  IL_12bb: add            
+  IL_12bc: call           UnityEngine.Mathf::Sin
+  IL_12c1: add            
+  IL_12c2: ldloc.s        local(0x000F)
+  IL_12c4: ldfld          UnityEngine.Vector2::x
+  IL_12c9: neg            
+  IL_12ca: mul            
+  IL_12cb: ldloc.s        local(0x0011)
+  IL_12cd: ldarg.0        
+  IL_12ce: ldfld          ShieldWidget::bobOffset
+  IL_12d3: ldloc.s        local(0x0009)
+  IL_12d5: add            
+  IL_12d6: call           UnityEngine.Time::get_time
+  IL_12db: ldloc.s        local(0x000D)
+  IL_12dd: mul            
+  IL_12de: add            
+  IL_12df: call           UnityEngine.Mathf::Sin
+  IL_12e4: sub            
+  IL_12e5: ldloc.s        local(0x000F)
+  IL_12e7: ldfld          UnityEngine.Vector2::y
+  IL_12ec: mul            
+  IL_12ed: call           UnityEngine.Vector2::.ctor
+  IL_12f2: ldarg.0        
+  IL_12f3: ldarg.0        
+  IL_12f4: ldfld          ShieldWidget::bobSmooth
+  IL_12f9: ldloc.s        local(0x0008)
+  IL_12fb: call           UnityEngine.Time::get_deltaTime
+  IL_1300: ldarg.0        
+  IL_1301: ldfld          ShieldWidget::bobSmoothSpeed
+  IL_1306: mul            
+  IL_1307: call           UnityEngine.Vector2::MoveTowards
+  IL_130c: ldarg.0        
+  IL_130d: ldfld          ShieldWidget::moveSmooth
+  IL_1312: call           UnityEngine.Vector2::op_Multiply
+  IL_1317: stfld          ShieldWidget::bobSmooth
+  IL_131c: ldarg.0        
+  IL_131d: ldarg.0        
+  IL_131e: call           ShieldWidget::get_Position
+  IL_1323: ldarg.0        
+  IL_1324: ldfld          ShieldWidget::bobSmooth
+  IL_1329: call           UnityEngine.Vector2::op_Addition
+  IL_132e: call           ShieldWidget::set_Position
+  IL_1333: ldarg.0        
+  IL_1334: ldfld          ShieldWidget::inertia
+  IL_1339: brfalse        5545
+  IL_133e: ldloc.0        
+  IL_133f: brtrue.s       4964
+  IL_1341: ldarg.0        
+  IL_1342: ldfld          ShieldWidget::shieldPositionCurrent
+  IL_1347: ldarg.0        
+  IL_1348: ldfld          ShieldWidget::shieldPositionTarget
+  IL_134d: call           UnityEngine.Rect::op_Inequality
+  IL_1352: brtrue.s       4964
+  IL_1354: ldarg.0        
+  IL_1355: ldfld          ShieldWidget::animating
+  IL_135a: brtrue.s       4964
+  IL_135c: ldarg.0        
+  IL_135d: ldfld          ShieldWidget::frameCurrent
+  IL_1362: brfalse.s      5013
+  IL_1364: ldarg.0        
+  IL_1365: call           UnityEngine.Vector2::get_zero
+  IL_136a: stfld          ShieldWidget::inertiaCurrent
+  IL_136f: ldarg.0        
+  IL_1370: call           UnityEngine.Vector2::get_zero
+  IL_1375: stfld          ShieldWidget::inertiaTarget
+  IL_137a: ldarg.0        
+  IL_137b: call           UnityEngine.Vector2::get_zero
+  IL_1380: stfld          ShieldWidget::inertiaForwardCurrent
+  IL_1385: ldarg.0        
+  IL_1386: call           UnityEngine.Vector2::get_zero
+  IL_138b: stfld          ShieldWidget::inertiaForwardTarget
+  IL_1390: br             5545
+  IL_1395: ldc.r4         1.0
+  IL_139a: stloc.s        local(0x0012)
+  IL_139c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13a1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_13a6: callvirt       UnityEngine.GameObject::get_transform
+  IL_13ab: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13b0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_13b5: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_MoveDirection
+  IL_13ba: callvirt       UnityEngine.Transform::InverseTransformVector
+  IL_13bf: stloc.s        local(0x0013)
+  IL_13c1: ldloc.s        local(0x0013)
+  IL_13c3: ldfld          UnityEngine.Vector3::x
+  IL_13c8: ldc.r4         10.0
+  IL_13cd: div            
+  IL_13ce: ldc.r4         -1.0
+  IL_13d3: ldc.r4         1.0
+  IL_13d8: call           UnityEngine.Mathf::Clamp
+  IL_13dd: stloc.s        local(0x0014)
+  IL_13df: ldc.r4         0.0
+  IL_13e4: stloc.s        local(0x0015)
+  IL_13e6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13eb: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_13f0: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsGrounded
+  IL_13f5: brtrue.s       5141
+  IL_13f7: ldloc.s        local(0x0013)
+  IL_13f9: ldfld          UnityEngine.Vector3::y
+  IL_13fe: ldc.r4         10.0
+  IL_1403: div            
+  IL_1404: ldc.r4         -1.0
+  IL_1409: ldc.r4         1.0
+  IL_140e: call           UnityEngine.Mathf::Clamp
+  IL_1413: stloc.s        local(0x0015)
+  IL_1415: ldloc.s        local(0x0013)
+  IL_1417: ldfld          UnityEngine.Vector3::z
+  IL_141c: ldc.r4         10.0
+  IL_1421: div            
+  IL_1422: ldc.r4         -1.0
+  IL_1427: ldc.r4         1.0
+  IL_142c: call           UnityEngine.Mathf::Clamp
+  IL_1431: stloc.s        local(0x0016)
+  IL_1433: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1438: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMouseLook
+  IL_143d: ldfld          DaggerfallWorkshop.Game.PlayerMouseLook::cursorActive
+  IL_1442: brtrue.s       5202
+  IL_1444: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1449: ldc.i4.s       25
+  IL_144b: callvirt       DaggerfallWorkshop.Game.InputManager::HasAction
+  IL_1450: brfalse.s      5236
+  IL_1452: ldarg.0        
+  IL_1453: ldloc.s        local(0x0014)
+  IL_1455: neg            
+  IL_1456: ldc.r4         0.5
+  IL_145b: mul            
+  IL_145c: ldarg.0        
+  IL_145d: ldfld          ShieldWidget::inertiaScale
+  IL_1462: mul            
+  IL_1463: ldc.r4         0.0
+  IL_1468: newobj         UnityEngine.Vector2::.ctor
+  IL_146d: stfld          ShieldWidget::inertiaTarget
+  IL_1472: br.s           5300
+  IL_1474: ldarg.0        
+  IL_1475: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_147a: callvirt       DaggerfallWorkshop.Game.InputManager::get_LookX
+  IL_147f: ldloc.s        local(0x0014)
+  IL_1481: add            
+  IL_1482: neg            
+  IL_1483: ldc.r4         0.5
+  IL_1488: mul            
+  IL_1489: ldarg.0        
+  IL_148a: ldfld          ShieldWidget::inertiaScale
+  IL_148f: mul            
+  IL_1490: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1495: callvirt       DaggerfallWorkshop.Game.InputManager::get_LookY
+  IL_149a: ldloc.s        local(0x0015)
+  IL_149c: add            
+  IL_149d: ldc.r4         0.5
+  IL_14a2: mul            
+  IL_14a3: ldarg.0        
+  IL_14a4: ldfld          ShieldWidget::inertiaScale
+  IL_14a9: mul            
+  IL_14aa: newobj         UnityEngine.Vector2::.ctor
+  IL_14af: stfld          ShieldWidget::inertiaTarget
+  IL_14b4: ldarg.0        
+  IL_14b5: ldarg.0        
+  IL_14b6: ldfld          ShieldWidget::inertiaCurrent
+  IL_14bb: ldarg.0        
+  IL_14bc: ldfld          ShieldWidget::inertiaTarget
+  IL_14c1: call           UnityEngine.Vector2::Distance
+  IL_14c6: ldarg.0        
+  IL_14c7: ldfld          ShieldWidget::inertiaScale
+  IL_14cc: div            
+  IL_14cd: stfld          ShieldWidget::inertiaSpeedMod
+  IL_14d2: ldarg.0        
+  IL_14d3: ldfld          ShieldWidget::inertiaTarget
+  IL_14d8: call           UnityEngine.Vector2::get_zero
+  IL_14dd: call           UnityEngine.Vector2::op_Inequality
+  IL_14e2: brfalse.s      5355
+  IL_14e4: ldc.r4         3.0
+  IL_14e9: stloc.s        local(0x0012)
+  IL_14eb: ldarg.0        
+  IL_14ec: ldarg.0        
+  IL_14ed: ldfld          ShieldWidget::inertiaCurrent
+  IL_14f2: ldarg.0        
+  IL_14f3: ldfld          ShieldWidget::inertiaTarget
+  IL_14f8: call           UnityEngine.Time::get_deltaTime
+  IL_14fd: ldarg.0        
+  IL_14fe: ldfld          ShieldWidget::inertiaSpeed
+  IL_1503: mul            
+  IL_1504: ldarg.0        
+  IL_1505: ldfld          ShieldWidget::inertiaSpeedMod
+  IL_150a: mul            
+  IL_150b: ldloc.s        local(0x0012)
+  IL_150d: mul            
+  IL_150e: call           UnityEngine.Vector2::MoveTowards
+  IL_1513: stfld          ShieldWidget::inertiaCurrent
+  IL_1518: ldarg.0        
+  IL_1519: ldarg.0        
+  IL_151a: call           ShieldWidget::get_Position
+  IL_151f: ldarg.0        
+  IL_1520: ldfld          ShieldWidget::inertiaCurrent
+  IL_1525: call           UnityEngine.Vector2::op_Addition
+  IL_152a: call           ShieldWidget::set_Position
+  IL_152f: ldc.r4         1.0
+  IL_1534: stloc.s        local(0x0012)
+  IL_1536: ldarg.0        
+  IL_1537: ldfld          ShieldWidget::inertiaForwardTarget
+  IL_153c: call           UnityEngine.Vector2::get_zero
+  IL_1541: call           UnityEngine.Vector2::op_Inequality
+  IL_1546: brfalse.s      5455
+  IL_1548: ldc.r4         3.0
+  IL_154d: stloc.s        local(0x0012)
+  IL_154f: ldarg.0        
+  IL_1550: call           UnityEngine.Vector2::get_one
+  IL_1555: ldloc.s        local(0x0016)
+  IL_1557: call           UnityEngine.Vector2::op_Multiply
+  IL_155c: ldarg.0        
+  IL_155d: ldfld          ShieldWidget::inertiaForwardScale
+  IL_1562: call           UnityEngine.Vector2::op_Multiply
+  IL_1567: stfld          ShieldWidget::inertiaForwardTarget
+  IL_156c: ldarg.0        
+  IL_156d: ldarg.0        
+  IL_156e: ldfld          ShieldWidget::inertiaForwardCurrent
+  IL_1573: ldarg.0        
+  IL_1574: ldfld          ShieldWidget::inertiaForwardTarget
+  IL_1579: call           UnityEngine.Time::get_deltaTime
+  IL_157e: ldarg.0        
+  IL_157f: ldfld          ShieldWidget::inertiaForwardSpeed
+  IL_1584: mul            
+  IL_1585: ldloc.s        local(0x0012)
+  IL_1587: mul            
+  IL_1588: call           UnityEngine.Vector2::MoveTowards
+  IL_158d: stfld          ShieldWidget::inertiaForwardCurrent
+  IL_1592: ldarg.0        
+  IL_1593: ldarg.0        
+  IL_1594: call           ShieldWidget::get_Scale
+  IL_1599: ldarg.0        
+  IL_159a: ldfld          ShieldWidget::inertiaForwardCurrent
+  IL_159f: call           UnityEngine.Vector2::op_Addition
+  IL_15a4: call           ShieldWidget::set_Scale
+  IL_15a9: ldarg.0        
+  IL_15aa: ldfld          ShieldWidget::recoil
+  IL_15af: brfalse        5777
+  IL_15b4: ldloc.0        
+  IL_15b5: brtrue.s       5594
+  IL_15b7: ldarg.0        
+  IL_15b8: ldfld          ShieldWidget::shieldPositionCurrent
+  IL_15bd: ldarg.0        
+  IL_15be: ldfld          ShieldWidget::shieldPositionTarget
+  IL_15c3: call           UnityEngine.Rect::op_Inequality
+  IL_15c8: brtrue.s       5594
+  IL_15ca: ldarg.0        
+  IL_15cb: ldfld          ShieldWidget::animating
+  IL_15d0: brtrue.s       5594
+  IL_15d2: ldarg.0        
+  IL_15d3: ldfld          ShieldWidget::frameCurrent
+  IL_15d8: brfalse.s      5606
+  IL_15da: ldarg.0        
+  IL_15db: call           UnityEngine.Vector2::get_zero
+  IL_15e0: stfld          ShieldWidget::recoilCurrent
+  IL_15e5: ret            
+  IL_15e6: ldarg.0        
+  IL_15e7: ldfld          ShieldWidget::recoilCurrent
+  IL_15ec: call           UnityEngine.Vector2::get_zero
+  IL_15f1: call           UnityEngine.Vector2::op_Inequality
+  IL_15f6: brfalse.s      5680
+  IL_15f8: ldarg.0        
+  IL_15f9: ldflda         ShieldWidget::recoilCurrent
+  IL_15fe: call           UnityEngine.Vector2::get_magnitude
+  IL_1603: ldc.r4         0.5
+  IL_1608: div            
+  IL_1609: stloc.s        local(0x0018)
+  IL_160b: ldarg.0        
+  IL_160c: ldarg.0        
+  IL_160d: ldfld          ShieldWidget::recoilCurrent
+  IL_1612: call           UnityEngine.Vector2::get_zero
+  IL_1617: call           UnityEngine.Time::get_deltaTime
+  IL_161c: ldarg.0        
+  IL_161d: ldfld          ShieldWidget::recoilSpeed
+  IL_1622: mul            
+  IL_1623: ldloc.s        local(0x0018)
+  IL_1625: mul            
+  IL_1626: call           UnityEngine.Vector2::MoveTowards
+  IL_162b: stfld          ShieldWidget::recoilCurrent
+  IL_1630: ldarg.0        
+  IL_1631: ldfld          ShieldWidget::recoilCurrent
+  IL_1636: ldarg.0        
+  IL_1637: ldfld          ShieldWidget::recoilScale
+  IL_163c: call           UnityEngine.Vector2::op_Multiply
+  IL_1641: stloc.s        local(0x0017)
+  IL_1643: ldloca.s       local(0x0017)
+  IL_1645: ldloc.s        local(0x0017)
+  IL_1647: ldfld          UnityEngine.Vector2::x
+  IL_164c: ldc.r4         0.0
+  IL_1651: ldc.r4         0.5
+  IL_1656: call           UnityEngine.Mathf::Clamp
+  IL_165b: ldloc.s        local(0x0017)
+  IL_165d: ldfld          UnityEngine.Vector2::y
+  IL_1662: ldc.r4         0.0
+  IL_1667: ldc.r4         0.5
+  IL_166c: call           UnityEngine.Mathf::Clamp
+  IL_1671: call           UnityEngine.Vector2::.ctor
+  IL_1676: ldarg.0        
+  IL_1677: ldarg.0        
+  IL_1678: call           ShieldWidget::get_Scale
+  IL_167d: ldloc.s        local(0x0017)
+  IL_167f: call           UnityEngine.Vector2::op_Addition
+  IL_1684: call           ShieldWidget::set_Scale
+  IL_1689: ret            
+  IL_168a: ldarg.0        
+  IL_168b: ldc.i4.m1      
+  IL_168c: stfld          ShieldWidget::lastTemplate
+  IL_1691: ret            
+
+---- ShieldWidget::GetShieldRect rva=3494
+  maxstack=5 locals_sig=token(0x11000007) size=570
+  IL_16a0: ldarg.0        
+  IL_16a1: ldfld          ShieldWidget::shieldPositionCurrent
+  IL_16a6: stloc.0        
+  IL_16a7: ldloca.s       local(0x0000)
+  IL_16a9: dup            
+  IL_16aa: call           UnityEngine.Rect::get_x
+  IL_16af: ldarg.0        
+  IL_16b0: call           ShieldWidget::get_Position
+  IL_16b5: ldfld          UnityEngine.Vector2::x
+  IL_16ba: add            
+  IL_16bb: call           UnityEngine.Rect::set_x
+  IL_16c0: ldloca.s       local(0x0000)
+  IL_16c2: dup            
+  IL_16c3: call           UnityEngine.Rect::get_y
+  IL_16c8: ldarg.0        
+  IL_16c9: call           ShieldWidget::get_Position
+  IL_16ce: ldfld          UnityEngine.Vector2::y
+  IL_16d3: add            
+  IL_16d4: call           UnityEngine.Rect::set_y
+  IL_16d9: ldloca.s       local(0x0000)
+  IL_16db: dup            
+  IL_16dc: call           UnityEngine.Rect::get_width
+  IL_16e1: ldloca.s       local(0x0000)
+  IL_16e3: call           UnityEngine.Rect::get_width
+  IL_16e8: ldarg.0        
+  IL_16e9: call           ShieldWidget::get_Scale
+  IL_16ee: ldfld          UnityEngine.Vector2::x
+  IL_16f3: mul            
+  IL_16f4: add            
+  IL_16f5: call           UnityEngine.Rect::set_width
+  IL_16fa: ldloca.s       local(0x0000)
+  IL_16fc: dup            
+  IL_16fd: call           UnityEngine.Rect::get_height
+  IL_1702: ldloca.s       local(0x0000)
+  IL_1704: call           UnityEngine.Rect::get_height
+  IL_1709: ldarg.0        
+  IL_170a: call           ShieldWidget::get_Scale
+  IL_170f: ldfld          UnityEngine.Vector2::y
+  IL_1714: mul            
+  IL_1715: add            
+  IL_1716: call           UnityEngine.Rect::set_height
+  IL_171b: ldloca.s       local(0x0000)
+  IL_171d: dup            
+  IL_171e: call           UnityEngine.Rect::get_x
+  IL_1723: ldloca.s       local(0x0000)
+  IL_1725: call           UnityEngine.Rect::get_width
+  IL_172a: ldc.r4         0.5
+  IL_172f: mul            
+  IL_1730: sub            
+  IL_1731: call           UnityEngine.Rect::set_x
+  IL_1736: ldloca.s       local(0x0000)
+  IL_1738: dup            
+  IL_1739: call           UnityEngine.Rect::get_y
+  IL_173e: ldloca.s       local(0x0000)
+  IL_1740: call           UnityEngine.Rect::get_height
+  IL_1745: ldc.r4         0.5
+  IL_174a: mul            
+  IL_174b: sub            
+  IL_174c: call           UnityEngine.Rect::set_y
+  IL_1751: ldloca.s       local(0x0000)
+  IL_1753: dup            
+  IL_1754: call           UnityEngine.Rect::get_x
+  IL_1759: ldloca.s       local(0x0000)
+  IL_175b: call           UnityEngine.Rect::get_width
+  IL_1760: ldarg.0        
+  IL_1761: call           ShieldWidget::get_Offset
+  IL_1766: ldfld          UnityEngine.Vector2::x
+  IL_176b: mul            
+  IL_176c: add            
+  IL_176d: call           UnityEngine.Rect::set_x
+  IL_1772: ldloca.s       local(0x0000)
+  IL_1774: dup            
+  IL_1775: call           UnityEngine.Rect::get_y
+  IL_177a: ldloca.s       local(0x0000)
+  IL_177c: call           UnityEngine.Rect::get_height
+  IL_1781: ldarg.0        
+  IL_1782: call           ShieldWidget::get_Offset
+  IL_1787: ldfld          UnityEngine.Vector2::y
+  IL_178c: mul            
+  IL_178d: add            
+  IL_178e: call           UnityEngine.Rect::set_y
+  IL_1793: ldc.r4         0.0
+  IL_1798: stloc.1        
+  IL_1799: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_179e: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_17a3: brfalse.s      6112
+  IL_17a5: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_17aa: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUD
+  IL_17af: brfalse.s      6112
+  IL_17b1: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_17b6: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUDUndockedOffsetWeapon
+  IL_17bb: brtrue.s       6089
+  IL_17bd: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_17c2: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUDDocked
+  IL_17c7: brfalse.s      6112
+  IL_17c9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_17ce: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_17d3: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::get_LargeHUD
+  IL_17d8: callvirt       DaggerfallWorkshop.Game.UserInterface.HUDLarge::get_ScreenHeight
+  IL_17dd: conv.i4        
+  IL_17de: conv.r4        
+  IL_17df: stloc.1        
+  IL_17e0: ldloca.s       local(0x0000)
+  IL_17e2: ldloca.s       local(0x0000)
+  IL_17e4: call           UnityEngine.Rect::get_y
+  IL_17e9: ldarg.0        
+  IL_17ea: ldflda         ShieldWidget::screenRect
+  IL_17ef: call           UnityEngine.Rect::get_height
+  IL_17f4: ldloca.s       local(0x0000)
+  IL_17f6: call           UnityEngine.Rect::get_height
+  IL_17fb: sub            
+  IL_17fc: ldloc.1        
+  IL_17fd: sub            
+  IL_17fe: ldarg.0        
+  IL_17ff: ldflda         ShieldWidget::screenRect
+  IL_1804: call           UnityEngine.Rect::get_height
+  IL_1809: call           UnityEngine.Mathf::Clamp
+  IL_180e: call           UnityEngine.Rect::set_y
+  IL_1813: ldarg.0        
+  IL_1814: ldfld          ShieldWidget::animated
+  IL_1819: brfalse.s      6286
+  IL_181b: ldarg.0        
+  IL_181c: ldfld          ShieldWidget::flipped
+  IL_1821: brfalse.s      6254
+  IL_1823: ldloca.s       local(0x0000)
+  IL_1825: ldloca.s       local(0x0000)
+  IL_1827: call           UnityEngine.Rect::get_x
+  IL_182c: ldarg.0        
+  IL_182d: ldflda         ShieldWidget::screenRect
+  IL_1832: call           UnityEngine.Rect::get_x
+  IL_1837: ldarg.0        
+  IL_1838: ldflda         ShieldWidget::screenRect
+  IL_183d: call           UnityEngine.Rect::get_width
+  IL_1842: add            
+  IL_1843: ldloca.s       local(0x0000)
+  IL_1845: call           UnityEngine.Rect::get_width
+  IL_184a: sub            
+  IL_184b: ldarg.0        
+  IL_184c: ldflda         ShieldWidget::screenRect
+  IL_1851: call           UnityEngine.Rect::get_x
+  IL_1856: ldarg.0        
+  IL_1857: ldflda         ShieldWidget::screenRect
+  IL_185c: call           UnityEngine.Rect::get_width
+  IL_1861: add            
+  IL_1862: call           UnityEngine.Mathf::Clamp
+  IL_1867: call           UnityEngine.Rect::set_x
+  IL_186c: br.s           6286
+  IL_186e: ldloca.s       local(0x0000)
+  IL_1870: ldloca.s       local(0x0000)
+  IL_1872: call           UnityEngine.Rect::get_x
+  IL_1877: ldloca.s       local(0x0000)
+  IL_1879: call           UnityEngine.Rect::get_width
+  IL_187e: neg            
+  IL_187f: ldc.r4         0.0
+  IL_1884: call           UnityEngine.Mathf::Clamp
+  IL_1889: call           UnityEngine.Rect::set_x
+  IL_188e: ldarg.0        
+  IL_188f: ldfld          ShieldWidget::stepTransforms
+  IL_1894: brfalse.s      6360
+  IL_1896: ldarg.0        
+  IL_1897: ldfld          ShieldWidget::stepLength
+  IL_189c: conv.r4        
+  IL_189d: ldarg.0        
+  IL_189e: ldflda         ShieldWidget::screenRect
+  IL_18a3: call           UnityEngine.Rect::get_height
+  IL_18a8: ldc.r4         64.0
+  IL_18ad: div            
+  IL_18ae: mul            
+  IL_18af: stloc.2        
+  IL_18b0: ldloca.s       local(0x0000)
+  IL_18b2: ldloca.s       local(0x0000)
+  IL_18b4: call           UnityEngine.Rect::get_x
+  IL_18b9: ldloc.2        
+  IL_18ba: call           UnityEngine.Snapping::Snap
+  IL_18bf: call           UnityEngine.Rect::set_x
+  IL_18c4: ldloca.s       local(0x0000)
+  IL_18c6: ldloca.s       local(0x0000)
+  IL_18c8: call           UnityEngine.Rect::get_y
+  IL_18cd: ldloc.2        
+  IL_18ce: call           UnityEngine.Snapping::Snap
+  IL_18d3: call           UnityEngine.Rect::set_y
+  IL_18d8: ldloc.0        
+  IL_18d9: ret            
+
+---- ShieldWidget::RefreshShield rva=36da
+  maxstack=8 locals_sig=None size=53
+  IL_18db: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_18e0: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_18e5: ldfld          DaggerfallWorkshop.Game.WeaponManager::Sheathed
+  IL_18ea: brtrue.s       6402
+  IL_18ec: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_18f1: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_18f6: ldfld          DaggerfallWorkshop.Game.WeaponManager::ScreenWeapon
+  IL_18fb: callvirt       DaggerfallWorkshop.Game.FPSWeapon::IsAttacking
+  IL_1900: brfalse.s      6409
+  IL_1902: ldarg.0        
+  IL_1903: call           ShieldWidget::SetAttack
+  IL_1908: ret            
+  IL_1909: ldarg.0        
+  IL_190a: call           ShieldWidget::SetGuard
+  IL_190f: ret            
+
+---- ShieldWidget::SetGuard rva=3710
+  maxstack=6 locals_sig=None size=949
+  IL_191c: ldarg.0        
+  IL_191d: ldarg.0        
+  IL_191e: ldflda         ShieldWidget::screenRect
+  IL_1923: call           UnityEngine.Rect::get_width
+  IL_1928: conv.r4        
+  IL_1929: ldc.r4         320.0
+  IL_192e: div            
+  IL_192f: stfld          ShieldWidget::weaponScaleX
+  IL_1934: ldarg.0        
+  IL_1935: ldfld          ShieldWidget::lockAspectRatio
+  IL_193a: brfalse.s      6474
+  IL_193c: ldarg.0        
+  IL_193d: ldarg.0        
+  IL_193e: ldfld          ShieldWidget::weaponScaleX
+  IL_1943: stfld          ShieldWidget::weaponScaleY
+  IL_1948: br.s           6498
+  IL_194a: ldarg.0        
+  IL_194b: ldarg.0        
+  IL_194c: ldflda         ShieldWidget::screenRect
+  IL_1951: call           UnityEngine.Rect::get_height
+  IL_1956: conv.r4        
+  IL_1957: ldc.r4         200.0
+  IL_195c: div            
+  IL_195d: stfld          ShieldWidget::weaponScaleY
+  IL_1962: ldarg.0        
+  IL_1963: ldfld          ShieldWidget::animated
+  IL_1968: brfalse        6975
+  IL_196d: ldarg.0        
+  IL_196e: ldfld          ShieldWidget::frameCurrent
+  IL_1973: brfalse.s      6614
+  IL_1975: ldarg.0        
+  IL_1976: ldfld          ShieldWidget::animationDirection
+  IL_197b: ldc.i4.1       
+  IL_197c: bne.un.s       6561
+  IL_197e: ldarg.0        
+  IL_197f: ldc.i4.0       
+  IL_1980: stfld          ShieldWidget::frameCurrent
+  IL_1985: ldarg.0        
+  IL_1986: ldarg.0        
+  IL_1987: ldfld          ShieldWidget::shieldTextures
+  IL_198c: ldarg.0        
+  IL_198d: ldfld          ShieldWidget::indexCurrent
+  IL_1992: ldarg.0        
+  IL_1993: ldfld          ShieldWidget::frameCurrent
+  IL_1998: add            
+  IL_1999: ldelem.ref     
+  IL_199a: stfld          ShieldWidget::shieldTexture
+  IL_199f: br.s           6614
+  IL_19a1: ldarg.0        
+  IL_19a2: ldfld          ShieldWidget::animating
+  IL_19a7: brfalse.s      6581
+  IL_19a9: ldarg.0        
+  IL_19aa: ldarg.0        
+  IL_19ab: ldfld          ShieldWidget::animating
+  IL_19b0: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_19b5: ldarg.0        
+  IL_19b6: ldarg.0        
+  IL_19b7: ldc.i4.4       
+  IL_19b8: ldc.i4.0       
+  IL_19b9: ldarg.0        
+  IL_19ba: call           ShieldWidget::get_animationTimeLive
+  IL_19bf: call           ShieldWidget::AnimateShield
+  IL_19c4: stfld          ShieldWidget::animating
+  IL_19c9: ldarg.0        
+  IL_19ca: ldarg.0        
+  IL_19cb: ldfld          ShieldWidget::animating
+  IL_19d0: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_19d5: pop            
+  IL_19d6: ldarg.0        
+  IL_19d7: ldfld          ShieldWidget::flipped
+  IL_19dc: brfalse        6806
+  IL_19e1: ldarg.0        
+  IL_19e2: ldarg.0        
+  IL_19e3: ldflda         ShieldWidget::screenRect
+  IL_19e8: call           UnityEngine.Rect::get_x
+  IL_19ed: ldarg.0        
+  IL_19ee: ldflda         ShieldWidget::screenRect
+  IL_19f3: call           UnityEngine.Rect::get_width
+  IL_19f8: add            
+  IL_19f9: ldarg.0        
+  IL_19fa: ldflda         ShieldWidget::screenRect
+  IL_19ff: call           UnityEngine.Rect::get_width
+  IL_1a04: ldc.r4         0.5
+  IL_1a09: mul            
+  IL_1a0a: ldarg.0        
+  IL_1a0b: ldfld          ShieldWidget::offsetX
+  IL_1a10: mul            
+  IL_1a11: sub            
+  IL_1a12: ldarg.0        
+  IL_1a13: ldflda         ShieldWidget::screenRect
+  IL_1a18: call           UnityEngine.Rect::get_y
+  IL_1a1d: ldarg.0        
+  IL_1a1e: ldflda         ShieldWidget::screenRect
+  IL_1a23: call           UnityEngine.Rect::get_height
+  IL_1a28: add            
+  IL_1a29: ldarg.0        
+  IL_1a2a: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1a2f: sub            
+  IL_1a30: ldarg.0        
+  IL_1a31: ldflda         ShieldWidget::screenRect
+  IL_1a36: call           UnityEngine.Rect::get_height
+  IL_1a3b: ldc.r4         0.25
+  IL_1a40: mul            
+  IL_1a41: ldarg.0        
+  IL_1a42: ldfld          ShieldWidget::offsetY
+  IL_1a47: mul            
+  IL_1a48: sub            
+  IL_1a49: ldarg.0        
+  IL_1a4a: ldfld          ShieldWidget::shieldTexture
+  IL_1a4f: callvirt       UnityEngine.Texture::get_width
+  IL_1a54: conv.r4        
+  IL_1a55: ldarg.0        
+  IL_1a56: ldfld          ShieldWidget::scale
+  IL_1a5b: mul            
+  IL_1a5c: ldarg.0        
+  IL_1a5d: ldfld          ShieldWidget::weaponScaleX
+  IL_1a62: mul            
+  IL_1a63: ldarg.0        
+  IL_1a64: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1a69: div            
+  IL_1a6a: ldarg.0        
+  IL_1a6b: ldfld          ShieldWidget::shieldTexture
+  IL_1a70: callvirt       UnityEngine.Texture::get_height
+  IL_1a75: conv.r4        
+  IL_1a76: ldarg.0        
+  IL_1a77: ldfld          ShieldWidget::scale
+  IL_1a7c: mul            
+  IL_1a7d: ldarg.0        
+  IL_1a7e: ldfld          ShieldWidget::weaponScaleY
+  IL_1a83: mul            
+  IL_1a84: ldarg.0        
+  IL_1a85: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1a8a: div            
+  IL_1a8b: newobj         UnityEngine.Rect::.ctor
+  IL_1a90: stfld          ShieldWidget::shieldPositionTarget
+  IL_1a95: ret            
+  IL_1a96: ldarg.0        
+  IL_1a97: ldarg.0        
+  IL_1a98: ldflda         ShieldWidget::screenRect
+  IL_1a9d: call           UnityEngine.Rect::get_x
+  IL_1aa2: ldarg.0        
+  IL_1aa3: ldflda         ShieldWidget::screenRect
+  IL_1aa8: call           UnityEngine.Rect::get_width
+  IL_1aad: ldc.r4         0.5
+  IL_1ab2: mul            
+  IL_1ab3: ldarg.0        
+  IL_1ab4: ldfld          ShieldWidget::offsetX
+  IL_1ab9: mul            
+  IL_1aba: add            
+  IL_1abb: ldarg.0        
+  IL_1abc: ldflda         ShieldWidget::screenRect
+  IL_1ac1: call           UnityEngine.Rect::get_y
+  IL_1ac6: ldarg.0        
+  IL_1ac7: ldflda         ShieldWidget::screenRect
+  IL_1acc: call           UnityEngine.Rect::get_height
+  IL_1ad1: add            
+  IL_1ad2: ldarg.0        
+  IL_1ad3: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1ad8: sub            
+  IL_1ad9: ldarg.0        
+  IL_1ada: ldflda         ShieldWidget::screenRect
+  IL_1adf: call           UnityEngine.Rect::get_height
+  IL_1ae4: ldc.r4         0.25
+  IL_1ae9: mul            
+  IL_1aea: ldarg.0        
+  IL_1aeb: ldfld          ShieldWidget::offsetY
+  IL_1af0: mul            
+  IL_1af1: sub            
+  IL_1af2: ldarg.0        
+  IL_1af3: ldfld          ShieldWidget::shieldTexture
+  IL_1af8: callvirt       UnityEngine.Texture::get_width
+  IL_1afd: conv.r4        
+  IL_1afe: ldarg.0        
+  IL_1aff: ldfld          ShieldWidget::scale
+  IL_1b04: mul            
+  IL_1b05: ldarg.0        
+  IL_1b06: ldfld          ShieldWidget::weaponScaleX
+  IL_1b0b: mul            
+  IL_1b0c: ldarg.0        
+  IL_1b0d: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1b12: div            
+  IL_1b13: ldarg.0        
+  IL_1b14: ldfld          ShieldWidget::shieldTexture
+  IL_1b19: callvirt       UnityEngine.Texture::get_height
+  IL_1b1e: conv.r4        
+  IL_1b1f: ldarg.0        
+  IL_1b20: ldfld          ShieldWidget::scale
+  IL_1b25: mul            
+  IL_1b26: ldarg.0        
+  IL_1b27: ldfld          ShieldWidget::weaponScaleY
+  IL_1b2c: mul            
+  IL_1b2d: ldarg.0        
+  IL_1b2e: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1b33: div            
+  IL_1b34: newobj         UnityEngine.Rect::.ctor
+  IL_1b39: stfld          ShieldWidget::shieldPositionTarget
+  IL_1b3e: ret            
+  IL_1b3f: ldarg.0        
+  IL_1b40: ldfld          ShieldWidget::frameCurrent
+  IL_1b45: brfalse.s      7016
+  IL_1b47: ldarg.0        
+  IL_1b48: ldc.i4.0       
+  IL_1b49: stfld          ShieldWidget::frameCurrent
+  IL_1b4e: ldarg.0        
+  IL_1b4f: ldarg.0        
+  IL_1b50: ldfld          ShieldWidget::shieldTextures
+  IL_1b55: ldarg.0        
+  IL_1b56: ldfld          ShieldWidget::indexCurrent
+  IL_1b5b: ldarg.0        
+  IL_1b5c: ldfld          ShieldWidget::frameCurrent
+  IL_1b61: add            
+  IL_1b62: ldelem.ref     
+  IL_1b63: stfld          ShieldWidget::shieldTexture
+  IL_1b68: ldarg.0        
+  IL_1b69: ldfld          ShieldWidget::flipped
+  IL_1b6e: brfalse        7208
+  IL_1b73: ldarg.0        
+  IL_1b74: ldarg.0        
+  IL_1b75: ldflda         ShieldWidget::screenRect
+  IL_1b7a: call           UnityEngine.Rect::get_x
+  IL_1b7f: ldarg.0        
+  IL_1b80: ldflda         ShieldWidget::screenRect
+  IL_1b85: call           UnityEngine.Rect::get_width
+  IL_1b8a: add            
+  IL_1b8b: ldarg.0        
+  IL_1b8c: ldflda         ShieldWidget::screenRect
+  IL_1b91: call           UnityEngine.Rect::get_width
+  IL_1b96: ldc.r4         0.5
+  IL_1b9b: mul            
+  IL_1b9c: ldarg.0        
+  IL_1b9d: ldfld          ShieldWidget::offsetX
+  IL_1ba2: mul            
+  IL_1ba3: sub            
+  IL_1ba4: ldarg.0        
+  IL_1ba5: ldflda         ShieldWidget::screenRect
+  IL_1baa: call           UnityEngine.Rect::get_y
+  IL_1baf: ldarg.0        
+  IL_1bb0: ldflda         ShieldWidget::screenRect
+  IL_1bb5: call           UnityEngine.Rect::get_height
+  IL_1bba: add            
+  IL_1bbb: ldarg.0        
+  IL_1bbc: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1bc1: sub            
+  IL_1bc2: ldarg.0        
+  IL_1bc3: ldflda         ShieldWidget::screenRect
+  IL_1bc8: call           UnityEngine.Rect::get_height
+  IL_1bcd: ldc.r4         0.25
+  IL_1bd2: mul            
+  IL_1bd3: ldarg.0        
+  IL_1bd4: ldfld          ShieldWidget::offsetY
+  IL_1bd9: mul            
+  IL_1bda: sub            
+  IL_1bdb: ldarg.0        
+  IL_1bdc: ldfld          ShieldWidget::shieldTexture
+  IL_1be1: callvirt       UnityEngine.Texture::get_width
+  IL_1be6: conv.r4        
+  IL_1be7: ldarg.0        
+  IL_1be8: ldfld          ShieldWidget::scale
+  IL_1bed: mul            
+  IL_1bee: ldarg.0        
+  IL_1bef: ldfld          ShieldWidget::weaponScaleX
+  IL_1bf4: mul            
+  IL_1bf5: ldarg.0        
+  IL_1bf6: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1bfb: div            
+  IL_1bfc: ldarg.0        
+  IL_1bfd: ldfld          ShieldWidget::shieldTexture
+  IL_1c02: callvirt       UnityEngine.Texture::get_height
+  IL_1c07: conv.r4        
+  IL_1c08: ldarg.0        
+  IL_1c09: ldfld          ShieldWidget::scale
+  IL_1c0e: mul            
+  IL_1c0f: ldarg.0        
+  IL_1c10: ldfld          ShieldWidget::weaponScaleY
+  IL_1c15: mul            
+  IL_1c16: ldarg.0        
+  IL_1c17: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1c1c: div            
+  IL_1c1d: newobj         UnityEngine.Rect::.ctor
+  IL_1c22: stfld          ShieldWidget::shieldPositionTarget
+  IL_1c27: ret            
+  IL_1c28: ldarg.0        
+  IL_1c29: ldarg.0        
+  IL_1c2a: ldflda         ShieldWidget::screenRect
+  IL_1c2f: call           UnityEngine.Rect::get_x
+  IL_1c34: ldarg.0        
+  IL_1c35: ldflda         ShieldWidget::screenRect
+  IL_1c3a: call           UnityEngine.Rect::get_width
+  IL_1c3f: ldc.r4         0.5
+  IL_1c44: mul            
+  IL_1c45: ldarg.0        
+  IL_1c46: ldfld          ShieldWidget::offsetX
+  IL_1c4b: mul            
+  IL_1c4c: add            
+  IL_1c4d: ldarg.0        
+  IL_1c4e: ldflda         ShieldWidget::screenRect
+  IL_1c53: call           UnityEngine.Rect::get_y
+  IL_1c58: ldarg.0        
+  IL_1c59: ldflda         ShieldWidget::screenRect
+  IL_1c5e: call           UnityEngine.Rect::get_height
+  IL_1c63: add            
+  IL_1c64: ldarg.0        
+  IL_1c65: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1c6a: sub            
+  IL_1c6b: ldarg.0        
+  IL_1c6c: ldflda         ShieldWidget::screenRect
+  IL_1c71: call           UnityEngine.Rect::get_height
+  IL_1c76: ldc.r4         0.25
+  IL_1c7b: mul            
+  IL_1c7c: ldarg.0        
+  IL_1c7d: ldfld          ShieldWidget::offsetY
+  IL_1c82: mul            
+  IL_1c83: sub            
+  IL_1c84: ldarg.0        
+  IL_1c85: ldfld          ShieldWidget::shieldTexture
+  IL_1c8a: callvirt       UnityEngine.Texture::get_width
+  IL_1c8f: conv.r4        
+  IL_1c90: ldarg.0        
+  IL_1c91: ldfld          ShieldWidget::scale
+  IL_1c96: mul            
+  IL_1c97: ldarg.0        
+  IL_1c98: ldfld          ShieldWidget::weaponScaleX
+  IL_1c9d: mul            
+  IL_1c9e: ldarg.0        
+  IL_1c9f: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1ca4: div            
+  IL_1ca5: ldarg.0        
+  IL_1ca6: ldfld          ShieldWidget::shieldTexture
+  IL_1cab: callvirt       UnityEngine.Texture::get_height
+  IL_1cb0: conv.r4        
+  IL_1cb1: ldarg.0        
+  IL_1cb2: ldfld          ShieldWidget::scale
+  IL_1cb7: mul            
+  IL_1cb8: ldarg.0        
+  IL_1cb9: ldfld          ShieldWidget::weaponScaleY
+  IL_1cbe: mul            
+  IL_1cbf: ldarg.0        
+  IL_1cc0: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1cc5: div            
+  IL_1cc6: newobj         UnityEngine.Rect::.ctor
+  IL_1ccb: stfld          ShieldWidget::shieldPositionTarget
+  IL_1cd0: ret            
+
+---- ShieldWidget::SetAttack rva=3ad4
+  maxstack=6 locals_sig=None size=1377
+  IL_1ce0: ldarg.0        
+  IL_1ce1: ldarg.0        
+  IL_1ce2: ldflda         ShieldWidget::screenRect
+  IL_1ce7: call           UnityEngine.Rect::get_width
+  IL_1cec: conv.r4        
+  IL_1ced: ldc.r4         320.0
+  IL_1cf2: div            
+  IL_1cf3: stfld          ShieldWidget::weaponScaleX
+  IL_1cf8: ldarg.0        
+  IL_1cf9: ldfld          ShieldWidget::lockAspectRatio
+  IL_1cfe: brfalse.s      7438
+  IL_1d00: ldarg.0        
+  IL_1d01: ldarg.0        
+  IL_1d02: ldfld          ShieldWidget::weaponScaleX
+  IL_1d07: stfld          ShieldWidget::weaponScaleY
+  IL_1d0c: br.s           7462
+  IL_1d0e: ldarg.0        
+  IL_1d0f: ldarg.0        
+  IL_1d10: ldflda         ShieldWidget::screenRect
+  IL_1d15: call           UnityEngine.Rect::get_height
+  IL_1d1a: conv.r4        
+  IL_1d1b: ldc.r4         200.0
+  IL_1d20: div            
+  IL_1d21: stfld          ShieldWidget::weaponScaleY
+  IL_1d26: ldarg.0        
+  IL_1d27: ldfld          ShieldWidget::animated
+  IL_1d2c: brfalse        7940
+  IL_1d31: ldarg.0        
+  IL_1d32: ldfld          ShieldWidget::frameCurrent
+  IL_1d37: ldc.i4.4       
+  IL_1d38: beq.s          7579
+  IL_1d3a: ldarg.0        
+  IL_1d3b: ldfld          ShieldWidget::animationDirection
+  IL_1d40: ldc.i4.2       
+  IL_1d41: bne.un.s       7526
+  IL_1d43: ldarg.0        
+  IL_1d44: ldc.i4.4       
+  IL_1d45: stfld          ShieldWidget::frameCurrent
+  IL_1d4a: ldarg.0        
+  IL_1d4b: ldarg.0        
+  IL_1d4c: ldfld          ShieldWidget::shieldTextures
+  IL_1d51: ldarg.0        
+  IL_1d52: ldfld          ShieldWidget::indexCurrent
+  IL_1d57: ldarg.0        
+  IL_1d58: ldfld          ShieldWidget::frameCurrent
+  IL_1d5d: add            
+  IL_1d5e: ldelem.ref     
+  IL_1d5f: stfld          ShieldWidget::shieldTexture
+  IL_1d64: br.s           7579
+  IL_1d66: ldarg.0        
+  IL_1d67: ldfld          ShieldWidget::animating
+  IL_1d6c: brfalse.s      7546
+  IL_1d6e: ldarg.0        
+  IL_1d6f: ldarg.0        
+  IL_1d70: ldfld          ShieldWidget::animating
+  IL_1d75: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_1d7a: ldarg.0        
+  IL_1d7b: ldarg.0        
+  IL_1d7c: ldc.i4.0       
+  IL_1d7d: ldc.i4.4       
+  IL_1d7e: ldarg.0        
+  IL_1d7f: call           ShieldWidget::get_animationTimeLive
+  IL_1d84: call           ShieldWidget::AnimateShield
+  IL_1d89: stfld          ShieldWidget::animating
+  IL_1d8e: ldarg.0        
+  IL_1d8f: ldarg.0        
+  IL_1d90: ldfld          ShieldWidget::animating
+  IL_1d95: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_1d9a: pop            
+  IL_1d9b: ldarg.0        
+  IL_1d9c: ldfld          ShieldWidget::flipped
+  IL_1da1: brfalse        7771
+  IL_1da6: ldarg.0        
+  IL_1da7: ldarg.0        
+  IL_1da8: ldflda         ShieldWidget::screenRect
+  IL_1dad: call           UnityEngine.Rect::get_x
+  IL_1db2: ldarg.0        
+  IL_1db3: ldflda         ShieldWidget::screenRect
+  IL_1db8: call           UnityEngine.Rect::get_width
+  IL_1dbd: add            
+  IL_1dbe: ldarg.0        
+  IL_1dbf: ldflda         ShieldWidget::screenRect
+  IL_1dc4: call           UnityEngine.Rect::get_width
+  IL_1dc9: ldc.r4         0.5
+  IL_1dce: mul            
+  IL_1dcf: ldarg.0        
+  IL_1dd0: ldfld          ShieldWidget::offsetX
+  IL_1dd5: mul            
+  IL_1dd6: sub            
+  IL_1dd7: ldarg.0        
+  IL_1dd8: ldflda         ShieldWidget::screenRect
+  IL_1ddd: call           UnityEngine.Rect::get_y
+  IL_1de2: ldarg.0        
+  IL_1de3: ldflda         ShieldWidget::screenRect
+  IL_1de8: call           UnityEngine.Rect::get_height
+  IL_1ded: add            
+  IL_1dee: ldarg.0        
+  IL_1def: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1df4: sub            
+  IL_1df5: ldarg.0        
+  IL_1df6: ldflda         ShieldWidget::screenRect
+  IL_1dfb: call           UnityEngine.Rect::get_height
+  IL_1e00: ldc.r4         0.25
+  IL_1e05: mul            
+  IL_1e06: ldarg.0        
+  IL_1e07: ldfld          ShieldWidget::offsetY
+  IL_1e0c: mul            
+  IL_1e0d: sub            
+  IL_1e0e: ldarg.0        
+  IL_1e0f: ldfld          ShieldWidget::shieldTexture
+  IL_1e14: callvirt       UnityEngine.Texture::get_width
+  IL_1e19: conv.r4        
+  IL_1e1a: ldarg.0        
+  IL_1e1b: ldfld          ShieldWidget::scale
+  IL_1e20: mul            
+  IL_1e21: ldarg.0        
+  IL_1e22: ldfld          ShieldWidget::weaponScaleX
+  IL_1e27: mul            
+  IL_1e28: ldarg.0        
+  IL_1e29: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1e2e: div            
+  IL_1e2f: ldarg.0        
+  IL_1e30: ldfld          ShieldWidget::shieldTexture
+  IL_1e35: callvirt       UnityEngine.Texture::get_height
+  IL_1e3a: conv.r4        
+  IL_1e3b: ldarg.0        
+  IL_1e3c: ldfld          ShieldWidget::scale
+  IL_1e41: mul            
+  IL_1e42: ldarg.0        
+  IL_1e43: ldfld          ShieldWidget::weaponScaleY
+  IL_1e48: mul            
+  IL_1e49: ldarg.0        
+  IL_1e4a: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1e4f: div            
+  IL_1e50: newobj         UnityEngine.Rect::.ctor
+  IL_1e55: stfld          ShieldWidget::shieldPositionTarget
+  IL_1e5a: ret            
+  IL_1e5b: ldarg.0        
+  IL_1e5c: ldarg.0        
+  IL_1e5d: ldflda         ShieldWidget::screenRect
+  IL_1e62: call           UnityEngine.Rect::get_x
+  IL_1e67: ldarg.0        
+  IL_1e68: ldflda         ShieldWidget::screenRect
+  IL_1e6d: call           UnityEngine.Rect::get_width
+  IL_1e72: ldc.r4         0.5
+  IL_1e77: mul            
+  IL_1e78: ldarg.0        
+  IL_1e79: ldfld          ShieldWidget::offsetX
+  IL_1e7e: mul            
+  IL_1e7f: add            
+  IL_1e80: ldarg.0        
+  IL_1e81: ldflda         ShieldWidget::screenRect
+  IL_1e86: call           UnityEngine.Rect::get_y
+  IL_1e8b: ldarg.0        
+  IL_1e8c: ldflda         ShieldWidget::screenRect
+  IL_1e91: call           UnityEngine.Rect::get_height
+  IL_1e96: add            
+  IL_1e97: ldarg.0        
+  IL_1e98: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1e9d: sub            
+  IL_1e9e: ldarg.0        
+  IL_1e9f: ldflda         ShieldWidget::screenRect
+  IL_1ea4: call           UnityEngine.Rect::get_height
+  IL_1ea9: ldc.r4         0.25
+  IL_1eae: mul            
+  IL_1eaf: ldarg.0        
+  IL_1eb0: ldfld          ShieldWidget::offsetY
+  IL_1eb5: mul            
+  IL_1eb6: sub            
+  IL_1eb7: ldarg.0        
+  IL_1eb8: ldfld          ShieldWidget::shieldTexture
+  IL_1ebd: callvirt       UnityEngine.Texture::get_width
+  IL_1ec2: conv.r4        
+  IL_1ec3: ldarg.0        
+  IL_1ec4: ldfld          ShieldWidget::scale
+  IL_1ec9: mul            
+  IL_1eca: ldarg.0        
+  IL_1ecb: ldfld          ShieldWidget::weaponScaleX
+  IL_1ed0: mul            
+  IL_1ed1: ldarg.0        
+  IL_1ed2: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1ed7: div            
+  IL_1ed8: ldarg.0        
+  IL_1ed9: ldfld          ShieldWidget::shieldTexture
+  IL_1ede: callvirt       UnityEngine.Texture::get_height
+  IL_1ee3: conv.r4        
+  IL_1ee4: ldarg.0        
+  IL_1ee5: ldfld          ShieldWidget::scale
+  IL_1eea: mul            
+  IL_1eeb: ldarg.0        
+  IL_1eec: ldfld          ShieldWidget::weaponScaleY
+  IL_1ef1: mul            
+  IL_1ef2: ldarg.0        
+  IL_1ef3: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1ef8: div            
+  IL_1ef9: newobj         UnityEngine.Rect::.ctor
+  IL_1efe: stfld          ShieldWidget::shieldPositionTarget
+  IL_1f03: ret            
+  IL_1f04: ldarg.0        
+  IL_1f05: ldfld          ShieldWidget::frameCurrent
+  IL_1f0a: brfalse.s      7981
+  IL_1f0c: ldarg.0        
+  IL_1f0d: ldc.i4.0       
+  IL_1f0e: stfld          ShieldWidget::frameCurrent
+  IL_1f13: ldarg.0        
+  IL_1f14: ldarg.0        
+  IL_1f15: ldfld          ShieldWidget::shieldTextures
+  IL_1f1a: ldarg.0        
+  IL_1f1b: ldfld          ShieldWidget::indexCurrent
+  IL_1f20: ldarg.0        
+  IL_1f21: ldfld          ShieldWidget::frameCurrent
+  IL_1f26: add            
+  IL_1f27: ldelem.ref     
+  IL_1f28: stfld          ShieldWidget::shieldTexture
+  IL_1f2d: ldarg.0        
+  IL_1f2e: ldfld          ShieldWidget::spelled
+  IL_1f33: brtrue.s       8006
+  IL_1f35: ldarg.0        
+  IL_1f36: ldfld          ShieldWidget::attacked
+  IL_1f3b: brtrue.s       8006
+  IL_1f3d: ldarg.0        
+  IL_1f3e: ldfld          ShieldWidget::whenSheathed
+  IL_1f43: ldc.i4.2       
+  IL_1f44: beq.s          8046
+  IL_1f46: ldarg.0        
+  IL_1f47: ldfld          ShieldWidget::spelled
+  IL_1f4c: brfalse.s      8023
+  IL_1f4e: ldarg.0        
+  IL_1f4f: ldfld          ShieldWidget::whenCasting
+  IL_1f54: ldc.i4.2       
+  IL_1f55: beq.s          8046
+  IL_1f57: ldarg.0        
+  IL_1f58: ldfld          ShieldWidget::attacked
+  IL_1f5d: brfalse        8307
+  IL_1f62: ldarg.0        
+  IL_1f63: ldfld          ShieldWidget::whenAttacking
+  IL_1f68: ldc.i4.2       
+  IL_1f69: bne.un         8307
+  IL_1f6e: ldarg.0        
+  IL_1f6f: ldfld          ShieldWidget::flipped
+  IL_1f74: brfalse        8188
+  IL_1f79: ldarg.0        
+  IL_1f7a: ldarg.0        
+  IL_1f7b: ldflda         ShieldWidget::screenRect
+  IL_1f80: call           UnityEngine.Rect::get_x
+  IL_1f85: ldarg.0        
+  IL_1f86: ldflda         ShieldWidget::screenRect
+  IL_1f8b: call           UnityEngine.Rect::get_width
+  IL_1f90: add            
+  IL_1f91: ldarg.0        
+  IL_1f92: ldflda         ShieldWidget::screenRect
+  IL_1f97: call           UnityEngine.Rect::get_y
+  IL_1f9c: ldarg.0        
+  IL_1f9d: ldflda         ShieldWidget::screenRect
+  IL_1fa2: call           UnityEngine.Rect::get_height
+  IL_1fa7: add            
+  IL_1fa8: ldarg.0        
+  IL_1fa9: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_1fae: sub            
+  IL_1faf: ldarg.0        
+  IL_1fb0: ldfld          ShieldWidget::shieldTexture
+  IL_1fb5: callvirt       UnityEngine.Texture::get_width
+  IL_1fba: conv.r4        
+  IL_1fbb: ldarg.0        
+  IL_1fbc: ldfld          ShieldWidget::scale
+  IL_1fc1: mul            
+  IL_1fc2: ldarg.0        
+  IL_1fc3: ldfld          ShieldWidget::weaponScaleX
+  IL_1fc8: mul            
+  IL_1fc9: ldarg.0        
+  IL_1fca: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1fcf: div            
+  IL_1fd0: ldarg.0        
+  IL_1fd1: ldfld          ShieldWidget::shieldTexture
+  IL_1fd6: callvirt       UnityEngine.Texture::get_height
+  IL_1fdb: conv.r4        
+  IL_1fdc: ldarg.0        
+  IL_1fdd: ldfld          ShieldWidget::scale
+  IL_1fe2: mul            
+  IL_1fe3: ldarg.0        
+  IL_1fe4: ldfld          ShieldWidget::weaponScaleY
+  IL_1fe9: mul            
+  IL_1fea: ldarg.0        
+  IL_1feb: ldfld          ShieldWidget::scaleTextureFactor
+  IL_1ff0: div            
+  IL_1ff1: newobj         UnityEngine.Rect::.ctor
+  IL_1ff6: stfld          ShieldWidget::shieldPositionTarget
+  IL_1ffb: ret            
+  IL_1ffc: ldarg.0        
+  IL_1ffd: ldarg.0        
+  IL_1ffe: ldflda         ShieldWidget::screenRect
+  IL_2003: call           UnityEngine.Rect::get_x
+  IL_2008: ldarg.0        
+  IL_2009: ldflda         ShieldWidget::screenRect
+  IL_200e: call           UnityEngine.Rect::get_y
+  IL_2013: ldarg.0        
+  IL_2014: ldflda         ShieldWidget::screenRect
+  IL_2019: call           UnityEngine.Rect::get_height
+  IL_201e: add            
+  IL_201f: ldarg.0        
+  IL_2020: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_2025: sub            
+  IL_2026: ldarg.0        
+  IL_2027: ldfld          ShieldWidget::shieldTexture
+  IL_202c: callvirt       UnityEngine.Texture::get_width
+  IL_2031: conv.r4        
+  IL_2032: ldarg.0        
+  IL_2033: ldfld          ShieldWidget::scale
+  IL_2038: mul            
+  IL_2039: ldarg.0        
+  IL_203a: ldfld          ShieldWidget::weaponScaleX
+  IL_203f: mul            
+  IL_2040: ldarg.0        
+  IL_2041: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2046: div            
+  IL_2047: ldarg.0        
+  IL_2048: ldfld          ShieldWidget::shieldTexture
+  IL_204d: callvirt       UnityEngine.Texture::get_height
+  IL_2052: conv.r4        
+  IL_2053: ldarg.0        
+  IL_2054: ldfld          ShieldWidget::scale
+  IL_2059: mul            
+  IL_205a: ldarg.0        
+  IL_205b: ldfld          ShieldWidget::weaponScaleY
+  IL_2060: mul            
+  IL_2061: ldarg.0        
+  IL_2062: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2067: div            
+  IL_2068: newobj         UnityEngine.Rect::.ctor
+  IL_206d: stfld          ShieldWidget::shieldPositionTarget
+  IL_2072: ret            
+  IL_2073: ldarg.0        
+  IL_2074: ldfld          ShieldWidget::spelled
+  IL_2079: brtrue.s       8332
+  IL_207b: ldarg.0        
+  IL_207c: ldfld          ShieldWidget::attacked
+  IL_2081: brtrue.s       8332
+  IL_2083: ldarg.0        
+  IL_2084: ldfld          ShieldWidget::whenSheathed
+  IL_2089: ldc.i4.1       
+  IL_208a: beq.s          8372
+  IL_208c: ldarg.0        
+  IL_208d: ldfld          ShieldWidget::spelled
+  IL_2092: brfalse.s      8349
+  IL_2094: ldarg.0        
+  IL_2095: ldfld          ShieldWidget::whenCasting
+  IL_209a: ldc.i4.1       
+  IL_209b: beq.s          8372
+  IL_209d: ldarg.0        
+  IL_209e: ldfld          ShieldWidget::attacked
+  IL_20a3: brfalse        8768
+  IL_20a8: ldarg.0        
+  IL_20a9: ldfld          ShieldWidget::whenAttacking
+  IL_20ae: ldc.i4.1       
+  IL_20af: bne.un         8768
+  IL_20b4: ldarg.0        
+  IL_20b5: ldfld          ShieldWidget::flipped
+  IL_20ba: brfalse        8582
+  IL_20bf: ldarg.0        
+  IL_20c0: ldarg.0        
+  IL_20c1: ldflda         ShieldWidget::screenRect
+  IL_20c6: call           UnityEngine.Rect::get_x
+  IL_20cb: ldarg.0        
+  IL_20cc: ldflda         ShieldWidget::screenRect
+  IL_20d1: call           UnityEngine.Rect::get_width
+  IL_20d6: add            
+  IL_20d7: ldarg.0        
+  IL_20d8: ldfld          ShieldWidget::shieldTexture
+  IL_20dd: callvirt       UnityEngine.Texture::get_width
+  IL_20e2: conv.r4        
+  IL_20e3: ldarg.0        
+  IL_20e4: ldfld          ShieldWidget::scale
+  IL_20e9: mul            
+  IL_20ea: ldarg.0        
+  IL_20eb: ldfld          ShieldWidget::weaponScaleX
+  IL_20f0: mul            
+  IL_20f1: ldarg.0        
+  IL_20f2: ldfld          ShieldWidget::scaleTextureFactor
+  IL_20f7: div            
+  IL_20f8: add            
+  IL_20f9: ldarg.0        
+  IL_20fa: ldflda         ShieldWidget::screenRect
+  IL_20ff: call           UnityEngine.Rect::get_y
+  IL_2104: ldarg.0        
+  IL_2105: ldflda         ShieldWidget::screenRect
+  IL_210a: call           UnityEngine.Rect::get_height
+  IL_210f: add            
+  IL_2110: ldarg.0        
+  IL_2111: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_2116: sub            
+  IL_2117: ldarg.0        
+  IL_2118: ldfld          ShieldWidget::shieldTexture
+  IL_211d: callvirt       UnityEngine.Texture::get_height
+  IL_2122: conv.r4        
+  IL_2123: ldarg.0        
+  IL_2124: ldfld          ShieldWidget::scale
+  IL_2129: mul            
+  IL_212a: ldarg.0        
+  IL_212b: ldfld          ShieldWidget::weaponScaleY
+  IL_2130: mul            
+  IL_2131: ldarg.0        
+  IL_2132: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2137: div            
+  IL_2138: add            
+  IL_2139: ldarg.0        
+  IL_213a: ldfld          ShieldWidget::shieldTexture
+  IL_213f: callvirt       UnityEngine.Texture::get_width
+  IL_2144: conv.r4        
+  IL_2145: ldarg.0        
+  IL_2146: ldfld          ShieldWidget::scale
+  IL_214b: mul            
+  IL_214c: ldarg.0        
+  IL_214d: ldfld          ShieldWidget::weaponScaleX
+  IL_2152: mul            
+  IL_2153: ldarg.0        
+  IL_2154: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2159: div            
+  IL_215a: ldarg.0        
+  IL_215b: ldfld          ShieldWidget::shieldTexture
+  IL_2160: callvirt       UnityEngine.Texture::get_height
+  IL_2165: conv.r4        
+  IL_2166: ldarg.0        
+  IL_2167: ldfld          ShieldWidget::scale
+  IL_216c: mul            
+  IL_216d: ldarg.0        
+  IL_216e: ldfld          ShieldWidget::weaponScaleY
+  IL_2173: mul            
+  IL_2174: ldarg.0        
+  IL_2175: ldfld          ShieldWidget::scaleTextureFactor
+  IL_217a: div            
+  IL_217b: newobj         UnityEngine.Rect::.ctor
+  IL_2180: stfld          ShieldWidget::shieldPositionTarget
+  IL_2185: ret            
+  IL_2186: ldarg.0        
+  IL_2187: ldarg.0        
+  IL_2188: ldflda         ShieldWidget::screenRect
+  IL_218d: call           UnityEngine.Rect::get_x
+  IL_2192: ldarg.0        
+  IL_2193: ldfld          ShieldWidget::shieldTexture
+  IL_2198: callvirt       UnityEngine.Texture::get_width
+  IL_219d: conv.r4        
+  IL_219e: ldarg.0        
+  IL_219f: ldfld          ShieldWidget::scale
+  IL_21a4: mul            
+  IL_21a5: ldarg.0        
+  IL_21a6: ldfld          ShieldWidget::weaponScaleX
+  IL_21ab: mul            
+  IL_21ac: ldarg.0        
+  IL_21ad: ldfld          ShieldWidget::scaleTextureFactor
+  IL_21b2: div            
+  IL_21b3: sub            
+  IL_21b4: ldarg.0        
+  IL_21b5: ldflda         ShieldWidget::screenRect
+  IL_21ba: call           UnityEngine.Rect::get_y
+  IL_21bf: ldarg.0        
+  IL_21c0: ldflda         ShieldWidget::screenRect
+  IL_21c5: call           UnityEngine.Rect::get_height
+  IL_21ca: add            
+  IL_21cb: ldarg.0        
+  IL_21cc: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_21d1: sub            
+  IL_21d2: ldarg.0        
+  IL_21d3: ldfld          ShieldWidget::shieldTexture
+  IL_21d8: callvirt       UnityEngine.Texture::get_height
+  IL_21dd: conv.r4        
+  IL_21de: ldarg.0        
+  IL_21df: ldfld          ShieldWidget::scale
+  IL_21e4: mul            
+  IL_21e5: ldarg.0        
+  IL_21e6: ldfld          ShieldWidget::weaponScaleY
+  IL_21eb: mul            
+  IL_21ec: ldarg.0        
+  IL_21ed: ldfld          ShieldWidget::scaleTextureFactor
+  IL_21f2: div            
+  IL_21f3: add            
+  IL_21f4: ldarg.0        
+  IL_21f5: ldfld          ShieldWidget::shieldTexture
+  IL_21fa: callvirt       UnityEngine.Texture::get_width
+  IL_21ff: conv.r4        
+  IL_2200: ldarg.0        
+  IL_2201: ldfld          ShieldWidget::scale
+  IL_2206: mul            
+  IL_2207: ldarg.0        
+  IL_2208: ldfld          ShieldWidget::weaponScaleX
+  IL_220d: mul            
+  IL_220e: ldarg.0        
+  IL_220f: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2214: div            
+  IL_2215: ldarg.0        
+  IL_2216: ldfld          ShieldWidget::shieldTexture
+  IL_221b: callvirt       UnityEngine.Texture::get_height
+  IL_2220: conv.r4        
+  IL_2221: ldarg.0        
+  IL_2222: ldfld          ShieldWidget::scale
+  IL_2227: mul            
+  IL_2228: ldarg.0        
+  IL_2229: ldfld          ShieldWidget::weaponScaleY
+  IL_222e: mul            
+  IL_222f: ldarg.0        
+  IL_2230: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2235: div            
+  IL_2236: newobj         UnityEngine.Rect::.ctor
+  IL_223b: stfld          ShieldWidget::shieldPositionTarget
+  IL_2240: ret            
+
+---- ShieldWidget::SetBlock rva=4044
+  maxstack=6 locals_sig=None size=941
+  IL_2250: ldarg.0        
+  IL_2251: ldarg.0        
+  IL_2252: ldflda         ShieldWidget::screenRect
+  IL_2257: call           UnityEngine.Rect::get_width
+  IL_225c: conv.r4        
+  IL_225d: ldc.r4         320.0
+  IL_2262: div            
+  IL_2263: stfld          ShieldWidget::weaponScaleX
+  IL_2268: ldarg.0        
+  IL_2269: ldfld          ShieldWidget::lockAspectRatio
+  IL_226e: brfalse.s      8830
+  IL_2270: ldarg.0        
+  IL_2271: ldarg.0        
+  IL_2272: ldfld          ShieldWidget::weaponScaleX
+  IL_2277: stfld          ShieldWidget::weaponScaleY
+  IL_227c: br.s           8854
+  IL_227e: ldarg.0        
+  IL_227f: ldarg.0        
+  IL_2280: ldflda         ShieldWidget::screenRect
+  IL_2285: call           UnityEngine.Rect::get_height
+  IL_228a: conv.r4        
+  IL_228b: ldc.r4         200.0
+  IL_2290: div            
+  IL_2291: stfld          ShieldWidget::weaponScaleY
+  IL_2296: ldarg.0        
+  IL_2297: ldfld          ShieldWidget::animated
+  IL_229c: brfalse        9327
+  IL_22a1: ldarg.0        
+  IL_22a2: ldfld          ShieldWidget::frameCurrent
+  IL_22a7: brfalse.s      8970
+  IL_22a9: ldarg.0        
+  IL_22aa: ldfld          ShieldWidget::animationDirection
+  IL_22af: ldc.i4.1       
+  IL_22b0: bne.un.s       8917
+  IL_22b2: ldarg.0        
+  IL_22b3: ldc.i4.0       
+  IL_22b4: stfld          ShieldWidget::frameCurrent
+  IL_22b9: ldarg.0        
+  IL_22ba: ldarg.0        
+  IL_22bb: ldfld          ShieldWidget::shieldTextures
+  IL_22c0: ldarg.0        
+  IL_22c1: ldfld          ShieldWidget::indexCurrent
+  IL_22c6: ldarg.0        
+  IL_22c7: ldfld          ShieldWidget::frameCurrent
+  IL_22cc: add            
+  IL_22cd: ldelem.ref     
+  IL_22ce: stfld          ShieldWidget::shieldTexture
+  IL_22d3: br.s           8970
+  IL_22d5: ldarg.0        
+  IL_22d6: ldfld          ShieldWidget::animating
+  IL_22db: brfalse.s      8937
+  IL_22dd: ldarg.0        
+  IL_22de: ldarg.0        
+  IL_22df: ldfld          ShieldWidget::animating
+  IL_22e4: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_22e9: ldarg.0        
+  IL_22ea: ldarg.0        
+  IL_22eb: ldc.i4.4       
+  IL_22ec: ldc.i4.0       
+  IL_22ed: ldarg.0        
+  IL_22ee: call           ShieldWidget::get_animationTimeLive
+  IL_22f3: call           ShieldWidget::AnimateShield
+  IL_22f8: stfld          ShieldWidget::animating
+  IL_22fd: ldarg.0        
+  IL_22fe: ldarg.0        
+  IL_22ff: ldfld          ShieldWidget::animating
+  IL_2304: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_2309: pop            
+  IL_230a: ldarg.0        
+  IL_230b: ldfld          ShieldWidget::flipped
+  IL_2310: brfalse        9160
+  IL_2315: ldarg.0        
+  IL_2316: ldarg.0        
+  IL_2317: ldflda         ShieldWidget::screenRect
+  IL_231c: call           UnityEngine.Rect::get_x
+  IL_2321: ldarg.0        
+  IL_2322: ldflda         ShieldWidget::screenRect
+  IL_2327: call           UnityEngine.Rect::get_width
+  IL_232c: add            
+  IL_232d: ldarg.0        
+  IL_232e: ldflda         ShieldWidget::screenRect
+  IL_2333: call           UnityEngine.Rect::get_width
+  IL_2338: ldc.r4         0.5
+  IL_233d: mul            
+  IL_233e: ldc.r4         1.0
+  IL_2343: mul            
+  IL_2344: sub            
+  IL_2345: ldarg.0        
+  IL_2346: ldflda         ShieldWidget::screenRect
+  IL_234b: call           UnityEngine.Rect::get_y
+  IL_2350: ldarg.0        
+  IL_2351: ldflda         ShieldWidget::screenRect
+  IL_2356: call           UnityEngine.Rect::get_height
+  IL_235b: add            
+  IL_235c: ldarg.0        
+  IL_235d: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_2362: sub            
+  IL_2363: ldarg.0        
+  IL_2364: ldflda         ShieldWidget::screenRect
+  IL_2369: call           UnityEngine.Rect::get_height
+  IL_236e: ldc.r4         0.25
+  IL_2373: mul            
+  IL_2374: ldc.r4         0.800000011920929
+  IL_2379: mul            
+  IL_237a: sub            
+  IL_237b: ldarg.0        
+  IL_237c: ldfld          ShieldWidget::shieldTexture
+  IL_2381: callvirt       UnityEngine.Texture::get_width
+  IL_2386: conv.r4        
+  IL_2387: ldarg.0        
+  IL_2388: ldfld          ShieldWidget::scale
+  IL_238d: mul            
+  IL_238e: ldarg.0        
+  IL_238f: ldfld          ShieldWidget::weaponScaleX
+  IL_2394: mul            
+  IL_2395: ldarg.0        
+  IL_2396: ldfld          ShieldWidget::scaleTextureFactor
+  IL_239b: div            
+  IL_239c: ldarg.0        
+  IL_239d: ldfld          ShieldWidget::shieldTexture
+  IL_23a2: callvirt       UnityEngine.Texture::get_height
+  IL_23a7: conv.r4        
+  IL_23a8: ldarg.0        
+  IL_23a9: ldfld          ShieldWidget::scale
+  IL_23ae: mul            
+  IL_23af: ldarg.0        
+  IL_23b0: ldfld          ShieldWidget::weaponScaleY
+  IL_23b5: mul            
+  IL_23b6: ldarg.0        
+  IL_23b7: ldfld          ShieldWidget::scaleTextureFactor
+  IL_23bc: div            
+  IL_23bd: newobj         UnityEngine.Rect::.ctor
+  IL_23c2: stfld          ShieldWidget::shieldPositionCurrent
+  IL_23c7: ret            
+  IL_23c8: ldarg.0        
+  IL_23c9: ldarg.0        
+  IL_23ca: ldflda         ShieldWidget::screenRect
+  IL_23cf: call           UnityEngine.Rect::get_x
+  IL_23d4: ldarg.0        
+  IL_23d5: ldflda         ShieldWidget::screenRect
+  IL_23da: call           UnityEngine.Rect::get_width
+  IL_23df: ldc.r4         0.5
+  IL_23e4: mul            
+  IL_23e5: ldc.r4         1.0
+  IL_23ea: mul            
+  IL_23eb: add            
+  IL_23ec: ldarg.0        
+  IL_23ed: ldflda         ShieldWidget::screenRect
+  IL_23f2: call           UnityEngine.Rect::get_y
+  IL_23f7: ldarg.0        
+  IL_23f8: ldflda         ShieldWidget::screenRect
+  IL_23fd: call           UnityEngine.Rect::get_height
+  IL_2402: add            
+  IL_2403: ldarg.0        
+  IL_2404: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_2409: sub            
+  IL_240a: ldarg.0        
+  IL_240b: ldflda         ShieldWidget::screenRect
+  IL_2410: call           UnityEngine.Rect::get_height
+  IL_2415: ldc.r4         0.25
+  IL_241a: mul            
+  IL_241b: ldc.r4         0.800000011920929
+  IL_2420: mul            
+  IL_2421: sub            
+  IL_2422: ldarg.0        
+  IL_2423: ldfld          ShieldWidget::shieldTexture
+  IL_2428: callvirt       UnityEngine.Texture::get_width
+  IL_242d: conv.r4        
+  IL_242e: ldarg.0        
+  IL_242f: ldfld          ShieldWidget::scale
+  IL_2434: mul            
+  IL_2435: ldarg.0        
+  IL_2436: ldfld          ShieldWidget::weaponScaleX
+  IL_243b: mul            
+  IL_243c: ldarg.0        
+  IL_243d: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2442: div            
+  IL_2443: ldarg.0        
+  IL_2444: ldfld          ShieldWidget::shieldTexture
+  IL_2449: callvirt       UnityEngine.Texture::get_height
+  IL_244e: conv.r4        
+  IL_244f: ldarg.0        
+  IL_2450: ldfld          ShieldWidget::scale
+  IL_2455: mul            
+  IL_2456: ldarg.0        
+  IL_2457: ldfld          ShieldWidget::weaponScaleY
+  IL_245c: mul            
+  IL_245d: ldarg.0        
+  IL_245e: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2463: div            
+  IL_2464: newobj         UnityEngine.Rect::.ctor
+  IL_2469: stfld          ShieldWidget::shieldPositionTarget
+  IL_246e: ret            
+  IL_246f: ldarg.0        
+  IL_2470: ldfld          ShieldWidget::frameCurrent
+  IL_2475: brfalse.s      9368
+  IL_2477: ldarg.0        
+  IL_2478: ldc.i4.0       
+  IL_2479: stfld          ShieldWidget::frameCurrent
+  IL_247e: ldarg.0        
+  IL_247f: ldarg.0        
+  IL_2480: ldfld          ShieldWidget::shieldTextures
+  IL_2485: ldarg.0        
+  IL_2486: ldfld          ShieldWidget::indexCurrent
+  IL_248b: ldarg.0        
+  IL_248c: ldfld          ShieldWidget::frameCurrent
+  IL_2491: add            
+  IL_2492: ldelem.ref     
+  IL_2493: stfld          ShieldWidget::shieldTexture
+  IL_2498: ldarg.0        
+  IL_2499: ldfld          ShieldWidget::flipped
+  IL_249e: brfalse        9558
+  IL_24a3: ldarg.0        
+  IL_24a4: ldarg.0        
+  IL_24a5: ldflda         ShieldWidget::screenRect
+  IL_24aa: call           UnityEngine.Rect::get_x
+  IL_24af: ldarg.0        
+  IL_24b0: ldflda         ShieldWidget::screenRect
+  IL_24b5: call           UnityEngine.Rect::get_width
+  IL_24ba: add            
+  IL_24bb: ldarg.0        
+  IL_24bc: ldflda         ShieldWidget::screenRect
+  IL_24c1: call           UnityEngine.Rect::get_width
+  IL_24c6: ldc.r4         0.5
+  IL_24cb: mul            
+  IL_24cc: ldc.r4         1.0
+  IL_24d1: mul            
+  IL_24d2: sub            
+  IL_24d3: ldarg.0        
+  IL_24d4: ldflda         ShieldWidget::screenRect
+  IL_24d9: call           UnityEngine.Rect::get_y
+  IL_24de: ldarg.0        
+  IL_24df: ldflda         ShieldWidget::screenRect
+  IL_24e4: call           UnityEngine.Rect::get_height
+  IL_24e9: add            
+  IL_24ea: ldarg.0        
+  IL_24eb: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_24f0: sub            
+  IL_24f1: ldarg.0        
+  IL_24f2: ldflda         ShieldWidget::screenRect
+  IL_24f7: call           UnityEngine.Rect::get_height
+  IL_24fc: ldc.r4         0.25
+  IL_2501: mul            
+  IL_2502: ldc.r4         0.800000011920929
+  IL_2507: mul            
+  IL_2508: sub            
+  IL_2509: ldarg.0        
+  IL_250a: ldfld          ShieldWidget::shieldTexture
+  IL_250f: callvirt       UnityEngine.Texture::get_width
+  IL_2514: conv.r4        
+  IL_2515: ldarg.0        
+  IL_2516: ldfld          ShieldWidget::scale
+  IL_251b: mul            
+  IL_251c: ldarg.0        
+  IL_251d: ldfld          ShieldWidget::weaponScaleX
+  IL_2522: mul            
+  IL_2523: ldarg.0        
+  IL_2524: ldfld          ShieldWidget::scaleTextureFactor
+  IL_2529: div            
+  IL_252a: ldarg.0        
+  IL_252b: ldfld          ShieldWidget::shieldTexture
+  IL_2530: callvirt       UnityEngine.Texture::get_height
+  IL_2535: conv.r4        
+  IL_2536: ldarg.0        
+  IL_2537: ldfld          ShieldWidget::scale
+  IL_253c: mul            
+  IL_253d: ldarg.0        
+  IL_253e: ldfld          ShieldWidget::weaponScaleY
+  IL_2543: mul            
+  IL_2544: ldarg.0        
+  IL_2545: ldfld          ShieldWidget::scaleTextureFactor
+  IL_254a: div            
+  IL_254b: newobj         UnityEngine.Rect::.ctor
+  IL_2550: stfld          ShieldWidget::shieldPositionTarget
+  IL_2555: ret            
+  IL_2556: ldarg.0        
+  IL_2557: ldarg.0        
+  IL_2558: ldflda         ShieldWidget::screenRect
+  IL_255d: call           UnityEngine.Rect::get_x
+  IL_2562: ldarg.0        
+  IL_2563: ldflda         ShieldWidget::screenRect
+  IL_2568: call           UnityEngine.Rect::get_width
+  IL_256d: ldc.r4         0.5
+  IL_2572: mul            
+  IL_2573: ldc.r4         1.0
+  IL_2578: mul            
+  IL_2579: add            
+  IL_257a: ldarg.0        
+  IL_257b: ldflda         ShieldWidget::screenRect
+  IL_2580: call           UnityEngine.Rect::get_y
+  IL_2585: ldarg.0        
+  IL_2586: ldflda         ShieldWidget::screenRect
+  IL_258b: call           UnityEngine.Rect::get_height
+  IL_2590: add            
+  IL_2591: ldarg.0        
+  IL_2592: ldfld          ShieldWidget::weaponOffsetHeight
+  IL_2597: sub            
+  IL_2598: ldarg.0        
+  IL_2599: ldflda         ShieldWidget::screenRect
+  IL_259e: call           UnityEngine.Rect::get_height
+  IL_25a3: ldc.r4         0.25
+  IL_25a8: mul            
+  IL_25a9: ldc.r4         0.800000011920929
+  IL_25ae: mul            
+  IL_25af: sub            
+  IL_25b0: ldarg.0        
+  IL_25b1: ldfld          ShieldWidget::shieldTexture
+  IL_25b6: callvirt       UnityEngine.Texture::get_width
+  IL_25bb: conv.r4        
+  IL_25bc: ldarg.0        
+  IL_25bd: ldfld          ShieldWidget::scale
+  IL_25c2: mul            
+  IL_25c3: ldarg.0        
+  IL_25c4: ldfld          ShieldWidget::weaponScaleX
+  IL_25c9: mul            
+  IL_25ca: ldarg.0        
+  IL_25cb: ldfld          ShieldWidget::scaleTextureFactor
+  IL_25d0: div            
+  IL_25d1: ldarg.0        
+  IL_25d2: ldfld          ShieldWidget::shieldTexture
+  IL_25d7: callvirt       UnityEngine.Texture::get_height
+  IL_25dc: conv.r4        
+  IL_25dd: ldarg.0        
+  IL_25de: ldfld          ShieldWidget::scale
+  IL_25e3: mul            
+  IL_25e4: ldarg.0        
+  IL_25e5: ldfld          ShieldWidget::weaponScaleY
+  IL_25ea: mul            
+  IL_25eb: ldarg.0        
+  IL_25ec: ldfld          ShieldWidget::scaleTextureFactor
+  IL_25f1: div            
+  IL_25f2: newobj         UnityEngine.Rect::.ctor
+  IL_25f7: stfld          ShieldWidget::shieldPositionTarget
+  IL_25fc: ret            
+
+---- ShieldWidget::BlockCoroutine rva=43fd
+  maxstack=8 locals_sig=None size=21
+  IL_25fe: ldc.i4.0       
+  IL_25ff: newobj         <BlockCoroutine>d__110::.ctor
+  IL_2604: dup            
+  IL_2605: ldarg.0        
+  IL_2606: stfld          <BlockCoroutine>d__110::<>4__this
+  IL_260b: dup            
+  IL_260c: ldarg.1        
+  IL_260d: stfld          <BlockCoroutine>d__110::magnitude
+  IL_2612: ret            
+
+---- ShieldWidget::AnimateShield rva=4413
+  maxstack=8 locals_sig=None size=35
+  IL_2614: ldc.i4.0       
+  IL_2615: newobj         <AnimateShield>d__111::.ctor
+  IL_261a: dup            
+  IL_261b: ldarg.0        
+  IL_261c: stfld          <AnimateShield>d__111::<>4__this
+  IL_2621: dup            
+  IL_2622: ldarg.1        
+  IL_2623: stfld          <AnimateShield>d__111::start
+  IL_2628: dup            
+  IL_2629: ldarg.2        
+  IL_262a: stfld          <AnimateShield>d__111::end
+  IL_262f: dup            
+  IL_2630: ldarg.3        
+  IL_2631: stfld          <AnimateShield>d__111::time
+  IL_2636: ret            
+
+---- ShieldWidget::HitShield rva=4438
+  maxstack=6 locals_sig=token(0x11000008) size=660
+  IL_2644: ldarg.0        
+  IL_2645: ldfld          ShieldWidget::recoil
+  IL_264a: brtrue.s       9805
+  IL_264c: ret            
+  IL_264d: ldarg.0        
+  IL_264e: ldfld          ShieldWidget::recoilCondition
+  IL_2653: brfalse.s      9825
+  IL_2655: ldarg.0        
+  IL_2656: ldfld          ShieldWidget::recoilCondition
+  IL_265b: ldc.i4.3       
+  IL_265c: bne.un         10007
+  IL_2661: ldarg.1        
+  IL_2662: ldc.i4.0       
+  IL_2663: ble            10377
+  IL_2668: ldarg.0        
+  IL_2669: ldfld          ShieldWidget::recoilOffset
+  IL_266e: brfalse.s      9909
+  IL_2670: ldarg.0        
+  IL_2671: ldfld          ShieldWidget::attacked
+  IL_2676: brtrue.s       9909
+  IL_2678: ldarg.0        
+  IL_2679: ldfld          ShieldWidget::recoiling
+  IL_267e: brfalse.s      9868
+  IL_2680: ldarg.0        
+  IL_2681: ldarg.0        
+  IL_2682: ldfld          ShieldWidget::recoiling
+  IL_2687: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_268c: ldarg.0        
+  IL_268d: ldarg.0        
+  IL_268e: ldc.r4         0.10000000149011612
+  IL_2693: ldarg.1        
+  IL_2694: conv.r4        
+  IL_2695: ldc.r4         0.009999999776482582
+  IL_269a: mul            
+  IL_269b: add            
+  IL_269c: call           ShieldWidget::BlockCoroutine
+  IL_26a1: stfld          ShieldWidget::recoiling
+  IL_26a6: ldarg.0        
+  IL_26a7: ldarg.0        
+  IL_26a8: ldfld          ShieldWidget::recoiling
+  IL_26ad: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_26b2: pop            
+  IL_26b3: br.s           9956
+  IL_26b5: ldarg.0        
+  IL_26b6: ldarg.0        
+  IL_26b7: ldfld          ShieldWidget::recoilCurrent
+  IL_26bc: call           UnityEngine.Vector2::get_one
+  IL_26c1: ldc.r4         0.10000000149011612
+  IL_26c6: ldarg.1        
+  IL_26c7: conv.r4        
+  IL_26c8: ldc.r4         0.009999999776482582
+  IL_26cd: mul            
+  IL_26ce: add            
+  IL_26cf: call           UnityEngine.Vector2::op_Multiply
+  IL_26d4: call           UnityEngine.Vector2::op_Addition
+  IL_26d9: stfld          ShieldWidget::recoilCurrent
+  IL_26de: ldarg.0        
+  IL_26df: call           ShieldWidget::PlayImpactSound
+  IL_26e4: ldarg.0        
+  IL_26e5: ldfld          ShieldWidget::fpsModelsAnimator
+  IL_26ea: ldnull         
+  IL_26eb: call           UnityEngine.Object::op_Inequality
+  IL_26f0: brfalse        10377
+  IL_26f5: ldarg.0        
+  IL_26f6: ldfld          ShieldWidget::fpsModelsAnimator
+  IL_26fb: ldarg.0        
+  IL_26fc: ldarg.2        
+  IL_26fd: call           ShieldWidget::GetShieldAnimationGroup
+  IL_2702: ldstr          "Recoil"
+  IL_2707: call           System.String::Concat
+  IL_270c: ldc.i4.1       
+  IL_270d: callvirt       UnityEngine.Animator::Play
+  IL_2712: br             10377
+  IL_2717: ldarg.0        
+  IL_2718: ldfld          ShieldWidget::recoilCondition
+  IL_271d: ldc.i4.1       
+  IL_271e: beq.s          10028
+  IL_2720: ldarg.0        
+  IL_2721: ldfld          ShieldWidget::recoilCondition
+  IL_2726: ldc.i4.4       
+  IL_2727: bne.un         10210
+  IL_272c: ldarg.1        
+  IL_272d: ldc.i4.1       
+  IL_272e: bge            10377
+  IL_2733: ldarg.0        
+  IL_2734: ldfld          ShieldWidget::recoilOffset
+  IL_2739: brfalse.s      10112
+  IL_273b: ldarg.0        
+  IL_273c: ldfld          ShieldWidget::attacked
+  IL_2741: brtrue.s       10112
+  IL_2743: ldarg.0        
+  IL_2744: ldfld          ShieldWidget::recoiling
+  IL_2749: brfalse.s      10071
+  IL_274b: ldarg.0        
+  IL_274c: ldarg.0        
+  IL_274d: ldfld          ShieldWidget::recoiling
+  IL_2752: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_2757: ldarg.0        
+  IL_2758: ldarg.0        
+  IL_2759: ldc.r4         0.10000000149011612
+  IL_275e: ldarg.1        
+  IL_275f: conv.r4        
+  IL_2760: ldc.r4         0.009999999776482582
+  IL_2765: mul            
+  IL_2766: add            
+  IL_2767: call           ShieldWidget::BlockCoroutine
+  IL_276c: stfld          ShieldWidget::recoiling
+  IL_2771: ldarg.0        
+  IL_2772: ldarg.0        
+  IL_2773: ldfld          ShieldWidget::recoiling
+  IL_2778: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_277d: pop            
+  IL_277e: br.s           10159
+  IL_2780: ldarg.0        
+  IL_2781: ldarg.0        
+  IL_2782: ldfld          ShieldWidget::recoilCurrent
+  IL_2787: call           UnityEngine.Vector2::get_one
+  IL_278c: ldc.r4         0.10000000149011612
+  IL_2791: ldarg.1        
+  IL_2792: conv.r4        
+  IL_2793: ldc.r4         0.009999999776482582
+  IL_2798: mul            
+  IL_2799: add            
+  IL_279a: call           UnityEngine.Vector2::op_Multiply
+  IL_279f: call           UnityEngine.Vector2::op_Addition
+  IL_27a4: stfld          ShieldWidget::recoilCurrent
+  IL_27a9: ldarg.0        
+  IL_27aa: call           ShieldWidget::PlayImpactSound
+  IL_27af: ldarg.0        
+  IL_27b0: ldfld          ShieldWidget::fpsModelsAnimator
+  IL_27b5: ldnull         
+  IL_27b6: call           UnityEngine.Object::op_Inequality
+  IL_27bb: brfalse        10377
+  IL_27c0: ldarg.0        
+  IL_27c1: ldfld          ShieldWidget::fpsModelsAnimator
+  IL_27c6: ldarg.0        
+  IL_27c7: ldarg.2        
+  IL_27c8: call           ShieldWidget::GetShieldAnimationGroup
+  IL_27cd: ldstr          "Recoil"
+  IL_27d2: call           System.String::Concat
+  IL_27d7: ldc.i4.1       
+  IL_27d8: callvirt       UnityEngine.Animator::Play
+  IL_27dd: br             10377
+  IL_27e2: ldarg.0        
+  IL_27e3: ldfld          ShieldWidget::recoilOffset
+  IL_27e8: brfalse.s      10287
+  IL_27ea: ldarg.0        
+  IL_27eb: ldfld          ShieldWidget::attacked
+  IL_27f0: brtrue.s       10287
+  IL_27f2: ldarg.0        
+  IL_27f3: ldfld          ShieldWidget::recoiling
+  IL_27f8: brfalse.s      10246
+  IL_27fa: ldarg.0        
+  IL_27fb: ldarg.0        
+  IL_27fc: ldfld          ShieldWidget::recoiling
+  IL_2801: call           UnityEngine.MonoBehaviour::StopCoroutine
+  IL_2806: ldarg.0        
+  IL_2807: ldarg.0        
+  IL_2808: ldc.r4         0.10000000149011612
+  IL_280d: ldarg.1        
+  IL_280e: conv.r4        
+  IL_280f: ldc.r4         0.009999999776482582
+  IL_2814: mul            
+  IL_2815: add            
+  IL_2816: call           ShieldWidget::BlockCoroutine
+  IL_281b: stfld          ShieldWidget::recoiling
+  IL_2820: ldarg.0        
+  IL_2821: ldarg.0        
+  IL_2822: ldfld          ShieldWidget::recoiling
+  IL_2827: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_282c: pop            
+  IL_282d: br.s           10334
+  IL_282f: ldarg.0        
+  IL_2830: ldarg.0        
+  IL_2831: ldfld          ShieldWidget::recoilCurrent
+  IL_2836: call           UnityEngine.Vector2::get_one
+  IL_283b: ldc.r4         0.10000000149011612
+  IL_2840: ldarg.1        
+  IL_2841: conv.r4        
+  IL_2842: ldc.r4         0.009999999776482582
+  IL_2847: mul            
+  IL_2848: add            
+  IL_2849: call           UnityEngine.Vector2::op_Multiply
+  IL_284e: call           UnityEngine.Vector2::op_Addition
+  IL_2853: stfld          ShieldWidget::recoilCurrent
+  IL_2858: ldarg.0        
+  IL_2859: call           ShieldWidget::PlayImpactSound
+  IL_285e: ldarg.0        
+  IL_285f: ldfld          ShieldWidget::fpsModelsAnimator
+  IL_2864: ldnull         
+  IL_2865: call           UnityEngine.Object::op_Inequality
+  IL_286a: brfalse.s      10377
+  IL_286c: ldarg.0        
+  IL_286d: ldfld          ShieldWidget::fpsModelsAnimator
+  IL_2872: ldarg.0        
+  IL_2873: ldarg.2        
+  IL_2874: call           ShieldWidget::GetShieldAnimationGroup
+  IL_2879: ldstr          "Recoil"
+  IL_287e: call           System.String::Concat
+  IL_2883: ldc.i4.1       
+  IL_2884: callvirt       UnityEngine.Animator::Play
+  IL_2889: ldarg.2        
+  IL_288a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ConditionPercentage
+  IL_288f: stloc.0        
+  IL_2890: ldloc.0        
+  IL_2891: ldarg.0        
+  IL_2892: ldfld          ShieldWidget::conditionThresholdUpper
+  IL_2897: bgt.s          10407
+  IL_2899: ldarg.0        
+  IL_289a: ldfld          ShieldWidget::conditionPrevious
+  IL_289f: ldarg.0        
+  IL_28a0: ldfld          ShieldWidget::conditionThresholdUpper
+  IL_28a5: bgt.s          10430
+  IL_28a7: ldloc.0        
+  IL_28a8: ldarg.0        
+  IL_28a9: ldfld          ShieldWidget::conditionThresholdLower
+  IL_28ae: bgt.s          10448
+  IL_28b0: ldarg.0        
+  IL_28b1: ldfld          ShieldWidget::conditionPrevious
+  IL_28b6: ldarg.0        
+  IL_28b7: ldfld          ShieldWidget::conditionThresholdLower
+  IL_28bc: ble.s          10448
+  IL_28be: ldstr          "Condition threshold passed! Updating shield!"
+  IL_28c3: call           UnityEngine.Debug::Log
+  IL_28c8: ldarg.0        
+  IL_28c9: ldarg.2        
+  IL_28ca: call           ShieldWidget::UpdateShieldTextures
+  IL_28cf: ret            
+  IL_28d0: ldarg.0        
+  IL_28d1: ldloc.0        
+  IL_28d2: stfld          ShieldWidget::conditionPrevious
+  IL_28d7: ret            
+
+---- ShieldWidget::PlayImpactSound rva=46d8
+  maxstack=4 locals_sig=token(0x11000008) size=38
+  IL_28e4: ldc.i4         428
+  IL_28e9: ldc.i4.0       
+  IL_28ea: ldc.i4.s       9
+  IL_28ec: call           UnityEngine.Random::Range
+  IL_28f1: add            
+  IL_28f2: stloc.0        
+  IL_28f3: ldarg.0        
+  IL_28f4: ldfld          ShieldWidget::audioSource
+  IL_28f9: ldloc.0        
+  IL_28fa: ldc.r4         0.0
+  IL_28ff: ldc.r4         1.100000023841858
+  IL_2904: callvirt       DaggerfallWorkshop.DaggerfallAudioSource::PlayOneShot
+  IL_2909: ret            
+
+---- ShieldWidget::IsPartShielded rva=470c
+  maxstack=2 locals_sig=token(0x11000009) size=35
+  IL_2918: ldarg.1        
+  IL_2919: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetShieldProtectedBodyParts
+  IL_291e: ldc.i4.0       
+  IL_291f: stloc.0        
+  IL_2920: stloc.1        
+  IL_2921: ldc.i4.0       
+  IL_2922: stloc.2        
+  IL_2923: br.s           10547
+  IL_2925: ldloc.1        
+  IL_2926: ldloc.2        
+  IL_2927: ldelem.i4      
+  IL_2928: ldarg.2        
+  IL_2929: bne.un.s       10543
+  IL_292b: ldc.i4.1       
+  IL_292c: stloc.0        
+  IL_292d: br.s           10553
+  IL_292f: ldloc.2        
+  IL_2930: ldc.i4.1       
+  IL_2931: add            
+  IL_2932: stloc.2        
+  IL_2933: ldloc.2        
+  IL_2934: ldloc.1        
+  IL_2935: ldlen          
+  IL_2936: conv.i4        
+  IL_2937: blt.s          10533
+  IL_2939: ldloc.0        
+  IL_293a: ret            
+
+---- ShieldWidget::GetShieldAnimationGroup rva=473c
+  maxstack=2 locals_sig=token(0x11000008) size=42
+  IL_2948: ldarg.1        
+  IL_2949: brfalse.s      10604
+  IL_294b: ldarg.1        
+  IL_294c: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_2951: stloc.0        
+  IL_2952: ldloc.0        
+  IL_2953: ldc.i4.s       109
+  IL_2955: beq.s          10592
+  IL_2957: ldloc.0        
+  IL_2958: ldc.i4.s       110
+  IL_295a: sub            
+  IL_295b: ldc.i4.2       
+  IL_295c: ble.un.s       10598
+  IL_295e: br.s           10604
+  IL_2960: ldstr          "ShieldHand_"
+  IL_2965: ret            
+  IL_2966: ldstr          "ShieldArm_"
+  IL_296b: ret            
+  IL_296c: ldstr          "Unarmed_"
+  IL_2971: ret            
+
+---- ShieldWidget::.ctor rva=4774
+  maxstack=2 locals_sig=None size=330
+  IL_2980: ldarg.0        
+  IL_2981: ldc.i4.8       
+  IL_2982: stfld          ShieldWidget::stepLength
+  IL_2987: ldarg.0        
+  IL_2988: ldc.r4         0.800000011920929
+  IL_298d: stfld          ShieldWidget::offsetX
+  IL_2992: ldarg.0        
+  IL_2993: ldc.r4         0.6000000238418579
+  IL_2998: stfld          ShieldWidget::offsetY
+  IL_299d: ldarg.0        
+  IL_299e: ldc.r4         1.0
+  IL_29a3: stfld          ShieldWidget::scale
+  IL_29a8: ldarg.0        
+  IL_29a9: ldc.r4         1.0
+  IL_29ae: stfld          ShieldWidget::scaleTextureFactor
+  IL_29b3: ldarg.0        
+  IL_29b4: ldc.r4         100.0
+  IL_29b9: stfld          ShieldWidget::offsetSpeed
+  IL_29be: ldarg.0        
+  IL_29bf: ldc.r4         1.0
+  IL_29c4: stfld          ShieldWidget::bobLength
+  IL_29c9: ldarg.0        
+  IL_29ca: ldc.r4         0.5
+  IL_29cf: stfld          ShieldWidget::bobSizeXMod
+  IL_29d4: ldarg.0        
+  IL_29d5: ldc.r4         1.5
+  IL_29da: stfld          ShieldWidget::bobSizeYMod
+  IL_29df: ldarg.0        
+  IL_29e0: ldc.r4         1.0
+  IL_29e5: stfld          ShieldWidget::moveSmoothSpeed
+  IL_29ea: ldarg.0        
+  IL_29eb: ldc.r4         1.0
+  IL_29f0: stfld          ShieldWidget::bobSmoothSpeed
+  IL_29f5: ldarg.0        
+  IL_29f6: ldc.r4         500.0
+  IL_29fb: stfld          ShieldWidget::inertiaScale
+  IL_2a00: ldarg.0        
+  IL_2a01: ldc.r4         50.0
+  IL_2a06: stfld          ShieldWidget::inertiaSpeed
+  IL_2a0b: ldarg.0        
+  IL_2a0c: ldc.r4         1.0
+  IL_2a11: stfld          ShieldWidget::inertiaSpeedMod
+  IL_2a16: ldarg.0        
+  IL_2a17: ldc.r4         1.0
+  IL_2a1c: stfld          ShieldWidget::inertiaForwardSpeed
+  IL_2a21: ldarg.0        
+  IL_2a22: ldc.r4         1.0
+  IL_2a27: stfld          ShieldWidget::inertiaForwardScale
+  IL_2a2c: ldarg.0        
+  IL_2a2d: ldc.r4         1.0
+  IL_2a32: stfld          ShieldWidget::recoilScale
+  IL_2a37: ldarg.0        
+  IL_2a38: ldc.r4         1.0
+  IL_2a3d: stfld          ShieldWidget::recoilSpeed
+  IL_2a42: ldarg.0        
+  IL_2a43: ldc.i4.1       
+  IL_2a44: stfld          ShieldWidget::recoilOffset
+  IL_2a49: ldarg.0        
+  IL_2a4a: call           UnityEngine.Vector2::get_zero
+  IL_2a4f: stfld          ShieldWidget::bobSmooth
+  IL_2a54: ldarg.0        
+  IL_2a55: call           UnityEngine.Vector2::get_zero
+  IL_2a5a: stfld          ShieldWidget::inertiaCurrent
+  IL_2a5f: ldarg.0        
+  IL_2a60: call           UnityEngine.Vector2::get_zero
+  IL_2a65: stfld          ShieldWidget::inertiaForwardCurrent
+  IL_2a6a: ldarg.0        
+  IL_2a6b: call           UnityEngine.Vector2::get_zero
+  IL_2a70: stfld          ShieldWidget::recoilCurrent
+  IL_2a75: ldarg.0        
+  IL_2a76: call           UnityEngine.Color::get_white
+  IL_2a7b: stfld          ShieldWidget::<Tint>k__BackingField
+  IL_2a80: ldarg.0        
+  IL_2a81: call           UnityEngine.Vector2::get_zero
+  IL_2a86: stfld          ShieldWidget::<Position>k__BackingField
+  IL_2a8b: ldarg.0        
+  IL_2a8c: call           UnityEngine.Vector2::get_zero
+  IL_2a91: stfld          ShieldWidget::<Offset>k__BackingField
+  IL_2a96: ldarg.0        
+  IL_2a97: call           UnityEngine.Vector2::get_one
+  IL_2a9c: stfld          ShieldWidget::<Scale>k__BackingField
+  IL_2aa1: ldarg.0        
+  IL_2aa2: ldc.i4.m1      
+  IL_2aa3: stfld          ShieldWidget::lastTemplate
+  IL_2aa8: ldarg.0        
+  IL_2aa9: ldc.i4.s       60
+  IL_2aab: stfld          ShieldWidget::conditionThresholdUpper
+  IL_2ab0: ldarg.0        
+  IL_2ab1: ldc.i4.s       30
+  IL_2ab3: stfld          ShieldWidget::conditionThresholdLower
+  IL_2ab8: ldarg.0        
+  IL_2ab9: ldc.r4         0.10000000149011612
+  IL_2abe: stfld          ShieldWidget::attackDelayTime
+  IL_2ac3: ldarg.0        
+  IL_2ac4: call           UnityEngine.MonoBehaviour::.ctor
+  IL_2ac9: ret            
+
+---- ShieldWidget::<ModCompatibilityChecking>b__98_0 rva=48ca
+  maxstack=8 locals_sig=None size=8
+  IL_2acb: ldarg.0        
+  IL_2acc: ldarg.1        
+  IL_2acd: stfld          ShieldWidget::isInThirdPerson
+  IL_2ad2: ret            
+
+---- ShieldWidget::<ModCompatibilityChecking>b__98_1 rva=48d3
+  maxstack=8 locals_sig=None size=13
+  IL_2ad4: ldarg.0        
+  IL_2ad5: ldarg.2        
+  IL_2ad6: castclass      typeref:UnityEngine.Animator
+  IL_2adb: stfld          ShieldWidget::fpsModelsAnimator
+  IL_2ae0: ret            
+==== TYPE .<BlockCoroutine>d__110 (fields: ['<>1__state', '<>2__current', '<>4__this', 'magnitude'])
+
+---- <BlockCoroutine>d__110::.ctor rva=48e1
+  maxstack=8 locals_sig=None size=14
+  IL_2ae2: ldarg.0        
+  IL_2ae3: call           System.Object::.ctor
+  IL_2ae8: ldarg.0        
+  IL_2ae9: ldarg.1        
+  IL_2aea: stfld          <BlockCoroutine>d__110::<>1__state
+  IL_2aef: ret            
+
+---- <BlockCoroutine>d__110::System.IDisposable.Dispose rva=48f0
+  maxstack=8 locals_sig=None size=1
+  IL_2af1: ret            
+
+---- <BlockCoroutine>d__110::MoveNext rva=48f4
+  maxstack=4 locals_sig=token(0x1100000A) size=207
+  IL_2b00: ldarg.0        
+  IL_2b01: ldfld          <BlockCoroutine>d__110::<>1__state
+  IL_2b06: stloc.0        
+  IL_2b07: ldarg.0        
+  IL_2b08: ldfld          <BlockCoroutine>d__110::<>4__this
+  IL_2b0d: stloc.1        
+  IL_2b0e: ldloc.0        
+  IL_2b0f: switch         [11042, 11077, 11167]
+  IL_2b20: ldc.i4.0       
+  IL_2b21: ret            
+  IL_2b22: ldarg.0        
+  IL_2b23: ldc.i4.m1      
+  IL_2b24: stfld          <BlockCoroutine>d__110::<>1__state
+  IL_2b29: ldloc.1        
+  IL_2b2a: call           ShieldWidget::SetBlock
+  IL_2b2f: br.s           11084
+  IL_2b31: ldarg.0        
+  IL_2b32: newobj         UnityEngine.WaitForEndOfFrame::.ctor
+  IL_2b37: stfld          <BlockCoroutine>d__110::<>2__current
+  IL_2b3c: ldarg.0        
+  IL_2b3d: ldc.i4.1       
+  IL_2b3e: stfld          <BlockCoroutine>d__110::<>1__state
+  IL_2b43: ldc.i4.1       
+  IL_2b44: ret            
+  IL_2b45: ldarg.0        
+  IL_2b46: ldc.i4.m1      
+  IL_2b47: stfld          <BlockCoroutine>d__110::<>1__state
+  IL_2b4c: ldloc.1        
+  IL_2b4d: ldfld          ShieldWidget::shieldPositionCurrent
+  IL_2b52: ldloc.1        
+  IL_2b53: ldfld          ShieldWidget::shieldPositionTarget
+  IL_2b58: call           UnityEngine.Rect::op_Inequality
+  IL_2b5d: brtrue.s       11057
+  IL_2b5f: ldloc.1        
+  IL_2b60: ldloc.1        
+  IL_2b61: ldfld          ShieldWidget::recoilCurrent
+  IL_2b66: call           UnityEngine.Vector2::get_one
+  IL_2b6b: ldarg.0        
+  IL_2b6c: ldfld          <BlockCoroutine>d__110::magnitude
+  IL_2b71: call           UnityEngine.Vector2::op_Multiply
+  IL_2b76: call           UnityEngine.Vector2::op_Addition
+  IL_2b7b: stfld          ShieldWidget::recoilCurrent
+  IL_2b80: ldloc.1        
+  IL_2b81: call           ShieldWidget::PlayImpactSound
+  IL_2b86: ldarg.0        
+  IL_2b87: ldc.r4         0.5
+  IL_2b8c: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_2b91: stfld          <BlockCoroutine>d__110::<>2__current
+  IL_2b96: ldarg.0        
+  IL_2b97: ldc.i4.2       
+  IL_2b98: stfld          <BlockCoroutine>d__110::<>1__state
+  IL_2b9d: ldc.i4.1       
+  IL_2b9e: ret            
+  IL_2b9f: ldarg.0        
+  IL_2ba0: ldc.i4.m1      
+  IL_2ba1: stfld          <BlockCoroutine>d__110::<>1__state
+  IL_2ba6: ldloc.1        
+  IL_2ba7: ldfld          ShieldWidget::attacked
+  IL_2bac: brtrue.s       11199
+  IL_2bae: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2bb3: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_2bb8: ldfld          DaggerfallWorkshop.Game.WeaponManager::Sheathed
+  IL_2bbd: brfalse.s      11207
+  IL_2bbf: ldloc.1        
+  IL_2bc0: call           ShieldWidget::SetAttack
+  IL_2bc5: br.s           11213
+  IL_2bc7: ldloc.1        
+  IL_2bc8: call           ShieldWidget::SetGuard
+  IL_2bcd: ldc.i4.0       
+  IL_2bce: ret            
+
+---- <BlockCoroutine>d__110::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=49cf
+  maxstack=8 locals_sig=None size=7
+  IL_2bd0: ldarg.0        
+  IL_2bd1: ldfld          <BlockCoroutine>d__110::<>2__current
+  IL_2bd6: ret            
+
+---- <BlockCoroutine>d__110::System.Collections.IEnumerator.Reset rva=49d7
+  maxstack=8 locals_sig=None size=6
+  IL_2bd8: newobj         System.NotSupportedException::.ctor
+  IL_2bdd: throw          
+
+---- <BlockCoroutine>d__110::System.Collections.IEnumerator.get_Current rva=49cf
+  maxstack=8 locals_sig=None size=7
+  IL_2bd0: ldarg.0        
+  IL_2bd1: ldfld          <BlockCoroutine>d__110::<>2__current
+  IL_2bd6: ret            
+==== TYPE .<AnimateShield>d__111 (fields: ['<>1__state', '<>2__current', 'time', '<>4__this', 'start', 'end', '<interval>5__2'])
+
+---- <AnimateShield>d__111::.ctor rva=49de
+  maxstack=8 locals_sig=None size=14
+  IL_2bdf: ldarg.0        
+  IL_2be0: call           System.Object::.ctor
+  IL_2be5: ldarg.0        
+  IL_2be6: ldarg.1        
+  IL_2be7: stfld          <AnimateShield>d__111::<>1__state
+  IL_2bec: ret            
+
+---- <AnimateShield>d__111::System.IDisposable.Dispose rva=48f0
+  maxstack=8 locals_sig=None size=1
+  IL_2af1: ret            
+
+---- <AnimateShield>d__111::MoveNext rva=49f0
+  maxstack=4 locals_sig=token(0x1100000A) size=197
+  IL_2bfc: ldarg.0        
+  IL_2bfd: ldfld          <AnimateShield>d__111::<>1__state
+  IL_2c02: stloc.0        
+  IL_2c03: ldarg.0        
+  IL_2c04: ldfld          <AnimateShield>d__111::<>4__this
+  IL_2c09: stloc.1        
+  IL_2c0a: ldloc.0        
+  IL_2c0b: brfalse.s      11286
+  IL_2c0d: ldloc.0        
+  IL_2c0e: ldc.i4.1       
+  IL_2c0f: beq            11427
+  IL_2c14: ldc.i4.0       
+  IL_2c15: ret            
+  IL_2c16: ldarg.0        
+  IL_2c17: ldc.i4.m1      
+  IL_2c18: stfld          <AnimateShield>d__111::<>1__state
+  IL_2c1d: ldarg.0        
+  IL_2c1e: ldarg.0        
+  IL_2c1f: ldfld          <AnimateShield>d__111::time
+  IL_2c24: ldc.r4         5.0
+  IL_2c29: div            
+  IL_2c2a: stfld          <AnimateShield>d__111::<interval>5__2
+  IL_2c2f: call           UnityEngine.Time::get_unscaledTime
+  IL_2c34: pop            
+  IL_2c35: ldloc.1        
+  IL_2c36: ldarg.0        
+  IL_2c37: ldfld          <AnimateShield>d__111::start
+  IL_2c3c: stfld          ShieldWidget::frameCurrent
+  IL_2c41: br.s           11434
+  IL_2c43: ldarg.0        
+  IL_2c44: ldfld          <AnimateShield>d__111::start
+  IL_2c49: ldarg.0        
+  IL_2c4a: ldfld          <AnimateShield>d__111::end
+  IL_2c4f: ble.s          11361
+  IL_2c51: ldloc.1        
+  IL_2c52: ldloc.1        
+  IL_2c53: ldfld          ShieldWidget::frameCurrent
+  IL_2c58: ldc.i4.1       
+  IL_2c59: sub            
+  IL_2c5a: stfld          ShieldWidget::frameCurrent
+  IL_2c5f: br.s           11375
+  IL_2c61: ldloc.1        
+  IL_2c62: ldloc.1        
+  IL_2c63: ldfld          ShieldWidget::frameCurrent
+  IL_2c68: ldc.i4.1       
+  IL_2c69: add            
+  IL_2c6a: stfld          ShieldWidget::frameCurrent
+  IL_2c6f: ldloc.1        
+  IL_2c70: ldloc.1        
+  IL_2c71: ldfld          ShieldWidget::shieldTextures
+  IL_2c76: ldloc.1        
+  IL_2c77: ldfld          ShieldWidget::indexCurrent
+  IL_2c7c: ldloc.1        
+  IL_2c7d: ldfld          ShieldWidget::frameCurrent
+  IL_2c82: add            
+  IL_2c83: ldelem.ref     
+  IL_2c84: stfld          ShieldWidget::shieldTexture
+  IL_2c89: ldarg.0        
+  IL_2c8a: ldarg.0        
+  IL_2c8b: ldfld          <AnimateShield>d__111::<interval>5__2
+  IL_2c90: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_2c95: stfld          <AnimateShield>d__111::<>2__current
+  IL_2c9a: ldarg.0        
+  IL_2c9b: ldc.i4.1       
+  IL_2c9c: stfld          <AnimateShield>d__111::<>1__state
+  IL_2ca1: ldc.i4.1       
+  IL_2ca2: ret            
+  IL_2ca3: ldarg.0        
+  IL_2ca4: ldc.i4.m1      
+  IL_2ca5: stfld          <AnimateShield>d__111::<>1__state
+  IL_2caa: ldloc.1        
+  IL_2cab: ldfld          ShieldWidget::frameCurrent
+  IL_2cb0: ldarg.0        
+  IL_2cb1: ldfld          <AnimateShield>d__111::end
+  IL_2cb6: bne.un.s       11331
+  IL_2cb8: ldloc.1        
+  IL_2cb9: ldnull         
+  IL_2cba: stfld          ShieldWidget::animating
+  IL_2cbf: ldc.i4.0       
+  IL_2cc0: ret            
+
+---- <AnimateShield>d__111::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=4ac1
+  maxstack=8 locals_sig=None size=7
+  IL_2cc2: ldarg.0        
+  IL_2cc3: ldfld          <AnimateShield>d__111::<>2__current
+  IL_2cc8: ret            
+
+---- <AnimateShield>d__111::System.Collections.IEnumerator.Reset rva=49d7
+  maxstack=8 locals_sig=None size=6
+  IL_2bd8: newobj         System.NotSupportedException::.ctor
+  IL_2bdd: throw          
+
+---- <AnimateShield>d__111::System.Collections.IEnumerator.get_Current rva=4ac1
+  maxstack=8 locals_sig=None size=7
+  IL_2cc2: ldarg.0        
+  IL_2cc3: ldfld          <AnimateShield>d__111::<>2__current
+  IL_2cc8: ret            

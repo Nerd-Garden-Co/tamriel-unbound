@@ -1,0 +1,296 @@
+-- Quest: Red Lantern Guild Quest REDLA000
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA000
+DisplayName: Get Serviced for 300 Gold
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 I can promise you an experience you will
+<ce>                        never forget, my friend!
+<ce>                I will take you to the heights of ecstacy!
+                                     <--->
+<ce>               I can give you such a delightfully draining
+<ce>                session of seduction and sex that I will
+<ce>              guarantee you will be back tomorrow, the next
+<ce>             day, and again the day after for more and more.
+                                     <--->
+<ce>              You won't believe the pleasure I can inflict.
+<ce>            You'll be riding the waves of ecstacy for a week,
+<ce>            wandering in a daze, all you'll think about is me.
+                                     <--->
+<ce>                  Do you want to use me as a plaything?
+<ce>               I bet you do, and I'll give you such a ride.
+<ce>             I'll let you take me to the depths of debauchery
+<ce>                  and the limits of all that's indecent.
+
+RefuseQuest:  [1001]
+<ce>            Why are you wasting my time, %ra. Be gone with you.
+                                     <--->
+<ce>        Obviously, you don't recognize a good thing when you see it.
+                                     <--->
+<ce>        Move along, %ra! There's a line of people waiting to see me.
+                                     <--->
+<ce>                       You disappoint me, %ra.
+<ce>             You'll be dreaming of the possibilties for weeks.
+
+AcceptQuest:  [1002]
+<ce>                       First, we must discuss the
+<ce>                             wages of sin.
+                                     <--->
+<ce>                     I must broach the subject of
+<ce>                    my remuneration with you first.
+                                     <--->
+<ce>                      Before going any further, let
+<ce>                us debate the costs of carnal knowledge.
+                                     <--->
+<ce>                Now comes the little matter of my payment.
+<ce>                 We must agree on the price of ecstacy.
+
+QuestFail:  [1003]
+<ce>                 It seems you are a little short of gold.
+<ce>                    This ain't no charity, honey.
+<ce>                         Hate to turn you away!
+                                     <--->
+<ce>               It seems you do not have enough money, %pcf.
+<ce>                       No money, no fun, sweetie.
+<ce>                             Such a shame!
+                                     <--->
+<ce>                 I'm afraid your purse is a little light.
+<ce>                  I must ask that you leave our premises.
+<ce>                       Sorry, darling. Next time,
+<ce>                     be sure to have plenty of gold.
+                                     <--->
+<ce>                    %oth! You don't have enough gold!
+<ce>                          Time is money, %ra.
+<ce>             I don't have the time and you don't have the money!
+
+QuestComplete:  [1004]
+<ce>                          Thanks for the gold!
+<ce>               It was a pleasure doing business with you, %pcf. 
+<ce>                         Come back for more, anytime.
+                                     <--->
+<ce>                    That certainly was enjoyable, %pcf.
+<ce>                 You and your gold are always welcome here.
+                                     <--->
+<ce>                   Well, that seemed to get a load off.
+<ce>                    I'm always available for you, %pcf...
+<ce>                             and your gold!
+                                     <--->
+<ce>                      %oth! That was fantastic, %pcf.
+<ce>                   You were so good, I'm almost tempted
+<ce>                  to give you your money back... almost.
+
+RumorsPostsuccess:  [1007]
+Some adventurous %ra has been breaking all the prostitutes hearts. _qgiver_ is in a swoon over it.
+<--->
+A new client has left _qgiver_ breathless and in a tizzy of love and lust. %g1 doesn't know where to turn.
+<--->
+I don't know what the Empire's been putting in the oats lately, but the prostitutes are doing a roaring trade.
+
+QuestorPostsuccess:  [1008]
+What ho, %pcf. You seemed to enjoy our little assignation earlier. As did I.
+<--->
+I can't stop telling people how good you were, %pcf. I have to admit, I think I enjoyed it even more than you.
+<--->
+Hey, %pcf, I've spread the word of your love making abilities to anyone who'll listen. Now they all want a piece.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_
+of ___qgiver_ wants 300 gold for a dalliance.
+
+Message:  1011
+%qdt:
+I had a truly delightful dalliance with _qgiver_ in 
+__qgiver_ of ___qgiver_. It only cost me 300 gold pieces.
+Alas, a burning sensation makes me think I've contracted something nasty.
+
+Message:  1012
+<ce>                You must pay the very reasonable price
+<ce>           of 300 gold for my incredibly professional service.
+                                     <--->
+<ce>             It will only cost you 300 gold. It's a bargain!
+<ce>                     Even if I do say so myself.
+                                     <--->
+<ce>           For the small sum of 300 gold I will give you such
+<ce>            a good seeing to that you'll be begging for more.
+                                     <--->
+<ce>                 A delicious debauch for just 300 gold?
+<ce>                         It'll make your day.
+
+Message:  1013
+<ce>                    Oh this is going to be good, %pcf. 
+<ce>                          Ready when you are.
+                                     <--->
+<ce>                       That's the spirit, %pcf!
+<ce>                   I'm all a tingle with anticipation.
+                                     <--->
+<ce>                     I'm ready and willing, %pcf.
+<ce>                    So don't delay your advances!
+                                     <--->
+<ce>                      Alright, %pcf, lets do this.
+<ce>                     Give me everything you've got!
+
+Message:  1014
+<ce>                You of all people, %pcf. A penny pincher?
+<ce>                        Oh well, maybe next time.
+                                     <--->
+<ce>                             Really, %pcf?
+<ce>                   You don't look like the stingy type.
+                                     <--->
+<ce>                     So you don't think I'm worth it?
+<ce>                    I'm very disappointed in you, %pcf.
+                                     <--->
+<ce>                  You really gonna waste my time like that!
+<ce>            If you're not gonna pay for my attention, you best be off.
+
+Message:  1015
+<ce>                    Very well, now that your money is
+<ce>                   safe in my purse, lets get down to
+<ce>                        some serious debauchery.
+<ce>                                 ...
+<ce>                       Oh, yes! Take me! Take me!
+<ce>                 %oth! You really know what you're doing.
+<ce>                                 ...
+<ce>                       Faster! Harder! Yes! Yes!
+<ce>                                 ...
+<ce>                       Don't stop! I'm melting!
+<ce>                                 ...
+<ce>                        Yes! Yes! YES! Aaaah!
+<ce>                                 ...
+<ce>                   By all the gods and daedra, %pcf,
+<ce>                you'd make even Sanguine himself blush!
+                                    <--->
+<ce>                   That's what I like to hear, %pcf.
+<ce>                        Now you've paid my fee, 
+<ce>            the delightful debauchery need wait no longer!
+<ce>                                 ...
+<ce>                      Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know your stuff.
+<ce>                                 ...
+<ce>                       Oh my! Oh my! Yes! YES!
+<ce>                                 ...
+<ce>                       I'm melting! I'm melting!
+<ce>                                 ...
+<ce>                      Yes! Yes! YES! Oh-eeeejzzk!
+<ce>                                 ...
+<ce>                     By Sanguine that was amazing.
+<ce>              It'll be a week before I can walk straight!
+                                     <--->
+<ce>                       Excellent! Payment recieved.
+<ce>                                  ...
+<ce>                 Don't hold back, %pcf. Time to get this
+<ce>                         pleasure party going.
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know what it takes.
+<ce>                                  ...
+<ce>                        Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                       I'm yours! I'm yours, %pcf!
+<ce>                                  ...
+<ce>                      %oth! Yes! YES! Ooooh-aaaah!
+<ce>                                  ...
+<ce>                   By Dibella that was incredible, %pcf.
+<ce>                      My knees are still trembling.
+                                     <--->
+<ce>                   Now, with the messy matter of money
+<ce>                    out of the way, lets get to work
+<ce>                       with some serious pleasure.
+<ce>                                  ...
+<ce>                        Oh, yes! Take me! Take me!
+<ce>                   %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                    Deeper! That's the spot! Yes! Yes!
+<ce>                                  ...
+<ce>                      Don't stop! I'm fainting away!
+<ce>                                  ...
+<ce>                        Yes! Yes! Ooooh! Aaaah!
+<ce>                                  ...
+<ce>                        By all the daedra, %pcf.
+<ce>                     You made me blush, and believe
+<ce>                          me, that's not easy!
+
+Message:  1016
+%qdt:
+I had a truly delightful dalliance with _qgiver_ in 
+__qgiver_ of ___qgiver_. It only cost me 300 gold pieces.
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _paywindow_ 05:00
+
+-- Quest start-up:
+    start timer _paywindow_
+    prompt 1012 yes _pcpay_ no _pctight_
+    log 1010 step 0 
+
+_pcpay_ task:
+    say 1013
+    pay 300 money do _pcpaid_ otherwise do _pcpoor_
+
+_pctight_ task:
+    say 1014
+    change repute with _qgiver_ by -2
+    remove log step 0
+    end quest
+
+_paywindow_ task:
+    remove log step 0
+    end quest
+
+_pcpaid_ task:
+    clear _pcpay_
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1015
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1015
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1015
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1015
+    train pc Etiquette
+    give pc nothing
+    remove log step 0
+    log 1016 step 1
+    end quest
+
+_pcpoor_ task:
+    say 1003
+    remove log step 0
+    end quest

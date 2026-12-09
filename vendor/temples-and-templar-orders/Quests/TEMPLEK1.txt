@@ -1,0 +1,389 @@
+Quest: TEMPLEK1
+DisplayName: Traveller's Demise
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                    May Kynareth bless you, %pcn.
+<ce>             We have a problem at the moment. A wandering
+<ce>            group of bandits have murdered travellers all
+<ce>            across the roads and tracts of %crn. Kynareth
+<ce>              is the sacred protector of travellers and
+<ce>                couriers, so we're obliged to help in
+<ce>                           this situation.
+<ce>
+<ce>                 Do you want to partake in this task?
+
+RefuseQuest:  [1001]
+<ce>          We have plenty of determined and willful members,
+<ce>                  so not as big a deal as it can be.
+
+AcceptQuest:  [1002]
+<ce>                Great! Your first step is to meet our
+<ce>             informant in _tavern_, located in __tavern_.
+<ce>           We have received word that a group of travellers
+<ce>             resting nearby is the most likely target of
+<ce>              the bandits. The leader of these criminals
+<ce>             has forged some sort of unholy alliance with
+<ce>           a group of monsters, so expect heavy opposition.
+<ce>               Your goal is to ensure the safety of the
+<ce>           travellers at all costs. You have =timer_ days.
+<ce>                   Best of luck in your task, %ra.
+
+QuestComplete:  [1004]
+<ce>               Your diligent attention to the safety of
+<ce>           innocent people brings honour to __questgiver_.
+<ce>                  My personal congratulations, %pcn!
+
+RumorsDuringQuest:  [1005]
+<ce>                  A group of bandits are terrorising
+<ce>                    unprepared travelers in %crn.
+
+RumorsPostFailure:  [1006]
+<ce>       A poor group of travelers were slaughtered in __tavern_.
+
+RumorsPostSuccess:  [1007]
+<ce>          One brave %ra saved inhabitants of __tavern_ area.
+
+QuestorPostSuccess:  [1008]
+<ce>             Nice to see you, %pcn. That group of bandits
+<ce>            from your previous task has dissolved by now,
+<ce>                        if you are interested.
+
+QuestLogEntry:  [1010]
+%qdt:
+ The first part of __questgiver_ task is 
+ to visit _tavern_ in the __tavern_ area
+ to contact the Temple informant. Other 
+ details will be uncovered later, but ultimately
+ the safety of travelers and liquidation of
+ bandits is my end-goal. 
+ I have =timer_ days for the whole affair.
+
+Message:  1011
+<ce>                You came just at the right time, %ra.
+<ce>               The travelers in question are relatively
+<ce>              skilled adventurers and treasure hunters,
+<ce>               so the bandits have been preparing for a
+<ce>             fight carefully over time. I can guess that
+<ce>              battle will erupt pretty soon, because the
+<ce>              outlaws have been more and more active in
+<ce>              the past day. One thing you can do to even
+<ce>              the odds is to search _tavern_ for a local
+<ce>               patron who bears a symbol of summoning.
+<ce>              It has the power to call an iron atronach
+<ce>             for help. Unfortunately, the patron himself
+<ce>                      is a rather paranoid man.
+<ce>
+<ce>                  I can only hope for __questgiver_
+<ce>                          and your victory.
+
+Message:  1012
+<ce>              [You talk with the resident about bandits
+<ce>              and his magical symbol. While reluctant at
+<ce>               first to provide such an item, he agrees
+<ce>                  after you mentioned __questgiver_
+<ce>                  and the importance of your task.]
+
+Message:  1013
+<ce>              [You talk with the resident about bandits
+<ce>                and his magical symbol. Your words and
+<ce>               how you present your mission had little
+<ce>             effect on the resident. However, the patron
+<ce>                 agrees to provide the magical symbol
+<ce>                         for 200 gold coins.]
+<ce>
+<ce>                Do you want to pay for potential help?
+ 
+ 
+
+Message:  1014
+<ce>            You pay 200 gold for the symbol of summoning.
+
+Message:  1015
+<ce>            You refuse to pay for the symbol of summoning.
+
+Message:  1016
+<ce>                 [A very scared patron walks straight
+<ce>                  to you and asks about the current
+<ce>                     situation with the bandits.]
+<ce>
+<ce>              Ohh, I hope the adventurers will survive.
+<ce>                I could help you with a _potion_ for a
+<ce>               small fee. Reducing the price to 40 gold
+<ce>                 is fine for me, because I would love
+<ce>                      to see the bandits kicked
+<ce>                          out of __tavern_!
+<ce>
+<ce>                 [Do you agree to pay 40 gold coins?]
+
+Message:  1017
+<ce>           Take the _potion_ then! I hope you will prevail.
+
+Message:  1018
+<ce>                 Well, I offered the choice, but it's
+<ce>               your decision. I hope you will prevail.
+
+Message:  1019
+<ce>             You hear loudly marching people, presumably
+<ce>               bandits, along with adventurers getting
+<ce>               ready for a bloodbath. It won't be long
+<ce>               before the showdown outside of _tavern_.
+
+Message:  1020
+<ce>           With the death of most adventurers, the bandits
+<ce>              were able to rout the defense of _tavern_
+<ce>                       and your mission failed.
+
+Message:  1021
+<ce>              The valiant determination of the defenders
+<ce>                forced the leader of the band to enter
+<ce>                    combat with a monstrous ally.
+
+Message:  1022
+<ce>              With the death of the leader and monstrous
+<ce>              ally, the attackers are severely weakened
+<ce>                        and decide to retreat.
+<ce>                      Your mission is a success
+
+Message:  1023
+%qdt: 
+ Now I really only need to report back to __questgiver_ 
+ in ___questgiver_.
+ Still =timer_ days with me. 
+
+Message:  1024
+<ce>           It seems that the symbol is working as intended.
+
+QBN:
+Item _reward_ gold
+Item _reward2_ magic_item
+Item _helpamul_ common_symbol
+Item _payment_ gold range 200 to 200
+Item _potion_ potion
+Item _helppot_ gold range 20 to 30
+
+Person _questgiver_ group Questor
+Person _informant_ faction Venom_Masters
+Person _para_ group Resident4
+Place _tavern_ remote tavern
+
+Foe _trav1_ is 3 Acrobat
+Foe _trav2_ is 3 Bard
+Foe _help_ is 2 Iron_atronach
+Foe _ban1_ is 2 Warrior
+Foe _ban2_ is 2 Knight
+Foe _ban3_ is 1 Assassin
+Foe _mon1_ is 2 Giant
+Foe _mon2_ is 2 Centaur
+Foe _mon3_ is 3 Spriggan
+Foe _mon4_ is 1 Wereboar
+
+Clock _timer_ 15.20:00
+Clock _timer2_ 02:00
+Clock _timer3_ 00:15
+Clock _timer4_ 00:04
+Clock _final_ 00:11
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _informant_ at _tavern_
+    pick one of _E1_ _E2_ _E3_ _E4_
+
+_skill1_ task:
+    when skill Streetwise is at least 30
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _trav1_ infighting true
+    change foe _trav2_ infighting true
+    change foe _help_ infighting true
+    change foe _ban1_ infighting true
+    change foe _ban2_ infighting true
+    change foe _ban3_ infighting true
+    change foe _mon1_ infighting true
+    change foe _mon2_ infighting true
+    change foe _mon3_ infighting true
+    change foe _mon4_ infighting true
+    change foe _trav1_ team 1
+    change foe _trav2_ team 1
+    change foe _help_ team 1
+    change foe _ban1_ team 0
+    change foe _ban2_ team 0
+    change foe _ban3_ team 0
+    change foe _mon1_ team 0
+    change foe _mon2_ team 0
+    change foe _mon3_ team 0
+    change foe _mon4_ team 0
+    clear _teamfight_
+
+_information_ task:
+    clicked npc _informant_
+    say 1011
+    hide npc _informant_
+    start timer _timer2_
+    start timer _timer3_
+    place npc _para_ at _tavern_
+
+_click1_ task:
+    clicked npc _para_
+
+_help1_ task:
+    when _click1_ and _skill1_
+    say 1012
+    get item _helpamul_
+    hide npc _para_
+    start task _summon_
+
+_nohelp_ task:
+    when _click1_ and not _skill1_
+    prompt 1013 yes _pay_ no _notpay_
+
+_pay_ task:
+    say 1014
+    take _payment_ from pc
+    get item _helpamul_
+    hide npc _para_
+    start task _summon_
+
+_summon_ task:
+    _helpamul_ used do _summonir_
+
+_summonir_ task:
+    say 1024
+    create foe _help_ every 0 minutes 1 times with 100% success
+
+_notpay_ task:
+    say 1015
+    hide npc _para_
+
+_timer3_ task:
+    prompt 1016 yes _B1_ no _B2_
+
+_B1_ task:
+    say 1017
+    get item _potion_
+    make _potion_ permanent
+    take _helppot_ from pc
+
+_B2_ task:
+    say 1018
+
+_timer2_ task:
+    say 1019
+    start timer _timer4_
+
+_injury_ task:
+    injured _trav1_
+    cast Shield spell on _trav1_
+    cast Heal spell on _trav1_
+    cast Orc_Strength spell on _trav1_
+    clear _injury_
+
+_injury2_ task:
+    injured _trav2_
+    cast Shield spell on _trav2_
+    cast Heal spell on _trav2_
+    cast Nimbleness spell on _trav2_
+    clear _injury2_
+
+_failure_ task:
+    killed 2 _trav1_
+    killed 2 _trav2_
+    say 1020
+    enemies clear
+    end quest
+
+_timer4_ task:
+    start timer _final_
+    create foe _trav1_ every 0 minutes 1 times with 100% success
+    create foe _trav2_ every 0 minutes 1 times with 100% success
+    create foe _ban1_ every 2 minutes 5 times with 100% success
+    create foe _ban2_ every 2 minutes 5 times with 100% success
+
+variable _E1_
+variable _E2_
+variable _E3_
+variable _E4_
+
+_final_ task:
+    say 1021
+
+_E11_ task:
+    when _final_ and _E1_
+    create foe _ban3_ every 0 minutes 1 times with 100% success
+    create foe _mon1_ every 0 minutes 1 times with 100% success
+
+_E12_ task:
+    when _final_ and _E2_
+    create foe _ban3_ every 0 minutes 1 times with 100% success
+    create foe _mon2_ every 0 minutes 1 times with 100% success
+
+_E13_ task:
+    when _final_ and _E3_
+    create foe _ban3_ every 0 minutes 1 times with 100% success
+    create foe _mon3_ every 0 minutes 1 times with 100% success
+
+_E14_ task:
+    when _final_ and _E4_
+    create foe _ban3_ every 0 minutes 1 times with 100% success
+    create foe _mon4_ every 0 minutes 1 times with 100% success
+
+_slay1_ task:
+    killed 1 _ban3_
+
+_slay2_ task:
+    killed 2 _mon1_
+
+_slay3_ task:
+    killed 2 _mon2_
+
+_slay4_ task:
+    killed 3 _mon3_
+
+_slay5_ task:
+    killed 1 _mon4_
+
+_success1_ task:
+    when _slay1_ and _slay2_
+    say 1022
+    log 1023 step 2
+    enemies clear
+
+_success2_ task:
+    when _slay1_ and _slay3_
+    say 1022
+    log 1023 step 2
+    enemies clear
+
+_success3_ task:
+    when _slay1_ and _slay4_
+    say 1022
+    log 1023 step 2
+    enemies clear
+
+_success4_ task:
+    when _slay1_ and _slay5_
+    say 1022
+    log 1023 step 2
+    enemies clear
+
+_victory_ task:
+    when _qgclicked_ and _success1_
+    when _qgclicked_ and _success2_
+    when _qgclicked_ and _success3_
+    when _qgclicked_ and _success4_
+    give pc _reward_
+    give pc _reward2_
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _final_
+    clear _qgclicked_ _clearclick_

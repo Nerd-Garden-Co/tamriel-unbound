@@ -1,0 +1,113 @@
+Quest: RLQalms
+DisplayName: Random Little Quest Alms for the Poor
+-- Message panels
+QRC:
+
+Message:  1010
+%qdt:
+ After I gave a beggar some money, I was informed that
+ there's a valuable enchanted _item_ being stored at the
+ Mages Guild tonight.
+
+Message:  1011
+<ce>  A beggar pleads with nearby folk for some money.
+<ce>  
+<ce>  "Alms? Alms for the poor? 20 gold, anyone?"
+<ce>  
+<ce>  Will you offer him the money?
+<--->
+<ce>  You see a beggar nearby, entreating passers by
+<ce>  for their money.
+<ce>  
+<ce>  "Can you spare 20 gold for the poorest of folk?
+<ce>  Please, I need to eat today."
+<ce>  
+<ce>  Will you offer him the money?
+
+Message:  1012
+<ce>  You avoid the mendicant.
+
+Message:  1013
+<ce>  You approach and deliver 20 gold pieces into
+<ce>  the beggar's hands. He cries out for joy and bows
+<ce>  many times before you, and then departs for
+<ce>  the nearest tavern.
+<--->
+<ce>  You approach and deliver 20 gold pieces into
+<ce>  the beggar's hands. He cries out for joy and bows
+<ce>  many times before you, and then departs toward
+<ce>  a nearby residence.
+<--->
+<ce>  You approach and deliver 20 gold pieces into
+<ce>  the beggar's hands. He cries out for joy and bows
+<ce>  many times before you, and then continues begging
+<ce>  other people in the area.
+
+Message:  1014
+<ce>          In spite of your best intentions, you do not find
+<ce>          20 gold pieces among your belongings. You'll have
+<ce>                    to forego the alms this time.
+
+Message:  1015
+<ce>          The beggar rejoices, and then leans in and speaks
+<ce>                         with a wispy voice.
+<ce>
+<ce>       "Someone nice like you deserves to have some more money.
+<ce>       Them Mages Guild people are hiding some enchanted _item_
+<ce>            in their guild hall tonight after they close.
+<ce>                Go grab it for yourself, why don't ya?
+<ce>             Not like they need it any more than you do."
+<ce>
+<ce>  The beggar then sits back and accosts other people for money.
+
+QBN:
+
+Place _magery_ local magery
+
+Item _item_ magic_item
+
+Clock _timer_ 12:00
+
+--	Quest start-up:
+    prompt 1011 yes _pay_ no _reject_
+    have _item_ set _grab_
+
+_reject_ task:
+    say 1012
+    end quest
+
+variable _pay_
+
+_payhim_ task:
+    when _pay_ and not _given_
+    pay 20 money do _given_ otherwise do _nomoney_
+
+_nomoney_ task:
+    say 1014
+    end quest
+
+_given_ task:
+    pick one of _tip_ _end_ _end_ _end_ _end_
+
+_end_ task:
+    say 1013
+    end quest
+
+_itemplace_ task:
+    daily from 22:30 to 23:59
+    place item _item_ at _magery_
+    start timer _timer_
+
+_daytime_ task:
+    daily from 11:00 to 23:00
+
+_tip_ task:
+    say 1015
+    log 1010 step 0
+
+_grab_ task:
+    make _item_ permanent
+    end quest
+
+_timer_ task:
+    end quest

@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "soldiers-luxury",
+  "title": "Soldier's Luxury (Renovation Project)",
+  "version": "1.3",
+  "author": "azimovhaas8",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "world",
+  "switch": { "default": true, "description": "Redecorated Fighters Guild and Knightly Order halls: twenty-four building interiors across the guild blocks, as the author laid them out (Nexus 234). The two Knights of the Horn halls are left to that guild's own overhaul." },
+  "online": "player",
+  "credits": {
+    "what": "Twenty-four building records (WorldData/<BLOCK>.RMB-<index>-building<n>.json) out of the shipped soldier's luxury overhaul .dfmod, byte for byte; the two KHORAL records left out",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "azimovhaas8 (Nexus AzimovYuri88)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/234"
+  },
+  "registry": {
+    "takes": "24 of the bundle's 26 building records (FIGH*/K*/CUSTGA17 guild halls) and the manifest verbatim; KHORAL00-781-building16 and KHORAL01-862-building0 left out - those blocks ship whole in `guilds-overhauled-knights-of-the-horn` and the whole-block vendor wins (MB-G's)",
+    "upstream": "azimovhaas8",
+    "readFrom": "shipped `.zip` `Soldier's Luxury (Renovation Project) 1.3-234-1-3-1706949038` (Nexus 234), the TextAssets out of `soldier's luxury overhaul .dfmod` read with the tree's own UnityFS reader and written as their bytes",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-W (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

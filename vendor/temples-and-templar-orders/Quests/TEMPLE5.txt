@@ -1,0 +1,305 @@
+Quest: TEMPLE5
+DisplayName: Envoy to the Mages Guild
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>               Good day, %pcn. My name is _questgiver_.
+<ce>                You've only recently become a part of
+<ce>            __questgiver_, but if you want to be of great
+<ce>             service to our holy order, we can assign you
+<ce>              a simple but vital diplomatic task. We now
+<ce>               require a new face to deliver a package
+<ce>               to the Mages Guild. Our adversaries may
+<ce>               wish to undermine our relationship with
+<ce>                   the Mages Guild, but since they
+<ce>                   do not know you, I believe they
+<ce>                    will refrain from interfering.
+<ce>                 Are you able to assist us right now?
+
+RefuseQuest:  [1001]
+<ce>                  Someone else will take the package
+<ce>                      and get the job done, %ra.
+                                     <--->
+<ce>                Eh, I've just wasted my time with you.
+
+AcceptQuest:  [1002]
+<ce>               Great. Now you must traverse %crn and go
+<ce>                 to _guild_, located in __guild_, and
+<ce>                     meet up with _mage_ inside.
+<ce>               Sounds easy enough? Ah, but there can be
+<ce>           two potential problems: other temples can bring
+<ce>             their own thugs to hunt you down, and _mage_
+<ce>            probably test your "loyalty to __questgiver_".
+<ce>                 Sorcerers and their usual paranoia.
+<ce>
+<ce>          Take this _container_ which contains the item that
+<ce>              needs to be brought to _guild_. Good luck.
+
+QuestComplete:  [1004]
+<ce>           Excellent performance, %pcn! When it comes time
+<ce>             to promote you, I will include your name in
+<ce>            our reports so that the high priests recognize
+<ce>                   your devotion to __questgiver_.
+
+RumorsDuringQuest:  [1005]
+ I heard that __questgiver_ is trying to improve its standing with the Mages Guild, but the core of %crn politics is never going to change for sure.
+
+RumorsPostFailure:  [1006]
+ Everyone in __questgiver_'s blaming some poor %ra. Some people in the Mages Guild also seem to blame that same %ra. I wonder why.
+
+RumorsPostSuccess:  [1007]
+ It seems like the sorcerers and clerics of __questgiver_ trade magic trinkets to outsiders more often and share all profits slightly more evenly.
+
+QuestorPostSuccess:  [1008]
+ It's nice to see you, %pcn. Of course I remember you from the previous envoy.
+
+QuestorPostFailure:  [1009]
+<ce>                  Oh, I still have a headache after
+<ce>               your failure. One more big failure such
+<ce>                  as that one, and we will kick you
+<ce>                        out of __questgiver_.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ of ___questgiver_'s __questgiver_ wants
+ me to deliver a special package to a representative
+ of _guild_ in __guild_. Other temples can,
+ and probably will, interfere, but I must be primarily
+ concerned with earning _mage_'s trust, to whom I must
+ give the package. An item in a _container_ can help
+ me achieve this.
+ There are =timer_ days until the mission
+ is declared a failure.
+
+Message:  1011
+<ce>                You will be buried with this package,
+<ce>                treacherous %ra. It's pointless trying
+<ce>                 to persuade us that these sorcerers
+<ce>                         are worthy of trust.
+
+Message:  1012
+%qdt:
+ _mage_ needs the package to be dropped off _house_,
+ located at __house_ due to some extensive security
+ measures at the Mages Guild. My time is limited
+ to =timer_ days.
+
+Message:  1013
+<ce>                You open the _container_ as intended,
+<ce>                  and after some searching, you find
+<ce>                 a bright and shining  _signet_. This
+<ce>                   is exactly what you need to earn
+<ce>                  _mage_'s trust.. or this item can
+<ce>                      be kept for personal use.
+
+Message:  1014
+<ce>             _mage_ silently nods after you approach him
+<ce>             and waits for your next action. Presumably,
+<ce>          the _signet_ is the only way to prove that you're
+<ce>             a real courier, but you may try to earn the
+<ce>               trust of an old sorcerer some other way.
+<ce>
+<ce>               Do you want to hand over the _signet_ or
+<ce>                     convince _mage_ another way?
+
+Message:  1015
+<ce>                   _mage_ looks at you, but you do
+<ce>                  not give the _signet_. You try to
+<ce>               convince him to provide information, but
+<ce>                  you fail and get no clear response
+<ce>                       other than silent nods.
+<ce>                   It seems like this task failed.
+
+Message:  1016
+<ce>                    You notice someone's treasure
+<ce>               map. It seems like its owner left it in
+<ce>                               a hurry.
+<ce>
+<ce>                     Care to grab this parchment?
+
+Message:  1017
+<ce>              You take the parchment, but somebody will
+<ce>                     notice this sooner or later.
+
+Message:  1018
+<ce>                You decide not to steal the parchment.
+
+Message:  1019
+<ce>                    You notice someone's precious
+<ce>           mineral. It seems like its owner left the gem in
+<ce>                                hurry.
+<ce>
+<ce>                     Care to grab this treasure?
+
+Message:  1020
+<ce>                 You take the small gem, but somebody
+<ce>                  will notice this sooner or later.
+
+Message:  1021
+<ce>                You decide not to steal the small gem.
+
+Message:  1022
+%qdt:
+ Seems like my job is done. I need to hurry back 
+ to meet up with _questgiver_ in __questgiver_.
+
+Message:  1023
+<ce>            You give the _signet_ to _mage_ and he briefly
+<ce>             smiles while looking at his business papers.
+<ce>
+<ce>               Very good, %pcn. Now you need to go into
+<ce>                 _house_ located in __house_ to drop
+<ce>                            your package.
+<ce>           Sorry for all this inconvenience. Such measures
+<ce>             are usual when we deal with outsiders to the
+<ce>             Mages Guild. I do hope you understand this.
+
+Message:  1025
+<ce>             Instead of giving the _signet_ to _mage_ you
+<ce>          successfully convince the old sorcerer, thanks to
+<ce>                your persuasive nature, to trust you.
+<ce>
+<ce>               Very good, %pcn. Now you need to go into
+<ce>                 _house_ located in __house_ to drop
+<ce>                            your package.
+<ce>           Sorry for all this inconvenience. Such measures
+<ce>             are usual when we deal with outsiders to the
+<ce>             Mages Guild. I do hope you understand this.
+
+Message:  1026
+<ce>                      You feel like you've done
+<ce>                          everything right.
+
+QBN:
+Item _package_ large_sack
+Item _signet_ magic_item
+Item _container_ small_sack
+Item _map_ random_map
+Item _gem_ gem
+Item _reward_ gold
+
+Person _questgiver_ group Questor
+Person _mage_ faction The_Mages_Guild male
+Place _guild_ remote magery
+Place _house_ local house
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+
+Foe _hum1_ is 1 Thief
+Foe _hum2_ is 1 Monk
+
+--	Quest start-up:
+    create foe _hum1_ every 10 minutes 2 times with 15% success
+    create foe _hum2_ every 10 minutes 2 times with 15% success
+    start timer _timer_
+    log 1010 step 0
+    get item _package_
+    get item _container_
+    pick one of _A1_ _A2_
+    pc at _guild_ set _inside1_
+
+variable _A1_
+variable _A2_
+_skill1_ task:
+    when attribute Personality is at least 75
+
+_cry_ task:
+    injured _hum1_ saying 1011
+    injured _hum2_ saying 1011
+
+_inside1_ task:
+    take _container_ from pc
+    get item _signet_
+    say 1013
+
+_trust_ task:
+    when _inside1_
+    have _signet_ set _identifypc_
+
+_identifypc_ task:
+    when _trust_
+    place npc _mage_ at _guild_
+
+_clickmage_ task:
+    clicked npc _mage_
+
+_trust1_ task:
+    when _identifypc_ and _clickmage_
+    prompt 1014 yes _give_ no _preserve_
+
+_give_ task:
+    say 1023
+    take _signet_ from pc
+    pc at _house_ set _dropzone_
+    log 1012 step 1
+    hide npc _mage_
+
+variable _preserve_
+
+_take1_ task:
+    when _preserve_ and _skill1_
+    say 1025
+    pc at _house_ set _dropzone_
+    log 1012 step 2
+    make _signet_ permanent
+    hide npc _mage_
+
+_take2_ task:
+    when _preserve_ and not _skill1_
+    say 1015
+    change repute with _questgiver_ by -2
+    change repute with _mage_ by -1
+    make _signet_ permanent
+    hide npc _mage_
+    end quest
+
+variable _dropzone_
+_event1_ task:
+    when _dropzone_ and _A1_
+    prompt 1016 yes _G1_ no _G2_
+
+_event2_ task:
+    when _dropzone_ and _A2_
+    prompt 1019 yes _G3_ no _G4_
+
+_G1_ task:
+    say 1017
+    get item _map_
+    make _map_ permanent
+    legal repute -1
+
+_G2_ task:
+    say 1018
+
+_G3_ task:
+    say 1020
+    get item _gem_
+    make _gem_ permanent
+    legal repute -2
+
+_G4_ task:
+    say 1021
+
+_success_ task:
+    dropped _package_ at _house_
+    say 1026
+    log 1022 step 4
+
+_victory_ task:
+    when _success_ and _qgclicked_
+    give pc _reward_
+    change repute with _questgiver_ by +2
+    change repute with _mage_ by +1
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    change repute with _questgiver_ by -1
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _success_
+    clear _qgclicked_ _clearclick_

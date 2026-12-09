@@ -1,0 +1,229 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE FieldAlchemicalLab.FieldAlchemyKit (fields: ['templateIndex'])
+
+---- FieldAlchemyKit::.ctor rva=2050
+  maxstack=8 locals_sig=None size=14
+  IL_0251: ldarg.0        
+  IL_0252: ldc.i4.s       21
+  IL_0254: ldc.i4         901
+  IL_0259: call           LabItemLogic::.ctor
+  IL_025e: ret            
+
+---- FieldAlchemyKit::GetItemID rva=205f
+  maxstack=8 locals_sig=None size=6
+  IL_0260: ldc.i4         901
+  IL_0265: ret            
+
+---- FieldAlchemyKit::IsStackable rva=2066
+  maxstack=8 locals_sig=None size=2
+  IL_0267: ldc.i4.0       
+  IL_0268: ret            
+
+---- FieldAlchemyKit::get_DurabilityLoss rva=2069
+  maxstack=8 locals_sig=None size=3
+  IL_026a: ldc.i4.s       10
+  IL_026c: ret            
+
+---- FieldAlchemyKit::GetSaveData rva=206d
+  maxstack=8 locals_sig=None size=28
+  IL_026e: ldarg.0        
+  IL_026f: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_0274: dup            
+  IL_0275: ldtoken        typedef:FieldAlchemicalLab.FieldAlchemyKit
+  IL_027a: call           System.Type::GetTypeFromHandle
+  IL_027f: callvirt       System.Object::ToString
+  IL_0284: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_0289: ret            
+==== TYPE FieldAlchemicalLab.LabItemLogic (fields: ['uiManager', 'mixItemCollection'])
+
+---- LabItemLogic::.ctor rva=208a
+  maxstack=8 locals_sig=None size=57
+  IL_028b: ldarg.0        
+  IL_028c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0291: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_0296: stfld          LabItemLogic::uiManager
+  IL_029b: ldarg.0        
+  IL_029c: ldarg.1        
+  IL_029d: ldarg.2        
+  IL_029e: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_02a3: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_02a8: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_02ad: ldc.i4         901
+  IL_02b2: ldnull         
+  IL_02b3: ldftn          LabItemLogic::UseFieldAlchemyKit
+  IL_02b9: newobj         ItemUseHandler::.ctor
+  IL_02be: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterItemUseHandler
+  IL_02c3: ret            
+
+---- LabItemLogic::UseItem rva=20c4
+  maxstack=8 locals_sig=None size=31
+  IL_02c5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02ca: ldc.i4.0       
+  IL_02cb: ldc.i4.0       
+  IL_02cc: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_02d1: brfalse.s      738
+  IL_02d3: ldstr          "Can't mix potions with enemies around."
+  IL_02d8: ldc.i4.0       
+  IL_02d9: ldnull         
+  IL_02da: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_02df: pop            
+  IL_02e0: ldc.i4.1       
+  IL_02e1: ret            
+  IL_02e2: ldc.i4.1       
+  IL_02e3: ret            
+
+---- LabItemLogic::RepairItem_OnItemPicked rva=20e4
+  maxstack=4 locals_sig=token(0x11000001) size=45
+  IL_02f0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02f5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_02fa: stloc.0        
+  IL_02fb: ldarg.0        
+  IL_02fc: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0301: pop            
+  IL_0302: ldarg.0        
+  IL_0303: callvirt       LabItemLogic::get_DurabilityLoss
+  IL_0308: pop            
+  IL_0309: ldarg.0        
+  IL_030a: ldarg.0        
+  IL_030b: callvirt       LabItemLogic::get_DurabilityLoss
+  IL_0310: ldloc.0        
+  IL_0311: ldarg.0        
+  IL_0312: ldfld          LabItemLogic::mixItemCollection
+  IL_0317: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_031c: ret            
+
+---- LabItemLogic::UseFieldAlchemyKit rva=2120
+  maxstack=4 locals_sig=None size=64
+  IL_032c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0331: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0336: ldc.i4         901
+  IL_033b: ldnull         
+  IL_033c: ldftn          LabItemLogic::UseFieldAlchemyKit
+  IL_0342: newobj         ItemUseHandler::.ctor
+  IL_0347: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterItemUseHandler
+  IL_034c: ldarg.0        
+  IL_034d: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0352: ldc.i4.0       
+  IL_0353: ble.s          874
+  IL_0355: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_035a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_035f: ldarg.0        
+  IL_0360: newobj         FieldPotionMixing::.ctor
+  IL_0365: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::PushWindow
+  IL_036a: ldc.i4.1       
+  IL_036b: ret            
+==== TYPE FieldAlchemicalLab.FieldPotionMixing (fields: ['itemBrokenTextId', 'item'])
+
+---- FieldPotionMixing::.ctor rva=216c
+  maxstack=8 locals_sig=None size=16
+  IL_036d: ldarg.0        
+  IL_036e: ldarg.1        
+  IL_036f: ldnull         
+  IL_0370: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPotionMakerWindow::.ctor
+  IL_0375: ldarg.0        
+  IL_0376: ldarg.2        
+  IL_0377: stfld          FieldPotionMixing::item
+  IL_037c: ret            
+
+---- FieldPotionMixing::MixCauldron rva=2180
+  maxstack=5 locals_sig=token(0x11000002) size=130
+  IL_038c: ldarg.0        
+  IL_038d: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPotionMakerWindow::MixCauldron
+  IL_0392: ldarg.0        
+  IL_0393: ldfld          FieldPotionMixing::item
+  IL_0398: dup            
+  IL_0399: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_039e: ldc.i4.s       10
+  IL_03a0: sub            
+  IL_03a1: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_03a6: ldarg.0        
+  IL_03a7: ldfld          FieldPotionMixing::item
+  IL_03ac: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_03b1: ldc.i4.1       
+  IL_03b2: bge.s          1037
+  IL_03b4: ldarg.0        
+  IL_03b5: call           DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallBaseWindow::get_DaggerfallUnity
+  IL_03ba: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_03bf: ldc.i4.s       29
+  IL_03c1: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetRSCTokens
+  IL_03c6: stloc.0        
+  IL_03c7: ldloc.0        
+  IL_03c8: brfalse.s      1014
+  IL_03ca: ldloc.0        
+  IL_03cb: ldlen          
+  IL_03cc: brfalse.s      1014
+  IL_03ce: ldarg.0        
+  IL_03cf: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::uiManager
+  IL_03d4: ldarg.0        
+  IL_03d5: ldc.i4.0       
+  IL_03d6: ldc.i4.m1      
+  IL_03d7: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_03dc: dup            
+  IL_03dd: ldloc.0        
+  IL_03de: ldarg.0        
+  IL_03df: ldfld          FieldPotionMixing::item
+  IL_03e4: ldc.i4.1       
+  IL_03e5: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetTextTokens
+  IL_03ea: dup            
+  IL_03eb: ldc.i4.1       
+  IL_03ec: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_03f1: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_03f6: ldarg.0        
+  IL_03f7: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::parentPanel
+  IL_03fc: ldarg.0        
+  IL_03fd: ldftn          FieldPotionMixing::ParentPanel_OnMouseMove
+  IL_0403: newobj         OnMouseMoveHandler::.ctor
+  IL_0408: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::add_OnMouseMove
+  IL_040d: ret            
+
+---- FieldPotionMixing::ParentPanel_OnMouseMove rva=220e
+  maxstack=8 locals_sig=None size=30
+  IL_040f: ldarg.0        
+  IL_0410: ldfld          DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::parentPanel
+  IL_0415: ldarg.0        
+  IL_0416: ldftn          FieldPotionMixing::ParentPanel_OnMouseMove
+  IL_041c: newobj         OnMouseMoveHandler::.ctor
+  IL_0421: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::remove_OnMouseMove
+  IL_0426: ldarg.0        
+  IL_0427: call           DaggerfallWorkshop.Game.UserInterface.UserInterfaceWindow::CloseWindow
+  IL_042c: ret            
+==== TYPE FieldAlchemicalLab.FieldAlchemicalLabMod (fields: ['mod'])
+
+---- FieldAlchemicalLabMod::Init rva=222d
+  maxstack=8 locals_sig=None size=33
+  IL_042e: ldarg.0        
+  IL_042f: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0434: stsfld         FieldAlchemicalLabMod::mod
+  IL_0439: ldsfld         FieldAlchemicalLabMod::mod
+  IL_043e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0443: newobj         UnityEngine.GameObject::.ctor
+  IL_0448: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_044d: pop            
+  IL_044e: ret            
+
+---- FieldAlchemicalLabMod::Awake rva=224f
+  maxstack=8 locals_sig=None size=17
+  IL_0450: call           FieldAlchemicalLabMod::InitMod
+  IL_0455: ldsfld         FieldAlchemicalLabMod::mod
+  IL_045a: ldc.i4.1       
+  IL_045b: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0460: ret            
+
+---- FieldAlchemicalLabMod::InitMod rva=2261
+  maxstack=8 locals_sig=None size=43
+  IL_0462: ldstr          "Begin mod init: FieldAlchemicalLabMod"
+  IL_0467: call           UnityEngine.Debug::Log
+  IL_046c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0471: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0476: ldc.i4         901
+  IL_047b: ldc.i4.s       21
+  IL_047d: ldtoken        typedef:FieldAlchemicalLab.FieldAlchemyKit
+  IL_0482: call           System.Type::GetTypeFromHandle
+  IL_0487: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_048c: ret            
+
+---- FieldAlchemicalLabMod::.ctor rva=228d
+  maxstack=8 locals_sig=None size=7
+  IL_048e: ldarg.0        
+  IL_048f: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0494: ret            

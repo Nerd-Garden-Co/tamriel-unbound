@@ -1,0 +1,26 @@
+{
+  "format": "tuo-pack",
+  "name": "background-fixes",
+  "title": "Background Question And History Fixes",
+  "version": "1.9",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "character",
+  "switch": { "default": true, "description": "The three dead background questions (criminal method, intimate friend, personal hatred) given consequences, Orcs added to the friendlier-with question, and the class histories' typos corrected (Nexus 436)." },
+  "online": "player",
+  "credits": {
+    "what": "The eighteen BIOG00-17T0.TXT question files verbatim out of the shipped zip, and the text edits of the bundle's HistoryFixes.cs (24 Internal_RSC records) carried as a string-table csv",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/436"
+  },
+  "registry": {
+    "takes": "the 18 question files (`BIOGs/BIOG00-17T0.TXT`) byte for byte, the bundle's manifest, its one C# source (`src/HistoryFixes.cs`, a TextProvider over 24 records: ten class histories 4116-4127 and fourteen answer strings) verbatim, and that source written once as `Text/BackgroundFixes_RSC.csv` by `tools/historyFixesCsv.mjs` (re-derived by test/systems/chargenPacks.test.js)",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Background Question And History Fixes-436-1-9-1775058114` (Nexus 436); the BIOGs copied, `Mods/background question and history fixes.dfmod` read with the tree's UnityFS reader (it carries only the .cs and the manifest - no DLL)",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-C (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

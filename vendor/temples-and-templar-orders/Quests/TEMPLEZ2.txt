@@ -1,0 +1,267 @@
+Quest: TEMPLEZ2
+DisplayName: Returning of Secret Canvas
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                   Ohhh, nice to see you this time
+<ce>                 of day, %pcn. We have some sensitive
+<ce>                  business in __questgiver_: a group
+<ce>                 of orc raiders under the command of
+<ce>               a strong warlord destroyed an important
+<ce>               caravan and stole everything they deemed
+<ce>                         worthy of stealing.
+<ce>             Among many other goods from the caravan, the
+<ce>                 orcs stole a record of trade secrets
+<ce>                 encrypted in a rather bad painting.
+<ce>
+<ce>              A small squad from the Knights of Iron is
+<ce>            already en route, but we need someone who can
+<ce>           support the operation with the help of a magical
+<ce>                      item. Can we count you in?
+
+RefuseQuest:  [1001]
+<ce>                     Fear of both blood and magic
+<ce>                       is a reason, I suppose..
+
+AcceptQuest:  [1002]
+<ce>                    Thank you for agreeing, %pcn.
+<ce>                    Take this _magic_ infused with
+<ce>                  the ability to create a protective
+<ce>                shield at will. Of course, you're free
+<ce>               to use anything you want to support our
+<ce>                 templars, but the orcs are numerous,
+<ce>                savage and do not intend to give up in
+<ce>                combat, so it is advised to keep your
+<ce>                 distance from the pack and fight the
+<ce>               enemies individually. When you're ready,
+<ce>                  meet up with the other templars in
+<ce>                  __keep_. We suspect that the enemy
+<ce>              leader has the painting, so keep fighting
+<ce>                   until the orc warlord shows up.
+<ce>             Slay the commander and pick up the painting
+<ce>             from the corpse. Our templars can only wait
+<ce>             up to 8 days before they will enter combat.
+<ce>
+<ce>              I can only wish you the best of luck, %ra.
+<ce>                      Zenithar will protect you.
+
+QuestComplete:  [1004]
+<ce>              We already know about your success, %pcn.
+<ce>                 This magic _reward2_ along with the
+<ce>                          gold fee is yours.
+
+RumorsDuringQuest:  [1005]
+<ce>               The forces of __questgiver_ and a rather
+<ce>                   strong orc warlord are gathering
+<ce>                            near __keep_.
+
+QuestorPostSuccess:  [1008]
+<ce>                 We can resume trade in %crn with the
+<ce>              success of the recent retrieval operation.
+
+QuestorPostFailure:  [1009]
+<ce>              Ugh. Both the Resolution and our partners
+<ce>                 will lose a large amount of profits
+<ce>                      due to lost documentation.
+
+QuestLogEntry:  [1010]
+%qdt: 
+ I need to meet up with
+ forces of __questgiver_ 
+ near  __keep_ and 
+ help templars to stand against
+ orc forces and slay orc warlord
+ at last.
+ I have only =timer_ days
+ to go. 
+
+Message:  1011
+<ce>                  The other templars give you a sign
+<ce>                  to move closer. The leader of the
+<ce>                    group tells everyone about the
+<ce>                    approximate number of orcs and
+<ce>                     then commands __questgiver_
+<ce>                       forces to finally attack
+<ce>                         the orc encampment.
+
+Message:  1012
+<ce>                   The first wave of orcs approach,
+<ce>                  determined to crush the templars.
+
+Message:  1013
+<ce>                     More experienced orc raiders
+<ce>                           join the battle.
+
+Message:  1014
+<ce>                     Just as the field of __keep_
+<ce>                   was calming down, the remaining
+<ce>                      orc forces storm in to aid
+<ce>                           their comrades.
+
+Message:  1015
+<ce>                  The leader of the orcs is about to
+<ce>                      enter __keep_ by himself.
+<ce>                   Be ready for the final showdown!
+
+Message:  1016
+<ce>                Routed and demoralized, the remaining
+<ce>                   orcs flee with nothing. You find
+<ce>                   the _quest_ in the orc warlord's
+<ce>                    rather large backpack, so your
+<ce>                        mission is a success.
+
+Message:  1017
+%qdt: 
+ Reporting back to
+ __questgiver_, located 
+ in ___questgiver_,
+ is the final part of
+ the task.
+
+QBN:
+Item _reward_ gold
+Item _reward2_ magic_item
+Item _magic_ item class 4 subclass 15
+Item _quest_ painting
+
+Person _questgiver_ group Questor
+Place _keep_ remote ruin
+
+Foe _orc1_ is 2 Orc
+Foe _orc2_ is 2 Orc_sergeant
+Foe _orc3_ is 2 Orc_shaman
+Foe _boss_ is 1 Orc_warlord
+Foe _ally1_ is 2 Knight
+Foe _ally2_ is 3 Battle_mage
+Foe _ally3_ is 2 Archer
+
+Clock _timer_ 8.00:00
+Clock _timer2_ 00:03
+Clock _timer3_ 00:06
+Clock _timer4_ 00:05
+Clock _final1_ 00:03
+Clock _final2_ 00:05
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    reveal _keep_
+    get item _magic_
+    pc at _keep_ set _inside_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _orc1_ infighting true
+    change foe _orc2_ infighting true
+    change foe _orc3_ infighting true
+    change foe _boss_ infighting true
+    change foe _ally1_ infighting true
+    change foe _ally2_ infighting true
+    change foe _ally3_ infighting true
+    change foe _orc1_ team 0
+    change foe _orc2_ team 0
+    change foe _orc3_ team 0
+    change foe _boss_ team 0
+    change foe _ally1_ team 1
+    change foe _ally2_ team 1
+    change foe _ally3_ team 1
+    clear _teamfight_
+
+_inside_ task:
+    say 1011
+    create foe _ally1_ every 0 minutes 1 times with 100% success
+    create foe _ally2_ every 0 minutes 1 times with 100% success
+    create foe _ally3_ every 0 minutes 1 times with 100% success
+    start timer _timer2_
+    start timer _timer3_
+
+_injury1_ task:
+    injured _ally1_
+    cast Heal spell on _ally1_
+    cast Orc_Strength spell on _ally1_
+    clear _injury1_
+
+_injury2_ task:
+    injured _ally2_
+    cast Heal spell on _ally2_
+    cast Orc_Strength spell on _ally2_
+    clear _injury2_
+
+_injury3_ task:
+    injured _ally3_
+    cast Heal spell on _ally3_
+    cast Orc_Strength spell on _ally3_
+    clear _injury3_
+
+_injuryo1_ task:
+    injured _orc1_
+    cast Orc_Strength spell on _orc1_
+    clear _injuryo1_
+
+_injuryo2_ task:
+    injured _orc2_
+    cast Orc_Strength spell on _orc2_
+    cast Heal spell on _orc2_
+    clear _injuryo2_
+
+_injuryo3_ task:
+    injured _orc3_
+    cast Heal spell on _orc3_
+    cast Shield spell on _orc3_
+    clear _injuryo3_
+
+_injuryboss_ task:
+    injured _boss_
+    cast Orc_Strength spell on _boss_
+    cast Heal spell on _boss_
+    cast Shield spell on _boss_
+    cast Nimbleness spell on _boss_
+    clear _injuryboss_
+
+_timer2_ task:
+    say 1012
+    create foe _orc1_ every 1 minutes 4 times with 100% success
+
+_timer3_ task:
+    say 1013
+    create foe _orc2_ every 1 minutes 4 times with 100% success
+    start timer _timer4_
+
+_timer4_ task:
+    say 1014
+    start timer _final1_
+
+_final1_ task:
+    create foe _orc1_ every 0 minutes 1 times with 100% success
+    create foe _orc3_ every 1 minutes 2 times with 100% success
+    start timer _final2_
+
+_final2_ task:
+    say 1015
+    create foe _boss_ every 0 minutes 1 times with 100% success
+
+_success_ task:
+    killed _boss_
+    say 1016
+    log 1017 step 1
+    get item _quest_
+    enemies clear
+
+_victory_ task:
+    when _qgclicked_ and _success_
+    give pc _reward_
+    give pc _reward2_
+    legal repute +2
+    change repute with _questgiver_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _success_
+    clear _qgclicked_ _clearclick_

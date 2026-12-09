@@ -1,0 +1,24 @@
+-- Games And Gambling quest list
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar (social: N=any, M=male, F=female)
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+GAMES000, Commoners, N, 0, 0, Coin Toss Chance Game
+GAMES001, Commoners, N, 0, 0, High Roll Dice Chance Game
+GAMES002, Nobility, N, 0, 0, Guess Which Hand Chance Game
+GAMES003, Commoners, N, 0, 0, Three Cups and One Ball Luck Game
+GAMES004, Commoners, N, 0, 0, Arm Wrestling Strength Challenge
+GAMES005, Commoners, N, 0, 0, Knife Throwing Agility Challenge
+GAMES006, Commoners, N, 0, 0, Push Up Endurance Challenge
+GAMES007, Commoners, N, 0, 0, Fast Slap Speed Challenge
+GAMES008, Commoners, N, 10, 0, Burning Candle Willpower Challenge
+GAMES009, Commoners, N, 10, 0, Strategy Board Game Intelligence Challenge
+GAMES010, Nobility, N, 10, 0, Strategy Board Game Intelligence Challenge
+GAMES011, Commoners, N, 10, 0, Joke Telling Personality Challenge
+

@@ -1,0 +1,110 @@
+{
+  "name": "daggerfall-js-app",
+  "productName": "Tamriel Unbound",
+  "private": true,
+  "version": "0.8.0",
+  "description": "Tamriel Unbound - the downloadable desktop shell. Loads the same dist/ the website deploys; adds ARENA2-from-disk and file-backed saves.",
+  "author": "Nerd-Garden-Co",
+  "homepage": "https://tamrielunbound.online/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nerd-Garden-Co/tamriel-unbound.git"
+  },
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "predist": "cd .. && npm run build",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "dev.daggerfalljs.app",
+    "productName": "Tamriel Unbound",
+    "detectUpdateChannel": false,
+    "icon": "../public/icons/icon-512.png",
+    "afterPack": "./afterPack.cjs",
+    "artifactName": "TamrielUnbound-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Nerd-Garden-Co",
+        "repo": "tamriel-unbound"
+      }
+    ],
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "launcherPreload.cjs",
+      "launcher/**",
+      {
+        "from": "../src/ui/menu",
+        "to": "launcher",
+        "filter": [
+          "menuPad.js"
+        ]
+      },
+      {
+        "from": "../src/assets/branding",
+        "to": "launcher",
+        "filter": [
+          "tamriel-unbound-online.png"
+        ]
+      },
+      "lib/**",
+      "steam/**",
+      "game-seed.json",
+      {
+        "from": "../dist",
+        "to": "dist"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "TamrielUnbound-win-${arch}-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "include": "build/uninstaller.nsh"
+    },
+    "portable": {
+      "artifactName": "TamrielUnbound-win-${arch}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games",
+      "extendInfo": {
+        "NSDownloadsFolderUsageDescription": "Tamriel Unbound looks here for the Daggerfall game files you unpacked, only when it found none elsewhere. Nothing is copied or uploaded.",
+        "NSDesktopFolderUsageDescription": "Tamriel Unbound looks here for the Daggerfall game files you unpacked, only when it found none elsewhere. Nothing is copied or uploaded.",
+        "NSDocumentsFolderUsageDescription": "Tamriel Unbound looks here for the Daggerfall game files you unpacked, only when it found none elsewhere. Nothing is copied or uploaded."
+      }
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  }
+}

@@ -1,0 +1,920 @@
+{
+ "format": "tuo-voice-lines",
+ "version": 1,
+ "pack": "tuo-oblivion-tear",
+ "note": "DAGON-Q: the texts to voice (no audio); text = voicePack.js voiceTextOf over the marked tokens, textHash = sha1(text)",
+ "rows": [
+  {
+   "quest": "QLOT01",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule has left _temple_ without you.",
+   "textHash": "ae22f0e367117f58941a97b2d7ad216f1dd00c14"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For the road,\" Idrenn says, and presses a purse\nof _gold_ gold into your hand.",
+   "textHash": "fe5b9c0dedf581c2b88af9f399bc0c0f05d43eb8"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nI took a letter from Idrenn Saule, a Wardkeeper\nof the Liminal Seal, who is a guest of _temple_\nin __temple_. She wants someone the Order does\nnot own, and will say why to my face.",
+   "textHash": "26471c273281854457e5754cbcacd148afe014e8"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nMy Order keeps a door shut. It has kept it\nshut longer than Wayrest has had walls, and no\none thanks us for it, which is as it should be.\nLately the door has begun to warm. I need\nsomeone who owes the Order nothing. Come to\n_temple_ in __temple_. Ask for the Wardkeeper.\nIdrenn Saule",
+   "textHash": "47b4b77da89145074cf0f1195bf614936952063f"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"You came. Sit. The candle is for you - every\nWardkeeper carries one, and tonight so do you.\"\n\"In the wilds of the Bay there is a place where\nthe world wore thin. The warlords of the old\ndays found it and bled at it, and what they\ncalled through nearly ate them. The ones who\nsurvived sealed it and swore to keep it shut.\nThat oath is my Order. Not a temple. Not a\nguild. A promise, passed hand to hand.\"\n\"Someone wants that door open. They call\nthemselves the Scions of the Razor, and they\npray to Dagon. When I know where they meet, I\nwill send for you.\"",
+   "textHash": "40067b804fe988c2f119803b6febb67ba1607235"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? A priest's guest who keeps odd hours and a lit candle.",
+   "textHash": "1f2564b9194f32a52edaeb4ba568e0e90294674f"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "The Wardkeeper at _temple_? The priests call her Order a story.",
+   "textHash": "058272174d6e65cd8ff103151a98a9ea4deab642"
+  },
+  {
+   "quest": "QLOT01",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "Saule is asking for someone with a sword and no guild to answer to.",
+   "textHash": "1c7c90ba86cc20451ef589e5991c089188253398"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule has stopped waiting for word from\nthe taverns.",
+   "textHash": "3dd78ea1fc1d9d7969866a512a5bc48517e36020"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For a name,\" Idrenn says, and counts _gold_ gold\ninto your hand.",
+   "textHash": "d37694201fd56bb723f219307969e49f1360394c"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nIdrenn Saule has written: someone at _tavern_ in\n__tavern_ sells ash-sigils, the mark the Scions of\nthe Razor wear. I am to find out where the Scions\nmeet, and bring the name to Idrenn at _temple_\nin __temple_.",
+   "textHash": "bd3011f75cc5b452c7d55ed87c690afc5515a095"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nThe sigils the Scions burn into their palms\nare sold, not made. A tapster at _tavern_ in\n__tavern_ sells them under the counter. Ask her\nwhere they are carried to. Gently, if you can.\nIdrenn Saule",
+   "textHash": "cbe010c499f30fa441ea41bdadab7c6522f5302e"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "A temple runner in grey finds you on the road\nand hands over a letter sealed with candle-wax.",
+   "textHash": "f9bbbd98d5435da7c5a071a1fe1105a8a0f94462"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "Vessa Dunmoor",
+   "text": "Vessa Dunmoor wipes the same cup three times\nbefore she looks at you. \"Sigils? I sell what\npeople buy. Ash and a stamp. Harmless.\"\nShe lowers her voice. \"The ones who buy them go\nsomewhere after. I know where. I would rather\nnot have known.\"",
+   "textHash": "4e86c9be1f8e84480f728811ee5eb3bf400d7005"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? The Wardkeeper. She has been asking after a tapster.",
+   "textHash": "7619a4f9452e815079d93c931b254821bf6538b4"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "Ash-sigils? Some fool's fashion. They burn them into their hands.",
+   "textHash": "099f09fc4d38f133a85a31e4ba5c723e1caebd72"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "They say the Scions pay the tapster at _tavern_ well, and frighten her better.",
+   "textHash": "ad7868e6a24a7324cf1f7de015fe94e7c1581cc4"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1015,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nVessa Dunmoor told me where the Scions of the\nRazor carry their sigils: a circle in the deep\nplaces, where they chant for Dagon. Idrenn Saule\nis waiting for the name at _temple_ in __temple_.",
+   "textHash": "0bb505890a49a51689d43d417f0e53abc3bea43d"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1030,
+   "variant": 0,
+   "speaker": "Vessa Dunmoor",
+   "text": "\"You want the place. What is it worth to you,\nand what is it worth to me?\"",
+   "textHash": "b7e00f72942f1169159b657f4961871e255e17dc"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1031,
+   "variant": 0,
+   "speaker": "player",
+   "text": "Buy her a drink, and the next one, and wait.",
+   "textHash": "919a41be1ae73a5ee4e7eebc7d3ebd2468a773cc"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1032,
+   "variant": 0,
+   "speaker": "player",
+   "text": "Lean on the counter and let her see the blade.",
+   "textHash": "85fe2f21b773abf95f5b2b933bec9530981e2d91"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1040,
+   "variant": 0,
+   "speaker": "Vessa Dunmoor",
+   "text": "Two cups later Vessa draws a circle in spilled\nale and a line beneath it. \"Under there,\" she\nsays. \"A circle of braziers in the deep places.\nThey call it the Ember Hall. Do not tell them who\ntold you.\"",
+   "textHash": "ee81fa881083172a22e9ddd32967014b2a3366ef"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1041,
+   "variant": 0,
+   "speaker": "Vessa Dunmoor",
+   "text": "Vessa goes white and very quick. \"A circle of\nbraziers in the deep places. They call it the\nEmber Hall. That is all I know, that is all I\nknow.\" She does not look at you again, and the\nroom has gone quiet.",
+   "textHash": "8b1fbc602f616de6edb980bb0bac035628fbd27b"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1042,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"The tapster,\" Idrenn says. \"I heard how you asked\nher. The Order keeps a door shut, %pcf. It does\nnot frighten tavern women. Next time, buy the\ndrink.\" She pays all the same. \"The Ember Hall.\nI know the name.\"",
+   "textHash": "b4568124729fbedeb75bbd76fe9c8f0d884a9915"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1043,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"The Ember Hall.\" Idrenn writes it down. \"An old\nname for an old place. You asked her kindly; the\nOrder will remember that. Rest. The next letter\nwill not be gentle.\"",
+   "textHash": "2541c7e697323fb004f218ebd6a7cc468116a69a"
+  },
+  {
+   "quest": "QLOT02",
+   "message": 1044,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"Not yet, %pcf. Bring me the name of the place\nand we will talk.\"",
+   "textHash": "cacc064783b76d69c7c671c8011d9a43eba6c7bd"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The Scions have moved their circle. Idrenn Saule\nhas stopped waiting.",
+   "textHash": "0292d712e194094d6d47d83df5a9ebadcaa65856"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For the Hall,\" Idrenn says, and pays _gold_ gold.",
+   "textHash": "a5ae4dd2045b57037e7b278b0f93df5450a55caf"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nIdrenn Saule's watchers have found the Ember\nHall: a circle of the Scions of the Razor in\n__hall_, led by a Razor-Bearer, =bearer_. I am to\nbreak the circle, take the sigil the Bearer\ncarries, and bring it to Idrenn at _temple_ in\n__temple_.",
+   "textHash": "5301c2d5bf694867b39af416a7039b048027601b"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nThe name you brought was a true one. My\nwatchers followed the sigil-buyers to __hall_,\nand came back with burns. The circle is led by\none they call the Razor-Bearer. He carries the\nsigil the others are stamped from. Take it from\nhim and bring it to me.\nIdrenn Saule",
+   "textHash": "109d6fe3b06095c042894e394f23a277a61167b3"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The temple runner again, with a letter and a\nwarning: \"She says the deep places are warm.\"",
+   "textHash": "ba10cac9ff5aa45684db6bf9d201de43ba05836d"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "=bearer_, Razor-Bearer of the Scions, is dead. The\nbraziers gutter one by one, and the chant that\nwas under them stops.",
+   "textHash": "6bfa8a50f815db5332e4a2292986a03ca755508a"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? She sent watchers into the deep places. Not all came back.",
+   "textHash": "b5449aa35ca134ffd54c00694ef7c3efd8011297"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "The Scions of the Razor? Fire-cultists. They say Dagon owes them a door.",
+   "textHash": "347455db5c51ed79a73b1fd61d37c88eca2c7132"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "A conjurer of the Mages Guild has been paying for ash-sigils, they say. Paying well.",
+   "textHash": "5c99c288c2df7ac0ee1e6881f4760c0bef7dffe7"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1015,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Heat, where there should be cold stone. Braziers\nin a ring, and a chant in a tongue the Bay forgot.\nThe Ember Hall is here.",
+   "textHash": "bf7b7e352c0434f21fa0c266d36c3b814267f79f"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1016,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "In the Bearer's hand: a disc of fired ash the size\nof a palm, a razor's edge cut into its face. The\nsigil the Scions stamp their own from. It is warm,\nand it does not cool.",
+   "textHash": "a89d59e7ba8ed84a5371e46891e07e260598fbf4"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1017,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "A disc of fired ash with a razor cut into its face,\nwarm as a hearthstone. The Scions' own sigil.",
+   "textHash": "c4d00dc2f163d6dc1460d2251bd889764928fa1a"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1018,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nI have the Scions' sigil. A conjurer of the Mages\nGuild has been paying for such things; the Order\nhas not. Idrenn Saule is waiting at _temple_ in\n__temple_.",
+   "textHash": "e9efcc47c293e2e64a9e5dfb2810de4937ab59f9"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1020,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The sigil is warm in your hand. A Mages Guild\ncourier has been following you since the road,\nand names a price for it. The Wardkeepers have\nnamed none.",
+   "textHash": "44b5f9633b51bafae18d01e29912d6a778390c31"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1021,
+   "variant": 0,
+   "speaker": "player",
+   "text": "Carry it to Idrenn Saule and the Wardkeepers.",
+   "textHash": "b82a920899380c1da90e8df3c773afc1a25079e4"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1022,
+   "variant": 0,
+   "speaker": "player",
+   "text": "Sell it to the Mages Guild's conjurer. The Order can read a copy.",
+   "textHash": "48ab8def07f9eab0f1e1ffb22c8ce6e0402e3bc8"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1026,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "Idrenn takes the sigil in a cloth and does not\ntouch it. \"The Bearer's own. They will not stamp\nanother soon.\" She sets the cloth on the altar\nbeside her candle. \"The Order owes you. That is\nnot a thing it says often.\"",
+   "textHash": "4cefd43994a7ea3b5f05e3c067a88b8557717215"
+  },
+  {
+   "quest": "QLOT03",
+   "message": 1027,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The courier pays in Guild coin and is gone with\nthe sigil before the heat has left your palm. A\nweek later a temple runner brings Idrenn's purse\nand a single line: \"The Guild has it. I hope\nthey know what it is.\"",
+   "textHash": "5cd456fa345fcac510fa6be83445673e05fa93b8"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Malric Thane's candle has gone out in your pack,\nand Idrenn Saule has stopped waiting.",
+   "textHash": "8900f50d88adbd8b52d8584c886006f4cf36747c"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For a candle lit,\" Idrenn says, and pays _gold_\ngold.",
+   "textHash": "6c4ab502bd658d4ee54c467aaa106e1b3fb18cb1"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nThe Keeper of the Seal, Malric Thane, has not\nanswered the Order's letters in a year. Idrenn\nSaule thinks he drinks at _tavern_ in __tavern_.\nI am to find him and learn what he knows of the\nSeal.",
+   "textHash": "9b58543c515a2367d3b45dcae569523650148650"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nThe Seal has a Keeper. Had. Malric Thane\nkept it thirty years and then stopped writing,\nand the Order, to its shame, stopped asking. If\nanyone knows why the door is warming, it is he.\nTry _tavern_ in __tavern_. Try the back table.\nIdrenn Saule",
+   "textHash": "c6a289e19de5087e5ae96a82f492a946242ebe17"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The temple runner, out of breath. \"She says\nfind the old man.\"",
+   "textHash": "dbec061312083998472aa4ee3e3a413c00a6b62c"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "Malric Thane",
+   "text": "Malric Thane does not get up. \"Saule sent you.\nGood. Then I will say it once. There were three\nward-candles at the Seal, lit from the first\nfire the warlords sealed it with. The Order\ntells it that a bargain was struck that night -\nthe Covenant of Red Ash, they call it, mortals\nand Princes, blood for peace. I kept the candles\nforty years and never saw a Prince keep anything.\"\n\"They went out. One, then the next. I wrote. No\none came. Take mine.\" He pushes a candle across\nthe table. \"Set it at the Seal. It will not be\nenough, but it will be something.\"",
+   "textHash": "06fb21d6c0f593065bc0182bd59964cf0bd06e6d"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? The Wardkeeper. She is looking for an old man who stopped writing.",
+   "textHash": "45078cd97ed504777b7268dd93221a7fdc3ca326"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "Malric Thane? Sits at the back table and talks to his candle.",
+   "textHash": "bc93b780a6da905a683d4019a5f6f58a17f20163"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "They say the old Keeper let the Seal go cold. They say it kindly, mostly.",
+   "textHash": "4b93ec2fbff5fdc2d2e91f34c411ab350227c8d7"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1015,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nMalric Thane gave me his own ward-candle. The\nSeal is in __seal_. I am to set the candle there,\nand tell Idrenn Saule at _temple_ in __temple_\nwhat I find.",
+   "textHash": "c6044934ac0e63aa09eb464777e4c79ba9975ad3"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1016,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "A Wardkeeper's candle: tallow, a silver band,\na wick that smells faintly of old smoke.",
+   "textHash": "dc3d84eb51dce5de4490f83b291a501f3e0e876b"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1017,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The air is wrong here - warm, and moving, with\nno wind to move it. Ash-sigils are stamped on\nthe stones. The Scions found the Seal before you.",
+   "textHash": "58cce6b7f84d92f4340e27b45ffc61410a5d8a31"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1020,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "You set the candle down and it lights of itself,\nas if it had been waiting. For a breath the warm\nair goes still. Somewhere below, something that\nwas listening stops listening.",
+   "textHash": "98685a2db324f1831c635c22d3cd34854fad3463"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1021,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nI set Malric Thane's candle at the Seal, and it\ntook. The Scions had been there before me. Idrenn\nSaule is waiting at _temple_ in __temple_.",
+   "textHash": "e25ef816efe3c1a55aa895952e9174a8d88dd4ea"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1023,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"The Scions were AT the Seal?\" Idrenn is on her\nfeet. \"Then they are not looking for the door.\nThey have found it. And Malric's candle took -\nso the Seal still knows a Wardkeeper when it\nsees one. That is the first good news in a year.\"\n\"Go and rest. I am going to write some very hard\nletters to my Order.\"",
+   "textHash": "b0dbdc93a9ee1fc9bf66392c7c540bb3f21e39a9"
+  },
+  {
+   "quest": "QLOT04",
+   "message": 1024,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"Not yet, %pcf. Set the candle at the Seal\nand come back.\"",
+   "textHash": "a1435e61025c52656a3ff9fad6526898e9008e88"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The Herald has gone to ground. Idrenn Saule has\nstopped waiting.",
+   "textHash": "728197c0103671546f1070542a4c81b80c2a9015"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For the Herald,\" Idrenn says, and counts _gold_\ngold into your hand.",
+   "textHash": "6be45e1a381373d596709c96b257488d55024ccc"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nIdrenn Saule's hard letters were answered: the\nOrder knows who leads the Scions of the Razor\nat the Seal. Their Herald of Ruin, =herald_,\nkeeps a place in __furnace_ the Scions call the\nFurnace. I am to fell him, take whatever he\ncarries, and bring it to Idrenn at _temple_ in\n__temple_.",
+   "textHash": "c24babca4c981dba202736b9ed185ac03fa3b2ec"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nMy Order answered. Late, and badly, but it\nanswered. The Scions at the Seal take their\norders from one they call the Herald of Ruin.\nHe holds a place in __furnace_. The Order calls\nwhat he keeps there a Furnace, and will not say\nwhy.\nFell him. Bring me what he carries. Do not\ntouch it with a bare hand.\nIdrenn Saule",
+   "textHash": "2c51e73b7d30a49e965aa3c7115e7da251a6a3b0"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "A temple runner, and behind her a Wardkeeper you\nhave not seen before, who says nothing and gives\nyou a letter.",
+   "textHash": "fc1c8784f72576e0663c1c8de29353e5aa8964ad"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "=herald_, Herald of Ruin of the Scions, is dead.\nThe things his rite called through turn on the\nroom as if lost without him.",
+   "textHash": "4fd91f786d51bd49dfe55aec880c018b4f7c964e"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? They say her Order finally wrote back.",
+   "textHash": "fac8564133078bcf4985a0d2281be2f5fe6a527b"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "The Herald of Ruin? A Scion who talks as if the Prince answers him.",
+   "textHash": "6b01df5e0eaf827e15449a6240e08be0123a0f4e"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "They say the deep places near the Seal breathe out hot air now, like a forge.",
+   "textHash": "824d0b750101d31a645f37442848e99edb5975a7"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1015,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The air is a forge's. Something was called through\nhere and did not go back. On the wall, in ash, a\nrazor the height of a man. The Furnace.",
+   "textHash": "8bd861cbef20ee4761e4351ea89248875f531d3c"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1016,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "In the Herald's fist: a sliver of black metal,\nwrapped in the same cloth the sigils come in. It\nhums. The Scions call it a shard of the Razor.\nWhether it is, no one living in the Bay can say.",
+   "textHash": "b2635385033fefc24392180a2ad8b85d94091757"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1017,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "A sliver of black metal in coven-cloth, humming\nfaintly. The Scions call it a shard of the Razor.",
+   "textHash": "ce44c76f6fbef66dea3df4c676fe9cf2af53907d"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1018,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nThe Herald of Ruin is dead, and I carry what he\ncarried: a black shard the Scions say is of the\nRazor. Idrenn Saule is waiting for it at _temple_\nin __temple_.",
+   "textHash": "7c2daaa69675b0bd7fe2a464826eba8ef0404dd2"
+  },
+  {
+   "quest": "QLOT05",
+   "message": 1020,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "Idrenn takes the shard in tongs and holds it to\nher candle. The flame bends TOWARD it. \"Whatever\nit is,\" she says, \"it is the key they meant to\nopen the door with. And it is written on. Give\nme a night with it and the Order's oldest book,\nand tomorrow I will tell you what it says.\"",
+   "textHash": "f741d2e393781baeaad9eec8d952fad22171c302"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule has left _temple_ with the shard and\nher question unanswered.",
+   "textHash": "56605bc009af3a12efe7dcfeb27f98a012d7a8e3"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For a night's reading,\" Idrenn says, and pays\n_gold_ gold.",
+   "textHash": "61a051d79dc79820d75d4b66c0a92227bf7b1e2e"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nIdrenn Saule has read the shard against the\nOrder's oldest book, and has something to tell\nme of the Covenant of Red Ash - and a question\nabout Malric Thane. She is at _temple_ in\n__temple_.",
+   "textHash": "38b9344989e65c4c5dfd7290a704c846df016025"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nI have read it. I wish I had not. Come to\n_temple_ in __temple_ and I will tell you what\nthe warlords promised, and what the Scions think\nthe shard is for. Bring an honest answer about\nthe old Keeper with you. The Order is asking.\nIdrenn Saule",
+   "textHash": "2c58bc9bace2b4d32ae0fe1369e843f0af4971fe"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The temple runner, grey-faced, with a letter that\nhas been folded many times.",
+   "textHash": "48ccc4f6bb06f4420047f6f870580114e98ddd78"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"Red Ash.\" Idrenn lays the shard beside an open\nbook whose pages are mostly burn. \"The warlords\nwho found the thin place bled at it until\nsomething answered. They wrote that they made a\nbargain - four Princes, four prices, a door kept\nshut in return. They called it the Covenant of\nRed Ash, and they founded my Order to keep the\nmortal half of it.\"\n\"I do not know if any Prince ever heard them. The\nshard says the Scions think Dagon did - and that\nhis price was never paid. They mean to pay it,\nand take the door open as their change.\"",
+   "textHash": "3cdca5ec3b09c5cef0d145bf709c55e9fef25e89"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? She has not left the temple in two days. Reading, they say.",
+   "textHash": "08005acc4408774544bef18256d602bd7fdf4311"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "The Covenant of Red Ash? An old Wardkeeper story. Blood and promises.",
+   "textHash": "13ac30e5059e7ab75854563c91de07079e3ca5c0"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "They say the Order is asking questions about its old Keeper, and nobody likes the questions.",
+   "textHash": "b6dcc72b97f93b8f89bb315bf6405d5064496638"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1030,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"The Order asks what you saw of Malric Thane. What\ndo I write, %pcf?\"",
+   "textHash": "216c2193ef591f72bbe42aad01f1db2d383ae1bd"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1031,
+   "variant": 0,
+   "speaker": "player",
+   "text": "That he kept the Seal alone for forty years, and the Order forgot him.",
+   "textHash": "f21e381140c8a3c508a58480c2b1cf7ea7a96dc0"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1032,
+   "variant": 0,
+   "speaker": "player",
+   "text": "That the candles went out on his watch, and he told no one who would hear.",
+   "textHash": "326e43815cfaeebd0698960a87a9deb96960b3fe"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1040,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "Idrenn writes for a long moment. \"Forgotten, not\nfailed. The Order will keep his stipend and his\nname. He will not thank you; he does not thank\nanyone. I do.\"",
+   "textHash": "5117da163c6e27f1dd6abcaf7b3461f3ab429091"
+  },
+  {
+   "quest": "QLOT06",
+   "message": 1041,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"True,\" Idrenn says, and writes it. \"And the Order\nneeded to hear a true thing. It will find him a\nwarm room and take his candle. That is a kindness\ntoo, of a sort.\" She pays, and does not look up.",
+   "textHash": "2572d386f3e447a3cb210c22d89072024c58c9ed"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The Order sealed the door without you, or tried.\nIdrenn Saule has stopped waiting.",
+   "textHash": "4806f5352c8c05d287934a1b27250b622cc43550"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For the door,\" Idrenn says, and presses _gold_\ngold and a Wardkeeper's candle into your hands.",
+   "textHash": "b9bfbf958e2fdfbbd164ba17cdb31169eafe6a4c"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nTonight the Wardkeepers seal the door. Idrenn\nSaule waits at the Seal in __seal_ with the\nOrder's rite and her candle; the Scions of the\nRazor will be there first. I am to clear the\nway and stand with her while the rite is read.",
+   "textHash": "19c53cd5fb0a158c35478afe565933909c8bb1ab"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nTonight. The Order has sent what it could -\nthree Wardkeepers and a rite older than any of\nus - and it has sent me. The Scions will know.\nMeet me at the Seal in __seal_. Clear the way.\nI will not read the rite over your body, so do\nnot give me one.\nIdrenn Saule",
+   "textHash": "ca5794fb9e1d7646ed81af3aa4c9f0ff2935a162"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "No runner this time. The letter is under your\ndoor, and the wax is still warm.",
+   "textHash": "7e5d147ea2afe10da807a6f8ad6a8bfb1e83786e"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The Scions' last Razor-Bearer falls across the\nsigil-stones, and the thing their rite called\nshrieks and comes apart into embers. The way to\nthe Seal is clear.",
+   "textHash": "d2a774e02680ff2314652addefdf15d560c2158c"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? Gone into the wilds with three priests and a candle, they say.",
+   "textHash": "d2e6e6e3ac36b18795aade19d2930ef2e31cd32c"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "The Scions? Fewer of them about. Whoever has been killing them, the Bay is grateful.",
+   "textHash": "148257efd78e81f263fb7baf9ee5ab33d89168d3"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "They say the sky over the deep places looked wrong last night. Red, like a forge door.",
+   "textHash": "e959caef1a37015e0bfdbe1eff728af860f8f968"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1015,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The warm air is a wind now, and it is coming from\nbelow. Idrenn's candle burns somewhere ahead, and\nbetween you and it, the Scions chant for their\nPrince.",
+   "textHash": "20e3f82b9b956c7c3a04a966bfbe0e2192e21150"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1016,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"Not yet,\" Idrenn says, her eyes on the dark.\n\"Clear the way. Then we read.\"",
+   "textHash": "4ae2a7c206be49c0e97107e2ced003efc888b36c"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1017,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nThe way is clear. Idrenn Saule and the Wardkeepers\nare reading the Order's rite at the Seal.",
+   "textHash": "f2c38572fd87b10e0875e62ba393050db873d152"
+  },
+  {
+   "quest": "QLOT07",
+   "message": 1020,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "Three Wardkeepers read, and Idrenn reads over them,\nand the candles burn straight up in a wind that\nshould bend them flat. The stones cool under your\nboots. The wind drops. The door is sealed.\nIdrenn does not sit down. \"Sealed,\" she says.\n\"Not closed. A door opened from within can be\nopened again from within, and we have killed\ntheir Herald, not their hope. But tonight it\nholds. Tonight that is enough.\"\n\"Keep the candle. You are a Wardkeeper now,\nwhether the Order writes it down or not.\"",
+   "textHash": "3419c3c7a0ce7cbe0504b09d92c561a6b934abec"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1003,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule has gone to the Seal without you,\nand has not written since.",
+   "textHash": "d5f51dc9bece8764a81480ec1ab5d3071ee366ad"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1004,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"For the first of them,\" Idrenn says, and pays\n_gold_ gold with a hand that is not steady.",
+   "textHash": "a5b47ff8fd8198d3a4039e56e572f9dd6f33ee48"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1010,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nThe sky over the Seal has caught fire. Idrenn\nSaule's letter says only: it did not hold. I am\nto go to the Seal in __seal_ and see what has\ncome through, then find her at _temple_ in\n__temple_.",
+   "textHash": "6f8610fadd654ab1e3dbccc3b43577e0ff1cae1a"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1011,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "%pcn,\nIt did not hold. The Scions we left alive\npaid whatever they thought was owed, and the\ndoor went the way I was afraid of - not forced\nfrom without, torn from within. The sky over\n__seal_ is burning.\nGo and see what came through. Then come to\n_temple_ in __temple_. I will be there, if the\nOrder has not had me burned for failing.\nIdrenn Saule",
+   "textHash": "f935672174fca0565fc6285c01c2fe815be39719"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1012,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "A temple runner, running. The letter is not\nsealed. There was no time.",
+   "textHash": "ba0ec406ceca8c8fb46a8ea9894b3313329fd6b7"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1013,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "The thing that came through first is dead, and\nthe second with it. Behind them, in the dark, the\ndoor stands open - black stone where no stone\nstood, its arch full of fire. It does not close.",
+   "textHash": "6e2015786d41d5102e94e1853e65a49795a4c763"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1014,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Idrenn Saule? They say her Order failed, and she says it louder than they do.",
+   "textHash": "5b2b870259f8cfd79554d752d7b781a14ecadbfe"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1014,
+   "variant": 1,
+   "speaker": "narrator",
+   "text": "The sky over the deep places is on fire, and no one will say what it means.",
+   "textHash": "dc7604b12e029d57b1d9c8d0fc113cfd2553acbe"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1014,
+   "variant": 2,
+   "speaker": "narrator",
+   "text": "A Master Conjurer of the Mages Guild has ridden in from Wayrest asking about doors, they say.",
+   "textHash": "548038eed0784bf21e5014c9ed3680bdd12aa87c"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1015,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "Heat like a forge door opened in your face. The\nsigil-stones are cracked clean through. Beyond\nthem the Seal is a wound in the world, and\nsomething is already on this side of it.",
+   "textHash": "39b7c083c144f13b9d2a02907df5a0f3636af372"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1018,
+   "variant": 0,
+   "speaker": "narrator",
+   "text": "%qdt:\nThe door stands open. The first thing through it\nis dead, but the door does not close. Idrenn Saule\nis waiting at _temple_ in __temple_.",
+   "textHash": "2b022ee22681c1bfa14a0c17e7db17292ff078ec"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1020,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "Idrenn's candle is out. She has not relit it.\n\"The Oblivion Tear, the Scions are calling it.\nI will call it what it is: a door my Order was\nmade to keep shut, open. It is the first. It\nwill not be the last - the Prince has found the\nthin places now, and his faithful will widen\nevery one they can.\"\n\"The Mages Guild has sent a Master Conjurer from\nWayrest. She asked me very good questions and\nwrote the answers down. Go to her, when she\nsends. Someone has to close these doors, and\nthe Order has shown it cannot. You can. I\nhave seen you do it.\"",
+   "textHash": "9b962934c20d907dd8e7d2e7c355a695b967a4ad"
+  },
+  {
+   "quest": "QLOT08",
+   "message": 1021,
+   "variant": 0,
+   "speaker": "Idrenn Saule",
+   "text": "\"Go to the Seal first, %pcf. I have to know\nwhat came through.\"",
+   "textHash": "d8d8b616f2db6b2489ee2d6b794626a84b17f290"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+Quest: NECRENCOUNTER0
+DisplayName: Basic Wilderness Encounters - Necromancers
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1020
+<ce> A wounded Necromancer desperately summons some undead minions!
+
+QBN:
+
+Foe _1necromancer_ is Necromancer_Acolyte
+Foe _2necromancer_ is 2 Necromancer_Acolyte
+Foe _3necromancer_ is 3 Necromancer_Acolyte
+Foe _1necromancerassassin_ is Necromancer_Assassin
+Foe _1necromancerglavier_ is Necromancer_Glavier
+Foe _2skeleton_ is 2 Skeletal_warrior
+Foe _2skelesold_ is 2 Skeletal_soldier
+Foe _3zombie_ is 3 Zombie
+Foe _3mummy_ is 3 Mummy
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _1necromancers_ _2necromancers_ _3necromancers_ _3necromancers1_ _3necromancers2_ _3necromancers3_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1necromancer_ infighting true
+    change foe _1necromancer_ team 13
+    change foe _2necromancer_ infighting true
+    change foe _2necromancer_ team 13
+    change foe _3necromancer_ infighting true
+    change foe _3necromancer_ team 13
+    change foe _1necromancerassassin_ infighting true
+    change foe _1necromancerassassin_ team 13
+    change foe _1necromancerglavier_ infighting true
+    change foe _1necromancerglavier_ team 13
+    change foe _2skeleton_ infighting true
+    change foe _2skeleton_ team 13
+    change foe _2skelesold_ infighting true
+    change foe _2skelesold_ team 13
+    change foe _3zombie_ infighting true
+    change foe _3zombie_ team 13
+    change foe _3mummy_ infighting true
+    change foe _3mummy_ team 13
+    clear _infighting_
+
+_1necromancers_ task:
+    create foe _1necromancer_ every 0 minutes 1 times with 100% success
+    
+_2necromancers_ task:
+    create foe _2necromancer_ every 0 minutes 1 times with 100% success
+
+_3necromancers_ task:
+    create foe _3necromancer_ every 0 minutes 1 times with 100% success
+
+_3necromancers1_ task:
+    create foe _1necromancer_ every 0 minutes 1 times with 100% success
+    create foe _1necromancerassassin_ every 0 minutes 1 times with 100% success
+    create foe _1necromancerassassin_ every 0 minutes 1 times with 100% success
+
+_3necromancers2_ task:
+    create foe _1necromancer_ every 0 minutes 1 times with 100% success
+    create foe _1necromancerglavier_ every 0 minutes 1 times with 100% success
+    create foe _1necromancerglavier_ every 0 minutes 1 times with 100% success
+
+_3necromancers3_ task:
+    create foe _1necromancer_ every 0 minutes 1 times with 100% success
+    create foe _1necromancerassassin_ every 0 minutes 1 times with 100% success
+    create foe _1necromancerglavier_ every 0 minutes 1 times with 100% success
+
+_injure1necromancers_ task:
+    injured _1necromancer_
+    pick one of _summon_ _dontsummon_
+
+_injure2necromancers_ task:
+    injured _2necromancer_
+    pick one of _summon_ _dontsummon_
+
+_injure3necromancers_ task:
+    injured _3necromancer_
+    pick one of _summon_ _dontsummon_
+
+_summon_ task:
+    say 1020
+    pick one of _4skeletons_ _zombiemummy_
+
+variable _dontsummon_
+variable _zombiemummy_
+
+_desert_ task:
+    climate base desert
+
+_swamp_ task:
+    climate base swamp
+
+_4skeletons_ task:
+	create foe _2skeleton_ every 0 minutes 1 times with 100% success
+	create foe _2skelesold_ every 0 minutes 1 times with 100% success
+
+_mummified_ task:
+    when _desert_ or _swamp_
+
+_3mummies_ task:
+    when _zombiemummy_ and _mummified_
+	create foe _3mummy_ every 0 minutes 1 times with 100% success
+
+_3zombies_ task:
+    when _zombiemummy_ and not _mummified_
+	create foe _3zombie_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

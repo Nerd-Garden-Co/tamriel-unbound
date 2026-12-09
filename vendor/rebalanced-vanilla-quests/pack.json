@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "rebalanced-vanilla-quests",
+  "title": "Rebalanced Vanilla Quests",
+  "version": "1.3",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": false,
+    "excludes": ["unleveled-quests"],
+    "description": "Rebalanced Vanilla Quests: 54 of DFU's side quests re-edited and a QuestList-Classic that reorders them by rank, reputation and level. Replaces the classic list, so it and Unleveled Quests never read together."
+  },
+  "online": "player",
+  "credits": {
+    "what": "54 edited vanilla quests and the replacement Tables/QuestList-Classic.txt, verbatim out of the loose StreamingAssets folders",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1234"
+  },
+  "registry": {
+    "takes": "the 54 loose quests, the replacement QuestList-Classic and the author's ReadMe, verbatim",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `Rebalanced Vanilla Quests-1234-1-3-1780499490.zip` (loose `Quests/`, `Tables/`, `Docs/`)",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-Q4",
+    "sourceRecord": "-"
+  }
+}

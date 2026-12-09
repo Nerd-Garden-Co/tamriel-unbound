@@ -1,0 +1,128 @@
+Quest: AZCULTEXITFARM_FARMSELLER
+DisplayName: SIGIL Farm Herbs Seller (Near Homes)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message: 1020
+<ce> Hmmm, never expected to see somebody friendly 
+<ce> in this part of %crn. My name is _person_. I'm
+<ce> on my way to __location_ and usually, my herbs are
+<ce> popular among locals for various reasons.
+<ce> This season I gathered an excessive amount of herbs, so
+<ce> if you are interested you will get six medical plants from my
+<ce> collection for 35 gold.
+<ce> This is my usual price and it will not get lower!
+
+Message:  1022
+<ce>  Very bad decision on your part, %ra. 
+
+Message:  1023
+<ce>   Well, decision is yours.
+<--->
+<ce> Everything will be going to be sold quickly anyway.
+
+Message:  1024
+<ce>                      No money, no deal. Sorry.
+                                     <--->
+<ce>            Sorry, but you better help yourself first.
+
+Message:  1025
+<ce>     You notice a figure in animal skins, but this %crn traveler does not
+<ce>     seem to be hostile. Talking with a traveler seems to be the best option.
+    <---> 
+<ce>    You notice someone resembling an archer or a hunter nearby and this
+<ce>   particular traveler does not seem to be hostile. Talking with a traveler 
+<ce>   seems to be the best option.
+
+Message:  1026
+<ce>  Herbs now are yours. Farewell.
+<--->
+<ce> Hope this part of the collection helps you with whatever task 
+<ce> you set for yourself. Farewell.
+
+
+QBN: 
+
+Person _person_ faction The_Merchants
+Place _location_ remote hamlet
+Foe _seller1_ is Archer
+Item _reward1_ large_plant
+Item _reward2_ small_plant
+Item _reward3_ large_plant
+Item _reward4_ small_plant
+Item _reward5_ large_plant
+Item _reward6_ small_plant
+
+Clock _cooldown_ 00:18
+Clock _talking_ 00:00
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    create foe _seller1_ every 0 minutes 1 times with 100% success
+    restrain foe _seller1_
+
+_talking_ task:
+    say 1025
+
+_sellerclicked_ task:
+    clicked foe _seller1_
+    prompt 1020 yes _give_ no _no_
+    clear _sellerclicked_
+
+_cooldown_ task:
+    remove foe _seller1_
+    end quest
+
+_no_ task:
+    say 1023
+
+_give_ task:
+    pay 35 money do _wares_ otherwise do _poor_
+    clear _give_
+
+_poor_ task:
+    say 1024
+
+_wares_ task:
+    say 1026
+    get item _reward1_
+    make _reward1_ permanent
+    get item _reward2_
+    make _reward2_ permanent
+    get item _reward3_
+    make _reward3_ permanent
+    get item _reward4_
+    make _reward4_ permanent
+    get item _reward5_
+    make _reward5_ permanent
+    get item _reward6_
+    make _reward6_ permanent
+    remove foe _seller1_
+    end quest
+
+_injury_ task:
+    injured _seller1_
+    say 1022
+    cast Shield spell on _seller1_
+    cast Heal spell on _seller1_
+    cast Orc_Strength spell on _seller1_
+
+_killed_ task:
+    killed _seller1_
+    end quest

@@ -1,0 +1,63 @@
+Quest: MISCELSTART
+DisplayName: AZ INIT
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZ 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZ 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZ 1002
+
+QuestFail:  [1003]
+<ce>                               AZ 1003
+
+QuestComplete:  [1004]
+<ce>                               AZ 1004
+
+Message:  1010
+<ce>                   Temples & Templar Orders themed
+<ce>                        Quest Pack initiated.
+
+QBN:
+
+Clock _init_ 00:05
+Clock _timer_ 00:02
+
+--	Quest start-up:
+    say 1010
+    start timer _init_
+
+_init_ task:
+    start timer _timer_
+    pick one of _A_ _E_ _F_ _W_
+
+variable _A_
+variable _E_
+variable _F_
+variable _W_
+
+_level_ task:
+    level 3 completed
+
+_air_ task:
+    when _A_ and not _level_
+    start quest MISCELAIR
+
+_earth_ task:
+    when _E_ and not _level_
+    start quest MISCELEARTH
+
+_fire_ task:
+    when _F_ and not _level_
+    start quest MISCELFIRE
+
+_water_ task:
+    when _W_ and not _level_
+    start quest MISCELWATER
+
+_timer_ task:
+    end quest

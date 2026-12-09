@@ -1,0 +1,38 @@
+{
+    "Contributes": {
+        "QuestLists": [
+            "TTC"
+        ],
+        "LooseQuestsList": [
+            "TTCmynisera",
+            "TTCmorgiah2",
+            "TTClhotun3",
+            "TTClhotun2",
+            "TTCmorgiah1",
+            "TTClhotun1"
+        ]
+    },
+    "ModTitle": "The Tale Continues",
+    "ModVersion": "1.2",
+    "ModAuthor": "Jehuty",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Adds additional narratives to key characters in Daggerfall's world. Currently includes Lhotun and Morgiah.",
+    "GUID": "fdc86515-998d-48f4-b770-fc7693df34e1",
+    "Files": [
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/TTCmynisera.txt",
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/TTCmorgiah2.txt",
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/TTClhotun3.txt",
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/TTClhotun2.txt",
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/TTCmorgiah1.txt",
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/QuestList-TTC.txt",
+        "Assets/Game/Mods/QuestPacks/thetalecontinues/TTClhotun1.txt"
+    ],
+    "Dependencies": [
+        {
+            "Name": "quest actions extension",
+            "IsOptional": false,
+            "IsPeer": false,
+            "Version": "1.14.0"
+        }
+    ]
+}

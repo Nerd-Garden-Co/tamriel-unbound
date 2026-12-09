@@ -1,0 +1,135 @@
+Quest: AZCULTEXITCITY_CULTOFAGEHENNA
+    DisplayName: SIGIL New Cults - Cult of a Gehenna (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Please help me, %ra! I am chased by
+<ce> these crazy fanatics from Cult 
+<ce> of a Gehenna and they want to take my
+<ce> letter to brother from __location_. 
+<ce> If both of us going to fight we have
+<ce> at least some chance to survive a raid. 
+
+Message:  1021
+<ce> Do not stand in our way, %ra. Either run as fast as
+<ce> you can or we will burn you alive too.
+<ce> Letter from this man going to compromise our reputation.
+<ce> We must protect numerous secrets of Gehenna.
+
+Message:  1022
+<ce> I'm indebted to your bravery, %ra! Take this pile of gold. 
+<ce> This is all I currently have. 
+<ce> Now it's time for me to get out of here and as
+<ce> quickly as possible.
+<ce> Farewell, %ra.
+
+QBN:
+Place _location_ remote temple
+Item _gold_ gold range 550 to 750
+Foe _ally1_ is 1 Warrior
+Foe _cult11_ is 1 Mage
+Foe _cult2_ is 1 Monk
+Foe _cult3_ is 1 Fire_atronach
+
+Clock _cooldown_ 00:22
+Clock _talking_ 00:00
+Clock _wave_ 00:02
+Clock _waveatr_ 00:03
+
+---- Quest startup
+start timer _cooldown_
+start timer _wave_
+start timer _talking_
+create foe _ally1_ every 0 minutes 1 times with 100% success
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _ally1_ infighting true
+    change foe _ally1_ team 1
+    clear _teamfight_
+
+_talking_ task:
+    say 1020 
+
+_cooldown_ task:
+    remove foe _ally1_
+    end quest
+
+_wave_ task:
+    start task _teamfight2_
+    start timer _waveatr_
+    create foe _cult11_ every 0 minutes 1 times with 100% success
+    create foe _cult2_ every 0 minutes 1 times with 100% success
+
+_waveatr_ task:
+    start task _teamfight3_
+    create foe _cult3_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _cult11_ infighting true
+    change foe _cult11_ team 0
+    change foe _cult2_ infighting true
+    change foe _cult2_ team 0
+    clear _teamfight2_
+
+_teamfight3_ task:
+    daily from 00:00 to 23:59
+    change foe _cult3_ infighting true
+    change foe _cult3_ team 0
+    clear _teamfight3_
+
+_injury1_ task:
+    injured _cult2_
+    say 1021
+    cast Nimbleness spell on _cult2_
+
+_injury2_ task:
+    injured _ally1_
+    cast Heal spell on _ally1_
+    cast Shield spell on _ally1_
+    cast Orc_Strength spell on _ally1_
+    cast Resist_Fire spell on _ally1_
+    cast Troll's_Blood spell on _ally1_
+
+_injury3_ task:
+    injured _cult3_
+    cast Ice_Bolt spell on _cult3_
+
+_kill1_ task:
+    killed _ally1_
+    end quest
+
+_kill2_ task:
+    killed _cult11_
+
+_kill3_ task:
+    killed _cult2_
+
+_kill4_ task:
+    killed _cult3_
+
+
+_reward_ task:
+    when _kill2_ and _kill3_ and _kill4_ 
+    say 1022 
+    get item _gold_
+    make _gold_ permanent
+    remove foe _ally1_
+    end quest

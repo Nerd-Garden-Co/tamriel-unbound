@@ -1,0 +1,81 @@
+{
+  "Version": "1",
+  "Sections": [
+    {
+      "Name": "Gameplay",
+      "Description": "High-level climbing difficulty and optional movement controls.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": true,
+          "Name": "FiniteGrip",
+          "Description": "Use finite climbing grip, exhaustion, and grip-based endurance.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Min": 50,
+          "Max": 200,
+          "Value": 100,
+          "Name": "GripDrain",
+          "Description": "Percentage of the authored grip drain. 50 lasts about twice as long; 200 about half as long.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+        },
+        {
+          "Min": 50,
+          "Max": 200,
+          "Value": 100,
+          "Name": "SlipChance",
+          "Description": "Percentage of the authored slip probability per normal continuation check.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+        },
+        {
+          "Value": true,
+          "Name": "FatigueAttrition",
+          "Description": "Scale fresh grip from current fatigue and charge fatigue after true grip exhaustion.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "EnhancedWallJump",
+          "Description": "Use the mod's higher wall jump, regrab bonus, and same-episode grip accounting.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": true,
+          "Name": "ResponsiveClimbingEntry",
+          "Description": "Use the tested shorter intentional wall-entry delay instead of vanilla timing.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        }
+      ],
+      "$version": "v1"
+    },
+    {
+      "Name": "Hud",
+      "Description": "Grip meter presentation. These options do not change gameplay.",
+      "IsAdvanced": false,
+      "Keys": [
+        {
+          "Value": true,
+          "Name": "ShowGripMeter",
+          "Description": "Show the grip meter while a finite-grip climbing episode is active.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        },
+        {
+          "Value": false,
+          "Name": "ShowGripPercentage",
+          "Description": "Show the current numeric grip percentage beside the meter.",
+          "$version": "v1",
+          "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+        }
+      ],
+      "$version": "v1"
+    }
+  ]
+}

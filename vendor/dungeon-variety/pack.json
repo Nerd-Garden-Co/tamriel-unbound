@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "dungeon-variety",
+  "title": "Daggerfall Dungeon Variety",
+  "version": "1.3",
+  "author": "demifiend000",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "textures",
+  "switch": { "default": true, "description": "Dungeon walls and floors by dungeon type - a scorpion nest, a natural cave, a mine, a prison, a vampire haunt, a desecrated temple, a barbarian stronghold, volcanic caves, a spider nest and ten more each wear their own set; the main-story dungeons keep Daggerfall's (Nexus 1341)." },
+  "online": "player",
+  "credits": {
+    "what": "The shipped bundle daggerfall dungeon variety.dfmod byte for byte (2,454 dungeon tile pictures, the replacement rules, the settings), read by the port's own rule law; the author's DLL is never run",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "demifiend000 (Nexus mod page)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1341"
+  },
+  "registry": {
+    "takes": "the bundle as shipped (its 2,454 Texture2D pictures by name, Generated/replacement_rules.json, modsettings.json, the manifest) and the rule law restated off the DLL's IL (il/DaggerfallDungeonVariety.il.txt): profile per dungeon type, main story untouched, the texture table reset to DFU's default, the first matching rule's AssetKey; the material maps (normal/height/gloss, off by default) not carried",
+    "upstream": "demifiend000",
+    "readFrom": "shipped `.zip` `Daggerfall Dungeon Variety 1341 1.3 2026-09-13T19-57Z KRQQy2bRe` (Nexus 1341), the bundle copied byte for byte; its text assets written out as their bytes by the tree's own UnityFS reader; the DLL dumped to IL with tools/ilDump.py, read never run",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-W (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

@@ -1,0 +1,278 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .RedBrickReplacer (fields: ['mod', 'teleArchive', 'teleRecord', 'wallArchive', 'wallRecord'])
+
+---- RedBrickReplacer::Init rva=2050
+  maxstack=8 locals_sig=None size=60
+  IL_0251: ldstr          "[RedBrickReplacer] Initializing mod"
+  IL_0256: call           UnityEngine.Debug::Log
+  IL_025b: ldarg.0        
+  IL_025c: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0261: stsfld         RedBrickReplacer::mod
+  IL_0266: ldsfld         RedBrickReplacer::mod
+  IL_026b: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0270: newobj         UnityEngine.GameObject::.ctor
+  IL_0275: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027a: pop            
+  IL_027b: ldnull         
+  IL_027c: ldftn          RedBrickReplacer::FindAndFixRedBrickWalls
+  IL_0282: newobj         OnTransitionDungeonInteriorEventHandler::.ctor
+  IL_0287: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonInterior
+  IL_028c: ret            
+
+---- RedBrickReplacer::Awake rva=2090
+  maxstack=3 locals_sig=token(0x11000001) size=241
+  IL_029c: ldstr          "[RedBrickReplacer] Awake"
+  IL_02a1: call           UnityEngine.Debug::Log
+  IL_02a6: ldsfld         RedBrickReplacer::mod
+  IL_02ab: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_02b0: stloc.0        
+  IL_02b1: ldc.i4.s       94
+  IL_02b3: stsfld         RedBrickReplacer::teleArchive
+  IL_02b8: ldc.i4.0       
+  IL_02b9: stsfld         RedBrickReplacer::teleRecord
+  IL_02be: ldc.i4.s       94
+  IL_02c0: stsfld         RedBrickReplacer::wallArchive
+  IL_02c5: ldc.i4.0       
+  IL_02c6: stsfld         RedBrickReplacer::wallRecord
+  IL_02cb: ldloc.0        
+  IL_02cc: ldstr          "ReplaceTeleporterTexture"
+  IL_02d1: ldstr          "TeleporterTexture"
+  IL_02d6: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_02db: stloc.1        
+  IL_02dc: ldloc.1        
+  IL_02dd: switch         [752, 767, 785]
+  IL_02ee: br.s           801
+  IL_02f0: ldc.i4.s       94
+  IL_02f2: stsfld         RedBrickReplacer::teleArchive
+  IL_02f7: ldc.i4.0       
+  IL_02f8: stsfld         RedBrickReplacer::teleRecord
+  IL_02fd: br.s           801
+  IL_02ff: ldc.i4         355
+  IL_0304: stsfld         RedBrickReplacer::teleArchive
+  IL_0309: ldc.i4.0       
+  IL_030a: stsfld         RedBrickReplacer::teleRecord
+  IL_030f: br.s           801
+  IL_0311: ldc.i4         356
+  IL_0316: stsfld         RedBrickReplacer::teleArchive
+  IL_031b: ldc.i4.0       
+  IL_031c: stsfld         RedBrickReplacer::teleRecord
+  IL_0321: ldloc.0        
+  IL_0322: ldstr          "ReplaceRedBrickTexture"
+  IL_0327: ldstr          "WallTexture"
+  IL_032c: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0331: stloc.1        
+  IL_0332: ldloc.1        
+  IL_0333: switch         [838, 853, 871]
+  IL_0344: br.s           887
+  IL_0346: ldc.i4.s       94
+  IL_0348: stsfld         RedBrickReplacer::wallArchive
+  IL_034d: ldc.i4.0       
+  IL_034e: stsfld         RedBrickReplacer::wallRecord
+  IL_0353: br.s           887
+  IL_0355: ldc.i4         351
+  IL_035a: stsfld         RedBrickReplacer::wallArchive
+  IL_035f: ldc.i4.1       
+  IL_0360: stsfld         RedBrickReplacer::wallRecord
+  IL_0365: br.s           887
+  IL_0367: ldc.i4         354
+  IL_036c: stsfld         RedBrickReplacer::wallArchive
+  IL_0371: ldc.i4.0       
+  IL_0372: stsfld         RedBrickReplacer::wallRecord
+  IL_0377: ldsfld         RedBrickReplacer::mod
+  IL_037c: ldc.i4.1       
+  IL_037d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0382: ldstr          "[RedBrickReplacer] mod.IsReady = true"
+  IL_0387: call           UnityEngine.Debug::Log
+  IL_038c: ret            
+
+---- RedBrickReplacer::FindAndFixRedBrickWalls rva=2190
+  maxstack=6 locals_sig=token(0x11000002) size=493
+  IL_039c: ldstr          "[RedBrickReplacer] Running FindAndFixRedBrickWalls"
+  IL_03a1: call           UnityEngine.Debug::Log
+  IL_03a6: ldtoken        typeref:UnityEngine.MeshCollider
+  IL_03ab: call           System.Type::GetTypeFromHandle
+  IL_03b0: call           UnityEngine.Object::FindObjectsOfType
+  IL_03b5: castclass      typespec:1b000001
+  IL_03ba: stloc.0        
+  IL_03bb: ldstr          "[RedBrickReplacer] meshColliders found = "
+  IL_03c0: ldloc.0        
+  IL_03c1: ldlen          
+  IL_03c2: conv.i4        
+  IL_03c3: stloc.2        
+  IL_03c4: ldloca.s       local(0x0002)
+  IL_03c6: call           System.Int32::ToString
+  IL_03cb: call           System.String::Concat
+  IL_03d0: call           UnityEngine.Debug::Log
+  IL_03d5: ldloc.0        
+  IL_03d6: stloc.3        
+  IL_03d7: ldc.i4.0       
+  IL_03d8: stloc.2        
+  IL_03d9: br             1407
+  IL_03de: ldloc.3        
+  IL_03df: ldloc.2        
+  IL_03e0: ldelem.ref     
+  IL_03e1: callvirt       UnityEngine.Component::get_transform
+  IL_03e6: callvirt       UnityEngine.Component::get_gameObject
+  IL_03eb: stloc.1        
+  IL_03ec: ldloc.1        
+  IL_03ed: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_03f2: ldnull         
+  IL_03f3: call           UnityEngine.Object::op_Inequality
+  IL_03f8: ldloc.1        
+  IL_03f9: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_03fe: call           UnityEngine.Object::op_Implicit
+  IL_0403: stloc.s        local(0x0004)
+  IL_0405: ldloc.1        
+  IL_0406: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_040b: stloc.s        local(0x0005)
+  IL_040d: brfalse        1279
+  IL_0412: ldloc.1        
+  IL_0413: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0418: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_041d: ldc.i4.s       14
+  IL_041f: bne.un         1279
+  IL_0424: ldsfld         RedBrickReplacer::teleArchive
+  IL_0429: ldc.i4.s       94
+  IL_042b: beq            1279
+  IL_0430: ldstr          "[RedBrickReplacer] Teleporter"
+  IL_0435: call           UnityEngine.Debug::Log
+  IL_043a: ldstr          "TEXTURE.094 [Index=0] (Instance)"
+  IL_043f: stloc.s        local(0x0006)
+  IL_0441: ldloc.s        local(0x0005)
+  IL_0443: callvirt       UnityEngine.Renderer::get_materials
+  IL_0448: stloc.s        local(0x0007)
+  IL_044a: ldc.i4.0       
+  IL_044b: stloc.s        local(0x0008)
+  IL_044d: br             1266
+  IL_0452: ldloc.s        local(0x0007)
+  IL_0454: ldloc.s        local(0x0008)
+  IL_0456: ldelem.ref     
+  IL_0457: callvirt       UnityEngine.Object::get_name
+  IL_045c: ldloc.s        local(0x0006)
+  IL_045e: call           System.String::op_Equality
+  IL_0463: brfalse        1260
+  IL_0468: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_046d: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_0472: ldsfld         RedBrickReplacer::teleArchive
+  IL_0477: ldsfld         RedBrickReplacer::teleRecord
+  IL_047c: ldc.i4.0       
+  IL_047d: ldc.i4.m1      
+  IL_047e: callvirt       DaggerfallWorkshop.MaterialReader::GetMaterial
+  IL_0483: stloc.s        local(0x0009)
+  IL_0485: ldloc.s        local(0x0007)
+  IL_0487: ldloc.s        local(0x0008)
+  IL_0489: ldloc.s        local(0x0009)
+  IL_048b: stelem.ref     
+  IL_048c: ldloc.s        local(0x0005)
+  IL_048e: ldloc.s        local(0x0007)
+  IL_0490: callvirt       UnityEngine.Renderer::set_materials
+  IL_0495: ldsfld         RedBrickReplacer::teleArchive
+  IL_049a: ldc.i4         356
+  IL_049f: bne.un         1403
+  IL_04a4: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_04a9: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_04ae: ldsfld         RedBrickReplacer::teleArchive
+  IL_04b3: ldsfld         RedBrickReplacer::teleRecord
+  IL_04b8: ldc.i4.0       
+  IL_04b9: ldloca.s       local(0x000A)
+  IL_04bb: ldc.i4.m1      
+  IL_04bc: callvirt       DaggerfallWorkshop.MaterialReader::GetCachedMaterial
+  IL_04c1: pop            
+  IL_04c2: ldc.i4.1       
+  IL_04c3: newarr         typeref:DaggerfallWorkshop.CachedMaterial
+  IL_04c8: dup            
+  IL_04c9: ldc.i4.0       
+  IL_04ca: ldloc.s        local(0x000A)
+  IL_04cc: stelem         typeref:DaggerfallWorkshop.CachedMaterial
+  IL_04d1: ldloc.1        
+  IL_04d2: call           DaggerfallWorkshop.Utility.GameObjectHelper::AssignAnimatedMaterialComponent
+  IL_04d7: ldloc.1        
+  IL_04d8: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_04dd: ldc.r4         2.0
+  IL_04e2: stfld          DaggerfallWorkshop.Utility.AnimatedMaterial::FramesPerSecond
+  IL_04e7: br             1403
+  IL_04ec: ldloc.s        local(0x0008)
+  IL_04ee: ldc.i4.1       
+  IL_04ef: add            
+  IL_04f0: stloc.s        local(0x0008)
+  IL_04f2: ldloc.s        local(0x0008)
+  IL_04f4: ldloc.s        local(0x0007)
+  IL_04f6: ldlen          
+  IL_04f7: conv.i4        
+  IL_04f8: blt            1106
+  IL_04fd: br.s           1403
+  IL_04ff: ldsfld         RedBrickReplacer::wallArchive
+  IL_0504: ldc.i4.s       94
+  IL_0506: beq.s          1403
+  IL_0508: ldloc.s        local(0x0004)
+  IL_050a: brtrue.s       1403
+  IL_050c: ldstr          "[RedBrickReplacer] Not Teleporter"
+  IL_0511: call           UnityEngine.Debug::Log
+  IL_0516: ldstr          "TEXTURE.094 [Index=0] (Instance)"
+  IL_051b: stloc.s        local(0x000B)
+  IL_051d: ldloc.s        local(0x0005)
+  IL_051f: callvirt       UnityEngine.Renderer::get_materials
+  IL_0524: stloc.s        local(0x000C)
+  IL_0526: ldc.i4.0       
+  IL_0527: stloc.s        local(0x000D)
+  IL_0529: br.s           1395
+  IL_052b: ldloc.s        local(0x000C)
+  IL_052d: ldloc.s        local(0x000D)
+  IL_052f: ldelem.ref     
+  IL_0530: callvirt       UnityEngine.Object::get_name
+  IL_0535: ldloc.s        local(0x000B)
+  IL_0537: call           System.String::op_Equality
+  IL_053c: brfalse.s      1389
+  IL_053e: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0543: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_MaterialReader
+  IL_0548: ldsfld         RedBrickReplacer::wallArchive
+  IL_054d: ldsfld         RedBrickReplacer::wallRecord
+  IL_0552: ldc.i4.0       
+  IL_0553: ldc.i4.m1      
+  IL_0554: callvirt       DaggerfallWorkshop.MaterialReader::GetMaterial
+  IL_0559: stloc.s        local(0x000E)
+  IL_055b: ldloc.s        local(0x000C)
+  IL_055d: ldloc.s        local(0x000D)
+  IL_055f: ldloc.s        local(0x000E)
+  IL_0561: stelem.ref     
+  IL_0562: ldloc.s        local(0x0005)
+  IL_0564: ldloc.s        local(0x000C)
+  IL_0566: callvirt       UnityEngine.Renderer::set_materials
+  IL_056b: br.s           1403
+  IL_056d: ldloc.s        local(0x000D)
+  IL_056f: ldc.i4.1       
+  IL_0570: add            
+  IL_0571: stloc.s        local(0x000D)
+  IL_0573: ldloc.s        local(0x000D)
+  IL_0575: ldloc.s        local(0x000C)
+  IL_0577: ldlen          
+  IL_0578: conv.i4        
+  IL_0579: blt.s          1323
+  IL_057b: ldloc.2        
+  IL_057c: ldc.i4.1       
+  IL_057d: add            
+  IL_057e: stloc.2        
+  IL_057f: ldloc.2        
+  IL_0580: ldloc.3        
+  IL_0581: ldlen          
+  IL_0582: conv.i4        
+  IL_0583: blt            990
+  IL_0588: ret            
+
+---- RedBrickReplacer::.ctor rva=2389
+  maxstack=8 locals_sig=None size=7
+  IL_058a: ldarg.0        
+  IL_058b: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0590: ret            
+
+---- RedBrickReplacer::.cctor rva=2391
+  maxstack=8 locals_sig=None size=27
+  IL_0592: ldc.i4.s       94
+  IL_0594: stsfld         RedBrickReplacer::teleArchive
+  IL_0599: ldc.i4.0       
+  IL_059a: stsfld         RedBrickReplacer::teleRecord
+  IL_059f: ldc.i4.s       94
+  IL_05a1: stsfld         RedBrickReplacer::wallArchive
+  IL_05a6: ldc.i4.0       
+  IL_05a7: stsfld         RedBrickReplacer::wallRecord
+  IL_05ac: ret            

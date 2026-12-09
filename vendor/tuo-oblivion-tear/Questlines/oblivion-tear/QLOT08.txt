@@ -1,0 +1,156 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 8 of 8 - the door reopens. THE BREACH STEP: line.json gives it
+-- `needs: ["breach"]`, which holds only while the `dagons-breach` feature is not held (systems/heldFeatures.js), so
+-- the runner never starts it while the hold stands and the line waits at the Sealing, saying so. Lifted, it starts
+-- of itself: the Scions' remnant pays Dagon's price, the sealed door tears - the Oblivion Tear, the first of the
+-- burning doors - and what comes through first (a Daedroth and a Fire Daedra, DFU's own) is met at the Seal. From
+-- here the Gates arc's own omens burn over the Bay, and a Master Conjurer of Wayrest begins asking who opens them
+-- (the Burning Doors, systems/questlines/qlLines.js). The Tear is local - one door, one place; the lore the design notes's rule.
+Quest: QLOT08
+DisplayName: The Door Reopens
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        Idrenn Saule has gone to the Seal without you,
+<ce>                and has not written since.
+
+QuestComplete:  [1004]
+<ce>       "For the first of them," Idrenn says, and pays
+<ce>         _gold_ gold with a hand that is not steady.
+
+QuestLogEntry:  [1010]
+%qdt:
+ The sky over the Seal has caught fire. Idrenn
+ Saule's letter says only: it did not hold. I am
+ to go to the Seal in __seal_ and see what has
+ come through, then find her at _temple_ in
+ __temple_.
+
+Message:  1011
+%pcn,
+
+     It did not hold. The Scions we left alive
+ paid whatever they thought was owed, and the
+ door went the way I was afraid of - not forced
+ from without, torn from within. The sky over
+ __seal_ is burning.
+
+     Go and see what came through. Then come to
+ _temple_ in __temple_. I will be there, if the
+ Order has not had me burned for failing.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>        A temple runner, running. The letter is not
+<ce>                  sealed. There was no time.
+
+Message:  1013
+<ce>       The thing that came through first is dead, and
+<ce>       the second with it. Behind them, in the dark, the
+<ce>       door stands open - black stone where no stone
+<ce>       stood, its arch full of fire. It does not close.
+
+Message:  1014
+Idrenn Saule? They say her Order failed, and she says it louder than they do.
+<--->
+The sky over the deep places is on fire, and no one will say what it means.
+<--->
+A Master Conjurer of the Mages Guild has ridden in from Wayrest asking about doors, they say.
+
+Message:  1015
+<ce>       Heat like a forge door opened in your face. The
+<ce>       sigil-stones are cracked clean through. Beyond
+<ce>       them the Seal is a wound in the world, and
+<ce>          something is already on this side of it.
+
+Message:  1018
+%qdt:
+ The door stands open. The first thing through it
+ is dead, but the door does not close. Idrenn Saule
+ is waiting at _temple_ in __temple_.
+
+Message:  1020
+<ce>       Idrenn's candle is out. She has not relit it.
+<ce>
+<ce>       "The Oblivion Tear, the Scions are calling it.
+<ce>        I will call it what it is: a door my Order was
+<ce>        made to keep shut, open. It is the first. It
+<ce>        will not be the last - the Prince has found the
+<ce>        thin places now, and his faithful will widen
+<ce>                  every one they can."
+<ce>
+<ce>       "The Mages Guild has sent a Master Conjurer from
+<ce>        Wayrest. She asked me very good questions and
+<ce>        wrote the answers down. Go to her, when she
+<ce>        sends. Someone has to close these doors, and
+<ce>        the Order has shown it cannot. You can. I
+<ce>                  have seen you do it."
+
+Message:  1021
+<ce>         "Go to the Seal first, %pcf. I have to know
+<ce>                   what came through."
+
+-- Symbols used in the QRC file:
+--
+--               %pcf occurs 1 time.
+--               %pcn occurs 1 time.
+--               %qdt occurs 2 times.
+--             _gold_ occurs 1 time.
+--           _temple_ occurs 3 times.
+--          __temple_ occurs 3 times.
+--            __seal_ occurs 2 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+
+Place _temple_ remote temple
+Place _seal_ remote dungeon
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+Foe _first_ is Daedroth
+Foe _second_ is Fire_daedra
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	place npc _idrenn_ at _temple_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	reveal _seal_
+	place foe _first_ at _seal_
+	place foe _second_ at _seal_
+	pc at _seal_ set _atseal_ saying 1015
+	start timer _wait_
+
+variable _atseal_
+
+_slain_ task:
+	killed 1 _first_ saying 1013
+	log 1018 step 1
+
+_spoke_ task:
+	clicked npc _idrenn_
+
+_notyet_ task:
+	when _spoke_ and not _slain_
+	say 1021
+	clear _spoke_ _notyet_
+
+_paid_ task:
+	when _spoke_ and _slain_
+	say 1020
+	outcome _opened_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

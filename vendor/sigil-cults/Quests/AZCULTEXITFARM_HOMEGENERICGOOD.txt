@@ -1,0 +1,93 @@
+Quest: AZCULTEXITFARM_HOMEGENERICGOOD
+    DisplayName: SIGIL Generic Home Exit Ecnounter Good variant 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1011
+<ce> You found a rather fresh corpse of a bounty hunter 
+<ce> with an inscribed treasury map in hands. Backpack of 
+<ce> dead man also hold tools designed for bank robbery
+<ce> and blood-soaked _cloak_.
+<ce> Judging by journal and map his companion is currently 
+<ce> trapped in __dung_ with a large sum of gold, unable to escape
+<ce> place by himself. __dung_ marked as temporary cache. 
+<ce> You take notes in your journal and make a map for yourself
+<ce> along with a nice-looking cloak of non-Illiac Bay design.  
+
+Message:  1012
+%qdt:
+ Presumed bank robber currently holds a large sum of gold 
+ and is trapped inside __dung_. I can try to rescue a man
+ for a potentially large reward. Considering limited food
+ supplies and dangerous location, robber cannot wait
+ for rescue forever. 
+
+Message:  1013
+<ce> Oh my sweet %god, never expected to see you, %ra! I presume my
+<ce> companion-in-crime is dead by now and you somehow found his journal.
+<ce> Cannot blame you for this. 
+<ce>
+<ce> (You talk with _person_ and you both agree to give
+<ce> you part of the gold sum)
+<ce>
+<ce> All these metal coins are too hard to get out of here anyway.
+<ce> Thank you again and %god bless your path. 
+
+
+QBN:
+Place _dung_ remote dungeon
+Item _cloak_ item class 6 subclass 13
+Item _reward1_ gold range 2000 to 2500
+Item _reward2_ gold range 3500 to 4500
+Person _person_ faction The_Thieves_Guild male
+
+Clock _cooldown_ 21.00:00
+
+---- Quest startup
+    start timer _cooldown_
+    say 1011
+    log 1012 step 1
+    get item _cloak_
+    make _cloak_ permanent
+    reveal _dung_
+    place npc _person_ at _dung_
+
+_skill1_ task:
+    when skill Mercantile is at least 45
+
+_click_ task:
+    clicked npc _person_
+
+_outcome1_ task:
+    when _skill1_ and _click_
+    say 1013
+    get item _reward2_
+    make _reward2_ permanent
+    end quest
+
+_outcome2_ task:
+    when _click_ and not _skill1_
+    say 1013
+    get item _reward1_
+    make _reward1_ permanent
+    hide npc _person_
+    end quest
+
+_cooldown_ task:
+    end quest
+

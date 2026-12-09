@@ -1,0 +1,29 @@
+{
+    "Version": null,
+    "Sections": [
+        {
+            "Name": "Settings",
+            "Description": " ",
+            "IsAdvanced": false,
+            "Keys": [
+
+                {
+                    "Value": "Tab",
+                    "Name": "Hotkey",
+                    "Description": "Key used to equip the fishing rod",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey"
+                },
+                {
+                    "Value": "O",
+                    "Name": "Bait",
+                    "Description": "Key used to attach bait to the hook",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.TextKey"
+                }
+      
+            ],
+            "$version": "v1"
+        }
+    ]
+}

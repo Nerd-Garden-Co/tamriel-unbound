@@ -1,0 +1,286 @@
+# Tamriel Unbound on one box: the edge (nginx: TLS, the built client, every service behind one origin) and the Go
+# backend the game plays on - tuo-server at /ws, tuo-account at /v1/, PostgreSQL 18 - the same services the Quadlet
+# units and the k3s objects run in tuo-infra (its docs/PHASE-7-K8S.md maps the three side by side).
+#
+#   cd selfhost/compose
+#   cp .env.example .env              # fill every line it asks for
+#   podman compose up --build -d      # or docker compose
+#   curl -fsS https://$TUO_DOMAIN/healthz ; curl -fsS https://$TUO_DOMAIN/v1/health
+#
+# Profiles stay off unless named: `--profile partd-rs` runs the Rust partition daemon beside tuo-server (its image is
+# built outside this file; .env TUO_PARTD_DIR switches tuo-server onto it), `--profile backup` runs the Cloudflare
+# backup's node copies - relay, account service, voice, LiveKit - on this box (README "The backup profile").
+#
+# NOT IN THIS FILE, ON PURPOSE: the TLS certificate (tls/fullchain.pem, tls/privkey.pem - certbot or your CA), the
+# Daggerfall data (never on the server), the firewall (443/tcp in; 7881/tcp and 50000-50100/udp only for the backup's
+# LiveKit).
+name: tuo
+
+services:
+  edge:
+    build:
+      context: ../..
+      dockerfile: selfhost/compose/Containerfile.edge
+      args:
+        TUO_DOMAIN: ${TUO_DOMAIN:?set TUO_DOMAIN in .env}
+        TUO_CHANNEL: ${TUO_CHANNEL:?set TUO_CHANNEL to dev, qa, ptr or prod in .env}
+        TUO_BACKUP: ${TUO_BACKUP:-0}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./tls:/etc/nginx/tls:ro
+    environment:
+      TUO_DOMAIN: ${TUO_DOMAIN}
+      # 1 switches the backup profile's routes into nginx (scripts/edge-backup.sh); they name services that exist
+      # only while that profile runs
+      TUO_BACKUP: ${TUO_BACKUP:-0}
+    depends_on:
+      tuo-server: { condition: service_healthy }
+      tuo-account: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  # ── the Go backend: the game ───────────────────────────────────────────────────────────────────────────────────
+  postgres:
+    image: docker.io/library/postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tuo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: tuo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tuo -d tuo"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # The schema, applied before either service starts: an empty box gets every migration, a running one only the new
+  # ones (`up` is idempotent). Re-run by hand for the staff grants: `podman compose run --rm tuo-migrate -dir
+  # /db/migrations seed-staff`.
+  tuo-migrate:
+    build:
+      context: ${TUO_BACKEND_SRC:?set TUO_BACKEND_SRC to the backend-go folder}
+      dockerfile: ${TUO_CLIENT_SRC:-../../02-game-client/client-main}/selfhost/compose/Containerfile.go
+      args:
+        TUO_CMD: tuo-migrate
+    restart: "no"
+    command: ["-dir", "/db/migrations", "up"]
+    environment:
+      TUO_PG_DSN: postgres://tuo:${POSTGRES_PASSWORD}@postgres:5432/tuo?sslmode=disable
+      TUO_CHANNEL: ${TUO_CHANNEL:?set TUO_CHANNEL to dev, qa, ptr or prod in .env}
+      TUO_DEVELOPER_HANDLES: ${TUO_DEVELOPER_HANDLES:-}
+      TUO_MODERATOR_HANDLES: ${TUO_MODERATOR_HANDLES:-}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  tuo-server:
+    build:
+      context: ${TUO_BACKEND_SRC:?set TUO_BACKEND_SRC to the backend-go folder}
+      dockerfile: ${TUO_CLIENT_SRC:-../../02-game-client/client-main}/selfhost/compose/Containerfile.go
+      args:
+        TUO_CMD: tuo-server
+    restart: unless-stopped
+    command: ["-addr", "0.0.0.0:8080", "-origins", "https://${TUO_DOMAIN}", "-partd-dir", "${TUO_PARTD_DIR:-}"]
+    environment:
+      TUO_PG_DSN: postgres://tuo:${POSTGRES_PASSWORD}@postgres:5432/tuo?sslmode=disable
+      TUO_CHANNEL: ${TUO_CHANNEL:?set TUO_CHANNEL to dev, qa, ptr or prod in .env}
+      TUO_RULESET_HELD: ${TUO_RULESET_HELD:?set TUO_RULESET_HELD in .env - an empty list would open every held feature}
+      TUO_MIN_CLIENT_BUILD: ${TUO_MIN_CLIENT_BUILD:-}
+      # the account service's public key (.env, read from its first boot): unset refuses every relay hello on /ws
+      TUO_IDENTITY_PUBKEY: ${TUO_IDENTITY_PUBKEY:-}
+      # the in-process world partition serves until TUO_PARTD_DIR names the Rust daemon's socket directory
+      TUO_SIMULATE: "1"
+      TUO_DURABLE_ACTIONS: "1"
+    volumes:
+      - partd:/run/tuo/partd
+    depends_on:
+      tuo-migrate: { condition: service_completed_successfully }
+    expose: ["8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  tuo-account:
+    build:
+      context: ${TUO_BACKEND_SRC:?set TUO_BACKEND_SRC to the backend-go folder}
+      dockerfile: ${TUO_CLIENT_SRC:-../../02-game-client/client-main}/selfhost/compose/Containerfile.go
+      args:
+        TUO_CMD: tuo-account
+    restart: unless-stopped
+    command: ["-addr", "0.0.0.0:8787", "-cors-origins", "https://${TUO_DOMAIN}", "-trust-proxy"]
+    environment:
+      TUO_PG_DSN: postgres://tuo:${POSTGRES_PASSWORD}@postgres:5432/tuo?sslmode=disable
+      TUO_CHANNEL: ${TUO_CHANNEL:?set TUO_CHANNEL to dev, qa, ptr or prod in .env}
+      TUO_RULESET_HELD: ${TUO_RULESET_HELD:?set TUO_RULESET_HELD in .env - an empty list would open every held feature}
+      TUO_MIN_CLIENT_BUILD: ${TUO_MIN_CLIENT_BUILD:-}
+      TUO_TRUST_PROXY: "1"
+      TUO_BLOB_DIR: /var/lib/tuo/blobs
+      # The box mints its own identity key on the first boot (nothing is copied in) and the volume keeps it: losing
+      # the volume mints a new key, which signs everyone out and needs TUO_IDENTITY_PUBKEY set again.
+      TUO_IDENTITY_KEY_FILE: /var/lib/tuo/identity/identity.key
+      TUO_MINT_IDENTITY_KEY: "1"
+      TUO_DEVELOPER_HANDLES: ${TUO_DEVELOPER_HANDLES:-}
+      TUO_MODERATOR_HANDLES: ${TUO_MODERATOR_HANDLES:-}
+    volumes:
+      - blobs:/var/lib/tuo/blobs
+      - identity:/var/lib/tuo/identity
+    depends_on:
+      tuo-migrate: { condition: service_completed_successfully }
+    expose: ["8787"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8787/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ── the Rust partition daemon (profile partd-rs; the Quadlet tuo-partd-rs@<p> unit / the k3s partd-rs component) ─
+  tuo-partd-rs:
+    image: ${TUO_IMAGE_PARTD_RS:-localhost/tuo/tuo-partd-rs:dev}
+    pull_policy: never
+    profiles: ["partd-rs"]
+    restart: always
+    command: ["--partition", "1", "--socket", "/run/tuo/partd/1.sock", "--epoch", "1"]
+    environment:
+      TUO_PARTITION_ID: "1"
+      TUO_PARTD_SOCKET: /run/tuo/partd/1.sock
+      TUO_PARTD_STATE_DIR: /var/lib/tuo/partd/1
+      TUO_CONTENT_ROOT: /etc/tuo/content
+      TUO_BAKE_CACHE: /var/lib/tuo/partd/bake
+      # partd/tunables.json is `{}` (every default) until the server ruleset's foes.partd.* rows are written there;
+      # the daemon refuses to start without the file
+      TUO_TUNABLES: /etc/tuo/partd/tunables.json
+      RUST_LOG: info
+    volumes:
+      - partd:/run/tuo/partd
+      - partdstate:/var/lib/tuo/partd
+      - ${TUO_CONTENT_DIR:-/srv/tuo/content}:/etc/tuo/content:ro
+      - ./partd:/etc/tuo/partd:ro
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/tuo-partd-rs", "--probe", "/run/tuo/partd/1.sock"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+      start_period: 30s
+
+  # ── the Cloudflare backup's node copies (profile backup; never started by default) ─────────────────────────────
+  relay:
+    build:
+      context: ../..
+      dockerfile: selfhost/compose/Containerfile.node
+    profiles: ["backup"]
+    restart: unless-stopped
+    command: ["node", "server/src/node.js"]
+    environment:
+      PORT: "8787"
+      HOST: "0.0.0.0"
+      TUO_STATE_DIR: /var/lib/tuo/relay
+      ACCOUNT_URL: http://account:8788
+      GATE_SIGNING_KEY: ${GATE_SIGNING_KEY:-}
+      VOICE_RELAY_SECRET: ${VOICE_RELAY_SECRET:-}
+      GATE_DISCORD_ROLE: ${GATE_DISCORD_ROLE:-}
+      HIDDEN_SEEN_URL: https://${TUO_DOMAIN}/account/v1/mod/hidden-seen   # posted through the ACCOUNTS binding (server/src/node.js), never over DNS
+    volumes:
+      - relaystate:/var/lib/tuo/relay
+    depends_on:
+      account: { condition: service_healthy }
+    expose: ["8787"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8787/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  account:
+    build:
+      context: ../..
+      dockerfile: selfhost/compose/Containerfile.node
+    profiles: ["backup"]
+    restart: unless-stopped
+    command: ["node", "server-account/src/node.js"]
+    environment:
+      PORT: "8788"
+      HOST: "0.0.0.0"
+      TUO_STATE_DIR: /var/lib/tuo/account
+      ALLOWED_ORIGIN: https://${TUO_DOMAIN}
+      IDENTITY_PRIVATE_KEY: ${IDENTITY_PRIVATE_KEY:-}
+      IDENTITY_PUBLIC_KEY: ${IDENTITY_PUBLIC_KEY:-}
+      GATE_PUBLIC_KEY: ${GATE_PUBLIC_KEY:-}
+      RELAY_URL: http://relay:8787
+      VOICE_RELAY_SECRET: ${VOICE_RELAY_SECRET:-}
+      DEVELOPER_HANDLES: ${DEVELOPER_HANDLES:-}
+      APPROVER_HANDLES: ${APPROVER_HANDLES:-}
+      MODERATOR_HANDLES: ${MODERATOR_HANDLES:-}
+      PATREON_CLIENT_ID: ${PATREON_CLIENT_ID:-}
+      PATREON_CLIENT_SECRET: ${PATREON_CLIENT_SECRET:-}
+      DISCORD_PUBLIC_KEY: ${DISCORD_PUBLIC_KEY:-}
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN:-}
+    volumes:
+      - accountstate:/var/lib/tuo/account
+    expose: ["8788"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8788/v1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  voice:
+    build:
+      context: ../..
+      dockerfile: selfhost/compose/Containerfile.node
+    profiles: ["backup"]
+    restart: unless-stopped
+    command: ["node", "server-voice/src/node.js"]
+    environment:
+      PORT: "7890"
+      HOST: "0.0.0.0"
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
+      LIVEKIT_URL: wss://${TUO_DOMAIN}/livekit
+      LIVEKIT_ADMIN_URL: http://livekit:7880
+      IDENTITY_PUBLIC_KEY: ${IDENTITY_PUBLIC_KEY:-}
+      CORS_ORIGIN: https://${TUO_DOMAIN}
+      RELAY_URL: http://relay:8787
+      VOICE_RELAY_SECRET: ${VOICE_RELAY_SECRET:-}
+    depends_on:
+      livekit: { condition: service_started }
+    expose: ["7890"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7890/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  livekit:
+    image: docker.io/livekit/livekit-server:v1.13
+    profiles: ["backup"]
+    restart: unless-stopped
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ../../deploy/voice/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7881:7881"                    # ICE over TCP, the fallback when UDP is blocked - never behind TLS
+      - "50000-50100:50000-50100/udp"  # ICE over UDP, the common path
+    expose: ["7880"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7880/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  pgdata:
+  blobs:
+  identity:
+  partd:
+  partdstate:
+  relaystate:
+  accountstate:

@@ -1,0 +1,1271 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE WeaponFeaturesAddonsMod.ItemCrossbow (fields: ['CustomTemplateIndex', 'itemName'])
+
+---- ItemCrossbow::.ctor rva=2050
+  maxstack=8 locals_sig=None size=13
+  IL_0251: ldarg.0        
+  IL_0252: ldc.i4.3       
+  IL_0253: ldc.i4         1307
+  IL_0258: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_025d: ret            
+
+---- ItemCrossbow::get_InventoryTextureArchive rva=205e
+  maxstack=8 locals_sig=None size=30
+  IL_025f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0264: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0269: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_026e: ldc.i4.1       
+  IL_026f: bne.un.s       631
+  IL_0271: ldc.i4         112391
+  IL_0276: ret            
+  IL_0277: ldc.i4         112392
+  IL_027c: ret            
+
+---- ItemCrossbow::get_InventoryTextureRecord rva=207d
+  maxstack=8 locals_sig=None size=2
+  IL_027e: ldc.i4.1       
+  IL_027f: ret            
+
+---- ItemCrossbow::GetBaseDamageMin rva=2080
+  maxstack=8 locals_sig=None size=16
+  IL_0281: ldsfld         WeaponFeaturesAddons::Instance
+  IL_0286: ldflda         WeaponFeaturesAddons::crossbowDamage
+  IL_028b: call           UnityEngine.Vector2Int::get_x
+  IL_0290: ret            
+
+---- ItemCrossbow::GetBaseDamageMax rva=2091
+  maxstack=8 locals_sig=None size=16
+  IL_0292: ldsfld         WeaponFeaturesAddons::Instance
+  IL_0297: ldflda         WeaponFeaturesAddons::crossbowDamage
+  IL_029c: call           UnityEngine.Vector2Int::get_y
+  IL_02a1: ret            
+
+---- ItemCrossbow::get_ItemName rva=20a2
+  maxstack=8 locals_sig=None size=36
+  IL_02a3: ldarg.0        
+  IL_02a4: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsIdentified
+  IL_02a9: brfalse.s      705
+  IL_02ab: ldarg.0        
+  IL_02ac: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_02b1: ldstr          "%it"
+  IL_02b6: ldstr          "Crossbow"
+  IL_02bb: callvirt       System.String::Replace
+  IL_02c0: ret            
+  IL_02c1: ldstr          "Crossbow"
+  IL_02c6: ret            
+
+---- ItemCrossbow::get_LongName rva=20c7
+  maxstack=8 locals_sig=None size=38
+  IL_02c8: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_02cd: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_02d2: ldarg.0        
+  IL_02d3: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_02d8: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetWeaponMaterialName
+  IL_02dd: ldstr          " "
+  IL_02e2: ldarg.0        
+  IL_02e3: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemName
+  IL_02e8: call           System.String::Concat
+  IL_02ed: ret            
+
+---- ItemCrossbow::get_GroupIndex rva=20ee
+  maxstack=8 locals_sig=None size=2
+  IL_02ef: ldc.i4.0       
+  IL_02f0: ret            
+
+---- ItemCrossbow::set_GroupIndex rva=20f1
+  maxstack=8 locals_sig=None size=8
+  IL_02f2: ldarg.0        
+  IL_02f3: ldarg.1        
+  IL_02f4: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::set_GroupIndex
+  IL_02f9: ret            
+
+---- ItemCrossbow::GetItemHands rva=20fa
+  maxstack=8 locals_sig=None size=2
+  IL_02fb: ldc.i4.2       
+  IL_02fc: ret            
+
+---- ItemCrossbow::GetWeaponType rva=20fd
+  maxstack=8 locals_sig=None size=3
+  IL_02fe: ldc.i4.s       14
+  IL_0300: ret            
+
+---- ItemCrossbow::GetWeaponSkillUsed rva=2101
+  maxstack=8 locals_sig=None size=3
+  IL_0302: ldc.i4.s       32
+  IL_0304: ret            
+
+---- ItemCrossbow::GetEquipSound rva=2105
+  maxstack=8 locals_sig=None size=6
+  IL_0306: ldc.i4         416
+  IL_030b: ret            
+
+---- ItemCrossbow::GetSwingSound rva=210c
+  maxstack=8 locals_sig=None size=2
+  IL_030d: ldc.i4.3       
+  IL_030e: ret            
+
+---- ItemCrossbow::GetSaveData rva=210f
+  maxstack=8 locals_sig=None size=18
+  IL_0310: ldarg.0        
+  IL_0311: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_0316: dup            
+  IL_0317: ldstr          "WeaponFeaturesAddonsMod.ItemCrossbow"
+  IL_031c: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_0321: ret            
+==== TYPE WeaponFeaturesAddonsMod.ItemSpear (fields: ['CustomTemplateIndex', 'itemName'])
+
+---- ItemSpear::.ctor rva=2122
+  maxstack=8 locals_sig=None size=13
+  IL_0323: ldarg.0        
+  IL_0324: ldc.i4.3       
+  IL_0325: ldc.i4         1308
+  IL_032a: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_032f: ret            
+
+---- ItemSpear::get_InventoryTextureArchive rva=205e
+  maxstack=8 locals_sig=None size=30
+  IL_025f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0264: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0269: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_026e: ldc.i4.1       
+  IL_026f: bne.un.s       631
+  IL_0271: ldc.i4         112391
+  IL_0276: ret            
+  IL_0277: ldc.i4         112392
+  IL_027c: ret            
+
+---- ItemSpear::get_InventoryTextureRecord rva=20fa
+  maxstack=8 locals_sig=None size=2
+  IL_02fb: ldc.i4.2       
+  IL_02fc: ret            
+
+---- ItemSpear::GetBaseDamageMin rva=2130
+  maxstack=8 locals_sig=None size=16
+  IL_0331: ldsfld         WeaponFeaturesAddons::Instance
+  IL_0336: ldflda         WeaponFeaturesAddons::spearDamage
+  IL_033b: call           UnityEngine.Vector2Int::get_x
+  IL_0340: ret            
+
+---- ItemSpear::GetBaseDamageMax rva=2141
+  maxstack=8 locals_sig=None size=16
+  IL_0342: ldsfld         WeaponFeaturesAddons::Instance
+  IL_0347: ldflda         WeaponFeaturesAddons::spearDamage
+  IL_034c: call           UnityEngine.Vector2Int::get_y
+  IL_0351: ret            
+
+---- ItemSpear::get_ItemName rva=2152
+  maxstack=8 locals_sig=None size=36
+  IL_0353: ldarg.0        
+  IL_0354: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsIdentified
+  IL_0359: brfalse.s      881
+  IL_035b: ldarg.0        
+  IL_035c: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0361: ldstr          "%it"
+  IL_0366: ldstr          "Spear"
+  IL_036b: callvirt       System.String::Replace
+  IL_0370: ret            
+  IL_0371: ldstr          "Spear"
+  IL_0376: ret            
+
+---- ItemSpear::get_LongName rva=2177
+  maxstack=8 locals_sig=None size=38
+  IL_0378: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_037d: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0382: ldarg.0        
+  IL_0383: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_0388: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetWeaponMaterialName
+  IL_038d: ldstr          " "
+  IL_0392: ldarg.0        
+  IL_0393: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemName
+  IL_0398: call           System.String::Concat
+  IL_039d: ret            
+
+---- ItemSpear::get_GroupIndex rva=20ee
+  maxstack=8 locals_sig=None size=2
+  IL_02ef: ldc.i4.0       
+  IL_02f0: ret            
+
+---- ItemSpear::set_GroupIndex rva=20f1
+  maxstack=8 locals_sig=None size=8
+  IL_02f2: ldarg.0        
+  IL_02f3: ldarg.1        
+  IL_02f4: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::set_GroupIndex
+  IL_02f9: ret            
+
+---- ItemSpear::GetItemHands rva=20fa
+  maxstack=8 locals_sig=None size=2
+  IL_02fb: ldc.i4.2       
+  IL_02fc: ret            
+
+---- ItemSpear::GetWeaponType rva=20ee
+  maxstack=8 locals_sig=None size=2
+  IL_02ef: ldc.i4.0       
+  IL_02f0: ret            
+
+---- ItemSpear::GetWeaponSkillUsed rva=20fa
+  maxstack=8 locals_sig=None size=2
+  IL_02fb: ldc.i4.2       
+  IL_02fc: ret            
+
+---- ItemSpear::GetEquipSound rva=219e
+  maxstack=8 locals_sig=None size=6
+  IL_039f: ldc.i4         380
+  IL_03a4: ret            
+
+---- ItemSpear::GetSwingSound rva=21a5
+  maxstack=8 locals_sig=None size=3
+  IL_03a6: ldc.i4.s       105
+  IL_03a8: ret            
+
+---- ItemSpear::GetSaveData rva=21a9
+  maxstack=8 locals_sig=None size=18
+  IL_03aa: ldarg.0        
+  IL_03ab: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_03b0: dup            
+  IL_03b1: ldstr          "WeaponFeaturesAddonsMod.ItemSpear"
+  IL_03b6: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_03bb: ret            
+==== TYPE WeaponFeaturesAddonsMod.ItemKnuckles (fields: ['CustomTemplateIndex', 'itemName'])
+
+---- ItemKnuckles::.ctor rva=21bc
+  maxstack=8 locals_sig=None size=13
+  IL_03bd: ldarg.0        
+  IL_03be: ldc.i4.3       
+  IL_03bf: ldc.i4         1309
+  IL_03c4: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_03c9: ret            
+
+---- ItemKnuckles::get_InventoryTextureArchive rva=205e
+  maxstack=8 locals_sig=None size=30
+  IL_025f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0264: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0269: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_026e: ldc.i4.1       
+  IL_026f: bne.un.s       631
+  IL_0271: ldc.i4         112391
+  IL_0276: ret            
+  IL_0277: ldc.i4         112392
+  IL_027c: ret            
+
+---- ItemKnuckles::get_InventoryTextureRecord rva=210c
+  maxstack=8 locals_sig=None size=2
+  IL_030d: ldc.i4.3       
+  IL_030e: ret            
+
+---- ItemKnuckles::GetBaseDamageMin rva=21ca
+  maxstack=8 locals_sig=None size=44
+  IL_03cb: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03d0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_03d5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_03da: ldc.i4.s       30
+  IL_03dc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_03e1: call           DaggerfallWorkshop.Game.Formulas.FormulaHelper::CalculateHandToHandMinDamage
+  IL_03e6: ldsfld         WeaponFeaturesAddons::Instance
+  IL_03eb: ldflda         WeaponFeaturesAddons::knuckleDamage
+  IL_03f0: call           UnityEngine.Vector2Int::get_x
+  IL_03f5: add            
+  IL_03f6: ret            
+
+---- ItemKnuckles::GetBaseDamageMax rva=21f7
+  maxstack=8 locals_sig=None size=44
+  IL_03f8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03fd: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0402: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0407: ldc.i4.s       30
+  IL_0409: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_040e: call           DaggerfallWorkshop.Game.Formulas.FormulaHelper::CalculateHandToHandMaxDamage
+  IL_0413: ldsfld         WeaponFeaturesAddons::Instance
+  IL_0418: ldflda         WeaponFeaturesAddons::knuckleDamage
+  IL_041d: call           UnityEngine.Vector2Int::get_y
+  IL_0422: add            
+  IL_0423: ret            
+
+---- ItemKnuckles::get_ItemName rva=2224
+  maxstack=8 locals_sig=None size=36
+  IL_0425: ldarg.0        
+  IL_0426: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsIdentified
+  IL_042b: brfalse.s      1091
+  IL_042d: ldarg.0        
+  IL_042e: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0433: ldstr          "%it"
+  IL_0438: ldstr          "Cesti"
+  IL_043d: callvirt       System.String::Replace
+  IL_0442: ret            
+  IL_0443: ldstr          "Cesti"
+  IL_0448: ret            
+
+---- ItemKnuckles::get_LongName rva=2249
+  maxstack=8 locals_sig=None size=38
+  IL_044a: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_044f: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0454: ldarg.0        
+  IL_0455: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_045a: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetWeaponMaterialName
+  IL_045f: ldstr          " "
+  IL_0464: ldarg.0        
+  IL_0465: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemName
+  IL_046a: call           System.String::Concat
+  IL_046f: ret            
+
+---- ItemKnuckles::get_GroupIndex rva=20ee
+  maxstack=8 locals_sig=None size=2
+  IL_02ef: ldc.i4.0       
+  IL_02f0: ret            
+
+---- ItemKnuckles::set_GroupIndex rva=20f1
+  maxstack=8 locals_sig=None size=8
+  IL_02f2: ldarg.0        
+  IL_02f3: ldarg.1        
+  IL_02f4: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::set_GroupIndex
+  IL_02f9: ret            
+
+---- ItemKnuckles::GetItemHands rva=20fa
+  maxstack=8 locals_sig=None size=2
+  IL_02fb: ldc.i4.2       
+  IL_02fc: ret            
+
+---- ItemKnuckles::GetWeaponType rva=2270
+  maxstack=8 locals_sig=None size=3
+  IL_0471: ldc.i4.s       10
+  IL_0473: ret            
+
+---- ItemKnuckles::GetWeaponSkillUsed rva=2274
+  maxstack=8 locals_sig=None size=2
+  IL_0475: ldc.i4.4       
+  IL_0476: ret            
+
+---- ItemKnuckles::GetWeaponSkillIDAsShort rva=2274
+  maxstack=8 locals_sig=None size=2
+  IL_0475: ldc.i4.4       
+  IL_0476: ret            
+
+---- ItemKnuckles::GetEquipSound rva=2277
+  maxstack=8 locals_sig=None size=6
+  IL_0478: ldc.i4         417
+  IL_047d: ret            
+
+---- ItemKnuckles::GetSwingSound rva=227e
+  maxstack=8 locals_sig=None size=3
+  IL_047f: ldc.i4.s       106
+  IL_0481: ret            
+
+---- ItemKnuckles::GetSaveData rva=2282
+  maxstack=8 locals_sig=None size=18
+  IL_0483: ldarg.0        
+  IL_0484: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_0489: dup            
+  IL_048a: ldstr          "WeaponFeaturesAddonsMod.ItemKnuckles"
+  IL_048f: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_0494: ret            
+==== TYPE WeaponFeaturesAddonsMod.WeaponFeaturesAddons (fields: ['mod', 'Instance', 'weaponWidget', 'tomeOfBattle', 'crossbow', 'crossbowItemTemplateIndex', 'crossbowFilename', 'crossbowDamage', 'crossbowReloadTime', 'crossbowDrawZoom', 'crossbowDrawScale', 'crossbowDrawTime', 'crossbowMissileSpeed', 'crossbowMissileSpread', 'spear', 'spearItemTemplateIndex', 'spearFilename', 'spearDamage', 'spearMirrorOverride', 'spearRecoveryOverride', 'spearAlignmentOverride', 'spearReach', 'spearCleave', 'knuckle', 'knuckleItemTemplateIndex', 'knuckleFilename', 'knuckleDamage', 'knuckleReach', 'knuckleCleave', 'CustomItems', 'customItems'])
+
+---- WeaponFeaturesAddons::Init rva=2295
+  maxstack=8 locals_sig=None size=44
+  IL_0496: ldarg.0        
+  IL_0497: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_049c: stsfld         WeaponFeaturesAddons::mod
+  IL_04a1: ldsfld         WeaponFeaturesAddons::mod
+  IL_04a6: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_04ab: newobj         UnityEngine.GameObject::.ctor
+  IL_04b0: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_04b5: pop            
+  IL_04b6: ldsfld         WeaponFeaturesAddons::mod
+  IL_04bb: ldc.i4.1       
+  IL_04bc: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_04c1: ret            
+
+---- WeaponFeaturesAddons::Start rva=22c4
+  maxstack=4 locals_sig=None size=108
+  IL_04d0: ldarg.0        
+  IL_04d1: stsfld         WeaponFeaturesAddons::Instance
+  IL_04d6: ldarg.0        
+  IL_04d7: ldtoken        typeref:DaggerfallWorkshop.Game.Items.ItemCollection
+  IL_04dc: call           System.Type::GetTypeFromHandle
+  IL_04e1: ldstr          "customItems"
+  IL_04e6: ldc.i4.s       40
+  IL_04e8: callvirt       System.Type::GetField
+  IL_04ed: stfld          WeaponFeaturesAddons::CustomItems
+  IL_04f2: ldarg.0        
+  IL_04f3: ldfld          WeaponFeaturesAddons::CustomItems
+  IL_04f8: ldnull         
+  IL_04f9: call           System.Reflection.FieldInfo::op_Inequality
+  IL_04fe: brfalse.s      1290
+  IL_0500: ldstr          "TOME OF BATTLE ADDENDUM - FOUND CUSTOMITEMS FIELD."
+  IL_0505: call           UnityEngine.Debug::Log
+  IL_050a: ldarg.0        
+  IL_050b: ldftn          WeaponFeaturesAddons::OnLoad
+  IL_0511: newobj         OnLoadEventHandler::.ctor
+  IL_0516: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnLoad
+  IL_051b: ldsfld         WeaponFeaturesAddons::mod
+  IL_0520: ldarg.0        
+  IL_0521: ldftn          WeaponFeaturesAddons::LoadSettings
+  IL_0527: newobj         ::.ctor
+  IL_052c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0531: ldsfld         WeaponFeaturesAddons::mod
+  IL_0536: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_053b: ret            
+
+---- WeaponFeaturesAddons::LoadSettings rva=233c
+  maxstack=5 locals_sig=token(0x11000001) size=495
+  IL_0548: ldc.i4.0       
+  IL_0549: stloc.0        
+  IL_054a: ldarga.s       argument(0x0002)
+  IL_054c: ldstr          "Crossbow"
+  IL_0551: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0556: brfalse        1536
+  IL_055b: ldarg.0        
+  IL_055c: ldarg.1        
+  IL_055d: ldstr          "Crossbow"
+  IL_0562: ldstr          "Enabled"
+  IL_0567: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_056c: stfld          WeaponFeaturesAddons::crossbow
+  IL_0571: ldarg.0        
+  IL_0572: ldarg.1        
+  IL_0573: ldstr          "Crossbow"
+  IL_0578: ldstr          "Damage"
+  IL_057d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetTupleInt
+  IL_0582: ldfld          ::First
+  IL_0587: ldarg.1        
+  IL_0588: ldstr          "Crossbow"
+  IL_058d: ldstr          "Damage"
+  IL_0592: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetTupleInt
+  IL_0597: ldfld          ::Second
+  IL_059c: newobj         UnityEngine.Vector2Int::.ctor
+  IL_05a1: stfld          WeaponFeaturesAddons::crossbowDamage
+  IL_05a6: ldarg.0        
+  IL_05a7: ldarg.1        
+  IL_05a8: ldstr          "Crossbow"
+  IL_05ad: ldstr          "ReloadTime"
+  IL_05b2: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05b7: stfld          WeaponFeaturesAddons::crossbowReloadTime
+  IL_05bc: ldarg.0        
+  IL_05bd: ldarg.1        
+  IL_05be: ldstr          "Crossbow"
+  IL_05c3: ldstr          "DrawZoom"
+  IL_05c8: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05cd: stfld          WeaponFeaturesAddons::crossbowDrawZoom
+  IL_05d2: ldarg.0        
+  IL_05d3: ldarg.1        
+  IL_05d4: ldstr          "Crossbow"
+  IL_05d9: ldstr          "MissileSpeed"
+  IL_05de: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05e3: stfld          WeaponFeaturesAddons::crossbowMissileSpeed
+  IL_05e8: ldarg.0        
+  IL_05e9: ldarg.1        
+  IL_05ea: ldstr          "Crossbow"
+  IL_05ef: ldstr          "MissileSpread"
+  IL_05f4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05f9: stfld          WeaponFeaturesAddons::crossbowMissileSpread
+  IL_05fe: ldc.i4.1       
+  IL_05ff: stloc.0        
+  IL_0600: ldarga.s       argument(0x0002)
+  IL_0602: ldstr          "Spear"
+  IL_0607: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_060c: brfalse        1699
+  IL_0611: ldarg.0        
+  IL_0612: ldarg.1        
+  IL_0613: ldstr          "Spear"
+  IL_0618: ldstr          "Enabled"
+  IL_061d: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0622: stfld          WeaponFeaturesAddons::spear
+  IL_0627: ldarg.0        
+  IL_0628: ldarg.1        
+  IL_0629: ldstr          "Spear"
+  IL_062e: ldstr          "Damage"
+  IL_0633: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetTupleInt
+  IL_0638: ldfld          ::First
+  IL_063d: ldarg.1        
+  IL_063e: ldstr          "Spear"
+  IL_0643: ldstr          "Damage"
+  IL_0648: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetTupleInt
+  IL_064d: ldfld          ::Second
+  IL_0652: newobj         UnityEngine.Vector2Int::.ctor
+  IL_0657: stfld          WeaponFeaturesAddons::spearDamage
+  IL_065c: ldarg.0        
+  IL_065d: ldarg.1        
+  IL_065e: ldstr          "Spear"
+  IL_0663: ldstr          "Reach"
+  IL_0668: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_066d: stfld          WeaponFeaturesAddons::spearReach
+  IL_0672: ldarg.0        
+  IL_0673: ldarg.1        
+  IL_0674: ldstr          "Spear"
+  IL_0679: ldstr          "Cleave"
+  IL_067e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0683: ldc.i4.s       100
+  IL_0685: mul            
+  IL_0686: stfld          WeaponFeaturesAddons::spearCleave
+  IL_068b: ldarg.0        
+  IL_068c: ldarg.1        
+  IL_068d: ldstr          "Spear"
+  IL_0692: ldstr          "Mirror"
+  IL_0697: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_069c: stfld          WeaponFeaturesAddons::spearMirrorOverride
+  IL_06a1: ldc.i4.1       
+  IL_06a2: stloc.0        
+  IL_06a3: ldarga.s       argument(0x0002)
+  IL_06a5: ldstr          "Knuckles"
+  IL_06aa: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_06af: brfalse.s      1837
+  IL_06b1: ldarg.0        
+  IL_06b2: ldarg.1        
+  IL_06b3: ldstr          "Knuckles"
+  IL_06b8: ldstr          "Enabled"
+  IL_06bd: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06c2: stfld          WeaponFeaturesAddons::knuckle
+  IL_06c7: ldarg.0        
+  IL_06c8: ldarg.1        
+  IL_06c9: ldstr          "Knuckles"
+  IL_06ce: ldstr          "Damage"
+  IL_06d3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetTupleInt
+  IL_06d8: ldfld          ::First
+  IL_06dd: ldarg.1        
+  IL_06de: ldstr          "Knuckles"
+  IL_06e3: ldstr          "Damage"
+  IL_06e8: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetTupleInt
+  IL_06ed: ldfld          ::Second
+  IL_06f2: newobj         UnityEngine.Vector2Int::.ctor
+  IL_06f7: stfld          WeaponFeaturesAddons::knuckleDamage
+  IL_06fc: ldarg.0        
+  IL_06fd: ldarg.1        
+  IL_06fe: ldstr          "Knuckles"
+  IL_0703: ldstr          "Reach"
+  IL_0708: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_070d: stfld          WeaponFeaturesAddons::knuckleReach
+  IL_0712: ldarg.0        
+  IL_0713: ldarg.1        
+  IL_0714: ldstr          "Knuckles"
+  IL_0719: ldstr          "Cleave"
+  IL_071e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0723: ldc.i4.s       100
+  IL_0725: mul            
+  IL_0726: stfld          WeaponFeaturesAddons::knuckleCleave
+  IL_072b: ldc.i4.1       
+  IL_072c: stloc.0        
+  IL_072d: ldloc.0        
+  IL_072e: brfalse.s      1846
+  IL_0730: ldarg.0        
+  IL_0731: call           WeaponFeaturesAddons::SetupWeapons
+  IL_0736: ret            
+
+---- WeaponFeaturesAddons::SetupWeapons rva=2538
+  maxstack=5 locals_sig=token(0x11000002) size=1104
+  IL_0744: ldarg.0        
+  IL_0745: ldfld          WeaponFeaturesAddons::weaponWidget
+  IL_074a: brtrue.s       1889
+  IL_074c: ldarg.0        
+  IL_074d: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0752: ldstr          "9f301f2b-298b-43d8-8f3f-c54deaa841e0"
+  IL_0757: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_075c: stfld          WeaponFeaturesAddons::weaponWidget
+  IL_0761: ldarg.0        
+  IL_0762: ldfld          WeaponFeaturesAddons::tomeOfBattle
+  IL_0767: brtrue.s       1918
+  IL_0769: ldarg.0        
+  IL_076a: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_076f: ldstr          "a166c215-0a5a-4582-8bf3-8be8df80d5e5"
+  IL_0774: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_0779: stfld          WeaponFeaturesAddons::tomeOfBattle
+  IL_077e: ldarg.0        
+  IL_077f: ldarg.0        
+  IL_0780: ldfld          WeaponFeaturesAddons::CustomItems
+  IL_0785: ldnull         
+  IL_0786: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_078b: isinst         typespec:1b000003
+  IL_0790: stfld          WeaponFeaturesAddons::customItems
+  IL_0795: ldarg.0        
+  IL_0796: ldfld          WeaponFeaturesAddons::crossbow
+  IL_079b: brfalse.s      2009
+  IL_079d: ldarg.0        
+  IL_079e: ldfld          WeaponFeaturesAddons::customItems
+  IL_07a3: ldtoken        typedef:WeaponFeaturesAddonsMod.ItemCrossbow
+  IL_07a8: call           System.Type::GetTypeFromHandle
+  IL_07ad: callvirt       System.Object::ToString
+  IL_07b2: callvirt       ::ContainsKey
+  IL_07b7: brtrue.s       2009
+  IL_07b9: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_07be: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_07c3: ldarg.0        
+  IL_07c4: ldfld          WeaponFeaturesAddons::crossbowItemTemplateIndex
+  IL_07c9: ldc.i4.3       
+  IL_07ca: ldtoken        typedef:WeaponFeaturesAddonsMod.ItemCrossbow
+  IL_07cf: call           System.Type::GetTypeFromHandle
+  IL_07d4: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_07d9: ldarg.0        
+  IL_07da: ldfld          WeaponFeaturesAddons::spear
+  IL_07df: brfalse.s      2077
+  IL_07e1: ldarg.0        
+  IL_07e2: ldfld          WeaponFeaturesAddons::customItems
+  IL_07e7: ldtoken        typedef:WeaponFeaturesAddonsMod.ItemSpear
+  IL_07ec: call           System.Type::GetTypeFromHandle
+  IL_07f1: callvirt       System.Object::ToString
+  IL_07f6: callvirt       ::ContainsKey
+  IL_07fb: brtrue.s       2077
+  IL_07fd: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0802: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0807: ldarg.0        
+  IL_0808: ldfld          WeaponFeaturesAddons::spearItemTemplateIndex
+  IL_080d: ldc.i4.3       
+  IL_080e: ldtoken        typedef:WeaponFeaturesAddonsMod.ItemSpear
+  IL_0813: call           System.Type::GetTypeFromHandle
+  IL_0818: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_081d: ldarg.0        
+  IL_081e: ldfld          WeaponFeaturesAddons::knuckle
+  IL_0823: brfalse.s      2145
+  IL_0825: ldarg.0        
+  IL_0826: ldfld          WeaponFeaturesAddons::customItems
+  IL_082b: ldtoken        typedef:WeaponFeaturesAddonsMod.ItemKnuckles
+  IL_0830: call           System.Type::GetTypeFromHandle
+  IL_0835: callvirt       System.Object::ToString
+  IL_083a: callvirt       ::ContainsKey
+  IL_083f: brtrue.s       2145
+  IL_0841: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0846: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_084b: ldarg.0        
+  IL_084c: ldfld          WeaponFeaturesAddons::knuckleItemTemplateIndex
+  IL_0851: ldc.i4.3       
+  IL_0852: ldtoken        typedef:WeaponFeaturesAddonsMod.ItemKnuckles
+  IL_0857: call           System.Type::GetTypeFromHandle
+  IL_085c: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_0861: ldarg.0        
+  IL_0862: ldfld          WeaponFeaturesAddons::weaponWidget
+  IL_0867: brfalse        2480
+  IL_086c: ldc.i4.7       
+  IL_086d: newarr         typeref:System.Object
+  IL_0872: dup            
+  IL_0873: ldc.i4.0       
+  IL_0874: ldarg.0        
+  IL_0875: ldfld          WeaponFeaturesAddons::crossbowItemTemplateIndex
+  IL_087a: box            typeref:System.Int32
+  IL_087f: stelem.ref     
+  IL_0880: dup            
+  IL_0881: ldc.i4.1       
+  IL_0882: ldarg.0        
+  IL_0883: ldfld          WeaponFeaturesAddons::crossbowFilename
+  IL_0888: stelem.ref     
+  IL_0889: dup            
+  IL_088a: ldc.i4.2       
+  IL_088b: ldc.i4.0       
+  IL_088c: box            typeref:System.Boolean
+  IL_0891: stelem.ref     
+  IL_0892: dup            
+  IL_0893: ldc.i4.3       
+  IL_0894: ldc.i4.0       
+  IL_0895: box            typeref:System.Boolean
+  IL_089a: stelem.ref     
+  IL_089b: dup            
+  IL_089c: ldc.i4.4       
+  IL_089d: ldc.i4.0       
+  IL_089e: box            typeref:System.Boolean
+  IL_08a3: stelem.ref     
+  IL_08a4: dup            
+  IL_08a5: ldc.i4.5       
+  IL_08a6: ldc.i4.0       
+  IL_08a7: box            typeref:System.Boolean
+  IL_08ac: stelem.ref     
+  IL_08ad: dup            
+  IL_08ae: ldc.i4.6       
+  IL_08af: ldc.i4.1       
+  IL_08b0: box            typeref:System.Boolean
+  IL_08b5: stelem.ref     
+  IL_08b6: stloc.0        
+  IL_08b7: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_08bc: ldarg.0        
+  IL_08bd: ldfld          WeaponFeaturesAddons::weaponWidget
+  IL_08c2: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_08c7: ldstr          "registerCustomWeapon"
+  IL_08cc: ldloc.0        
+  IL_08cd: ldnull         
+  IL_08ce: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_08d3: ldc.i4.7       
+  IL_08d4: newarr         typeref:System.Object
+  IL_08d9: dup            
+  IL_08da: ldc.i4.0       
+  IL_08db: ldarg.0        
+  IL_08dc: ldfld          WeaponFeaturesAddons::spearItemTemplateIndex
+  IL_08e1: box            typeref:System.Int32
+  IL_08e6: stelem.ref     
+  IL_08e7: dup            
+  IL_08e8: ldc.i4.1       
+  IL_08e9: ldarg.0        
+  IL_08ea: ldfld          WeaponFeaturesAddons::spearFilename
+  IL_08ef: stelem.ref     
+  IL_08f0: dup            
+  IL_08f1: ldc.i4.2       
+  IL_08f2: ldc.i4.1       
+  IL_08f3: box            typeref:System.Boolean
+  IL_08f8: stelem.ref     
+  IL_08f9: dup            
+  IL_08fa: ldc.i4.3       
+  IL_08fb: ldarg.0        
+  IL_08fc: ldfld          WeaponFeaturesAddons::spearRecoveryOverride
+  IL_0901: box            typeref:System.Boolean
+  IL_0906: stelem.ref     
+  IL_0907: dup            
+  IL_0908: ldc.i4.4       
+  IL_0909: ldarg.0        
+  IL_090a: ldfld          WeaponFeaturesAddons::spearAlignmentOverride
+  IL_090f: box            typeref:System.Boolean
+  IL_0914: stelem.ref     
+  IL_0915: dup            
+  IL_0916: ldc.i4.5       
+  IL_0917: ldarg.0        
+  IL_0918: ldfld          WeaponFeaturesAddons::spearMirrorOverride
+  IL_091d: box            typeref:System.Boolean
+  IL_0922: stelem.ref     
+  IL_0923: dup            
+  IL_0924: ldc.i4.6       
+  IL_0925: ldc.i4.1       
+  IL_0926: box            typeref:System.Boolean
+  IL_092b: stelem.ref     
+  IL_092c: stloc.1        
+  IL_092d: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0932: ldarg.0        
+  IL_0933: ldfld          WeaponFeaturesAddons::weaponWidget
+  IL_0938: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_093d: ldstr          "registerCustomWeapon"
+  IL_0942: ldloc.1        
+  IL_0943: ldnull         
+  IL_0944: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0949: ldc.i4.7       
+  IL_094a: newarr         typeref:System.Object
+  IL_094f: dup            
+  IL_0950: ldc.i4.0       
+  IL_0951: ldarg.0        
+  IL_0952: ldfld          WeaponFeaturesAddons::knuckleItemTemplateIndex
+  IL_0957: box            typeref:System.Int32
+  IL_095c: stelem.ref     
+  IL_095d: dup            
+  IL_095e: ldc.i4.1       
+  IL_095f: ldarg.0        
+  IL_0960: ldfld          WeaponFeaturesAddons::knuckleFilename
+  IL_0965: stelem.ref     
+  IL_0966: dup            
+  IL_0967: ldc.i4.2       
+  IL_0968: ldc.i4.0       
+  IL_0969: box            typeref:System.Boolean
+  IL_096e: stelem.ref     
+  IL_096f: dup            
+  IL_0970: ldc.i4.3       
+  IL_0971: ldc.i4.0       
+  IL_0972: box            typeref:System.Boolean
+  IL_0977: stelem.ref     
+  IL_0978: dup            
+  IL_0979: ldc.i4.4       
+  IL_097a: ldc.i4.0       
+  IL_097b: box            typeref:System.Boolean
+  IL_0980: stelem.ref     
+  IL_0981: dup            
+  IL_0982: ldc.i4.5       
+  IL_0983: ldc.i4.1       
+  IL_0984: box            typeref:System.Boolean
+  IL_0989: stelem.ref     
+  IL_098a: dup            
+  IL_098b: ldc.i4.6       
+  IL_098c: ldc.i4.0       
+  IL_098d: box            typeref:System.Boolean
+  IL_0992: stelem.ref     
+  IL_0993: stloc.2        
+  IL_0994: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0999: ldarg.0        
+  IL_099a: ldfld          WeaponFeaturesAddons::weaponWidget
+  IL_099f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_09a4: ldstr          "registerCustomWeapon"
+  IL_09a9: ldloc.2        
+  IL_09aa: ldnull         
+  IL_09ab: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_09b0: ldarg.0        
+  IL_09b1: ldfld          WeaponFeaturesAddons::tomeOfBattle
+  IL_09b6: brfalse        2963
+  IL_09bb: ldc.i4.s       9
+  IL_09bd: newarr         typeref:System.Object
+  IL_09c2: dup            
+  IL_09c3: ldc.i4.0       
+  IL_09c4: ldarg.0        
+  IL_09c5: ldfld          WeaponFeaturesAddons::crossbowItemTemplateIndex
+  IL_09ca: box            typeref:System.Int32
+  IL_09cf: stelem.ref     
+  IL_09d0: dup            
+  IL_09d1: ldc.i4.1       
+  IL_09d2: ldc.r4         0.0
+  IL_09d7: box            typeref:System.Single
+  IL_09dc: stelem.ref     
+  IL_09dd: dup            
+  IL_09de: ldc.i4.2       
+  IL_09df: ldc.i4.0       
+  IL_09e0: box            typeref:System.Int32
+  IL_09e5: stelem.ref     
+  IL_09e6: dup            
+  IL_09e7: ldc.i4.3       
+  IL_09e8: ldarg.0        
+  IL_09e9: ldfld          WeaponFeaturesAddons::crossbowReloadTime
+  IL_09ee: box            typeref:System.Single
+  IL_09f3: stelem.ref     
+  IL_09f4: dup            
+  IL_09f5: ldc.i4.4       
+  IL_09f6: ldarg.0        
+  IL_09f7: ldfld          WeaponFeaturesAddons::crossbowDrawZoom
+  IL_09fc: box            typeref:System.Single
+  IL_0a01: stelem.ref     
+  IL_0a02: dup            
+  IL_0a03: ldc.i4.5       
+  IL_0a04: ldarg.0        
+  IL_0a05: ldfld          WeaponFeaturesAddons::crossbowDrawScale
+  IL_0a0a: box            typeref:System.Single
+  IL_0a0f: stelem.ref     
+  IL_0a10: dup            
+  IL_0a11: ldc.i4.6       
+  IL_0a12: ldarg.0        
+  IL_0a13: ldfld          WeaponFeaturesAddons::crossbowDrawTime
+  IL_0a18: box            typeref:System.Single
+  IL_0a1d: stelem.ref     
+  IL_0a1e: dup            
+  IL_0a1f: ldc.i4.7       
+  IL_0a20: ldarg.0        
+  IL_0a21: ldfld          WeaponFeaturesAddons::crossbowMissileSpeed
+  IL_0a26: box            typeref:System.Single
+  IL_0a2b: stelem.ref     
+  IL_0a2c: dup            
+  IL_0a2d: ldc.i4.8       
+  IL_0a2e: ldarg.0        
+  IL_0a2f: ldfld          WeaponFeaturesAddons::crossbowMissileSpread
+  IL_0a34: box            typeref:System.Single
+  IL_0a39: stelem.ref     
+  IL_0a3a: stloc.3        
+  IL_0a3b: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0a40: ldarg.0        
+  IL_0a41: ldfld          WeaponFeaturesAddons::tomeOfBattle
+  IL_0a46: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0a4b: ldstr          "registerWeaponOverride"
+  IL_0a50: ldloc.3        
+  IL_0a51: ldnull         
+  IL_0a52: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0a57: ldc.i4.s       9
+  IL_0a59: newarr         typeref:System.Object
+  IL_0a5e: dup            
+  IL_0a5f: ldc.i4.0       
+  IL_0a60: ldarg.0        
+  IL_0a61: ldfld          WeaponFeaturesAddons::spearItemTemplateIndex
+  IL_0a66: box            typeref:System.Int32
+  IL_0a6b: stelem.ref     
+  IL_0a6c: dup            
+  IL_0a6d: ldc.i4.1       
+  IL_0a6e: ldarg.0        
+  IL_0a6f: ldfld          WeaponFeaturesAddons::spearReach
+  IL_0a74: box            typeref:System.Single
+  IL_0a79: stelem.ref     
+  IL_0a7a: dup            
+  IL_0a7b: ldc.i4.2       
+  IL_0a7c: ldarg.0        
+  IL_0a7d: ldfld          WeaponFeaturesAddons::spearCleave
+  IL_0a82: box            typeref:System.Int32
+  IL_0a87: stelem.ref     
+  IL_0a88: dup            
+  IL_0a89: ldc.i4.3       
+  IL_0a8a: ldc.r4         0.0
+  IL_0a8f: box            typeref:System.Single
+  IL_0a94: stelem.ref     
+  IL_0a95: dup            
+  IL_0a96: ldc.i4.4       
+  IL_0a97: ldc.r4         0.0
+  IL_0a9c: box            typeref:System.Single
+  IL_0aa1: stelem.ref     
+  IL_0aa2: dup            
+  IL_0aa3: ldc.i4.5       
+  IL_0aa4: ldc.r4         0.0
+  IL_0aa9: box            typeref:System.Single
+  IL_0aae: stelem.ref     
+  IL_0aaf: dup            
+  IL_0ab0: ldc.i4.6       
+  IL_0ab1: ldc.r4         0.0
+  IL_0ab6: box            typeref:System.Single
+  IL_0abb: stelem.ref     
+  IL_0abc: dup            
+  IL_0abd: ldc.i4.7       
+  IL_0abe: ldc.r4         0.0
+  IL_0ac3: box            typeref:System.Single
+  IL_0ac8: stelem.ref     
+  IL_0ac9: dup            
+  IL_0aca: ldc.i4.8       
+  IL_0acb: ldc.r4         0.0
+  IL_0ad0: box            typeref:System.Single
+  IL_0ad5: stelem.ref     
+  IL_0ad6: stloc.s        local(0x0004)
+  IL_0ad8: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0add: ldarg.0        
+  IL_0ade: ldfld          WeaponFeaturesAddons::tomeOfBattle
+  IL_0ae3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0ae8: ldstr          "registerWeaponOverride"
+  IL_0aed: ldloc.s        local(0x0004)
+  IL_0aef: ldnull         
+  IL_0af0: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0af5: ldc.i4.s       9
+  IL_0af7: newarr         typeref:System.Object
+  IL_0afc: dup            
+  IL_0afd: ldc.i4.0       
+  IL_0afe: ldarg.0        
+  IL_0aff: ldfld          WeaponFeaturesAddons::knuckleItemTemplateIndex
+  IL_0b04: box            typeref:System.Int32
+  IL_0b09: stelem.ref     
+  IL_0b0a: dup            
+  IL_0b0b: ldc.i4.1       
+  IL_0b0c: ldarg.0        
+  IL_0b0d: ldfld          WeaponFeaturesAddons::knuckleReach
+  IL_0b12: box            typeref:System.Single
+  IL_0b17: stelem.ref     
+  IL_0b18: dup            
+  IL_0b19: ldc.i4.2       
+  IL_0b1a: ldarg.0        
+  IL_0b1b: ldfld          WeaponFeaturesAddons::knuckleCleave
+  IL_0b20: box            typeref:System.Int32
+  IL_0b25: stelem.ref     
+  IL_0b26: dup            
+  IL_0b27: ldc.i4.3       
+  IL_0b28: ldc.r4         0.0
+  IL_0b2d: box            typeref:System.Single
+  IL_0b32: stelem.ref     
+  IL_0b33: dup            
+  IL_0b34: ldc.i4.4       
+  IL_0b35: ldc.r4         0.0
+  IL_0b3a: box            typeref:System.Single
+  IL_0b3f: stelem.ref     
+  IL_0b40: dup            
+  IL_0b41: ldc.i4.5       
+  IL_0b42: ldc.r4         0.0
+  IL_0b47: box            typeref:System.Single
+  IL_0b4c: stelem.ref     
+  IL_0b4d: dup            
+  IL_0b4e: ldc.i4.6       
+  IL_0b4f: ldc.r4         0.0
+  IL_0b54: box            typeref:System.Single
+  IL_0b59: stelem.ref     
+  IL_0b5a: dup            
+  IL_0b5b: ldc.i4.7       
+  IL_0b5c: ldc.r4         0.0
+  IL_0b61: box            typeref:System.Single
+  IL_0b66: stelem.ref     
+  IL_0b67: dup            
+  IL_0b68: ldc.i4.8       
+  IL_0b69: ldc.r4         0.0
+  IL_0b6e: box            typeref:System.Single
+  IL_0b73: stelem.ref     
+  IL_0b74: stloc.s        local(0x0005)
+  IL_0b76: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0b7b: ldarg.0        
+  IL_0b7c: ldfld          WeaponFeaturesAddons::tomeOfBattle
+  IL_0b81: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0b86: ldstr          "registerWeaponOverride"
+  IL_0b8b: ldloc.s        local(0x0005)
+  IL_0b8d: ldnull         
+  IL_0b8e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0b93: ret            
+
+---- WeaponFeaturesAddons::OnLoad rva=2994
+  maxstack=8 locals_sig=None size=7
+  IL_0b95: ldarg.0        
+  IL_0b96: call           WeaponFeaturesAddons::FixOutdatedWeapons
+  IL_0b9b: ret            
+
+---- WeaponFeaturesAddons::FixOutdatedWeapons rva=299c
+  maxstack=3 locals_sig=token(0x11000003) size=102
+  IL_0ba8: ldarg.0        
+  IL_0ba9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bae: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0bb3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0bb8: ldc.i4.1       
+  IL_0bb9: call           WeaponFeaturesAddons::UpdateWeapons
+  IL_0bbe: ldarg.0        
+  IL_0bbf: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bc4: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0bc9: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_WagonItems
+  IL_0bce: ldc.i4.0       
+  IL_0bcf: call           WeaponFeaturesAddons::UpdateWeapons
+  IL_0bd4: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_0bd9: stloc.0        
+  IL_0bda: ldloc.0        
+  IL_0bdb: ldlen          
+  IL_0bdc: brfalse.s      3085
+  IL_0bde: ldloc.0        
+  IL_0bdf: stloc.1        
+  IL_0be0: ldc.i4.0       
+  IL_0be1: stloc.2        
+  IL_0be2: br.s           3079
+  IL_0be4: ldloc.1        
+  IL_0be5: ldloc.2        
+  IL_0be6: ldelem.ref     
+  IL_0be7: stloc.3        
+  IL_0be8: ldloc.3        
+  IL_0be9: callvirt       DaggerfallWorkshop.DaggerfallLoot::get_Items
+  IL_0bee: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0bf3: ldc.i4.0       
+  IL_0bf4: ble.s          3075
+  IL_0bf6: ldarg.0        
+  IL_0bf7: ldloc.3        
+  IL_0bf8: callvirt       DaggerfallWorkshop.DaggerfallLoot::get_Items
+  IL_0bfd: ldc.i4.0       
+  IL_0bfe: call           WeaponFeaturesAddons::UpdateWeapons
+  IL_0c03: ldloc.2        
+  IL_0c04: ldc.i4.1       
+  IL_0c05: add            
+  IL_0c06: stloc.2        
+  IL_0c07: ldloc.2        
+  IL_0c08: ldloc.1        
+  IL_0c09: ldlen          
+  IL_0c0a: conv.i4        
+  IL_0c0b: blt.s          3044
+  IL_0c0d: ret            
+
+---- WeaponFeaturesAddons::IsCustomWeapon rva=2a10
+  maxstack=2 locals_sig=None size=70
+  IL_0c1c: ldarg.1        
+  IL_0c1d: isinst         typedef:WeaponFeaturesAddonsMod.ItemCrossbow
+  IL_0c22: brfalse.s      3122
+  IL_0c24: ldarg.1        
+  IL_0c25: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0c2a: ldarg.0        
+  IL_0c2b: ldfld          WeaponFeaturesAddons::crossbowItemTemplateIndex
+  IL_0c30: bne.un.s       3166
+  IL_0c32: ldarg.1        
+  IL_0c33: isinst         typedef:WeaponFeaturesAddonsMod.ItemSpear
+  IL_0c38: brfalse.s      3144
+  IL_0c3a: ldarg.1        
+  IL_0c3b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0c40: ldarg.0        
+  IL_0c41: ldfld          WeaponFeaturesAddons::spearItemTemplateIndex
+  IL_0c46: bne.un.s       3166
+  IL_0c48: ldarg.1        
+  IL_0c49: isinst         typedef:WeaponFeaturesAddonsMod.ItemKnuckles
+  IL_0c4e: brfalse.s      3168
+  IL_0c50: ldarg.1        
+  IL_0c51: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0c56: ldarg.0        
+  IL_0c57: ldfld          WeaponFeaturesAddons::knuckleItemTemplateIndex
+  IL_0c5c: beq.s          3168
+  IL_0c5e: ldc.i4.1       
+  IL_0c5f: ret            
+  IL_0c60: ldc.i4.0       
+  IL_0c61: ret            
+
+---- WeaponFeaturesAddons::UpdateWeapons rva=2a64
+  maxstack=5 locals_sig=token(0x11000004) size=400
+  IL_0c70: ldarg.1        
+  IL_0c71: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0c76: ldc.i4.1       
+  IL_0c77: bge.s          3194
+  IL_0c79: ret            
+  IL_0c7a: newobj         ::.ctor
+  IL_0c7f: stloc.0        
+  IL_0c80: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c85: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0c8a: stloc.1        
+  IL_0c8b: ldc.i4.0       
+  IL_0c8c: stloc.2        
+  IL_0c8d: br             3510
+  IL_0c92: ldarg.1        
+  IL_0c93: ldloc.2        
+  IL_0c94: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_0c99: stloc.3        
+  IL_0c9a: ldloc.3        
+  IL_0c9b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0ca0: pop            
+  IL_0ca1: ldarg.0        
+  IL_0ca2: ldloc.3        
+  IL_0ca3: call           WeaponFeaturesAddons::IsCustomWeapon
+  IL_0ca8: brfalse        3506
+  IL_0cad: ldloc.0        
+  IL_0cae: ldloc.3        
+  IL_0caf: callvirt       ::Add
+  IL_0cb4: ldnull         
+  IL_0cb5: stloc.s        local(0x0004)
+  IL_0cb7: ldloc.3        
+  IL_0cb8: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_0cbd: stloc.s        local(0x0005)
+  IL_0cbf: ldloc.3        
+  IL_0cc0: isinst         typedef:WeaponFeaturesAddonsMod.ItemCrossbow
+  IL_0cc5: brfalse.s      3287
+  IL_0cc7: ldc.i4.3       
+  IL_0cc8: ldarg.0        
+  IL_0cc9: ldfld          WeaponFeaturesAddons::crossbowItemTemplateIndex
+  IL_0cce: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0cd3: stloc.s        local(0x0004)
+  IL_0cd5: br.s           3333
+  IL_0cd7: ldloc.3        
+  IL_0cd8: isinst         typedef:WeaponFeaturesAddonsMod.ItemSpear
+  IL_0cdd: brfalse.s      3311
+  IL_0cdf: ldc.i4.3       
+  IL_0ce0: ldarg.0        
+  IL_0ce1: ldfld          WeaponFeaturesAddons::spearItemTemplateIndex
+  IL_0ce6: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0ceb: stloc.s        local(0x0004)
+  IL_0ced: br.s           3333
+  IL_0cef: ldloc.3        
+  IL_0cf0: isinst         typedef:WeaponFeaturesAddonsMod.ItemKnuckles
+  IL_0cf5: brfalse.s      3333
+  IL_0cf7: ldc.i4.2       
+  IL_0cf8: ldarg.0        
+  IL_0cf9: ldfld          WeaponFeaturesAddons::knuckleItemTemplateIndex
+  IL_0cfe: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_0d03: stloc.s        local(0x0004)
+  IL_0d05: ldloc.s        local(0x0004)
+  IL_0d07: brfalse        3506
+  IL_0d0c: ldloc.3        
+  IL_0d0d: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::message
+  IL_0d12: stloc.s        local(0x0006)
+  IL_0d14: ldloc.s        local(0x0004)
+  IL_0d16: ldloc.1        
+  IL_0d17: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_0d1c: ldloc.1        
+  IL_0d1d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_0d22: ldloc.3        
+  IL_0d23: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::nativeMaterialValue
+  IL_0d28: ldloc.s        local(0x0006)
+  IL_0d2a: call           DaggerfallWorkshop.Game.Items.ItemBuilder::ApplyArmorSettings
+  IL_0d2f: ldloc.s        local(0x0004)
+  IL_0d31: ldloc.3        
+  IL_0d32: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0d37: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0d3c: ldloc.3        
+  IL_0d3d: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_HasLegacyEnchantments
+  IL_0d42: brtrue.s       3404
+  IL_0d44: ldloc.3        
+  IL_0d45: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_HasCustomEnchantments
+  IL_0d4a: brfalse.s      3459
+  IL_0d4c: ldloc.3        
+  IL_0d4d: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_HasLegacyEnchantments
+  IL_0d52: brfalse.s      3425
+  IL_0d54: ldloc.s        local(0x0004)
+  IL_0d56: ldloc.3        
+  IL_0d57: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::legacyMagic
+  IL_0d5c: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::legacyMagic
+  IL_0d61: ldloc.3        
+  IL_0d62: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_HasCustomEnchantments
+  IL_0d67: brfalse.s      3446
+  IL_0d69: ldloc.s        local(0x0004)
+  IL_0d6b: ldloc.3        
+  IL_0d6c: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::customMagic
+  IL_0d71: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::customMagic
+  IL_0d76: ldloc.s        local(0x0004)
+  IL_0d78: ldloc.3        
+  IL_0d79: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0d7e: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0d83: ldarg.1        
+  IL_0d84: ldloc.s        local(0x0004)
+  IL_0d86: ldc.i4.2       
+  IL_0d87: ldc.i4.0       
+  IL_0d88: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_0d8d: ldloc.3        
+  IL_0d8e: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsIdentified
+  IL_0d93: brfalse.s      3484
+  IL_0d95: ldloc.s        local(0x0004)
+  IL_0d97: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::IdentifyItem
+  IL_0d9c: ldloc.s        local(0x0005)
+  IL_0d9e: ldarg.2        
+  IL_0d9f: and            
+  IL_0da0: brfalse.s      3506
+  IL_0da2: ldloc.1        
+  IL_0da3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0da8: ldloc.s        local(0x0004)
+  IL_0daa: ldc.i4.1       
+  IL_0dab: ldc.i4.0       
+  IL_0dac: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::EquipItem
+  IL_0db1: pop            
+  IL_0db2: ldloc.2        
+  IL_0db3: ldc.i4.1       
+  IL_0db4: add            
+  IL_0db5: stloc.2        
+  IL_0db6: ldloc.2        
+  IL_0db7: ldarg.1        
+  IL_0db8: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0dbd: blt            3218
+  IL_0dc2: ldloc.0        
+  IL_0dc3: callvirt       ::get_Count
+  IL_0dc8: ldc.i4.0       
+  IL_0dc9: ble.s          3583
+  IL_0dcb: ldloc.0        
+  IL_0dcc: callvirt       ::GetEnumerator
+  IL_0dd1: stloc.s        local(0x0007)
+  IL_0dd3: br.s           3558
+  IL_0dd5: ldloca.s       local(0x0007)
+  IL_0dd7: call           ::get_Current
+  IL_0ddc: stloc.s        local(0x0008)
+  IL_0dde: ldarg.1        
+  IL_0ddf: ldloc.s        local(0x0008)
+  IL_0de1: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_0de6: ldloca.s       local(0x0007)
+  IL_0de8: call           ::MoveNext
+  IL_0ded: brtrue.s       3541
+  IL_0def: leave.s        3583
+  IL_0df1: ldloca.s       local(0x0007)
+  IL_0df3: constrained.   typespec:1b000005
+  IL_0df9: callvirt       System.IDisposable::Dispose
+  IL_0dfe: endfinally     
+  IL_0dff: ret            
+
+---- WeaponFeaturesAddons::.ctor rva=2c10
+  maxstack=3 locals_sig=None size=213
+  IL_0e1c: ldarg.0        
+  IL_0e1d: ldc.i4         1307
+  IL_0e22: stfld          WeaponFeaturesAddons::crossbowItemTemplateIndex
+  IL_0e27: ldarg.0        
+  IL_0e28: ldstr          "CROSSBOW"
+  IL_0e2d: stfld          WeaponFeaturesAddons::crossbowFilename
+  IL_0e32: ldarg.0        
+  IL_0e33: ldc.i4.8       
+  IL_0e34: ldc.i4.s       24
+  IL_0e36: newobj         UnityEngine.Vector2Int::.ctor
+  IL_0e3b: stfld          WeaponFeaturesAddons::crossbowDamage
+  IL_0e40: ldarg.0        
+  IL_0e41: ldc.r4         3.0
+  IL_0e46: stfld          WeaponFeaturesAddons::crossbowReloadTime
+  IL_0e4b: ldarg.0        
+  IL_0e4c: ldc.r4         2.0
+  IL_0e51: stfld          WeaponFeaturesAddons::crossbowDrawZoom
+  IL_0e56: ldarg.0        
+  IL_0e57: ldc.r4         999.0
+  IL_0e5c: stfld          WeaponFeaturesAddons::crossbowDrawTime
+  IL_0e61: ldarg.0        
+  IL_0e62: ldc.r4         2.0
+  IL_0e67: stfld          WeaponFeaturesAddons::crossbowMissileSpeed
+  IL_0e6c: ldarg.0        
+  IL_0e6d: ldc.i4         1308
+  IL_0e72: stfld          WeaponFeaturesAddons::spearItemTemplateIndex
+  IL_0e77: ldarg.0        
+  IL_0e78: ldstr          "SPEAR"
+  IL_0e7d: stfld          WeaponFeaturesAddons::spearFilename
+  IL_0e82: ldarg.0        
+  IL_0e83: ldc.i4.4       
+  IL_0e84: ldc.i4.s       16
+  IL_0e86: newobj         UnityEngine.Vector2Int::.ctor
+  IL_0e8b: stfld          WeaponFeaturesAddons::spearDamage
+  IL_0e90: ldarg.0        
+  IL_0e91: ldc.i4.1       
+  IL_0e92: stfld          WeaponFeaturesAddons::spearMirrorOverride
+  IL_0e97: ldarg.0        
+  IL_0e98: ldc.i4.1       
+  IL_0e99: stfld          WeaponFeaturesAddons::spearRecoveryOverride
+  IL_0e9e: ldarg.0        
+  IL_0e9f: ldc.r4         5.0
+  IL_0ea4: stfld          WeaponFeaturesAddons::spearReach
+  IL_0ea9: ldarg.0        
+  IL_0eaa: ldc.i4         300
+  IL_0eaf: stfld          WeaponFeaturesAddons::spearCleave
+  IL_0eb4: ldarg.0        
+  IL_0eb5: ldc.i4         1309
+  IL_0eba: stfld          WeaponFeaturesAddons::knuckleItemTemplateIndex
+  IL_0ebf: ldarg.0        
+  IL_0ec0: ldstr          "KNUCKLES"
+  IL_0ec5: stfld          WeaponFeaturesAddons::knuckleFilename
+  IL_0eca: ldarg.0        
+  IL_0ecb: ldc.i4.1       
+  IL_0ecc: ldc.i4.4       
+  IL_0ecd: newobj         UnityEngine.Vector2Int::.ctor
+  IL_0ed2: stfld          WeaponFeaturesAddons::knuckleDamage
+  IL_0ed7: ldarg.0        
+  IL_0ed8: ldc.r4         2.0
+  IL_0edd: stfld          WeaponFeaturesAddons::knuckleReach
+  IL_0ee2: ldarg.0        
+  IL_0ee3: ldc.i4.s       100
+  IL_0ee5: stfld          WeaponFeaturesAddons::knuckleCleave
+  IL_0eea: ldarg.0        
+  IL_0eeb: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0ef0: ret            

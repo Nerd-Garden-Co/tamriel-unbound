@@ -1,0 +1,116 @@
+Quest: AZCULTEXITFARM_CULTSBATTLE
+    DisplayName: SIGIL New Cults - Battle of Cults (Near Homes) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1019
+<ce> You come across three groups of brightly dressed
+<ce> people discussing topics related to history and
+<ce> religion with passion. The discussion gets more heated
+<ce> with each minute and participants need only one
+<ce> spark to start open combat.
+
+Message:  1020
+<ce> Combat between three different groups of cultists
+<ce> just started. 
+
+QBN:
+Foe _group11_ is Mage
+Foe _group12_ is Battle_mage
+Foe _group21_ is Warrior
+Foe _group22_ is Knight
+Foe _group31_ is Acrobat
+Foe _group32_ is Assassin
+
+Clock _cooldown_ 00:20
+Clock _talking_ 00:00
+Clock _combat_ 00:02
+
+---- Quest startup
+    start timer _talking_
+    create foe _group11_ every 0 minutes 1 times with 100% success
+    restrain foe _group11_
+    create foe _group12_ every 0 minutes 1 times with 100% success
+    restrain foe _group12_
+    create foe _group21_ every 0 minutes 1 times with 100% success
+    restrain foe _group21_
+    create foe _group22_ every 0 minutes 1 times with 100% success
+    restrain foe _group22_
+    create foe _group31_ every 0 minutes 1 times with 100% success
+    restrain foe _group31_
+    create foe _group32_ every 0 minutes 1 times with 100% success
+    restrain foe _group32_
+    start timer _cooldown_
+    start timer _combat_
+
+_talking_ task:
+    say 1019
+
+_cooldown_ task:
+    end quest
+
+_combat_ task:
+    say 1020
+    start task _teamfight_ 
+
+_teamfight_ task:
+    change foe _group11_ infighting true
+    change foe _group11_ team 0
+    change foe _group12_ infighting true
+    change foe _group12_ team 0
+    change foe _group21_ infighting true
+    change foe _group21_ team 3
+    change foe _group22_ infighting true
+    change foe _group22_ team 3
+    change foe _group31_ infighting true
+    change foe _group31_ team 4
+    change foe _group32_ infighting true
+    change foe _group32_ team 4
+
+_injury1_ task:
+    injured _group11_
+    cast Shield spell on _group11_
+    cast Heal spell on _group11_
+
+_injury2_ task:
+    injured _group12_
+    cast Shield spell on _group12_
+    cast Heal spell on _group12_
+
+_injury3_ task:
+    injured _group21_
+    cast Feet_of_Notorgo spell on _group21_
+    cast Heal spell on _group21_
+
+_injury4_ task:
+    injured _group22_
+    cast Feet_of_Notorgo spell on _group22_
+    cast Heal spell on _group22_
+    cast Shield spell on _group22_
+
+_injury5_ task:
+    injured _group31_
+    cast Nimbleness spell on _group31_
+    cast Heal spell on _group31_
+
+_injury6_ task:
+    injured _group32_
+    cast Feet_of_Notorgo spell on _group32_
+    cast Heal spell on _group32_
+    cast Shield spell on _group32_
+

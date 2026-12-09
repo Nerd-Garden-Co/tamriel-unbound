@@ -1,0 +1,50 @@
+{
+  "CRAFT_DURABILITY": {
+    "wear": {
+      "family": { "weapon": 1.0, "bow": 1.0, "armor": 1.0, "shield": 1.0, "garment": 1.0, "jewel": 1.0, "tool": 1.0, "kit": 1.0 },
+      "material": [1.0, 0.97, 0.94, 0.91, 0.88, 0.85, 0.82, 0.79, 0.76, 0.73],
+      "found": { "common": 1.0, "magic": 1.0, "rare": 1.0, "legendary": 1.0, "aetheric": 1.0, "artifact": 1.0, "gilded": 1.0 },
+      "rung": { "fine": 0.9, "superior": 0.8, "masterwork": 0.7, "exquisite": 0.6 },
+      "blocked": 0.2,
+      "bow_templates": [129, 130],
+      "shield_templates": [109, 110, 111, 112],
+      "kit_template": 692,
+      "exempt": ["Books", "Maps", "Paintings", "Drugs", "UselessItems1", "Flavor", "Gems", "Currency", "ReligiousItems", "Furniture", "Transportation", "Containers", "Plants", "MiscPlants", "MiscellaneousIngredients1", "MiscellaneousIngredients2", "CreatureIngredients1", "CreatureIngredients2", "CreatureIngredients3", "MetalIngredients", "Deeds", "QuestItems", "MiscItems"]
+    },
+    "broken": { "at": 0 },
+    "repair": {
+      "wear": { "found": 0.02, "crafted": 0.01, "masterwork_up": 0.005 },
+      "floor": 0.25,
+      "unit_share": 0.25,
+      "grade_below": 1,
+      "station_found": "hearth"
+    },
+    "shop": {
+      "ladder": { "common": 1.0, "magic": 1.25, "rare": 1.5, "legendary": 2.0, "aetheric": 3.0, "artifact": 3.0, "gilded": 3.0, "fine": 2.5, "superior": 3.0, "masterwork": 4.0, "exquisite": 5.0 }
+    },
+    "salvage": {
+      "share": 0.5,
+      "grade_by_rarity": { "common": 0, "magic": 1, "rare": 2, "legendary": 3, "aetheric": 4, "artifact": 4, "gilded": 4 },
+      "crafted_grade_drop": 1,
+      "prestige_from": ["aetheric", "artifact", "gilded"],
+      "prestige_key": "essence:prestige",
+      "prestige_n": 1,
+      "botched_grade": 0
+    },
+    "tunables": {
+      "craft.durability.wear.weapon": "wear.family.weapon", "craft.durability.wear.bow": "wear.family.bow", "craft.durability.wear.armor": "wear.family.armor", "craft.durability.wear.shield": "wear.family.shield",
+      "craft.durability.wear.garment": "wear.family.garment", "craft.durability.wear.jewel": "wear.family.jewel", "craft.durability.wear.tool": "wear.family.tool", "craft.durability.wear.kit": "wear.family.kit",
+      "craft.durability.wear.material.0": "wear.material.0", "craft.durability.wear.material.1": "wear.material.1", "craft.durability.wear.material.2": "wear.material.2", "craft.durability.wear.material.3": "wear.material.3", "craft.durability.wear.material.4": "wear.material.4",
+      "craft.durability.wear.material.5": "wear.material.5", "craft.durability.wear.material.6": "wear.material.6", "craft.durability.wear.material.7": "wear.material.7", "craft.durability.wear.material.8": "wear.material.8", "craft.durability.wear.material.9": "wear.material.9",
+      "craft.durability.wear.rung.fine": "wear.rung.fine", "craft.durability.wear.rung.superior": "wear.rung.superior", "craft.durability.wear.rung.masterwork": "wear.rung.masterwork", "craft.durability.wear.rung.exquisite": "wear.rung.exquisite",
+      "craft.durability.wear.blocked": "wear.blocked",
+      "craft.durability.broken.at": "broken.at",
+      "craft.durability.repair.wear.found": "repair.wear.found", "craft.durability.repair.wear.crafted": "repair.wear.crafted", "craft.durability.repair.wear.masterworkUp": "repair.wear.masterwork_up",
+      "craft.durability.repair.floor": "repair.floor", "craft.durability.repair.unitShare": "repair.unit_share", "craft.durability.repair.gradeBelow": "repair.grade_below",
+      "craft.durability.shop.common": "shop.ladder.common", "craft.durability.shop.magic": "shop.ladder.magic", "craft.durability.shop.rare": "shop.ladder.rare", "craft.durability.shop.legendary": "shop.ladder.legendary",
+      "craft.durability.shop.aetheric": "shop.ladder.aetheric", "craft.durability.shop.artifact": "shop.ladder.artifact", "craft.durability.shop.gilded": "shop.ladder.gilded",
+      "craft.durability.shop.fine": "shop.ladder.fine", "craft.durability.shop.superior": "shop.ladder.superior", "craft.durability.shop.masterwork": "shop.ladder.masterwork", "craft.durability.shop.exquisite": "shop.ladder.exquisite",
+      "craft.durability.salvage.share": "salvage.share", "craft.durability.salvage.craftedGradeDrop": "salvage.crafted_grade_drop", "craft.durability.salvage.prestigeN": "salvage.prestige_n", "craft.durability.salvage.botchedGrade": "salvage.botched_grade"
+    }
+  }
+}

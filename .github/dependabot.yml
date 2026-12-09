@@ -1,0 +1,14 @@
+# Nothing here updates itself: Dependabot opens a pull request, the usual review decides. An action
+# pin carries the version it is in a comment beside the SHA, which is what a reader and Dependabot both read.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

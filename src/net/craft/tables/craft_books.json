@@ -1,0 +1,12 @@
+{"CRAFT_BOOKS": {"v": 1,
+  "tiers": [
+    {"id": "journeyman", "capacity": 5, "templateIndex": 1390, "name": "Journeyman's Recipe Book", "price": 150, "weight": 0.5, "bind": [["paper:sheet", 5], ["leather:cured", 1]]},
+    {"id": "master", "capacity": 20, "templateIndex": 1391, "name": "Master's Recipe Book", "price": 600, "weight": 1.0, "bind": [["paper:sheet", 20], ["leather:cured", 2]]},
+    {"id": "grand", "capacity": 60, "templateIndex": 1392, "name": "Grand Recipe Book", "price": 2000, "weight": 2.0, "bind": [["paper:sheet", 60], ["leather:cured", 4]]}
+  ],
+  "paper": {"key": "paper:sheet", "templateIndex": 1393, "name": "Paper", "price": 2, "by_tier": [1, 1, 2, 2, 3, 3, 4]},
+  "finishes": ["flawless", "clean", "plain", "rough"],
+  "maker_max": 40,
+  "tunables": {"craft.book.journeyman.capacity": "tiers.journeyman.capacity", "craft.book.master.capacity": "tiers.master.capacity", "craft.book.grand.capacity": "tiers.grand.capacity",
+    "craft.book.paper.tier1": "paper.by_tier.0", "craft.book.paper.tier2": "paper.by_tier.1", "craft.book.paper.tier3": "paper.by_tier.2", "craft.book.paper.tier4": "paper.by_tier.3",
+    "craft.book.paper.tier5": "paper.by_tier.4", "craft.book.paper.tier6": "paper.by_tier.5", "craft.book.paper.tier7": "paper.by_tier.6"}}}

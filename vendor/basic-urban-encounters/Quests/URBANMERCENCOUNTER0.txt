@@ -1,0 +1,135 @@
+Quest: URBANMERCENCOUNTER0
+DisplayName: Basic Urban Encounters - Enemy Mercenaries
+
+QRC:
+
+Message:  1017
+<ce> A group of drunken mercenaries have burst from
+<ce> a nearby tavern and started to brawl in
+<ce> the %ct of %cn!
+<--->
+<ce> A drunk and boisterous gang of mercenaries have
+<ce> taken offence at being asked to leave a
+<ce> local tavern and are now looking for innocent
+<ce> bystanders to harass!
+<--->
+<ce> Some overexcited mercenaries enjoying some down
+<ce> time are starting to cause trouble in the
+<ce> %ct of %cn and are
+<ce> harassing the populace!
+
+QBN:
+
+Foe _2warrior_ is 2 Warrior
+Foe _3warrior_ is 3 Warrior
+Foe _4warrior_ is 4 Warrior
+Foe _2archer_ is 2 Archer
+Foe _3archer_ is 3 Archer
+Foe _4archer_ is 4 Archer
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _2warriors_ _3warriors_ _4warriors_ _2archers_ _3archers_ _4archers_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+variable _timeout_
+
+_infighting_ task:
+	daily from 00:00 to 23:59
+    change foe _2warrior_ infighting true
+    change foe _2warrior_ team 19
+    change foe _3warrior_ infighting true
+    change foe _3warrior_ team 19
+    change foe _4warrior_ infighting true
+    change foe _4warrior_ team 19
+    change foe _2archer_ infighting true
+    change foe _2archer_ team 19
+    change foe _3archer_ infighting true
+    change foe _3archer_ team 19
+    change foe _4archer_ infighting true
+    change foe _4archer_ team 19
+    clear _infighting_
+
+_2warriors_ task:
+	create foe _2warrior_ every 0 minutes 1 times with 100% success
+
+_3warriors_ task:
+	create foe _3warrior_ every 0 minutes 1 times with 100% success
+
+_4warriors_ task:
+	create foe _4warrior_ every 0 minutes 1 times with 100% success
+
+_2archers_ task:
+	create foe _2archer_ every 0 minutes 1 times with 100% success
+
+_3archers_ task:
+	create foe _3archer_ every 0 minutes 1 times with 100% success
+
+_4archers_ task:
+	create foe _4archer_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

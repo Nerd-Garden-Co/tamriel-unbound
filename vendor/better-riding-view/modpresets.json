@@ -1,0 +1,134 @@
+[
+    {
+        "Title": "Immersive",
+        "Author": "Arshvir Goraya",
+        "Description": "What feels the most immersive (for me on 1920x1080 screen size).",
+        "SettingsVersion": "1.1.0",
+        "Values": {
+            "VerticalPositioning": {
+                "VerticalPositioning": "True",
+                "DynamicHorseJumping": "True",
+                "HorseDownPosition": "-570",
+                "HorseCenterAngle": "-10",
+                "HorseCenterPosition": "0",
+                "HorseDownAngle": "40"
+            },
+            "HorizontalPositioning": {
+                "HorseHorizontalPosition": "0",
+                "HorseHorizontalPositioning": "True",
+                "LerpAmount": "0.1",
+                "LerpStrength": "8"
+            },
+            "DynamicJumping": {
+                "DynamicHorseJumping": "True",
+                "MaxJumpHeight": "50",
+                "JumpUpTime": "0.5",
+                "JumpDownTime": "0.5",
+                "JumpUpEasing": "16",
+                "JumpDownEasingFunction": "0",
+                "JumpDownEasing": "1",
+                "RandomJumpHeightRange": "0.4"
+            }
+        },
+        "$version": "v1"
+    },
+    {
+        "Title": "Default",
+        "Author": "Arshvir Goraya",
+        "Description": "Base preset from which you can make your own. \n\nMod is set to \"immersive\" preset when installed.",
+        "SettingsVersion": "1.1.0",
+        "Values": {
+            "VerticalPositioning": {
+                "VerticalPositioning": "True",
+                "DynamicHorseJumping": "True",
+                "HorseDownPosition": "-570",
+                "HorseCenterAngle": "0",
+                "HorseCenterPosition": "0",
+                "HorseDownAngle": "90"
+            },
+            "HorizontalPositioning": {
+                "HorseHorizontalPosition": "0",
+                "HorseHorizontalPositioning": "True",
+                "LerpAmount": "0.1",
+                "LerpStrength": "100"
+            },
+            "DynamicJumping": {
+                "DynamicHorseJumping": "True",
+                "MaxJumpHeight": "50",
+                "JumpUpTime": "0.5",
+                "JumpDownTime": "0.5",
+                "JumpUpEasing": "21",
+                "JumpDownEasingFunction": "0",
+                "JumpDownEasing": "21",
+                "RandomJumpHeightRange": "1"
+            }
+        },
+        "$version": "v1"
+    },
+    {
+        "Title": "Small Horse",
+        "Author": "Arshvir Goraya",
+        "Description": "Gives the feeling of riding a smaller horse (on 1920x1080 screen size).",
+        "SettingsVersion": "1.1.0",
+        "Values": {
+            "VerticalPositioning": {
+                "VerticalPositioning": "True",
+                "DynamicHorseJumping": "True",
+                "HorseDownPosition": "-570",
+                "HorseCenterAngle": "-20",
+                "HorseCenterPosition": "-60",
+                "HorseDownAngle": "40"
+            },
+            "HorizontalPositioning": {
+                "HorseHorizontalPosition": "-80",
+                "HorseHorizontalPositioning": "True",
+                "LerpAmount": "0.1",
+                "LerpStrength": "10"
+            },
+            "DynamicJumping": {
+                "DynamicHorseJumping": "True",
+                "MaxJumpHeight": "50",
+                "JumpUpTime": "0.5",
+                "JumpDownTime": "0.5",
+                "JumpUpEasing": "13",
+                "JumpDownEasingFunction": "0",
+                "JumpDownEasing": "16",
+                "RandomJumpHeightRange": "0.4"
+            }
+        },
+        "$version": "v1"
+    },
+    {
+        "Title": "When Looking Down",
+        "Author": "Arshvir Goraya",
+        "Description": "Shows horse only when looking down (on 1920x1080 screen size).",
+        "SettingsVersion": "1.1.0",
+        "Values": {
+            "VerticalPositioning": {
+                "VerticalPositioning": "True",
+                "DynamicHorseJumping": "True",
+                "HorseDownPosition": "-570",
+                "HorseCenterAngle": "-45",
+                "HorseCenterPosition": "0",
+                "HorseDownAngle": "7"
+            },
+            "HorizontalPositioning": {
+                "HorseHorizontalPosition": "0",
+                "HorseHorizontalPositioning": "True",
+                "LerpAmount": "0.1",
+                "LerpStrength": "10"
+            },
+            "DynamicJumping": {
+                "DynamicHorseJumping": "True",
+                "MaxJumpHeight": "50",
+                "JumpUpTime": "0.5",
+                "JumpDownTime": "0.5",
+                "JumpUpEasing": "1",
+                "JumpDownEasingFunction": "0",
+                "JumpDownEasing": "1",
+                "RandomJumpHeightRange": "0.4"
+            }
+        },
+        "$version": "v1"
+    }
+]

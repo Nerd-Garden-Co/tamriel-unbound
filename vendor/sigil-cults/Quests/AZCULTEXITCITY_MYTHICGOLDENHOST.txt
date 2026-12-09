@@ -1,0 +1,133 @@
+Quest: AZCULTEXITCITY_MYTHICGOLDENHOST
+    DisplayName: SIGIL Golden Host Encounter - Mythic (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce>  You notice daedra seducer with pair of nymphs being
+<ce> praying to unknown powers nearby. They do not seem to be 
+<ce> hostile at first, but proceeding with caution is recommended.
+<ce> 
+<ce> For some reason you feel a wave of cold inside your body.
+
+Message:  1021
+<ce> Suddenly all mystic creatures notice your presence.
+
+Message:  1022
+<ce> Creatures loudly scream and rush with clear intent to kill you.
+
+Message:  1023
+<ce> Daedra seducer approach you and give you a _item_ as some sort 
+<ce> of a gift.
+<ce> Afterwards all creatures previously watching you continue to pray
+<ce> quickly forgetting about your existence.  
+
+QBN:
+Foe _host1_ is 1 Daedra_seducer
+Foe _host2_ is 2 Nymph
+Item _item_ wraith_essence
+
+Clock _cooldown_ 00:25
+Clock _event_ 00:02
+Clock _eventdetect_ 00:00
+Clock _talking_ 00:00
+
+-- Quest start-up:
+    start timer _talking_
+    create foe _host1_ every 0 minutes 1 times with 100% success
+    restrain foe _host1_
+    create foe _host2_ every 0 minutes 1 times with 100% success
+    restrain foe _host2_
+    start timer _event_
+    start timer _cooldown_
+
+_talking_ task:
+    say 1020 
+
+variable _event_
+
+_cooldown_ task:
+    end quest
+
+_skill1_ task:
+    when skill Stealth is at least 30
+
+_skill2_ task:
+    when skill Daedric is at least 25
+
+_outcome1_ task:
+    when _event_ and not _skill1_
+    pick one of _detected_ _notdetected_
+
+_outcome2_ task:
+    when _event_ and _skill1_
+    pick one of _detected_ _notdetected_ _notdetected_
+
+variable _notdetected_
+
+_detected_ task:
+    say 1021
+    start timer _eventdetect_
+
+variable _eventdetect_
+
+_outcome3_ task:
+    when _eventdetect_ and _skill2_
+    pick one of _talk_ _attack_ _talk_
+
+_outcome4_ task:
+    when _eventdetect_ and not _skill2_ 
+    pick one of _talk_ _attack_ _attack_
+
+_attack_ task:
+    say 1022
+    change foe _host1_ infighting true
+    change foe _host2_ infighting true
+    change foe _host1_ team 0
+    change foe _host2_ team 0
+
+_talk_ task:
+    say 1023
+    get item _item_
+    make _item_ permanent
+
+_click1_ task:
+    clicked foe _host1_
+    pick one of _detected_ _detected_ _detected_ _notdetected_
+
+_click2_ task:
+    clicked foe _host2_
+    pick one of _detected_ _detected_ _detected_ _notdetected_
+
+_injury1_ task:
+    injured _host1_
+    change foe _host1_ infighting true
+    change foe _host2_ infighting true
+    change foe _host1_ team 0
+    change foe _host2_ team 0
+    cast Troll's_Blood spell on _host1_
+    cast Orc_Strength spell on _host1_
+
+_injury2_ task:
+    injured _host2_
+    change foe _host1_ infighting true
+    change foe _host2_ infighting true
+    change foe _host1_ team 0
+    change foe _host2_ team 0
+    cast Feet_of_Notorgo spell on _host2_
+

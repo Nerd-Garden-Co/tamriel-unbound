@@ -1,0 +1,21 @@
+{
+  "CRAFT_LADDER": {
+    "order": ["common", "magic", "rare", "legendary", "aetheric", "artifact", "gilded", "fine", "superior", "masterwork", "exquisite"],
+    "found": ["common", "magic", "rare", "legendary", "aetheric", "artifact", "gilded"],
+    "craftable": ["common", "magic", "rare", "legendary", "fine", "superior", "masterwork", "exquisite"],
+    "fixed": ["aetheric", "artifact", "gilded"],
+    "tiers": {
+      "common": { "rank": 0, "label": "Common", "colour": "#e9e4d9", "tint": null },
+      "magic": { "rank": 1, "label": "Magic", "colour": "#6f9ee8", "tint": [0.22, 0.40, 0.80, 0.45] },
+      "rare": { "rank": 2, "label": "Rare", "colour": "#e4c34f", "tint": [0.80, 0.68, 0.18, 0.45] },
+      "legendary": { "rank": 3, "label": "Legendary", "colour": "#e07a2e", "tint": [0.85, 0.42, 0.10, 0.50] },
+      "aetheric": { "rank": 4, "label": "Aetheric", "colour": "#bfe8ff", "tint": [0.62, 0.86, 1.00, 0.55] },
+      "artifact": { "rank": 5, "label": "Artifact", "colour": "#b57bee", "tint": [0.60, 0.35, 0.85, 0.50] },
+      "gilded": { "rank": 6, "label": "Gilded", "colour": "#ffcf4d", "tint": [1.00, 0.80, 0.26, 0.60] },
+      "fine": { "rank": 7, "label": "Fine", "colour": "#82c882", "tint": [0.40, 0.60, 0.42, 0.40], "rung": 1 },
+      "superior": { "rank": 8, "label": "Superior", "colour": "#40b0a0", "tint": [0.18, 0.55, 0.50, 0.40], "rung": 2 },
+      "masterwork": { "rank": 9, "label": "Masterwork", "colour": "#e8a840", "tint": [0.80, 0.55, 0.18, 0.45], "rung": 3 },
+      "exquisite": { "rank": 10, "label": "Exquisite", "colour": "#d878e0", "tint": [0.72, 0.35, 0.78, 0.45], "rung": 4 }
+    }
+  }
+}

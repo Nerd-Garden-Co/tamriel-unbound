@@ -1,0 +1,227 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP018
+-- Wriiten for Daggerfall Unity by Harbinger451
+Quest: TGPAP018
+DisplayName: Sell Some Skooma
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> I really need a steady supply of Skooma!
+<ce> Do you think you can help me?
+<--->
+<ce> My supply of Skooma is getting dangerously low!
+<ce> Do you think you can sort me out?
+
+RefuseQuest:  [1001]
+<ce> Then why am I wasting time talking to you?
+<ce> Shove off!
+<--->
+<ce> Pffft! You're no good to me!
+<ce> Get lost!
+
+AcceptQuest:  [1002]
+<ce> I don't care how you get it or from who!
+<ce> Just bring me five samples of Skooma 
+<ce> before =deadline_ days. I need to stock up.
+<ce> I'll pay you _reward_ gold, which is way
+<ce> over the odds.
+
+QuestFail:   [1003]
+<ce> You have failed to get the Skooma for
+<ce> _questgiver_ at __questgiver_ in
+<ce> ___questgiver_ in time!
+
+QuestComplete:  [1004] 
+<ce> You've got the Skooma?
+<ce> Well done, %pcn.
+<ce> I'll take my Skooma and you take
+<ce> your _reward_ gold as promised. 
+<ce> Simple as that.
+
+RumorsDuringQuest:  [1005]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Skooma makes you quicker than a hare ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+The Wharf Rats are raking it in with their Skooma racket ... the Thieves Guild refuse to touch the stuff, but they're missing a trick!
+
+RumorsPostFailure:   [1006]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Skooma makes you quicker than a hare ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+The Wharf Rats are raking it in with their Skooma racket ... the Thieves Guild refuse to touch the stuff, but they're missing a trick!
+
+RumorsPostSuccess:   [1007]
+I hear that the Thieves Guild has the illegal drugs market sewn up tight. They don't want it made legal, they'd lose a bundle.
+<--->
+I don't understand why they make some drugs legal and others not. It makes no sense, think of the taxes to be made.
+<--->
+This clamp down on drugs, the "good ones" that is, is making everyone a criminal. Even carrying a small amount gets you done for smuggling!
+<--->
+They say Skooma makes you quicker than a hare ... I wouldn't dare try it, with my luck I'd get arrested on the spot!
+<--->
+The Wharf Rats are raking it in with their Skooma racket ... the Thieves Guild refuse to touch the stuff, but they're missing a trick!
+
+QuestLogEntry:  [1010]
+%qdt
+_questgiver_ in __questgiver_ 
+at ___questgiver_
+has asked me to aquire five samples
+of Skooma so they can stock up
+before =deadline_ days have passed.
+I will be paid _reward_ gold for it.
+
+Message:  1011
+%qdt
+_questgiver_ in __questgiver_ 
+at ___questgiver_
+paid me _reward_ gold for five samples
+of Skooma.
+
+Message:  1012
+<ce> You don't have any Skooma?
+<ce> Come back when you have it,
+<ce> not before!
+
+Message:  1022
+<ce> You've got the Skooma?
+<ce> Well done, %pcn.
+<ce> I'll take my Skooma and you take
+<ce> your _reward_ gold as promised. 
+<ce> Simple as that.
+<ce> ---
+<ce> (Some busy-body snitch witnessed your drug
+<ce> deal and has reported you to the authorities!)
+
+Message:  1023
+<ce> You been sellin' Skooma without sanction
+<ce> from us Wharf Rats - that's our racket, %ra.
+
+
+QBN:
+
+Person _questgiver_ group Questor
+
+Clock _deadline_ 56.00:00
+Clock _delay1_ 00:02
+Clock _delay2_ 00:02
+
+Item _reward_ gold range 1400 to 1600
+
+Foe _wharfrat_ is Rogue
+
+
+--	Quest start-up:
+	log 1010 step 0
+	start timer _deadline_
+	start timer _delay1_
+
+variable _deadline_
+variable _stealthy_
+variable _unstealthy_
+
+_questgiverclicked_ task:
+	clicked npc _questgiver_
+
+_delay1_ task:
+	clear _questgiverclicked_
+
+_gotitem_ task:
+	player possesses 5 items class 0 subclass 564
+
+_success_ task:
+	when _questgiverclicked_ and _gotitem_
+
+_noskooma_ task:
+	when _questgiverclicked_ and not _gotitem_
+	say 1012
+	clear _questgiverclicked_
+
+_stweak_ task:
+	when skill Stealth is at least 0
+
+_staverage_ task:
+	when skill Stealth is at least 40
+
+_ststrong_ task:
+	when skill Stealth is at least 60
+
+_stverystrong_ task:
+	when skill Stealth is at least 80
+
+_stworstchance_ task:
+	when _stweak_ and not _staverage_
+
+_stevenchance_ task:
+	when _staverage_ and not _ststrong_
+
+_stgoodchance_ task:
+	when _ststrong_ and not _stverystrong_
+
+_stbestchance_ task:
+	when _stverystrong_
+
+_stealthcheck1.1_ task:
+	when _success_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.2_ task:
+	when _success_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.3_ task:
+	when _success_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.4_ task:
+	when _success_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_end1_ task:
+	when _success_ and _stealthy_
+	player handsover 5 items class 0 subclass 564
+	give pc _reward_
+    remove log step 0
+	log 1011 step 1
+	clear _questgiverclicked_
+	end quest
+
+_unstealthysuccess_ task:
+	when _success_ and _unstealthy_
+	player handsover 5 items class 0 subclass 564
+	get item _reward_
+	say 1022
+	legal repute -4
+    remove log step 0
+	log 1011 step 1
+	clear _questgiverclicked_
+	create foe _wharfrat_ every 60 minutes 10 times with 20% success
+
+_woundedwharfrat_ task:
+	injured _wharfrat_ saying 1023
+
+_timeout1_ task:
+	when _deadline_ and not _success_
+	say 1003
+    remove log step 0
+	end quest
+
+_timeout2_ task:
+	when _deadline_ and _unstealthy_
+	end quest
+
+_timeout3_ task:
+	when _woundedwharfrat_
+	start timer _delay2_
+
+_delay2_ task:
+	end quest

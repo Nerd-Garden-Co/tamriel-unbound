@@ -1,0 +1,187 @@
+Quest: MONSENCOUNTER
+DisplayName: Basic Wilderness Encounters - Monsters
+
+QRC:
+
+Message:  1017
+<ce> You get the feeling something monstrous is hunting you!
+<--->
+<ce> You sense you're being stalked by something monstrous!
+<--->
+<ce> A monstrous fear suddenly overwhelms you!
+
+QBN:
+
+Foe _2centaur_ is 2 Centaur
+Foe _3centaur_ is 3 Centaur
+Foe _dragonling_ is Dragonling
+Foe _giant_ is Giant
+Foe _2giant_ is 2 Giant
+Foe _harpy_ is Harpy
+Foe _1nymph_ is Nymph
+Foe _2nymph_ is 2 Nymph
+Foe _spriggan_ is Spriggan
+Foe _minotaur_ is Minotaur
+Foe _landdreugh_ is Land_Dreugh
+Foe _ogre_ is Ogre
+Foe _snowwolf_ is Snow_Wolf
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+    setvar _active_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+variable _active_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _2centaur_ infighting true
+    change foe _2centaur_ team 8
+    change foe _3centaur_ infighting true
+    change foe _3centaur_ team 8
+    change foe _dragonling_ infighting true
+    change foe _dragonling_ team 18
+    change foe _giant_ infighting true
+    change foe _giant_ team 14
+    change foe _2giant_ infighting true
+    change foe _2giant_ team 14
+    change foe _harpy_ infighting true
+    change foe _harpy_ team 12
+    change foe _1nymph_ infighting true
+    change foe _1nymph_ team 10
+    change foe _2nymph_ infighting true
+    change foe _2nymph_ team 10
+    change foe _spriggan_ infighting true
+    change foe _spriggan_ team 3
+    change foe _minotaur_ infighting true
+    change foe _minotaur_ team 8
+    change foe _landdreugh_ infighting true
+    change foe _landdreugh_ team 10
+    change foe _ogre_ infighting true
+    change foe _ogre_ team 14
+    change foe _snowwolf_ infighting true
+    change foe _snowwolf_ team 9
+    clear _infighting_
+
+_desert_ task:
+    climate base desert
+
+_desertencounter_ task:
+    when _desert_ and _active_
+	pick one of _2centaurs_ _3centaurs_ _4centaurs_ _dragonlings_ _2dragonlings_ _harpies_ _2harpies_ _3harpies_ _1nymphs_ _spriggans_ _1minotaurs_ _1landdreughs_ _2landdreughs_ _1ogres_
+
+_mountain_ task:
+    climate base mountain
+
+_mountainencounter_ task:
+    when _mountain_ and _active_
+	pick one of _2centaurs_ _3centaurs_ _4centaurs_ _dragonlings_ _giants_ _2giants_ _3giants_ _harpies_ _2harpies_ _1nymphs_ _2nymphs_ _spriggans_ _2spriggans_ _1ogres_ _1snowwolves_
+
+_temperate_ task:
+    climate base temperate
+
+_temperateencounter_ task:
+    when _temperate_ and _active_
+	pick one of _2centaurs_ _3centaurs_ _4centaurs_ _dragonlings_ _giants_ _2giants_ _harpies_ _2harpies_ _1nymphs_ _2nymphs_ _spriggans_ _2spriggans_ _1minotaurs_ _1landdreughs_ _1ogres_
+
+_swamp_ task:
+    climate base swamp
+
+_swampencounter_ task:
+    when _swamp_ and _active_
+	pick one of _2centaurs_ _3centaurs_ _4centaurs_ _dragonlings_ _giants_ _harpies_ _2harpies_ _1nymphs_ _spriggans_ _2spriggans_ _3spriggans_ _1landdreughs_ _2landdreughs_ _3landdreughs_
+
+_2centaurs_ task:
+	create foe _2centaur_ every 0 minutes 1 times with 100% success
+
+_3centaurs_ task:
+	create foe _3centaur_ every 0 minutes 1 times with 100% success
+
+_4centaurs_ task:
+	create foe _2centaur_ every 0 minutes 1 times with 100% success
+	create foe _2centaur_ every 0 minutes 1 times with 100% success
+
+_dragonlings_ task:
+	create foe _dragonling_ every 0 minutes 1 times with 100% success
+
+_2dragonlings_ task:
+	create foe _dragonling_ every 0 minutes 1 times with 100% success
+	create foe _dragonling_ every 0 minutes 1 times with 100% success
+
+_giants_ task:
+	create foe _giant_ every 0 minutes 1 times with 100% success
+
+_2giants_ task:
+	create foe _2giant_ every 0 minutes 1 times with 100% success
+
+_3giants_ task:
+	create foe _giant_ every 0 minutes 1 times with 100% success
+	create foe _2giant_ every 0 minutes 1 times with 100% success
+
+_harpies_ task:
+	create foe _harpy_ every 0 minutes 1 times with 100% success
+
+_2harpies_ task:
+	create foe _harpy_ every 0 minutes 1 times with 100% success
+	create foe _harpy_ every 0 minutes 1 times with 100% success
+
+_3harpies_ task:
+	create foe _harpy_ every 0 minutes 1 times with 100% success
+	create foe _harpy_ every 0 minutes 1 times with 100% success
+	create foe _harpy_ every 0 minutes 1 times with 100% success
+
+_1nymphs_ task:
+	create foe _1nymph_ every 0 minutes 1 times with 100% success
+
+_2nymphs_ task:
+	create foe _2nymph_ every 0 minutes 1 times with 100% success
+
+_spriggans_ task:
+	create foe _spriggan_ every 0 minutes 1 times with 100% success
+
+_2spriggans_ task:
+	create foe _spriggan_ every 0 minutes 1 times with 100% success
+	create foe _spriggan_ every 0 minutes 1 times with 100% success
+
+_3spriggans_ task:
+	create foe _spriggan_ every 0 minutes 1 times with 100% success
+	create foe _spriggan_ every 0 minutes 1 times with 100% success
+	create foe _spriggan_ every 0 minutes 1 times with 100% success
+
+_1minotaurs_ task:
+	create foe _minotaur_ every 0 minutes 1 times with 100% success
+
+_1landdreughs_ task:
+	create foe _landdreugh_ every 0 minutes 1 times with 100% success
+
+_2landdreughs_ task:
+	create foe _landdreugh_ every 0 minutes 1 times with 100% success
+	create foe _landdreugh_ every 0 minutes 1 times with 100% success
+
+_3landdreughs_ task:
+	create foe _landdreugh_ every 0 minutes 1 times with 100% success
+	create foe _landdreugh_ every 0 minutes 1 times with 100% success
+	create foe _landdreugh_ every 0 minutes 1 times with 100% success
+
+_1ogres_ task:
+	create foe _ogre_ every 0 minutes 1 times with 100% success
+
+_1snowwolves_ task:
+	create foe _snowwolf_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

@@ -1,0 +1,806 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE VampireDiversityMod.VampireDiversityFaces (fields: ['faceCount', 'minFaceIndex', 'maxFaceIndex', 'Prefix', 'LoosePath', 'faceData'])
+
+---- VampireDiversityFaces::LoadImageData rva=2050
+  maxstack=7 locals_sig=token(0x11000001) size=144
+  IL_025c: ldarg.0        
+  IL_025d: ldarg.1        
+  IL_025e: call           VampireDiversityFaces::GetOriginalFilename
+  IL_0263: ldarg.0        
+  IL_0264: ldarg.1        
+  IL_0265: ldarg.2        
+  IL_0266: call           VampireDiversityFaces::GetCustomFilename
+  IL_026b: stloc.0        
+  IL_026c: ldarg.2        
+  IL_026d: ldc.i4.0       
+  IL_026e: ldc.i4.1       
+  IL_026f: ldc.i4.1       
+  IL_0270: ldc.i4.0       
+  IL_0271: ldc.i4.0       
+  IL_0272: call           DaggerfallWorkshop.Utility.ImageReader::GetImageData
+  IL_0277: stloc.1        
+  IL_0278: ldloc.1        
+  IL_0279: ldfld          DaggerfallWorkshop.ImageData::texture
+  IL_027e: stloc.2        
+  IL_027f: ldarg.3        
+  IL_0280: ldloc.1        
+  IL_0281: stobj          typeref:DaggerfallWorkshop.ImageData
+  IL_0286: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_028b: callvirt       DaggerfallWorkshop.SettingsManager::get_AssetInjection
+  IL_0290: brfalse.s      746
+  IL_0292: ldsfld         VampireDiversityFaces::LoosePath
+  IL_0297: ldloc.0        
+  IL_0298: call           System.IO.Path::Combine
+  IL_029d: ldc.i4.0       
+  IL_029e: ldc.i4.0       
+  IL_029f: ldloca.s       local(0x0003)
+  IL_02a1: ldc.i4.1       
+  IL_02a2: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::TryImportTextureFromDisk
+  IL_02a7: brfalse.s      702
+  IL_02a9: ldloc.3        
+  IL_02aa: ldloc.2        
+  IL_02ab: callvirt       UnityEngine.Texture::get_filterMode
+  IL_02b0: callvirt       UnityEngine.Texture::set_filterMode
+  IL_02b5: ldarg.3        
+  IL_02b6: ldloc.3        
+  IL_02b7: stfld          DaggerfallWorkshop.ImageData::texture
+  IL_02bc: ldc.i4.1       
+  IL_02bd: ret            
+  IL_02be: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_02c3: call           UnityEngine.Object::op_Implicit
+  IL_02c8: brfalse.s      746
+  IL_02ca: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_02cf: ldloc.0        
+  IL_02d0: ldloca.s       local(0x0004)
+  IL_02d2: initobj        typespec:1b000001
+  IL_02d8: ldloc.s        local(0x0004)
+  IL_02da: ldloca.s       local(0x0003)
+  IL_02dc: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::TryGetAsset
+  IL_02e1: brfalse.s      746
+  IL_02e3: ldarg.3        
+  IL_02e4: ldloc.3        
+  IL_02e5: stfld          DaggerfallWorkshop.ImageData::texture
+  IL_02ea: ldc.i4.1       
+  IL_02eb: ret            
+
+---- VampireDiversityFaces::GetOriginalFilename rva=20ec
+  maxstack=2 locals_sig=token(0x11000002) size=29
+  IL_02f8: call           DaggerfallWorkshop.Game.Entity.RaceTemplate::GetRaceDictionary
+  IL_02fd: ldarg.0        
+  IL_02fe: callvirt       ::get_Item
+  IL_0303: stloc.0        
+  IL_0304: ldarg.1        
+  IL_0305: brfalse.s      782
+  IL_0307: ldloc.0        
+  IL_0308: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::PaperDollHeadsFemale
+  IL_030d: ret            
+  IL_030e: ldloc.0        
+  IL_030f: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::PaperDollHeadsMale
+  IL_0314: ret            
+
+---- VampireDiversityFaces::GetCustomFilename rva=2118
+  maxstack=4 locals_sig=None size=71
+  IL_0324: ldc.i4.7       
+  IL_0325: newarr         typeref:System.Object
+  IL_032a: dup            
+  IL_032b: ldc.i4.0       
+  IL_032c: ldsfld         VampireDiversityFaces::Prefix
+  IL_0331: stelem.ref     
+  IL_0332: dup            
+  IL_0333: ldc.i4.1       
+  IL_0334: ldstr          "-"
+  IL_0339: stelem.ref     
+  IL_033a: dup            
+  IL_033b: ldc.i4.2       
+  IL_033c: ldarg.0        
+  IL_033d: box            typeref:System.Int32
+  IL_0342: stelem.ref     
+  IL_0343: dup            
+  IL_0344: ldc.i4.3       
+  IL_0345: ldstr          "-"
+  IL_034a: stelem.ref     
+  IL_034b: dup            
+  IL_034c: ldc.i4.4       
+  IL_034d: ldarg.1        
+  IL_034e: box            typeref:System.Int32
+  IL_0353: stelem.ref     
+  IL_0354: dup            
+  IL_0355: ldc.i4.5       
+  IL_0356: ldstr          "-"
+  IL_035b: stelem.ref     
+  IL_035c: dup            
+  IL_035d: ldc.i4.6       
+  IL_035e: ldarg.2        
+  IL_035f: box            typeref:System.Int32
+  IL_0364: stelem.ref     
+  IL_0365: call           System.String::Concat
+  IL_036a: ret            
+
+---- VampireDiversityFaces::GetImageData rva=216b
+  maxstack=8 locals_sig=None size=40
+  IL_036c: ldsfld         VampireDiversityFaces::faceData
+  IL_0371: ldarg.0        
+  IL_0372: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_0377: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_037c: ldarg.0        
+  IL_037d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_0382: ldarg.0        
+  IL_0383: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FaceIndex
+  IL_0388: call           VampireDiversityFaces::GetCustomFilename
+  IL_038d: ldarg.1        
+  IL_038e: callvirt       ::TryGetValue
+  IL_0393: ret            
+
+---- VampireDiversityFaces::Load rva=2194
+  maxstack=4 locals_sig=token(0x11000003) size=209
+  IL_03a0: newobj         ::.ctor
+  IL_03a5: stsfld         VampireDiversityFaces::faceData
+  IL_03aa: call           DaggerfallWorkshop.Game.Entity.RaceTemplate::GetRaceDictionary
+  IL_03af: callvirt       ::get_Keys
+  IL_03b4: callvirt       ::GetEnumerator
+  IL_03b9: stloc.0        
+  IL_03ba: br             1108
+  IL_03bf: ldloca.s       local(0x0000)
+  IL_03c1: call           ::get_Current
+  IL_03c6: stloc.1        
+  IL_03c7: call           DaggerfallWorkshop.Game.Entity.RaceTemplate::GetRaceDictionary
+  IL_03cc: ldloc.1        
+  IL_03cd: callvirt       ::get_Item
+  IL_03d2: stloc.2        
+  IL_03d3: ldtoken        typeref:DaggerfallWorkshop.Game.Entity.Genders
+  IL_03d8: call           System.Type::GetTypeFromHandle
+  IL_03dd: call           System.Enum::GetValues
+  IL_03e2: callvirt       System.Array::GetEnumerator
+  IL_03e7: stloc.3        
+  IL_03e8: br.s           1078
+  IL_03ea: ldloc.3        
+  IL_03eb: callvirt       System.Collections.IEnumerator::get_Current
+  IL_03f0: unbox.any      typeref:DaggerfallWorkshop.Game.Entity.Genders
+  IL_03f5: stloc.s        local(0x0004)
+  IL_03f7: ldc.i4.0       
+  IL_03f8: stloc.s        local(0x0005)
+  IL_03fa: br.s           1072
+  IL_03fc: ldloc.2        
+  IL_03fd: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_0402: ldloc.s        local(0x0004)
+  IL_0404: ldloc.s        local(0x0005)
+  IL_0406: ldloca.s       local(0x0006)
+  IL_0408: call           VampireDiversityFaces::LoadImageData
+  IL_040d: brfalse.s      1066
+  IL_040f: ldsfld         VampireDiversityFaces::faceData
+  IL_0414: ldloc.2        
+  IL_0415: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_041a: ldloc.s        local(0x0004)
+  IL_041c: ldloc.s        local(0x0005)
+  IL_041e: call           VampireDiversityFaces::GetCustomFilename
+  IL_0423: ldloc.s        local(0x0006)
+  IL_0425: callvirt       ::set_Item
+  IL_042a: ldloc.s        local(0x0005)
+  IL_042c: ldc.i4.1       
+  IL_042d: add            
+  IL_042e: stloc.s        local(0x0005)
+  IL_0430: ldloc.s        local(0x0005)
+  IL_0432: ldc.i4.s       9
+  IL_0434: ble.s          1020
+  IL_0436: ldloc.3        
+  IL_0437: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_043c: brtrue.s       1002
+  IL_043e: leave.s        1108
+  IL_0440: ldloc.3        
+  IL_0441: isinst         typeref:System.IDisposable
+  IL_0446: stloc.s        local(0x0007)
+  IL_0448: ldloc.s        local(0x0007)
+  IL_044a: brfalse.s      1107
+  IL_044c: ldloc.s        local(0x0007)
+  IL_044e: callvirt       System.IDisposable::Dispose
+  IL_0453: endfinally     
+  IL_0454: ldloca.s       local(0x0000)
+  IL_0456: call           ::MoveNext
+  IL_045b: brtrue         959
+  IL_0460: leave.s        1136
+  IL_0462: ldloca.s       local(0x0000)
+  IL_0464: constrained.   typespec:1b000005
+  IL_046a: callvirt       System.IDisposable::Dispose
+  IL_046f: endfinally     
+  IL_0470: ret            
+
+---- VampireDiversityFaces::.ctor rva=2290
+  maxstack=8 locals_sig=None size=7
+  IL_0491: ldarg.0        
+  IL_0492: call           System.Object::.ctor
+  IL_0497: ret            
+
+---- VampireDiversityFaces::.cctor rva=2298
+  maxstack=8 locals_sig=None size=31
+  IL_0499: ldstr          "VampiricFaces"
+  IL_049e: stsfld         VampireDiversityFaces::Prefix
+  IL_04a3: call           DaggerfallWorkshop.Utility.AssetInjection.TextureReplacement::get_TexturesPath
+  IL_04a8: ldsfld         VampireDiversity::TexturesFolder
+  IL_04ad: call           System.IO.Path::Combine
+  IL_04b2: stsfld         VampireDiversityFaces::LoosePath
+  IL_04b7: ret            
+==== TYPE VampireDiversityMod.VampireDiversity (fields: ['mod', 'mod_settings', 'hood', 'isVampire', 'TexturesFolder', 'notSatedTextID'])
+
+---- VampireDiversity::ShowNotSatedPopup rva=22b8
+  maxstack=8 locals_sig=None size=61
+  IL_04b9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_04be: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_04c3: ldnull         
+  IL_04c4: ldc.i4.0       
+  IL_04c5: ldc.i4.m1      
+  IL_04c6: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_04cb: dup            
+  IL_04cc: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_04d1: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_04d6: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_04db: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallPopupWindow::set_PreviousWindow
+  IL_04e0: dup            
+  IL_04e1: ldc.i4.1       
+  IL_04e2: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_04e7: dup            
+  IL_04e8: ldc.i4.s       36
+  IL_04ea: ldnull         
+  IL_04eb: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetTextTokens
+  IL_04f0: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_04f5: ret            
+
+---- VampireDiversity::IsPlayerResting rva=22f8
+  maxstack=2 locals_sig=token(0x11000004) size=27
+  IL_0504: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0509: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_050e: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_CurrentRestMode
+  IL_0513: stloc.0        
+  IL_0514: ldloc.0        
+  IL_0515: brfalse.s      1307
+  IL_0517: ldloc.0        
+  IL_0518: ldc.i4.3       
+  IL_0519: bne.un.s       1309
+  IL_051b: ldc.i4.0       
+  IL_051c: ret            
+  IL_051d: ldc.i4.1       
+  IL_051e: ret            
+
+---- VampireDiversity::PreventRestCondition rva=2320
+  maxstack=3 locals_sig=token(0x11000005) size=111
+  IL_052c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0531: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_UserInterfaceManager
+  IL_0536: callvirt       DaggerfallWorkshop.Game.UserInterface.UserInterfaceManager::get_TopWindow
+  IL_053b: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallRestWindow
+  IL_0540: brfalse.s      1433
+  IL_0542: call           VampireDiversity::IsPlayerResting
+  IL_0547: brfalse.s      1433
+  IL_0549: ldsfld         VampireDiversity::mod_settings
+  IL_054e: ldsfld         Names::BloodThirstSettings
+  IL_0553: ldsfld         Names::BloodThirstPenalties
+  IL_0558: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_055d: stloc.0        
+  IL_055e: ldloc.0        
+  IL_055f: ldc.i4.1       
+  IL_0560: bne.un.s       1433
+  IL_0562: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0567: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_056c: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::GetRacialOverrideEffect
+  IL_0571: stloc.1        
+  IL_0572: ldloc.1        
+  IL_0573: isinst         typedef:VampireDiversityMod.VampirismEffectOverride
+  IL_0578: brfalse.s      1433
+  IL_057a: ldloc.1        
+  IL_057b: castclass      typedef:VampireDiversityMod.VampirismEffectOverride
+  IL_0580: callvirt       VampirismEffectOverride::isBloodThirsty
+  IL_0585: brfalse.s      1433
+  IL_0587: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_058c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0591: ldc.i4.0       
+  IL_0592: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CurrentRestMode
+  IL_0597: ldc.i4.1       
+  IL_0598: ret            
+  IL_0599: ldc.i4.0       
+  IL_059a: ret            
+
+---- VampireDiversity::Init rva=239c
+  maxstack=4 locals_sig=None size=129
+  IL_05a8: ldarg.0        
+  IL_05a9: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_05ae: stsfld         VampireDiversity::mod
+  IL_05b3: ldsfld         VampireDiversity::mod
+  IL_05b8: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_05bd: stsfld         VampireDiversity::mod_settings
+  IL_05c2: ldsfld         VampireDiversity::mod_settings
+  IL_05c7: brtrue.s       1482
+  IL_05c9: ret            
+  IL_05ca: call           VampireDiversityFaces::Load
+  IL_05cf: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_05d4: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_05d9: newobj         VampirismEffectOverride::.ctor
+  IL_05de: ldc.i4.1       
+  IL_05df: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::RegisterEffectTemplate
+  IL_05e4: pop            
+  IL_05e5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_05ea: ldnull         
+  IL_05eb: ldftn          VampireDiversity::PreventRestCondition
+  IL_05f1: newobj         ::.ctor
+  IL_05f6: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_05fb: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0600: ldc.i4.s       36
+  IL_0602: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetText
+  IL_0607: callvirt       DaggerfallWorkshop.Game.GameManager::RegisterPreventRestCondition
+  IL_060c: ldnull         
+  IL_060d: ldftn          VampireDiversity::ModifiedSunDamage_OnNewMagicRound
+  IL_0613: newobj         OnNewMagicRoundEventHandler::.ctor
+  IL_0618: call           DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::add_OnNewMagicRound
+  IL_061d: ldsfld         VampireDiversity::mod
+  IL_0622: ldc.i4.1       
+  IL_0623: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0628: ret            
+
+---- VampireDiversity::HoodUp rva=242c
+  maxstack=2 locals_sig=token(0x11000006) size=241
+  IL_0638: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_063d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0642: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0647: ldc.i4.s       14
+  IL_0649: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_064e: stloc.0        
+  IL_064f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0654: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0659: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_065e: ldc.i4.s       16
+  IL_0660: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0665: stloc.1        
+  IL_0666: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_066b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0670: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0675: ldc.i4.s       17
+  IL_0677: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_067c: stloc.2        
+  IL_067d: ldc.i4.0       
+  IL_067e: stloc.3        
+  IL_067f: ldloc.0        
+  IL_0680: brfalse.s      1715
+  IL_0682: ldloc.0        
+  IL_0683: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_0688: stloc.s        local(0x0004)
+  IL_068a: ldloc.s        local(0x0004)
+  IL_068c: switch         [1707, 1711, 1711, 1707, 1707, 1711]
+  IL_06a9: br.s           1831
+  IL_06ab: ldc.i4.0       
+  IL_06ac: stloc.3        
+  IL_06ad: br.s           1831
+  IL_06af: ldc.i4.1       
+  IL_06b0: stloc.3        
+  IL_06b1: br.s           1831
+  IL_06b3: ldloc.1        
+  IL_06b4: brfalse.s      1770
+  IL_06b6: ldloc.3        
+  IL_06b7: brtrue.s       1770
+  IL_06b9: ldloc.1        
+  IL_06ba: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_06bf: stloc.s        local(0x0004)
+  IL_06c1: ldloc.s        local(0x0004)
+  IL_06c3: switch         [1762, 1766, 1766, 1762, 1762, 1766]
+  IL_06e0: br.s           1831
+  IL_06e2: ldc.i4.0       
+  IL_06e3: stloc.3        
+  IL_06e4: br.s           1831
+  IL_06e6: ldc.i4.1       
+  IL_06e7: stloc.3        
+  IL_06e8: br.s           1831
+  IL_06ea: ldloc.2        
+  IL_06eb: brfalse.s      1829
+  IL_06ed: ldloc.3        
+  IL_06ee: brtrue.s       1829
+  IL_06f0: ldloc.2        
+  IL_06f1: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_06f6: stloc.s        local(0x0004)
+  IL_06f8: ldloc.s        local(0x0004)
+  IL_06fa: ldc.i4         163
+  IL_06ff: beq.s          1802
+  IL_0701: ldloc.s        local(0x0004)
+  IL_0703: ldc.i4         200
+  IL_0708: bne.un.s       1831
+  IL_070a: ldloc.2        
+  IL_070b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_CurrentVariant
+  IL_0710: stloc.s        local(0x0004)
+  IL_0712: ldloc.s        local(0x0004)
+  IL_0714: brfalse.s      1821
+  IL_0716: ldloc.s        local(0x0004)
+  IL_0718: ldc.i4.1       
+  IL_0719: beq.s          1825
+  IL_071b: br.s           1831
+  IL_071d: ldc.i4.0       
+  IL_071e: stloc.3        
+  IL_071f: br.s           1831
+  IL_0721: ldc.i4.1       
+  IL_0722: stloc.3        
+  IL_0723: br.s           1831
+  IL_0725: ldc.i4.0       
+  IL_0726: stloc.3        
+  IL_0727: ldloc.3        
+  IL_0728: ret            
+
+---- VampireDiversity::ModifiedSunDamage_OnNewMagicRound rva=252c
+  maxstack=2 locals_sig=None size=79
+  IL_0738: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_073d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0742: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasVampirism
+  IL_0747: stsfld         VampireDiversity::isVampire
+  IL_074c: call           VampireDiversity::HoodUp
+  IL_0751: stsfld         VampireDiversity::hood
+  IL_0756: ldsfld         VampireDiversity::isVampire
+  IL_075b: brfalse.s      1926
+  IL_075d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0762: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0767: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInSunlight
+  IL_076c: brfalse.s      1926
+  IL_076e: ldsfld         VampireDiversity::hood
+  IL_0773: brtrue.s       1926
+  IL_0775: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_077a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_077f: ldc.i4.2       
+  IL_0780: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::DecreaseHealth
+  IL_0785: pop            
+  IL_0786: ret            
+
+---- VampireDiversity::.ctor rva=2587
+  maxstack=8 locals_sig=None size=7
+  IL_0788: ldarg.0        
+  IL_0789: call           UnityEngine.MonoBehaviour::.ctor
+  IL_078e: ret            
+
+---- VampireDiversity::.cctor rva=258f
+  maxstack=8 locals_sig=None size=37
+  IL_0790: ldc.i4.1       
+  IL_0791: stsfld         VampireDiversity::hood
+  IL_0796: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_079b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_07a0: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasVampirism
+  IL_07a5: stsfld         VampireDiversity::isVampire
+  IL_07aa: ldstr          "VampireDiversity"
+  IL_07af: stsfld         VampireDiversity::TexturesFolder
+  IL_07b4: ret            
+==== TYPE VampireDiversityMod.VampirismEffectOverride (fields: ['VampirismCurseKey', 'compoundRace', 'vampireClan'])
+
+---- VampirismEffectOverride::get_VampireClan rva=25b5
+  maxstack=8 locals_sig=None size=7
+  IL_07b6: ldarg.0        
+  IL_07b7: ldfld          VampirismEffectOverride::vampireClan
+  IL_07bc: ret            
+
+---- VampirismEffectOverride::set_VampireClan rva=25bd
+  maxstack=8 locals_sig=None size=8
+  IL_07be: ldarg.0        
+  IL_07bf: ldarg.1        
+  IL_07c0: stfld          VampirismEffectOverride::vampireClan
+  IL_07c5: ret            
+
+---- VampirismEffectOverride::get_CustomRace rva=25c6
+  maxstack=8 locals_sig=None size=7
+  IL_07c7: ldarg.0        
+  IL_07c8: call           VampirismEffectOverride::GetCompoundRace
+  IL_07cd: ret            
+
+---- VampirismEffectOverride::Start rva=25d0
+  maxstack=3 locals_sig=token(0x11000007) size=77
+  IL_07dc: ldarg.0        
+  IL_07dd: ldarg.1        
+  IL_07de: ldarg.2        
+  IL_07df: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismEffect::Start
+  IL_07e4: ldarg.0        
+  IL_07e5: call           VampirismEffectOverride::CreateCompoundRace
+  IL_07ea: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_07ef: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_07f4: callvirt       methodspec:DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::FindIncumbentEffect
+  IL_07f9: castclass      typeref:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismInfection
+  IL_07fe: stloc.0        
+  IL_07ff: ldloc.0        
+  IL_0800: brfalse.s      2062
+  IL_0802: ldarg.0        
+  IL_0803: ldloc.0        
+  IL_0804: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismInfection::get_InfectionVampireClan
+  IL_0809: stfld          VampirismEffectOverride::vampireClan
+  IL_080e: ldarg.0        
+  IL_080f: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismEffect::UpdateSatiation
+  IL_0814: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0819: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_081e: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::CureAll
+  IL_0823: call           DaggerfallWorkshop.Game.DaggerfallUI::RefreshLargeHUDHeadTexture
+  IL_0828: ret            
+
+---- VampirismEffectOverride::ConstantEffect rva=262c
+  maxstack=2 locals_sig=token(0x11000008) size=65
+  IL_0838: ldarg.0        
+  IL_0839: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismEffect::ConstantEffect
+  IL_083e: ldarg.0        
+  IL_083f: ldarg.0        
+  IL_0840: ldfld          DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::manager
+  IL_0845: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::GetPeeredEntityBehaviour
+  IL_084a: stloc.0        
+  IL_084b: ldloc.0        
+  IL_084c: call           UnityEngine.Object::op_Implicit
+  IL_0851: brtrue.s       2132
+  IL_0853: ret            
+  IL_0854: ldloc.0        
+  IL_0855: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_085a: ldc.i4.1       
+  IL_085b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_IsImmuneToDisease
+  IL_0860: ldloc.0        
+  IL_0861: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0866: ldc.i4.1       
+  IL_0867: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_IsImmuneToParalysis
+  IL_086c: ldloc.0        
+  IL_086d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0872: ldc.i4.2       
+  IL_0873: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_MinMetalToHit
+  IL_0878: ret            
+
+---- VampirismEffectOverride::MagicRound rva=2679
+  maxstack=8 locals_sig=None size=13
+  IL_087a: ldarg.0        
+  IL_087b: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismEffect::MagicRound
+  IL_0880: ldarg.0        
+  IL_0881: call           VampirismEffectOverride::ApplyVampireAdvantages
+  IL_0886: ret            
+
+---- VampirismEffectOverride::isBloodThirsty rva=2688
+  maxstack=3 locals_sig=token(0x11000009) size=90
+  IL_0894: ldsfld         VampireDiversity::mod_settings
+  IL_0899: ldsfld         Names::BloodThirstSettings
+  IL_089e: ldsfld         Names::BloodThirstPenalties
+  IL_08a3: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_08a8: stloc.1        
+  IL_08a9: ldloc.1        
+  IL_08aa: ldc.i4.2       
+  IL_08ab: bne.un.s       2223
+  IL_08ad: ldc.i4.0       
+  IL_08ae: ret            
+  IL_08af: ldsfld         VampireDiversity::mod_settings
+  IL_08b4: ldsfld         Names::BloodThirstSettings
+  IL_08b9: ldsfld         Names::BloodThirstDelay
+  IL_08be: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_08c3: stloc.0        
+  IL_08c4: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_08c9: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_08ce: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_08d3: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_08d8: ldarg.0        
+  IL_08d9: call           VampirismEffectOverride::getLastTimeFed
+  IL_08de: sub            
+  IL_08df: conv.u8        
+  IL_08e0: ldc.i4         1440
+  IL_08e5: ldloc.0        
+  IL_08e6: mul            
+  IL_08e7: conv.i8        
+  IL_08e8: ble.s          2284
+  IL_08ea: ldc.i4.1       
+  IL_08eb: ret            
+  IL_08ec: ldc.i4.0       
+  IL_08ed: ret            
+
+---- VampirismEffectOverride::GetCustomHeadImageData rva=26f0
+  maxstack=3 locals_sig=token(0x1100000A) size=56
+  IL_08fc: ldsfld         VampireDiversity::mod_settings
+  IL_0901: ldsfld         Names::VampireHeadSettings
+  IL_0906: ldsfld         Names::VampireHeadStyle
+  IL_090b: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0910: stloc.0        
+  IL_0911: ldloc.0        
+  IL_0912: brfalse.s      2330
+  IL_0914: ldloc.0        
+  IL_0915: ldc.i4.1       
+  IL_0916: beq.s          2339
+  IL_0918: br.s           2347
+  IL_091a: ldarg.0        
+  IL_091b: ldarg.1        
+  IL_091c: ldarg.2        
+  IL_091d: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismEffect::GetCustomHeadImageData
+  IL_0922: ret            
+  IL_0923: ldarg.1        
+  IL_0924: ldarg.2        
+  IL_0925: call           VampireDiversityFaces::GetImageData
+  IL_092a: ret            
+  IL_092b: ldarg.2        
+  IL_092c: initobj        typeref:DaggerfallWorkshop.ImageData
+  IL_0932: ldc.i4.0       
+  IL_0933: ret            
+
+---- VampirismEffectOverride::CheckFastTravel rva=2734
+  maxstack=8 locals_sig=None size=2
+  IL_0935: ldc.i4.1       
+  IL_0936: ret            
+
+---- VampirismEffectOverride::CheckStartRest rva=2738
+  maxstack=3 locals_sig=token(0x1100000A) size=41
+  IL_0944: ldsfld         VampireDiversity::mod_settings
+  IL_0949: ldsfld         Names::BloodThirstSettings
+  IL_094e: ldsfld         Names::BloodThirstPenalties
+  IL_0953: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0958: stloc.0        
+  IL_0959: ldloc.0        
+  IL_095a: brtrue.s       2411
+  IL_095c: ldarg.0        
+  IL_095d: call           VampirismEffectOverride::isBloodThirsty
+  IL_0962: brfalse.s      2411
+  IL_0964: call           VampireDiversity::ShowNotSatedPopup
+  IL_0969: ldc.i4.0       
+  IL_096a: ret            
+  IL_096b: ldc.i4.1       
+  IL_096c: ret            
+
+---- VampirismEffectOverride::getLastTimeFed rva=276d
+  maxstack=8 locals_sig=None size=17
+  IL_096e: ldarg.0        
+  IL_096f: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::GetSaveData
+  IL_0974: unbox.any      typeref:CustomSaveData_v1
+  IL_0979: ldfld          CustomSaveData_v1::lastTimeFed
+  IL_097e: ret            
+
+---- VampirismEffectOverride::GetClanName rva=277f
+  maxstack=8 locals_sig=None size=35
+  IL_0980: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_0985: ldarg.0        
+  IL_0986: ldflda         VampirismEffectOverride::vampireClan
+  IL_098b: constrained.   typeref:DaggerfallWorkshop.VampireClans
+  IL_0991: callvirt       System.Object::ToString
+  IL_0996: callvirt       System.String::ToLower
+  IL_099b: ldc.i4.0       
+  IL_099c: ldc.i4.0       
+  IL_099d: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_09a2: ret            
+
+---- VampirismEffectOverride::CreateCompoundRace rva=27a4
+  maxstack=5 locals_sig=None size=153
+  IL_09b0: ldarg.0        
+  IL_09b1: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09b6: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_09bb: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_BirthRaceTemplate
+  IL_09c0: callvirt       DaggerfallWorkshop.Game.Entity.RaceTemplate::Clone
+  IL_09c5: stfld          VampirismEffectOverride::compoundRace
+  IL_09ca: ldarg.0        
+  IL_09cb: ldfld          VampirismEffectOverride::compoundRace
+  IL_09d0: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_09d5: ldstr          "vampire"
+  IL_09da: ldc.i4.0       
+  IL_09db: ldc.i4.0       
+  IL_09dc: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_09e1: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::Name
+  IL_09e6: ldarg.0        
+  IL_09e7: ldfld          VampirismEffectOverride::compoundRace
+  IL_09ec: dup            
+  IL_09ed: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ImmunityFlags
+  IL_09f2: ldc.i4.1       
+  IL_09f3: or             
+  IL_09f4: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ImmunityFlags
+  IL_09f9: ldarg.0        
+  IL_09fa: ldfld          VampirismEffectOverride::compoundRace
+  IL_09ff: dup            
+  IL_0a00: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ImmunityFlags
+  IL_0a05: ldc.i4.s       64
+  IL_0a07: or             
+  IL_0a08: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ImmunityFlags
+  IL_0a0d: ldarg.0        
+  IL_0a0e: ldfld          VampirismEffectOverride::compoundRace
+  IL_0a13: dup            
+  IL_0a14: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::SpecialAbilities
+  IL_0a19: ldc.i4.1       
+  IL_0a1a: or             
+  IL_0a1b: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::SpecialAbilities
+  IL_0a20: ldarg.0        
+  IL_0a21: ldfld          VampirismEffectOverride::compoundRace
+  IL_0a26: dup            
+  IL_0a27: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_0a2c: ldc.i4.s       16
+  IL_0a2e: or             
+  IL_0a2f: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ResistanceFlags
+  IL_0a34: ldarg.0        
+  IL_0a35: ldfld          VampirismEffectOverride::compoundRace
+  IL_0a3a: dup            
+  IL_0a3b: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::SpecialAbilities
+  IL_0a40: ldc.i4.s       32
+  IL_0a42: or             
+  IL_0a43: stfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::SpecialAbilities
+  IL_0a48: ret            
+
+---- VampirismEffectOverride::GetCompoundRace rva=2849
+  maxstack=8 locals_sig=None size=21
+  IL_0a4a: ldarg.0        
+  IL_0a4b: ldfld          VampirismEffectOverride::compoundRace
+  IL_0a50: brtrue.s       2648
+  IL_0a52: ldarg.0        
+  IL_0a53: call           VampirismEffectOverride::CreateCompoundRace
+  IL_0a58: ldarg.0        
+  IL_0a59: ldfld          VampirismEffectOverride::compoundRace
+  IL_0a5e: ret            
+
+---- VampirismEffectOverride::ApplyVampireAdvantages rva=2860
+  maxstack=3 locals_sig=None size=152
+  IL_0a6c: ldarg.0        
+  IL_0a6d: ldc.i4.0       
+  IL_0a6e: ldc.i4.s       20
+  IL_0a70: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0a75: ldarg.0        
+  IL_0a76: ldc.i4.1       
+  IL_0a77: ldc.i4.s       20
+  IL_0a79: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0a7e: ldarg.0        
+  IL_0a7f: ldc.i4.2       
+  IL_0a80: ldc.i4.s       20
+  IL_0a82: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0a87: ldarg.0        
+  IL_0a88: ldc.i4.3       
+  IL_0a89: ldc.i4.s       20
+  IL_0a8b: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0a90: ldarg.0        
+  IL_0a91: ldc.i4.4       
+  IL_0a92: ldc.i4.s       20
+  IL_0a94: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0a99: ldarg.0        
+  IL_0a9a: ldc.i4.5       
+  IL_0a9b: ldc.i4.s       20
+  IL_0a9d: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0aa2: ldarg.0        
+  IL_0aa3: ldc.i4.6       
+  IL_0aa4: ldc.i4.s       20
+  IL_0aa6: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0aab: ldarg.0        
+  IL_0aac: ldc.i4.7       
+  IL_0aad: ldc.i4.s       20
+  IL_0aaf: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetStatMod
+  IL_0ab4: ldarg.0        
+  IL_0ab5: ldc.i4.3       
+  IL_0ab6: ldc.i4.s       30
+  IL_0ab8: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0abd: ldarg.0        
+  IL_0abe: ldc.i4.s       21
+  IL_0ac0: ldc.i4.s       30
+  IL_0ac2: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0ac7: ldarg.0        
+  IL_0ac8: ldc.i4.s       16
+  IL_0aca: ldc.i4.s       30
+  IL_0acc: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0ad1: ldarg.0        
+  IL_0ad2: ldc.i4.s       34
+  IL_0ad4: ldc.i4.s       30
+  IL_0ad6: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0adb: ldarg.0        
+  IL_0adc: ldc.i4.s       18
+  IL_0ade: ldc.i4.s       30
+  IL_0ae0: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0ae5: ldarg.0        
+  IL_0ae6: ldc.i4.s       30
+  IL_0ae8: ldc.i4.s       30
+  IL_0aea: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0aef: ldarg.0        
+  IL_0af0: ldc.i4.s       26
+  IL_0af2: ldc.i4.s       30
+  IL_0af4: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0af9: ldarg.0        
+  IL_0afa: ldc.i4.s       24
+  IL_0afc: ldc.i4.s       30
+  IL_0afe: call           DaggerfallWorkshop.Game.MagicAndEffects.BaseEntityEffect::SetSkillMod
+  IL_0b03: ret            
+
+---- VampirismEffectOverride::.ctor rva=2904
+  maxstack=8 locals_sig=None size=18
+  IL_0b05: ldarg.0        
+  IL_0b06: ldc.i4         153
+  IL_0b0b: stfld          VampirismEffectOverride::vampireClan
+  IL_0b10: ldarg.0        
+  IL_0b11: call           DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismEffect::.ctor
+  IL_0b16: ret            
+==== TYPE .Names (fields: ['VampireHeadSettings', 'VampireHeadStyle', 'BloodThirstSettings', 'BloodThirstPenalties', 'BloodThirstDelay'])
+
+---- Names::.cctor rva=2917
+  maxstack=8 locals_sig=None size=51
+  IL_0b18: ldstr          "Vampire Head Settings"
+  IL_0b1d: stsfld         Names::VampireHeadSettings
+  IL_0b22: ldstr          "Vampire Head Style"
+  IL_0b27: stsfld         Names::VampireHeadStyle
+  IL_0b2c: ldstr          "Blood Thirst Settings"
+  IL_0b31: stsfld         Names::BloodThirstSettings
+  IL_0b36: ldstr          "Blood Thirst Penalties"
+  IL_0b3b: stsfld         Names::BloodThirstPenalties
+  IL_0b40: ldstr          "Blood Thirst Delay"
+  IL_0b45: stsfld         Names::BloodThirstDelay
+  IL_0b4a: ret            
+==== TYPE .VampireHeadStyle (fields: ['Vanilla', 'Diverse', 'None'])
+==== TYPE .BloodThirstPenalties (fields: ['Vanilla', 'Modified', 'None'])

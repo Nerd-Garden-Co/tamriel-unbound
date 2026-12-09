@@ -1,0 +1,191 @@
+Quest: VERMENCOUNTER
+DisplayName: Basic Wilderness Encounters - Vermin
+
+QRC:
+
+Message:  1017
+<ce> You hear a screaching and a scratching... or is it a fluttering!
+<--->
+<ce> You get the feeling there are eyes upon you... many beady little eyes!
+<--->
+<ce> A primal fear suddenly overwhelms you!
+
+QBN:
+
+Foe _2giantbat_ is 2 Giant_bat
+Foe _3giantbat_ is 3 Giant_bat
+Foe _4giantbat_ is 4 Giant_bat
+Foe _2giantrat_ is 3 Giant_rat
+Foe _3giantrat_ is 4 Giant_rat
+Foe _1giantrat_ is 2 Giant_rat
+Foe _1spider_ is 2 Spider
+Foe _1giantscorpian_ is 2 Giant_scorpion
+Foe _4bat_ is 4 Bat
+Foe _5bat_ is 5 Bat
+Foe _2dog_ is 2 Dog
+Foe _3dog_ is 3 Dog
+Foe _2wolf_ is 2 Wolf
+Foe _3wolf_ is 3 Wolf
+Foe _mudcrab_ is Mudcrab
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+    setvar _active_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+variable _active_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _2giantbat_ infighting true
+    change foe _2giantbat_ team 2
+    change foe _3giantbat_ infighting true
+    change foe _3giantbat_ team 2
+    change foe _4giantbat_ infighting true
+    change foe _4giantbat_ team 2
+    change foe _2giantrat_ infighting true
+    change foe _2giantrat_ team 2
+    change foe _3giantrat_ infighting true
+    change foe _3giantrat_ team 2
+    change foe _1giantrat_ infighting true
+    change foe _1giantrat_ team 2
+    change foe _1spider_ infighting true
+    change foe _1spider_ team 6
+    change foe _1giantscorpian_ infighting true
+    change foe _1giantscorpian_ team 15
+    change foe _4bat_ infighting true
+    change foe _4bat_ team 2
+    change foe _5bat_ infighting true
+    change foe _5bat_ team 2
+    change foe _2dog_ infighting true
+    change foe _2dog_ team 9
+    change foe _3dog_ infighting true
+    change foe _3dog_ team 9
+    change foe _2wolf_ infighting true
+    change foe _2wolf_ team 9
+    change foe _3wolf_ infighting true
+    change foe _3wolf_ team 9
+    change foe _mudcrab_ infighting true
+    change foe _mudcrab_ team 10
+    clear _infighting_
+
+_desert_ task:
+    climate base desert
+
+_desertencounter_ task:
+    when _desert_ and _active_
+	pick one of _2giantbats_ _3giantbats_ _4giantbats_ _2giantrats_ _3giantrats_ _1giantrats_ _1giantscorpians_ _2giantscorpians_ _3giantscorpians_ _4bats_ _5bats_ _2dogs_ _3dogs_ _2mudcrabs_
+
+_mountain_ task:
+    climate base mountain
+
+_mountainencounter_ task:
+    when _mountain_ and _active_
+	pick one of _2giantbats_ _3giantbats_ _4giantbats_ _2giantrats_ _3giantrats_ _1giantrats_ _1giantscorpians_ _2giantscorpians_ _1spiders_ _4bats_ _5bats_ _2wolves_ _3wolves_ _4wolves_
+
+_temperate_ task:
+    climate base temperate
+
+_temperateencounter_ task:
+    when _temperate_ and _active_
+	pick one of _2giantbats_ _3giantbats_ _4giantbats_ _2giantrats_ _3giantrats_ _1giantrats_ _2giantscorpians_ _1spiders_ _2spiders_ _4bats_ _5bats_ _2wolves_ _3wolves_ _2mudcrabs_
+
+_swamp_ task:
+    climate base swamp
+
+_swampencounter_ task:
+    when _swamp_ and _active_
+	pick one of _2giantbats_ _3giantbats_ _4giantbats_ _2giantrats_ _3giantrats_ _1giantrats_ _1giantscorpians_ _1spiders_ _2spiders_ _3spiders_ _4bats_ _5bats_ _2dogs_ _1mudcrabs_ _2mudcrabs_ _3mudcrabs_
+
+_2giantbats_ task:
+	create foe _2giantbat_ every 0 minutes 1 times with 100% success
+
+_3giantbats_ task:
+	create foe _3giantbat_ every 0 minutes 1 times with 100% success
+
+_4giantbats_ task:
+	create foe _4giantbat_ every 0 minutes 1 times with 100% success
+
+_2giantrats_ task:
+	create foe _2giantrat_ every 0 minutes 1 times with 100% success
+
+_3giantrats_ task:
+	create foe _3giantrat_ every 0 minutes 1 times with 100% success
+
+_1giantrats_ task:
+	create foe _1giantrat_ every 0 minutes 1 times with 100% success
+
+_1spiders_ task:
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+
+_2spiders_ task:
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+
+_3spiders_ task:
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+	create foe _1spider_ every 0 minutes 1 times with 100% success
+
+_1giantscorpians_ task:
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+
+_2giantscorpians_ task:
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+
+_3giantscorpians_ task:
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+	create foe _1giantscorpian_ every 0 minutes 1 times with 100% success
+
+_4bats_ task:
+	create foe _4bat_ every 0 minutes 1 times with 100% success
+
+_5bats_ task:
+	create foe _5bat_ every 0 minutes 1 times with 100% success
+
+_2dogs_ task:
+	create foe _2dog_ every 0 minutes 1 times with 100% success
+
+_3dogs_ task:
+	create foe _3dog_ every 0 minutes 1 times with 100% success
+
+_2wolves_ task:
+	create foe _2wolf_ every 0 minutes 1 times with 100% success
+
+_3wolves_ task:
+	create foe _3wolf_ every 0 minutes 1 times with 100% success
+
+_4wolves_ task:
+	create foe _2wolf_ every 0 minutes 1 times with 100% success
+	create foe _2wolf_ every 0 minutes 1 times with 100% success
+
+_1mudcrabs_ task:
+	create foe _mudcrab_ every 0 minutes 1 times with 100% success
+
+_2mudcrabs_ task:
+	create foe _mudcrab_ every 0 minutes 1 times with 100% success
+	create foe _mudcrab_ every 0 minutes 1 times with 100% success
+
+_3mudcrabs_ task:
+	create foe _mudcrab_ every 0 minutes 1 times with 100% success
+	create foe _mudcrab_ every 0 minutes 1 times with 100% success
+	create foe _mudcrab_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest

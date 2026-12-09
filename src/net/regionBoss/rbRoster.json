@@ -1,0 +1,5272 @@
+{
+ "_header": {
+  "law": "REGION BOSSES: two bosses a region - a beast of its biome (slot a) and a lord of its lore (slot b) - each a DFU MobileType enlarged by its tier; the waves' kin, the move-set, the pinned wilderness pixel. Written by tools/rb-scan.mjs over ARENA2; src/net/regionBoss/rbRoster.js reads it; the Rust tuo-tables twin loads the same file.",
+  "authority": "ONLINE THE SERVER RULESET REPLACES THIS TABLE WHOLE (server.csv S38): a region's pair is replaced as a pair, never a number inside it. Regions the scan found no level ground in hold no boss (owner, 2026-11-23)."
+ },
+ "v": 1,
+ "salt": 23301,
+ "slopeMax": 6,
+ "minPixels": 24,
+ "noEvent": [
+  16
+ ],
+ "regions": [
+  {
+   "region": 0,
+   "name": "Alik'r Desert",
+   "climate": 224,
+   "climateName": "Desert",
+   "landPixels": 23479,
+   "allPixels": 23479,
+   "suitable": 1737,
+   "level": 1661,
+   "eligible": true
+  },
+  {
+   "region": 1,
+   "name": "Dragontail Mountains",
+   "climate": 226,
+   "climateName": "Mountain",
+   "landPixels": 41661,
+   "allPixels": 41661,
+   "suitable": 3220,
+   "level": 2779,
+   "eligible": true
+  },
+  {
+   "region": 5,
+   "name": "Dwynnen",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 9244,
+   "allPixels": 9244,
+   "suitable": 1665,
+   "level": 1621,
+   "eligible": true
+  },
+  {
+   "region": 9,
+   "name": "Isle of Balfiera",
+   "climate": 226,
+   "climateName": "Mountain",
+   "landPixels": 4106,
+   "allPixels": 4106,
+   "suitable": 162,
+   "level": 130,
+   "eligible": true
+  },
+  {
+   "region": 11,
+   "name": "Dak'fron",
+   "climate": 225,
+   "climateName": "Desert2",
+   "landPixels": 13260,
+   "allPixels": 13260,
+   "suitable": 542,
+   "level": 524,
+   "eligible": true
+  },
+  {
+   "region": 17,
+   "name": "Daggerfall",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 13775,
+   "allPixels": 13775,
+   "suitable": 2244,
+   "level": 2154,
+   "eligible": true
+  },
+  {
+   "region": 18,
+   "name": "Glenpoint",
+   "climate": 230,
+   "climateName": "MountainWoods",
+   "landPixels": 6759,
+   "allPixels": 6759,
+   "suitable": 1292,
+   "level": 1243,
+   "eligible": true
+  },
+  {
+   "region": 20,
+   "name": "Sentinel",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 6327,
+   "allPixels": 6327,
+   "suitable": 1212,
+   "level": 1095,
+   "eligible": true
+  },
+  {
+   "region": 21,
+   "name": "Anticlere",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 8394,
+   "allPixels": 8394,
+   "suitable": 1522,
+   "level": 1394,
+   "eligible": true
+  },
+  {
+   "region": 22,
+   "name": "Lainlyn",
+   "climate": 227,
+   "climateName": "Rainforest",
+   "landPixels": 3988,
+   "allPixels": 3988,
+   "suitable": 711,
+   "level": 640,
+   "eligible": true
+  },
+  {
+   "region": 23,
+   "name": "Wayrest",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 8752,
+   "allPixels": 8784,
+   "suitable": 1484,
+   "level": 1402,
+   "eligible": true
+  },
+  {
+   "region": 26,
+   "name": "Orsinium Area",
+   "climate": 230,
+   "climateName": "MountainWoods",
+   "landPixels": 2386,
+   "allPixels": 2386,
+   "suitable": 199,
+   "level": 193,
+   "eligible": true
+  },
+  {
+   "region": 32,
+   "name": "Northmoor",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 7253,
+   "allPixels": 7253,
+   "suitable": 1617,
+   "level": 1594,
+   "eligible": true
+  },
+  {
+   "region": 33,
+   "name": "Menevia",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 3672,
+   "allPixels": 3673,
+   "suitable": 806,
+   "level": 752,
+   "eligible": true
+  },
+  {
+   "region": 34,
+   "name": "Alcaire",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 2228,
+   "allPixels": 2228,
+   "suitable": 352,
+   "level": 317,
+   "eligible": true
+  },
+  {
+   "region": 35,
+   "name": "Koegria",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 3222,
+   "allPixels": 3222,
+   "suitable": 553,
+   "level": 533,
+   "eligible": true
+  },
+  {
+   "region": 36,
+   "name": "Bhoriane",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 3351,
+   "allPixels": 3351,
+   "suitable": 764,
+   "level": 727,
+   "eligible": true
+  },
+  {
+   "region": 37,
+   "name": "Kambria",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 4533,
+   "allPixels": 4533,
+   "suitable": 714,
+   "level": 688,
+   "eligible": true
+  },
+  {
+   "region": 38,
+   "name": "Phrygias",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 4106,
+   "allPixels": 4106,
+   "suitable": 817,
+   "level": 750,
+   "eligible": true
+  },
+  {
+   "region": 39,
+   "name": "Urvaius",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 6939,
+   "allPixels": 6939,
+   "suitable": 1566,
+   "level": 1513,
+   "eligible": true
+  },
+  {
+   "region": 40,
+   "name": "Ykalon",
+   "climate": 232,
+   "climateName": "HauntedWoodlands",
+   "landPixels": 7572,
+   "allPixels": 7572,
+   "suitable": 1458,
+   "level": 1410,
+   "eligible": true
+  },
+  {
+   "region": 41,
+   "name": "Daenia",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 5592,
+   "allPixels": 5592,
+   "suitable": 1193,
+   "level": 1143,
+   "eligible": true
+  },
+  {
+   "region": 42,
+   "name": "Shalgora",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 5698,
+   "allPixels": 5698,
+   "suitable": 1185,
+   "level": 1154,
+   "eligible": true
+  },
+  {
+   "region": 43,
+   "name": "Abibon-Gora",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 2314,
+   "allPixels": 2314,
+   "suitable": 225,
+   "level": 199,
+   "eligible": true
+  },
+  {
+   "region": 44,
+   "name": "Kairou",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 2101,
+   "allPixels": 2101,
+   "suitable": 476,
+   "level": 448,
+   "eligible": true
+  },
+  {
+   "region": 45,
+   "name": "Pothago",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 792,
+   "allPixels": 792,
+   "suitable": 121,
+   "level": 116,
+   "eligible": true
+  },
+  {
+   "region": 46,
+   "name": "Myrkwasa",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 3332,
+   "allPixels": 3332,
+   "suitable": 608,
+   "level": 538,
+   "eligible": true
+  },
+  {
+   "region": 47,
+   "name": "Ayasofya",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 3865,
+   "allPixels": 3865,
+   "suitable": 852,
+   "level": 799,
+   "eligible": true
+  },
+  {
+   "region": 48,
+   "name": "Tigonus",
+   "climate": 229,
+   "climateName": "Subtropical",
+   "landPixels": 7493,
+   "allPixels": 7494,
+   "suitable": 1437,
+   "level": 1386,
+   "eligible": true
+  },
+  {
+   "region": 49,
+   "name": "Kozanset",
+   "climate": 227,
+   "climateName": "Rainforest",
+   "landPixels": 1697,
+   "allPixels": 1697,
+   "suitable": 378,
+   "level": 355,
+   "eligible": true
+  },
+  {
+   "region": 50,
+   "name": "Satakalaam",
+   "climate": 227,
+   "climateName": "Rainforest",
+   "landPixels": 3534,
+   "allPixels": 3536,
+   "suitable": 728,
+   "level": 676,
+   "eligible": true
+  },
+  {
+   "region": 51,
+   "name": "Totambu",
+   "climate": 227,
+   "climateName": "Rainforest",
+   "landPixels": 12535,
+   "allPixels": 12535,
+   "suitable": 2176,
+   "level": 1975,
+   "eligible": true
+  },
+  {
+   "region": 52,
+   "name": "Mournoth",
+   "climate": 227,
+   "climateName": "Rainforest",
+   "landPixels": 9553,
+   "allPixels": 9560,
+   "suitable": 1695,
+   "level": 1598,
+   "eligible": true
+  },
+  {
+   "region": 53,
+   "name": "Ephesus",
+   "climate": 226,
+   "climateName": "Mountain",
+   "landPixels": 5213,
+   "allPixels": 5213,
+   "suitable": 772,
+   "level": 673,
+   "eligible": true
+  },
+  {
+   "region": 54,
+   "name": "Santaki",
+   "climate": 226,
+   "climateName": "Mountain",
+   "landPixels": 927,
+   "allPixels": 927,
+   "suitable": 178,
+   "level": 151,
+   "eligible": true
+  },
+  {
+   "region": 55,
+   "name": "Antiphyllos",
+   "climate": 224,
+   "climateName": "Desert",
+   "landPixels": 2091,
+   "allPixels": 2092,
+   "suitable": 341,
+   "level": 330,
+   "eligible": true
+  },
+  {
+   "region": 56,
+   "name": "Bergama",
+   "climate": 224,
+   "climateName": "Desert",
+   "landPixels": 1428,
+   "allPixels": 1428,
+   "suitable": 347,
+   "level": 333,
+   "eligible": true
+  },
+  {
+   "region": 57,
+   "name": "Gavaudon",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 1722,
+   "allPixels": 1722,
+   "suitable": 195,
+   "level": 187,
+   "eligible": true
+  },
+  {
+   "region": 58,
+   "name": "Tulune",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 3432,
+   "allPixels": 3432,
+   "suitable": 518,
+   "level": 476,
+   "eligible": true
+  },
+  {
+   "region": 59,
+   "name": "Glenumbra Moors",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 3426,
+   "allPixels": 3426,
+   "suitable": 604,
+   "level": 580,
+   "eligible": true
+  },
+  {
+   "region": 60,
+   "name": "Ilessan Hills",
+   "climate": 231,
+   "climateName": "Woodlands",
+   "landPixels": 7267,
+   "allPixels": 7267,
+   "suitable": 1325,
+   "level": 1285,
+   "eligible": true
+  }
+ ],
+ "rows": [
+  {
+   "region": 0,
+   "name": "Alik'r Desert",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "Harrow of the Dunes",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 557,
+    "y": 396,
+    "climate": 224,
+    "n": 1661,
+    "i": 120
+   }
+  },
+  {
+   "region": 0,
+   "name": "Alik'r Desert",
+   "slot": "b",
+   "base": 26,
+   "baseName": "Fire Daedra",
+   "tier": "T2",
+   "level": 23,
+   "title": "The Ash Sultan",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "fire",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 425,
+    "y": 484,
+    "climate": 224,
+    "n": 1661,
+    "i": 1424
+   }
+  },
+  {
+   "region": 1,
+   "name": "Dragontail Mountains",
+   "slot": "a",
+   "base": 34,
+   "baseName": "Dragonling",
+   "tier": "T2",
+   "level": 22,
+   "title": "Greywing of the Dragontail",
+   "size": 2.4,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 34,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 34,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 612,
+    "y": 313,
+    "climate": 226,
+    "n": 2779,
+    "i": 188
+   }
+  },
+  {
+   "region": 1,
+   "name": "Dragontail Mountains",
+   "slot": "b",
+   "base": 25,
+   "baseName": "Frost Daedra",
+   "tier": "T2",
+   "level": 23,
+   "title": "The Rime Warden",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "frost",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 25,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 619,
+    "y": 306,
+    "climate": 226,
+    "n": 2779,
+    "i": 136
+   }
+  },
+  {
+   "region": 5,
+   "name": "Dwynnen",
+   "slot": "a",
+   "base": 14,
+   "baseName": "Wereboar",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Dwynnen Tusk",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 14,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 582,
+    "y": 27,
+    "climate": 231,
+    "n": 1621,
+    "i": 177
+   }
+  },
+  {
+   "region": 5,
+   "name": "Dwynnen",
+   "slot": "b",
+   "base": 28,
+   "baseName": "Vampire",
+   "tier": "T2",
+   "level": 25,
+   "title": "Count Vaerin",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 521,
+    "y": 40,
+    "climate": 231,
+    "n": 1621,
+    "i": 399
+   }
+  },
+  {
+   "region": 9,
+   "name": "Isle of Balfiera",
+   "slot": "a",
+   "base": 13,
+   "baseName": "Harpy",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Adamantine Shrike",
+   "size": 2,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 710,
+    "y": 202,
+    "climate": 226,
+    "n": 130,
+    "i": 39
+   }
+  },
+  {
+   "region": 9,
+   "name": "Isle of Balfiera",
+   "slot": "b",
+   "base": 29,
+   "baseName": "Daedra Seducer",
+   "tier": "T2",
+   "level": 25,
+   "title": "The Direnni Courtesan",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 687,
+    "y": 223,
+    "climate": 226,
+    "n": 130,
+    "i": 128
+   }
+  },
+  {
+   "region": 11,
+   "name": "Dak'fron",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Dak'fron Sting",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 588,
+    "y": 456,
+    "climate": 225,
+    "n": 524,
+    "i": 145
+   }
+  },
+  {
+   "region": 11,
+   "name": "Dak'fron",
+   "slot": "b",
+   "base": 36,
+   "baseName": "Iron Atronach",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Forge-Sentinel",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "shock",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 589,
+    "y": 497,
+    "climate": 225,
+    "n": 524,
+    "i": 514
+   }
+  },
+  {
+   "region": 17,
+   "name": "Daggerfall",
+   "slot": "a",
+   "base": 9,
+   "baseName": "Werewolf",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Daggerfall Beast",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 9,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 98,
+    "y": 179,
+    "climate": 231,
+    "n": 2154,
+    "i": 1023
+   }
+  },
+  {
+   "region": 17,
+   "name": "Daggerfall",
+   "slot": "b",
+   "base": 30,
+   "baseName": "Ancient Vampire",
+   "tier": "T2",
+   "level": 26,
+   "title": "The Lysandus Shade",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 127,
+    "y": 187,
+    "climate": 231,
+    "n": 2154,
+    "i": 1317
+   }
+  },
+  {
+   "region": 18,
+   "name": "Glenpoint",
+   "slot": "a",
+   "base": 4,
+   "baseName": "Grizzly Bear",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Glenpoint Bruin",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 132,
+    "y": 122,
+    "climate": 230,
+    "n": 1243,
+    "i": 700
+   }
+  },
+  {
+   "region": 18,
+   "name": "Glenpoint",
+   "slot": "b",
+   "base": 21,
+   "baseName": "Orc Shaman",
+   "tier": "T1",
+   "level": 21,
+   "title": "Ugdush Storm-Caller",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 7,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 12,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 21,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 24,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 216,
+    "y": 143,
+    "climate": 230,
+    "n": 1243,
+    "i": 1139
+   }
+  },
+  {
+   "region": 20,
+   "name": "Sentinel",
+   "slot": "a",
+   "base": 5,
+   "baseName": "Sabretooth Tiger",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Sentinel Sand-Cat",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 348,
+    "y": 402,
+    "climate": 229,
+    "n": 1095,
+    "i": 826
+   }
+  },
+  {
+   "region": 20,
+   "name": "Sentinel",
+   "slot": "b",
+   "base": 27,
+   "baseName": "Daedroth",
+   "tier": "T2",
+   "level": 24,
+   "title": "Maw of the Hollow Dune",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 383,
+    "y": 377,
+    "climate": 229,
+    "n": 1095,
+    "i": 241
+   }
+  },
+  {
+   "region": 21,
+   "name": "Anticlere",
+   "slot": "a",
+   "base": 8,
+   "baseName": "Centaur",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Anticlere Hoof",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 8,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 387,
+    "y": 133,
+    "climate": 231,
+    "n": 1394,
+    "i": 239
+   }
+  },
+  {
+   "region": 21,
+   "name": "Anticlere",
+   "slot": "b",
+   "base": 28,
+   "baseName": "Vampire",
+   "tier": "T2",
+   "level": 25,
+   "title": "The Anticlere Heir",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 388,
+    "y": 121,
+    "climate": 231,
+    "n": 1394,
+    "i": 30
+   }
+  },
+  {
+   "region": 22,
+   "name": "Lainlyn",
+   "slot": "a",
+   "base": 10,
+   "baseName": "Nymph",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Lainlyn Lure",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 10,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 689,
+    "y": 310,
+    "climate": 227,
+    "n": 640,
+    "i": 544
+   }
+  },
+  {
+   "region": 22,
+   "name": "Lainlyn",
+   "slot": "b",
+   "base": 29,
+   "baseName": "Daedra Seducer",
+   "tier": "T2",
+   "level": 25,
+   "title": "The Lainlyn Temptress",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 752,
+    "y": 301,
+    "climate": 227,
+    "n": 640,
+    "i": 427
+   }
+  },
+  {
+   "region": 23,
+   "name": "Wayrest",
+   "slot": "a",
+   "base": 16,
+   "baseName": "Giant",
+   "tier": "T1",
+   "level": 18,
+   "title": "The Wayrest Colossus",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": "slam",
+   "kin": [
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 905,
+    "y": 213,
+    "climate": 231,
+    "n": 1402,
+    "i": 447
+   }
+  },
+  {
+   "region": 23,
+   "name": "Wayrest",
+   "slot": "b",
+   "base": 32,
+   "baseName": "Lich",
+   "tier": "T2",
+   "level": 26,
+   "title": "The Gardener of Wayrest",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": "line",
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 891,
+    "y": 206,
+    "climate": 231,
+    "n": 1402,
+    "i": 328
+   }
+  },
+  {
+   "region": 26,
+   "name": "Orsinium Area",
+   "slot": "a",
+   "base": 4,
+   "baseName": "Grizzly Bear",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Orsinium Hide",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 898,
+    "y": 177,
+    "climate": 230,
+    "n": 193,
+    "i": 116
+   }
+  },
+  {
+   "region": 26,
+   "name": "Orsinium Area",
+   "slot": "b",
+   "base": 24,
+   "baseName": "Orc Warlord",
+   "tier": "T2",
+   "level": 22,
+   "title": "Warlord of Orsinium",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 7,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 12,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 21,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 24,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 881,
+    "y": 135,
+    "climate": 226,
+    "n": 193,
+    "i": 2
+   }
+  },
+  {
+   "region": 32,
+   "name": "Northmoor",
+   "slot": "a",
+   "base": 14,
+   "baseName": "Wereboar",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Northmoor Boar",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 14,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 227,
+    "y": 32,
+    "climate": 231,
+    "n": 1594,
+    "i": 537
+   }
+  },
+  {
+   "region": 32,
+   "name": "Northmoor",
+   "slot": "b",
+   "base": 25,
+   "baseName": "Frost Daedra",
+   "tier": "T2",
+   "level": 23,
+   "title": "The Northmoor Frost",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "frost",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 25,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 248,
+    "y": 41,
+    "climate": 231,
+    "n": 1594,
+    "i": 809
+   }
+  },
+  {
+   "region": 33,
+   "name": "Menevia",
+   "slot": "a",
+   "base": 8,
+   "baseName": "Centaur",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Menevian Hoof",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 8,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 807,
+    "y": 156,
+    "climate": 230,
+    "n": 752,
+    "i": 122
+   }
+  },
+  {
+   "region": 33,
+   "name": "Menevia",
+   "slot": "b",
+   "base": 28,
+   "baseName": "Vampire",
+   "tier": "T2",
+   "level": 25,
+   "title": "The Menevia Night",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 846,
+    "y": 183,
+    "climate": 231,
+    "n": 752,
+    "i": 425
+   }
+  },
+  {
+   "region": 34,
+   "name": "Alcaire",
+   "slot": "a",
+   "base": 16,
+   "baseName": "Giant",
+   "tier": "T1",
+   "level": 18,
+   "title": "The Alcaire Hill-Giant",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": "slam",
+   "kin": [
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 717,
+    "y": 99,
+    "climate": 231,
+    "n": 317,
+    "i": 20
+   }
+  },
+  {
+   "region": 34,
+   "name": "Alcaire",
+   "slot": "b",
+   "base": 27,
+   "baseName": "Daedroth",
+   "tier": "T2",
+   "level": 24,
+   "title": "The Alcaire Maw",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 744,
+    "y": 130,
+    "climate": 231,
+    "n": 317,
+    "i": 257
+   }
+  },
+  {
+   "region": 35,
+   "name": "Koegria",
+   "slot": "a",
+   "base": 10,
+   "baseName": "Nymph",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Koegrian Lure",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 10,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 661,
+    "y": 88,
+    "climate": 231,
+    "n": 533,
+    "i": 343
+   }
+  },
+  {
+   "region": 35,
+   "name": "Koegria",
+   "slot": "b",
+   "base": 32,
+   "baseName": "Lich",
+   "tier": "T2",
+   "level": 26,
+   "title": "The Koegrian Archmage",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": "line",
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 666,
+    "y": 115,
+    "climate": 231,
+    "n": 533,
+    "i": 519
+   }
+  },
+  {
+   "region": 36,
+   "name": "Bhoriane",
+   "slot": "a",
+   "base": 2,
+   "baseName": "Spriggan",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Bhoriane Oak",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 2,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 611,
+    "y": 92,
+    "climate": 231,
+    "n": 727,
+    "i": 30
+   }
+  },
+  {
+   "region": 36,
+   "name": "Bhoriane",
+   "slot": "b",
+   "base": 9,
+   "baseName": "Werewolf",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Bhoriane Howl",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 9,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 575,
+    "y": 123,
+    "climate": 231,
+    "n": 727,
+    "i": 561
+   }
+  },
+  {
+   "region": 37,
+   "name": "Kambria",
+   "slot": "a",
+   "base": 4,
+   "baseName": "Grizzly Bear",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Kambrian Bruin",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 588,
+    "y": 62,
+    "climate": 231,
+    "n": 688,
+    "i": 215
+   }
+  },
+  {
+   "region": 37,
+   "name": "Kambria",
+   "slot": "b",
+   "base": 38,
+   "baseName": "Ice Atronach",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Kambrian Glacier",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "frost",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 38,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 642,
+    "y": 62,
+    "climate": 231,
+    "n": 688,
+    "i": 227
+   }
+  },
+  {
+   "region": 38,
+   "name": "Phrygias",
+   "slot": "a",
+   "base": 13,
+   "baseName": "Harpy",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Phrygian Shrike",
+   "size": 2,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 447,
+    "y": 11,
+    "climate": 232,
+    "n": 750,
+    "i": 280
+   }
+  },
+  {
+   "region": 38,
+   "name": "Phrygias",
+   "slot": "b",
+   "base": 22,
+   "baseName": "Gargoyle",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Phrygian Stone",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 22,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 574,
+    "y": 19,
+    "climate": 231,
+    "n": 750,
+    "i": 491
+   }
+  },
+  {
+   "region": 39,
+   "name": "Urvaius",
+   "slot": "a",
+   "base": 16,
+   "baseName": "Giant",
+   "tier": "T1",
+   "level": 18,
+   "title": "The Urvaius Giant",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": "slam",
+   "kin": [
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 458,
+    "y": 102,
+    "climate": 231,
+    "n": 1513,
+    "i": 972
+   }
+  },
+  {
+   "region": 39,
+   "name": "Urvaius",
+   "slot": "b",
+   "base": 24,
+   "baseName": "Orc Warlord",
+   "tier": "T2",
+   "level": 22,
+   "title": "Warlord of Urvaius",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 7,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 12,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 21,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 24,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 423,
+    "y": 85,
+    "climate": 231,
+    "n": 1513,
+    "i": 632
+   }
+  },
+  {
+   "region": 40,
+   "name": "Ykalon",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Ykalon Sting",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 332,
+    "y": 4,
+    "climate": 232,
+    "n": 1410,
+    "i": 71
+   }
+  },
+  {
+   "region": 40,
+   "name": "Ykalon",
+   "slot": "b",
+   "base": 17,
+   "baseName": "Zombie",
+   "tier": "T1",
+   "level": 18,
+   "title": "The Ykalon Risen",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 19,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 336,
+    "y": 50,
+    "climate": 231,
+    "n": 1410,
+    "i": 1378
+   }
+  },
+  {
+   "region": 41,
+   "name": "Daenia",
+   "slot": "a",
+   "base": 8,
+   "baseName": "Centaur",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Daenian Hoof",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 8,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 350,
+    "y": 110,
+    "climate": 231,
+    "n": 1143,
+    "i": 994
+   }
+  },
+  {
+   "region": 41,
+   "name": "Daenia",
+   "slot": "b",
+   "base": 30,
+   "baseName": "Ancient Vampire",
+   "tier": "T2",
+   "level": 26,
+   "title": "The Daenia Elder",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 362,
+    "y": 77,
+    "climate": 231,
+    "n": 1143,
+    "i": 520
+   }
+  },
+  {
+   "region": 42,
+   "name": "Shalgora",
+   "slot": "a",
+   "base": 14,
+   "baseName": "Wereboar",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Shalgora Tusk",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 14,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 297,
+    "y": 149,
+    "climate": 231,
+    "n": 1154,
+    "i": 731
+   }
+  },
+  {
+   "region": 42,
+   "name": "Shalgora",
+   "slot": "b",
+   "base": 15,
+   "baseName": "Skeletal Warrior",
+   "tier": "T1",
+   "level": 17,
+   "title": "The Shalgora Legion",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 19,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 309,
+    "y": 191,
+    "climate": 231,
+    "n": 1154,
+    "i": 1071
+   }
+  },
+  {
+   "region": 43,
+   "name": "Abibon-Gora",
+   "slot": "a",
+   "base": 5,
+   "baseName": "Sabretooth Tiger",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Abibon Cat",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 159,
+    "y": 498,
+    "climate": 229,
+    "n": 199,
+    "i": 195
+   }
+  },
+  {
+   "region": 43,
+   "name": "Abibon-Gora",
+   "slot": "b",
+   "base": 35,
+   "baseName": "Fire Atronach",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Abibon Pyre",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "fire",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 35,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 172,
+    "y": 491,
+    "climate": 229,
+    "n": 199,
+    "i": 138
+   }
+  },
+  {
+   "region": 44,
+   "name": "Kairou",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Kairou Barb",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 231,
+    "y": 460,
+    "climate": 229,
+    "n": 448,
+    "i": 345
+   }
+  },
+  {
+   "region": 44,
+   "name": "Kairou",
+   "slot": "b",
+   "base": 19,
+   "baseName": "Mummy",
+   "tier": "T1",
+   "level": 19,
+   "title": "The Kairou Pharaoh",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 19,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 219,
+    "y": 463,
+    "climate": 229,
+    "n": 448,
+    "i": 371
+   }
+  },
+  {
+   "region": 45,
+   "name": "Pothago",
+   "slot": "a",
+   "base": 34,
+   "baseName": "Dragonling",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Pothago Wyrm",
+   "size": 2.4,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 34,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 34,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 252,
+    "y": 406,
+    "climate": 229,
+    "n": 116,
+    "i": 4
+   }
+  },
+  {
+   "region": 45,
+   "name": "Pothago",
+   "slot": "b",
+   "base": 36,
+   "baseName": "Iron Atronach",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Pothago Idol",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "shock",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 259,
+    "y": 419,
+    "climate": 229,
+    "n": 116,
+    "i": 65
+   }
+  },
+  {
+   "region": 46,
+   "name": "Myrkwasa",
+   "slot": "a",
+   "base": 6,
+   "baseName": "Spider",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Myrkwasa Weaver",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 6,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 6,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 296,
+    "y": 430,
+    "climate": 224,
+    "n": 538,
+    "i": 405
+   }
+  },
+  {
+   "region": 46,
+   "name": "Myrkwasa",
+   "slot": "b",
+   "base": 29,
+   "baseName": "Daedra Seducer",
+   "tier": "T2",
+   "level": 25,
+   "title": "The Myrkwasa Mirage",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 299,
+    "y": 422,
+    "climate": 229,
+    "n": 538,
+    "i": 290
+   }
+  },
+  {
+   "region": 47,
+   "name": "Ayasofya",
+   "slot": "a",
+   "base": 13,
+   "baseName": "Harpy",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Ayasofya Shrike",
+   "size": 2,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 492,
+    "y": 381,
+    "climate": 229,
+    "n": 799,
+    "i": 419
+   }
+  },
+  {
+   "region": 47,
+   "name": "Ayasofya",
+   "slot": "b",
+   "base": 26,
+   "baseName": "Fire Daedra",
+   "tier": "T2",
+   "level": 23,
+   "title": "The Ayasofya Flame",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "fire",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 516,
+    "y": 374,
+    "climate": 229,
+    "n": 799,
+    "i": 218
+   }
+  },
+  {
+   "region": 48,
+   "name": "Tigonus",
+   "slot": "a",
+   "base": 5,
+   "baseName": "Sabretooth Tiger",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Tigonus Tiger",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 498,
+    "y": 343,
+    "climate": 228,
+    "n": 1386,
+    "i": 678
+   }
+  },
+  {
+   "region": 48,
+   "name": "Tigonus",
+   "slot": "b",
+   "base": 26,
+   "baseName": "Fire Daedra",
+   "tier": "T2",
+   "level": 23,
+   "title": "The Tigonus Valkyn",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "fire",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 595,
+    "y": 352,
+    "climate": 226,
+    "n": 1386,
+    "i": 931
+   }
+  },
+  {
+   "region": 49,
+   "name": "Kozanset",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Kozanset Sting",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 732,
+    "y": 331,
+    "climate": 227,
+    "n": 355,
+    "i": 161
+   }
+  },
+  {
+   "region": 49,
+   "name": "Kozanset",
+   "slot": "b",
+   "base": 32,
+   "baseName": "Lich",
+   "tier": "T2",
+   "level": 26,
+   "title": "The Kozanset Necromancer",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": "line",
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 720,
+    "y": 350,
+    "climate": 227,
+    "n": 355,
+    "i": 337
+   }
+  },
+  {
+   "region": 50,
+   "name": "Satakalaam",
+   "slot": "a",
+   "base": 3,
+   "baseName": "Giant Bat",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Satakalaam Swarm",
+   "size": 2,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 3,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 3,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 815,
+    "y": 311,
+    "climate": 227,
+    "n": 676,
+    "i": 518
+   }
+  },
+  {
+   "region": 50,
+   "name": "Satakalaam",
+   "slot": "b",
+   "base": 35,
+   "baseName": "Fire Atronach",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Satakalaam Ember",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "fire",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 35,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 782,
+    "y": 307,
+    "climate": 227,
+    "n": 676,
+    "i": 427
+   }
+  },
+  {
+   "region": 51,
+   "name": "Totambu",
+   "slot": "a",
+   "base": 6,
+   "baseName": "Spider",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Totambu Brood",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 6,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 6,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 769,
+    "y": 362,
+    "climate": 227,
+    "n": 1975,
+    "i": 1284
+   }
+  },
+  {
+   "region": 51,
+   "name": "Totambu",
+   "slot": "b",
+   "base": 27,
+   "baseName": "Daedroth",
+   "tier": "T2",
+   "level": 24,
+   "title": "The Totambu Crocodile",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 788,
+    "y": 368,
+    "climate": 227,
+    "n": 1975,
+    "i": 1509
+   }
+  },
+  {
+   "region": 52,
+   "name": "Mournoth",
+   "slot": "a",
+   "base": 10,
+   "baseName": "Nymph",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Mournoth Lure",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 10,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 946,
+    "y": 323,
+    "climate": 227,
+    "n": 1598,
+    "i": 961
+   }
+  },
+  {
+   "region": 52,
+   "name": "Mournoth",
+   "slot": "b",
+   "base": 28,
+   "baseName": "Vampire",
+   "tier": "T2",
+   "level": 25,
+   "title": "The Mournoth Widow",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 928,
+    "y": 307,
+    "climate": 227,
+    "n": 1598,
+    "i": 587
+   }
+  },
+  {
+   "region": 53,
+   "name": "Ephesus",
+   "slot": "a",
+   "base": 5,
+   "baseName": "Sabretooth Tiger",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Ephesus Cat",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 5,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 837,
+    "y": 456,
+    "climate": 226,
+    "n": 673,
+    "i": 459
+   }
+  },
+  {
+   "region": 53,
+   "name": "Ephesus",
+   "slot": "b",
+   "base": 19,
+   "baseName": "Mummy",
+   "tier": "T1",
+   "level": 19,
+   "title": "The Ephesus King",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 19,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 852,
+    "y": 421,
+    "climate": 226,
+    "n": 673,
+    "i": 5
+   }
+  },
+  {
+   "region": 54,
+   "name": "Santaki",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Santaki Barb",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 647,
+    "y": 418,
+    "climate": 226,
+    "n": 151,
+    "i": 19
+   }
+  },
+  {
+   "region": 54,
+   "name": "Santaki",
+   "slot": "b",
+   "base": 26,
+   "baseName": "Fire Daedra",
+   "tier": "T2",
+   "level": 23,
+   "title": "The Santaki Blaze",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "fire",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 646,
+    "y": 417,
+    "climate": 226,
+    "n": 151,
+    "i": 12
+   }
+  },
+  {
+   "region": 55,
+   "name": "Antiphyllos",
+   "slot": "a",
+   "base": 13,
+   "baseName": "Harpy",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Antiphyllos Shrike",
+   "size": 2,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "leap",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 13,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 445,
+    "y": 425,
+    "climate": 224,
+    "n": 330,
+    "i": 97
+   }
+  },
+  {
+   "region": 55,
+   "name": "Antiphyllos",
+   "slot": "b",
+   "base": 32,
+   "baseName": "Lich",
+   "tier": "T2",
+   "level": 26,
+   "title": "The Antiphyllos Archon",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": "line",
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 417,
+    "y": 420,
+    "climate": 224,
+    "n": 330,
+    "i": 15
+   }
+  },
+  {
+   "region": 56,
+   "name": "Bergama",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Bergama Sting",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 415,
+    "y": 483,
+    "climate": 224,
+    "n": 333,
+    "i": 321
+   }
+  },
+  {
+   "region": 56,
+   "name": "Bergama",
+   "slot": "b",
+   "base": 27,
+   "baseName": "Daedroth",
+   "tier": "T2",
+   "level": 24,
+   "title": "The Bergama Maw",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 27,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 29,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 26,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 433,
+    "y": 461,
+    "climate": 224,
+    "n": 333,
+    "i": 103
+   }
+  },
+  {
+   "region": 57,
+   "name": "Gavaudon",
+   "slot": "a",
+   "base": 4,
+   "baseName": "Grizzly Bear",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Gavaudon Bruin",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 4,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 990,
+    "y": 234,
+    "climate": 231,
+    "n": 187,
+    "i": 111
+   }
+  },
+  {
+   "region": 57,
+   "name": "Gavaudon",
+   "slot": "b",
+   "base": 21,
+   "baseName": "Orc Shaman",
+   "tier": "T1",
+   "level": 21,
+   "title": "The Gavaudon Hexer",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 7,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 12,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 21,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 24,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 984,
+    "y": 231,
+    "climate": 230,
+    "n": 187,
+    "i": 96
+   }
+  },
+  {
+   "region": 58,
+   "name": "Tulune",
+   "slot": "a",
+   "base": 8,
+   "baseName": "Centaur",
+   "tier": "T1",
+   "level": 16,
+   "title": "The Tulune Hoof",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 8,
+     "k": "kin",
+     "size": 0.7
+    },
+    {
+     "t": 132,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 145,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 99,
+    "y": 128,
+    "climate": 231,
+    "n": 476,
+    "i": 305
+   }
+  },
+  {
+   "region": 58,
+   "name": "Tulune",
+   "slot": "b",
+   "base": 23,
+   "baseName": "Wraith",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Tulune Mourner",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 134,
+    "y": 109,
+    "climate": 230,
+    "n": 476,
+    "i": 116
+   }
+  },
+  {
+   "region": 59,
+   "name": "Glenumbra Moors",
+   "slot": "a",
+   "base": 20,
+   "baseName": "Giant Scorpion",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Moor-Sting",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 20,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 97,
+    "y": 86,
+    "climate": 231,
+    "n": 580,
+    "i": 372
+   }
+  },
+  {
+   "region": 59,
+   "name": "Glenumbra Moors",
+   "slot": "b",
+   "base": 33,
+   "baseName": "Ancient Lich",
+   "tier": "T2",
+   "level": 27,
+   "title": "The Glenumbra Deathless",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "magic",
+   "moveset": {
+    "p1": [
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": "line",
+   "kin": [
+    {
+     "t": 15,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 17,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 32,
+     "k": "caster",
+     "size": 0.8
+    },
+    {
+     "t": 15,
+     "k": "shield",
+     "size": 1
+    }
+   ],
+   "pixel": {
+    "x": 88,
+    "y": 77,
+    "climate": 231,
+    "n": 580,
+    "i": 223
+   }
+  },
+  {
+   "region": 60,
+   "name": "Ilessan Hills",
+   "slot": "a",
+   "base": 16,
+   "baseName": "Giant",
+   "tier": "T1",
+   "level": 18,
+   "title": "The Ilessan Giant",
+   "size": 2.4,
+   "hpX": 12,
+   "dmgX": 3,
+   "armourAdd": -4,
+   "el": null,
+   "moveset": {
+    "p1": [
+     "heavy",
+     "charge",
+     "slam",
+     "circles"
+    ],
+    "p2": [
+     "heavy",
+     "slam",
+     "donut",
+     "stack"
+    ]
+   },
+   "signature2": "slam",
+   "kin": [
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 16,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 10,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 16,
+     "k": "shield",
+     "size": 0.6
+    }
+   ],
+   "pixel": {
+    "x": 237,
+    "y": 91,
+    "climate": 230,
+    "n": 1285,
+    "i": 785
+   }
+  },
+  {
+   "region": 60,
+   "name": "Ilessan Hills",
+   "slot": "b",
+   "base": 38,
+   "baseName": "Ice Atronach",
+   "tier": "T2",
+   "level": 22,
+   "title": "The Ilessan Rime",
+   "size": 3,
+   "hpX": 15,
+   "dmgX": 3.5,
+   "armourAdd": -6,
+   "el": "frost",
+   "moveset": {
+    "p1": [
+     "heavy",
+     "line",
+     "circles",
+     "drink"
+    ],
+    "p2": [
+     "line",
+     "donut",
+     "spread",
+     "buster",
+     "drink"
+    ]
+   },
+   "signature2": null,
+   "kin": [
+    {
+     "t": 1,
+     "k": "kin",
+     "size": 1
+    },
+    {
+     "t": 38,
+     "k": "kin",
+     "size": 0.6
+    },
+    {
+     "t": 128,
+     "k": "caster",
+     "size": 1
+    },
+    {
+     "t": 36,
+     "k": "shield",
+     "size": 0.8
+    }
+   ],
+   "pixel": {
+    "x": 239,
+    "y": 80,
+    "climate": 230,
+    "n": 1285,
+    "i": 525
+   }
+  }
+ ]
+}

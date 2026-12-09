@@ -1,0 +1,256 @@
+Quest: TEMPLE3
+DisplayName: Missionary Work
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>             While we have plenty of hands-on work to do,
+<ce>           we must not fail to share the basic teachings of
+<ce>                 __questgiver_. We must bring in more
+<ce>              who are ready for conversion to our faith.
+<ce>            Can you take on a preaching assignment, %pcn?
+
+RefuseQuest:  [1001]
+<ce>                       [You hear a tired sigh]
+<ce>
+<ce>                   Are you even paying attention to
+<ce>                   the doctrines of __questgiver_?
+
+AcceptQuest:  [1002]
+<ce>             Splendid. You are assigned to preach in two
+<ce>               residences where locals have been asking
+<ce>                 questions about our faith: _house1_
+<ce>               and _house2_. They're here in __house1_.
+<ce>                   Good luck on your mission. Speak
+<ce>                 with the authority of __questgiver_.
+<ce>              Have it done within twenty-four hours. Ah!
+<ce>              I almost forgot. Take this _item_ in case
+<ce>                   a potential convert springs up.
+
+QuestComplete:  [1004]
+<ce>               I thank %god for your timely help, %pcn.
+<ce>          I will make sure the right people hear about your
+<ce>      dedication. Meanwhile, take this as a sign of recognition.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ wants me to go to _house1_  and _house2_ 
+ and preach about __questgiver_ teachings to potential
+ converts. I need to be done with my task in one day. 
+
+Message:  1011
+<ce>                "Hello, %pcn! I had been expecting you
+<ce>                      to arrive any minute now.
+<ce>                 Care to tell me about the teachings
+<ce>                     of __questgiver_ in detail?"
+
+Message:  1012
+<ce>                     You think before responding.
+<ce>          What would be the better approach? Perhaps talking
+<ce>         about __questgiver_'s core teachings and philosophy?
+<ce>         Maybe it would be better to talk about the material
+<ce>                  benefits of joining __questgiver_.
+<ce>
+<ce>                  Is theology better than appealing
+<ce>                     to status in this situation?
+
+Message:  1013
+<ce>         Your skill with words is well-placed. You deliver a
+<ce>             speech worthy of __questgiver_'s reputation.
+<ce>
+<ce>            "Interesting discussion. Thank you for coming,
+<ce>            %pcn. I think it's time I visit __questgiver_
+<ce>               after all. I will pray for your safety."
+
+Message:  1014
+<ce>             You begin to preach but make little headway.
+<ce>               Perhaps _questgiver_ needed someone more
+<ce>                  skilled with words than yourself.
+<ce>
+<ce>           "Sorry, but if __questgiver_'s teachings are as
+<ce>      uninspiring as what I just heard, my interest in religion
+<ce>         will remain low. I've had enough of this. Good day."
+
+Message:  1015
+<ce>           You decide to promulgate the benefits of joining
+<ce>           __questgiver_ over other guilds and holy orders.
+<ce>
+<ce>         "Hmm, that is quite appealing. I admit I don't know
+<ce>         so much about the doctrines, but you've won me over.
+<ce>                  I'll visit __questgiver_ today and
+<ce>                see what becoming a patron requires."
+
+Message:  1016
+<ce>           You decide to promulgate the benefits of joining
+<ce>           __questgiver_ over other guilds and holy orders.
+<ce>
+<ce>              "No, this is a waste of my time. Even the
+<ce>              Fighters Guild can provide what you offer.
+<ce>                    No more wasting my time, %pcn.
+
+Message:  1017
+<ce>                You give _local2_ a _item_ filled with
+<ce>              holy power, and %g1 beams with happiness.
+<ce>              Afterwards, you speak of building a better
+<ce>                      life within __questgiver_.
+<ce>
+<ce>      "You've won me over! I never expected such heartfelt words
+<ce>          from a member of __questgiver_. %god be with you."
+
+Message:  1018
+<ce>                 "Hello, %pcn. Thank you for coming.
+<ce>                 My interest in __questgiver_ is that
+<ce>               I really want to see whether there's any
+<ce>                        decency left in %crn."
+
+Message:  1019
+<ce>                    You quickly think about how to
+<ce>                          impress _local2_.
+<ce>                Do you talk about %g3 troubled past or
+<ce>                        %g3 present problems?
+
+Message:  1020
+<ce>              You appeal to _local2_ and talk about %g3
+<ce>             current problems with the same confidence a
+<ce>                          friend would have.
+<ce>
+<ce>            "Oh, all I really needed were some kind words.
+<ce>                    You're worth your salt, %pcn.
+<ce>              Thank you for taking the time to help me."
+
+Message:  1021
+<ce>              You try to talk about _local2_'s problems
+<ce>          but fail to speak with any confidence whatsoever.
+<ce>
+<ce>                   "Ha! Tell me when __questgiver_
+<ce>    actually sends a messenger. You're just an impostor. Begone."
+
+Message:  1023
+<ce>        You notice how miserable this resident appears to be.
+<ce>
+<ce>                         Do you offer _item_?
+
+Message:  1024
+<ce>    Who knows whether this is the right place to leave the _item_?
+<ce>      There could be others more needy or receptive to the gift.
+<ce>      As _local2_ sees nothing forthcoming, %g1 responds with a
+<ce>            look of disgust. You are promptly shooed away.
+
+QBN:
+Item _reward_ gold range 150 to 380
+Item _item_ religious
+
+Person _questgiver_ group Questor male
+Person _local1_ group Resident2
+Person _local2_ group Resident1
+Place _house1_ local house
+Place _house2_ local house
+
+Clock _timer_ 1.00:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    get item _item_
+    place npc _local1_ at _house1_
+    place npc _local2_ at _house2_
+
+_skill1_ task:
+    when skill Etiquette is at least 25
+
+_skill2_ task:
+    when skill Mercantile is at least 25
+
+_skill3_ task:
+    when skill Streetwise is at least 25
+
+_begin1_ task:
+    clicked npc _local1_
+    say 1011
+    prompt 1012 yes _etiq_ no _merc_
+
+variable _etiq_
+variable _merc_
+variable _pick_
+variable _street_
+variable _Q1_
+variable _Q2_
+
+_success1_ task:
+    when _skill1_ and _etiq_
+    say 1013
+    hide npc _local1_
+
+_failure1_ task:
+    when _etiq_ and not _skill1_
+    say 1014
+    hide npc _local1_
+    hide npc _local2_
+    end quest
+
+_success2_ task:
+    when _skill2_ and _merc_
+    say 1015
+    hide npc _local1_
+
+_failure2_ task:
+    when _merc_ and not _skill2_
+    say 1016
+    hide npc _local1_
+    hide npc _local2_
+    end quest
+
+_begin2_ task:
+    clicked npc _local2_
+    say 1018
+    prompt 1019 yes _pick_ no _street_
+
+_junction1_ task:
+    when _pick_
+    prompt 1023 yes _Q1_ no _Q2_
+
+_success4_ task:
+    when _skill3_ and _street_
+    say 1020
+    hide npc _local2_
+    make _item_ permanent
+
+_failure3_ task:
+    when _street_ and not _skill3_
+    say 1021
+    hide npc _local2_
+    hide npc _local1_
+    end quest
+
+_success3_ task:
+    when _Q1_
+    say 1017
+    take _item_ from pc
+    hide npc _local2_
+
+_failure4_ task:
+    when _Q2_
+    say 1024
+    hide npc _local2_
+    hide npc _local1_
+    end quest
+
+_victory_ task:
+    when _success1_ and _success3_ and _qgclicked_
+    when _success2_ and _success3_ and _qgclicked_
+    when _success1_ and _success4_ and _qgclicked_
+    when _success2_ and _success4_ and _qgclicked_
+    give pc _reward_
+    change repute with _questgiver_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _success1_ and not _success2_
+    when _qgclicked_ and not _success3_ and not _success4_
+    clear _qgclicked_ _clearclick_

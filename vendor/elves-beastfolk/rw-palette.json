@@ -1,0 +1,1044 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "elves-beastfolk",
+ "version": "1.1",
+ "law": "src/world/flatReplace/placed.js placedFlat over apply.js flatSwapOf (the same swap the rule packs reach; Rust twin crates/tuo-world/src/flat_replace/placed.rs)",
+ "record": {
+  "placed_by": "rw",
+  "flat": "<id> (the rule this entry instantiates)",
+  "at": "[x, y, z] (scene frame)",
+  "yaw": "<degrees>",
+  "settings": "{}"
+ },
+ "note": "The pack is resources only - it names no races and places nobody of its own, so every entry here is a picture an author stands by hand. The talk portrait ships with each record that has one.",
+ "textures": [
+  "vendor/elves-beastfolk/Textures/1300_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300000-0.png",
+  "vendor/elves-beastfolk/Textures/1300_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300001-0.png",
+  "vendor/elves-beastfolk/Textures/1300_2-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300002-0.png",
+  "vendor/elves-beastfolk/Textures/1300_3-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300003-0.png",
+  "vendor/elves-beastfolk/Textures/1300_4-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300004-0.png",
+  "vendor/elves-beastfolk/Textures/1300_5-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300005-0.png",
+  "vendor/elves-beastfolk/Textures/1300_6-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300006-0.png",
+  "vendor/elves-beastfolk/Textures/1300_7-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300007-0.png",
+  "vendor/elves-beastfolk/Textures/1300_8-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300008-0.png",
+  "vendor/elves-beastfolk/Textures/1300_9-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300009-0.png",
+  "vendor/elves-beastfolk/Textures/1300_10-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300010-0.png",
+  "vendor/elves-beastfolk/Textures/1301_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301000-0.png",
+  "vendor/elves-beastfolk/Textures/1301_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301001-0.png",
+  "vendor/elves-beastfolk/Textures/1301_2-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301002-0.png",
+  "vendor/elves-beastfolk/Textures/1301_3-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301003-0.png",
+  "vendor/elves-beastfolk/Textures/1301_4-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301004-0.png",
+  "vendor/elves-beastfolk/Textures/1302_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302000-0.png",
+  "vendor/elves-beastfolk/Textures/1302_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302001-0.png",
+  "vendor/elves-beastfolk/Textures/1302_2-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302002-0.png",
+  "vendor/elves-beastfolk/Textures/1302_3-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302003-0.png",
+  "vendor/elves-beastfolk/Textures/1303_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303000-0.png",
+  "vendor/elves-beastfolk/Textures/1303_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303001-0.png",
+  "vendor/elves-beastfolk/Textures/1303_2-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303002-0.png",
+  "vendor/elves-beastfolk/Textures/1303_3-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303003-0.png",
+  "vendor/elves-beastfolk/Textures/1304_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304000-0.png",
+  "vendor/elves-beastfolk/Textures/1304_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304001-0.png",
+  "vendor/elves-beastfolk/Textures/1304_2-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304002-0.png",
+  "vendor/elves-beastfolk/Textures/1304_3-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304003-0.png",
+  "vendor/elves-beastfolk/Textures/1304_4-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304004-0.png",
+  "vendor/elves-beastfolk/Textures/1304_5-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304005-0.png",
+  "vendor/elves-beastfolk/Textures/1305_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1305000-0.png",
+  "vendor/elves-beastfolk/Textures/1305_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1305001-0.png",
+  "vendor/elves-beastfolk/Textures/1306_0-0.png",
+  "vendor/elves-beastfolk/Textures/1306_0-1.png",
+  "vendor/elves-beastfolk/Textures/1306_0-2.png",
+  "vendor/elves-beastfolk/Textures/1306_0-3.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1306000-0.png",
+  "vendor/elves-beastfolk/Textures/1306_1-0.png",
+  "vendor/elves-beastfolk/Textures/1306_1-1.png",
+  "vendor/elves-beastfolk/Textures/1306_1-2.png",
+  "vendor/elves-beastfolk/Textures/1306_1-3.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1306001-0.png",
+  "vendor/elves-beastfolk/Textures/1306_2-0.png",
+  "vendor/elves-beastfolk/Textures/1306_2-1.png",
+  "vendor/elves-beastfolk/Textures/1306_2-2.png",
+  "vendor/elves-beastfolk/Textures/1306_2-3.png",
+  "vendor/elves-beastfolk/Textures/1306_2-4.png",
+  "vendor/elves-beastfolk/Textures/1306_2-5.png",
+  "vendor/elves-beastfolk/Textures/1306_2-6.png",
+  "vendor/elves-beastfolk/Textures/1306_2-7.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1306002-0.png",
+  "vendor/elves-beastfolk/Textures/1307_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307000-0.png",
+  "vendor/elves-beastfolk/Textures/1307_1-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307001-0.png",
+  "vendor/elves-beastfolk/Textures/1307_2-0.png",
+  "vendor/elves-beastfolk/Textures/1307_2-1.png",
+  "vendor/elves-beastfolk/Textures/1307_2-2.png",
+  "vendor/elves-beastfolk/Textures/1307_2-3.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307002-0.png",
+  "vendor/elves-beastfolk/Textures/1307_3-0.png",
+  "vendor/elves-beastfolk/Textures/1307_3-1.png",
+  "vendor/elves-beastfolk/Textures/1307_3-2.png",
+  "vendor/elves-beastfolk/Textures/1307_3-3.png",
+  "vendor/elves-beastfolk/Textures/1307_3-4.png",
+  "vendor/elves-beastfolk/Textures/1307_4-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307004-0.png",
+  "vendor/elves-beastfolk/Textures/1307_5-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307005-0.png",
+  "vendor/elves-beastfolk/Textures/1307_6-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307006-0.png",
+  "vendor/elves-beastfolk/Textures/1308_0-0.png",
+  "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1308000-0.png"
+ ],
+ "flats": [
+  {
+   "id": "elves-beastfolk.1300_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_0-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1300000
+  },
+  {
+   "id": "elves-beastfolk.1300_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_1-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1300001
+  },
+  {
+   "id": "elves-beastfolk.1300_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.2",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_2-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_2-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 2,
+   "frames": 1,
+   "portrait": 1300002
+  },
+  {
+   "id": "elves-beastfolk.1300_3",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.3",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_3-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300003-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_3-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 3,
+   "frames": 1,
+   "portrait": 1300003
+  },
+  {
+   "id": "elves-beastfolk.1300_4",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.4",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_4-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300004-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_4-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 4,
+   "frames": 1,
+   "portrait": 1300004
+  },
+  {
+   "id": "elves-beastfolk.1300_5",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.5",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_5-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300005-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_5-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 5,
+   "frames": 1,
+   "portrait": 1300005
+  },
+  {
+   "id": "elves-beastfolk.1300_6",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.6",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_6-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300006-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_6-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 6,
+   "frames": 1,
+   "portrait": 1300006
+  },
+  {
+   "id": "elves-beastfolk.1300_7",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.7",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_7-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300007-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_7-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 7,
+   "frames": 1,
+   "portrait": 1300007
+  },
+  {
+   "id": "elves-beastfolk.1300_8",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.8",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_8-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300008-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_8-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 8,
+   "frames": 1,
+   "portrait": 1300008
+  },
+  {
+   "id": "elves-beastfolk.1300_9",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.9",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_9-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300009-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_9-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 9,
+   "frames": 1,
+   "portrait": 1300009
+  },
+  {
+   "id": "elves-beastfolk.1300_10",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1300.10",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1300_10-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1300010-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1300_10-0.png",
+   "settings": {},
+   "archive": 1300,
+   "record": 10,
+   "frames": 1,
+   "portrait": 1300010
+  },
+  {
+   "id": "elves-beastfolk.1301_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1301.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1301_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1301_0-0.png",
+   "settings": {},
+   "archive": 1301,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1301000
+  },
+  {
+   "id": "elves-beastfolk.1301_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1301.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1301_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1301_1-0.png",
+   "settings": {},
+   "archive": 1301,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1301001
+  },
+  {
+   "id": "elves-beastfolk.1301_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1301.2",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1301_2-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1301_2-0.png",
+   "settings": {},
+   "archive": 1301,
+   "record": 2,
+   "frames": 1,
+   "portrait": 1301002
+  },
+  {
+   "id": "elves-beastfolk.1301_3",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1301.3",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1301_3-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301003-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1301_3-0.png",
+   "settings": {},
+   "archive": 1301,
+   "record": 3,
+   "frames": 1,
+   "portrait": 1301003
+  },
+  {
+   "id": "elves-beastfolk.1301_4",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1301.4",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1301_4-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1301004-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1301_4-0.png",
+   "settings": {},
+   "archive": 1301,
+   "record": 4,
+   "frames": 1,
+   "portrait": 1301004
+  },
+  {
+   "id": "elves-beastfolk.1302_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1302.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1302_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1302_0-0.png",
+   "settings": {},
+   "archive": 1302,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1302000
+  },
+  {
+   "id": "elves-beastfolk.1302_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1302.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1302_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1302_1-0.png",
+   "settings": {},
+   "archive": 1302,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1302001
+  },
+  {
+   "id": "elves-beastfolk.1302_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1302.2",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1302_2-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1302_2-0.png",
+   "settings": {},
+   "archive": 1302,
+   "record": 2,
+   "frames": 1,
+   "portrait": 1302002
+  },
+  {
+   "id": "elves-beastfolk.1302_3",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1302.3",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1302_3-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1302003-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1302_3-0.png",
+   "settings": {},
+   "archive": 1302,
+   "record": 3,
+   "frames": 1,
+   "portrait": 1302003
+  },
+  {
+   "id": "elves-beastfolk.1303_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1303.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1303_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1303_0-0.png",
+   "settings": {},
+   "archive": 1303,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1303000
+  },
+  {
+   "id": "elves-beastfolk.1303_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1303.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1303_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1303_1-0.png",
+   "settings": {},
+   "archive": 1303,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1303001
+  },
+  {
+   "id": "elves-beastfolk.1303_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1303.2",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1303_2-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1303_2-0.png",
+   "settings": {},
+   "archive": 1303,
+   "record": 2,
+   "frames": 1,
+   "portrait": 1303002
+  },
+  {
+   "id": "elves-beastfolk.1303_3",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1303.3",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1303_3-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1303003-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1303_3-0.png",
+   "settings": {},
+   "archive": 1303,
+   "record": 3,
+   "frames": 1,
+   "portrait": 1303003
+  },
+  {
+   "id": "elves-beastfolk.1304_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1304.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1304_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1304_0-0.png",
+   "settings": {},
+   "archive": 1304,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1304000
+  },
+  {
+   "id": "elves-beastfolk.1304_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1304.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1304_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1304_1-0.png",
+   "settings": {},
+   "archive": 1304,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1304001
+  },
+  {
+   "id": "elves-beastfolk.1304_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1304.2",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1304_2-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1304_2-0.png",
+   "settings": {},
+   "archive": 1304,
+   "record": 2,
+   "frames": 1,
+   "portrait": 1304002
+  },
+  {
+   "id": "elves-beastfolk.1304_3",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1304.3",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1304_3-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304003-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1304_3-0.png",
+   "settings": {},
+   "archive": 1304,
+   "record": 3,
+   "frames": 1,
+   "portrait": 1304003
+  },
+  {
+   "id": "elves-beastfolk.1304_4",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1304.4",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1304_4-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304004-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1304_4-0.png",
+   "settings": {},
+   "archive": 1304,
+   "record": 4,
+   "frames": 1,
+   "portrait": 1304004
+  },
+  {
+   "id": "elves-beastfolk.1304_5",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1304.5",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1304_5-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1304005-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1304_5-0.png",
+   "settings": {},
+   "archive": 1304,
+   "record": 5,
+   "frames": 1,
+   "portrait": 1304005
+  },
+  {
+   "id": "elves-beastfolk.1305_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1305.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1305_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1305000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1305_0-0.png",
+   "settings": {},
+   "archive": 1305,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1305000
+  },
+  {
+   "id": "elves-beastfolk.1305_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1305.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1305_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1305001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1305_1-0.png",
+   "settings": {},
+   "archive": 1305,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1305001
+  },
+  {
+   "id": "elves-beastfolk.1306_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1306.0 (4 frames)",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1306_0-0.png",
+    "vendor/elves-beastfolk/Textures/1306_0-1.png",
+    "vendor/elves-beastfolk/Textures/1306_0-2.png",
+    "vendor/elves-beastfolk/Textures/1306_0-3.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1306000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1306_0-0.png",
+   "settings": {},
+   "archive": 1306,
+   "record": 0,
+   "frames": 4,
+   "portrait": 1306000
+  },
+  {
+   "id": "elves-beastfolk.1306_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1306.1 (4 frames)",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1306_1-0.png",
+    "vendor/elves-beastfolk/Textures/1306_1-1.png",
+    "vendor/elves-beastfolk/Textures/1306_1-2.png",
+    "vendor/elves-beastfolk/Textures/1306_1-3.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1306001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1306_1-0.png",
+   "settings": {},
+   "archive": 1306,
+   "record": 1,
+   "frames": 4,
+   "portrait": 1306001
+  },
+  {
+   "id": "elves-beastfolk.1306_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1306.2 (8 frames)",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1306_2-0.png",
+    "vendor/elves-beastfolk/Textures/1306_2-1.png",
+    "vendor/elves-beastfolk/Textures/1306_2-2.png",
+    "vendor/elves-beastfolk/Textures/1306_2-3.png",
+    "vendor/elves-beastfolk/Textures/1306_2-4.png",
+    "vendor/elves-beastfolk/Textures/1306_2-5.png",
+    "vendor/elves-beastfolk/Textures/1306_2-6.png",
+    "vendor/elves-beastfolk/Textures/1306_2-7.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1306002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1306_2-0.png",
+   "settings": {},
+   "archive": 1306,
+   "record": 2,
+   "frames": 8,
+   "portrait": 1306002
+  },
+  {
+   "id": "elves-beastfolk.1307_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_0-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1307000
+  },
+  {
+   "id": "elves-beastfolk.1307_1",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.1",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_1-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307001-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_1-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 1,
+   "frames": 1,
+   "portrait": 1307001
+  },
+  {
+   "id": "elves-beastfolk.1307_2",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.2 (4 frames)",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_2-0.png",
+    "vendor/elves-beastfolk/Textures/1307_2-1.png",
+    "vendor/elves-beastfolk/Textures/1307_2-2.png",
+    "vendor/elves-beastfolk/Textures/1307_2-3.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307002-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_2-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 2,
+   "frames": 4,
+   "portrait": 1307002
+  },
+  {
+   "id": "elves-beastfolk.1307_3",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.3 (5 frames)",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_3-0.png",
+    "vendor/elves-beastfolk/Textures/1307_3-1.png",
+    "vendor/elves-beastfolk/Textures/1307_3-2.png",
+    "vendor/elves-beastfolk/Textures/1307_3-3.png",
+    "vendor/elves-beastfolk/Textures/1307_3-4.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_3-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 3,
+   "frames": 5
+  },
+  {
+   "id": "elves-beastfolk.1307_4",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.4",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_4-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307004-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_4-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 4,
+   "frames": 1,
+   "portrait": 1307004
+  },
+  {
+   "id": "elves-beastfolk.1307_5",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.5",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_5-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307005-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_5-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 5,
+   "frames": 1,
+   "portrait": 1307005
+  },
+  {
+   "id": "elves-beastfolk.1307_6",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1307.6",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1307_6-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1307006-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1307_6-0.png",
+   "settings": {},
+   "archive": 1307,
+   "record": 6,
+   "frames": 1,
+   "portrait": 1307006
+  },
+  {
+   "id": "elves-beastfolk.1308_0",
+   "kind": "flat",
+   "title": "Elves & Beastfolk - Resources 1308.0",
+   "law": "src/world/flatReplace/placed.js placedFlat",
+   "assets": [
+    "vendor/elves-beastfolk/Textures/1308_0-0.png",
+    "vendor/elves-beastfolk/Textures/CifRci/TFAC00I0.RCI_1308000-0.png"
+   ],
+   "target": "a point on the ground; the billboard stands base-anchored on it and faces the eye",
+   "attach": [
+    "floor",
+    "point"
+   ],
+   "preview": "vendor/elves-beastfolk/Textures/1308_0-0.png",
+   "settings": {},
+   "archive": 1308,
+   "record": 0,
+   "frames": 1,
+   "portrait": 1308000
+  }
+ ]
+}

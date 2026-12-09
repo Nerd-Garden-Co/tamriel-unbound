@@ -1,0 +1,172 @@
+Quest: AZCULTEXITFARM_FARMHOMEGOOD3
+    DisplayName: SIGIL Farmhomes Encounter 3 - Good 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Group of hunters made this small 
+<ce> meadow as their resting site. 
+<ce> Hunters welcome you to stay with them
+<ce> and rest together. 
+<ce>
+<ce> Maybe they expect visitors from
+<ce> a minute to a minute and want
+<ce> someone to help with defense. 
+
+Message:  1021
+<ce> Danger has passed you by.
+
+
+QBN: 
+Foe _ally11_ is Archer
+Foe _ally12_ is Archer
+Foe _ally13_ is Archer
+Foe _ene1_ is 2 Grizzley_bear
+Foe _ene2_ is Giant
+Foe _ene3_ is 2 Spider
+
+Clock _cooldown_ 00:18
+Clock _wave_ 00:03
+Clock _talk_ 00:00
+Clock _dood_ 00:00
+
+---- Quest startup
+
+    start timer _cooldown_
+    start timer _wave_
+    start timer _talk_
+    create foe _ally11_ every 0 minutes 1 times with 100% success
+    restrain foe _ally11_
+    create foe _ally12_ every 0 minutes 1 times with 100% success
+    restrain foe _ally12_
+    create foe _ally13_ every 0 minutes 1 times with 100% success
+    restrain foe _ally13_
+    pick one of _A1_ _A2_ _A3_ 
+    pick one of _invade_ _noinvade_ 
+
+_talk_ task:
+    say 1020 
+
+variable _wave_ 
+variable _A1_ 
+variable _A2_ 
+variable _A3_ 
+variable _invade_ 
+variable _noinvade_
+
+_talk2_ task:
+    when _noinvade_ and _wave_
+    say 1021
+    
+_outcome1_ task:
+    when _A1_ and _invade_ and _wave_ 
+    start timer _dood_
+    start task _teamfight1_
+    create foe _ene1_ every 0 minutes 1 times with 100% success
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _ally11_ infighting true
+    change foe _ally11_ team 1
+    change foe _ally12_ infighting true
+    change foe _ally12_ team 1
+    change foe _ally13_ infighting true
+    change foe _ally13_ team 1
+    change foe _ene1_ infighting true
+    change foe _ene1_ team 0
+    clear _teamfight1_
+
+_outcome2_ task:
+    when _A2_ and _invade_ and _wave_ 
+    start timer _dood_
+    start task _teamfight2_
+    create foe _ene2_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _ally11_ infighting true
+    change foe _ally11_ team 1
+    change foe _ally12_ infighting true
+    change foe _ally12_ team 1
+    change foe _ally13_ infighting true
+    change foe _ally13_ team 1
+    change foe _ene2_ infighting true
+    change foe _ene2_ team 0
+    clear _teamfight2_
+
+_outcome3_ task:
+    when _A3_ and _invade_ and _wave_ 
+    start timer _dood_
+    start task _teamfight3_
+    create foe _ene3_ every 0 minutes 1 times with 100% success
+
+_teamfight3_ task:
+    daily from 00:00 to 23:59
+    change foe _ally11_ infighting true
+    change foe _ally11_ team 1
+    change foe _ally12_ infighting true
+    change foe _ally12_ team 1
+    change foe _ally13_ infighting true
+    change foe _ally13_ team 1
+    change foe _ene3_ infighting true
+    change foe _ene3_ team 0
+    clear _teamfight3_
+
+_kill1_ task:
+    killed 2 _ene1_
+    restrain foe _ally11_
+    restrain foe _ally12_
+    restrain foe _ally13_
+
+_kill2_ task:
+    killed _ene2_
+    restrain foe _ally11_
+    restrain foe _ally12_
+    restrain foe _ally13_
+
+_kill3_ task:
+    killed 2 _ene3_
+    restrain foe _ally11_
+    restrain foe _ally12_
+    restrain foe _ally13_
+
+_injury1_ task:
+    injured _ally11_
+    cast Heal spell on _ally11_
+    cast Orc_Strength spell on _ally11_
+    clear _injury1_
+
+_injury2_ task:
+    injured _ally12_
+    cast Heal spell on _ally12_
+    cast Orc_Strength spell on _ally12_
+    clear _injury2_
+
+_injury3_ task:
+    injured _ally13_
+    cast Heal spell on _ally13_
+    cast Orc_Strength spell on _ally13_
+    clear _injury3_
+
+_dood_ task:
+    play sound belltower every 0 minutes 1 times
+    clear _dood_ 
+
+_cooldown_ task:
+    end quest
+

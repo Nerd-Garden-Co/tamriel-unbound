@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "rosys-resources",
+  "title": "DIEP - Rosy's Resources",
+  "version": "1.1",
+  "author": "RosyTheRascal, PRAEst76, BenGamey974 & AlexanderSig",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Rosy's Resources: the DIEP furniture and props (71 models, 147 pictures) drawn from the pack's own meshes wherever a layout or a player places them; the recoloured beds rest the player as Daggerfall's do (Nexus 1053). The player-housing catalogue reads the same pieces."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The DIEP's custom resources as data: 71 prefabs with their meshes and materials, 147 pictures, 6 billboard scales and the organ clip, out of the shipped bundle; the assembly's three activations restated (beds rest, the organ plays, the cell doors step to their markers)",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/rosys-resources/README.md",
+    "contact": "RosyTheRascal, PRAEst76, BenGamey974 & AlexanderSig (DfU Lysandus Tomb Discord Server)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1053"
+  },
+  "registry": {
+    "takes": "71 prefabs (Models/: meshes, materials, index), 147 pictures lossless (Textures/), 6 billboard xml as scales, the organ clip remuxed to Ogg, the manifest verbatim, the assembly byte for byte with its IL dump (il/, read never run); the activation table restated as data (src/world/rosysResources.js)",
+    "upstream": "RosyTheRascal, PRAEst76, BenGamey974 & AlexanderSig",
+    "readFrom": "shipped `.zip` `Rosy's Resources-Windows-1053-1-1-2026-06-21T15-00Z` (Nexus 1053; bundle sha256 f8baafa0814778ac), read with the tree's UnityFS reader by tools/rosysResourcesExtract.mjs",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive",
+    "slice": "M2-13 (DIRECTIVE 42 d)",
+    "sourceRecord": "-"
+  }
+}

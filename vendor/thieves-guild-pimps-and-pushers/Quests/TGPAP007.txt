@@ -1,0 +1,371 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP007
+-- Written for Daggerfall Unity by Harbinger451
+Quest: TGPAP007
+DisplayName: Deliver Assorted Drugs Locally
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> %pcf, I got a job for ya if
+<ce> you're interested. A few little
+<ce> packages need deliverin' locally
+<ce> an' the payments collected.
+<ce> What do you say?
+
+RefuseQuest:  [1001]
+<ce> Don't do me any favors, pal.
+
+AcceptQuest:  [1002]
+<ce> Great. Here's the packages, and
+<ce> here's a list of which goes where
+<ce> an' to whom. Needless to say,
+<ce> these are highly illegal so don't get
+<ce> caught with them in your possession.
+<ce> Your reward will be generous, but be sure
+<ce> to get back here before =qtime_ days is out.
+<ce>
+<ce> Fair warning, though. The Wharf Rats are
+<ce> tryin' t' muscle in our action an' have
+<ce> been disruptin' our drug deliveries,
+<ce> so watch your back.
+
+QuestFail:  [1003]
+<ce> Where's the 1700 gold ya owe?
+<ce> What? Ya spent it?
+<ce> Not good enough, %pcn!
+<ce> Get out o' me sight ya thievin' worm!
+
+QuestComplete:  [1004]
+<ce> I'm glad you made it back. These
+<ce> amateurs don't stand a chance against
+<ce> our organization. Here's _reward_ gold
+<ce> for your efforts. Good job, %pcf.
+
+RumorsDuringQuest:  [1005]
+I hear the Thieves Guild is having some trouble with those upstart Wharf Rats.
+
+RumorsPostfailure:  [1006]
+It looks like the Thieves Guild is going to have to give up its monopoly on the drugs trade in %reg.
+
+RumorsPostsuccess:  [1007]
+The Thieves Guild seems to have quashed those rival smugglers that were giving them trouble.
+
+QuestorPostsuccess:  [1008]
+Hey, good old %pcn, I remember you. My reliable courier.
+
+QuestorPostfailure:  [1009]
+So, the drug dealer who can't deliver the goods returns. What do you want?
+
+QuestLogEntry:  [1010]
+%qdt:
+ I have =qtime_ days to deliver an
+ assortment of drugs to various
+ people in town. Five drugs to five
+ different people and collect their payments 
+ as detailed in a note I was given.
+ I should watch out for the Wharf Rats
+ who have been disrupting our deliveries,
+ but once I've got all the payments
+ I must return to _questgiver_ of
+ ==questgiver_.
+
+Message:  1011
+<ce> Finally ... been waiting ages for this!
+<ce> Make it quick and keep it subtle.
+<ce> Here's your gold, and there's my Indulcet.
+<ce> Nice! Pleasure doing business with you.
+
+Message:  1012
+<ce> You from the Thieves Guild, right?
+<ce> Great, let's do the exchange.
+<ce> Gold for you and Sursum for me,
+<ce> deal done.
+
+Message:  1013
+<ce> Well, it's about time you showed up.
+<ce> Quick, let's get this deal done and
+<ce> part ways. Here's your 300 gold, and
+<ce> I'll take my Quaesto Vil. Job done!
+
+Message:  1014
+<ce> Was wondering when you'd show up.
+<ce> Make it fast. Here's your gold, now
+<ce> give me my Aegrotat! Thank you. By
+<ce> the gods I need this.
+
+Message:  1015
+<ce> Oh, I need this bad. Here's your payment
+<ce> so give me the Moon Sugar... give it to me!
+<ce> Now go away before someone sees you!
+
+Message:  1016
+<ce> Didn't I say "as soon as possible"?
+<ce> What?
+<ce> I didn't? Well, AS SOON AS POSSIBLE!
+
+Message:  1017
+<ce> You have successfully delivered all the drugs
+<ce> and collected each payment.
+<ce> You must now report back to _questgiver_
+<ce> to get your reward.
+
+Message:  1018
+<ce> You have failed to complete your drug
+<ce> delivery task in time.
+<ce> 
+<ce> You have gone down in the estimation
+<ce> of the Thieves Guild.
+
+Message:  1019
+<ce> Some sneaky snitch witnessed your drug
+<ce> deal and has reported you to the authorities!
+
+Message:  1020
+%qdt:
+ I delivered an assortment of drugs
+ to various local contacts for the
+ Thieves Guild in ___questgiver_
+ and was rewarded _reward_ gold pieces
+ for my efforts.
+
+Message:  1030
+%pcn --
+ 
+ Indulcet, _contact1_ at __contact1_, 350
+ Sursum, _contact2_ at __contact2_, 350
+ Quaesto Vil, _contact3_ at __contact3_, 300
+ Aegrotat, _contact4_ at __contact4_, 300
+ Moon Sugar, _contact5_ at __contact5_, 400
+ 
+<ce> Watch your back,
+<ce> 
+<ce> _questgiver_
+
+Message:  1035
+<ce> When are you Thieves Guild fancies goin'
+<ce> to learn that we control the drugs
+<ce> business in %reg?
+
+
+QBN:
+Item _indulcet_ item class 0 subclass 560
+Item _sursum_ item class 0 subclass 561
+Item _quaestovil_ item class 0 subclass 562
+Item _Aegrotat_ item class 0 subclass 563
+Item _moonsugar_ item class 0 subclass 565
+Item _payment1_ gold range 350 to 350
+Item _payment2_ gold range 350 to 350
+Item _payment3_ gold range 300 to 300
+Item _payment4_ gold range 300 to 300
+Item _payment5_ gold range 400 to 400
+Item _note_ letter used 1030
+Item _reward_ gold range 875 to 875
+
+Person _questgiver_ group Questor
+Person _contact1_ group Group_5.1 local
+Person _contact2_ group Local_3.0 local
+Person _contact3_ group Innkeeper local
+Person _contact4_ group Spellcaster local
+Person _contact5_ group Banker local
+
+
+Clock _qtime_ 3.00:00
+
+Foe _enemy_ is Nightblade
+
+--	Quest start-up:
+	start timer _qtime_ 
+	log 1010 step 0 
+	get item _indulcet_
+	get item _sursum_
+	get item _quaestovil_
+	get item _Aegrotat_
+	get item _moonsugar_
+	get item _note_
+	add dialog for person _contact1_
+	add dialog for person _contact2_
+	add dialog for person _contact3_
+	add dialog for person _contact4_
+	add dialog for person _contact5_
+	create foe _enemy_ every 120 minutes 24 times with 10% success 
+
+variable _qtime_
+variable _stealthy_
+
+_stweak_ task:
+	when skill Stealth is at least 0
+
+_staverage_ task:
+	when skill Stealth is at least 40
+
+_ststrong_ task:
+	when skill Stealth is at least 60
+
+_stverystrong_ task:
+	when skill Stealth is at least 80
+
+_stworstchance_ task:
+	when _stweak_ and not _staverage_
+
+_stevenchance_ task:
+	when _staverage_ and not _ststrong_
+
+_stgoodchance_ task:
+	when _ststrong_ and not _stverystrong_
+
+_stbestchance_ task:
+	when _stverystrong_
+
+_qgclicked_ task:
+	clicked npc _questgiver_
+
+_success1_ task:
+	toting _indulcet_ and _contact1_ clicked 
+	get item _payment1_ saying 1011
+
+_stealthcheck1.1_ task:
+	when _success1_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.2_ task:
+	when _success1_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.3_ task:
+	when _success1_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck1.4_ task:
+	when _success1_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_success2_ task:
+	toting _sursum_ and _contact2_ clicked 
+	get item _payment2_ saying 1012
+
+_stealthcheck2.1_ task:
+	when _success2_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck2.2_ task:
+	when _success2_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck2.3_ task:
+	when _success2_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck2.4_ task:
+	when _success2_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_success3_ task:
+	toting _quaestovil_ and _contact3_ clicked 
+	get item _payment3_ saying 1013
+
+_stealthcheck3.1_ task:
+	when _success3_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck3.2_ task:
+	when _success3_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck3.3_ task:
+	when _success3_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck3.4_ task:
+	when _success3_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_success4_ task:
+	toting _Aegrotat_ and _contact4_ clicked 
+	get item _payment4_ saying 1014
+
+_stealthcheck4.1_ task:
+	when _success4_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck4.2_ task:
+	when _success4_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck4.3_ task:
+	when _success4_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck4.4_ task:
+	when _success4_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_success5_ task:
+	toting _moonsugar_ and _contact5_ clicked 
+	get item _payment5_ saying 1015
+
+_stealthcheck5.1_ task:
+	when _success5_ and _stworstchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck5.2_ task:
+	when _success5_ and _stevenchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck5.3_ task:
+	when _success5_ and _stgoodchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_stealthcheck5.4_ task:
+	when _success5_ and _stbestchance_
+	pick one of _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _stealthy_ _unstealthy_
+
+_unstealthy_ task:
+	say 1019
+	legal repute -4
+
+_toosoon_ task:
+	when _qgclicked_ and not _deliverydone_
+	say 1016
+	clear _qgclicked_
+
+_deliverydone_ task:
+	when _success1_ and _success2_ and _success3_ and _success4_ and _success5_
+	say 1017
+
+_success6_ task:
+	when _qgclicked_ and _deliverydone_
+    pay 1700 money do _pcpaid_ otherwise do _pcpoor_
+
+_pcpaid_ task:
+    give pc _reward_
+    remove log step 0
+    log 1020 step 1
+    end quest
+
+_pcpoor_ task:
+    say 1003
+    remove log step 0
+    end quest
+
+_injuredenemy_ task:
+	injured _enemy_ 
+	say 1035 
+
+_timeout1_ task:
+	when _qtime_ and not _deliverydone_
+	say 1018
+	make _indulcet_ permanent
+	make _sursum_ permanent
+	make _quaestovil_ permanent
+	make _Aegrotat_ permanent	
+	make _moonsugar_ permanent
+	remove log step 0 
+	change repute with _questgiver_ by -3
+	end quest
+
+_timeout2_ task:
+	when _qtime_ and _deliverydone_ and not _success6_
+	say 1018
+	remove log step 0 
+	change repute with _questgiver_ by -3
+	end quest

@@ -1,0 +1,60 @@
+place_type,good,need_per_week,restock_days,pay_curve_id,unit_base,note
+city,grain,60,7,default,,the sink of everything
+city,wine,20,7,default,,
+city,iron,20,7,default,,
+city,wool,20,7,default,,
+city,spice,6,14,default,,
+city,silk,4,14,default,,
+city,rations,40,7,default,,
+city,potions,10,7,default,25,a ware lot's gold a lot - the shop's own pieces
+village,grain,10,7,premium,,pays a premium on wares
+village,iron,4,7,premium,,
+village,wool,6,7,premium,,
+village,potions,4,7,premium,25,
+village,ingot:iron,4,7,premium,,tools and nails
+hamlet,grain,6,7,premium,,
+hamlet,iron,2,7,premium,,
+hamlet,wool,4,7,premium,,
+hamlet,potions,2,7,premium,25,
+hamlet,ingot:iron,2,7,premium,,
+castle,iron,20,7,garrison,,siege x3 on iron/weapons/rations (event_mults)
+castle,grain,30,7,garrison,,
+castle,wine,10,7,garrison,,
+castle,weapons,6,14,garrison,40,
+castle,armor,4,14,garrison,50,
+castle,rations,40,7,garrison,,
+fort,iron,16,7,garrison,,the seat week's funding (fundFort) is the seat's own - untouched
+fort,weapons,8,14,garrison,40,
+fort,armor,6,14,garrison,50,
+fort,rations,60,7,garrison,,
+fort,log:oak,10,7,garrison,,timber
+temple,wine,8,7,default,,festival x2 on wine
+temple,grain,10,7,default,,
+temple,ingredients,6,7,default,10,
+temple,potions,6,7,default,25,
+temple,silk,2,14,default,,
+hall:fighters,weapons,8,14,default,40,steel and leather
+hall:fighters,armor,6,14,default,50,
+hall:mages,ingredients,10,7,default,10,reagents not relics
+hall:mages,potions,6,7,default,25,
+hall:thieves,stolen,6,7,default,15,the fence arm (T1's) prices a piece; the lot row is the hall's standing order
+hall:tuo,log:oak,8,7,default,,a TUO hall's timber
+hall:tuo,iron,6,7,default,,
+mine,log:oak,20,7,barter,,timber props
+mine,rations,30,7,barter,,
+mine,ingot:iron,6,7,barter,,tools
+mine,potions,4,7,barter,25,
+farm,ingot:iron,4,14,default,,tools and nails
+farm,iron,2,14,default,,
+port,stores,20,7,default,,the carpenter's stores (timber pitch canvas); the exchange's MAKES/WANTS stay the port's cargo law
+port,rations,40,7,default,,
+port,wood:resin,10,7,default,,pitch
+port,cloth:linen,10,7,default,,canvas
+lighthouse,wood:resin,4,14,default,,oil for the lamp
+lighthouse,rations,6,7,default,,bread for the keeper
+camp:lawful,rations,10,7,default,,
+camp:lawful,potions,4,7,default,25,
+camp:bandit,rations,10,7,default,,
+camp:bandit,potions,4,7,default,25,
+camp:bandit,stolen,6,7,default,15,no questions asked
+camp:bandit,weapons,4,14,default,40,raid camps buy weapons

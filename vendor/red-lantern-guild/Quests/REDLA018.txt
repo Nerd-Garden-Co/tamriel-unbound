@@ -1,0 +1,353 @@
+-- Quest: Red Lantern Guild Quest REDLA018
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: REDLA018
+DisplayName: Help the Blades Eliminate an Undead Army
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>               We've received word from the Blades again,
+<ce>                they've go another sensitive mission for
+<ce>                              you, %pcn.
+<ce>                They'd like to know if you can help them
+<ce>                  take down a rogue mage who's raising
+<ce>                 an army of the undead... or something.
+<ce>                            Interested?
+
+RefuseQuest:  [1001]
+<ce>                            Really, %pcn?
+<ce>                      Turning down the Blades!
+<ce>                 You really don't give a damn, do you!
+
+AcceptQuest:  [1002]
+<ce>                     A Blades contact called _agent_
+<ce>                     is at _tavern_ in __tavern_.
+<ce>                Go there and see what they want from you.
+<ce>                  This agent is a =agent_, apparently,
+<ce>                and you must greet them with the phrase,
+<ce>                      "Drink provokes the desire".
+<ce>                     The correct response will be,
+<ce>                "But it takes away from the performance".
+<ce>                             Got it? Good.
+<ce>                      Well, good luck to you %pcf.
+<ce>                            You'll need it.
+
+QuestFail:  [1003]
+<ce>                   You have failed to destroy the Lich
+<ce>                              =foe5_ in time.
+<ce>                  They have moved on from ___laboratory_.
+
+QuestComplete:  [1004]
+<ce>                             Well done %pcf!
+<ce>                      You took down that Lich =foe5_
+<ce>                           with no problem then.
+<ce>                   They were right about you, for sure.
+<ce>                    Here's your reward, you earned it.
+<ce>                  I'm sure that we, the Blades, will be in
+<ce>                 touch again. You're much too good an asset
+<ce>                           to leave idle for long.
+
+RumorsDuringQuest:  [1005]
+There's been a rise in the undead reported lately. Not a good omen for the future.
+<--->
+Various sensitives up and down %reg are foretelling doom apparently.
+<--->
+They say that an army of the undead is on the rise... makes me shiver just thinking about it.
+<--->
+I hear some Lich is raising an army of the undead and wants to take over %reg... someone needs to stop them.
+<--->
+They say that disease is running rampant in %reg. It's the undead everywhere, obviously.
+<--->
+Some Lich is setting themselves up in ___laboratory_. Doesn't bode well.
+<--->
+If it's not daedra this, it's undead that. God's preserve us!
+
+RumorsPostfailure:  [1006]
+The Lich has temporarily left ___laboratory_. Temporarily.
+<--->
+That Lich will return to %reg. That's a certainty.
+
+RumorsPostsuccess:  [1007]
+%reg is saved, and we have %pcn to thank... oh, that's you!
+<--->
+A %ra agent from out of no where defeated that Arch-Lich.
+<--->
+_laboratory_ has quieted. It was a hotbed of undead not long ago.
+
+QuestorPostsuccess:  [1008]
+Greetings, %pct. You handled that undead Lich for the Blades no problem then.
+
+QuestorPostfailure:  [1009]
+Ah, %pcn. That little job for the Blades didn't quite go as planned, did it.
+
+QuestLogEntry:  [1010]
+%qdt:
+ I need to contact a Blades agent called
+ _agent_, %g1's a Acrobat in _tavern_
+ at __tavern_. I must greet them with 
+ "Drink provokes the desire" and get the
+ reply "But it takes away from the performance".
+ They want my help with eliminating a
+ rogue mage who's raising an army of
+ the undead.
+
+Message:  1011
+%qdt:
+ _agent_ in _tavern_ at
+ __tavern_ has told me that
+ I should go meet an undercover agent
+ that has discovered where a certain 
+ rogue mage turned Lich called
+ =foe5_ is raising
+ an army of the undead. 
+ This undercover agent is operating
+ as a mage called _mage_,
+ and %g1 can be located in __magery_
+ for the next =deadline1_ days.
+
+Message:  1012
+<ce>                       "Drink provokes the desire."
+<ce>                  But it takes away from the performance.
+<ce> 
+<ce>             Your reputation preceeds you %pcn, but don't worry,
+<ce>                    I still trust you. Haha, just kidding.
+<ce>                 Now, on a more serious note, the powers that
+<ce>               be have become aware that one of our agents,
+<ce>                  a Mage called =foe5_, has gone rogue and
+<ce>                 turned %g2self into a Lich and is trying to
+<ce>                         raise an army of the undead.
+<ce>                Obviously this could be embarrassing for the
+<ce>               Blades, %g2 being a rogue agent and everything.
+<ce>                    So the sooner you put an end to it,
+<ce>                               the better.
+<ce> 
+<ce>                 One of our undercover operatives has got
+<ce>              a lead on this Lich's whereabouts. I need you
+<ce>               to go meet this operative, a mage called
+<ce>                      _mage_ who'll be at __magery_ 
+<ce>                    for the next =deadline1_ days, and
+<ce>                find the Lich's location. Then, well - you
+<ce>                 know - destroy it. When you've done that,
+<ce>                    come back here and I'll have a very
+<ce>                           nice reward for you.
+
+Message:  1013
+<ce>                            Yes, I am _mage_,
+<ce>                  You must be %pcn. There isn't much time.
+<ce>                   The Lich, =foe5_, has been tracking me.
+<ce>                  You'll find %g2 at ___laboratory_, but %g1'll
+<ce>                  only be there for the next =deadline2_ days.
+<ce>                You should know, this eldritch thing is well on
+<ce>                   the way to raising an army of the undead,
+<ce>                     so it won't be easy getting to %g2.
+<ce>                    I'll be going now, and you should too,
+<ce>                        the foul minions of =foe5_ 
+<ce>                          are hot on my trail.
+<ce>
+<ce>                   (_mage_ teleports away without delay)
+
+Message:  1014
+%qdt:
+ _mage_ at _magery_ told me that
+ the rogue mage I'm after, called
+ =foe5_, is now a Lich and is well
+ on the way to raising an army of the
+ undead.
+ They'll be at ___laboratory_
+ for the next =deadline2_ days.
+ Once I've destroyed this Lich
+ I must report to _agent_ in
+ _tavern_ at __tavern_
+ to get my reward.
+
+Message:  1015
+<ce>                         A sepulchral voice intones,
+<ce>                      "The lord =foe5_ sends %g3 regards,
+<ce>               with a warning to persue this matter no further!"
+
+Message:  1016
+<ce>                         A sepulchral voice intones,
+<ce>                      "The lord =foe5_ warns you to go
+<ce>               no further, or suffer his displeasure and wrath!"
+
+Message:  1017
+<ce>                         A sepulchral voice intones,
+<ce>                    "You dare intrude into lord =foe5_'s
+<ce>               sanctum, you will suffer his vengeance and wrath!"
+
+Message:  1018
+<ce>                        A sepulchral voice intones,
+<ce>                       "You dare attack lord =foe5_?
+<ce>                            You have gall %ra!
+<ce>                              It amuses me.
+<ce>                     That you think a puny mortal like
+<ce>                          yourself is my match.
+<ce>                       For that, you deserve to die."
+
+Message:  1019
+<ce>                      You have successfully destroyed
+<ce>                              the Lich =foe5_.
+<ce>                     Without %g3 magical support %g3 army
+<ce>                      of undead will return to the grave.
+<ce>                      You should report your success to
+<ce>                           _agent_ in _tavern_ at
+<ce>                      __tavern_ to collect your reward.
+
+Message:  1020
+%qdt:
+ I've destroyed the Lich =foe5_
+ in ___laboratory_. I must now report my
+ success to _agent_ 
+ in _tavern_ at __tavern_ so
+ I can claim my reward.
+
+Message:  1021
+<ce>                      You have failed to meet _mage_ in
+<ce>                   time. Your quest is over before it began.
+
+Message:  1022
+%qdt:
+ I've destroyed the Lich =foe5_
+ in ___laboratory_. The Blades agent
+ _agent_ in _tavern_ 
+ at __tavern_ rewarded me
+ with _reward_ gold.
+
+Message:  1023
+<ce>                        Stop waisting time here,
+<ce>                       go see what the Blades want!
+
+Message:  1024
+_mage_? Never heard of %g2.
+<--->
+_mage_ is a Mage you say... try the Mages Guild.
+<--->
+From what I hear, _mage_ likes a drink. Try one of the taverns.
+<--->
+Oh yes, _mage_ is definitely in __magery_. As to where exactly, I don't know.
+<--->
+_mage_ you say, %g1's a mysterious one. Always flitting about. Trying to track a Lich, last I heard.
+<--->
+I think I saw _mage_ at _magery_ the other day. Try there.
+<--->
+_mage_ can often be found at the _magery_ of __magery_.
+<--->
+_mage_ gets around a bit, but lately %g1 can be found at _magery_ most afternoons.
+
+QBN:
+
+Item _reward_ gold
+
+Person _mage_ faction The_Mages_Guild anyInfo 1024
+Person _ruler_ group Noble remote
+Person _local_ group Resident1 remote
+Person _agent_ faction The_Blades
+Person _questgiver_ group Questor
+
+Place _tavern_ remote tavern
+Place _magery_ remote magery
+Place _laboratory_ remote dungeon9
+
+Clock _deadline1_ 8.00:00 12.00:00
+Clock _deadline2_ 12.00:00 20.00:00
+
+Foe _foe2_ is Skeletal_warrior
+Foe _foe3_ is Zombie
+Foe _foe4_ is Mummy
+Foe _foe5_ is Lich
+
+--	Quest start-up:
+	log 1010 step 0 
+	pc at _laboratory_ set _insidelaboratory_ 
+	place foe _foe5_ at _laboratory_
+	place npc _agent_ at _tavern_ 
+
+variable _insidelaboratory_
+variable _deadline1_
+variable _deadline2_
+
+_clickedagent_ task:
+	clicked npc _agent_
+
+_agentintro_ task:
+	when _clickedagent_
+	start timer _deadline1_ 
+	say 1012
+    dialog link for person _mage_
+	remove log step 0
+	log 1011 step 1
+
+_magesetup1_ task:
+	daily from 12:02 to 20:00 
+	pc at _magery_ set _magesetup2_ 
+
+_magesetup2_ task:
+	place npc _mage_ at _magery_ 
+
+_clickedmage_ task:
+	clicked npc _mage_ say 1013
+	start timer _deadline2_ 
+	remove log step 1
+	log 1014 step 2
+	reveal _laboratory_ 
+	hide npc _mage_ 
+	create foe _foe4_ every 2 minutes 2 times with 100% success
+
+_woundedfoe4_ task:
+	injured _foe4_ saying 1015
+
+_cryptentered_ task:
+    when _insidelaboratory_
+	create foe _foe2_ every 30 minutes 40 times with 10% success
+	create foe _foe3_ every 60 minutes 30 times with 10% success
+	create foe _foe4_ every 90 minutes 20 times with 10% success
+	clear _clickedagent_
+ 
+_woundedfoe2_ task:
+    injured _foe2_ saying 1016
+
+_woundedfoe3_ task:
+    injured _foe3_ saying 1017
+
+_woundedfoe5_ task:
+	injured _foe5_ saying 1018
+
+_killedfoe5_ task:
+    killed _foe5_
+    say 1019
+	remove log step 2
+	log 1020 step 3
+
+_failed1_ task:
+	when _deadline1_ and not _clickedmage_
+	say 1021
+	change repute with _agent_ by -5
+	change repute with _ruler_ by -2
+	change repute with _local_ by -2
+    change repute with _questgiver_ by -2
+	remove log step 1
+	end quest
+
+_failed2_ task:
+	when _deadline2_ and not _killedfoe5_
+	say 1003
+	change repute with _agent_ by -5
+	change repute with _ruler_ by -2
+	change repute with _local_ by -2
+    change repute with _questgiver_ by +3
+	remove log step 2
+	end quest
+
+_success_ task:
+	when _clickedagent_ and _killedfoe5_
+	give pc _reward_ 
+	change repute with _agent_ by +5
+	change repute with _ruler_ by +5
+	change repute with _local_ by +5
+	remove log step 3
+	log 1022 step 4
+	end quest 
+
+_clickedqgiver_ task:
+    clicked npc _questgiver_
+    say 1023

@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "bards-and-balladeers",
+  "title": "Bards And Balladeers",
+  "version": "1.4",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "The Bards Guild (faction 1310, GGroup12) in two fighters-guild blocks, its twelve quests, and the twenty-four classic ballads Daggerfall's bards were written for but never sang, as books on the shelves and in loot (Nexus 561). Admission and promotion go by Personality as well as reputation and skill."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The 24 ballad books (Books/BalladNumber01-24.TXT) and their mapping, the 12 quests BARDS000-011 and their list, and out of the shipped bundle the two guild-hall building records, the three sign textures and the manifest - all verbatim; the guild's law is restated from the bundle's own DLL, dumped as il/Bards_And_Balladeers.il.txt",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/561"
+  },
+  "registry": {
+    "takes": "the 24 ballad books (`Books/`) and their mapping - MB-B's half; the 12 quests `BARDS000-011` + `QuestList-BardsAndBalladeers` and the author's readme; out of `Mods/bards and balladeers.dfmod`: `WorldData/FIGHAA00.RMB-672-building11.json`, `WorldData/FIGHBL00.RMB-677-building7.json`, `Textures/067_13-0.png`, `Textures/067_14-0.png`, `Textures/BardSign.png` and the manifest, byte for byte; `Factions/BardsAndBalladeersGuild.json` is the guild row restated off the bundle's DLL (il/). NOT here: `46001.fbx` (a Unity mesh the port reads no form of - the sign stands on Daggerfall's own signboard 43701) and the DLL itself (read, never run)",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `Bards And Balladeers (Windows and Linux)-561-1-4-1766928146` (Nexus 561), the 25 files copied byte for byte; the bundle `Mods/bards and balladeers.dfmod` read, never run",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-B (books) + MB-G (guild, quests, buildings, signs) - DIRECTIVE 40",
+    "sourceRecord": "-"
+  }
+}

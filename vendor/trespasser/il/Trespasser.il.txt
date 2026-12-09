@@ -1,0 +1,4377 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE LockpickingUnlimitedMod.LockpickingUnlimited (fields: ['mod', 'Instance', 'eye', 'layerMask', 'activationDistance', 'screenRect', 'actionDoors', 'staticDoors', 'highlighting', 'flaggedObjects', 'masterHiddenDoors', 'masterHiddenSwitches', 'masterTraps', 'flaggedLoadIDs', 'disarmedLoadIDs', 'itemThievesToolsTemplateIndex', 'resetTime', 'resetTimer', 'resetRequireTools', 'resetAlert', 'resetAlertChanceMod', 'resetAlertVanillaFormula', 'resetAlertMessage', 'toolDamageMod', 'dispel', 'dispelRequireTools', 'dispelLevel', 'dispelChance', 'disarm', 'disarmRequireTools', 'disarmAlwaysTrigger', 'disarmChance', 'detect', 'detectSpeed', 'detectChance', 'detectRange', 'detectKeyCode', 'detectHighlightToggle', 'detectHighlightMessage', 'detectHighlightDuration', 'detectHighlightColor', 'bashOpen', 'bashDamage', 'bashAlert', 'bashReset', 'bashLockedOnly', 'fpsWeapon', 'hitframe', 'bashChanceMod', 'bashAlertChanceMod', 'bashAlertMessage', 'bashDamageMod', 'locked', 'lockChance', 'lockNPCsHide', 'locking', 'lockpickIsTool', 'ActivateStaticDoor'])
+
+---- LockpickingUnlimited::Init rva=2050
+  maxstack=8 locals_sig=None size=59
+  IL_0251: ldarg.0        
+  IL_0252: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0257: stsfld         LockpickingUnlimited::mod
+  IL_025c: ldsfld         LockpickingUnlimited::mod
+  IL_0261: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0266: newobj         UnityEngine.GameObject::.ctor
+  IL_026b: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0270: pop            
+  IL_0271: ldsfld         LockpickingUnlimited::mod
+  IL_0276: newobj         LockpickingUnlimitedSaveData::.ctor
+  IL_027b: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_SaveDataInterface
+  IL_0280: ldsfld         LockpickingUnlimited::mod
+  IL_0285: ldc.i4.1       
+  IL_0286: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_028b: ret            
+
+---- LockpickingUnlimited::Start rva=208c
+  maxstack=5 locals_sig=None size=384
+  IL_0298: ldsfld         LockpickingUnlimited::Instance
+  IL_029d: ldnull         
+  IL_029e: call           UnityEngine.Object::op_Equality
+  IL_02a3: brfalse.s      683
+  IL_02a5: ldarg.0        
+  IL_02a6: stsfld         LockpickingUnlimited::Instance
+  IL_02ab: ldarg.0        
+  IL_02ac: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02b1: callvirt       DaggerfallWorkshop.Game.GameManager::get_MainCamera
+  IL_02b6: stfld          LockpickingUnlimited::eye
+  IL_02bb: ldarg.0        
+  IL_02bc: ldc.i4.1       
+  IL_02bd: ldstr          "Player"
+  IL_02c2: call           UnityEngine.LayerMask::NameToLayer
+  IL_02c7: ldc.i4.s       31
+  IL_02c9: and            
+  IL_02ca: shl            
+  IL_02cb: not            
+  IL_02cc: call           UnityEngine.LayerMask::op_Implicit
+  IL_02d1: stfld          LockpickingUnlimited::layerMask
+  IL_02d6: ldarg.0        
+  IL_02d7: ldarg.0        
+  IL_02d8: ldfld          LockpickingUnlimited::layerMask
+  IL_02dd: call           UnityEngine.LayerMask::op_Implicit
+  IL_02e2: ldc.i4.1       
+  IL_02e3: ldstr          "Ignore Raycast"
+  IL_02e8: call           UnityEngine.LayerMask::NameToLayer
+  IL_02ed: ldc.i4.s       31
+  IL_02ef: and            
+  IL_02f0: shl            
+  IL_02f1: not            
+  IL_02f2: and            
+  IL_02f3: call           UnityEngine.LayerMask::op_Implicit
+  IL_02f8: stfld          LockpickingUnlimited::layerMask
+  IL_02fd: ldarg.0        
+  IL_02fe: ldc.r4         3.200000047683716
+  IL_0303: stfld          LockpickingUnlimited::activationDistance
+  IL_0308: ldarg.0        
+  IL_0309: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_030e: callvirt       DaggerfallWorkshop.Game.GameManager::get_RightHandWeapon
+  IL_0313: stfld          LockpickingUnlimited::fpsWeapon
+  IL_0318: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_031d: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_0322: ldsfld         LockpickingUnlimited::itemThievesToolsTemplateIndex
+  IL_0327: ldc.i4.s       9
+  IL_0329: ldtoken        typedef:LockpickingUnlimitedMod.ItemThievesTools
+  IL_032e: call           System.Type::GetTypeFromHandle
+  IL_0333: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_0338: ldnull         
+  IL_0339: ldftn          LockpickingUnlimited::OnTransitionDungeonInterior
+  IL_033f: newobj         OnTransitionDungeonInteriorEventHandler::.ctor
+  IL_0344: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonInterior
+  IL_0349: ldnull         
+  IL_034a: ldftn          LockpickingUnlimited::OnTransitionInterior
+  IL_0350: newobj         OnTransitionInteriorEventHandler::.ctor
+  IL_0355: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionInterior
+  IL_035a: ldnull         
+  IL_035b: ldftn          LockpickingUnlimited::OnTransitionExterior
+  IL_0361: newobj         OnTransitionDungeonExteriorEventHandler::.ctor
+  IL_0366: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonExterior
+  IL_036b: ldnull         
+  IL_036c: ldftn          LockpickingUnlimited::OnTransitionExterior
+  IL_0372: newobj         OnTransitionExteriorEventHandler::.ctor
+  IL_0377: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionExterior
+  IL_037c: ldnull         
+  IL_037d: ldftn          LockpickingUnlimited::OnLoad
+  IL_0383: newobj         OnLoadEventHandler::.ctor
+  IL_0388: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnLoad
+  IL_038d: ldnull         
+  IL_038e: ldftn          LockpickingUnlimited::OnNewMagicRound
+  IL_0394: newobj         OnNewMagicRoundEventHandler::.ctor
+  IL_0399: call           DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::add_OnNewMagicRound
+  IL_039e: ldsfld         GiveMeTools::name
+  IL_03a3: ldsfld         GiveMeTools::description
+  IL_03a8: ldsfld         GiveMeTools::usage
+  IL_03ad: ldnull         
+  IL_03ae: ldftn          GiveMeTools::Execute
+  IL_03b4: newobj         Wenzil.Console.ConsoleCommandCallback::.ctor
+  IL_03b9: call           Wenzil.Console.ConsoleCommandsDatabase::RegisterCommand
+  IL_03be: ldarg.0        
+  IL_03bf: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03c4: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_03c9: callvirt       System.Object::GetType
+  IL_03ce: ldstr          "ActivateStaticDoor"
+  IL_03d3: ldc.i4.s       61
+  IL_03d5: callvirt       System.Type::GetMethod
+  IL_03da: stfld          LockpickingUnlimited::ActivateStaticDoor
+  IL_03df: ldarg.0        
+  IL_03e0: ldfld          LockpickingUnlimited::ActivateStaticDoor
+  IL_03e5: ldnull         
+  IL_03e6: call           System.Reflection.MethodInfo::op_Inequality
+  IL_03eb: brfalse.s      1015
+  IL_03ed: ldstr          "LOCKPICKING UNLIMITED - FOUND ACTIVATESTATICDOOR METHOD"
+  IL_03f2: call           UnityEngine.Debug::Log
+  IL_03f7: ldsfld         LockpickingUnlimited::mod
+  IL_03fc: ldarg.0        
+  IL_03fd: ldftn          LockpickingUnlimited::LoadSettings
+  IL_0403: newobj         ::.ctor
+  IL_0408: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_040d: ldsfld         LockpickingUnlimited::mod
+  IL_0412: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_0417: ret            
+
+---- LockpickingUnlimited::LoadSettings rva=2218
+  maxstack=5 locals_sig=None size=960
+  IL_0424: ldarga.s       argument(0x0002)
+  IL_0426: ldstr          "Reset"
+  IL_042b: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0430: brfalse        1209
+  IL_0435: ldarg.0        
+  IL_0436: ldarg.1        
+  IL_0437: ldstr          "Reset"
+  IL_043c: ldstr          "Interval"
+  IL_0441: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0446: stfld          LockpickingUnlimited::resetTime
+  IL_044b: ldarg.0        
+  IL_044c: ldarg.1        
+  IL_044d: ldstr          "Reset"
+  IL_0452: ldstr          "RequireTools"
+  IL_0457: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_045c: stfld          LockpickingUnlimited::resetRequireTools
+  IL_0461: ldarg.0        
+  IL_0462: ldarg.1        
+  IL_0463: ldstr          "Reset"
+  IL_0468: ldstr          "Alert"
+  IL_046d: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0472: stfld          LockpickingUnlimited::resetAlert
+  IL_0477: ldarg.0        
+  IL_0478: ldarg.1        
+  IL_0479: ldstr          "Reset"
+  IL_047e: ldstr          "BaseAlertChance"
+  IL_0483: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0488: stfld          LockpickingUnlimited::resetAlertChanceMod
+  IL_048d: ldarg.0        
+  IL_048e: ldarg.1        
+  IL_048f: ldstr          "Reset"
+  IL_0494: ldstr          "VanillaAlertFormula"
+  IL_0499: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_049e: stfld          LockpickingUnlimited::resetAlertVanillaFormula
+  IL_04a3: ldarg.0        
+  IL_04a4: ldarg.1        
+  IL_04a5: ldstr          "Reset"
+  IL_04aa: ldstr          "ShowAlertMessage"
+  IL_04af: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_04b4: stfld          LockpickingUnlimited::resetAlertMessage
+  IL_04b9: ldarga.s       argument(0x0002)
+  IL_04bb: ldstr          "Dispel"
+  IL_04c0: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_04c5: brfalse.s      1311
+  IL_04c7: ldarg.0        
+  IL_04c8: ldarg.1        
+  IL_04c9: ldstr          "Dispel"
+  IL_04ce: ldstr          "Enable"
+  IL_04d3: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_04d8: stfld          LockpickingUnlimited::dispel
+  IL_04dd: ldarg.0        
+  IL_04de: ldarg.1        
+  IL_04df: ldstr          "Dispel"
+  IL_04e4: ldstr          "SkillRequirement"
+  IL_04e9: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_04ee: stfld          LockpickingUnlimited::dispelLevel
+  IL_04f3: ldarg.0        
+  IL_04f4: ldarg.1        
+  IL_04f5: ldstr          "Dispel"
+  IL_04fa: ldstr          "BaseChance"
+  IL_04ff: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0504: stfld          LockpickingUnlimited::dispelChance
+  IL_0509: ldarg.0        
+  IL_050a: ldarg.1        
+  IL_050b: ldstr          "Dispel"
+  IL_0510: ldstr          "RequireTools"
+  IL_0515: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_051a: stfld          LockpickingUnlimited::dispelRequireTools
+  IL_051f: ldarga.s       argument(0x0002)
+  IL_0521: ldstr          "Disarm"
+  IL_0526: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_052b: brfalse.s      1413
+  IL_052d: ldarg.0        
+  IL_052e: ldarg.1        
+  IL_052f: ldstr          "Disarm"
+  IL_0534: ldstr          "Enable"
+  IL_0539: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_053e: stfld          LockpickingUnlimited::disarm
+  IL_0543: ldarg.0        
+  IL_0544: ldarg.1        
+  IL_0545: ldstr          "Disarm"
+  IL_054a: ldstr          "BaseChance"
+  IL_054f: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0554: stfld          LockpickingUnlimited::disarmChance
+  IL_0559: ldarg.0        
+  IL_055a: ldarg.1        
+  IL_055b: ldstr          "Disarm"
+  IL_0560: ldstr          "RequireTools"
+  IL_0565: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_056a: stfld          LockpickingUnlimited::disarmRequireTools
+  IL_056f: ldarg.0        
+  IL_0570: ldarg.1        
+  IL_0571: ldstr          "Disarm"
+  IL_0576: ldstr          "AlwaysTriggerOnFail"
+  IL_057b: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0580: stfld          LockpickingUnlimited::disarmAlwaysTrigger
+  IL_0585: ldarga.s       argument(0x0002)
+  IL_0587: ldstr          "Detection"
+  IL_058c: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0591: brfalse        1652
+  IL_0596: ldarg.0        
+  IL_0597: ldarg.1        
+  IL_0598: ldstr          "Detection"
+  IL_059d: ldstr          "Enable"
+  IL_05a2: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05a7: stfld          LockpickingUnlimited::detect
+  IL_05ac: ldarg.0        
+  IL_05ad: ldarg.1        
+  IL_05ae: ldstr          "Detection"
+  IL_05b3: ldstr          "SpeedLimit"
+  IL_05b8: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05bd: stfld          LockpickingUnlimited::detectSpeed
+  IL_05c2: ldarg.0        
+  IL_05c3: ldarg.1        
+  IL_05c4: ldstr          "Detection"
+  IL_05c9: ldstr          "Range"
+  IL_05ce: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05d3: conv.r4        
+  IL_05d4: ldc.r4         1.0
+  IL_05d9: add            
+  IL_05da: ldc.r4         8.0
+  IL_05df: mul            
+  IL_05e0: stfld          LockpickingUnlimited::detectRange
+  IL_05e5: ldarg.0        
+  IL_05e6: ldarg.1        
+  IL_05e7: ldstr          "Detection"
+  IL_05ec: ldstr          "BaseChance"
+  IL_05f1: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_05f6: stfld          LockpickingUnlimited::detectChance
+  IL_05fb: ldarg.0        
+  IL_05fc: ldarg.0        
+  IL_05fd: ldarg.1        
+  IL_05fe: ldstr          "Detection"
+  IL_0603: ldstr          "HighlightInput"
+  IL_0608: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_060d: call           LockpickingUnlimited::SetKeyFromText
+  IL_0612: stfld          LockpickingUnlimited::detectKeyCode
+  IL_0617: ldarg.0        
+  IL_0618: ldarg.1        
+  IL_0619: ldstr          "Detection"
+  IL_061e: ldstr          "ToggleHighlight"
+  IL_0623: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0628: stfld          LockpickingUnlimited::detectHighlightToggle
+  IL_062d: ldarg.0        
+  IL_062e: ldarg.1        
+  IL_062f: ldstr          "Detection"
+  IL_0634: ldstr          "ShowHighlightMessage"
+  IL_0639: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_063e: stfld          LockpickingUnlimited::detectHighlightMessage
+  IL_0643: ldarg.0        
+  IL_0644: ldarg.1        
+  IL_0645: ldstr          "Detection"
+  IL_064a: ldstr          "HighlightDuration"
+  IL_064f: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0654: stfld          LockpickingUnlimited::detectHighlightDuration
+  IL_0659: ldarg.0        
+  IL_065a: ldarg.1        
+  IL_065b: ldstr          "Detection"
+  IL_0660: ldstr          "HighlightColor"
+  IL_0665: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetColor
+  IL_066a: call           UnityEngine.Color32::op_Implicit
+  IL_066f: stfld          LockpickingUnlimited::detectHighlightColor
+  IL_0674: ldarga.s       argument(0x0002)
+  IL_0676: ldstr          "Bash"
+  IL_067b: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0680: brfalse        1867
+  IL_0685: ldarg.0        
+  IL_0686: ldarg.1        
+  IL_0687: ldstr          "Bash"
+  IL_068c: ldstr          "Open"
+  IL_0691: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0696: stfld          LockpickingUnlimited::bashOpen
+  IL_069b: ldarg.0        
+  IL_069c: ldarg.1        
+  IL_069d: ldstr          "Bash"
+  IL_06a2: ldstr          "BaseOpenChance"
+  IL_06a7: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06ac: stfld          LockpickingUnlimited::bashChanceMod
+  IL_06b1: ldarg.0        
+  IL_06b2: ldarg.1        
+  IL_06b3: ldstr          "Bash"
+  IL_06b8: ldstr          "Alert"
+  IL_06bd: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06c2: stfld          LockpickingUnlimited::bashAlert
+  IL_06c7: ldarg.0        
+  IL_06c8: ldarg.1        
+  IL_06c9: ldstr          "Bash"
+  IL_06ce: ldstr          "BaseAlertChance"
+  IL_06d3: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06d8: stfld          LockpickingUnlimited::bashAlertChanceMod
+  IL_06dd: ldarg.0        
+  IL_06de: ldarg.1        
+  IL_06df: ldstr          "Bash"
+  IL_06e4: ldstr          "Damage"
+  IL_06e9: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_06ee: stfld          LockpickingUnlimited::bashDamage
+  IL_06f3: ldarg.0        
+  IL_06f4: ldarg.1        
+  IL_06f5: ldstr          "Bash"
+  IL_06fa: ldstr          "DamageMultiplier"
+  IL_06ff: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0704: stfld          LockpickingUnlimited::bashDamageMod
+  IL_0709: ldarg.0        
+  IL_070a: ldarg.1        
+  IL_070b: ldstr          "Bash"
+  IL_0710: ldstr          "LockedOnly"
+  IL_0715: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_071a: stfld          LockpickingUnlimited::bashLockedOnly
+  IL_071f: ldarg.0        
+  IL_0720: ldarg.1        
+  IL_0721: ldstr          "Bash"
+  IL_0726: ldstr          "ResetPickAttempt"
+  IL_072b: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0730: stfld          LockpickingUnlimited::bashReset
+  IL_0735: ldarg.0        
+  IL_0736: ldarg.1        
+  IL_0737: ldstr          "Bash"
+  IL_073c: ldstr          "ShowAlertMessage"
+  IL_0741: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0746: stfld          LockpickingUnlimited::bashAlertMessage
+  IL_074b: ldarga.s       argument(0x0002)
+  IL_074d: ldstr          "RandomLockedDoors"
+  IL_0752: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_0757: brfalse.s      1947
+  IL_0759: ldarg.0        
+  IL_075a: ldarg.1        
+  IL_075b: ldstr          "RandomLockedDoors"
+  IL_0760: ldstr          "Enabled"
+  IL_0765: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_076a: stfld          LockpickingUnlimited::locked
+  IL_076f: ldarg.0        
+  IL_0770: ldarg.1        
+  IL_0771: ldstr          "RandomLockedDoors"
+  IL_0776: ldstr          "LockChance"
+  IL_077b: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0780: stfld          LockpickingUnlimited::lockChance
+  IL_0785: ldarg.0        
+  IL_0786: ldarg.1        
+  IL_0787: ldstr          "RandomLockedDoors"
+  IL_078c: ldstr          "HidePeopleFlats"
+  IL_0791: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_0796: stfld          LockpickingUnlimited::lockNPCsHide
+  IL_079b: ldarga.s       argument(0x0002)
+  IL_079d: ldstr          "Thieves'Tools"
+  IL_07a2: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_07a7: brfalse.s      1983
+  IL_07a9: ldarg.0        
+  IL_07aa: ldarg.1        
+  IL_07ab: ldstr          "Thieves'Tools"
+  IL_07b0: ldstr          "ConditionDamage"
+  IL_07b5: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_07ba: stfld          LockpickingUnlimited::toolDamageMod
+  IL_07bf: ldarga.s       argument(0x0002)
+  IL_07c1: ldstr          "Compatibility"
+  IL_07c6: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettingsChange::HasChanged
+  IL_07cb: brfalse.s      2019
+  IL_07cd: ldarg.0        
+  IL_07ce: ldarg.1        
+  IL_07cf: ldstr          "Compatibility"
+  IL_07d4: ldstr          "SkulduggeryLockpick"
+  IL_07d9: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetValue
+  IL_07de: stfld          LockpickingUnlimited::lockpickIsTool
+  IL_07e3: ret            
+
+---- LockpickingUnlimited::Update rva=25e4
+  maxstack=7 locals_sig=token(0x11000001) size=3937
+  IL_07f0: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_07f5: brtrue.s       2063
+  IL_07f7: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_07fc: callvirt       DaggerfallWorkshop.Game.InputManager::get_IsPaused
+  IL_0801: brtrue.s       2063
+  IL_0803: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_Instance
+  IL_0808: callvirt       DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_LoadInProgress
+  IL_080d: brfalse.s      2064
+  IL_080f: ret            
+  IL_0810: ldarg.0        
+  IL_0811: ldfld          LockpickingUnlimited::actionDoors
+  IL_0816: callvirt       ::get_Count
+  IL_081b: ldc.i4.0       
+  IL_081c: bgt.s          2092
+  IL_081e: ldarg.0        
+  IL_081f: ldfld          LockpickingUnlimited::staticDoors
+  IL_0824: callvirt       ::get_Count
+  IL_0829: ldc.i4.0       
+  IL_082a: ble.s          2143
+  IL_082c: ldarg.0        
+  IL_082d: ldfld          LockpickingUnlimited::resetTimer
+  IL_0832: ldarg.0        
+  IL_0833: ldfld          LockpickingUnlimited::resetTime
+  IL_0838: blt.un.s       2125
+  IL_083a: ldarg.0        
+  IL_083b: call           LockpickingUnlimited::ResetLockedDoors
+  IL_0840: ldarg.0        
+  IL_0841: ldc.r4         0.0
+  IL_0846: stfld          LockpickingUnlimited::resetTimer
+  IL_084b: br.s           2143
+  IL_084d: ldarg.0        
+  IL_084e: ldarg.0        
+  IL_084f: ldfld          LockpickingUnlimited::resetTimer
+  IL_0854: call           UnityEngine.Time::get_deltaTime
+  IL_0859: add            
+  IL_085a: stfld          LockpickingUnlimited::resetTimer
+  IL_085f: ldarg.0        
+  IL_0860: ldfld          LockpickingUnlimited::bashOpen
+  IL_0865: brtrue.s       2178
+  IL_0867: ldarg.0        
+  IL_0868: ldfld          LockpickingUnlimited::bashAlert
+  IL_086d: brtrue.s       2178
+  IL_086f: ldarg.0        
+  IL_0870: ldfld          LockpickingUnlimited::bashDamage
+  IL_0875: brtrue.s       2178
+  IL_0877: ldarg.0        
+  IL_0878: ldfld          LockpickingUnlimited::bashReset
+  IL_087d: brfalse        4994
+  IL_0882: ldarg.0        
+  IL_0883: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0888: callvirt       DaggerfallWorkshop.Game.FPSWeapon::IsAttacking
+  IL_088d: brfalse        4994
+  IL_0892: ldarg.0        
+  IL_0893: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0898: ldfld          DaggerfallWorkshop.Game.FPSWeapon::WeaponType
+  IL_089d: ldc.i4.s       14
+  IL_089f: beq            4994
+  IL_08a4: ldarg.0        
+  IL_08a5: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_08aa: callvirt       DaggerfallWorkshop.Game.FPSWeapon::GetCurrentFrame
+  IL_08af: ldc.i4.1       
+  IL_08b0: bne.un.s       2246
+  IL_08b2: ldarg.0        
+  IL_08b3: ldfld          LockpickingUnlimited::hitframe
+  IL_08b8: brfalse.s      2246
+  IL_08ba: ldarg.0        
+  IL_08bb: ldc.i4.0       
+  IL_08bc: stfld          LockpickingUnlimited::hitframe
+  IL_08c1: br             4994
+  IL_08c6: ldarg.0        
+  IL_08c7: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_08cc: callvirt       DaggerfallWorkshop.Game.FPSWeapon::GetCurrentFrame
+  IL_08d1: ldarg.0        
+  IL_08d2: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_08d7: callvirt       DaggerfallWorkshop.Game.FPSWeapon::GetHitFrame
+  IL_08dc: bne.un         4994
+  IL_08e1: ldarg.0        
+  IL_08e2: ldfld          LockpickingUnlimited::hitframe
+  IL_08e7: brtrue         4994
+  IL_08ec: ldstr          "LOCKPICKING UNLIMITED - PLAYER ATTACKED"
+  IL_08f1: call           UnityEngine.Debug::Log
+  IL_08f6: ldarg.0        
+  IL_08f7: ldc.i4.1       
+  IL_08f8: stfld          LockpickingUnlimited::hitframe
+  IL_08fd: ldarg.0        
+  IL_08fe: ldfld          LockpickingUnlimited::eye
+  IL_0903: callvirt       UnityEngine.Component::get_transform
+  IL_0908: callvirt       UnityEngine.Transform::get_position
+  IL_090d: ldarg.0        
+  IL_090e: ldfld          LockpickingUnlimited::eye
+  IL_0913: callvirt       UnityEngine.Component::get_transform
+  IL_0918: callvirt       UnityEngine.Transform::get_forward
+  IL_091d: newobj         UnityEngine.Ray::.ctor
+  IL_0922: ldc.r4         0.25
+  IL_0927: ldloca.s       local(0x0000)
+  IL_0929: ldc.r4         2.5
+  IL_092e: ldarg.0        
+  IL_092f: ldfld          LockpickingUnlimited::layerMask
+  IL_0934: call           UnityEngine.LayerMask::op_Implicit
+  IL_0939: call           UnityEngine.Physics::SphereCast
+  IL_093e: brfalse        4994
+  IL_0943: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0948: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_094d: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_0952: brfalse        3669
+  IL_0957: ldloca.s       local(0x0000)
+  IL_0959: call           UnityEngine.RaycastHit::get_collider
+  IL_095e: callvirt       UnityEngine.Component::get_gameObject
+  IL_0963: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0968: stloc.1        
+  IL_0969: ldloc.1        
+  IL_096a: call           UnityEngine.Object::op_Implicit
+  IL_096f: brfalse        4994
+  IL_0974: ldstr          "LOCKPICKING UNLIMITED - PLAYER BASHED ACTION DOOR"
+  IL_0979: call           UnityEngine.Debug::Log
+  IL_097e: ldarg.0        
+  IL_097f: ldfld          LockpickingUnlimited::bashLockedOnly
+  IL_0984: brfalse.s      2450
+  IL_0986: ldloc.1        
+  IL_0987: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_098c: ldc.i4.0       
+  IL_098d: ble            4994
+  IL_0992: ldloc.1        
+  IL_0993: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_0998: ldc.i4.s       20
+  IL_099a: bge            4994
+  IL_099f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09a4: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_09a9: stloc.2        
+  IL_09aa: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09af: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_09b4: stloc.3        
+  IL_09b5: ldarg.0        
+  IL_09b6: ldfld          LockpickingUnlimited::bashReset
+  IL_09bb: brfalse.s      2518
+  IL_09bd: ldloc.1        
+  IL_09be: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_09c3: ldc.i4.0       
+  IL_09c4: ble.s          2518
+  IL_09c6: ldloc.1        
+  IL_09c7: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::FailedSkillLevel
+  IL_09cc: ldc.i4.0       
+  IL_09cd: ble.s          2518
+  IL_09cf: ldloc.1        
+  IL_09d0: ldc.i4.0       
+  IL_09d1: stfld          DaggerfallWorkshop.DaggerfallActionDoor::FailedSkillLevel
+  IL_09d6: ldc.i4.s       20
+  IL_09d8: ldloc.1        
+  IL_09d9: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_09de: sub            
+  IL_09df: stloc.s        local(0x0004)
+  IL_09e1: ldloc.s        local(0x0004)
+  IL_09e3: ldloc.2        
+  IL_09e4: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_09e9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveStrength
+  IL_09ee: ldc.i4.s       50
+  IL_09f0: sub            
+  IL_09f1: conv.r4        
+  IL_09f2: ldc.r4         5.0
+  IL_09f7: div            
+  IL_09f8: call           UnityEngine.Mathf::RoundToInt
+  IL_09fd: add            
+  IL_09fe: stloc.s        local(0x0004)
+  IL_0a00: ldloc.s        local(0x0004)
+  IL_0a02: ldloc.2        
+  IL_0a03: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0a08: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0a0d: ldc.i4.s       50
+  IL_0a0f: sub            
+  IL_0a10: conv.r4        
+  IL_0a11: ldc.r4         10.0
+  IL_0a16: div            
+  IL_0a17: call           UnityEngine.Mathf::RoundToInt
+  IL_0a1c: add            
+  IL_0a1d: stloc.s        local(0x0004)
+  IL_0a1f: ldarg.0        
+  IL_0a20: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0a25: ldfld          DaggerfallWorkshop.Game.FPSWeapon::SpecificWeapon
+  IL_0a2a: stloc.s        local(0x0005)
+  IL_0a2c: ldloc.s        local(0x0005)
+  IL_0a2e: brfalse        2911
+  IL_0a33: ldloc.s        local(0x0005)
+  IL_0a35: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillID
+  IL_0a3a: stloc.s        local(0x0006)
+  IL_0a3c: ldloc.s        local(0x0004)
+  IL_0a3e: ldloc.2        
+  IL_0a3f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0a44: ldloc.s        local(0x0006)
+  IL_0a46: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0a4b: ldc.i4.s       50
+  IL_0a4d: sub            
+  IL_0a4e: conv.r4        
+  IL_0a4f: ldc.r4         5.0
+  IL_0a54: div            
+  IL_0a55: call           UnityEngine.Mathf::RoundToInt
+  IL_0a5a: add            
+  IL_0a5b: stloc.s        local(0x0004)
+  IL_0a5d: ldloc.s        local(0x0006)
+  IL_0a5f: ldc.i4.s       28
+  IL_0a61: beq.s          2674
+  IL_0a63: ldloc.s        local(0x0006)
+  IL_0a65: ldc.i4.s       31
+  IL_0a67: bne.un.s       2681
+  IL_0a69: ldloc.s        local(0x0004)
+  IL_0a6b: ldc.i4.s       10
+  IL_0a6d: add            
+  IL_0a6e: stloc.s        local(0x0004)
+  IL_0a70: br.s           2681
+  IL_0a72: ldloc.s        local(0x0004)
+  IL_0a74: ldc.i4.s       10
+  IL_0a76: sub            
+  IL_0a77: stloc.s        local(0x0004)
+  IL_0a79: ldarg.0        
+  IL_0a7a: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0a7f: ldfld          DaggerfallWorkshop.Game.FPSWeapon::MetalType
+  IL_0a84: stloc.s        local(0x0007)
+  IL_0a86: ldloc.s        local(0x0007)
+  IL_0a88: ldc.i4.3       
+  IL_0a89: beq.s          2713
+  IL_0a8b: ldloc.s        local(0x0007)
+  IL_0a8d: ldc.i4.7       
+  IL_0a8e: bne.un.s       2720
+  IL_0a90: ldloc.s        local(0x0004)
+  IL_0a92: ldc.i4.s       10
+  IL_0a94: add            
+  IL_0a95: stloc.s        local(0x0004)
+  IL_0a97: br.s           2720
+  IL_0a99: ldloc.s        local(0x0004)
+  IL_0a9b: ldc.i4.s       10
+  IL_0a9d: sub            
+  IL_0a9e: stloc.s        local(0x0004)
+  IL_0aa0: ldarg.0        
+  IL_0aa1: ldfld          LockpickingUnlimited::bashDamage
+  IL_0aa6: brfalse        3193
+  IL_0aab: ldloc.s        local(0x0005)
+  IL_0aad: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_0ab2: neg            
+  IL_0ab3: ldloc.1        
+  IL_0ab4: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_0ab9: ldarg.0        
+  IL_0aba: ldfld          LockpickingUnlimited::bashDamageMod
+  IL_0abf: mul            
+  IL_0ac0: add            
+  IL_0ac1: stloc.s        local(0x0008)
+  IL_0ac3: ldloc.s        local(0x0006)
+  IL_0ac5: ldc.i4.s       31
+  IL_0ac7: bne.un.s       2777
+  IL_0ac9: ldloc.s        local(0x0008)
+  IL_0acb: conv.r4        
+  IL_0acc: ldc.r4         0.5
+  IL_0ad1: mul            
+  IL_0ad2: call           UnityEngine.Mathf::RoundToInt
+  IL_0ad7: stloc.s        local(0x0008)
+  IL_0ad9: ldarg.0        
+  IL_0ada: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0adf: ldfld          DaggerfallWorkshop.Game.FPSWeapon::MetalType
+  IL_0ae4: ldc.i4.7       
+  IL_0ae5: bne.un.s       2807
+  IL_0ae7: ldloc.s        local(0x0008)
+  IL_0ae9: conv.r4        
+  IL_0aea: ldc.r4         0.5
+  IL_0aef: mul            
+  IL_0af0: call           UnityEngine.Mathf::RoundToInt
+  IL_0af5: stloc.s        local(0x0008)
+  IL_0af7: ldloc.s        local(0x0008)
+  IL_0af9: ldc.i4.1       
+  IL_0afa: bge.s          2815
+  IL_0afc: ldc.i4.1       
+  IL_0afd: stloc.s        local(0x0008)
+  IL_0aff: ldloc.s        local(0x0005)
+  IL_0b01: ldloc.s        local(0x0008)
+  IL_0b03: ldnull         
+  IL_0b04: ldnull         
+  IL_0b05: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_0b0a: ldc.i4.6       
+  IL_0b0b: newarr         typeref:System.String
+  IL_0b10: dup            
+  IL_0b11: ldc.i4.0       
+  IL_0b12: ldstr          "LOCKPICKING UNLIMITED - "
+  IL_0b17: stelem.ref     
+  IL_0b18: dup            
+  IL_0b19: ldc.i4.1       
+  IL_0b1a: ldloc.s        local(0x0005)
+  IL_0b1c: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0b21: stelem.ref     
+  IL_0b22: dup            
+  IL_0b23: ldc.i4.2       
+  IL_0b24: ldstr          " CONDITION IS "
+  IL_0b29: stelem.ref     
+  IL_0b2a: dup            
+  IL_0b2b: ldc.i4.3       
+  IL_0b2c: ldloc.s        local(0x0005)
+  IL_0b2e: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0b33: call           System.Int32::ToString
+  IL_0b38: stelem.ref     
+  IL_0b39: dup            
+  IL_0b3a: ldc.i4.4       
+  IL_0b3b: ldstr          " out of "
+  IL_0b40: stelem.ref     
+  IL_0b41: dup            
+  IL_0b42: ldc.i4.5       
+  IL_0b43: ldloc.s        local(0x0005)
+  IL_0b45: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_0b4a: call           System.Int32::ToString
+  IL_0b4f: stelem.ref     
+  IL_0b50: call           System.String::Concat
+  IL_0b55: call           UnityEngine.Debug::Log
+  IL_0b5a: br             3193
+  IL_0b5f: ldloc.s        local(0x0004)
+  IL_0b61: ldloc.2        
+  IL_0b62: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0b67: ldc.i4.s       30
+  IL_0b69: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0b6e: ldc.i4.s       50
+  IL_0b70: sub            
+  IL_0b71: conv.r4        
+  IL_0b72: ldc.r4         5.0
+  IL_0b77: div            
+  IL_0b78: call           UnityEngine.Mathf::RoundToInt
+  IL_0b7d: add            
+  IL_0b7e: stloc.s        local(0x0004)
+  IL_0b80: ldarg.0        
+  IL_0b81: ldfld          LockpickingUnlimited::bashDamage
+  IL_0b86: brfalse        3193
+  IL_0b8b: ldloc.1        
+  IL_0b8c: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_0b91: ldarg.0        
+  IL_0b92: ldfld          LockpickingUnlimited::bashDamageMod
+  IL_0b97: mul            
+  IL_0b98: stloc.s        local(0x0009)
+  IL_0b9a: ldnull         
+  IL_0b9b: stloc.s        local(0x000A)
+  IL_0b9d: ldarg.0        
+  IL_0b9e: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0ba3: callvirt       DaggerfallWorkshop.Game.FPSWeapon::get_WeaponState
+  IL_0ba8: stloc.s        local(0x000B)
+  IL_0baa: ldloc.s        local(0x000B)
+  IL_0bac: ldc.i4.1       
+  IL_0bad: beq.s          3001
+  IL_0baf: ldloc.s        local(0x000B)
+  IL_0bb1: ldc.i4.3       
+  IL_0bb2: beq.s          3001
+  IL_0bb4: ldloc.s        local(0x000B)
+  IL_0bb6: ldc.i4.6       
+  IL_0bb7: bne.un.s       3018
+  IL_0bb9: ldloc.2        
+  IL_0bba: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0bbf: ldc.i4.s       26
+  IL_0bc1: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0bc6: stloc.s        local(0x000A)
+  IL_0bc8: br.s           3033
+  IL_0bca: ldloc.2        
+  IL_0bcb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0bd0: ldc.i4.s       20
+  IL_0bd2: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0bd7: stloc.s        local(0x000A)
+  IL_0bd9: ldloc.s        local(0x000A)
+  IL_0bdb: brfalse.s      3160
+  IL_0bdd: ldloc.s        local(0x000A)
+  IL_0bdf: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_0be4: neg            
+  IL_0be5: ldloc.1        
+  IL_0be6: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_0beb: ldarg.0        
+  IL_0bec: ldfld          LockpickingUnlimited::bashDamageMod
+  IL_0bf1: mul            
+  IL_0bf2: add            
+  IL_0bf3: stloc.s        local(0x0009)
+  IL_0bf5: ldloc.s        local(0x0009)
+  IL_0bf7: ldc.i4.1       
+  IL_0bf8: bge.s          3069
+  IL_0bfa: ldc.i4.1       
+  IL_0bfb: stloc.s        local(0x0009)
+  IL_0bfd: ldloc.s        local(0x000A)
+  IL_0bff: ldloc.s        local(0x0009)
+  IL_0c01: ldnull         
+  IL_0c02: ldnull         
+  IL_0c03: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_0c08: ldc.i4.6       
+  IL_0c09: newarr         typeref:System.String
+  IL_0c0e: dup            
+  IL_0c0f: ldc.i4.0       
+  IL_0c10: ldstr          "LOCKPICKING UNLIMITED - "
+  IL_0c15: stelem.ref     
+  IL_0c16: dup            
+  IL_0c17: ldc.i4.1       
+  IL_0c18: ldloc.s        local(0x000A)
+  IL_0c1a: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_0c1f: stelem.ref     
+  IL_0c20: dup            
+  IL_0c21: ldc.i4.2       
+  IL_0c22: ldstr          " CONDITION IS "
+  IL_0c27: stelem.ref     
+  IL_0c28: dup            
+  IL_0c29: ldc.i4.3       
+  IL_0c2a: ldloc.s        local(0x000A)
+  IL_0c2c: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0c31: call           System.Int32::ToString
+  IL_0c36: stelem.ref     
+  IL_0c37: dup            
+  IL_0c38: ldc.i4.4       
+  IL_0c39: ldstr          " out of "
+  IL_0c3e: stelem.ref     
+  IL_0c3f: dup            
+  IL_0c40: ldc.i4.5       
+  IL_0c41: ldloc.s        local(0x000A)
+  IL_0c43: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_0c48: call           System.Int32::ToString
+  IL_0c4d: stelem.ref     
+  IL_0c4e: call           System.String::Concat
+  IL_0c53: call           UnityEngine.Debug::Log
+  IL_0c58: ldloc.s        local(0x0009)
+  IL_0c5a: ldc.i4.1       
+  IL_0c5b: bge.s          3168
+  IL_0c5d: ldc.i4.1       
+  IL_0c5e: stloc.s        local(0x0009)
+  IL_0c60: ldloc.2        
+  IL_0c61: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_EntityBehaviour
+  IL_0c66: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_0c6b: callvirt       DaggerfallWorkshop.Game.ShowPlayerDamage::Flash
+  IL_0c70: ldloc.2        
+  IL_0c71: ldloc.s        local(0x0009)
+  IL_0c73: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::DecreaseHealth
+  IL_0c78: pop            
+  IL_0c79: ldloc.s        local(0x0004)
+  IL_0c7b: ldarg.0        
+  IL_0c7c: ldfld          LockpickingUnlimited::bashChanceMod
+  IL_0c81: add            
+  IL_0c82: stloc.s        local(0x0004)
+  IL_0c84: ldarg.0        
+  IL_0c85: ldfld          LockpickingUnlimited::bashOpen
+  IL_0c8a: brfalse.s      3267
+  IL_0c8c: ldloc.s        local(0x0004)
+  IL_0c8e: ldc.i4.0       
+  IL_0c8f: ble.s          3267
+  IL_0c91: ldstr          "LOCKPICKING UNLIMITED - BASHING CHANCE IS "
+  IL_0c96: ldloca.s       local(0x0004)
+  IL_0c98: call           System.Int32::ToString
+  IL_0c9d: ldstr          "%!"
+  IL_0ca2: call           System.String::Concat
+  IL_0ca7: call           UnityEngine.Debug::Log
+  IL_0cac: ldloc.s        local(0x0004)
+  IL_0cae: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_0cb3: brfalse.s      3267
+  IL_0cb5: ldloc.1        
+  IL_0cb6: ldc.i4.0       
+  IL_0cb7: stfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_0cbc: ldloc.1        
+  IL_0cbd: ldc.i4.1       
+  IL_0cbe: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::ToggleDoor
+  IL_0cc3: ldarg.0        
+  IL_0cc4: ldfld          LockpickingUnlimited::bashAlert
+  IL_0cc9: brfalse        4994
+  IL_0cce: ldc.i4.s       10
+  IL_0cd0: stloc.s        local(0x000C)
+  IL_0cd2: ldloc.3        
+  IL_0cd3: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeon
+  IL_0cd8: brfalse        3425
+  IL_0cdd: ldloc.3        
+  IL_0cde: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Dungeon
+  IL_0ce3: callvirt       DaggerfallWorkshop.DaggerfallDungeon::get_Summary
+  IL_0ce8: ldfld          DungeonSummary::DungeonType
+  IL_0ced: stloc.s        local(0x000D)
+  IL_0cef: ldloc.s        local(0x000D)
+  IL_0cf1: switch         [3405, 3396, 3396, 3396, 3396, 3413, 3413, 3396, 3396, 3396, 3405, 3413, 3405, 3396, 3405, 3396, 3413, 3405, 3413]
+  IL_0d42: br.s           3419
+  IL_0d44: ldloc.s        local(0x000C)
+  IL_0d46: ldc.i4.s       10
+  IL_0d48: add            
+  IL_0d49: stloc.s        local(0x000C)
+  IL_0d4b: br.s           3449
+  IL_0d4d: ldloc.s        local(0x000C)
+  IL_0d4f: ldc.i4.5       
+  IL_0d50: add            
+  IL_0d51: stloc.s        local(0x000C)
+  IL_0d53: br.s           3449
+  IL_0d55: ldloc.s        local(0x000C)
+  IL_0d57: stloc.s        local(0x000C)
+  IL_0d59: br.s           3449
+  IL_0d5b: ldloc.s        local(0x000C)
+  IL_0d5d: stloc.s        local(0x000C)
+  IL_0d5f: br.s           3449
+  IL_0d61: ldloc.3        
+  IL_0d62: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_0d67: brfalse.s      3449
+  IL_0d69: ldloc.s        local(0x000C)
+  IL_0d6b: ldloc.3        
+  IL_0d6c: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_0d71: ldfld          DiscoveredBuilding::quality
+  IL_0d76: add            
+  IL_0d77: stloc.s        local(0x000C)
+  IL_0d79: ldloc.s        local(0x000C)
+  IL_0d7b: ldarg.0        
+  IL_0d7c: ldfld          LockpickingUnlimited::bashAlertChanceMod
+  IL_0d81: add            
+  IL_0d82: stloc.s        local(0x000C)
+  IL_0d84: ldloc.s        local(0x000C)
+  IL_0d86: ldc.i4.0       
+  IL_0d87: ble            4994
+  IL_0d8c: ldloc.s        local(0x000C)
+  IL_0d8e: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_0d93: brfalse        4994
+  IL_0d98: ldloc.3        
+  IL_0d99: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeon
+  IL_0d9e: brfalse.s      3552
+  IL_0da0: ldarg.0        
+  IL_0da1: ldfld          LockpickingUnlimited::bashAlertMessage
+  IL_0da6: brfalse.s      3521
+  IL_0da8: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0dad: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_0db2: ldstr          "Drawn by the noise, something approaches..."
+  IL_0db7: ldc.r4         1.5
+  IL_0dbc: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_0dc1: ldc.i4.0       
+  IL_0dc2: ldc.i4.0       
+  IL_0dc3: call           DaggerfallWorkshop.Utility.RandomEncounters::ChooseRandomEnemy
+  IL_0dc8: ldc.i4.1       
+  IL_0dc9: ldc.r4         4.0
+  IL_0dce: ldc.r4         20.0
+  IL_0dd3: ldnull         
+  IL_0dd4: ldc.i4.0       
+  IL_0dd5: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateFoeSpawner
+  IL_0dda: pop            
+  IL_0ddb: br             4994
+  IL_0de0: ldloc.3        
+  IL_0de1: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_0de6: brfalse        4994
+  IL_0deb: ldloc.3        
+  IL_0dec: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_0df1: ldfld          DiscoveredBuilding::buildingKey
+  IL_0df6: stloc.s        local(0x000E)
+  IL_0df8: ldloc.3        
+  IL_0df9: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingType
+  IL_0dfe: ldc.i4.s       24
+  IL_0e00: beq            4994
+  IL_0e05: ldloc.s        local(0x000E)
+  IL_0e07: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::IsHouseOwned
+  IL_0e0c: brtrue         4994
+  IL_0e11: ldarg.0        
+  IL_0e12: ldfld          LockpickingUnlimited::bashAlertMessage
+  IL_0e17: brfalse.s      3634
+  IL_0e19: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0e1e: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_0e23: ldstr          "You hear guards rapidly approaching..."
+  IL_0e28: ldc.r4         1.5
+  IL_0e2d: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_0e32: ldloc.3        
+  IL_0e33: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideOpenShop
+  IL_0e38: brtrue.s       3651
+  IL_0e3a: ldloc.2        
+  IL_0e3b: ldc.i4.3       
+  IL_0e3c: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_0e41: br.s           3658
+  IL_0e43: ldloc.2        
+  IL_0e44: ldc.i4.4       
+  IL_0e45: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_0e4a: ldarg.0        
+  IL_0e4b: call           LockpickingUnlimited::SpawnCityGuards
+  IL_0e50: br             4994
+  IL_0e55: ldloca.s       local(0x000F)
+  IL_0e57: initobj        typeref:DaggerfallWorkshop.StaticBuilding
+  IL_0e5d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e62: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_0e67: ldloca.s       local(0x0000)
+  IL_0e69: call           UnityEngine.RaycastHit::get_transform
+  IL_0e6e: ldloca.s       local(0x0010)
+  IL_0e70: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetBuildings
+  IL_0e75: stloc.s        local(0x0011)
+  IL_0e77: ldloc.s        local(0x0011)
+  IL_0e79: call           UnityEngine.Object::op_Implicit
+  IL_0e7e: brfalse        4994
+  IL_0e83: ldloc.s        local(0x0011)
+  IL_0e85: ldloca.s       local(0x0000)
+  IL_0e87: call           UnityEngine.RaycastHit::get_point
+  IL_0e8c: ldloca.s       local(0x000F)
+  IL_0e8e: callvirt       DaggerfallWorkshop.DaggerfallStaticBuildings::HasHit
+  IL_0e93: brfalse        4994
+  IL_0e98: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e9d: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_0ea2: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_0ea7: stloc.s        local(0x0012)
+  IL_0ea9: ldloc.s        local(0x0012)
+  IL_0eab: call           UnityEngine.Object::op_Implicit
+  IL_0eb0: brtrue.s       3763
+  IL_0eb2: ret            
+  IL_0eb3: ldloc.s        local(0x0012)
+  IL_0eb5: ldloc.s        local(0x000F)
+  IL_0eb7: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_0ebc: ldloca.s       local(0x0013)
+  IL_0ebe: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_0ec3: brtrue.s       3782
+  IL_0ec5: ret            
+  IL_0ec6: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ecb: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_0ed0: ldloc.s        local(0x0013)
+  IL_0ed2: callvirt       DaggerfallWorkshop.Game.PlayerActivate::BuildingIsUnlocked
+  IL_0ed7: brtrue         4809
+  IL_0edc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ee1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_0ee6: ldloca.s       local(0x0000)
+  IL_0ee8: call           UnityEngine.RaycastHit::get_transform
+  IL_0eed: ldloca.s       local(0x0014)
+  IL_0eef: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetDoors
+  IL_0ef4: stloc.s        local(0x0015)
+  IL_0ef6: ldloc.s        local(0x0015)
+  IL_0ef8: call           UnityEngine.Object::op_Implicit
+  IL_0efd: brfalse        4994
+  IL_0f02: ldstr          "LOCKPICKING UNLIMITED - PLAYER BASHED LOCKED STATIC DOOR"
+  IL_0f07: call           UnityEngine.Debug::Log
+  IL_0f0c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f11: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0f16: stloc.s        local(0x0016)
+  IL_0f18: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f1d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0f22: pop            
+  IL_0f23: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f28: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_0f2d: ldloc.s        local(0x0013)
+  IL_0f2f: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetBuildingLockValue
+  IL_0f34: stloc.s        local(0x0017)
+  IL_0f36: ldc.i4.s       20
+  IL_0f38: ldloc.s        local(0x0017)
+  IL_0f3a: sub            
+  IL_0f3b: stloc.s        local(0x0018)
+  IL_0f3d: ldloc.s        local(0x0018)
+  IL_0f3f: ldloc.s        local(0x0016)
+  IL_0f41: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0f46: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveStrength
+  IL_0f4b: ldc.i4.s       50
+  IL_0f4d: sub            
+  IL_0f4e: conv.r4        
+  IL_0f4f: ldc.r4         5.0
+  IL_0f54: div            
+  IL_0f55: call           UnityEngine.Mathf::RoundToInt
+  IL_0f5a: add            
+  IL_0f5b: stloc.s        local(0x0018)
+  IL_0f5d: ldloc.s        local(0x0018)
+  IL_0f5f: ldloc.s        local(0x0016)
+  IL_0f61: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0f66: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0f6b: ldc.i4.s       50
+  IL_0f6d: sub            
+  IL_0f6e: conv.r4        
+  IL_0f6f: ldc.r4         10.0
+  IL_0f74: div            
+  IL_0f75: call           UnityEngine.Mathf::RoundToInt
+  IL_0f7a: add            
+  IL_0f7b: stloc.s        local(0x0018)
+  IL_0f7d: ldarg.0        
+  IL_0f7e: ldfld          LockpickingUnlimited::bashReset
+  IL_0f83: brfalse.s      4021
+  IL_0f85: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0f8a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0f8f: ldloc.s        local(0x000F)
+  IL_0f91: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_0f96: callvirt       DaggerfallWorkshop.PlayerGPS::GetLastLockpickAttempt
+  IL_0f9b: ldc.i4.0       
+  IL_0f9c: ble.s          4021
+  IL_0f9e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0fa3: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0fa8: ldloc.s        local(0x000F)
+  IL_0faa: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_0faf: ldc.i4.0       
+  IL_0fb0: callvirt       DaggerfallWorkshop.PlayerGPS::SetLastLockpickAttempt
+  IL_0fb5: ldarg.0        
+  IL_0fb6: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_0fbb: ldfld          DaggerfallWorkshop.Game.FPSWeapon::SpecificWeapon
+  IL_0fc0: stloc.s        local(0x0019)
+  IL_0fc2: ldloc.s        local(0x0019)
+  IL_0fc4: brfalse        4338
+  IL_0fc9: ldloc.s        local(0x0019)
+  IL_0fcb: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetWeaponSkillID
+  IL_0fd0: stloc.s        local(0x001A)
+  IL_0fd2: ldloc.s        local(0x0018)
+  IL_0fd4: ldloc.s        local(0x0016)
+  IL_0fd6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0fdb: ldloc.s        local(0x001A)
+  IL_0fdd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0fe2: ldc.i4.s       50
+  IL_0fe4: sub            
+  IL_0fe5: conv.r4        
+  IL_0fe6: ldc.r4         5.0
+  IL_0feb: div            
+  IL_0fec: call           UnityEngine.Mathf::RoundToInt
+  IL_0ff1: add            
+  IL_0ff2: stloc.s        local(0x0018)
+  IL_0ff4: ldloc.s        local(0x001A)
+  IL_0ff6: ldc.i4.s       28
+  IL_0ff8: beq.s          4105
+  IL_0ffa: ldloc.s        local(0x001A)
+  IL_0ffc: ldc.i4.s       31
+  IL_0ffe: bne.un.s       4112
+  IL_1000: ldloc.s        local(0x0018)
+  IL_1002: ldc.i4.s       10
+  IL_1004: add            
+  IL_1005: stloc.s        local(0x0018)
+  IL_1007: br.s           4112
+  IL_1009: ldloc.s        local(0x0018)
+  IL_100b: ldc.i4.s       10
+  IL_100d: sub            
+  IL_100e: stloc.s        local(0x0018)
+  IL_1010: ldarg.0        
+  IL_1011: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_1016: ldfld          DaggerfallWorkshop.Game.FPSWeapon::MetalType
+  IL_101b: stloc.s        local(0x0007)
+  IL_101d: ldloc.s        local(0x0007)
+  IL_101f: ldc.i4.3       
+  IL_1020: beq.s          4144
+  IL_1022: ldloc.s        local(0x0007)
+  IL_1024: ldc.i4.7       
+  IL_1025: bne.un.s       4151
+  IL_1027: ldloc.s        local(0x0018)
+  IL_1029: ldc.i4.s       10
+  IL_102b: add            
+  IL_102c: stloc.s        local(0x0018)
+  IL_102e: br.s           4151
+  IL_1030: ldloc.s        local(0x0018)
+  IL_1032: ldc.i4.s       10
+  IL_1034: sub            
+  IL_1035: stloc.s        local(0x0018)
+  IL_1037: ldarg.0        
+  IL_1038: ldfld          LockpickingUnlimited::bashDamage
+  IL_103d: brfalse        4617
+  IL_1042: ldloc.s        local(0x0019)
+  IL_1044: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_1049: neg            
+  IL_104a: ldloc.s        local(0x0017)
+  IL_104c: ldarg.0        
+  IL_104d: ldfld          LockpickingUnlimited::bashDamageMod
+  IL_1052: mul            
+  IL_1053: add            
+  IL_1054: stloc.s        local(0x001B)
+  IL_1056: ldloc.s        local(0x001A)
+  IL_1058: ldc.i4.s       31
+  IL_105a: bne.un.s       4204
+  IL_105c: ldloc.s        local(0x001B)
+  IL_105e: conv.r4        
+  IL_105f: ldc.r4         0.5
+  IL_1064: mul            
+  IL_1065: call           UnityEngine.Mathf::RoundToInt
+  IL_106a: stloc.s        local(0x001B)
+  IL_106c: ldarg.0        
+  IL_106d: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_1072: ldfld          DaggerfallWorkshop.Game.FPSWeapon::MetalType
+  IL_1077: ldc.i4.7       
+  IL_1078: bne.un.s       4234
+  IL_107a: ldloc.s        local(0x001B)
+  IL_107c: conv.r4        
+  IL_107d: ldc.r4         0.5
+  IL_1082: mul            
+  IL_1083: call           UnityEngine.Mathf::RoundToInt
+  IL_1088: stloc.s        local(0x001B)
+  IL_108a: ldloc.s        local(0x001B)
+  IL_108c: ldc.i4.1       
+  IL_108d: bge.s          4242
+  IL_108f: ldc.i4.1       
+  IL_1090: stloc.s        local(0x001B)
+  IL_1092: ldloc.s        local(0x0019)
+  IL_1094: ldloc.s        local(0x001B)
+  IL_1096: ldnull         
+  IL_1097: ldnull         
+  IL_1098: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_109d: ldc.i4.6       
+  IL_109e: newarr         typeref:System.String
+  IL_10a3: dup            
+  IL_10a4: ldc.i4.0       
+  IL_10a5: ldstr          "LOCKPICKING UNLIMITED - "
+  IL_10aa: stelem.ref     
+  IL_10ab: dup            
+  IL_10ac: ldc.i4.1       
+  IL_10ad: ldloc.s        local(0x0019)
+  IL_10af: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_10b4: stelem.ref     
+  IL_10b5: dup            
+  IL_10b6: ldc.i4.2       
+  IL_10b7: ldstr          " CONDITION IS "
+  IL_10bc: stelem.ref     
+  IL_10bd: dup            
+  IL_10be: ldc.i4.3       
+  IL_10bf: ldloc.s        local(0x0019)
+  IL_10c1: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_10c6: call           System.Int32::ToString
+  IL_10cb: stelem.ref     
+  IL_10cc: dup            
+  IL_10cd: ldc.i4.4       
+  IL_10ce: ldstr          " out of "
+  IL_10d3: stelem.ref     
+  IL_10d4: dup            
+  IL_10d5: ldc.i4.5       
+  IL_10d6: ldloc.s        local(0x0019)
+  IL_10d8: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_10dd: call           System.Int32::ToString
+  IL_10e2: stelem.ref     
+  IL_10e3: call           System.String::Concat
+  IL_10e8: call           UnityEngine.Debug::Log
+  IL_10ed: br             4617
+  IL_10f2: ldloc.s        local(0x0018)
+  IL_10f4: ldloc.s        local(0x0016)
+  IL_10f6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_10fb: ldc.i4.s       30
+  IL_10fd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1102: ldc.i4.s       50
+  IL_1104: sub            
+  IL_1105: conv.r4        
+  IL_1106: ldc.r4         5.0
+  IL_110b: div            
+  IL_110c: call           UnityEngine.Mathf::RoundToInt
+  IL_1111: add            
+  IL_1112: stloc.s        local(0x0018)
+  IL_1114: ldarg.0        
+  IL_1115: ldfld          LockpickingUnlimited::bashDamage
+  IL_111a: brfalse        4617
+  IL_111f: ldloc.s        local(0x0017)
+  IL_1121: ldarg.0        
+  IL_1122: ldfld          LockpickingUnlimited::bashDamageMod
+  IL_1127: mul            
+  IL_1128: stloc.s        local(0x001C)
+  IL_112a: ldnull         
+  IL_112b: stloc.s        local(0x001D)
+  IL_112d: ldarg.0        
+  IL_112e: ldfld          LockpickingUnlimited::fpsWeapon
+  IL_1133: callvirt       DaggerfallWorkshop.Game.FPSWeapon::get_WeaponState
+  IL_1138: stloc.s        local(0x000B)
+  IL_113a: ldloc.s        local(0x000B)
+  IL_113c: ldc.i4.1       
+  IL_113d: beq.s          4425
+  IL_113f: ldloc.s        local(0x000B)
+  IL_1141: ldc.i4.3       
+  IL_1142: beq.s          4425
+  IL_1144: ldloc.s        local(0x000B)
+  IL_1146: ldc.i4.6       
+  IL_1147: bne.un.s       4443
+  IL_1149: ldloc.s        local(0x0016)
+  IL_114b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1150: ldc.i4.s       26
+  IL_1152: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1157: stloc.s        local(0x001D)
+  IL_1159: br.s           4459
+  IL_115b: ldloc.s        local(0x0016)
+  IL_115d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1162: ldc.i4.s       20
+  IL_1164: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1169: stloc.s        local(0x001D)
+  IL_116b: ldloc.s        local(0x001D)
+  IL_116d: brfalse.s      4582
+  IL_116f: ldloc.s        local(0x001D)
+  IL_1171: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_NativeMaterialValue
+  IL_1176: neg            
+  IL_1177: ldloc.s        local(0x0017)
+  IL_1179: ldarg.0        
+  IL_117a: ldfld          LockpickingUnlimited::bashDamageMod
+  IL_117f: mul            
+  IL_1180: add            
+  IL_1181: stloc.s        local(0x001C)
+  IL_1183: ldloc.s        local(0x001C)
+  IL_1185: ldc.i4.1       
+  IL_1186: bge.s          4491
+  IL_1188: ldc.i4.1       
+  IL_1189: stloc.s        local(0x001C)
+  IL_118b: ldloc.s        local(0x001D)
+  IL_118d: ldloc.s        local(0x001C)
+  IL_118f: ldnull         
+  IL_1190: ldnull         
+  IL_1191: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1196: ldc.i4.6       
+  IL_1197: newarr         typeref:System.String
+  IL_119c: dup            
+  IL_119d: ldc.i4.0       
+  IL_119e: ldstr          "LOCKPICKING UNLIMITED - "
+  IL_11a3: stelem.ref     
+  IL_11a4: dup            
+  IL_11a5: ldc.i4.1       
+  IL_11a6: ldloc.s        local(0x001D)
+  IL_11a8: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::shortName
+  IL_11ad: stelem.ref     
+  IL_11ae: dup            
+  IL_11af: ldc.i4.2       
+  IL_11b0: ldstr          " CONDITION IS "
+  IL_11b5: stelem.ref     
+  IL_11b6: dup            
+  IL_11b7: ldc.i4.3       
+  IL_11b8: ldloc.s        local(0x001D)
+  IL_11ba: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_11bf: call           System.Int32::ToString
+  IL_11c4: stelem.ref     
+  IL_11c5: dup            
+  IL_11c6: ldc.i4.4       
+  IL_11c7: ldstr          " out of "
+  IL_11cc: stelem.ref     
+  IL_11cd: dup            
+  IL_11ce: ldc.i4.5       
+  IL_11cf: ldloc.s        local(0x001D)
+  IL_11d1: ldflda         DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::maxCondition
+  IL_11d6: call           System.Int32::ToString
+  IL_11db: stelem.ref     
+  IL_11dc: call           System.String::Concat
+  IL_11e1: call           UnityEngine.Debug::Log
+  IL_11e6: ldloc.s        local(0x001C)
+  IL_11e8: ldc.i4.1       
+  IL_11e9: bge.s          4590
+  IL_11eb: ldc.i4.1       
+  IL_11ec: stloc.s        local(0x001C)
+  IL_11ee: ldloc.s        local(0x0016)
+  IL_11f0: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_EntityBehaviour
+  IL_11f5: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_11fa: callvirt       DaggerfallWorkshop.Game.ShowPlayerDamage::Flash
+  IL_11ff: ldloc.s        local(0x0016)
+  IL_1201: ldloc.s        local(0x001C)
+  IL_1203: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::DecreaseHealth
+  IL_1208: pop            
+  IL_1209: ldloc.s        local(0x0018)
+  IL_120b: ldarg.0        
+  IL_120c: ldfld          LockpickingUnlimited::bashChanceMod
+  IL_1211: add            
+  IL_1212: stloc.s        local(0x0018)
+  IL_1214: ldarg.0        
+  IL_1215: ldfld          LockpickingUnlimited::bashOpen
+  IL_121a: brfalse        4994
+  IL_121f: ldloc.s        local(0x0018)
+  IL_1221: ldc.i4.0       
+  IL_1222: ble            4994
+  IL_1227: ldstr          "LOCKPICKING UNLIMITED - BASHING CHANCE IS "
+  IL_122c: ldloca.s       local(0x0018)
+  IL_122e: call           System.Int32::ToString
+  IL_1233: ldstr          "%!"
+  IL_1238: call           System.String::Concat
+  IL_123d: call           UnityEngine.Debug::Log
+  IL_1242: ldloc.s        local(0x0018)
+  IL_1244: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1249: brfalse        4994
+  IL_124e: ldc.i4.s       9
+  IL_1250: newarr         typeref:System.Object
+  IL_1255: dup            
+  IL_1256: ldc.i4.0       
+  IL_1257: ldloc.s        local(0x0015)
+  IL_1259: stelem.ref     
+  IL_125a: dup            
+  IL_125b: ldc.i4.1       
+  IL_125c: ldloc.0        
+  IL_125d: box            typeref:UnityEngine.RaycastHit
+  IL_1262: stelem.ref     
+  IL_1263: dup            
+  IL_1264: ldc.i4.2       
+  IL_1265: ldc.i4.1       
+  IL_1266: box            typeref:System.Boolean
+  IL_126b: stelem.ref     
+  IL_126c: dup            
+  IL_126d: ldc.i4.3       
+  IL_126e: ldloc.s        local(0x000F)
+  IL_1270: box            typeref:DaggerfallWorkshop.StaticBuilding
+  IL_1275: stelem.ref     
+  IL_1276: dup            
+  IL_1277: ldc.i4.4       
+  IL_1278: ldloc.s        local(0x0013)
+  IL_127a: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_127f: box            typeref:BuildingTypes
+  IL_1284: stelem.ref     
+  IL_1285: dup            
+  IL_1286: ldc.i4.5       
+  IL_1287: ldloc.s        local(0x0017)
+  IL_1289: ldc.i4.0       
+  IL_128a: cgt            
+  IL_128c: box            typeref:System.Boolean
+  IL_1291: stelem.ref     
+  IL_1292: dup            
+  IL_1293: ldc.i4.6       
+  IL_1294: ldloc.s        local(0x0017)
+  IL_1296: box            typeref:System.Int32
+  IL_129b: stelem.ref     
+  IL_129c: dup            
+  IL_129d: ldc.i4.7       
+  IL_129e: ldloc.s        local(0x0014)
+  IL_12a0: stelem.ref     
+  IL_12a1: dup            
+  IL_12a2: ldc.i4.8       
+  IL_12a3: ldc.i4.1       
+  IL_12a4: box            typeref:System.Boolean
+  IL_12a9: stelem.ref     
+  IL_12aa: stloc.s        local(0x001E)
+  IL_12ac: ldarg.0        
+  IL_12ad: ldfld          LockpickingUnlimited::ActivateStaticDoor
+  IL_12b2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_12b7: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_12bc: ldloc.s        local(0x001E)
+  IL_12be: callvirt       System.Reflection.MethodBase::Invoke
+  IL_12c3: pop            
+  IL_12c4: br             4994
+  IL_12c9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_12ce: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_12d3: ldloca.s       local(0x0000)
+  IL_12d5: call           UnityEngine.RaycastHit::get_transform
+  IL_12da: ldloca.s       local(0x001F)
+  IL_12dc: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetDoors
+  IL_12e1: stloc.s        local(0x0020)
+  IL_12e3: ldloc.s        local(0x0020)
+  IL_12e5: call           UnityEngine.Object::op_Implicit
+  IL_12ea: brfalse        4994
+  IL_12ef: ldstr          "LOCKPICKING UNLIMITED - PLAYER BASHED UNLOCKED STATIC DOOR"
+  IL_12f4: call           UnityEngine.Debug::Log
+  IL_12f9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_12fe: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_1303: ldloc.s        local(0x0013)
+  IL_1305: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetBuildingLockValue
+  IL_130a: stloc.s        local(0x0021)
+  IL_130c: ldc.i4.s       9
+  IL_130e: newarr         typeref:System.Object
+  IL_1313: dup            
+  IL_1314: ldc.i4.0       
+  IL_1315: ldloc.s        local(0x0020)
+  IL_1317: stelem.ref     
+  IL_1318: dup            
+  IL_1319: ldc.i4.1       
+  IL_131a: ldloc.0        
+  IL_131b: box            typeref:UnityEngine.RaycastHit
+  IL_1320: stelem.ref     
+  IL_1321: dup            
+  IL_1322: ldc.i4.2       
+  IL_1323: ldc.i4.1       
+  IL_1324: box            typeref:System.Boolean
+  IL_1329: stelem.ref     
+  IL_132a: dup            
+  IL_132b: ldc.i4.3       
+  IL_132c: ldloc.s        local(0x000F)
+  IL_132e: box            typeref:DaggerfallWorkshop.StaticBuilding
+  IL_1333: stelem.ref     
+  IL_1334: dup            
+  IL_1335: ldc.i4.4       
+  IL_1336: ldloc.s        local(0x0013)
+  IL_1338: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_133d: box            typeref:BuildingTypes
+  IL_1342: stelem.ref     
+  IL_1343: dup            
+  IL_1344: ldc.i4.5       
+  IL_1345: ldloc.s        local(0x0021)
+  IL_1347: ldc.i4.0       
+  IL_1348: cgt            
+  IL_134a: box            typeref:System.Boolean
+  IL_134f: stelem.ref     
+  IL_1350: dup            
+  IL_1351: ldc.i4.6       
+  IL_1352: ldloc.s        local(0x0021)
+  IL_1354: box            typeref:System.Int32
+  IL_1359: stelem.ref     
+  IL_135a: dup            
+  IL_135b: ldc.i4.7       
+  IL_135c: ldloc.s        local(0x001F)
+  IL_135e: stelem.ref     
+  IL_135f: dup            
+  IL_1360: ldc.i4.8       
+  IL_1361: ldc.i4.1       
+  IL_1362: box            typeref:System.Boolean
+  IL_1367: stelem.ref     
+  IL_1368: stloc.s        local(0x0022)
+  IL_136a: ldarg.0        
+  IL_136b: ldfld          LockpickingUnlimited::ActivateStaticDoor
+  IL_1370: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1375: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_137a: ldloc.s        local(0x0022)
+  IL_137c: callvirt       System.Reflection.MethodBase::Invoke
+  IL_1381: pop            
+  IL_1382: ldarg.0        
+  IL_1383: ldfld          LockpickingUnlimited::detect
+  IL_1388: brfalse        5145
+  IL_138d: ldarg.0        
+  IL_138e: ldfld          LockpickingUnlimited::detectHighlightToggle
+  IL_1393: brfalse.s      5075
+  IL_1395: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_139a: ldarg.0        
+  IL_139b: ldfld          LockpickingUnlimited::detectKeyCode
+  IL_13a0: ldc.i4.1       
+  IL_13a1: callvirt       DaggerfallWorkshop.Game.InputManager::GetKeyUp
+  IL_13a6: brfalse.s      5145
+  IL_13a8: ldarg.0        
+  IL_13a9: ldarg.0        
+  IL_13aa: ldfld          LockpickingUnlimited::highlighting
+  IL_13af: ldc.i4.0       
+  IL_13b0: ceq            
+  IL_13b2: call           LockpickingUnlimited::ToggleHighlightFlags
+  IL_13b7: ldarg.0        
+  IL_13b8: ldfld          LockpickingUnlimited::highlighting
+  IL_13bd: brfalse.s      5145
+  IL_13bf: ldarg.0        
+  IL_13c0: ldfld          LockpickingUnlimited::detectHighlightMessage
+  IL_13c5: brfalse.s      5145
+  IL_13c7: ldstr          "Highlighting detected objects"
+  IL_13cc: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_13d1: br.s           5145
+  IL_13d3: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_13d8: ldarg.0        
+  IL_13d9: ldfld          LockpickingUnlimited::detectKeyCode
+  IL_13de: ldc.i4.1       
+  IL_13df: callvirt       DaggerfallWorkshop.Game.InputManager::GetKeyDown
+  IL_13e4: brfalse.s      5119
+  IL_13e6: ldarg.0        
+  IL_13e7: ldc.i4.1       
+  IL_13e8: call           LockpickingUnlimited::ToggleHighlightFlags
+  IL_13ed: ldarg.0        
+  IL_13ee: ldfld          LockpickingUnlimited::detectHighlightMessage
+  IL_13f3: brfalse.s      5119
+  IL_13f5: ldstr          "Highlighting detected objects"
+  IL_13fa: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_13ff: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1404: ldarg.0        
+  IL_1405: ldfld          LockpickingUnlimited::detectKeyCode
+  IL_140a: ldc.i4.1       
+  IL_140b: callvirt       DaggerfallWorkshop.Game.InputManager::GetKeyUp
+  IL_1410: brfalse.s      5145
+  IL_1412: ldarg.0        
+  IL_1413: ldc.i4.0       
+  IL_1414: call           LockpickingUnlimited::ToggleHighlightFlags
+  IL_1419: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_141e: ldc.i4.s       30
+  IL_1420: callvirt       DaggerfallWorkshop.Game.InputManager::ActionStarted
+  IL_1425: brfalse        5968
+  IL_142a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_142f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_1434: callvirt       DaggerfallWorkshop.Game.PlayerActivate::get_CurrentMode
+  IL_1439: brtrue.s       5196
+  IL_143b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1440: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_1445: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::get_HasReadySpell
+  IL_144a: brfalse.s      5197
+  IL_144c: ret            
+  IL_144d: ldloca.s       local(0x0023)
+  IL_144f: ldarg.0        
+  IL_1450: ldfld          LockpickingUnlimited::eye
+  IL_1455: callvirt       UnityEngine.Component::get_transform
+  IL_145a: callvirt       UnityEngine.Transform::get_position
+  IL_145f: ldarg.0        
+  IL_1460: ldfld          LockpickingUnlimited::eye
+  IL_1465: callvirt       UnityEngine.Component::get_transform
+  IL_146a: callvirt       UnityEngine.Transform::get_forward
+  IL_146f: call           UnityEngine.Ray::.ctor
+  IL_1474: ldloca.s       local(0x0024)
+  IL_1476: initobj        typeref:UnityEngine.RaycastHit
+  IL_147c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1481: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMouseLook
+  IL_1486: ldfld          DaggerfallWorkshop.Game.PlayerMouseLook::cursorActive
+  IL_148b: brfalse        5551
+  IL_1490: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1495: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_149a: stloc.s        local(0x0027)
+  IL_149c: ldloca.s       local(0x0027)
+  IL_149e: call           ::get_HasValue
+  IL_14a3: brfalse.s      5312
+  IL_14a5: ldarg.0        
+  IL_14a6: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_14ab: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_14b0: stloc.s        local(0x0027)
+  IL_14b2: ldloca.s       local(0x0027)
+  IL_14b4: call           ::get_Value
+  IL_14b9: stfld          LockpickingUnlimited::screenRect
+  IL_14be: br.s           5345
+  IL_14c0: ldarg.0        
+  IL_14c1: ldc.r4         0.0
+  IL_14c6: ldc.r4         0.0
+  IL_14cb: call           UnityEngine.Screen::get_width
+  IL_14d0: conv.r4        
+  IL_14d1: call           UnityEngine.Screen::get_height
+  IL_14d6: conv.r4        
+  IL_14d7: newobj         UnityEngine.Rect::.ctor
+  IL_14dc: stfld          LockpickingUnlimited::screenRect
+  IL_14e1: ldloca.s       local(0x0025)
+  IL_14e3: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_14e8: callvirt       DaggerfallWorkshop.Game.InputManager::get_MousePosition
+  IL_14ed: ldfld          UnityEngine.Vector3::x
+  IL_14f2: ldarg.0        
+  IL_14f3: ldflda         LockpickingUnlimited::screenRect
+  IL_14f8: call           UnityEngine.Rect::get_x
+  IL_14fd: sub            
+  IL_14fe: ldarg.0        
+  IL_14ff: ldflda         LockpickingUnlimited::screenRect
+  IL_1504: call           UnityEngine.Rect::get_width
+  IL_1509: div            
+  IL_150a: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_150f: callvirt       DaggerfallWorkshop.Game.InputManager::get_MousePosition
+  IL_1514: ldfld          UnityEngine.Vector3::y
+  IL_1519: ldarg.0        
+  IL_151a: ldflda         LockpickingUnlimited::screenRect
+  IL_151f: call           UnityEngine.Rect::get_y
+  IL_1524: sub            
+  IL_1525: ldarg.0        
+  IL_1526: ldflda         LockpickingUnlimited::screenRect
+  IL_152b: call           UnityEngine.Rect::get_height
+  IL_1530: div            
+  IL_1531: call           UnityEngine.Vector2::.ctor
+  IL_1536: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_153b: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUD
+  IL_1540: brfalse.s      5509
+  IL_1542: ldloca.s       local(0x0025)
+  IL_1544: call           DaggerfallWorkshop.Game.InputManager::get_Instance
+  IL_1549: callvirt       DaggerfallWorkshop.Game.InputManager::get_MousePosition
+  IL_154e: ldfld          UnityEngine.Vector3::y
+  IL_1553: ldarg.0        
+  IL_1554: ldflda         LockpickingUnlimited::screenRect
+  IL_1559: call           UnityEngine.Rect::get_y
+  IL_155e: sub            
+  IL_155f: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1564: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_1569: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::get_LargeHUD
+  IL_156e: callvirt       DaggerfallWorkshop.Game.UserInterface.HUDLarge::get_ScreenHeight
+  IL_1573: sub            
+  IL_1574: ldarg.0        
+  IL_1575: ldflda         LockpickingUnlimited::screenRect
+  IL_157a: call           UnityEngine.Rect::get_height
+  IL_157f: div            
+  IL_1580: stfld          UnityEngine.Vector2::y
+  IL_1585: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_158a: callvirt       DaggerfallWorkshop.Game.GameManager::get_MainCamera
+  IL_158f: ldloc.s        local(0x0025)
+  IL_1591: call           UnityEngine.Vector2::op_Implicit
+  IL_1596: callvirt       UnityEngine.Camera::ViewportPointToRay
+  IL_159b: stloc.s        local(0x0028)
+  IL_159d: ldloca.s       local(0x0028)
+  IL_159f: call           UnityEngine.Ray::get_direction
+  IL_15a4: stloc.s        local(0x0026)
+  IL_15a6: ldloca.s       local(0x0023)
+  IL_15a8: ldloc.s        local(0x0026)
+  IL_15aa: call           UnityEngine.Ray::set_direction
+  IL_15af: ldloc.s        local(0x0023)
+  IL_15b1: ldloca.s       local(0x0024)
+  IL_15b3: ldarg.0        
+  IL_15b4: ldfld          LockpickingUnlimited::activationDistance
+  IL_15b9: ldarg.0        
+  IL_15ba: ldfld          LockpickingUnlimited::layerMask
+  IL_15bf: call           UnityEngine.LayerMask::op_Implicit
+  IL_15c4: call           UnityEngine.Physics::Raycast
+  IL_15c9: brfalse        5968
+  IL_15ce: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_15d3: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_15d8: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_15dd: brfalse        5779
+  IL_15e2: ldloca.s       local(0x0024)
+  IL_15e4: call           UnityEngine.RaycastHit::get_collider
+  IL_15e9: callvirt       UnityEngine.Component::get_gameObject
+  IL_15ee: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_15f3: stloc.s        local(0x0029)
+  IL_15f5: ldloc.s        local(0x0029)
+  IL_15f7: ldnull         
+  IL_15f8: call           UnityEngine.Object::op_Inequality
+  IL_15fd: brfalse.s      5698
+  IL_15ff: ldloc.s        local(0x0029)
+  IL_1601: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_1606: ldc.i4.0       
+  IL_1607: ble.s          5698
+  IL_1609: ldarg.0        
+  IL_160a: ldfld          LockpickingUnlimited::actionDoors
+  IL_160f: ldloc.s        local(0x0029)
+  IL_1611: callvirt       ::Contains
+  IL_1616: brtrue.s       5698
+  IL_1618: ldloc.s        local(0x0029)
+  IL_161a: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_161f: ldc.i4.s       20
+  IL_1621: blt.s          5685
+  IL_1623: ldarg.0        
+  IL_1624: ldfld          LockpickingUnlimited::dispel
+  IL_1629: brfalse.s      5685
+  IL_162b: ldarg.0        
+  IL_162c: ldloc.s        local(0x0029)
+  IL_162e: call           LockpickingUnlimited::AttemptDispelMagicalLock
+  IL_1633: br.s           5698
+  IL_1635: ldarg.0        
+  IL_1636: ldfld          LockpickingUnlimited::actionDoors
+  IL_163b: ldloc.s        local(0x0029)
+  IL_163d: callvirt       ::Add
+  IL_1642: ldloca.s       local(0x0024)
+  IL_1644: call           UnityEngine.RaycastHit::get_collider
+  IL_1649: callvirt       UnityEngine.Component::get_gameObject
+  IL_164e: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1653: stloc.s        local(0x002A)
+  IL_1655: ldloc.s        local(0x002A)
+  IL_1657: ldnull         
+  IL_1658: call           UnityEngine.Object::op_Inequality
+  IL_165d: brfalse        5968
+  IL_1662: ldarg.0        
+  IL_1663: ldloc.s        local(0x002A)
+  IL_1665: call           LockpickingUnlimited::IsTrap
+  IL_166a: brfalse        5968
+  IL_166f: ldloc.s        local(0x002A)
+  IL_1671: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_1676: stloc.s        local(0x002B)
+  IL_1678: ldarg.0        
+  IL_1679: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_167e: ldloc.s        local(0x002B)
+  IL_1680: callvirt       ::Contains
+  IL_1685: brtrue         5968
+  IL_168a: ldarg.0        
+  IL_168b: ldloc.s        local(0x002A)
+  IL_168d: call           LockpickingUnlimited::AttemptDisarmTrap
+  IL_1692: ret            
+  IL_1693: ldloca.s       local(0x002C)
+  IL_1695: initobj        typeref:DaggerfallWorkshop.StaticBuilding
+  IL_169b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_16a0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_16a5: ldloca.s       local(0x0024)
+  IL_16a7: call           UnityEngine.RaycastHit::get_transform
+  IL_16ac: ldloca.s       local(0x002D)
+  IL_16ae: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetBuildings
+  IL_16b3: stloc.s        local(0x002E)
+  IL_16b5: ldloc.s        local(0x002E)
+  IL_16b7: call           UnityEngine.Object::op_Implicit
+  IL_16bc: brfalse        5968
+  IL_16c1: ldloc.s        local(0x002E)
+  IL_16c3: ldloca.s       local(0x0024)
+  IL_16c5: call           UnityEngine.RaycastHit::get_point
+  IL_16ca: ldloca.s       local(0x002C)
+  IL_16cc: callvirt       DaggerfallWorkshop.DaggerfallStaticBuildings::HasHit
+  IL_16d1: brfalse.s      5968
+  IL_16d3: ldarg.0        
+  IL_16d4: ldfld          LockpickingUnlimited::staticDoors
+  IL_16d9: ldloc.s        local(0x002C)
+  IL_16db: callvirt       ::Contains
+  IL_16e0: brfalse.s      5859
+  IL_16e2: ret            
+  IL_16e3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_16e8: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_16ed: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_16f2: stloc.s        local(0x002F)
+  IL_16f4: ldloc.s        local(0x002F)
+  IL_16f6: call           UnityEngine.Object::op_Implicit
+  IL_16fb: brtrue.s       5886
+  IL_16fd: ret            
+  IL_16fe: ldloc.s        local(0x002F)
+  IL_1700: ldloc.s        local(0x002C)
+  IL_1702: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_1707: ldloca.s       local(0x0030)
+  IL_1709: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_170e: brtrue.s       5905
+  IL_1710: ret            
+  IL_1711: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1716: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_171b: ldloc.s        local(0x0030)
+  IL_171d: callvirt       DaggerfallWorkshop.Game.PlayerActivate::BuildingIsUnlocked
+  IL_1722: brtrue.s       5968
+  IL_1724: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1729: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_172e: ldloca.s       local(0x0024)
+  IL_1730: call           UnityEngine.RaycastHit::get_transform
+  IL_1735: ldloca.s       local(0x0031)
+  IL_1737: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetDoors
+  IL_173c: call           UnityEngine.Object::op_Implicit
+  IL_1741: brfalse.s      5968
+  IL_1743: ldarg.0        
+  IL_1744: ldfld          LockpickingUnlimited::staticDoors
+  IL_1749: ldloc.s        local(0x002C)
+  IL_174b: callvirt       ::Add
+  IL_1750: ret            
+
+---- LockpickingUnlimited::AttemptDispelMagicalLock rva=3554
+  maxstack=4 locals_sig=token(0x11000002) size=189
+  IL_1760: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1765: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_176a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_176f: ldc.i4.s       13
+  IL_1771: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1776: ldarg.0        
+  IL_1777: ldfld          LockpickingUnlimited::dispelLevel
+  IL_177c: blt            6172
+  IL_1781: ldnull         
+  IL_1782: stloc.0        
+  IL_1783: ldarg.0        
+  IL_1784: ldfld          LockpickingUnlimited::dispelRequireTools
+  IL_1789: brfalse.s      6067
+  IL_178b: ldsfld         LockpickingUnlimited::Instance
+  IL_1790: callvirt       LockpickingUnlimited::GetTools
+  IL_1795: stloc.0        
+  IL_1796: ldloc.0        
+  IL_1797: brtrue.s       6067
+  IL_1799: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_179e: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_17a3: ldstr          "No Thieves' Tools equipped"
+  IL_17a8: ldc.r4         1.5
+  IL_17ad: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_17b2: ret            
+  IL_17b3: ldarg.0        
+  IL_17b4: ldarg.0        
+  IL_17b5: ldfld          LockpickingUnlimited::dispelChance
+  IL_17ba: ldarg.1        
+  IL_17bb: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_17c0: call           LockpickingUnlimited::GetDispelChance
+  IL_17c5: stloc.1        
+  IL_17c6: ldloc.1        
+  IL_17c7: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_17cc: brfalse.s      6128
+  IL_17ce: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_17d3: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_17d8: ldstr          "The warding spell dissipates"
+  IL_17dd: ldc.r4         1.5
+  IL_17e2: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_17e7: ldarg.1        
+  IL_17e8: ldc.i4.0       
+  IL_17e9: stfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_17ee: br.s           6140
+  IL_17f0: ldarg.0        
+  IL_17f1: ldfld          LockpickingUnlimited::actionDoors
+  IL_17f6: ldarg.1        
+  IL_17f7: callvirt       ::Add
+  IL_17fc: ldloc.0        
+  IL_17fd: brfalse.s      6172
+  IL_17ff: ldc.i4.s       50
+  IL_1801: ldloc.1        
+  IL_1802: sub            
+  IL_1803: stloc.2        
+  IL_1804: ldloc.2        
+  IL_1805: ldc.i4.0       
+  IL_1806: bge.s          6154
+  IL_1808: ldc.i4.1       
+  IL_1809: stloc.2        
+  IL_180a: ldloc.0        
+  IL_180b: ldloc.2        
+  IL_180c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1811: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1816: ldnull         
+  IL_1817: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_181c: ret            
+
+---- LockpickingUnlimited::AttemptDisarmTrap rva=3620
+  maxstack=4 locals_sig=token(0x11000003) size=239
+  IL_182c: ldnull         
+  IL_182d: stloc.0        
+  IL_182e: ldarg.0        
+  IL_182f: ldfld          LockpickingUnlimited::disarmRequireTools
+  IL_1834: brfalse.s      6238
+  IL_1836: ldsfld         LockpickingUnlimited::Instance
+  IL_183b: callvirt       LockpickingUnlimited::GetTools
+  IL_1840: stloc.0        
+  IL_1841: ldloc.0        
+  IL_1842: brtrue.s       6238
+  IL_1844: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1849: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_184e: ldstr          "No Thieves' Tools equipped"
+  IL_1853: ldc.r4         1.5
+  IL_1858: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_185d: ret            
+  IL_185e: ldarg.1        
+  IL_185f: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_1864: stloc.1        
+  IL_1865: ldarg.0        
+  IL_1866: ldarg.0        
+  IL_1867: ldfld          LockpickingUnlimited::disarmChance
+  IL_186c: call           LockpickingUnlimited::GetDisarmChance
+  IL_1871: stloc.2        
+  IL_1872: ldloc.2        
+  IL_1873: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1878: brfalse.s      6320
+  IL_187a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_187f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_1884: ldstr          "The trap has been disarmed"
+  IL_1889: ldc.r4         1.5
+  IL_188e: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_1893: ldarg.0        
+  IL_1894: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_1899: ldloc.1        
+  IL_189a: callvirt       ::Add
+  IL_189f: ldarg.0        
+  IL_18a0: ldarg.1        
+  IL_18a1: call           LockpickingUnlimited::DisarmTrap
+  IL_18a6: ldarg.0        
+  IL_18a7: ldarg.1        
+  IL_18a8: ldc.i4.0       
+  IL_18a9: call           LockpickingUnlimited::FlagObject
+  IL_18ae: br.s           6394
+  IL_18b0: ldarg.0        
+  IL_18b1: ldarg.1        
+  IL_18b2: ldc.i4.1       
+  IL_18b3: call           LockpickingUnlimited::FlagObject
+  IL_18b8: ldarg.0        
+  IL_18b9: ldfld          LockpickingUnlimited::disarmAlwaysTrigger
+  IL_18be: brtrue.s       6372
+  IL_18c0: ldarg.0        
+  IL_18c1: ldfld          LockpickingUnlimited::disarmAlwaysTrigger
+  IL_18c6: brtrue.s       6394
+  IL_18c8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_18cd: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_18d2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_18d7: ldc.i4.7       
+  IL_18d8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_18dd: call           DaggerfallWorkshop.Game.Utility.Dice100::FailedRoll
+  IL_18e2: brfalse.s      6394
+  IL_18e4: ldarg.1        
+  IL_18e5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_18ea: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntityBehaviour
+  IL_18ef: callvirt       UnityEngine.Component::get_gameObject
+  IL_18f4: ldc.i4.1       
+  IL_18f5: callvirt       DaggerfallWorkshop.DaggerfallAction::Receive
+  IL_18fa: ldloc.0        
+  IL_18fb: brfalse.s      6426
+  IL_18fd: ldc.i4.s       50
+  IL_18ff: ldloc.2        
+  IL_1900: sub            
+  IL_1901: stloc.3        
+  IL_1902: ldloc.3        
+  IL_1903: ldc.i4.0       
+  IL_1904: bge.s          6408
+  IL_1906: ldc.i4.1       
+  IL_1907: stloc.3        
+  IL_1908: ldloc.0        
+  IL_1909: ldloc.3        
+  IL_190a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_190f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1914: ldnull         
+  IL_1915: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_191a: ret            
+
+---- LockpickingUnlimited::ResetLockedDoors rva=371c
+  maxstack=5 locals_sig=token(0x11000004) size=1209
+  IL_1928: ldnull         
+  IL_1929: stloc.0        
+  IL_192a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_192f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_1934: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_1939: brfalse        7071
+  IL_193e: ldsfld         LockpickingUnlimited::Instance
+  IL_1943: ldfld          LockpickingUnlimited::staticDoors
+  IL_1948: callvirt       ::get_Count
+  IL_194d: ldc.i4.0       
+  IL_194e: ble.s          6495
+  IL_1950: ldsfld         LockpickingUnlimited::Instance
+  IL_1955: ldfld          LockpickingUnlimited::staticDoors
+  IL_195a: callvirt       ::Clear
+  IL_195f: ldsfld         LockpickingUnlimited::Instance
+  IL_1964: ldfld          LockpickingUnlimited::resetRequireTools
+  IL_1969: brfalse.s      6522
+  IL_196b: ldsfld         LockpickingUnlimited::Instance
+  IL_1970: callvirt       LockpickingUnlimited::GetTools
+  IL_1975: stloc.0        
+  IL_1976: ldloc.0        
+  IL_1977: brtrue.s       6522
+  IL_1979: ret            
+  IL_197a: ldsfld         LockpickingUnlimited::Instance
+  IL_197f: ldfld          LockpickingUnlimited::actionDoors
+  IL_1984: callvirt       ::get_Count
+  IL_1989: ldc.i4.0       
+  IL_198a: ble            7648
+  IL_198f: ldsfld         LockpickingUnlimited::Instance
+  IL_1994: ldfld          LockpickingUnlimited::actionDoors
+  IL_1999: callvirt       ::get_Count
+  IL_199e: ldc.i4.1       
+  IL_199f: sub            
+  IL_19a0: stloc.1        
+  IL_19a1: br             7063
+  IL_19a6: ldsfld         LockpickingUnlimited::Instance
+  IL_19ab: ldfld          LockpickingUnlimited::actionDoors
+  IL_19b0: ldloc.1        
+  IL_19b1: callvirt       ::get_Item
+  IL_19b6: ldnull         
+  IL_19b7: call           UnityEngine.Object::op_Equality
+  IL_19bc: brfalse.s      6611
+  IL_19be: ldsfld         LockpickingUnlimited::Instance
+  IL_19c3: ldfld          LockpickingUnlimited::actionDoors
+  IL_19c8: ldloc.1        
+  IL_19c9: callvirt       ::RemoveAt
+  IL_19ce: br             7059
+  IL_19d3: ldsfld         LockpickingUnlimited::Instance
+  IL_19d8: ldfld          LockpickingUnlimited::resetRequireTools
+  IL_19dd: brfalse.s      6629
+  IL_19df: ldloc.0        
+  IL_19e0: brfalse        7059
+  IL_19e5: ldsfld         LockpickingUnlimited::Instance
+  IL_19ea: ldfld          LockpickingUnlimited::actionDoors
+  IL_19ef: ldloc.1        
+  IL_19f0: callvirt       ::get_Item
+  IL_19f5: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::FailedSkillLevel
+  IL_19fa: ldc.i4.0       
+  IL_19fb: ble            7043
+  IL_1a00: ldloc.0        
+  IL_1a01: brfalse.s      6709
+  IL_1a03: ldloc.0        
+  IL_1a04: ldarg.0        
+  IL_1a05: ldarg.0        
+  IL_1a06: ldfld          LockpickingUnlimited::toolDamageMod
+  IL_1a0b: ldsfld         LockpickingUnlimited::Instance
+  IL_1a10: ldfld          LockpickingUnlimited::actionDoors
+  IL_1a15: ldloc.1        
+  IL_1a16: callvirt       ::get_Item
+  IL_1a1b: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_1a20: call           LockpickingUnlimited::GetToolsDamage
+  IL_1a25: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1a2a: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1a2f: ldnull         
+  IL_1a30: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1a35: ldsfld         LockpickingUnlimited::Instance
+  IL_1a3a: ldfld          LockpickingUnlimited::actionDoors
+  IL_1a3f: ldloc.1        
+  IL_1a40: callvirt       ::get_Item
+  IL_1a45: ldc.i4.0       
+  IL_1a46: stfld          DaggerfallWorkshop.DaggerfallActionDoor::FailedSkillLevel
+  IL_1a4b: ldarg.0        
+  IL_1a4c: ldfld          LockpickingUnlimited::resetAlert
+  IL_1a51: brfalse        7043
+  IL_1a56: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1a5b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1a60: stloc.2        
+  IL_1a61: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1a66: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_1a6b: stloc.3        
+  IL_1a6c: ldc.i4.0       
+  IL_1a6d: stloc.s        local(0x0004)
+  IL_1a6f: ldarg.0        
+  IL_1a70: ldfld          LockpickingUnlimited::resetAlertVanillaFormula
+  IL_1a75: brfalse.s      6830
+  IL_1a77: ldc.r4         33.0
+  IL_1a7c: ldc.r4         100.0
+  IL_1a81: ldloc.2        
+  IL_1a82: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1a87: ldc.i4.s       16
+  IL_1a89: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1a8e: conv.r4        
+  IL_1a8f: sub            
+  IL_1a90: ldc.r4         100.0
+  IL_1a95: div            
+  IL_1a96: mul            
+  IL_1a97: call           UnityEngine.Mathf::RoundToInt
+  IL_1a9c: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1aa1: stloc.s        local(0x0004)
+  IL_1aa3: ldloc.2        
+  IL_1aa4: ldc.i4.s       16
+  IL_1aa6: ldc.i4.1       
+  IL_1aa7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1aac: br.s           6936
+  IL_1aae: ldc.i4.s       25
+  IL_1ab0: ldsfld         LockpickingUnlimited::Instance
+  IL_1ab5: ldfld          LockpickingUnlimited::actionDoors
+  IL_1aba: ldloc.1        
+  IL_1abb: callvirt       ::get_Item
+  IL_1ac0: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_1ac5: add            
+  IL_1ac6: ldarg.0        
+  IL_1ac7: ldfld          LockpickingUnlimited::resetAlertChanceMod
+  IL_1acc: add            
+  IL_1acd: ldloc.2        
+  IL_1ace: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1ad3: ldc.i4.s       16
+  IL_1ad5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1ada: ldc.i4.s       50
+  IL_1adc: sub            
+  IL_1add: ldc.i4.2       
+  IL_1ade: div            
+  IL_1adf: conv.r4        
+  IL_1ae0: call           UnityEngine.Mathf::RoundToInt
+  IL_1ae5: sub            
+  IL_1ae6: ldloc.2        
+  IL_1ae7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1aec: ldc.i4.s       13
+  IL_1aee: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1af3: ldc.i4.s       50
+  IL_1af5: sub            
+  IL_1af6: ldc.i4.2       
+  IL_1af7: div            
+  IL_1af8: conv.r4        
+  IL_1af9: call           UnityEngine.Mathf::RoundToInt
+  IL_1afe: sub            
+  IL_1aff: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1b04: stloc.s        local(0x0004)
+  IL_1b06: ldloc.2        
+  IL_1b07: ldc.i4.s       16
+  IL_1b09: ldc.i4.1       
+  IL_1b0a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1b0f: ldloc.2        
+  IL_1b10: ldc.i4.s       13
+  IL_1b12: ldc.i4.1       
+  IL_1b13: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1b18: ldloc.s        local(0x0004)
+  IL_1b1a: brfalse.s      7043
+  IL_1b1c: ldloc.3        
+  IL_1b1d: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideBuilding
+  IL_1b22: brfalse.s      7043
+  IL_1b24: ldloc.3        
+  IL_1b25: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_1b2a: ldfld          DiscoveredBuilding::buildingKey
+  IL_1b2f: stloc.s        local(0x0005)
+  IL_1b31: ldloc.3        
+  IL_1b32: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingType
+  IL_1b37: ldc.i4.s       24
+  IL_1b39: beq.s          7043
+  IL_1b3b: ldloc.s        local(0x0005)
+  IL_1b3d: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::IsHouseOwned
+  IL_1b42: brtrue.s       7043
+  IL_1b44: ldarg.0        
+  IL_1b45: ldfld          LockpickingUnlimited::resetAlertMessage
+  IL_1b4a: brfalse.s      7013
+  IL_1b4c: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1b51: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_1b56: ldstr          "You hear guards rapidly approaching..."
+  IL_1b5b: ldc.r4         1.5
+  IL_1b60: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_1b65: ldloc.3        
+  IL_1b66: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideOpenShop
+  IL_1b6b: brtrue.s       7030
+  IL_1b6d: ldloc.2        
+  IL_1b6e: ldc.i4.3       
+  IL_1b6f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_1b74: br.s           7037
+  IL_1b76: ldloc.2        
+  IL_1b77: ldc.i4.4       
+  IL_1b78: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_1b7d: ldarg.0        
+  IL_1b7e: call           LockpickingUnlimited::SpawnCityGuards
+  IL_1b83: ldsfld         LockpickingUnlimited::Instance
+  IL_1b88: ldfld          LockpickingUnlimited::actionDoors
+  IL_1b8d: ldloc.1        
+  IL_1b8e: callvirt       ::RemoveAt
+  IL_1b93: ldloc.1        
+  IL_1b94: ldc.i4.1       
+  IL_1b95: sub            
+  IL_1b96: stloc.1        
+  IL_1b97: ldloc.1        
+  IL_1b98: ldc.i4.m1      
+  IL_1b99: bgt            6566
+  IL_1b9e: ret            
+  IL_1b9f: ldsfld         LockpickingUnlimited::Instance
+  IL_1ba4: ldfld          LockpickingUnlimited::actionDoors
+  IL_1ba9: callvirt       ::get_Count
+  IL_1bae: ldc.i4.0       
+  IL_1baf: ble.s          7104
+  IL_1bb1: ldsfld         LockpickingUnlimited::Instance
+  IL_1bb6: ldfld          LockpickingUnlimited::actionDoors
+  IL_1bbb: callvirt       ::Clear
+  IL_1bc0: ldsfld         LockpickingUnlimited::Instance
+  IL_1bc5: ldfld          LockpickingUnlimited::resetRequireTools
+  IL_1bca: brfalse.s      7131
+  IL_1bcc: ldsfld         LockpickingUnlimited::Instance
+  IL_1bd1: callvirt       LockpickingUnlimited::GetTools
+  IL_1bd6: stloc.0        
+  IL_1bd7: ldloc.0        
+  IL_1bd8: brtrue.s       7131
+  IL_1bda: ret            
+  IL_1bdb: ldsfld         LockpickingUnlimited::Instance
+  IL_1be0: ldfld          LockpickingUnlimited::staticDoors
+  IL_1be5: callvirt       ::get_Count
+  IL_1bea: ldc.i4.0       
+  IL_1beb: ble            7648
+  IL_1bf0: ldsfld         LockpickingUnlimited::Instance
+  IL_1bf5: ldfld          LockpickingUnlimited::staticDoors
+  IL_1bfa: callvirt       ::get_Count
+  IL_1bff: ldc.i4.1       
+  IL_1c00: sub            
+  IL_1c01: stloc.s        local(0x0006)
+  IL_1c03: br             7640
+  IL_1c08: ldsfld         LockpickingUnlimited::Instance
+  IL_1c0d: ldfld          LockpickingUnlimited::resetRequireTools
+  IL_1c12: brfalse.s      7194
+  IL_1c14: ldloc.0        
+  IL_1c15: brfalse        7634
+  IL_1c1a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c1f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_1c24: ldsfld         LockpickingUnlimited::Instance
+  IL_1c29: ldfld          LockpickingUnlimited::staticDoors
+  IL_1c2e: ldloc.s        local(0x0006)
+  IL_1c30: callvirt       ::get_Item
+  IL_1c35: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_1c3a: callvirt       DaggerfallWorkshop.PlayerGPS::GetLastLockpickAttempt
+  IL_1c3f: ldc.i4.0       
+  IL_1c40: ble            7617
+  IL_1c45: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c4a: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_1c4f: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_1c54: ldsfld         LockpickingUnlimited::Instance
+  IL_1c59: ldfld          LockpickingUnlimited::staticDoors
+  IL_1c5e: ldloc.s        local(0x0006)
+  IL_1c60: callvirt       ::get_Item
+  IL_1c65: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_1c6a: ldloca.s       local(0x0007)
+  IL_1c6c: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_1c71: pop            
+  IL_1c72: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c77: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_1c7c: ldloc.s        local(0x0007)
+  IL_1c7e: callvirt       DaggerfallWorkshop.Game.PlayerActivate::GetBuildingLockValue
+  IL_1c83: stloc.s        local(0x0008)
+  IL_1c85: ldloc.0        
+  IL_1c86: brfalse.s      7335
+  IL_1c88: ldloc.0        
+  IL_1c89: ldarg.0        
+  IL_1c8a: ldarg.0        
+  IL_1c8b: ldfld          LockpickingUnlimited::toolDamageMod
+  IL_1c90: ldloc.s        local(0x0008)
+  IL_1c92: call           LockpickingUnlimited::GetToolsDamage
+  IL_1c97: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1c9c: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1ca1: ldnull         
+  IL_1ca2: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::LowerCondition
+  IL_1ca7: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1cac: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_1cb1: ldsfld         LockpickingUnlimited::Instance
+  IL_1cb6: ldfld          LockpickingUnlimited::staticDoors
+  IL_1cbb: ldloc.s        local(0x0006)
+  IL_1cbd: callvirt       ::get_Item
+  IL_1cc2: ldfld          DaggerfallWorkshop.StaticBuilding::buildingKey
+  IL_1cc7: ldc.i4.0       
+  IL_1cc8: callvirt       DaggerfallWorkshop.PlayerGPS::SetLastLockpickAttempt
+  IL_1ccd: ldarg.0        
+  IL_1cce: ldfld          LockpickingUnlimited::resetAlert
+  IL_1cd3: brfalse        7617
+  IL_1cd8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1cdd: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1ce2: stloc.s        local(0x0009)
+  IL_1ce4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1ce9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_1cee: pop            
+  IL_1cef: ldc.i4.0       
+  IL_1cf0: stloc.s        local(0x000A)
+  IL_1cf2: ldarg.0        
+  IL_1cf3: ldfld          LockpickingUnlimited::resetAlertVanillaFormula
+  IL_1cf8: brfalse.s      7475
+  IL_1cfa: ldc.r4         33.0
+  IL_1cff: ldc.r4         100.0
+  IL_1d04: ldloc.s        local(0x0009)
+  IL_1d06: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1d0b: ldc.i4.s       16
+  IL_1d0d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1d12: conv.r4        
+  IL_1d13: sub            
+  IL_1d14: ldc.r4         100.0
+  IL_1d19: div            
+  IL_1d1a: mul            
+  IL_1d1b: call           UnityEngine.Mathf::RoundToInt
+  IL_1d20: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1d25: stloc.s        local(0x000A)
+  IL_1d27: ldloc.s        local(0x0009)
+  IL_1d29: ldc.i4.s       16
+  IL_1d2b: ldc.i4.1       
+  IL_1d2c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1d31: br.s           7566
+  IL_1d33: ldc.i4.s       25
+  IL_1d35: ldloc.s        local(0x0008)
+  IL_1d37: add            
+  IL_1d38: ldarg.0        
+  IL_1d39: ldfld          LockpickingUnlimited::resetAlertChanceMod
+  IL_1d3e: add            
+  IL_1d3f: ldloc.s        local(0x0009)
+  IL_1d41: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1d46: ldc.i4.s       16
+  IL_1d48: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1d4d: ldc.i4.s       50
+  IL_1d4f: sub            
+  IL_1d50: ldc.i4.2       
+  IL_1d51: div            
+  IL_1d52: conv.r4        
+  IL_1d53: call           UnityEngine.Mathf::RoundToInt
+  IL_1d58: sub            
+  IL_1d59: ldloc.s        local(0x0009)
+  IL_1d5b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1d60: ldc.i4.s       13
+  IL_1d62: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1d67: ldc.i4.s       50
+  IL_1d69: sub            
+  IL_1d6a: ldc.i4.2       
+  IL_1d6b: div            
+  IL_1d6c: conv.r4        
+  IL_1d6d: call           UnityEngine.Mathf::RoundToInt
+  IL_1d72: sub            
+  IL_1d73: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_1d78: stloc.s        local(0x000A)
+  IL_1d7a: ldloc.s        local(0x0009)
+  IL_1d7c: ldc.i4.s       16
+  IL_1d7e: ldc.i4.1       
+  IL_1d7f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1d84: ldloc.s        local(0x0009)
+  IL_1d86: ldc.i4.s       13
+  IL_1d88: ldc.i4.1       
+  IL_1d89: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1d8e: ldloc.s        local(0x000A)
+  IL_1d90: brfalse.s      7617
+  IL_1d92: ldarg.0        
+  IL_1d93: ldfld          LockpickingUnlimited::resetAlertMessage
+  IL_1d98: brfalse.s      7603
+  IL_1d9a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1d9f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_1da4: ldstr          "You hear guards rapidly approaching..."
+  IL_1da9: ldc.r4         1.5
+  IL_1dae: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_1db3: ldloc.s        local(0x0009)
+  IL_1db5: ldc.i4.1       
+  IL_1db6: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_CrimeCommitted
+  IL_1dbb: ldarg.0        
+  IL_1dbc: call           LockpickingUnlimited::SpawnCityGuards
+  IL_1dc1: ldsfld         LockpickingUnlimited::Instance
+  IL_1dc6: ldfld          LockpickingUnlimited::staticDoors
+  IL_1dcb: ldloc.s        local(0x0006)
+  IL_1dcd: callvirt       ::RemoveAt
+  IL_1dd2: ldloc.s        local(0x0006)
+  IL_1dd4: ldc.i4.1       
+  IL_1dd5: sub            
+  IL_1dd6: stloc.s        local(0x0006)
+  IL_1dd8: ldloc.s        local(0x0006)
+  IL_1dda: ldc.i4.m1      
+  IL_1ddb: bgt            7176
+  IL_1de0: ret            
+
+---- LockpickingUnlimited::GetTools rva=3be4
+  maxstack=2 locals_sig=token(0x11000005) size=174
+  IL_1df0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1df5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1dfa: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1dff: stloc.0        
+  IL_1e00: ldloc.0        
+  IL_1e01: ldc.i4.4       
+  IL_1e02: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1e07: stloc.1        
+  IL_1e08: ldloc.1        
+  IL_1e09: brfalse.s      7727
+  IL_1e0b: ldloc.1        
+  IL_1e0c: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1e11: ldsfld         LockpickingUnlimited::itemThievesToolsTemplateIndex
+  IL_1e16: beq.s          7725
+  IL_1e18: ldloc.1        
+  IL_1e19: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1e1e: ldc.i4         546
+  IL_1e23: bne.un.s       7727
+  IL_1e25: ldarg.0        
+  IL_1e26: ldfld          LockpickingUnlimited::lockpickIsTool
+  IL_1e2b: brfalse.s      7727
+  IL_1e2d: ldloc.1        
+  IL_1e2e: ret            
+  IL_1e2f: ldloc.0        
+  IL_1e30: ldc.i4.5       
+  IL_1e31: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1e36: stloc.1        
+  IL_1e37: ldloc.1        
+  IL_1e38: brfalse.s      7774
+  IL_1e3a: ldloc.1        
+  IL_1e3b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1e40: ldsfld         LockpickingUnlimited::itemThievesToolsTemplateIndex
+  IL_1e45: beq.s          7772
+  IL_1e47: ldloc.1        
+  IL_1e48: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_1e4d: ldc.i4         546
+  IL_1e52: bne.un.s       7774
+  IL_1e54: ldarg.0        
+  IL_1e55: ldfld          LockpickingUnlimited::lockpickIsTool
+  IL_1e5a: brfalse.s      7774
+  IL_1e5c: ldloc.1        
+  IL_1e5d: ret            
+  IL_1e5e: ldloc.0        
+  IL_1e5f: ldc.i4.0       
+  IL_1e60: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1e65: stloc.1        
+  IL_1e66: ldloc.1        
+  IL_1e67: brfalse.s      7805
+  IL_1e69: ldloc.1        
+  IL_1e6a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsArtifact
+  IL_1e6f: brfalse.s      7805
+  IL_1e71: ldloc.1        
+  IL_1e72: call           DaggerfallWorkshop.Game.Items.ItemHelper::GetArtifactSubType
+  IL_1e77: ldc.i4.s       21
+  IL_1e79: bne.un.s       7805
+  IL_1e7b: ldloc.1        
+  IL_1e7c: ret            
+  IL_1e7d: ldloc.0        
+  IL_1e7e: ldc.i4.1       
+  IL_1e7f: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1e84: stloc.1        
+  IL_1e85: ldloc.1        
+  IL_1e86: brfalse.s      7836
+  IL_1e88: ldloc.1        
+  IL_1e89: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsArtifact
+  IL_1e8e: brfalse.s      7836
+  IL_1e90: ldloc.1        
+  IL_1e91: call           DaggerfallWorkshop.Game.Items.ItemHelper::GetArtifactSubType
+  IL_1e96: ldc.i4.s       21
+  IL_1e98: bne.un.s       7836
+  IL_1e9a: ldloc.1        
+  IL_1e9b: ret            
+  IL_1e9c: ldnull         
+  IL_1e9d: ret            
+
+---- LockpickingUnlimited::GetToolsDamage rva=3ca0
+  maxstack=4 locals_sig=token(0x11000006) size=79
+  IL_1eac: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1eb1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1eb6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1ebb: ldc.i4.s       13
+  IL_1ebd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1ec2: stloc.0        
+  IL_1ec3: ldarg.2        
+  IL_1ec4: ldarg.1        
+  IL_1ec5: mul            
+  IL_1ec6: stloc.1        
+  IL_1ec7: ldloc.1        
+  IL_1ec8: conv.r4        
+  IL_1ec9: ldc.r4         1.0
+  IL_1ece: ldloc.0        
+  IL_1ecf: conv.r4        
+  IL_1ed0: ldc.r4         100.0
+  IL_1ed5: div            
+  IL_1ed6: sub            
+  IL_1ed7: mul            
+  IL_1ed8: call           UnityEngine.Mathf::CeilToInt
+  IL_1edd: stloc.1        
+  IL_1ede: ldstr          "LOCKPICKING UNLIMITED - TOOLS DAMAGE IS "
+  IL_1ee3: ldloca.s       local(0x0001)
+  IL_1ee5: call           System.Int32::ToString
+  IL_1eea: ldstr          "!"
+  IL_1eef: call           System.String::Concat
+  IL_1ef4: call           UnityEngine.Debug::Log
+  IL_1ef9: ldloc.1        
+  IL_1efa: ret            
+
+---- LockpickingUnlimited::GetDispelChance rva=3cfc
+  maxstack=4 locals_sig=token(0x11000007) size=179
+  IL_1f08: ldarg.1        
+  IL_1f09: stloc.0        
+  IL_1f0a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1f0f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1f14: stloc.1        
+  IL_1f15: ldloc.0        
+  IL_1f16: ldloc.1        
+  IL_1f17: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1f1c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveAgility
+  IL_1f21: ldc.i4.s       50
+  IL_1f23: sub            
+  IL_1f24: conv.r4        
+  IL_1f25: ldc.r4         10.0
+  IL_1f2a: div            
+  IL_1f2b: call           UnityEngine.Mathf::RoundToInt
+  IL_1f30: add            
+  IL_1f31: stloc.0        
+  IL_1f32: ldloc.0        
+  IL_1f33: ldloc.1        
+  IL_1f34: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1f39: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveIntelligence
+  IL_1f3e: ldc.i4.s       50
+  IL_1f40: sub            
+  IL_1f41: conv.r4        
+  IL_1f42: ldc.r4         10.0
+  IL_1f47: div            
+  IL_1f48: call           UnityEngine.Mathf::RoundToInt
+  IL_1f4d: add            
+  IL_1f4e: stloc.0        
+  IL_1f4f: ldloc.0        
+  IL_1f50: ldloc.1        
+  IL_1f51: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1f56: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_1f5b: ldc.i4.s       50
+  IL_1f5d: sub            
+  IL_1f5e: conv.r4        
+  IL_1f5f: ldc.r4         10.0
+  IL_1f64: div            
+  IL_1f65: call           UnityEngine.Mathf::RoundToInt
+  IL_1f6a: add            
+  IL_1f6b: stloc.0        
+  IL_1f6c: ldloc.0        
+  IL_1f6d: ldc.i4.s       15
+  IL_1f6f: ldloc.1        
+  IL_1f70: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1f75: ldc.i4.s       13
+  IL_1f77: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1f7c: ldarg.0        
+  IL_1f7d: ldfld          LockpickingUnlimited::dispelLevel
+  IL_1f82: sub            
+  IL_1f83: mul            
+  IL_1f84: add            
+  IL_1f85: stloc.0        
+  IL_1f86: ldloc.0        
+  IL_1f87: ldarg.2        
+  IL_1f88: ldc.i4.s       20
+  IL_1f8a: sub            
+  IL_1f8b: sub            
+  IL_1f8c: stloc.0        
+  IL_1f8d: ldloc.0        
+  IL_1f8e: ldc.i4.0       
+  IL_1f8f: bge.s          8085
+  IL_1f91: ldc.i4.0       
+  IL_1f92: stloc.0        
+  IL_1f93: br.s           8094
+  IL_1f95: ldloc.1        
+  IL_1f96: ldc.i4.s       13
+  IL_1f98: ldc.i4.2       
+  IL_1f99: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_1f9e: ldstr          "LOCKPICKING UNLIMITED - DISPEL CHANCE IS "
+  IL_1fa3: ldloca.s       local(0x0000)
+  IL_1fa5: call           System.Int32::ToString
+  IL_1faa: ldstr          "%!"
+  IL_1faf: call           System.String::Concat
+  IL_1fb4: call           UnityEngine.Debug::Log
+  IL_1fb9: ldloc.0        
+  IL_1fba: ret            
+
+---- LockpickingUnlimited::GetDisarmChance rva=3dbc
+  maxstack=3 locals_sig=token(0x11000008) size=182
+  IL_1fc8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1fcd: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_1fd2: stloc.0        
+  IL_1fd3: ldarg.1        
+  IL_1fd4: stloc.1        
+  IL_1fd5: ldloc.1        
+  IL_1fd6: ldloc.0        
+  IL_1fd7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_1fdc: ldc.i4.s       13
+  IL_1fde: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_1fe3: ldc.i4.2       
+  IL_1fe4: div            
+  IL_1fe5: add            
+  IL_1fe6: stloc.1        
+  IL_1fe7: ldloc.1        
+  IL_1fe8: ldloc.0        
+  IL_1fe9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_1fee: ldc.i4.1       
+  IL_1fef: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_1ff4: conv.r4        
+  IL_1ff5: ldc.r4         50.0
+  IL_1ffa: sub            
+  IL_1ffb: ldc.r4         2.5
+  IL_2000: div            
+  IL_2001: call           UnityEngine.Mathf::RoundToInt
+  IL_2006: add            
+  IL_2007: stloc.1        
+  IL_2008: ldloc.1        
+  IL_2009: ldloc.0        
+  IL_200a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_200f: ldc.i4.3       
+  IL_2010: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_2015: conv.r4        
+  IL_2016: ldc.r4         50.0
+  IL_201b: sub            
+  IL_201c: ldc.r4         2.5
+  IL_2021: div            
+  IL_2022: call           UnityEngine.Mathf::RoundToInt
+  IL_2027: add            
+  IL_2028: stloc.1        
+  IL_2029: ldloc.1        
+  IL_202a: ldloc.0        
+  IL_202b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2030: ldc.i4.7       
+  IL_2031: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_2036: conv.r4        
+  IL_2037: ldc.r4         50.0
+  IL_203c: sub            
+  IL_203d: ldc.r4         5.0
+  IL_2042: div            
+  IL_2043: call           UnityEngine.Mathf::RoundToInt
+  IL_2048: add            
+  IL_2049: stloc.1        
+  IL_204a: ldloc.1        
+  IL_204b: ldc.i4.5       
+  IL_204c: bge.s          8272
+  IL_204e: ldc.i4.5       
+  IL_204f: stloc.1        
+  IL_2050: ldloc.1        
+  IL_2051: ldc.i4.s       95
+  IL_2053: ble.s          8280
+  IL_2055: ldc.i4.s       95
+  IL_2057: stloc.1        
+  IL_2058: ldloc.0        
+  IL_2059: ldc.i4.s       13
+  IL_205b: ldc.i4.1       
+  IL_205c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::TallySkill
+  IL_2061: ldstr          "LOCKPICKING UNLIMITED - DISARM CHANCE IS "
+  IL_2066: ldloca.s       local(0x0001)
+  IL_2068: call           System.Int32::ToString
+  IL_206d: ldstr          "%"
+  IL_2072: call           System.String::Concat
+  IL_2077: call           UnityEngine.Debug::Log
+  IL_207c: ldloc.1        
+  IL_207d: ret            
+
+---- LockpickingUnlimited::SpawnCityGuards rva=3e80
+  maxstack=5 locals_sig=token(0x11000009) size=152
+  IL_208c: ldc.i4.5       
+  IL_208d: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2092: ldc.i4         146
+  IL_2097: ldc.i4.0       
+  IL_2098: ldc.i4.1       
+  IL_2099: callvirt       DaggerfallWorkshop.Game.GameManager::HowManyEnemiesOfType
+  IL_209e: sub            
+  IL_209f: stloc.0        
+  IL_20a0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_20a5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_20aa: stloc.1        
+  IL_20ab: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_20b0: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_20b5: stloc.2        
+  IL_20b6: ldloc.2        
+  IL_20b7: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_20bc: brfalse.s      8476
+  IL_20be: ldloc.2        
+  IL_20bf: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_Interior
+  IL_20c4: ldloca.s       local(0x0003)
+  IL_20c6: ldloca.s       local(0x0004)
+  IL_20c8: callvirt       DaggerfallWorkshop.DaggerfallInterior::FindLowestOuterInteriorDoor
+  IL_20cd: brfalse.s      8483
+  IL_20cf: ldloc.3        
+  IL_20d0: ldloc.s        local(0x0004)
+  IL_20d2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_20d7: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerController
+  IL_20dc: callvirt       UnityEngine.CharacterController::get_radius
+  IL_20e1: ldc.r4         0.10000000149011612
+  IL_20e6: add            
+  IL_20e7: call           UnityEngine.Vector3::op_Multiply
+  IL_20ec: call           UnityEngine.Vector3::op_Addition
+  IL_20f1: stloc.3        
+  IL_20f2: ldc.i4.1       
+  IL_20f3: ldloc.0        
+  IL_20f4: ldc.i4.1       
+  IL_20f5: add            
+  IL_20f6: call           UnityEngine.Random::Range
+  IL_20fb: stloc.s        local(0x0005)
+  IL_20fd: ldc.i4.0       
+  IL_20fe: stloc.s        local(0x0006)
+  IL_2100: br.s           8469
+  IL_2102: ldloc.1        
+  IL_2103: ldloc.3        
+  IL_2104: call           UnityEngine.Vector3::get_forward
+  IL_2109: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SpawnCityGuard
+  IL_210e: pop            
+  IL_210f: ldloc.s        local(0x0006)
+  IL_2111: ldc.i4.1       
+  IL_2112: add            
+  IL_2113: stloc.s        local(0x0006)
+  IL_2115: ldloc.s        local(0x0006)
+  IL_2117: ldloc.s        local(0x0005)
+  IL_2119: blt.s          8450
+  IL_211b: ret            
+  IL_211c: ldloc.1        
+  IL_211d: ldc.i4.1       
+  IL_211e: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::SpawnCityGuards
+  IL_2123: ret            
+
+---- LockpickingUnlimited::LockDoorsCoroutine rva=3f24
+  maxstack=8 locals_sig=None size=28
+  IL_2125: ldc.i4.0       
+  IL_2126: newobj         <LockDoorsCoroutine>d__70::.ctor
+  IL_212b: dup            
+  IL_212c: ldarg.0        
+  IL_212d: stfld          <LockDoorsCoroutine>d__70::<>4__this
+  IL_2132: dup            
+  IL_2133: ldarg.1        
+  IL_2134: stfld          <LockDoorsCoroutine>d__70::maxLockLevel
+  IL_2139: dup            
+  IL_213a: ldarg.2        
+  IL_213b: stfld          <LockDoorsCoroutine>d__70::hideNPCs
+  IL_2140: ret            
+
+---- LockpickingUnlimited::OnTransitionDungeonInterior rva=3f41
+  maxstack=8 locals_sig=None size=47
+  IL_2142: ldsfld         LockpickingUnlimited::Instance
+  IL_2147: ldfld          LockpickingUnlimited::locked
+  IL_214c: brfalse.s      8550
+  IL_214e: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_Instance
+  IL_2153: callvirt       DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_LoadInProgress
+  IL_2158: brfalse.s      8539
+  IL_215a: ret            
+  IL_215b: ldsfld         LockpickingUnlimited::Instance
+  IL_2160: ldarg.0        
+  IL_2161: callvirt       LockpickingUnlimited::LockDungeonDoors
+  IL_2166: ldsfld         LockpickingUnlimited::Instance
+  IL_216b: callvirt       LockpickingUnlimited::FillMasterLists
+  IL_2170: ret            
+
+---- LockpickingUnlimited::OnTransitionInterior rva=3f71
+  maxstack=8 locals_sig=None size=37
+  IL_2172: ldsfld         LockpickingUnlimited::Instance
+  IL_2177: ldfld          LockpickingUnlimited::locked
+  IL_217c: brfalse.s      8598
+  IL_217e: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_Instance
+  IL_2183: callvirt       DaggerfallWorkshop.Game.Serialization.SaveLoadManager::get_LoadInProgress
+  IL_2188: brfalse.s      8587
+  IL_218a: ret            
+  IL_218b: ldsfld         LockpickingUnlimited::Instance
+  IL_2190: ldarg.0        
+  IL_2191: callvirt       LockpickingUnlimited::LockBuildingDoors
+  IL_2196: ret            
+
+---- LockpickingUnlimited::OnTransitionExterior rva=3f98
+  maxstack=1 locals_sig=None size=91
+  IL_21a4: ldsfld         LockpickingUnlimited::Instance
+  IL_21a9: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_21ae: callvirt       ::Clear
+  IL_21b3: ldsfld         LockpickingUnlimited::Instance
+  IL_21b8: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_21bd: callvirt       ::Clear
+  IL_21c2: ldsfld         LockpickingUnlimited::Instance
+  IL_21c7: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_21cc: callvirt       ::Clear
+  IL_21d1: ldsfld         LockpickingUnlimited::Instance
+  IL_21d6: ldfld          LockpickingUnlimited::masterHiddenDoors
+  IL_21db: callvirt       ::Clear
+  IL_21e0: ldsfld         LockpickingUnlimited::Instance
+  IL_21e5: ldfld          LockpickingUnlimited::masterTraps
+  IL_21ea: callvirt       ::Clear
+  IL_21ef: ldsfld         LockpickingUnlimited::Instance
+  IL_21f4: ldfld          LockpickingUnlimited::masterHiddenSwitches
+  IL_21f9: callvirt       ::Clear
+  IL_21fe: ret            
+
+---- LockpickingUnlimited::OnLoad rva=4000
+  maxstack=2 locals_sig=token(0x1100000A) size=108
+  IL_220c: ldsfld         LockpickingUnlimited::Instance
+  IL_2211: ldfld          LockpickingUnlimited::detect
+  IL_2216: brfalse.s      8813
+  IL_2218: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_221d: stloc.0        
+  IL_221e: ldc.i4.0       
+  IL_221f: stloc.1        
+  IL_2220: br.s           8797
+  IL_2222: ldloc.0        
+  IL_2223: ldloc.1        
+  IL_2224: ldelem.ref     
+  IL_2225: stloc.2        
+  IL_2226: ldloc.2        
+  IL_2227: ldnull         
+  IL_2228: call           UnityEngine.Object::op_Equality
+  IL_222d: brtrue.s       8793
+  IL_222f: ldloc.2        
+  IL_2230: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_2235: brfalse.s      8793
+  IL_2237: ldsfld         LockpickingUnlimited::Instance
+  IL_223c: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_2241: ldloc.2        
+  IL_2242: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_2247: callvirt       ::Contains
+  IL_224c: brfalse.s      8793
+  IL_224e: ldsfld         LockpickingUnlimited::Instance
+  IL_2253: ldloc.2        
+  IL_2254: callvirt       LockpickingUnlimited::DisarmTrap
+  IL_2259: ldloc.1        
+  IL_225a: ldc.i4.1       
+  IL_225b: add            
+  IL_225c: stloc.1        
+  IL_225d: ldloc.1        
+  IL_225e: ldloc.0        
+  IL_225f: ldlen          
+  IL_2260: conv.i4        
+  IL_2261: blt.s          8738
+  IL_2263: ldsfld         LockpickingUnlimited::Instance
+  IL_2268: callvirt       LockpickingUnlimited::SyncFlaggedObjects
+  IL_226d: ldsfld         LockpickingUnlimited::Instance
+  IL_2272: callvirt       LockpickingUnlimited::FillMasterLists
+  IL_2277: ret            
+
+---- LockpickingUnlimited::DisarmTrap rva=4078
+  maxstack=8 locals_sig=None size=15
+  IL_2279: ldarg.1        
+  IL_227a: ldc.i4.0       
+  IL_227b: stfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2280: ldarg.1        
+  IL_2281: ldc.i4.0       
+  IL_2282: stfld          DaggerfallWorkshop.DaggerfallAction::PlaySound
+  IL_2287: ret            
+
+---- LockpickingUnlimited::FlagObject rva=4088
+  maxstack=4 locals_sig=None size=222
+  IL_2294: ldarg.2        
+  IL_2295: brfalse.s      8978
+  IL_2297: ldarg.0        
+  IL_2298: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_229d: ldarg.1        
+  IL_229e: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_22a3: callvirt       ::Contains
+  IL_22a8: brtrue         9073
+  IL_22ad: ldarg.0        
+  IL_22ae: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_22b3: ldarg.1        
+  IL_22b4: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_22b9: callvirt       ::Add
+  IL_22be: ldarg.0        
+  IL_22bf: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_22c4: ldarg.1        
+  IL_22c5: callvirt       UnityEngine.Component::get_gameObject
+  IL_22ca: callvirt       ::Contains
+  IL_22cf: brtrue.s       8930
+  IL_22d1: ldarg.0        
+  IL_22d2: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_22d7: ldarg.1        
+  IL_22d8: callvirt       UnityEngine.Component::get_gameObject
+  IL_22dd: callvirt       ::Add
+  IL_22e2: ldarg.0        
+  IL_22e3: ldfld          LockpickingUnlimited::highlighting
+  IL_22e8: brtrue.s       8964
+  IL_22ea: ldarg.0        
+  IL_22eb: ldarg.0        
+  IL_22ec: ldarg.1        
+  IL_22ed: callvirt       UnityEngine.Component::get_gameObject
+  IL_22f2: ldarg.0        
+  IL_22f3: ldfld          LockpickingUnlimited::detectHighlightDuration
+  IL_22f8: call           LockpickingUnlimited::FlashFlaggedObject
+  IL_22fd: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_2302: pop            
+  IL_2303: ret            
+  IL_2304: ldarg.0        
+  IL_2305: ldarg.1        
+  IL_2306: callvirt       UnityEngine.Component::get_gameObject
+  IL_230b: ldarg.2        
+  IL_230c: call           LockpickingUnlimited::SetHighlightOnFlaggedObject
+  IL_2311: ret            
+  IL_2312: ldarg.0        
+  IL_2313: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2318: ldarg.1        
+  IL_2319: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_231e: callvirt       ::Contains
+  IL_2323: brfalse.s      9073
+  IL_2325: ldarg.0        
+  IL_2326: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_232b: ldarg.1        
+  IL_232c: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_2331: callvirt       ::Remove
+  IL_2336: pop            
+  IL_2337: ldarg.0        
+  IL_2338: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_233d: ldarg.1        
+  IL_233e: callvirt       UnityEngine.Component::get_gameObject
+  IL_2343: callvirt       ::Contains
+  IL_2348: brfalse.s      9052
+  IL_234a: ldarg.0        
+  IL_234b: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_2350: ldarg.1        
+  IL_2351: callvirt       UnityEngine.Component::get_gameObject
+  IL_2356: callvirt       ::Remove
+  IL_235b: pop            
+  IL_235c: ldarg.0        
+  IL_235d: ldfld          LockpickingUnlimited::highlighting
+  IL_2362: brfalse.s      9073
+  IL_2364: ldarg.0        
+  IL_2365: ldarg.1        
+  IL_2366: callvirt       UnityEngine.Component::get_gameObject
+  IL_236b: ldarg.2        
+  IL_236c: call           LockpickingUnlimited::SetHighlightOnFlaggedObject
+  IL_2371: ret            
+
+---- LockpickingUnlimited::FlagObject rva=4174
+  maxstack=4 locals_sig=None size=222
+  IL_2380: ldarg.2        
+  IL_2381: brfalse.s      9214
+  IL_2383: ldarg.0        
+  IL_2384: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2389: ldarg.1        
+  IL_238a: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_238f: callvirt       ::Contains
+  IL_2394: brtrue         9309
+  IL_2399: ldarg.0        
+  IL_239a: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_239f: ldarg.1        
+  IL_23a0: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_23a5: callvirt       ::Add
+  IL_23aa: ldarg.0        
+  IL_23ab: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_23b0: ldarg.1        
+  IL_23b1: callvirt       UnityEngine.Component::get_gameObject
+  IL_23b6: callvirt       ::Contains
+  IL_23bb: brtrue.s       9166
+  IL_23bd: ldarg.0        
+  IL_23be: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_23c3: ldarg.1        
+  IL_23c4: callvirt       UnityEngine.Component::get_gameObject
+  IL_23c9: callvirt       ::Add
+  IL_23ce: ldarg.0        
+  IL_23cf: ldfld          LockpickingUnlimited::highlighting
+  IL_23d4: brtrue.s       9200
+  IL_23d6: ldarg.0        
+  IL_23d7: ldarg.0        
+  IL_23d8: ldarg.1        
+  IL_23d9: callvirt       UnityEngine.Component::get_gameObject
+  IL_23de: ldarg.0        
+  IL_23df: ldfld          LockpickingUnlimited::detectHighlightDuration
+  IL_23e4: call           LockpickingUnlimited::FlashFlaggedObject
+  IL_23e9: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_23ee: pop            
+  IL_23ef: ret            
+  IL_23f0: ldarg.0        
+  IL_23f1: ldarg.1        
+  IL_23f2: callvirt       UnityEngine.Component::get_gameObject
+  IL_23f7: ldarg.2        
+  IL_23f8: call           LockpickingUnlimited::SetHighlightOnFlaggedObject
+  IL_23fd: ret            
+  IL_23fe: ldarg.0        
+  IL_23ff: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2404: ldarg.1        
+  IL_2405: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_240a: callvirt       ::Contains
+  IL_240f: brfalse.s      9309
+  IL_2411: ldarg.0        
+  IL_2412: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2417: ldarg.1        
+  IL_2418: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_241d: callvirt       ::Remove
+  IL_2422: pop            
+  IL_2423: ldarg.0        
+  IL_2424: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_2429: ldarg.1        
+  IL_242a: callvirt       UnityEngine.Component::get_gameObject
+  IL_242f: callvirt       ::Contains
+  IL_2434: brfalse.s      9288
+  IL_2436: ldarg.0        
+  IL_2437: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_243c: ldarg.1        
+  IL_243d: callvirt       UnityEngine.Component::get_gameObject
+  IL_2442: callvirt       ::Remove
+  IL_2447: pop            
+  IL_2448: ldarg.0        
+  IL_2449: ldfld          LockpickingUnlimited::highlighting
+  IL_244e: brfalse.s      9309
+  IL_2450: ldarg.0        
+  IL_2451: ldarg.1        
+  IL_2452: callvirt       UnityEngine.Component::get_gameObject
+  IL_2457: ldarg.2        
+  IL_2458: call           LockpickingUnlimited::SetHighlightOnFlaggedObject
+  IL_245d: ret            
+
+---- LockpickingUnlimited::SyncFlaggedObjects rva=4260
+  maxstack=2 locals_sig=token(0x1100000B) size=339
+  IL_246c: ldarg.0        
+  IL_246d: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_2472: callvirt       ::Clear
+  IL_2477: ldarg.0        
+  IL_2478: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_247d: callvirt       ::get_Count
+  IL_2482: ldc.i4.1       
+  IL_2483: bge.s          9350
+  IL_2485: ret            
+  IL_2486: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_248b: stloc.0        
+  IL_248c: ldc.i4.0       
+  IL_248d: stloc.1        
+  IL_248e: br.s           9481
+  IL_2490: ldloc.0        
+  IL_2491: ldloc.1        
+  IL_2492: ldelem.ref     
+  IL_2493: stloc.2        
+  IL_2494: ldarg.0        
+  IL_2495: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_249a: ldloc.2        
+  IL_249b: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_24a0: callvirt       ::Contains
+  IL_24a5: brfalse.s      9421
+  IL_24a7: ldarg.0        
+  IL_24a8: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_24ad: ldloc.2        
+  IL_24ae: callvirt       UnityEngine.Component::get_gameObject
+  IL_24b3: callvirt       ::Contains
+  IL_24b8: brtrue.s       9421
+  IL_24ba: ldarg.0        
+  IL_24bb: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_24c0: ldloc.2        
+  IL_24c1: callvirt       UnityEngine.Component::get_gameObject
+  IL_24c6: callvirt       ::Add
+  IL_24cb: br.s           9477
+  IL_24cd: ldarg.0        
+  IL_24ce: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_24d3: ldloc.2        
+  IL_24d4: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_24d9: callvirt       ::Contains
+  IL_24de: brtrue.s       9477
+  IL_24e0: ldarg.0        
+  IL_24e1: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_24e6: ldloc.2        
+  IL_24e7: callvirt       UnityEngine.Component::get_gameObject
+  IL_24ec: callvirt       ::Contains
+  IL_24f1: brfalse.s      9477
+  IL_24f3: ldarg.0        
+  IL_24f4: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_24f9: ldloc.2        
+  IL_24fa: callvirt       UnityEngine.Component::get_gameObject
+  IL_24ff: callvirt       ::Remove
+  IL_2504: pop            
+  IL_2505: ldloc.1        
+  IL_2506: ldc.i4.1       
+  IL_2507: add            
+  IL_2508: stloc.1        
+  IL_2509: ldloc.1        
+  IL_250a: ldloc.0        
+  IL_250b: ldlen          
+  IL_250c: conv.i4        
+  IL_250d: blt.s          9360
+  IL_250f: call           DaggerfallWorkshop.ActiveGameObjectDatabase::GetActiveActionDoors
+  IL_2514: callvirt       ::GetEnumerator
+  IL_2519: stloc.3        
+  IL_251a: br.s           9627
+  IL_251c: ldloc.3        
+  IL_251d: callvirt       ::get_Current
+  IL_2522: stloc.s        local(0x0004)
+  IL_2524: ldarg.0        
+  IL_2525: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_252a: ldloc.s        local(0x0004)
+  IL_252c: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_2531: callvirt       ::Contains
+  IL_2536: brfalse.s      9568
+  IL_2538: ldarg.0        
+  IL_2539: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_253e: ldloc.s        local(0x0004)
+  IL_2540: callvirt       UnityEngine.Component::get_gameObject
+  IL_2545: callvirt       ::Contains
+  IL_254a: brtrue.s       9568
+  IL_254c: ldarg.0        
+  IL_254d: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_2552: ldloc.s        local(0x0004)
+  IL_2554: callvirt       UnityEngine.Component::get_gameObject
+  IL_2559: callvirt       ::Add
+  IL_255e: br.s           9627
+  IL_2560: ldarg.0        
+  IL_2561: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2566: ldloc.s        local(0x0004)
+  IL_2568: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_256d: callvirt       ::Contains
+  IL_2572: brtrue.s       9627
+  IL_2574: ldarg.0        
+  IL_2575: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_257a: ldloc.s        local(0x0004)
+  IL_257c: callvirt       UnityEngine.Component::get_gameObject
+  IL_2581: callvirt       ::Contains
+  IL_2586: brfalse.s      9627
+  IL_2588: ldarg.0        
+  IL_2589: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_258e: ldloc.s        local(0x0004)
+  IL_2590: callvirt       UnityEngine.Component::get_gameObject
+  IL_2595: callvirt       ::Remove
+  IL_259a: pop            
+  IL_259b: ldloc.3        
+  IL_259c: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_25a1: brtrue         9500
+  IL_25a6: leave.s        9650
+  IL_25a8: ldloc.3        
+  IL_25a9: brfalse.s      9649
+  IL_25ab: ldloc.3        
+  IL_25ac: callvirt       System.IDisposable::Dispose
+  IL_25b1: endfinally     
+  IL_25b2: ldarg.0        
+  IL_25b3: ldarg.0        
+  IL_25b4: ldfld          LockpickingUnlimited::highlighting
+  IL_25b9: call           LockpickingUnlimited::ToggleHighlightFlags
+  IL_25be: ret            
+
+---- LockpickingUnlimited::ToggleHighlightFlags rva=43d0
+  maxstack=3 locals_sig=token(0x1100000C) size=78
+  IL_25dc: ldarg.0        
+  IL_25dd: ldarg.1        
+  IL_25de: stfld          LockpickingUnlimited::highlighting
+  IL_25e3: ldarg.0        
+  IL_25e4: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_25e9: callvirt       ::get_Count
+  IL_25ee: ldc.i4.1       
+  IL_25ef: bge.s          9714
+  IL_25f1: ret            
+  IL_25f2: ldarg.0        
+  IL_25f3: ldfld          LockpickingUnlimited::flaggedObjects
+  IL_25f8: callvirt       ::GetEnumerator
+  IL_25fd: stloc.0        
+  IL_25fe: br.s           9744
+  IL_2600: ldloca.s       local(0x0000)
+  IL_2602: call           ::get_Current
+  IL_2607: stloc.1        
+  IL_2608: ldarg.0        
+  IL_2609: ldloc.1        
+  IL_260a: ldarg.1        
+  IL_260b: call           LockpickingUnlimited::SetHighlightOnFlaggedObject
+  IL_2610: ldloca.s       local(0x0000)
+  IL_2612: call           ::MoveNext
+  IL_2617: brtrue.s       9728
+  IL_2619: leave.s        9769
+  IL_261b: ldloca.s       local(0x0000)
+  IL_261d: constrained.   typespec:1b00000b
+  IL_2623: callvirt       System.IDisposable::Dispose
+  IL_2628: endfinally     
+  IL_2629: ret            
+
+---- LockpickingUnlimited::FlashFlaggedObject rva=443c
+  maxstack=8 locals_sig=None size=28
+  IL_263d: ldc.i4.0       
+  IL_263e: newobj         <FlashFlaggedObject>d__80::.ctor
+  IL_2643: dup            
+  IL_2644: ldarg.0        
+  IL_2645: stfld          <FlashFlaggedObject>d__80::<>4__this
+  IL_264a: dup            
+  IL_264b: ldarg.1        
+  IL_264c: stfld          <FlashFlaggedObject>d__80::target
+  IL_2651: dup            
+  IL_2652: ldarg.2        
+  IL_2653: stfld          <FlashFlaggedObject>d__80::duration
+  IL_2658: ret            
+
+---- LockpickingUnlimited::SetHighlightOnFlaggedObject rva=445c
+  maxstack=3 locals_sig=token(0x1100000D) size=513
+  IL_2668: ldarg.1        
+  IL_2669: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_266e: stloc.0        
+  IL_266f: ldarg.1        
+  IL_2670: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_2675: stloc.1        
+  IL_2676: ldarg.1        
+  IL_2677: callvirt       methodspec:UnityEngine.GameObject::GetComponentsInChildren
+  IL_267c: stloc.2        
+  IL_267d: ldloc.1        
+  IL_267e: ldnull         
+  IL_267f: call           UnityEngine.Object::op_Inequality
+  IL_2684: brfalse        10085
+  IL_2689: ldloc.1        
+  IL_268a: callvirt       UnityEngine.Renderer::get_materials
+  IL_268f: stloc.3        
+  IL_2690: ldc.i4.0       
+  IL_2691: stloc.s        local(0x0004)
+  IL_2693: br             10075
+  IL_2698: ldloc.3        
+  IL_2699: ldloc.s        local(0x0004)
+  IL_269b: ldelem.ref     
+  IL_269c: stloc.s        local(0x0005)
+  IL_269e: ldloc.0        
+  IL_269f: ldnull         
+  IL_26a0: call           UnityEngine.Object::op_Inequality
+  IL_26a5: brfalse.s      9994
+  IL_26a7: ldloc.s        local(0x0005)
+  IL_26a9: callvirt       UnityEngine.Object::get_name
+  IL_26ae: ldstr          "[Index=2]"
+  IL_26b3: callvirt       System.String::Contains
+  IL_26b8: brfalse        10069
+  IL_26bd: ldarg.2        
+  IL_26be: brfalse.s      9958
+  IL_26c0: ldloc.s        local(0x0005)
+  IL_26c2: ldstr          "_Color"
+  IL_26c7: ldarg.0        
+  IL_26c8: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_26cd: callvirt       UnityEngine.Material::SetColor
+  IL_26d2: ldloc.s        local(0x0005)
+  IL_26d4: ldstr          "_EmissionColor"
+  IL_26d9: ldarg.0        
+  IL_26da: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_26df: callvirt       UnityEngine.Material::SetColor
+  IL_26e4: br.s           10069
+  IL_26e6: ldloc.s        local(0x0005)
+  IL_26e8: ldstr          "_Color"
+  IL_26ed: call           UnityEngine.Color::get_white
+  IL_26f2: callvirt       UnityEngine.Material::SetColor
+  IL_26f7: ldloc.s        local(0x0005)
+  IL_26f9: ldstr          "_EmissionColor"
+  IL_26fe: call           UnityEngine.Color::get_white
+  IL_2703: callvirt       UnityEngine.Material::SetColor
+  IL_2708: br.s           10069
+  IL_270a: ldarg.2        
+  IL_270b: brfalse.s      10035
+  IL_270d: ldloc.s        local(0x0005)
+  IL_270f: ldstr          "_Color"
+  IL_2714: ldarg.0        
+  IL_2715: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_271a: callvirt       UnityEngine.Material::SetColor
+  IL_271f: ldloc.s        local(0x0005)
+  IL_2721: ldstr          "_EmissionColor"
+  IL_2726: ldarg.0        
+  IL_2727: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_272c: callvirt       UnityEngine.Material::SetColor
+  IL_2731: br.s           10069
+  IL_2733: ldloc.s        local(0x0005)
+  IL_2735: ldstr          "_Color"
+  IL_273a: call           UnityEngine.Color::get_white
+  IL_273f: callvirt       UnityEngine.Material::SetColor
+  IL_2744: ldloc.s        local(0x0005)
+  IL_2746: ldstr          "_EmissionColor"
+  IL_274b: call           UnityEngine.Color::get_white
+  IL_2750: callvirt       UnityEngine.Material::SetColor
+  IL_2755: ldloc.s        local(0x0004)
+  IL_2757: ldc.i4.1       
+  IL_2758: add            
+  IL_2759: stloc.s        local(0x0004)
+  IL_275b: ldloc.s        local(0x0004)
+  IL_275d: ldloc.3        
+  IL_275e: ldlen          
+  IL_275f: conv.i4        
+  IL_2760: blt            9880
+  IL_2765: ldloc.2        
+  IL_2766: ldlen          
+  IL_2767: brfalse        10344
+  IL_276c: ldloc.2        
+  IL_276d: stloc.s        local(0x0006)
+  IL_276f: ldc.i4.0       
+  IL_2770: stloc.s        local(0x0004)
+  IL_2772: br             10333
+  IL_2777: ldloc.s        local(0x0006)
+  IL_2779: ldloc.s        local(0x0004)
+  IL_277b: ldelem.ref     
+  IL_277c: callvirt       UnityEngine.Renderer::get_materials
+  IL_2781: stloc.3        
+  IL_2782: ldc.i4.0       
+  IL_2783: stloc.s        local(0x0007)
+  IL_2785: br             10317
+  IL_278a: ldloc.3        
+  IL_278b: ldloc.s        local(0x0007)
+  IL_278d: ldelem.ref     
+  IL_278e: stloc.s        local(0x0008)
+  IL_2790: ldloc.0        
+  IL_2791: ldnull         
+  IL_2792: call           UnityEngine.Object::op_Inequality
+  IL_2797: brfalse.s      10236
+  IL_2799: ldloc.s        local(0x0008)
+  IL_279b: callvirt       UnityEngine.Object::get_name
+  IL_27a0: ldstr          "[Index=2]"
+  IL_27a5: callvirt       System.String::Contains
+  IL_27aa: brfalse        10311
+  IL_27af: ldarg.2        
+  IL_27b0: brfalse.s      10200
+  IL_27b2: ldloc.s        local(0x0008)
+  IL_27b4: ldstr          "_Color"
+  IL_27b9: ldarg.0        
+  IL_27ba: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_27bf: callvirt       UnityEngine.Material::SetColor
+  IL_27c4: ldloc.s        local(0x0008)
+  IL_27c6: ldstr          "_EmissionColor"
+  IL_27cb: ldarg.0        
+  IL_27cc: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_27d1: callvirt       UnityEngine.Material::SetColor
+  IL_27d6: br.s           10311
+  IL_27d8: ldloc.s        local(0x0008)
+  IL_27da: ldstr          "_Color"
+  IL_27df: call           UnityEngine.Color::get_white
+  IL_27e4: callvirt       UnityEngine.Material::SetColor
+  IL_27e9: ldloc.s        local(0x0008)
+  IL_27eb: ldstr          "_EmissionColor"
+  IL_27f0: call           UnityEngine.Color::get_white
+  IL_27f5: callvirt       UnityEngine.Material::SetColor
+  IL_27fa: br.s           10311
+  IL_27fc: ldarg.2        
+  IL_27fd: brfalse.s      10277
+  IL_27ff: ldloc.s        local(0x0008)
+  IL_2801: ldstr          "_Color"
+  IL_2806: ldarg.0        
+  IL_2807: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_280c: callvirt       UnityEngine.Material::SetColor
+  IL_2811: ldloc.s        local(0x0008)
+  IL_2813: ldstr          "_EmissionColor"
+  IL_2818: ldarg.0        
+  IL_2819: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_281e: callvirt       UnityEngine.Material::SetColor
+  IL_2823: br.s           10311
+  IL_2825: ldloc.s        local(0x0008)
+  IL_2827: ldstr          "_Color"
+  IL_282c: call           UnityEngine.Color::get_white
+  IL_2831: callvirt       UnityEngine.Material::SetColor
+  IL_2836: ldloc.s        local(0x0008)
+  IL_2838: ldstr          "_EmissionColor"
+  IL_283d: call           UnityEngine.Color::get_white
+  IL_2842: callvirt       UnityEngine.Material::SetColor
+  IL_2847: ldloc.s        local(0x0007)
+  IL_2849: ldc.i4.1       
+  IL_284a: add            
+  IL_284b: stloc.s        local(0x0007)
+  IL_284d: ldloc.s        local(0x0007)
+  IL_284f: ldloc.3        
+  IL_2850: ldlen          
+  IL_2851: conv.i4        
+  IL_2852: blt            10122
+  IL_2857: ldloc.s        local(0x0004)
+  IL_2859: ldc.i4.1       
+  IL_285a: add            
+  IL_285b: stloc.s        local(0x0004)
+  IL_285d: ldloc.s        local(0x0004)
+  IL_285f: ldloc.s        local(0x0006)
+  IL_2861: ldlen          
+  IL_2862: conv.i4        
+  IL_2863: blt            10103
+  IL_2868: ret            
+
+---- LockpickingUnlimited::LockDungeonDoors rva=4669
+  maxstack=8 locals_sig=None size=38
+  IL_286a: ldarg.0        
+  IL_286b: ldfld          LockpickingUnlimited::locking
+  IL_2870: brfalse.s      10355
+  IL_2872: ret            
+  IL_2873: ldarg.0        
+  IL_2874: ldarg.0        
+  IL_2875: ldc.i4.s       11
+  IL_2877: ldc.i4.0       
+  IL_2878: call           LockpickingUnlimited::LockDoorsCoroutine
+  IL_287d: stfld          LockpickingUnlimited::locking
+  IL_2882: ldarg.0        
+  IL_2883: ldarg.0        
+  IL_2884: ldfld          LockpickingUnlimited::locking
+  IL_2889: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_288e: pop            
+  IL_288f: ret            
+
+---- LockpickingUnlimited::LockBuildingDoors rva=4690
+  maxstack=4 locals_sig=token(0x1100000E) size=159
+  IL_289c: ldarg.0        
+  IL_289d: ldfld          LockpickingUnlimited::locking
+  IL_28a2: brfalse.s      10405
+  IL_28a4: ret            
+  IL_28a5: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_28aa: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_28af: stloc.0        
+  IL_28b0: ldloc.0        
+  IL_28b1: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_28b6: ldfld          DiscoveredBuilding::buildingKey
+  IL_28bb: stloc.1        
+  IL_28bc: ldloc.0        
+  IL_28bd: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingType
+  IL_28c2: ldc.i4.s       24
+  IL_28c4: beq.s          10446
+  IL_28c6: ldloc.1        
+  IL_28c7: call           DaggerfallWorkshop.Game.Banking.DaggerfallBankManager::IsHouseOwned
+  IL_28cc: brfalse.s      10447
+  IL_28ce: ret            
+  IL_28cf: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_28d4: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_28d9: callvirt       DaggerfallWorkshop.StreamingWorld::GetCurrentBuildingDirectory
+  IL_28de: stloc.2        
+  IL_28df: ldloc.2        
+  IL_28e0: call           UnityEngine.Object::op_Implicit
+  IL_28e5: brtrue.s       10472
+  IL_28e7: ret            
+  IL_28e8: ldloc.2        
+  IL_28e9: ldarg.1        
+  IL_28ea: callvirt       TransitionEventArgs::get_StaticDoor
+  IL_28ef: ldfld          DaggerfallWorkshop.StaticDoor::buildingKey
+  IL_28f4: ldloca.s       local(0x0003)
+  IL_28f6: callvirt       DaggerfallWorkshop.Game.BuildingDirectory::GetBuildingSummary
+  IL_28fb: brtrue.s       10494
+  IL_28fd: ret            
+  IL_28fe: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2903: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_2908: ldloc.3        
+  IL_2909: callvirt       DaggerfallWorkshop.Game.PlayerActivate::BuildingIsUnlocked
+  IL_290e: brtrue.s       10554
+  IL_2910: ldarg.0        
+  IL_2911: ldarg.0        
+  IL_2912: ldloc.0        
+  IL_2913: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_BuildingDiscoveryData
+  IL_2918: ldfld          DiscoveredBuilding::quality
+  IL_291d: ldarg.0        
+  IL_291e: ldfld          LockpickingUnlimited::lockNPCsHide
+  IL_2923: call           LockpickingUnlimited::LockDoorsCoroutine
+  IL_2928: stfld          LockpickingUnlimited::locking
+  IL_292d: ldarg.0        
+  IL_292e: ldarg.0        
+  IL_292f: ldfld          LockpickingUnlimited::locking
+  IL_2934: call           UnityEngine.MonoBehaviour::StartCoroutine
+  IL_2939: pop            
+  IL_293a: ret            
+
+---- LockpickingUnlimited::FillMasterLists rva=473c
+  maxstack=2 locals_sig=token(0x1100000F) size=176
+  IL_2948: ldarg.0        
+  IL_2949: ldfld          LockpickingUnlimited::masterHiddenDoors
+  IL_294e: callvirt       ::Clear
+  IL_2953: ldarg.0        
+  IL_2954: ldfld          LockpickingUnlimited::masterHiddenSwitches
+  IL_2959: callvirt       ::Clear
+  IL_295e: ldarg.0        
+  IL_295f: ldfld          LockpickingUnlimited::masterTraps
+  IL_2964: callvirt       ::Clear
+  IL_2969: call           DaggerfallWorkshop.ActiveGameObjectDatabase::GetActiveActionDoors
+  IL_296e: callvirt       ::GetEnumerator
+  IL_2973: stloc.0        
+  IL_2974: br.s           10642
+  IL_2976: ldloc.0        
+  IL_2977: callvirt       ::get_Current
+  IL_297c: stloc.1        
+  IL_297d: ldarg.0        
+  IL_297e: ldloc.1        
+  IL_297f: call           LockpickingUnlimited::IsHiddenDoor
+  IL_2984: brfalse.s      10642
+  IL_2986: ldarg.0        
+  IL_2987: ldfld          LockpickingUnlimited::masterHiddenDoors
+  IL_298c: ldloc.1        
+  IL_298d: callvirt       ::Add
+  IL_2992: ldloc.0        
+  IL_2993: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_2998: brtrue.s       10614
+  IL_299a: leave.s        10662
+  IL_299c: ldloc.0        
+  IL_299d: brfalse.s      10661
+  IL_299f: ldloc.0        
+  IL_29a0: callvirt       System.IDisposable::Dispose
+  IL_29a5: endfinally     
+  IL_29a6: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_29ab: stloc.2        
+  IL_29ac: ldc.i4.0       
+  IL_29ad: stloc.3        
+  IL_29ae: br.s           10737
+  IL_29b0: ldloc.2        
+  IL_29b1: ldloc.3        
+  IL_29b2: ldelem.ref     
+  IL_29b3: stloc.s        local(0x0004)
+  IL_29b5: ldarg.0        
+  IL_29b6: ldloc.s        local(0x0004)
+  IL_29b8: call           LockpickingUnlimited::IsTrap
+  IL_29bd: brfalse.s      10706
+  IL_29bf: ldsfld         LockpickingUnlimited::Instance
+  IL_29c4: ldfld          LockpickingUnlimited::masterTraps
+  IL_29c9: ldloc.s        local(0x0004)
+  IL_29cb: callvirt       ::Add
+  IL_29d0: br.s           10733
+  IL_29d2: ldarg.0        
+  IL_29d3: ldloc.s        local(0x0004)
+  IL_29d5: call           LockpickingUnlimited::IsHiddenSwitch
+  IL_29da: brfalse.s      10733
+  IL_29dc: ldsfld         LockpickingUnlimited::Instance
+  IL_29e1: ldfld          LockpickingUnlimited::masterHiddenSwitches
+  IL_29e6: ldloc.s        local(0x0004)
+  IL_29e8: callvirt       ::Add
+  IL_29ed: ldloc.3        
+  IL_29ee: ldc.i4.1       
+  IL_29ef: add            
+  IL_29f0: stloc.3        
+  IL_29f1: ldloc.3        
+  IL_29f2: ldloc.2        
+  IL_29f3: ldlen          
+  IL_29f4: conv.i4        
+  IL_29f5: blt.s          10672
+  IL_29f7: ret            
+
+---- LockpickingUnlimited::IsTrap rva=4808
+  maxstack=2 locals_sig=None size=121
+  IL_2a14: ldarg.1        
+  IL_2a15: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a1a: ldc.i4.s       21
+  IL_2a1c: beq.s          10889
+  IL_2a1e: ldarg.1        
+  IL_2a1f: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a24: ldc.i4.s       22
+  IL_2a26: beq.s          10889
+  IL_2a28: ldarg.1        
+  IL_2a29: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a2e: ldc.i4.s       23
+  IL_2a30: beq.s          10889
+  IL_2a32: ldarg.1        
+  IL_2a33: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a38: ldc.i4.s       24
+  IL_2a3a: beq.s          10889
+  IL_2a3c: ldarg.1        
+  IL_2a3d: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a42: ldc.i4.s       25
+  IL_2a44: beq.s          10889
+  IL_2a46: ldarg.1        
+  IL_2a47: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a4c: ldc.i4.s       28
+  IL_2a4e: beq.s          10889
+  IL_2a50: ldarg.1        
+  IL_2a51: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a56: ldc.i4.s       26
+  IL_2a58: beq.s          10889
+  IL_2a5a: ldarg.1        
+  IL_2a5b: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a60: ldc.i4.s       27
+  IL_2a62: beq.s          10889
+  IL_2a64: ldarg.1        
+  IL_2a65: ldfld          DaggerfallWorkshop.DaggerfallAction::ActionFlag
+  IL_2a6a: ldc.i4.s       9
+  IL_2a6c: bne.un.s       10871
+  IL_2a6e: ldarg.1        
+  IL_2a6f: ldfld          DaggerfallWorkshop.DaggerfallAction::Index
+  IL_2a74: ldc.i4.4       
+  IL_2a75: bne.un.s       10889
+  IL_2a77: ldarg.1        
+  IL_2a78: ldfld          DaggerfallWorkshop.DaggerfallAction::ModelDescription
+  IL_2a7d: ldstr          "TRP"
+  IL_2a82: call           System.String::op_Equality
+  IL_2a87: brfalse.s      10891
+  IL_2a89: ldc.i4.1       
+  IL_2a8a: ret            
+  IL_2a8b: ldc.i4.0       
+  IL_2a8c: ret            
+
+---- LockpickingUnlimited::IsHiddenSwitch rva=4890
+  maxstack=2 locals_sig=token(0x11000010) size=80
+  IL_2a9c: ldarg.1        
+  IL_2a9d: ldfld          DaggerfallWorkshop.DaggerfallAction::TriggerFlag
+  IL_2aa2: ldc.i4.2       
+  IL_2aa3: bne.un.s       10986
+  IL_2aa5: ldarg.1        
+  IL_2aa6: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_2aab: ldnull         
+  IL_2aac: call           UnityEngine.Object::op_Inequality
+  IL_2ab1: brfalse.s      10933
+  IL_2ab3: ldc.i4.1       
+  IL_2ab4: ret            
+  IL_2ab5: ldarg.1        
+  IL_2ab6: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_2abb: callvirt       UnityEngine.Object::get_name
+  IL_2ac0: stloc.0        
+  IL_2ac1: ldloc.0        
+  IL_2ac2: ldstr          "61027"
+  IL_2ac7: callvirt       System.String::Contains
+  IL_2acc: brtrue.s       10986
+  IL_2ace: ldloc.0        
+  IL_2acf: ldstr          "61028"
+  IL_2ad4: callvirt       System.String::Contains
+  IL_2ad9: brtrue.s       10986
+  IL_2adb: ldloc.0        
+  IL_2adc: ldstr          "61032"
+  IL_2ae1: callvirt       System.String::Contains
+  IL_2ae6: brtrue.s       10986
+  IL_2ae8: ldc.i4.1       
+  IL_2ae9: ret            
+  IL_2aea: ldc.i4.0       
+  IL_2aeb: ret            
+
+---- LockpickingUnlimited::IsHiddenDoor rva=48ec
+  maxstack=2 locals_sig=token(0x11000010) size=94
+  IL_2af8: ldarg.1        
+  IL_2af9: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_2afe: callvirt       UnityEngine.Object::get_name
+  IL_2b03: stloc.0        
+  IL_2b04: ldloc.0        
+  IL_2b05: ldstr          "55000"
+  IL_2b0a: callvirt       System.String::Contains
+  IL_2b0f: brtrue.s       11092
+  IL_2b11: ldloc.0        
+  IL_2b12: ldstr          "55001"
+  IL_2b17: callvirt       System.String::Contains
+  IL_2b1c: brtrue.s       11092
+  IL_2b1e: ldloc.0        
+  IL_2b1f: ldstr          "55002"
+  IL_2b24: callvirt       System.String::Contains
+  IL_2b29: brtrue.s       11092
+  IL_2b2b: ldloc.0        
+  IL_2b2c: ldstr          "55003"
+  IL_2b31: callvirt       System.String::Contains
+  IL_2b36: brtrue.s       11092
+  IL_2b38: ldloc.0        
+  IL_2b39: ldstr          "55004"
+  IL_2b3e: callvirt       System.String::Contains
+  IL_2b43: brtrue.s       11092
+  IL_2b45: ldloc.0        
+  IL_2b46: ldstr          "55005"
+  IL_2b4b: callvirt       System.String::Contains
+  IL_2b50: brtrue.s       11092
+  IL_2b52: ldc.i4.1       
+  IL_2b53: ret            
+  IL_2b54: ldc.i4.0       
+  IL_2b55: ret            
+
+---- LockpickingUnlimited::OnNewMagicRound rva=4956
+  maxstack=8 locals_sig=None size=23
+  IL_2b57: ldsfld         LockpickingUnlimited::Instance
+  IL_2b5c: ldfld          LockpickingUnlimited::detect
+  IL_2b61: brfalse.s      11117
+  IL_2b63: ldsfld         LockpickingUnlimited::Instance
+  IL_2b68: callvirt       LockpickingUnlimited::CheckForHiddenThings
+  IL_2b6d: ret            
+
+---- LockpickingUnlimited::CheckForHiddenThings rva=4970
+  maxstack=3 locals_sig=token(0x11000011) size=471
+  IL_2b7c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2b81: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_2b86: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_2b8b: brtrue.s       11150
+  IL_2b8d: ret            
+  IL_2b8e: ldarg.0        
+  IL_2b8f: ldfld          LockpickingUnlimited::detectSpeed
+  IL_2b94: brfalse.s      11176
+  IL_2b96: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2b9b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_2ba0: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsMovingLessThanHalfSpeed
+  IL_2ba5: brtrue.s       11176
+  IL_2ba7: ret            
+  IL_2ba8: ldstr          "LOCKPICKING UNLIMITED - CHECKING FOR HIDDEN THINGS"
+  IL_2bad: call           UnityEngine.Debug::Log
+  IL_2bb2: ldarg.0        
+  IL_2bb3: ldfld          LockpickingUnlimited::masterHiddenDoors
+  IL_2bb8: callvirt       ::get_Count
+  IL_2bbd: ldc.i4.0       
+  IL_2bbe: ble.s          11321
+  IL_2bc0: ldarg.0        
+  IL_2bc1: ldfld          LockpickingUnlimited::masterHiddenDoors
+  IL_2bc6: callvirt       ::GetEnumerator
+  IL_2bcb: stloc.0        
+  IL_2bcc: br.s           11296
+  IL_2bce: ldloca.s       local(0x0000)
+  IL_2bd0: call           ::get_Current
+  IL_2bd5: stloc.1        
+  IL_2bd6: ldarg.0        
+  IL_2bd7: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2bdc: ldloc.1        
+  IL_2bdd: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_LoadID
+  IL_2be2: callvirt       ::Contains
+  IL_2be7: brtrue.s       11296
+  IL_2be9: ldloc.1        
+  IL_2bea: callvirt       DaggerfallWorkshop.DaggerfallActionDoor::get_IsClosed
+  IL_2bef: brfalse.s      11296
+  IL_2bf1: ldarg.0        
+  IL_2bf2: ldloc.1        
+  IL_2bf3: callvirt       UnityEngine.Component::get_gameObject
+  IL_2bf8: call           LockpickingUnlimited::IsDetected
+  IL_2bfd: brfalse.s      11296
+  IL_2bff: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2c04: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_2c09: ldstr          "You notice something peculiar..."
+  IL_2c0e: ldc.r4         1.5
+  IL_2c13: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_2c18: ldarg.0        
+  IL_2c19: ldloc.1        
+  IL_2c1a: ldc.i4.1       
+  IL_2c1b: call           LockpickingUnlimited::FlagObject
+  IL_2c20: ldloca.s       local(0x0000)
+  IL_2c22: call           ::MoveNext
+  IL_2c27: brtrue.s       11214
+  IL_2c29: leave.s        11321
+  IL_2c2b: ldloca.s       local(0x0000)
+  IL_2c2d: constrained.   typespec:1b00000c
+  IL_2c33: callvirt       System.IDisposable::Dispose
+  IL_2c38: endfinally     
+  IL_2c39: ldarg.0        
+  IL_2c3a: ldfld          LockpickingUnlimited::masterHiddenSwitches
+  IL_2c3f: callvirt       ::get_Count
+  IL_2c44: ldc.i4.0       
+  IL_2c45: ble.s          11448
+  IL_2c47: ldarg.0        
+  IL_2c48: ldfld          LockpickingUnlimited::masterHiddenSwitches
+  IL_2c4d: callvirt       ::GetEnumerator
+  IL_2c52: stloc.2        
+  IL_2c53: br.s           11423
+  IL_2c55: ldloca.s       local(0x0002)
+  IL_2c57: call           ::get_Current
+  IL_2c5c: stloc.3        
+  IL_2c5d: ldarg.0        
+  IL_2c5e: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2c63: ldloc.3        
+  IL_2c64: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_2c69: callvirt       ::Contains
+  IL_2c6e: brtrue.s       11423
+  IL_2c70: ldarg.0        
+  IL_2c71: ldloc.3        
+  IL_2c72: callvirt       UnityEngine.Component::get_gameObject
+  IL_2c77: call           LockpickingUnlimited::IsDetected
+  IL_2c7c: brfalse.s      11423
+  IL_2c7e: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2c83: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_2c88: ldstr          "You notice something peculiar..."
+  IL_2c8d: ldc.r4         1.5
+  IL_2c92: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_2c97: ldarg.0        
+  IL_2c98: ldloc.3        
+  IL_2c99: ldc.i4.1       
+  IL_2c9a: call           LockpickingUnlimited::FlagObject
+  IL_2c9f: ldloca.s       local(0x0002)
+  IL_2ca1: call           ::MoveNext
+  IL_2ca6: brtrue.s       11349
+  IL_2ca8: leave.s        11448
+  IL_2caa: ldloca.s       local(0x0002)
+  IL_2cac: constrained.   typespec:1b00000d
+  IL_2cb2: callvirt       System.IDisposable::Dispose
+  IL_2cb7: endfinally     
+  IL_2cb8: ldarg.0        
+  IL_2cb9: ldfld          LockpickingUnlimited::masterTraps
+  IL_2cbe: callvirt       ::get_Count
+  IL_2cc3: ldc.i4.0       
+  IL_2cc4: ble            11602
+  IL_2cc9: ldarg.0        
+  IL_2cca: ldfld          LockpickingUnlimited::masterTraps
+  IL_2ccf: callvirt       ::GetEnumerator
+  IL_2cd4: stloc.2        
+  IL_2cd5: br.s           11577
+  IL_2cd7: ldloca.s       local(0x0002)
+  IL_2cd9: call           ::get_Current
+  IL_2cde: stloc.s        local(0x0004)
+  IL_2ce0: ldarg.0        
+  IL_2ce1: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2ce6: ldloc.s        local(0x0004)
+  IL_2ce8: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_2ced: callvirt       ::Contains
+  IL_2cf2: brtrue.s       11577
+  IL_2cf4: ldarg.0        
+  IL_2cf5: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_2cfa: ldloc.s        local(0x0004)
+  IL_2cfc: callvirt       DaggerfallWorkshop.DaggerfallAction::get_LoadID
+  IL_2d01: callvirt       ::Contains
+  IL_2d06: brtrue.s       11577
+  IL_2d08: ldarg.0        
+  IL_2d09: ldloc.s        local(0x0004)
+  IL_2d0b: callvirt       UnityEngine.Component::get_gameObject
+  IL_2d10: call           LockpickingUnlimited::IsDetected
+  IL_2d15: brfalse.s      11577
+  IL_2d17: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_2d1c: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_2d21: ldstr          "You notice something peculiar..."
+  IL_2d26: ldc.r4         1.5
+  IL_2d2b: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::SetMidScreenText
+  IL_2d30: ldarg.0        
+  IL_2d31: ldloc.s        local(0x0004)
+  IL_2d33: ldc.i4.1       
+  IL_2d34: call           LockpickingUnlimited::FlagObject
+  IL_2d39: ldloca.s       local(0x0002)
+  IL_2d3b: call           ::MoveNext
+  IL_2d40: brtrue.s       11479
+  IL_2d42: leave.s        11602
+  IL_2d44: ldloca.s       local(0x0002)
+  IL_2d46: constrained.   typespec:1b00000d
+  IL_2d4c: callvirt       System.IDisposable::Dispose
+  IL_2d51: endfinally     
+  IL_2d52: ret            
+
+---- LockpickingUnlimited::IsDetected rva=4b7c
+  maxstack=5 locals_sig=token(0x11000012) size=232
+  IL_2d88: ldarg.1        
+  IL_2d89: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_2d8e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2d93: callvirt       DaggerfallWorkshop.Game.GameManager::get_MainCameraObject
+  IL_2d98: callvirt       UnityEngine.GameObject::get_transform
+  IL_2d9d: callvirt       UnityEngine.Transform::get_position
+  IL_2da2: stloc.0        
+  IL_2da3: callvirt       UnityEngine.Collider::get_bounds
+  IL_2da8: stloc.s        local(0x0005)
+  IL_2daa: ldloca.s       local(0x0005)
+  IL_2dac: call           UnityEngine.Bounds::get_center
+  IL_2db1: ldloc.0        
+  IL_2db2: call           UnityEngine.Vector3::op_Subtraction
+  IL_2db7: stloc.1        
+  IL_2db8: ldloca.s       local(0x0001)
+  IL_2dba: call           UnityEngine.Vector3::get_normalized
+  IL_2dbf: stloc.2        
+  IL_2dc0: ldloca.s       local(0x0001)
+  IL_2dc2: call           UnityEngine.Vector3::get_magnitude
+  IL_2dc7: stloc.3        
+  IL_2dc8: ldloc.3        
+  IL_2dc9: ldarg.0        
+  IL_2dca: ldfld          LockpickingUnlimited::detectRange
+  IL_2dcf: ble.un.s       11731
+  IL_2dd1: ldc.i4.0       
+  IL_2dd2: ret            
+  IL_2dd3: ldloc.0        
+  IL_2dd4: ldloc.2        
+  IL_2dd5: newobj         UnityEngine.Ray::.ctor
+  IL_2dda: ldloca.s       local(0x0004)
+  IL_2ddc: initobj        typeref:UnityEngine.RaycastHit
+  IL_2de2: ldloca.s       local(0x0004)
+  IL_2de4: ldc.r4         320.0
+  IL_2de9: ldarg.0        
+  IL_2dea: ldfld          LockpickingUnlimited::layerMask
+  IL_2def: call           UnityEngine.LayerMask::op_Implicit
+  IL_2df4: call           UnityEngine.Physics::Raycast
+  IL_2df9: brfalse.s      11862
+  IL_2dfb: ldloca.s       local(0x0004)
+  IL_2dfd: call           UnityEngine.RaycastHit::get_collider
+  IL_2e02: callvirt       UnityEngine.Component::get_gameObject
+  IL_2e07: ldarg.1        
+  IL_2e08: call           UnityEngine.Object::op_Equality
+  IL_2e0d: brfalse.s      11836
+  IL_2e0f: ldarg.0        
+  IL_2e10: ldarg.0        
+  IL_2e11: ldfld          LockpickingUnlimited::detectChance
+  IL_2e16: call           LockpickingUnlimited::GetDetectChance
+  IL_2e1b: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_2e20: brfalse.s      11836
+  IL_2e22: ldloc.0        
+  IL_2e23: ldloca.s       local(0x0004)
+  IL_2e25: call           UnityEngine.RaycastHit::get_point
+  IL_2e2a: call           UnityEngine.Color::get_green
+  IL_2e2f: ldc.r4         1.0
+  IL_2e34: ldc.i4.0       
+  IL_2e35: call           UnityEngine.Debug::DrawLine
+  IL_2e3a: ldc.i4.1       
+  IL_2e3b: ret            
+  IL_2e3c: ldloc.0        
+  IL_2e3d: ldloca.s       local(0x0004)
+  IL_2e3f: call           UnityEngine.RaycastHit::get_point
+  IL_2e44: call           UnityEngine.Color::get_red
+  IL_2e49: ldc.r4         1.0
+  IL_2e4e: ldc.i4.0       
+  IL_2e4f: call           UnityEngine.Debug::DrawLine
+  IL_2e54: ldc.i4.0       
+  IL_2e55: ret            
+  IL_2e56: ldloc.0        
+  IL_2e57: ldloc.2        
+  IL_2e58: ldloc.3        
+  IL_2e59: call           UnityEngine.Vector3::op_Multiply
+  IL_2e5e: call           UnityEngine.Color::get_yellow
+  IL_2e63: ldc.r4         1.0
+  IL_2e68: ldc.i4.0       
+  IL_2e69: call           UnityEngine.Debug::DrawRay
+  IL_2e6e: ldc.i4.0       
+  IL_2e6f: ret            
+
+---- LockpickingUnlimited::GetDetectChance rva=4c70
+  maxstack=3 locals_sig=token(0x11000008) size=169
+  IL_2e7c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2e81: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_2e86: stloc.0        
+  IL_2e87: ldarg.1        
+  IL_2e88: stloc.1        
+  IL_2e89: ldloc.1        
+  IL_2e8a: ldloc.0        
+  IL_2e8b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2e90: ldc.i4.1       
+  IL_2e91: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_2e96: conv.r4        
+  IL_2e97: ldc.r4         2.0
+  IL_2e9c: div            
+  IL_2e9d: call           UnityEngine.Mathf::RoundToInt
+  IL_2ea2: add            
+  IL_2ea3: stloc.1        
+  IL_2ea4: ldloc.0        
+  IL_2ea5: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_LightSource
+  IL_2eaa: brfalse.s      11953
+  IL_2eac: ldloc.1        
+  IL_2ead: ldc.i4.s       20
+  IL_2eaf: add            
+  IL_2eb0: stloc.1        
+  IL_2eb1: ldloc.0        
+  IL_2eb2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_2eb7: ldfld          DaggerfallConnect.DFCareer::AcuteHearing
+  IL_2ebc: brfalse.s      11971
+  IL_2ebe: ldloc.1        
+  IL_2ebf: ldc.i4.s       20
+  IL_2ec1: add            
+  IL_2ec2: stloc.1        
+  IL_2ec3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_2ec8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_2ecd: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasLycanthropy
+  IL_2ed2: brfalse.s      11993
+  IL_2ed4: ldloc.1        
+  IL_2ed5: ldc.i4.s       20
+  IL_2ed7: add            
+  IL_2ed8: stloc.1        
+  IL_2ed9: ldloc.1        
+  IL_2eda: ldloc.0        
+  IL_2edb: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_2ee0: ldc.i4.7       
+  IL_2ee1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetLiveStatValue
+  IL_2ee6: conv.r4        
+  IL_2ee7: ldc.r4         50.0
+  IL_2eec: sub            
+  IL_2eed: ldc.r4         5.0
+  IL_2ef2: div            
+  IL_2ef3: call           UnityEngine.Mathf::RoundToInt
+  IL_2ef8: add            
+  IL_2ef9: stloc.1        
+  IL_2efa: ldloc.1        
+  IL_2efb: ldc.i4.5       
+  IL_2efc: bge.s          12032
+  IL_2efe: ldc.i4.5       
+  IL_2eff: stloc.1        
+  IL_2f00: ldloc.1        
+  IL_2f01: ldc.i4.s       95
+  IL_2f03: ble.s          12040
+  IL_2f05: ldc.i4.s       95
+  IL_2f07: stloc.1        
+  IL_2f08: ldstr          "LOCKPICKING UNLIMITED - DETECT CHANCE IS "
+  IL_2f0d: ldloca.s       local(0x0001)
+  IL_2f0f: call           System.Int32::ToString
+  IL_2f14: ldstr          "%"
+  IL_2f19: call           System.String::Concat
+  IL_2f1e: call           UnityEngine.Debug::Log
+  IL_2f23: ldloc.1        
+  IL_2f24: ret            
+
+---- LockpickingUnlimited::SetKeyFromText rva=4d28
+  maxstack=3 locals_sig=token(0x11000013) size=63
+  IL_2f34: ldstr          "Setting Key"
+  IL_2f39: call           UnityEngine.Debug::Log
+  IL_2f3e: ldarg.1        
+  IL_2f3f: ldc.i4.0       
+  IL_2f40: ldloca.s       local(0x0000)
+  IL_2f42: call           methodspec:System.Enum::TryParse
+  IL_2f47: brfalse.s      12135
+  IL_2f49: ldstr          "Key set to "
+  IL_2f4e: ldloca.s       local(0x0000)
+  IL_2f50: constrained.   typeref:UnityEngine.KeyCode
+  IL_2f56: callvirt       System.Object::ToString
+  IL_2f5b: call           System.String::Concat
+  IL_2f60: call           UnityEngine.Debug::Log
+  IL_2f65: ldloc.0        
+  IL_2f66: ret            
+  IL_2f67: ldstr          "Detected an invalid key code. Setting to default."
+  IL_2f6c: call           UnityEngine.Debug::Log
+  IL_2f71: ldc.i4.0       
+  IL_2f72: ret            
+
+---- LockpickingUnlimited::.ctor rva=4d74
+  maxstack=2 locals_sig=None size=246
+  IL_2f80: ldarg.0        
+  IL_2f81: newobj         ::.ctor
+  IL_2f86: stfld          LockpickingUnlimited::actionDoors
+  IL_2f8b: ldarg.0        
+  IL_2f8c: newobj         ::.ctor
+  IL_2f91: stfld          LockpickingUnlimited::staticDoors
+  IL_2f96: ldarg.0        
+  IL_2f97: newobj         ::.ctor
+  IL_2f9c: stfld          LockpickingUnlimited::flaggedObjects
+  IL_2fa1: ldarg.0        
+  IL_2fa2: newobj         ::.ctor
+  IL_2fa7: stfld          LockpickingUnlimited::masterHiddenDoors
+  IL_2fac: ldarg.0        
+  IL_2fad: newobj         ::.ctor
+  IL_2fb2: stfld          LockpickingUnlimited::masterHiddenSwitches
+  IL_2fb7: ldarg.0        
+  IL_2fb8: newobj         ::.ctor
+  IL_2fbd: stfld          LockpickingUnlimited::masterTraps
+  IL_2fc2: ldarg.0        
+  IL_2fc3: newobj         ::.ctor
+  IL_2fc8: stfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_2fcd: ldarg.0        
+  IL_2fce: newobj         ::.ctor
+  IL_2fd3: stfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_2fd8: ldarg.0        
+  IL_2fd9: ldc.r4         1.0
+  IL_2fde: stfld          LockpickingUnlimited::resetTime
+  IL_2fe3: ldarg.0        
+  IL_2fe4: ldc.i4.1       
+  IL_2fe5: stfld          LockpickingUnlimited::resetRequireTools
+  IL_2fea: ldarg.0        
+  IL_2feb: ldc.i4.5       
+  IL_2fec: stfld          LockpickingUnlimited::toolDamageMod
+  IL_2ff1: ldarg.0        
+  IL_2ff2: ldc.i4.1       
+  IL_2ff3: stfld          LockpickingUnlimited::dispel
+  IL_2ff8: ldarg.0        
+  IL_2ff9: ldc.i4.1       
+  IL_2ffa: stfld          LockpickingUnlimited::dispelRequireTools
+  IL_2fff: ldarg.0        
+  IL_3000: ldc.i4.s       95
+  IL_3002: stfld          LockpickingUnlimited::dispelLevel
+  IL_3007: ldarg.0        
+  IL_3008: ldc.i4.1       
+  IL_3009: stfld          LockpickingUnlimited::disarm
+  IL_300e: ldarg.0        
+  IL_300f: ldc.i4.1       
+  IL_3010: stfld          LockpickingUnlimited::disarmRequireTools
+  IL_3015: ldarg.0        
+  IL_3016: ldc.i4.1       
+  IL_3017: stfld          LockpickingUnlimited::disarmAlwaysTrigger
+  IL_301c: ldarg.0        
+  IL_301d: ldc.i4.1       
+  IL_301e: stfld          LockpickingUnlimited::detect
+  IL_3023: ldarg.0        
+  IL_3024: ldc.i4.1       
+  IL_3025: stfld          LockpickingUnlimited::detectSpeed
+  IL_302a: ldarg.0        
+  IL_302b: ldc.r4         16.0
+  IL_3030: stfld          LockpickingUnlimited::detectRange
+  IL_3035: ldarg.0        
+  IL_3036: ldc.i4.1       
+  IL_3037: stfld          LockpickingUnlimited::detectHighlightToggle
+  IL_303c: ldarg.0        
+  IL_303d: ldc.i4.1       
+  IL_303e: stfld          LockpickingUnlimited::detectHighlightMessage
+  IL_3043: ldarg.0        
+  IL_3044: ldc.r4         2.0
+  IL_3049: stfld          LockpickingUnlimited::detectHighlightDuration
+  IL_304e: ldarg.0        
+  IL_304f: call           UnityEngine.Color::get_red
+  IL_3054: stfld          LockpickingUnlimited::detectHighlightColor
+  IL_3059: ldarg.0        
+  IL_305a: ldc.i4.5       
+  IL_305b: stfld          LockpickingUnlimited::bashDamageMod
+  IL_3060: ldarg.0        
+  IL_3061: ldc.i4.s       50
+  IL_3063: stfld          LockpickingUnlimited::lockChance
+  IL_3068: ldarg.0        
+  IL_3069: ldc.i4.1       
+  IL_306a: stfld          LockpickingUnlimited::lockNPCsHide
+  IL_306f: ldarg.0        
+  IL_3070: call           UnityEngine.MonoBehaviour::.ctor
+  IL_3075: ret            
+
+---- LockpickingUnlimited::.cctor rva=4e76
+  maxstack=8 locals_sig=None size=11
+  IL_3077: ldc.i4         1340
+  IL_307c: stsfld         LockpickingUnlimited::itemThievesToolsTemplateIndex
+  IL_3081: ret            
+==== TYPE LockpickingUnlimitedMod.ItemThievesTools (fields: ['equipTable'])
+
+---- ItemThievesTools::.ctor rva=4e82
+  maxstack=8 locals_sig=None size=35
+  IL_3083: ldarg.0        
+  IL_3084: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_3089: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_308e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_3093: stfld          ItemThievesTools::equipTable
+  IL_3098: ldarg.0        
+  IL_3099: ldc.i4.s       9
+  IL_309b: ldsfld         LockpickingUnlimited::itemThievesToolsTemplateIndex
+  IL_30a0: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_30a5: ret            
+
+---- ItemThievesTools::GetEquipSlot rva=4ea6
+  maxstack=8 locals_sig=None size=24
+  IL_30a7: ldstr          "LOCKPICKING UNLIMITED - GET EQUIP SLOT!"
+  IL_30ac: call           UnityEngine.Debug::Log
+  IL_30b1: ldarg.0        
+  IL_30b2: ldfld          ItemThievesTools::equipTable
+  IL_30b7: ldc.i4.4       
+  IL_30b8: ldc.i4.5       
+  IL_30b9: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetFirstSlot
+  IL_30be: ret            
+
+---- ItemThievesTools::GetEquipSound rva=4ebf
+  maxstack=8 locals_sig=None size=6
+  IL_30c0: ldc.i4         419
+  IL_30c5: ret            
+
+---- ItemThievesTools::GetSaveData rva=4ec6
+  maxstack=8 locals_sig=None size=28
+  IL_30c7: ldarg.0        
+  IL_30c8: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_30cd: dup            
+  IL_30ce: ldtoken        typedef:LockpickingUnlimitedMod.ItemThievesTools
+  IL_30d3: call           System.Type::GetTypeFromHandle
+  IL_30d8: callvirt       System.Object::ToString
+  IL_30dd: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_30e2: ret            
+==== TYPE LockpickingUnlimitedMod.LockpickingUnlimitedSaveData (fields: ['disarmedLoadIDs', 'flaggedLoadIDs'])
+
+---- LockpickingUnlimitedSaveData::get_SaveDataType rva=4ee3
+  maxstack=8 locals_sig=None size=11
+  IL_30e4: ldtoken        typedef:LockpickingUnlimitedMod.LockpickingUnlimitedSaveData
+  IL_30e9: call           System.Type::GetTypeFromHandle
+  IL_30ee: ret            
+
+---- LockpickingUnlimitedSaveData::NewSaveData rva=4eef
+  maxstack=8 locals_sig=None size=28
+  IL_30f0: newobj         LockpickingUnlimitedSaveData::.ctor
+  IL_30f5: dup            
+  IL_30f6: newobj         ::.ctor
+  IL_30fb: stfld          LockpickingUnlimitedSaveData::disarmedLoadIDs
+  IL_3100: dup            
+  IL_3101: newobj         ::.ctor
+  IL_3106: stfld          LockpickingUnlimitedSaveData::flaggedLoadIDs
+  IL_310b: ret            
+
+---- LockpickingUnlimitedSaveData::GetSaveData rva=4f0c
+  maxstack=2 locals_sig=token(0x11000014) size=78
+  IL_3118: newobj         LockpickingUnlimitedSaveData::.ctor
+  IL_311d: stloc.0        
+  IL_311e: ldloc.0        
+  IL_311f: ldsfld         LockpickingUnlimited::Instance
+  IL_3124: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_3129: stfld          LockpickingUnlimitedSaveData::disarmedLoadIDs
+  IL_312e: ldloc.0        
+  IL_312f: ldsfld         LockpickingUnlimited::Instance
+  IL_3134: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_3139: stfld          LockpickingUnlimitedSaveData::flaggedLoadIDs
+  IL_313e: ldloc.0        
+  IL_313f: ldfld          LockpickingUnlimitedSaveData::disarmedLoadIDs
+  IL_3144: brtrue.s       12625
+  IL_3146: ldloc.0        
+  IL_3147: newobj         ::.ctor
+  IL_314c: stfld          LockpickingUnlimitedSaveData::disarmedLoadIDs
+  IL_3151: ldloc.0        
+  IL_3152: ldfld          LockpickingUnlimitedSaveData::flaggedLoadIDs
+  IL_3157: brtrue.s       12644
+  IL_3159: ldloc.0        
+  IL_315a: newobj         ::.ctor
+  IL_315f: stfld          LockpickingUnlimitedSaveData::flaggedLoadIDs
+  IL_3164: ldloc.0        
+  IL_3165: ret            
+
+---- LockpickingUnlimitedSaveData::RestoreSaveData rva=4f68
+  maxstack=2 locals_sig=token(0x11000014) size=94
+  IL_3174: ldarg.1        
+  IL_3175: castclass      typedef:LockpickingUnlimitedMod.LockpickingUnlimitedSaveData
+  IL_317a: stloc.0        
+  IL_317b: ldsfld         LockpickingUnlimited::Instance
+  IL_3180: ldloc.0        
+  IL_3181: ldfld          LockpickingUnlimitedSaveData::disarmedLoadIDs
+  IL_3186: stfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_318b: ldsfld         LockpickingUnlimited::Instance
+  IL_3190: ldloc.0        
+  IL_3191: ldfld          LockpickingUnlimitedSaveData::flaggedLoadIDs
+  IL_3196: stfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_319b: ldsfld         LockpickingUnlimited::Instance
+  IL_31a0: ldfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_31a5: brtrue.s       12726
+  IL_31a7: ldsfld         LockpickingUnlimited::Instance
+  IL_31ac: newobj         ::.ctor
+  IL_31b1: stfld          LockpickingUnlimited::disarmedLoadIDs
+  IL_31b6: ldsfld         LockpickingUnlimited::Instance
+  IL_31bb: ldfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_31c0: brtrue.s       12753
+  IL_31c2: ldsfld         LockpickingUnlimited::Instance
+  IL_31c7: newobj         ::.ctor
+  IL_31cc: stfld          LockpickingUnlimited::flaggedLoadIDs
+  IL_31d1: ret            
+
+---- LockpickingUnlimitedSaveData::.ctor rva=4fd2
+  maxstack=8 locals_sig=None size=7
+  IL_31d3: ldarg.0        
+  IL_31d4: call           System.Object::.ctor
+  IL_31d9: ret            
+==== TYPE .GiveMeTools (fields: ['name', 'description', 'usage'])
+
+---- GiveMeTools::Execute rva=4fdc
+  maxstack=5 locals_sig=token(0x11000015) size=42
+  IL_31e8: ldstr          "Thieves' Tools added to player's inventory"
+  IL_31ed: ldc.i4.s       9
+  IL_31ef: ldsfld         LockpickingUnlimited::itemThievesToolsTemplateIndex
+  IL_31f4: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateItem
+  IL_31f9: stloc.0        
+  IL_31fa: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_31ff: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_3204: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_3209: ldloc.0        
+  IL_320a: ldc.i4.2       
+  IL_320b: ldc.i4.0       
+  IL_320c: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_3211: ret            
+
+---- GiveMeTools::.cctor rva=5012
+  maxstack=8 locals_sig=None size=31
+  IL_3213: ldstr          "givetools"
+  IL_3218: stsfld         GiveMeTools::name
+  IL_321d: ldstr          "Adds Thieves' Tools to the player's inventory"
+  IL_3222: stsfld         GiveMeTools::description
+  IL_3227: ldstr          "givetools"
+  IL_322c: stsfld         GiveMeTools::usage
+  IL_3231: ret            
+==== TYPE .<LockDoorsCoroutine>d__70 (fields: ['<>1__state', '<>2__current', 'hideNPCs', '<>4__this', 'maxLockLevel'])
+
+---- <LockDoorsCoroutine>d__70::.ctor rva=5032
+  maxstack=8 locals_sig=None size=14
+  IL_3233: ldarg.0        
+  IL_3234: call           System.Object::.ctor
+  IL_3239: ldarg.0        
+  IL_323a: ldarg.1        
+  IL_323b: stfld          <LockDoorsCoroutine>d__70::<>1__state
+  IL_3240: ret            
+
+---- <LockDoorsCoroutine>d__70::System.IDisposable.Dispose rva=5041
+  maxstack=8 locals_sig=None size=1
+  IL_3242: ret            
+
+---- <LockDoorsCoroutine>d__70::MoveNext rva=5044
+  maxstack=3 locals_sig=token(0x11000016) size=236
+  IL_3250: ldarg.0        
+  IL_3251: ldfld          <LockDoorsCoroutine>d__70::<>1__state
+  IL_3256: stloc.0        
+  IL_3257: ldarg.0        
+  IL_3258: ldfld          <LockDoorsCoroutine>d__70::<>4__this
+  IL_325d: stloc.1        
+  IL_325e: ldloc.0        
+  IL_325f: brfalse.s      12903
+  IL_3261: ldloc.0        
+  IL_3262: ldc.i4.1       
+  IL_3263: beq.s          12945
+  IL_3265: ldc.i4.0       
+  IL_3266: ret            
+  IL_3267: ldarg.0        
+  IL_3268: ldc.i4.m1      
+  IL_3269: stfld          <LockDoorsCoroutine>d__70::<>1__state
+  IL_326e: ldstr          "LOCKPICKING UNLIMITED - LOCKING DOORS!"
+  IL_3273: call           UnityEngine.Debug::Log
+  IL_3278: ldarg.0        
+  IL_3279: ldc.r4         0.10000000149011612
+  IL_327e: newobj         UnityEngine.WaitForSeconds::.ctor
+  IL_3283: stfld          <LockDoorsCoroutine>d__70::<>2__current
+  IL_3288: ldarg.0        
+  IL_3289: ldc.i4.1       
+  IL_328a: stfld          <LockDoorsCoroutine>d__70::<>1__state
+  IL_328f: ldc.i4.1       
+  IL_3290: ret            
+  IL_3291: ldarg.0        
+  IL_3292: ldc.i4.m1      
+  IL_3293: stfld          <LockDoorsCoroutine>d__70::<>1__state
+  IL_3298: ldarg.0        
+  IL_3299: ldfld          <LockDoorsCoroutine>d__70::hideNPCs
+  IL_329e: brfalse.s      13020
+  IL_32a0: call           DaggerfallWorkshop.ActiveGameObjectDatabase::GetActiveStaticNPCObjects
+  IL_32a5: callvirt       ::GetEnumerator
+  IL_32aa: stloc.2        
+  IL_32ab: br.s           13000
+  IL_32ad: ldloc.2        
+  IL_32ae: callvirt       ::get_Current
+  IL_32b3: stloc.3        
+  IL_32b4: ldloc.3        
+  IL_32b5: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_32ba: call           UnityEngine.Object::op_Implicit
+  IL_32bf: brtrue.s       13000
+  IL_32c1: ldloc.3        
+  IL_32c2: ldc.i4.0       
+  IL_32c3: callvirt       UnityEngine.GameObject::SetActive
+  IL_32c8: ldloc.2        
+  IL_32c9: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_32ce: brtrue.s       12973
+  IL_32d0: leave.s        13020
+  IL_32d2: ldloc.2        
+  IL_32d3: brfalse.s      13019
+  IL_32d5: ldloc.2        
+  IL_32d6: callvirt       System.IDisposable::Dispose
+  IL_32db: endfinally     
+  IL_32dc: call           DaggerfallWorkshop.ActiveGameObjectDatabase::GetActiveActionDoors
+  IL_32e1: callvirt       ::GetEnumerator
+  IL_32e6: stloc.s        local(0x0004)
+  IL_32e8: br.s           13084
+  IL_32ea: ldloc.s        local(0x0004)
+  IL_32ec: callvirt       ::get_Current
+  IL_32f1: stloc.s        local(0x0005)
+  IL_32f3: ldloc.s        local(0x0005)
+  IL_32f5: ldfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_32fa: brtrue.s       13084
+  IL_32fc: ldloc.1        
+  IL_32fd: ldfld          LockpickingUnlimited::lockChance
+  IL_3302: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_3307: brfalse.s      13084
+  IL_3309: ldloc.s        local(0x0005)
+  IL_330b: ldc.i4.1       
+  IL_330c: ldarg.0        
+  IL_330d: ldfld          <LockDoorsCoroutine>d__70::maxLockLevel
+  IL_3312: call           UnityEngine.Random::Range
+  IL_3317: stfld          DaggerfallWorkshop.DaggerfallActionDoor::CurrentLockValue
+  IL_331c: ldloc.s        local(0x0004)
+  IL_331e: callvirt       System.Collections.IEnumerator::MoveNext
+  IL_3323: brtrue.s       13034
+  IL_3325: leave.s        13107
+  IL_3327: ldloc.s        local(0x0004)
+  IL_3329: brfalse.s      13106
+  IL_332b: ldloc.s        local(0x0004)
+  IL_332d: callvirt       System.IDisposable::Dispose
+  IL_3332: endfinally     
+  IL_3333: ldloc.1        
+  IL_3334: ldnull         
+  IL_3335: stfld          LockpickingUnlimited::locking
+  IL_333a: ldc.i4.0       
+  IL_333b: ret            
+
+---- <LockDoorsCoroutine>d__70::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=5158
+  maxstack=8 locals_sig=None size=7
+  IL_3359: ldarg.0        
+  IL_335a: ldfld          <LockDoorsCoroutine>d__70::<>2__current
+  IL_335f: ret            
+
+---- <LockDoorsCoroutine>d__70::System.Collections.IEnumerator.Reset rva=5160
+  maxstack=8 locals_sig=None size=6
+  IL_3361: newobj         System.NotSupportedException::.ctor
+  IL_3366: throw          
+
+---- <LockDoorsCoroutine>d__70::System.Collections.IEnumerator.get_Current rva=5158
+  maxstack=8 locals_sig=None size=7
+  IL_3359: ldarg.0        
+  IL_335a: ldfld          <LockDoorsCoroutine>d__70::<>2__current
+  IL_335f: ret            
+==== TYPE .<FlashFlaggedObject>d__80 (fields: ['<>1__state', '<>2__current', 'target', '<>4__this', 'duration', '<actionCollision>5__2', '<rendererMain>5__3', '<colorStart>5__4', '<colorEnd>5__5', '<time>5__6'])
+
+---- <FlashFlaggedObject>d__80::.ctor rva=5167
+  maxstack=8 locals_sig=None size=14
+  IL_3368: ldarg.0        
+  IL_3369: call           System.Object::.ctor
+  IL_336e: ldarg.0        
+  IL_336f: ldarg.1        
+  IL_3370: stfld          <FlashFlaggedObject>d__80::<>1__state
+  IL_3375: ret            
+
+---- <FlashFlaggedObject>d__80::System.IDisposable.Dispose rva=5041
+  maxstack=8 locals_sig=None size=1
+  IL_3242: ret            
+
+---- <FlashFlaggedObject>d__80::MoveNext rva=5178
+  maxstack=4 locals_sig=token(0x11000017) size=357
+  IL_3384: ldarg.0        
+  IL_3385: ldfld          <FlashFlaggedObject>d__80::<>1__state
+  IL_338a: stloc.0        
+  IL_338b: ldarg.0        
+  IL_338c: ldfld          <FlashFlaggedObject>d__80::<>4__this
+  IL_3391: stloc.1        
+  IL_3392: ldloc.0        
+  IL_3393: brfalse.s      13214
+  IL_3395: ldloc.0        
+  IL_3396: ldc.i4.1       
+  IL_3397: beq            13519
+  IL_339c: ldc.i4.0       
+  IL_339d: ret            
+  IL_339e: ldarg.0        
+  IL_339f: ldc.i4.m1      
+  IL_33a0: stfld          <FlashFlaggedObject>d__80::<>1__state
+  IL_33a5: ldarg.0        
+  IL_33a6: ldarg.0        
+  IL_33a7: ldfld          <FlashFlaggedObject>d__80::target
+  IL_33ac: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_33b1: stfld          <FlashFlaggedObject>d__80::<actionCollision>5__2
+  IL_33b6: ldarg.0        
+  IL_33b7: ldarg.0        
+  IL_33b8: ldfld          <FlashFlaggedObject>d__80::target
+  IL_33bd: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_33c2: stfld          <FlashFlaggedObject>d__80::<rendererMain>5__3
+  IL_33c7: ldarg.0        
+  IL_33c8: ldfld          <FlashFlaggedObject>d__80::target
+  IL_33cd: callvirt       methodspec:UnityEngine.GameObject::GetComponentsInChildren
+  IL_33d2: pop            
+  IL_33d3: ldarg.0        
+  IL_33d4: ldloc.1        
+  IL_33d5: ldfld          LockpickingUnlimited::detectHighlightColor
+  IL_33da: stfld          <FlashFlaggedObject>d__80::<colorStart>5__4
+  IL_33df: ldarg.0        
+  IL_33e0: call           UnityEngine.Color::get_white
+  IL_33e5: stfld          <FlashFlaggedObject>d__80::<colorEnd>5__5
+  IL_33ea: ldarg.0        
+  IL_33eb: ldfld          <FlashFlaggedObject>d__80::<colorStart>5__4
+  IL_33f0: stloc.2        
+  IL_33f1: ldarg.0        
+  IL_33f2: ldc.r4         0.0
+  IL_33f7: stfld          <FlashFlaggedObject>d__80::<time>5__6
+  IL_33fc: ldarg.0        
+  IL_33fd: ldfld          <FlashFlaggedObject>d__80::<time>5__6
+  IL_3402: stloc.3        
+  IL_3403: br             13526
+  IL_3408: ldarg.0        
+  IL_3409: ldfld          <FlashFlaggedObject>d__80::<time>5__6
+  IL_340e: ldarg.0        
+  IL_340f: ldfld          <FlashFlaggedObject>d__80::duration
+  IL_3414: div            
+  IL_3415: stloc.3        
+  IL_3416: ldarg.0        
+  IL_3417: ldfld          <FlashFlaggedObject>d__80::<colorStart>5__4
+  IL_341c: ldarg.0        
+  IL_341d: ldfld          <FlashFlaggedObject>d__80::<colorEnd>5__5
+  IL_3422: ldloc.3        
+  IL_3423: ldloc.3        
+  IL_3424: mul            
+  IL_3425: call           UnityEngine.Color::Lerp
+  IL_342a: stloc.2        
+  IL_342b: ldarg.0        
+  IL_342c: ldfld          <FlashFlaggedObject>d__80::<rendererMain>5__3
+  IL_3431: callvirt       UnityEngine.Renderer::get_materials
+  IL_3436: stloc.s        local(0x0004)
+  IL_3438: ldc.i4.0       
+  IL_3439: stloc.s        local(0x0005)
+  IL_343b: br.s           13473
+  IL_343d: ldloc.s        local(0x0004)
+  IL_343f: ldloc.s        local(0x0005)
+  IL_3441: ldelem.ref     
+  IL_3442: stloc.s        local(0x0006)
+  IL_3444: ldarg.0        
+  IL_3445: ldfld          <FlashFlaggedObject>d__80::<actionCollision>5__2
+  IL_344a: ldnull         
+  IL_344b: call           UnityEngine.Object::op_Inequality
+  IL_3450: brfalse.s      13441
+  IL_3452: ldloc.s        local(0x0006)
+  IL_3454: callvirt       UnityEngine.Object::get_name
+  IL_3459: ldstr          "[Index=2]"
+  IL_345e: callvirt       System.String::Contains
+  IL_3463: brfalse.s      13467
+  IL_3465: ldloc.s        local(0x0006)
+  IL_3467: ldstr          "_Color"
+  IL_346c: ldloc.2        
+  IL_346d: callvirt       UnityEngine.Material::SetColor
+  IL_3472: ldloc.s        local(0x0006)
+  IL_3474: ldstr          "_EmissionColor"
+  IL_3479: ldloc.2        
+  IL_347a: callvirt       UnityEngine.Material::SetColor
+  IL_347f: br.s           13467
+  IL_3481: ldloc.s        local(0x0006)
+  IL_3483: ldstr          "_Color"
+  IL_3488: ldloc.2        
+  IL_3489: callvirt       UnityEngine.Material::SetColor
+  IL_348e: ldloc.s        local(0x0006)
+  IL_3490: ldstr          "_EmissionColor"
+  IL_3495: ldloc.2        
+  IL_3496: callvirt       UnityEngine.Material::SetColor
+  IL_349b: ldloc.s        local(0x0005)
+  IL_349d: ldc.i4.1       
+  IL_349e: add            
+  IL_349f: stloc.s        local(0x0005)
+  IL_34a1: ldloc.s        local(0x0005)
+  IL_34a3: ldloc.s        local(0x0004)
+  IL_34a5: ldlen          
+  IL_34a6: conv.i4        
+  IL_34a7: blt.s          13373
+  IL_34a9: ldarg.0        
+  IL_34aa: ldarg.0        
+  IL_34ab: ldfld          <FlashFlaggedObject>d__80::<time>5__6
+  IL_34b0: call           UnityEngine.Time::get_deltaTime
+  IL_34b5: add            
+  IL_34b6: stfld          <FlashFlaggedObject>d__80::<time>5__6
+  IL_34bb: ldarg.0        
+  IL_34bc: newobj         UnityEngine.WaitForEndOfFrame::.ctor
+  IL_34c1: stfld          <FlashFlaggedObject>d__80::<>2__current
+  IL_34c6: ldarg.0        
+  IL_34c7: ldc.i4.1       
+  IL_34c8: stfld          <FlashFlaggedObject>d__80::<>1__state
+  IL_34cd: ldc.i4.1       
+  IL_34ce: ret            
+  IL_34cf: ldarg.0        
+  IL_34d0: ldc.i4.m1      
+  IL_34d1: stfld          <FlashFlaggedObject>d__80::<>1__state
+  IL_34d6: ldarg.0        
+  IL_34d7: ldfld          <FlashFlaggedObject>d__80::<time>5__6
+  IL_34dc: ldarg.0        
+  IL_34dd: ldfld          <FlashFlaggedObject>d__80::duration
+  IL_34e2: blt            13320
+  IL_34e7: ldc.i4.0       
+  IL_34e8: ret            
+
+---- <FlashFlaggedObject>d__80::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=52e9
+  maxstack=8 locals_sig=None size=7
+  IL_34ea: ldarg.0        
+  IL_34eb: ldfld          <FlashFlaggedObject>d__80::<>2__current
+  IL_34f0: ret            
+
+---- <FlashFlaggedObject>d__80::System.Collections.IEnumerator.Reset rva=5160
+  maxstack=8 locals_sig=None size=6
+  IL_3361: newobj         System.NotSupportedException::.ctor
+  IL_3366: throw          
+
+---- <FlashFlaggedObject>d__80::System.Collections.IEnumerator.get_Current rva=52e9
+  maxstack=8 locals_sig=None size=7
+  IL_34ea: ldarg.0        
+  IL_34eb: ldfld          <FlashFlaggedObject>d__80::<>2__current
+  IL_34f0: ret            

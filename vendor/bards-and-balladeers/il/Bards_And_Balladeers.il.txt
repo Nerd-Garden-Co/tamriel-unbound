@@ -1,0 +1,1216 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE DaggerfallWorkshop.Game.Guilds.BardsAndBalladeersGuild (fields: ['factionId', 'newLine', 'welcomeTokens', 'eligibleTokens', 'ineligibleLowSkillTokens', 'ineligibleBadRepTokens', 'ineligibleLowPerTokens', 'promotionTokens', 'perReqs', 'rankTitles', 'guildSkills', 'trainingSkills'])
+
+---- BardsAndBalladeersGuild::get_RankTitles rva=2050
+  maxstack=8 locals_sig=None size=6
+  IL_0251: ldsfld         BardsAndBalladeersGuild::rankTitles
+  IL_0256: ret            
+
+---- BardsAndBalladeersGuild::get_GuildSkills rva=2057
+  maxstack=8 locals_sig=None size=6
+  IL_0258: ldsfld         BardsAndBalladeersGuild::guildSkills
+  IL_025d: ret            
+
+---- BardsAndBalladeersGuild::get_TrainingSkills rva=205e
+  maxstack=8 locals_sig=None size=6
+  IL_025f: ldsfld         BardsAndBalladeersGuild::trainingSkills
+  IL_0264: ret            
+
+---- BardsAndBalladeersGuild::get_FactionId rva=2065
+  maxstack=8 locals_sig=None size=6
+  IL_0266: ldc.i4         1310
+  IL_026b: ret            
+
+---- BardsAndBalladeersGuild::GetFactionId rva=2065
+  maxstack=8 locals_sig=None size=6
+  IL_0266: ldc.i4         1310
+  IL_026b: ret            
+
+---- BardsAndBalladeersGuild::CalculateNewRank rva=206c
+  maxstack=3 locals_sig=token(0x11000001) size=39
+  IL_0278: ldarg.0        
+  IL_0279: ldarg.1        
+  IL_027a: call           DaggerfallWorkshop.Game.Guilds.Guild::CalculateNewRank
+  IL_027f: stloc.0        
+  IL_0280: ldarg.1        
+  IL_0281: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0286: ldc.i4.5       
+  IL_0287: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetPermanentStatValue
+  IL_028c: stloc.1        
+  IL_028d: br.s           659
+  IL_028f: ldloc.0        
+  IL_0290: ldc.i4.1       
+  IL_0291: sub            
+  IL_0292: stloc.0        
+  IL_0293: ldloc.1        
+  IL_0294: ldsfld         BardsAndBalladeersGuild::perReqs
+  IL_0299: ldloc.0        
+  IL_029a: ldelem.i4      
+  IL_029b: blt.s          655
+  IL_029d: ldloc.0        
+  IL_029e: ret            
+
+---- BardsAndBalladeersGuild::TokensPromotion rva=209f
+  maxstack=8 locals_sig=None size=16
+  IL_02a0: ldsfld         BardsAndBalladeersGuild::promotionTokens
+  IL_02a5: callvirt       System.Array::Clone
+  IL_02aa: castclass      typespec:1b000001
+  IL_02af: ret            
+
+---- BardsAndBalladeersGuild::CanRest rva=20b0
+  maxstack=8 locals_sig=None size=13
+  IL_02b1: ldarg.0        
+  IL_02b2: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02b7: ldc.i4.2       
+  IL_02b8: clt            
+  IL_02ba: ldc.i4.0       
+  IL_02bb: ceq            
+  IL_02bd: ret            
+
+---- BardsAndBalladeersGuild::HallAccessAnytime rva=20b0
+  maxstack=8 locals_sig=None size=13
+  IL_02b1: ldarg.0        
+  IL_02b2: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02b7: ldc.i4.2       
+  IL_02b8: clt            
+  IL_02ba: ldc.i4.0       
+  IL_02bb: ceq            
+  IL_02bd: ret            
+
+---- BardsAndBalladeersGuild::FreeMagickaRecharge rva=20be
+  maxstack=8 locals_sig=None size=13
+  IL_02bf: ldarg.0        
+  IL_02c0: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02c5: ldc.i4.3       
+  IL_02c6: clt            
+  IL_02c8: ldc.i4.0       
+  IL_02c9: ceq            
+  IL_02cb: ret            
+
+---- BardsAndBalladeersGuild::ReducedIdentifyCost rva=20cc
+  maxstack=8 locals_sig=None size=14
+  IL_02cd: ldarg.0        
+  IL_02ce: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02d3: ldc.i4.s       9
+  IL_02d5: bge.s          729
+  IL_02d7: ldarg.1        
+  IL_02d8: ret            
+  IL_02d9: ldc.i4.0       
+  IL_02da: ret            
+
+---- BardsAndBalladeersGuild::CanAccessLibrary rva=20db
+  maxstack=8 locals_sig=None size=13
+  IL_02dc: ldarg.0        
+  IL_02dd: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02e2: ldc.i4.1       
+  IL_02e3: clt            
+  IL_02e5: ldc.i4.0       
+  IL_02e6: ceq            
+  IL_02e8: ret            
+
+---- BardsAndBalladeersGuild::CanAccessService rva=20ec
+  maxstack=2 locals_sig=None size=129
+  IL_02f8: ldarg.1        
+  IL_02f9: switch         [815, 813, 887, 861]
+  IL_030e: ldarg.1        
+  IL_030f: ldc.i4.8       
+  IL_0310: sub            
+  IL_0311: switch         [822, 887, 835, 874]
+  IL_0326: ldarg.1        
+  IL_0327: ldc.i4.s       16
+  IL_0329: beq.s          848
+  IL_032b: br.s           887
+  IL_032d: ldc.i4.1       
+  IL_032e: ret            
+  IL_032f: ldarg.0        
+  IL_0330: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::IsMember
+  IL_0335: ret            
+  IL_0336: ldarg.0        
+  IL_0337: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_033c: ldc.i4.4       
+  IL_033d: clt            
+  IL_033f: ldc.i4.0       
+  IL_0340: ceq            
+  IL_0342: ret            
+  IL_0343: ldarg.0        
+  IL_0344: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0349: ldc.i4.5       
+  IL_034a: clt            
+  IL_034c: ldc.i4.0       
+  IL_034d: ceq            
+  IL_034f: ret            
+  IL_0350: ldarg.0        
+  IL_0351: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0356: ldc.i4.6       
+  IL_0357: clt            
+  IL_0359: ldc.i4.0       
+  IL_035a: ceq            
+  IL_035c: ret            
+  IL_035d: ldarg.0        
+  IL_035e: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0363: ldc.i4.7       
+  IL_0364: clt            
+  IL_0366: ldc.i4.0       
+  IL_0367: ceq            
+  IL_0369: ret            
+  IL_036a: ldarg.0        
+  IL_036b: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0370: ldc.i4.8       
+  IL_0371: clt            
+  IL_0373: ldc.i4.0       
+  IL_0374: ceq            
+  IL_0376: ret            
+  IL_0377: ldc.i4.0       
+  IL_0378: ret            
+
+---- BardsAndBalladeersGuild::Join rva=2179
+  maxstack=8 locals_sig=None size=7
+  IL_037a: ldarg.0        
+  IL_037b: call           DaggerfallWorkshop.Game.Guilds.Guild::Join
+  IL_0380: ret            
+
+---- BardsAndBalladeersGuild::IsEligibleToJoin rva=2184
+  maxstack=6 locals_sig=token(0x11000001) size=75
+  IL_0390: ldarg.1        
+  IL_0391: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_0396: ldarg.0        
+  IL_0397: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::GetFactionId
+  IL_039c: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetReputation
+  IL_03a1: ldarg.0        
+  IL_03a2: ldarg.1        
+  IL_03a3: ldc.i4.0       
+  IL_03a4: ldloca.s       local(0x0000)
+  IL_03a6: ldloca.s       local(0x0001)
+  IL_03a8: call           DaggerfallWorkshop.Game.Guilds.Guild::CalculateNumHighLowSkills
+  IL_03ad: ldsfld         DaggerfallWorkshop.Game.Guilds.Guild::rankReqReputation
+  IL_03b2: ldc.i4.0       
+  IL_03b3: ldelem.i4      
+  IL_03b4: blt.s          985
+  IL_03b6: ldloc.0        
+  IL_03b7: ldc.i4.0       
+  IL_03b8: ble.s          985
+  IL_03ba: ldloc.1        
+  IL_03bb: ldloc.0        
+  IL_03bc: add            
+  IL_03bd: ldc.i4.1       
+  IL_03be: ble.s          985
+  IL_03c0: ldarg.1        
+  IL_03c1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_03c6: ldc.i4.5       
+  IL_03c7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetPermanentStatValue
+  IL_03cc: ldsfld         BardsAndBalladeersGuild::perReqs
+  IL_03d1: ldc.i4.0       
+  IL_03d2: ldelem.i4      
+  IL_03d3: clt            
+  IL_03d5: ldc.i4.0       
+  IL_03d6: ceq            
+  IL_03d8: ret            
+  IL_03d9: ldc.i4.0       
+  IL_03da: ret            
+
+---- BardsAndBalladeersGuild::TokensIneligible rva=21dc
+  maxstack=3 locals_sig=token(0x11000002) size=61
+  IL_03e8: ldsfld         BardsAndBalladeersGuild::ineligibleLowSkillTokens
+  IL_03ed: stloc.0        
+  IL_03ee: ldarg.0        
+  IL_03ef: ldarg.1        
+  IL_03f0: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::GetReputation
+  IL_03f5: ldc.i4.0       
+  IL_03f6: bge.s          1022
+  IL_03f8: ldsfld         BardsAndBalladeersGuild::ineligibleBadRepTokens
+  IL_03fd: stloc.0        
+  IL_03fe: ldarg.1        
+  IL_03ff: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0404: ldc.i4.5       
+  IL_0405: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetPermanentStatValue
+  IL_040a: ldsfld         BardsAndBalladeersGuild::perReqs
+  IL_040f: ldc.i4.0       
+  IL_0410: ldelem.i4      
+  IL_0411: bge.s          1059
+  IL_0413: ldsfld         BardsAndBalladeersGuild::ineligibleLowPerTokens
+  IL_0418: callvirt       System.Array::Clone
+  IL_041d: castclass      typespec:1b000001
+  IL_0422: stloc.0        
+  IL_0423: ldloc.0        
+  IL_0424: ret            
+
+---- BardsAndBalladeersGuild::TokensEligible rva=2225
+  maxstack=8 locals_sig=None size=6
+  IL_0426: ldsfld         BardsAndBalladeersGuild::eligibleTokens
+  IL_042b: ret            
+
+---- BardsAndBalladeersGuild::TokensWelcome rva=222c
+  maxstack=8 locals_sig=None size=16
+  IL_042d: ldsfld         BardsAndBalladeersGuild::welcomeTokens
+  IL_0432: callvirt       System.Array::Clone
+  IL_0437: castclass      typespec:1b000001
+  IL_043c: ret            
+
+---- BardsAndBalladeersGuild::.ctor rva=223d
+  maxstack=8 locals_sig=None size=7
+  IL_043e: ldarg.0        
+  IL_043f: call           DaggerfallWorkshop.Game.Guilds.Guild::.ctor
+  IL_0444: ret            
+
+---- BardsAndBalladeersGuild::.cctor rva=2248
+  maxstack=4 locals_sig=None size=1754
+  IL_0454: ldc.i4         253
+  IL_0459: call           DaggerfallConnect.Arena2.TextFile::CreateFormatToken
+  IL_045e: stsfld         BardsAndBalladeersGuild::newLine
+  IL_0463: ldc.i4.s       22
+  IL_0465: newarr         typeref:Token
+  IL_046a: dup            
+  IL_046b: ldc.i4.0       
+  IL_046c: ldstr          "Welcome to the Bards Guild, %pcn."
+  IL_0471: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0476: stelem         typeref:Token
+  IL_047b: dup            
+  IL_047c: ldc.i4.1       
+  IL_047d: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0482: stelem         typeref:Token
+  IL_0487: dup            
+  IL_0488: ldc.i4.2       
+  IL_0489: ldstr          " "
+  IL_048e: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0493: stelem         typeref:Token
+  IL_0498: dup            
+  IL_0499: ldc.i4.3       
+  IL_049a: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_049f: stelem         typeref:Token
+  IL_04a4: dup            
+  IL_04a5: ldc.i4.4       
+  IL_04a6: ldstr          "It will be a pleasure doing business with you."
+  IL_04ab: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_04b0: stelem         typeref:Token
+  IL_04b5: dup            
+  IL_04b6: ldc.i4.5       
+  IL_04b7: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_04bc: stelem         typeref:Token
+  IL_04c1: dup            
+  IL_04c2: ldc.i4.6       
+  IL_04c3: ldstr          "Our instructors, spell sellers, spell singers"
+  IL_04c8: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_04cd: stelem         typeref:Token
+  IL_04d2: dup            
+  IL_04d3: ldc.i4.7       
+  IL_04d4: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_04d9: stelem         typeref:Token
+  IL_04de: dup            
+  IL_04df: ldc.i4.8       
+  IL_04e0: ldstr          "truth sayers, seers and curators are all"
+  IL_04e5: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_04ea: stelem         typeref:Token
+  IL_04ef: dup            
+  IL_04f0: ldc.i4.s       9
+  IL_04f2: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_04f7: stelem         typeref:Token
+  IL_04fc: dup            
+  IL_04fd: ldc.i4.s       10
+  IL_04ff: ldstr          "easy to work with. I'm sure they will prove"
+  IL_0504: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0509: stelem         typeref:Token
+  IL_050e: dup            
+  IL_050f: ldc.i4.s       11
+  IL_0511: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0516: stelem         typeref:Token
+  IL_051b: dup            
+  IL_051c: ldc.i4.s       12
+  IL_051e: ldstr          "invaluable on your journey to fame and fortune."
+  IL_0523: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0528: stelem         typeref:Token
+  IL_052d: dup            
+  IL_052e: ldc.i4.s       13
+  IL_0530: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0535: stelem         typeref:Token
+  IL_053a: dup            
+  IL_053b: ldc.i4.s       14
+  IL_053d: ldstr          " "
+  IL_0542: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0547: stelem         typeref:Token
+  IL_054c: dup            
+  IL_054d: ldc.i4.s       15
+  IL_054f: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0554: stelem         typeref:Token
+  IL_0559: dup            
+  IL_055a: ldc.i4.s       16
+  IL_055c: ldstr          "Hone your powers of persuasion and your ability"
+  IL_0561: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0566: stelem         typeref:Token
+  IL_056b: dup            
+  IL_056c: ldc.i4.s       17
+  IL_056e: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0573: stelem         typeref:Token
+  IL_0578: dup            
+  IL_0579: ldc.i4.s       18
+  IL_057b: ldstr          "to charm and I'm sure you'll rise through the"
+  IL_0580: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0585: stelem         typeref:Token
+  IL_058a: dup            
+  IL_058b: ldc.i4.s       19
+  IL_058d: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0592: stelem         typeref:Token
+  IL_0597: dup            
+  IL_0598: ldc.i4.s       20
+  IL_059a: ldstr          "ranks in no time."
+  IL_059f: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_05a4: stelem         typeref:Token
+  IL_05a9: dup            
+  IL_05aa: ldc.i4.s       21
+  IL_05ac: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_05b1: stelem         typeref:Token
+  IL_05b6: stsfld         BardsAndBalladeersGuild::welcomeTokens
+  IL_05bb: ldc.i4.s       34
+  IL_05bd: newarr         typeref:Token
+  IL_05c2: dup            
+  IL_05c3: ldc.i4.0       
+  IL_05c4: ldstr          "Yes. you look like you would be very suited"
+  IL_05c9: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_05ce: stelem         typeref:Token
+  IL_05d3: dup            
+  IL_05d4: ldc.i4.1       
+  IL_05d5: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_05da: stelem         typeref:Token
+  IL_05df: dup            
+  IL_05e0: ldc.i4.2       
+  IL_05e1: ldstr          "to our storied guild of Bards and Balladeers."
+  IL_05e6: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_05eb: stelem         typeref:Token
+  IL_05f0: dup            
+  IL_05f1: ldc.i4.3       
+  IL_05f2: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_05f7: stelem         typeref:Token
+  IL_05fc: dup            
+  IL_05fd: ldc.i4.4       
+  IL_05fe: ldstr          "You show great promise, and I think with our"
+  IL_0603: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0608: stelem         typeref:Token
+  IL_060d: dup            
+  IL_060e: ldc.i4.5       
+  IL_060f: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0614: stelem         typeref:Token
+  IL_0619: dup            
+  IL_061a: ldc.i4.6       
+  IL_061b: ldstr          "help and support, you will prosper in this"
+  IL_0620: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0625: stelem         typeref:Token
+  IL_062a: dup            
+  IL_062b: ldc.i4.7       
+  IL_062c: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0631: stelem         typeref:Token
+  IL_0636: dup            
+  IL_0637: ldc.i4.8       
+  IL_0638: ldstr          "line of work."
+  IL_063d: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0642: stelem         typeref:Token
+  IL_0647: dup            
+  IL_0648: ldc.i4.s       9
+  IL_064a: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_064f: stelem         typeref:Token
+  IL_0654: dup            
+  IL_0655: ldc.i4.s       10
+  IL_0657: ldstr          " "
+  IL_065c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0661: stelem         typeref:Token
+  IL_0666: dup            
+  IL_0667: ldc.i4.s       11
+  IL_0669: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_066e: stelem         typeref:Token
+  IL_0673: dup            
+  IL_0674: ldc.i4.s       12
+  IL_0676: ldstr          "As a member, we will be able to recommend work,"
+  IL_067b: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0680: stelem         typeref:Token
+  IL_0685: dup            
+  IL_0686: ldc.i4.s       13
+  IL_0688: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_068d: stelem         typeref:Token
+  IL_0692: dup            
+  IL_0693: ldc.i4.s       14
+  IL_0695: ldstr          "offer training, and give you access to our library."
+  IL_069a: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_069f: stelem         typeref:Token
+  IL_06a4: dup            
+  IL_06a5: ldc.i4.s       15
+  IL_06a7: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_06ac: stelem         typeref:Token
+  IL_06b1: dup            
+  IL_06b2: ldc.i4.s       16
+  IL_06b4: ldstr          "Soon you will earn free recharges of magicka."
+  IL_06b9: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_06be: stelem         typeref:Token
+  IL_06c3: dup            
+  IL_06c4: ldc.i4.s       17
+  IL_06c6: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_06cb: stelem         typeref:Token
+  IL_06d0: dup            
+  IL_06d1: ldc.i4.s       18
+  IL_06d3: ldstr          "As you rise in the ranks, we can offer a place to"
+  IL_06d8: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_06dd: stelem         typeref:Token
+  IL_06e2: dup            
+  IL_06e3: ldc.i4.s       19
+  IL_06e5: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_06ea: stelem         typeref:Token
+  IL_06ef: dup            
+  IL_06f0: ldc.i4.s       20
+  IL_06f2: ldstr          "rest and access to the guild at any time. Slowly,"
+  IL_06f7: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_06fc: stelem         typeref:Token
+  IL_0701: dup            
+  IL_0702: ldc.i4.s       21
+  IL_0704: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0709: stelem         typeref:Token
+  IL_070e: dup            
+  IL_070f: ldc.i4.s       22
+  IL_0711: ldstr          "you will also gain access to our spell sellers and"
+  IL_0716: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_071b: stelem         typeref:Token
+  IL_0720: dup            
+  IL_0721: ldc.i4.s       23
+  IL_0723: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0728: stelem         typeref:Token
+  IL_072d: dup            
+  IL_072e: ldc.i4.s       24
+  IL_0730: ldstr          "makers, our spymasters and magic item identifiers,"
+  IL_0735: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_073a: stelem         typeref:Token
+  IL_073f: dup            
+  IL_0740: ldc.i4.s       25
+  IL_0742: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0747: stelem         typeref:Token
+  IL_074c: dup            
+  IL_074d: ldc.i4.s       26
+  IL_074f: ldstr          "and finally to our magic item sellers too."
+  IL_0754: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0759: stelem         typeref:Token
+  IL_075e: dup            
+  IL_075f: ldc.i4.s       27
+  IL_0761: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0766: stelem         typeref:Token
+  IL_076b: dup            
+  IL_076c: ldc.i4.s       28
+  IL_076e: ldstr          " "
+  IL_0773: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0778: stelem         typeref:Token
+  IL_077d: dup            
+  IL_077e: ldc.i4.s       29
+  IL_0780: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0785: stelem         typeref:Token
+  IL_078a: dup            
+  IL_078b: ldc.i4.s       30
+  IL_078d: ldstr          "So, do you still want to join the Bards Guild?"
+  IL_0792: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0797: stelem         typeref:Token
+  IL_079c: dup            
+  IL_079d: ldc.i4.s       31
+  IL_079f: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_07a4: stelem         typeref:Token
+  IL_07a9: dup            
+  IL_07aa: ldc.i4.s       32
+  IL_07ac: ldstr          " "
+  IL_07b1: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07b6: stelem         typeref:Token
+  IL_07bb: dup            
+  IL_07bc: ldc.i4.s       33
+  IL_07be: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_07c3: stelem         typeref:Token
+  IL_07c8: stsfld         BardsAndBalladeersGuild::eligibleTokens
+  IL_07cd: ldc.i4.6       
+  IL_07ce: newarr         typeref:Token
+  IL_07d3: dup            
+  IL_07d4: ldc.i4.0       
+  IL_07d5: ldstr          "No offense, but you don't meet with our"
+  IL_07da: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07df: stelem         typeref:Token
+  IL_07e4: dup            
+  IL_07e5: ldc.i4.1       
+  IL_07e6: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_07eb: stelem         typeref:Token
+  IL_07f0: dup            
+  IL_07f1: ldc.i4.2       
+  IL_07f2: ldstr          "exacting standards. Come back when"
+  IL_07f7: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07fc: stelem         typeref:Token
+  IL_0801: dup            
+  IL_0802: ldc.i4.3       
+  IL_0803: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0808: stelem         typeref:Token
+  IL_080d: dup            
+  IL_080e: ldc.i4.4       
+  IL_080f: ldstr          "you're a little more experienced."
+  IL_0814: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0819: stelem         typeref:Token
+  IL_081e: dup            
+  IL_081f: ldc.i4.5       
+  IL_0820: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0825: stelem         typeref:Token
+  IL_082a: stsfld         BardsAndBalladeersGuild::ineligibleLowSkillTokens
+  IL_082f: ldc.i4.8       
+  IL_0830: newarr         typeref:Token
+  IL_0835: dup            
+  IL_0836: ldc.i4.0       
+  IL_0837: ldstr          "Due to concerns over your reputation"
+  IL_083c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0841: stelem         typeref:Token
+  IL_0846: dup            
+  IL_0847: ldc.i4.1       
+  IL_0848: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_084d: stelem         typeref:Token
+  IL_0852: dup            
+  IL_0853: ldc.i4.2       
+  IL_0854: ldstr          "we're going to have to refuse you."
+  IL_0859: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_085e: stelem         typeref:Token
+  IL_0863: dup            
+  IL_0864: ldc.i4.3       
+  IL_0865: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_086a: stelem         typeref:Token
+  IL_086f: dup            
+  IL_0870: ldc.i4.4       
+  IL_0871: ldstr          "Our members might be put off by"
+  IL_0876: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_087b: stelem         typeref:Token
+  IL_0880: dup            
+  IL_0881: ldc.i4.5       
+  IL_0882: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0887: stelem         typeref:Token
+  IL_088c: dup            
+  IL_088d: ldc.i4.6       
+  IL_088e: ldstr          "fraternizing with the likes of you."
+  IL_0893: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0898: stelem         typeref:Token
+  IL_089d: dup            
+  IL_089e: ldc.i4.7       
+  IL_089f: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_08a4: stelem         typeref:Token
+  IL_08a9: stsfld         BardsAndBalladeersGuild::ineligibleBadRepTokens
+  IL_08ae: ldc.i4.8       
+  IL_08af: newarr         typeref:Token
+  IL_08b4: dup            
+  IL_08b5: ldc.i4.0       
+  IL_08b6: ldstr          "I'm sorry, %pcn, but we must refuse you."
+  IL_08bb: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_08c0: stelem         typeref:Token
+  IL_08c5: dup            
+  IL_08c6: ldc.i4.1       
+  IL_08c7: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_08cc: stelem         typeref:Token
+  IL_08d1: dup            
+  IL_08d2: ldc.i4.2       
+  IL_08d3: ldstr          "You simply don't have the required"
+  IL_08d8: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_08dd: stelem         typeref:Token
+  IL_08e2: dup            
+  IL_08e3: ldc.i4.3       
+  IL_08e4: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_08e9: stelem         typeref:Token
+  IL_08ee: dup            
+  IL_08ef: ldc.i4.4       
+  IL_08f0: ldstr          "personality we are looking for in new"
+  IL_08f5: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_08fa: stelem         typeref:Token
+  IL_08ff: dup            
+  IL_0900: ldc.i4.5       
+  IL_0901: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0906: stelem         typeref:Token
+  IL_090b: dup            
+  IL_090c: ldc.i4.6       
+  IL_090d: ldstr          "apprentices to the Bards Guild."
+  IL_0912: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0917: stelem         typeref:Token
+  IL_091c: dup            
+  IL_091d: ldc.i4.7       
+  IL_091e: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0923: stelem         typeref:Token
+  IL_0928: stsfld         BardsAndBalladeersGuild::ineligibleLowPerTokens
+  IL_092d: ldc.i4.s       10
+  IL_092f: newarr         typeref:Token
+  IL_0934: dup            
+  IL_0935: ldc.i4.0       
+  IL_0936: ldstr          "I have some good news for you,  %pcn."
+  IL_093b: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0940: stelem         typeref:Token
+  IL_0945: dup            
+  IL_0946: ldc.i4.1       
+  IL_0947: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_094c: stelem         typeref:Token
+  IL_0951: dup            
+  IL_0952: ldc.i4.2       
+  IL_0953: ldstr          "You're really proving a usefull asset"
+  IL_0958: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_095d: stelem         typeref:Token
+  IL_0962: dup            
+  IL_0963: ldc.i4.3       
+  IL_0964: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0969: stelem         typeref:Token
+  IL_096e: dup            
+  IL_096f: ldc.i4.4       
+  IL_0970: ldstr          "to our storied Guild of Bards."
+  IL_0975: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_097a: stelem         typeref:Token
+  IL_097f: dup            
+  IL_0980: ldc.i4.5       
+  IL_0981: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_0986: stelem         typeref:Token
+  IL_098b: dup            
+  IL_098c: ldc.i4.6       
+  IL_098d: ldstr          "You've earned a promotion to"
+  IL_0992: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0997: stelem         typeref:Token
+  IL_099c: dup            
+  IL_099d: ldc.i4.7       
+  IL_099e: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_09a3: stelem         typeref:Token
+  IL_09a8: dup            
+  IL_09a9: ldc.i4.8       
+  IL_09aa: ldstr          "the rank of %lev. Congratulations."
+  IL_09af: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_09b4: stelem         typeref:Token
+  IL_09b9: dup            
+  IL_09ba: ldc.i4.s       9
+  IL_09bc: ldsfld         BardsAndBalladeersGuild::newLine
+  IL_09c1: stelem         typeref:Token
+  IL_09c6: stsfld         BardsAndBalladeersGuild::promotionTokens
+  IL_09cb: ldc.i4.s       10
+  IL_09cd: newarr         typeref:System.Int32
+  IL_09d2: dup            
+  IL_09d3: ldtoken        <PrivateImplementationDetails>::AC4EEBC52F937BFDA2D3043944A0CD1907916BA7
+  IL_09d8: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_09dd: stsfld         BardsAndBalladeersGuild::perReqs
+  IL_09e2: ldc.i4.s       10
+  IL_09e4: newarr         typeref:System.String
+  IL_09e9: dup            
+  IL_09ea: ldc.i4.0       
+  IL_09eb: ldstr          "Apprentice"
+  IL_09f0: stelem.ref     
+  IL_09f1: dup            
+  IL_09f2: ldc.i4.1       
+  IL_09f3: ldstr          "Journeyman"
+  IL_09f8: stelem.ref     
+  IL_09f9: dup            
+  IL_09fa: ldc.i4.2       
+  IL_09fb: ldstr          "Fellow"
+  IL_0a00: stelem.ref     
+  IL_0a01: dup            
+  IL_0a02: ldc.i4.3       
+  IL_0a03: ldstr          "Bard"
+  IL_0a08: stelem.ref     
+  IL_0a09: dup            
+  IL_0a0a: ldc.i4.4       
+  IL_0a0b: ldstr          "Balladeer"
+  IL_0a10: stelem.ref     
+  IL_0a11: dup            
+  IL_0a12: ldc.i4.5       
+  IL_0a13: ldstr          "Master"
+  IL_0a18: stelem.ref     
+  IL_0a19: dup            
+  IL_0a1a: ldc.i4.6       
+  IL_0a1b: ldstr          "Professor"
+  IL_0a20: stelem.ref     
+  IL_0a21: dup            
+  IL_0a22: ldc.i4.7       
+  IL_0a23: ldstr          "Prefect"
+  IL_0a28: stelem.ref     
+  IL_0a29: dup            
+  IL_0a2a: ldc.i4.8       
+  IL_0a2b: ldstr          "Dean"
+  IL_0a30: stelem.ref     
+  IL_0a31: dup            
+  IL_0a32: ldc.i4.s       9
+  IL_0a34: ldstr          "Grand Master"
+  IL_0a39: stelem.ref     
+  IL_0a3a: stsfld         BardsAndBalladeersGuild::rankTitles
+  IL_0a3f: newobj         ::.ctor
+  IL_0a44: dup            
+  IL_0a45: ldc.i4.2       
+  IL_0a46: callvirt       ::Add
+  IL_0a4b: dup            
+  IL_0a4c: ldc.i4.1       
+  IL_0a4d: callvirt       ::Add
+  IL_0a52: dup            
+  IL_0a53: ldc.i4.3       
+  IL_0a54: callvirt       ::Add
+  IL_0a59: dup            
+  IL_0a5a: ldc.i4.s       18
+  IL_0a5c: callvirt       ::Add
+  IL_0a61: dup            
+  IL_0a62: ldc.i4.s       16
+  IL_0a64: callvirt       ::Add
+  IL_0a69: dup            
+  IL_0a6a: ldc.i4.s       20
+  IL_0a6c: callvirt       ::Add
+  IL_0a71: dup            
+  IL_0a72: ldc.i4.s       13
+  IL_0a74: callvirt       ::Add
+  IL_0a79: dup            
+  IL_0a7a: ldc.i4.s       15
+  IL_0a7c: callvirt       ::Add
+  IL_0a81: dup            
+  IL_0a82: ldc.i4.s       30
+  IL_0a84: callvirt       ::Add
+  IL_0a89: dup            
+  IL_0a8a: ldc.i4.s       28
+  IL_0a8c: callvirt       ::Add
+  IL_0a91: dup            
+  IL_0a92: ldc.i4.s       25
+  IL_0a94: callvirt       ::Add
+  IL_0a99: dup            
+  IL_0a9a: ldc.i4.s       22
+  IL_0a9c: callvirt       ::Add
+  IL_0aa1: dup            
+  IL_0aa2: ldc.i4.s       26
+  IL_0aa4: callvirt       ::Add
+  IL_0aa9: dup            
+  IL_0aaa: ldc.i4.s       24
+  IL_0aac: callvirt       ::Add
+  IL_0ab1: stsfld         BardsAndBalladeersGuild::guildSkills
+  IL_0ab6: newobj         ::.ctor
+  IL_0abb: dup            
+  IL_0abc: ldc.i4.2       
+  IL_0abd: callvirt       ::Add
+  IL_0ac2: dup            
+  IL_0ac3: ldc.i4.1       
+  IL_0ac4: callvirt       ::Add
+  IL_0ac9: dup            
+  IL_0aca: ldc.i4.3       
+  IL_0acb: callvirt       ::Add
+  IL_0ad0: dup            
+  IL_0ad1: ldc.i4.s       18
+  IL_0ad3: callvirt       ::Add
+  IL_0ad8: dup            
+  IL_0ad9: ldc.i4.s       16
+  IL_0adb: callvirt       ::Add
+  IL_0ae0: dup            
+  IL_0ae1: ldc.i4.s       20
+  IL_0ae3: callvirt       ::Add
+  IL_0ae8: dup            
+  IL_0ae9: ldc.i4.s       13
+  IL_0aeb: callvirt       ::Add
+  IL_0af0: dup            
+  IL_0af1: ldc.i4.s       15
+  IL_0af3: callvirt       ::Add
+  IL_0af8: dup            
+  IL_0af9: ldc.i4.s       30
+  IL_0afb: callvirt       ::Add
+  IL_0b00: dup            
+  IL_0b01: ldc.i4.s       28
+  IL_0b03: callvirt       ::Add
+  IL_0b08: dup            
+  IL_0b09: ldc.i4.s       25
+  IL_0b0b: callvirt       ::Add
+  IL_0b10: dup            
+  IL_0b11: ldc.i4.s       22
+  IL_0b13: callvirt       ::Add
+  IL_0b18: dup            
+  IL_0b19: ldc.i4.s       26
+  IL_0b1b: callvirt       ::Add
+  IL_0b20: dup            
+  IL_0b21: ldc.i4.s       24
+  IL_0b23: callvirt       ::Add
+  IL_0b28: stsfld         BardsAndBalladeersGuild::trainingSkills
+  IL_0b2d: ret            
+==== TYPE BardsAndBalladeers.BardsAndBalladeersMod (fields: ['mod'])
+
+---- BardsAndBalladeersMod::Init rva=292e
+  maxstack=8 locals_sig=None size=33
+  IL_0b2f: ldarg.0        
+  IL_0b30: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0b35: stsfld         BardsAndBalladeersMod::mod
+  IL_0b3a: ldsfld         BardsAndBalladeersMod::mod
+  IL_0b3f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0b44: newobj         UnityEngine.GameObject::.ctor
+  IL_0b49: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0b4e: pop            
+  IL_0b4f: ret            
+
+---- BardsAndBalladeersMod::Awake rva=2950
+  maxstack=8 locals_sig=None size=17
+  IL_0b51: call           BardsAndBalladeersMod::InitMod
+  IL_0b56: ldsfld         BardsAndBalladeersMod::mod
+  IL_0b5b: ldc.i4.1       
+  IL_0b5c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0b61: ret            
+
+---- BardsAndBalladeersMod::InitMod rva=2964
+  maxstack=2 locals_sig=None size=158
+  IL_0b70: ldstr          "Begin mod init: BardsAndBalladeers"
+  IL_0b75: call           UnityEngine.Debug::Log
+  IL_0b7a: call           BardsAndBalladeersMod::RegisterFactionIds
+  IL_0b7f: brfalse.s      3064
+  IL_0b81: ldc.i4.s       12
+  IL_0b83: ldtoken        typedef:DaggerfallWorkshop.Game.Guilds.BardsAndBalladeersGuild
+  IL_0b88: call           System.Type::GetTypeFromHandle
+  IL_0b8d: call           DaggerfallWorkshop.Game.Guilds.GuildManager::RegisterCustomGuild
+  IL_0b92: brtrue.s       2975
+  IL_0b94: ldstr          "GuildGroup GGroup12 is already in use, unable to register The Bards Guild."
+  IL_0b99: newobj         System.Exception::.ctor
+  IL_0b9e: throw          
+  IL_0b9f: ldc.i4         1310
+  IL_0ba4: ldc.i4.1       
+  IL_0ba5: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0baa: pop            
+  IL_0bab: ldc.i4         1311
+  IL_0bb0: ldc.i4.0       
+  IL_0bb1: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0bb6: pop            
+  IL_0bb7: ldc.i4         1312
+  IL_0bbc: ldc.i4.8       
+  IL_0bbd: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0bc2: pop            
+  IL_0bc3: ldc.i4         1313
+  IL_0bc8: ldc.i4.s       10
+  IL_0bca: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0bcf: pop            
+  IL_0bd0: ldc.i4         1314
+  IL_0bd5: ldc.i4.s       16
+  IL_0bd7: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0bdc: pop            
+  IL_0bdd: ldc.i4         1315
+  IL_0be2: ldc.i4.3       
+  IL_0be3: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0be8: pop            
+  IL_0be9: ldc.i4         1316
+  IL_0bee: ldc.i4.s       11
+  IL_0bf0: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0bf5: pop            
+  IL_0bf6: br.s           3075
+  IL_0bf8: ldstr          "Faction id's are already in use, unable to register factions for The Bards Guild."
+  IL_0bfd: newobj         System.Exception::.ctor
+  IL_0c02: throw          
+  IL_0c03: ldstr          "Finished mod init: BardsAndBalladeers"
+  IL_0c08: call           UnityEngine.Debug::Log
+  IL_0c0d: ret            
+
+---- BardsAndBalladeersMod::RegisterFactionIds rva=2a10
+  maxstack=5 locals_sig=token(0x11000003) size=979
+  IL_0c1c: ldc.i4         1310
+  IL_0c21: ldloca.s       local(0x0001)
+  IL_0c23: initobj        typeref:FactionData
+  IL_0c29: ldloca.s       local(0x0001)
+  IL_0c2b: ldc.i4         1310
+  IL_0c30: stfld          FactionData::id
+  IL_0c35: ldloca.s       local(0x0001)
+  IL_0c37: ldc.i4         511
+  IL_0c3c: stfld          FactionData::parent
+  IL_0c41: ldloca.s       local(0x0001)
+  IL_0c43: ldc.i4.2       
+  IL_0c44: stfld          FactionData::type
+  IL_0c49: ldloca.s       local(0x0001)
+  IL_0c4b: ldstr          "The Bards Guild"
+  IL_0c50: stfld          FactionData::name
+  IL_0c55: ldloca.s       local(0x0001)
+  IL_0c57: ldc.i4.m1      
+  IL_0c58: stfld          FactionData::summon
+  IL_0c5d: ldloca.s       local(0x0001)
+  IL_0c5f: ldc.i4.m1      
+  IL_0c60: stfld          FactionData::region
+  IL_0c65: ldloca.s       local(0x0001)
+  IL_0c67: ldc.i4.s       40
+  IL_0c69: stfld          FactionData::power
+  IL_0c6e: ldloca.s       local(0x0001)
+  IL_0c70: ldc.i4.s       41
+  IL_0c72: stfld          FactionData::ally1
+  IL_0c77: ldloca.s       local(0x0001)
+  IL_0c79: ldc.i4.s       40
+  IL_0c7b: stfld          FactionData::ally2
+  IL_0c80: ldloca.s       local(0x0001)
+  IL_0c82: ldc.i4.m1      
+  IL_0c83: stfld          FactionData::face
+  IL_0c88: ldloca.s       local(0x0001)
+  IL_0c8a: ldc.i4.m1      
+  IL_0c8b: stfld          FactionData::race
+  IL_0c90: ldloca.s       local(0x0001)
+  IL_0c92: ldc.i4.0       
+  IL_0c93: stfld          FactionData::sgroup
+  IL_0c98: ldloca.s       local(0x0001)
+  IL_0c9a: ldc.i4.s       12
+  IL_0c9c: stfld          FactionData::ggroup
+  IL_0ca1: ldloca.s       local(0x0001)
+  IL_0ca3: newobj         ::.ctor
+  IL_0ca8: dup            
+  IL_0ca9: ldc.i4         1311
+  IL_0cae: callvirt       ::Add
+  IL_0cb3: dup            
+  IL_0cb4: ldc.i4         1312
+  IL_0cb9: callvirt       ::Add
+  IL_0cbe: dup            
+  IL_0cbf: ldc.i4         1313
+  IL_0cc4: callvirt       ::Add
+  IL_0cc9: stfld          FactionData::children
+  IL_0cce: ldloc.1        
+  IL_0ccf: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0cd4: stloc.0        
+  IL_0cd5: ldc.i4         1311
+  IL_0cda: ldloca.s       local(0x0001)
+  IL_0cdc: initobj        typeref:FactionData
+  IL_0ce2: ldloca.s       local(0x0001)
+  IL_0ce4: ldc.i4         1311
+  IL_0ce9: stfld          FactionData::id
+  IL_0cee: ldloca.s       local(0x0001)
+  IL_0cf0: ldc.i4         1310
+  IL_0cf5: stfld          FactionData::parent
+  IL_0cfa: ldloca.s       local(0x0001)
+  IL_0cfc: ldc.i4.2       
+  IL_0cfd: stfld          FactionData::type
+  IL_0d02: ldloca.s       local(0x0001)
+  IL_0d04: ldstr          "Bards Instructors"
+  IL_0d09: stfld          FactionData::name
+  IL_0d0e: ldloca.s       local(0x0001)
+  IL_0d10: ldc.i4.m1      
+  IL_0d11: stfld          FactionData::summon
+  IL_0d16: ldloca.s       local(0x0001)
+  IL_0d18: ldc.i4.m1      
+  IL_0d19: stfld          FactionData::region
+  IL_0d1e: ldloca.s       local(0x0001)
+  IL_0d20: ldc.i4.s       20
+  IL_0d22: stfld          FactionData::power
+  IL_0d27: ldloca.s       local(0x0001)
+  IL_0d29: ldc.i4.m1      
+  IL_0d2a: stfld          FactionData::face
+  IL_0d2f: ldloca.s       local(0x0001)
+  IL_0d31: ldc.i4.m1      
+  IL_0d32: stfld          FactionData::race
+  IL_0d37: ldloca.s       local(0x0001)
+  IL_0d39: ldc.i4.0       
+  IL_0d3a: stfld          FactionData::sgroup
+  IL_0d3f: ldloca.s       local(0x0001)
+  IL_0d41: ldc.i4.s       12
+  IL_0d43: stfld          FactionData::ggroup
+  IL_0d48: ldloca.s       local(0x0001)
+  IL_0d4a: ldnull         
+  IL_0d4b: stfld          FactionData::children
+  IL_0d50: ldloc.1        
+  IL_0d51: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0d56: ldloc.0        
+  IL_0d57: and            
+  IL_0d58: stloc.0        
+  IL_0d59: ldc.i4         1312
+  IL_0d5e: ldloca.s       local(0x0001)
+  IL_0d60: initobj        typeref:FactionData
+  IL_0d66: ldloca.s       local(0x0001)
+  IL_0d68: ldc.i4         1312
+  IL_0d6d: stfld          FactionData::id
+  IL_0d72: ldloca.s       local(0x0001)
+  IL_0d74: ldc.i4         1310
+  IL_0d79: stfld          FactionData::parent
+  IL_0d7e: ldloca.s       local(0x0001)
+  IL_0d80: ldc.i4.2       
+  IL_0d81: stfld          FactionData::type
+  IL_0d86: ldloca.s       local(0x0001)
+  IL_0d88: ldstr          "Bards Spell Sellers"
+  IL_0d8d: stfld          FactionData::name
+  IL_0d92: ldloca.s       local(0x0001)
+  IL_0d94: ldc.i4.m1      
+  IL_0d95: stfld          FactionData::summon
+  IL_0d9a: ldloca.s       local(0x0001)
+  IL_0d9c: ldc.i4.m1      
+  IL_0d9d: stfld          FactionData::region
+  IL_0da2: ldloca.s       local(0x0001)
+  IL_0da4: ldc.i4.s       20
+  IL_0da6: stfld          FactionData::power
+  IL_0dab: ldloca.s       local(0x0001)
+  IL_0dad: ldc.i4.m1      
+  IL_0dae: stfld          FactionData::face
+  IL_0db3: ldloca.s       local(0x0001)
+  IL_0db5: ldc.i4.m1      
+  IL_0db6: stfld          FactionData::race
+  IL_0dbb: ldloca.s       local(0x0001)
+  IL_0dbd: ldc.i4.0       
+  IL_0dbe: stfld          FactionData::sgroup
+  IL_0dc3: ldloca.s       local(0x0001)
+  IL_0dc5: ldc.i4.s       12
+  IL_0dc7: stfld          FactionData::ggroup
+  IL_0dcc: ldloca.s       local(0x0001)
+  IL_0dce: ldnull         
+  IL_0dcf: stfld          FactionData::children
+  IL_0dd4: ldloc.1        
+  IL_0dd5: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0dda: ldloc.0        
+  IL_0ddb: and            
+  IL_0ddc: stloc.0        
+  IL_0ddd: ldc.i4         1313
+  IL_0de2: ldloca.s       local(0x0001)
+  IL_0de4: initobj        typeref:FactionData
+  IL_0dea: ldloca.s       local(0x0001)
+  IL_0dec: ldc.i4         1313
+  IL_0df1: stfld          FactionData::id
+  IL_0df6: ldloca.s       local(0x0001)
+  IL_0df8: ldc.i4         1310
+  IL_0dfd: stfld          FactionData::parent
+  IL_0e02: ldloca.s       local(0x0001)
+  IL_0e04: ldc.i4.2       
+  IL_0e05: stfld          FactionData::type
+  IL_0e0a: ldloca.s       local(0x0001)
+  IL_0e0c: ldstr          "Bards Spell Singers"
+  IL_0e11: stfld          FactionData::name
+  IL_0e16: ldloca.s       local(0x0001)
+  IL_0e18: ldc.i4.m1      
+  IL_0e19: stfld          FactionData::summon
+  IL_0e1e: ldloca.s       local(0x0001)
+  IL_0e20: ldc.i4.m1      
+  IL_0e21: stfld          FactionData::region
+  IL_0e26: ldloca.s       local(0x0001)
+  IL_0e28: ldc.i4.s       20
+  IL_0e2a: stfld          FactionData::power
+  IL_0e2f: ldloca.s       local(0x0001)
+  IL_0e31: ldc.i4.m1      
+  IL_0e32: stfld          FactionData::face
+  IL_0e37: ldloca.s       local(0x0001)
+  IL_0e39: ldc.i4.m1      
+  IL_0e3a: stfld          FactionData::race
+  IL_0e3f: ldloca.s       local(0x0001)
+  IL_0e41: ldc.i4.0       
+  IL_0e42: stfld          FactionData::sgroup
+  IL_0e47: ldloca.s       local(0x0001)
+  IL_0e49: ldc.i4.s       12
+  IL_0e4b: stfld          FactionData::ggroup
+  IL_0e50: ldloca.s       local(0x0001)
+  IL_0e52: ldnull         
+  IL_0e53: stfld          FactionData::children
+  IL_0e58: ldloc.1        
+  IL_0e59: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0e5e: ldloc.0        
+  IL_0e5f: and            
+  IL_0e60: stloc.0        
+  IL_0e61: ldc.i4         1314
+  IL_0e66: ldloca.s       local(0x0001)
+  IL_0e68: initobj        typeref:FactionData
+  IL_0e6e: ldloca.s       local(0x0001)
+  IL_0e70: ldc.i4         1314
+  IL_0e75: stfld          FactionData::id
+  IL_0e7a: ldloca.s       local(0x0001)
+  IL_0e7c: ldc.i4         1310
+  IL_0e81: stfld          FactionData::parent
+  IL_0e86: ldloca.s       local(0x0001)
+  IL_0e88: ldc.i4.2       
+  IL_0e89: stfld          FactionData::type
+  IL_0e8e: ldloca.s       local(0x0001)
+  IL_0e90: ldstr          "Bards Truth Sayers"
+  IL_0e95: stfld          FactionData::name
+  IL_0e9a: ldloca.s       local(0x0001)
+  IL_0e9c: ldc.i4.m1      
+  IL_0e9d: stfld          FactionData::summon
+  IL_0ea2: ldloca.s       local(0x0001)
+  IL_0ea4: ldc.i4.m1      
+  IL_0ea5: stfld          FactionData::region
+  IL_0eaa: ldloca.s       local(0x0001)
+  IL_0eac: ldc.i4.s       20
+  IL_0eae: stfld          FactionData::power
+  IL_0eb3: ldloca.s       local(0x0001)
+  IL_0eb5: ldc.i4.m1      
+  IL_0eb6: stfld          FactionData::face
+  IL_0ebb: ldloca.s       local(0x0001)
+  IL_0ebd: ldc.i4.m1      
+  IL_0ebe: stfld          FactionData::race
+  IL_0ec3: ldloca.s       local(0x0001)
+  IL_0ec5: ldc.i4.0       
+  IL_0ec6: stfld          FactionData::sgroup
+  IL_0ecb: ldloca.s       local(0x0001)
+  IL_0ecd: ldc.i4.s       12
+  IL_0ecf: stfld          FactionData::ggroup
+  IL_0ed4: ldloca.s       local(0x0001)
+  IL_0ed6: ldnull         
+  IL_0ed7: stfld          FactionData::children
+  IL_0edc: ldloc.1        
+  IL_0edd: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0ee2: ldloc.0        
+  IL_0ee3: and            
+  IL_0ee4: stloc.0        
+  IL_0ee5: ldc.i4         1315
+  IL_0eea: ldloca.s       local(0x0001)
+  IL_0eec: initobj        typeref:FactionData
+  IL_0ef2: ldloca.s       local(0x0001)
+  IL_0ef4: ldc.i4         1315
+  IL_0ef9: stfld          FactionData::id
+  IL_0efe: ldloca.s       local(0x0001)
+  IL_0f00: ldc.i4         1310
+  IL_0f05: stfld          FactionData::parent
+  IL_0f0a: ldloca.s       local(0x0001)
+  IL_0f0c: ldc.i4.2       
+  IL_0f0d: stfld          FactionData::type
+  IL_0f12: ldloca.s       local(0x0001)
+  IL_0f14: ldstr          "Bards Seers"
+  IL_0f19: stfld          FactionData::name
+  IL_0f1e: ldloca.s       local(0x0001)
+  IL_0f20: ldc.i4.m1      
+  IL_0f21: stfld          FactionData::summon
+  IL_0f26: ldloca.s       local(0x0001)
+  IL_0f28: ldc.i4.m1      
+  IL_0f29: stfld          FactionData::region
+  IL_0f2e: ldloca.s       local(0x0001)
+  IL_0f30: ldc.i4.s       20
+  IL_0f32: stfld          FactionData::power
+  IL_0f37: ldloca.s       local(0x0001)
+  IL_0f39: ldc.i4.m1      
+  IL_0f3a: stfld          FactionData::face
+  IL_0f3f: ldloca.s       local(0x0001)
+  IL_0f41: ldc.i4.m1      
+  IL_0f42: stfld          FactionData::race
+  IL_0f47: ldloca.s       local(0x0001)
+  IL_0f49: ldc.i4.0       
+  IL_0f4a: stfld          FactionData::sgroup
+  IL_0f4f: ldloca.s       local(0x0001)
+  IL_0f51: ldc.i4.s       12
+  IL_0f53: stfld          FactionData::ggroup
+  IL_0f58: ldloca.s       local(0x0001)
+  IL_0f5a: ldnull         
+  IL_0f5b: stfld          FactionData::children
+  IL_0f60: ldloc.1        
+  IL_0f61: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0f66: ldloc.0        
+  IL_0f67: and            
+  IL_0f68: stloc.0        
+  IL_0f69: ldc.i4         1316
+  IL_0f6e: ldloca.s       local(0x0001)
+  IL_0f70: initobj        typeref:FactionData
+  IL_0f76: ldloca.s       local(0x0001)
+  IL_0f78: ldc.i4         1316
+  IL_0f7d: stfld          FactionData::id
+  IL_0f82: ldloca.s       local(0x0001)
+  IL_0f84: ldc.i4         1310
+  IL_0f89: stfld          FactionData::parent
+  IL_0f8e: ldloca.s       local(0x0001)
+  IL_0f90: ldc.i4.2       
+  IL_0f91: stfld          FactionData::type
+  IL_0f96: ldloca.s       local(0x0001)
+  IL_0f98: ldstr          "Bards Curators"
+  IL_0f9d: stfld          FactionData::name
+  IL_0fa2: ldloca.s       local(0x0001)
+  IL_0fa4: ldc.i4.m1      
+  IL_0fa5: stfld          FactionData::summon
+  IL_0faa: ldloca.s       local(0x0001)
+  IL_0fac: ldc.i4.m1      
+  IL_0fad: stfld          FactionData::region
+  IL_0fb2: ldloca.s       local(0x0001)
+  IL_0fb4: ldc.i4.s       20
+  IL_0fb6: stfld          FactionData::power
+  IL_0fbb: ldloca.s       local(0x0001)
+  IL_0fbd: ldc.i4.m1      
+  IL_0fbe: stfld          FactionData::face
+  IL_0fc3: ldloca.s       local(0x0001)
+  IL_0fc5: ldc.i4.m1      
+  IL_0fc6: stfld          FactionData::race
+  IL_0fcb: ldloca.s       local(0x0001)
+  IL_0fcd: ldc.i4.0       
+  IL_0fce: stfld          FactionData::sgroup
+  IL_0fd3: ldloca.s       local(0x0001)
+  IL_0fd5: ldc.i4.s       12
+  IL_0fd7: stfld          FactionData::ggroup
+  IL_0fdc: ldloca.s       local(0x0001)
+  IL_0fde: ldnull         
+  IL_0fdf: stfld          FactionData::children
+  IL_0fe4: ldloc.1        
+  IL_0fe5: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0fea: ldloc.0        
+  IL_0feb: and            
+  IL_0fec: stloc.0        
+  IL_0fed: ldloc.0        
+  IL_0fee: ret            
+
+---- BardsAndBalladeersMod::.ctor rva=2def
+  maxstack=8 locals_sig=None size=7
+  IL_0ff0: ldarg.0        
+  IL_0ff1: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0ff6: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['AC4EEBC52F937BFDA2D3043944A0CD1907916BA7'])
+==== TYPE .__StaticArrayInitTypeSize=40 (fields: [])

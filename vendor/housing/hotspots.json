@@ -1,0 +1,513 @@
+{
+ "format": "tuo-housing-hotspots",
+ "version": 1,
+ "lane": "M2-13",
+ "oracle": "vendor/rosys-residences/WorldDataPack/rosys-residences.pack.json.gz",
+ "layouts": 4277,
+ "families": [
+  "bed",
+  "storage",
+  "shelf",
+  "furniture",
+  "light",
+  "boxes",
+  "books",
+  "clothing",
+  "misc",
+  "arms",
+  "treasure",
+  "decor",
+  "rosy-small",
+  "rosy-medium",
+  "rosy-large",
+  "rosy-flat"
+ ],
+ "note": "Per building type (DFU BuildingTypes): the furnishings of a Rosy's Residences interior by family - median = the hotspot set a shell opens at tier 1, upper = what tier 3 unlocks, max = the most any one layout holds. Seats and tables are one `furniture` family; the pack's own pieces are banded by size.",
+ "types": {
+  "0": {
+   "layouts": 8,
+   "families": {
+    "bed": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "storage": {
+     "median": 3,
+     "upper": 3,
+     "max": 3
+    },
+    "shelf": {
+     "median": 2,
+     "upper": 2,
+     "max": 2
+    },
+    "furniture": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "light": {
+     "median": 3,
+     "upper": 3,
+     "max": 3
+    },
+    "rosy-medium": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "rosy-flat": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    }
+   }
+  },
+  "1": {
+   "layouts": 42,
+   "families": {
+    "bed": {
+     "median": 1,
+     "upper": 1,
+     "max": 4
+    },
+    "storage": {
+     "median": 6,
+     "upper": 6,
+     "max": 10
+    },
+    "shelf": {
+     "median": 3,
+     "upper": 3,
+     "max": 6
+    },
+    "furniture": {
+     "median": 6,
+     "upper": 9,
+     "max": 14
+    },
+    "light": {
+     "median": 5,
+     "upper": 5,
+     "max": 7
+    },
+    "boxes": {
+     "median": 0,
+     "upper": 0,
+     "max": 3
+    },
+    "books": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "clothing": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "misc": {
+     "median": 0,
+     "upper": 0,
+     "max": 2
+    },
+    "treasure": {
+     "median": 0,
+     "upper": 0,
+     "max": 2
+    },
+    "decor": {
+     "median": 1,
+     "upper": 1,
+     "max": 4
+    },
+    "rosy-medium": {
+     "median": 1,
+     "upper": 1,
+     "max": 5
+    },
+    "rosy-large": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "rosy-flat": {
+     "median": 0,
+     "upper": 1,
+     "max": 5
+    }
+   }
+  },
+  "5": {
+   "layouts": 7,
+   "families": {
+    "bed": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "storage": {
+     "median": 2,
+     "upper": 2,
+     "max": 2
+    },
+    "shelf": {
+     "median": 2,
+     "upper": 2,
+     "max": 2
+    },
+    "light": {
+     "median": 3,
+     "upper": 3,
+     "max": 3
+    },
+    "misc": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "rosy-medium": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "rosy-large": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    }
+   }
+  },
+  "13": {
+   "layouts": 28,
+   "families": {
+    "shelf": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "furniture": {
+     "median": 2,
+     "upper": 2,
+     "max": 2
+    },
+    "rosy-medium": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "rosy-flat": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    }
+   }
+  },
+  "15": {
+   "layouts": 9,
+   "families": {
+    "storage": {
+     "median": 37,
+     "upper": 37,
+     "max": 37
+    },
+    "light": {
+     "median": 6,
+     "upper": 6,
+     "max": 6
+    }
+   }
+  },
+  "17": {
+   "layouts": 28,
+   "families": {
+    "bed": {
+     "median": 2,
+     "upper": 2,
+     "max": 3
+    },
+    "storage": {
+     "median": 4,
+     "upper": 8,
+     "max": 14
+    },
+    "shelf": {
+     "median": 5,
+     "upper": 6,
+     "max": 6
+    },
+    "furniture": {
+     "median": 14,
+     "upper": 18,
+     "max": 21
+    },
+    "light": {
+     "median": 6,
+     "upper": 9,
+     "max": 9
+    },
+    "boxes": {
+     "median": 0,
+     "upper": 1,
+     "max": 3
+    },
+    "clothing": {
+     "median": 0,
+     "upper": 1,
+     "max": 1
+    },
+    "misc": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "treasure": {
+     "median": 0,
+     "upper": 0,
+     "max": 2
+    },
+    "decor": {
+     "median": 4,
+     "upper": 4,
+     "max": 7
+    },
+    "rosy-medium": {
+     "median": 3,
+     "upper": 3,
+     "max": 5
+    },
+    "rosy-flat": {
+     "median": 1,
+     "upper": 2,
+     "max": 2
+    }
+   }
+  },
+  "18": {
+   "layouts": 2982,
+   "families": {
+    "bed": {
+     "median": 1,
+     "upper": 2,
+     "max": 9
+    },
+    "storage": {
+     "median": 4,
+     "upper": 7,
+     "max": 21
+    },
+    "shelf": {
+     "median": 3,
+     "upper": 4,
+     "max": 15
+    },
+    "furniture": {
+     "median": 10,
+     "upper": 13,
+     "max": 40
+    },
+    "light": {
+     "median": 4,
+     "upper": 5,
+     "max": 15
+    },
+    "boxes": {
+     "median": 1,
+     "upper": 4,
+     "max": 18
+    },
+    "books": {
+     "median": 0,
+     "upper": 0,
+     "max": 3
+    },
+    "clothing": {
+     "median": 0,
+     "upper": 1,
+     "max": 4
+    },
+    "misc": {
+     "median": 0,
+     "upper": 1,
+     "max": 7
+    },
+    "arms": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "treasure": {
+     "median": 0,
+     "upper": 0,
+     "max": 3
+    },
+    "decor": {
+     "median": 2,
+     "upper": 4,
+     "max": 17
+    },
+    "rosy-medium": {
+     "median": 1,
+     "upper": 2,
+     "max": 5
+    },
+    "rosy-large": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "rosy-flat": {
+     "median": 1,
+     "upper": 2,
+     "max": 9
+    }
+   }
+  },
+  "19": {
+   "layouts": 312,
+   "families": {
+    "bed": {
+     "median": 1,
+     "upper": 1,
+     "max": 4
+    },
+    "storage": {
+     "median": 3,
+     "upper": 8,
+     "max": 10
+    },
+    "shelf": {
+     "median": 1,
+     "upper": 3,
+     "max": 6
+    },
+    "furniture": {
+     "median": 7,
+     "upper": 10,
+     "max": 12
+    },
+    "light": {
+     "median": 3,
+     "upper": 3,
+     "max": 7
+    },
+    "boxes": {
+     "median": 1,
+     "upper": 3,
+     "max": 6
+    },
+    "books": {
+     "median": 0,
+     "upper": 0,
+     "max": 1
+    },
+    "clothing": {
+     "median": 1,
+     "upper": 1,
+     "max": 1
+    },
+    "misc": {
+     "median": 0,
+     "upper": 1,
+     "max": 1
+    },
+    "treasure": {
+     "median": 0,
+     "upper": 0,
+     "max": 2
+    },
+    "decor": {
+     "median": 2,
+     "upper": 2,
+     "max": 6
+    },
+    "rosy-medium": {
+     "median": 1,
+     "upper": 2,
+     "max": 2
+    },
+    "rosy-flat": {
+     "median": 1,
+     "upper": 3,
+     "max": 6
+    }
+   }
+  },
+  "20": {
+   "layouts": 861,
+   "families": {
+    "bed": {
+     "median": 5,
+     "upper": 7,
+     "max": 8
+    },
+    "storage": {
+     "median": 15,
+     "upper": 21,
+     "max": 29
+    },
+    "shelf": {
+     "median": 8,
+     "upper": 11,
+     "max": 16
+    },
+    "furniture": {
+     "median": 23,
+     "upper": 34,
+     "max": 45
+    },
+    "light": {
+     "median": 15,
+     "upper": 15,
+     "max": 20
+    },
+    "boxes": {
+     "median": 1,
+     "upper": 3,
+     "max": 12
+    },
+    "books": {
+     "median": 0,
+     "upper": 1,
+     "max": 2
+    },
+    "clothing": {
+     "median": 0,
+     "upper": 1,
+     "max": 2
+    },
+    "misc": {
+     "median": 0,
+     "upper": 1,
+     "max": 2
+    },
+    "treasure": {
+     "median": 0,
+     "upper": 0,
+     "max": 2
+    },
+    "decor": {
+     "median": 5,
+     "upper": 6,
+     "max": 10
+    },
+    "rosy-medium": {
+     "median": 2,
+     "upper": 4,
+     "max": 8
+    },
+    "rosy-large": {
+     "median": 0,
+     "upper": 0,
+     "max": 2
+    },
+    "rosy-flat": {
+     "median": 3,
+     "upper": 5,
+     "max": 8
+    }
+   }
+  }
+ }
+}

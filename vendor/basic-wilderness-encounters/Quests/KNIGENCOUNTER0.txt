@@ -1,0 +1,99 @@
+Quest: KNIGENCOUNTER0
+DisplayName: Basic Wilderness Encounters - Enemy Knights
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+QBN:
+
+Foe _2knight_ is 2 Knight
+Foe _3knight_ is 3 Knight
+Foe _4knight_ is 4 Knight
+Foe _2battlemage_ is 2 Battle_mage
+Foe _3battlemage_ is 3 Battle_mage
+Foe _4battlemage_ is 4 Battle_mage
+Foe _2knightrider_ is 2 Knight_Rider
+Foe _3knightrider_ is 3 Knight_Rider
+Foe _4knightrider_ is 4 Knight_Rider
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+	pick one of _2knights_ _3knights _4knights_ _2battlemages_ _3battlemages_ _4battlemages_ _2knightriders_ _3knightriders _4knightriders_ 
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_infighting_ task:
+	daily from 00:00 to 23:59
+    change foe _2knight_ infighting true
+    change foe _2knight_ team 21
+    change foe _3knight_ infighting true
+    change foe _3knight_ team 21
+    change foe _4knight_ infighting true
+    change foe _4knight_ team 21
+    change foe _2battlemage_ infighting true
+    change foe _2battlemage_ team 21
+    change foe _3battlemage_ infighting true
+    change foe _3battlemage_ team 21
+    change foe _4battlemage_ infighting true
+    change foe _4battlemage_ team 21
+    change foe _2knightrider_ infighting true
+    change foe _2knightrider_ team 21
+    change foe _3knightrider_ infighting true
+    change foe _3knightrider_ team 21
+    change foe _4knightrider_ infighting true
+    change foe _4knightrider_ team 21
+    clear _infighting_
+
+_2knights_ task:
+	create foe _2knight_ every 0 minutes 1 times with 100% success
+
+_3knights task:
+	create foe _3knight_ every 0 minutes 1 times with 100% success
+
+_4knights_ task:
+	create foe _4knight_ every 0 minutes 1 times with 100% success
+
+_2battlemages_ task:
+	create foe _2battlemage_ every 0 minutes 1 times with 100% success
+
+_3battlemages_ task:
+	create foe _3battlemage_ every 0 minutes 1 times with 100% success
+
+_4battlemages_ task:
+	create foe _4battlemage_ every 0 minutes 1 times with 100% success
+
+_2knightriders_ task:
+	create foe _2knightrider_ every 0 minutes 1 times with 100% success
+
+_3knightriders task:
+	create foe _3knightrider_ every 0 minutes 1 times with 100% success
+
+_4knightriders_ task:
+	create foe _4knightrider_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest 

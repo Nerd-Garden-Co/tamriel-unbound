@@ -1,0 +1,52 @@
+{
+    "format": "tuo-pack",
+    "name": "penwick-papers",
+    "title": "The Penwick Papers",
+    "version": "1.0.0",
+    "author": "DunnyOfPenwick",
+    "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "kind": "data",
+    "group": "character",
+    "switch": {
+        "default": false,
+        "description": "DunnyOfPenwick's hodgepodge of player features, spells and items, read off its DLL: enhanced info on clicked creatures/NPCs, a landmark journal for in-town/dungeon fast travel, herbalism remedies off the Medical skill, lockpicking traps, a lockpick mini-game, five dirty tricks (blind, door-chock, diversion, the boot, door-peep), a grappling hook/rope portable wall, detailed encumbrance, governing-attributes advancement, and the spells Summon Imp, Create Atronach, Reanimate, Scour, Illusory Decoy, Blind and Wind Walk. Each feature is honoured through its vendored modsettings key (the features array below mirrors them)."
+    },
+    "online": "player",
+    "features": [
+        { "name": "EnhancedInfo", "default": true, "section": "Features", "description": "See extra information by clicking a creature or NPC while in 'Info' mode." },
+        { "name": "Herbalism", "default": true, "section": "Features", "description": "Create herbal remedies by crouching and clicking ground while in 'Grab' mode (Medical skill)." },
+        { "name": "Trapping", "default": true, "section": "Features", "description": "Create traps by crouching and clicking ground while in 'Steal' mode (Lockpicking skill)." },
+        { "name": "LockpickMiniGame", "default": true, "section": "Features", "description": "Engage the lockpick mini-game when a standard lockpick attempt fails." },
+        { "name": "DirtyTricks-Blinding", "default": true, "section": "Features", "description": "Blind a facing enemy by clicking while in 'Steal' mode; some enemies can blind the player." },
+        { "name": "DirtyTricks-Chock", "default": true, "section": "Features", "description": "Chock an inward-opening door by clicking while in 'Steal' mode." },
+        { "name": "DirtyTricks-Diversion", "default": true, "section": "Features", "description": "Create a diversion by clicking a distant floor/wall while in 'Steal' mode (Pebbles of Skulduggery)." },
+        { "name": "DirtyTricks-TheBoot", "default": true, "section": "Features", "description": "Give The Boot, a knockback attack, by clicking an enemy while in 'Grab' mode." },
+        { "name": "DirtyTricks-Peep", "default": true, "section": "Features", "description": "Peep through a hole by clicking a nearby door while in 'Info' mode; peep under the door if crouching." },
+        { "name": "Mouse3", "default": 0, "section": "Features", "options": ["<None>", "Steal", "Grab", "Info", "Talk"], "description": "One-shot quick action for mouse button 3." },
+        { "name": "Mouse4", "default": 0, "section": "Features", "options": ["<None>", "Steal", "Grab", "Info", "Talk"], "description": "One-shot quick action for mouse button 4." },
+        { "name": "AddItems", "default": true, "section": "Features", "description": "Add the Landmark Journal, Hook & Rope and Potion of Seeking items." },
+        { "name": "AddSpells", "default": true, "section": "Features", "description": "Add the Summon Imp, Create Atronach, Reanimate, Scour, Illusory Decoy, Blind and Wind Walk spells." },
+        { "name": "TeleportMinions", "default": true, "section": "Options", "description": "Automatically teleport lost minions (atronachs/undead) to the player." },
+        { "name": "MinionsRegenerate", "default": true, "section": "Options", "description": "Minions slowly regenerate health/magicka." },
+        { "name": "MinionSoundVolume", "default": 2, "section": "Options", "options": ["Mute", "Low", "Medium", "Normal"], "description": "Loudness of summoned-minion sounds." },
+        { "name": "StartGameWithPotionOfSeeking", "default": false, "section": "Options", "description": "Start new games with a Potion of Seeking and its recipe." },
+        { "name": "LootAdjustment", "default": true, "section": "Options", "description": "Add appropriate items to the inventories of certain enemies." },
+        { "name": "RelaxFreeHandRestriction", "default": true, "section": "Options", "description": "Allow blinding/diversion with the other hand holding a weapon (not a shield)." },
+        { "name": "GoverningAttributes", "default": false, "section": "Advancement", "description": "Experimental governing-attribute skill advancement (soft ceiling at the attribute value)." },
+        { "name": "SkillPerLevel", "default": 15, "min": 15, "max": 20, "section": "Advancement", "description": "Skill gain needed to raise a level when Governing Attributes is enabled." }
+    ],
+    "credits": {
+        "what": "The Penwick Papers (MB-L3): a hodgepodge of player features, spells and items, the law restated off the mod's compiled DLL (il/The-Penwick-Papers.il.txt). The three ItemTemplates (Landmark Journal 1770, Hook & Rope 1771, Mortar & Pestle 1772), the sixteen pictures (grappling hook/rope, peephole/peep-slit, lockpick plates, keyhole, tumbler, the three world item sprites) and the sixteen Vorbis clips (remuxed, packets untouched) are carried as the bundle holds them.",
+        "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/penwick-papers/README.md",
+        "contact": "DunnyOfPenwick (dfworkshop.net; https://github.com/DunnyOfPenwick/The-Penwick-Papers)",
+        "link": "https://www.nexusmods.com/daggerfallunity/mods/300"
+    },
+    "registry": {
+        "takes": "the manifest, modsettings, modpresets, ItemTemplates and Text/textdatabase verbatim; the mod's compiled DLL read-never-run and its CIL dumped to il/; the sixteen pictures re-encoded from the bundle texels; the sixteen Vorbis clips remuxed into Ogg (packets untouched); the law restated off the DLL",
+        "upstream": "DunnyOfPenwick",
+        "readFrom": "shipped archive `65-The-Penwick-Papers-300-1-0-0-1708186754`, its `Mods/the-penwick-papers.dfmod` (bundle sha256 b9ea86f49246f509b...); the rules off the DLL's CIL (`il/The-Penwick-Papers.il.txt`, tools/ilDump.py)",
+        "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+        "slice": "MB-L3",
+        "sourceRecord": "-"
+    }
+}

@@ -1,0 +1,54 @@
+Quest: AZCULTEXITCITY_CULTMADKILLER
+    DisplayName: SIGIL New Cults - Mad Killer (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You hear the footsteps of someone wearing
+<ce> intricate armor and notice a rather crazy-looking 
+<ce> man with brightly shining red eyes.
+<ce> He is ready to kill and you are his next target by 
+<ce> unfortunate turn of events. 
+<ce>
+<ce> Best option in this situation is to run away. 
+
+QBN: 
+Foe _killer_ is 1 Dark_Slayer	
+
+Clock _cooldown_ 00:18
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+    create foe _killer_ every 0 minutes 1 times with 100% success
+    cast Shield spell on _killer_
+    cast Shield spell on _killer_
+
+_talking_ task:
+    say 1020 
+
+_injury_ task:
+    injured _killer_
+    cast Orc_Strength spell on _killer_
+    cast Feet_of_Notorgo spell on _killer_
+    cast Nimbleness spell on _killer_
+    clear _injury_ 
+
+_cooldown_ task:
+    end quest

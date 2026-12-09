@@ -1,0 +1,223 @@
+Quest: TEMPLES2
+DisplayName: Blessed Garden
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                  It seems that Stendarr has guided
+<ce>                 you to his temple this day for work,
+<ce>               %pcn. Well, we have a rather interesting
+<ce>               task at hand for you. Today's problem is
+<ce>             related to a healer who supplies the temple
+<ce>              with different herbs and ingredients from
+<ce>              her garden. She cannot harvest everything
+<ce>             we need in the required time. She wants the
+<ce>               temple to provide three ingredients for
+<ce>              creating fertilizer, so that __questgiver_
+<ce>                 supplies will be produced next week.
+<ce>
+<ce>                      Can we count on your help?
+
+RefuseQuest:  [1001]
+<ce>              This is a relatively unheroic and slightly
+<ce>             boring task, but necessary for the temple's
+<ce>                      prosperity, nevertheless.
+
+AcceptQuest:  [1002]
+<ce>                Great! Now take this _part1_, _part2_,
+<ce>                 and _part3_ with you. Go to _house1_
+<ce>                in __house1_ and find _healer_ inside.
+<ce>                 Follow her instructions to complete
+<ce>                    a task with these ingredients.
+<ce>
+<ce>               Stendarr will guide your path, my child.
+
+QuestComplete:  [1004]
+<ce>                  It's good to hear that the garden
+<ce>               has been restored and the required herbs
+<ce>                 are being produced for __questgiver_
+<ce>                   as we speak. Work that well done
+<ce>                       is well paid here, %ra.
+
+QuestorPostSuccess:  [1008]
+<ce>                   Nice to see you, %pcn! Your help
+<ce>                      with the temple garden is
+<ce>                        well remembered here.
+
+QuestorPostFailure:  [1009]
+<ce>              Is following orders so hard for you, %ra?
+
+QuestLogEntry:  [1010]
+%qdt:
+ With help of three special
+ ingredients I need to 
+ restore garden previous
+ productivity in _house1_ 
+ at __house1_ area.
+ My time is limited
+ to =timer_ days. 
+
+Message:  1011
+<ce>                  Hello. You're from __questgiver_?
+<ce>                 Well, let me provide instructions on
+<ce>             how to use the ingredients in your backpack.
+<ce>             _part1_ needs to be added to the pot first,
+<ce>              then you need to wait for an hour. _part2_
+<ce>              must be used afterwards. Then, you need to
+<ce>            wait for three hours, but this is the hardest
+<ce>            part, because the smell of the mixture usually
+<ce>            attracts wild animals. Only then, _part3_ can
+<ce>                be added to finally create the magical
+<ce>            fertilizer that I have been using to preserve
+<ce>              the healing plants. I will be right here,
+<ce>                      waiting for your results.
+<ce>
+<ce>                 Good luck and Stendarr be with you.
+
+Message:  1012
+%qdt:
+ At first, _part1_ must be used
+ in __house1_ alchemical pot.
+ After one hour, _part2_ going
+ to be added judging by 
+ _healer_ words.
+ By waiting three more hours
+ and surviving wild animals
+ _part3_ finally will
+ finish a magical fertilizer. 
+
+Message:  1013
+<ce>         The first ingredient is added to the alchemical pot.
+
+Message:  1014
+<ce>        The second ingredient is added to the alchemical pot.
+<ce>        The whole mixture has a very strong, but blunt aroma.
+
+Message:  1015
+<ce>        Wild animals are approaching the source of the aroma.
+
+Message:  1016
+<ce>                You notice that the smell is subsiding
+<ce>               and the texture has changed. It is time
+<ce>                       to add _part3_ at last.
+
+Message:  1017
+<ce>              Everything is set as required by _healer_.
+<ce>                You need to talk with the healer about
+<ce>                future __questgiver_ medical supplies.
+
+Message:  1018
+<ce>                   Great, %pcn! This is all I need
+<ce>                  for now from you. You must return
+<ce>                   to __questgiver_ with good news.
+<ce>                   Temple apothecaries will get new
+<ce>                supplies as soon as the next few days.
+
+Message:  1019
+%qdt:
+ __questgiver_ in ___questgiver_ 
+ needs my news about the temple
+ garden and condition of 
+ medical supplies. 
+
+QBN:
+Item _reward_ gold
+Item _part1_ basilisk_eye
+Item _part2_ item class 17 subclass 6
+Item _part3_ item class 17 subclass 9
+
+Person _questgiver_ group Questor
+Person _healer_ faction Apothecaries_of_Stendarr female
+Place _house1_ remote house4
+
+Foe _an1_ is 1 Grizzley_bear
+Foe _an2_ is 2 Giant_rat
+Foe _an3_ is 1 Giant_bat
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+Clock _timer2_ 01:00
+Clock _timer3_ 03:00
+Clock _ambush_ 00:10
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    get item _part1_
+    get item _part2_
+    get item _part3_
+    place npc _healer_ at _house1_
+    pc at _house1_ set _inside_
+
+variable _inside_
+
+_talk1_ task:
+    clicked npc _healer_
+    say 1011
+    log 1012 step 1
+    start task _use1_
+
+_use1_ task:
+    _part1_ used do _fert1_
+
+_fert1_ task:
+    say 1013
+    take _part1_ from pc
+    start timer _timer2_
+
+_timer2_ task:
+    start task _use2_
+
+_use2_ task:
+    _part2_ used do _fert2_
+
+_fert2_ task:
+    say 1014
+    take _part2_ from pc
+    start timer _timer3_
+    start timer _ambush_
+
+_ambush_ task:
+    say 1015
+    create foe _an1_ every 0 minutes 1 times with 100% success
+    create foe _an2_ every 0 minutes 1 times with 100% success
+    create foe _an3_ every 0 minutes 1 times with 100% success
+
+_timer3_ task:
+    say 1016
+    start task _use3_
+
+_use3_ task:
+    _part3_ used do _fert3_
+
+_fert3_ task:
+    take _part3_ from pc
+    say 1017
+
+_click1_ task:
+    clicked npc _healer_
+
+_atlast_ task:
+    when _click1_ and _fert3_
+    say 1018
+    log 1019 step 2
+    hide npc _healer_
+
+_victory_ task:
+    when _qgclicked_ and _atlast_
+    give pc _reward_
+    change repute with _questgiver_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _atlast_
+    clear _qgclicked_ _clearclick_
+
+_clearclick2_ task:
+    when _click1_ and not _fert3_
+    clear _click1_ _clearclick2_

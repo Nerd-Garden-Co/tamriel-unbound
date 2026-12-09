@@ -1,0 +1,1129 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE MapHoursMod.MapHours (fields: ['buildingNameplatesRef', 'buildingsList', 'debugHelper', 'OPEN_TEXT', 'CLOSED_TEXT', 'justOpenedMap', 'locationDungeonName', 'openHours', 'closeHours', 'MapHoursSettings', 'mod'])
+
+---- MapHours::Init rva=2050
+  maxstack=3 locals_sig=None size=76
+  IL_025c: ldarg.0        
+  IL_025d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0262: stsfld         MapHours::mod
+  IL_0267: ldsfld         MapHours::mod
+  IL_026c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0271: newobj         UnityEngine.GameObject::.ctor
+  IL_0276: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027b: pop            
+  IL_027c: ldsfld         MapHours::mod
+  IL_0281: ldnull         
+  IL_0282: ldftn          MapHours::LoadSettings
+  IL_0288: newobj         ::.ctor
+  IL_028d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0292: ldsfld         MapHours::mod
+  IL_0297: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_029c: ldsfld         MapHours::mod
+  IL_02a1: ldc.i4.1       
+  IL_02a2: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02a7: ret            
+
+---- MapHours::LoadSettings rva=20a8
+  maxstack=8 locals_sig=None size=42
+  IL_02a9: ldarg.0        
+  IL_02aa: stsfld         MapHours::MapHoursSettings
+  IL_02af: call           DaggerfallWorkshop.Game.ExteriorAutomap::get_instance
+  IL_02b4: ldsfld         MapHours::MapHoursSettings
+  IL_02b9: ldstr          "ToolTips"
+  IL_02be: ldstr          "RevealUndiscoveredBuildings"
+  IL_02c3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_02c8: callvirt       DaggerfallWorkshop.Game.ExteriorAutomap::set_RevealUndiscoveredBuildings
+  IL_02cd: call           MapHours::ResetStorage
+  IL_02d2: ret            
+
+---- MapHours::Start rva=20d3
+  maxstack=8 locals_sig=None size=40
+  IL_02d4: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_02d9: ldarg.0        
+  IL_02da: ldftn          MapHours::UIManager_OnWindowChangeHandler
+  IL_02e0: newobj         System.EventHandler::.ctor
+  IL_02e5: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::add_OnWindowChange
+  IL_02ea: ldnull         
+  IL_02eb: ldftn          MapHours::OnMapPixelChanged
+  IL_02f1: newobj         OnMapPixelChangedEventHandler::.ctor
+  IL_02f6: call           DaggerfallWorkshop.PlayerGPS::add_OnMapPixelChanged
+  IL_02fb: ret            
+
+---- MapHours::UIManager_OnWindowChangeHandler rva=20fc
+  maxstack=8 locals_sig=None size=7
+  IL_02fd: ldc.i4.1       
+  IL_02fe: stsfld         MapHours::justOpenedMap
+  IL_0303: ret            
+
+---- MapHours::OnMapPixelChanged rva=2104
+  maxstack=8 locals_sig=None size=24
+  IL_0305: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_030a: callvirt       DaggerfallWorkshop.Game.GameManager::get_StateManager
+  IL_030f: callvirt       DaggerfallWorkshop.Game.StateManager::get_GameInProgress
+  IL_0314: brtrue.s       791
+  IL_0316: ret            
+  IL_0317: call           MapHours::ResetStorage
+  IL_031c: ret            
+
+---- MapHours::ResetStorage rva=2120
+  maxstack=1 locals_sig=None size=75
+  IL_032c: ldc.i4.1       
+  IL_032d: stsfld         MapHours::justOpenedMap
+  IL_0332: ldnull         
+  IL_0333: stsfld         MapHours::locationDungeonName
+  IL_0338: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_033d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_0342: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentLocation
+  IL_0347: ldfld          DaggerfallConnect.DFLocation::HasDungeon
+  IL_034c: brfalse.s      876
+  IL_034e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0353: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_0358: callvirt       DaggerfallWorkshop.StreamingWorld::get_CurrentPlayerLocationObject
+  IL_035d: callvirt       DaggerfallWorkshop.DaggerfallLocation::get_Summary
+  IL_0362: call           MapHours::GetSpecialDungeonName
+  IL_0367: stsfld         MapHours::locationDungeonName
+  IL_036c: ldsfld         MapHours::buildingsList
+  IL_0371: callvirt       ::Clear
+  IL_0376: ret            
+
+---- MapHours::LateUpdate rva=2178
+  maxstack=3 locals_sig=token(0x11000001) size=134
+  IL_0384: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_0389: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_038e: isinst         typeref:DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallExteriorAutomapWindow
+  IL_0393: brtrue.s       918
+  IL_0395: ret            
+  IL_0396: call           DaggerfallWorkshop.Game.ExteriorAutomap::get_instance
+  IL_039b: ldfld          DaggerfallWorkshop.Game.ExteriorAutomap::buildingNameplates
+  IL_03a0: stloc.0        
+  IL_03a1: ldc.i4.0       
+  IL_03a2: stloc.1        
+  IL_03a3: br.s           1021
+  IL_03a5: ldloc.0        
+  IL_03a6: ldloc.1        
+  IL_03a7: ldelem         typeref:BuildingNameplate
+  IL_03ac: stloc.2        
+  IL_03ad: ldarg.0        
+  IL_03ae: ldloc.2        
+  IL_03af: ldfld          BuildingNameplate::textLabel
+  IL_03b4: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Tag
+  IL_03b9: unbox          typeref:DaggerfallWorkshop.BuildingSummary
+  IL_03be: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_03c3: call           MapHours::IsBuildingSupported
+  IL_03c8: brfalse.s      1017
+  IL_03ca: ldloc.2        
+  IL_03cb: ldfld          BuildingNameplate::textLabel
+  IL_03d0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_ToolTipText
+  IL_03d5: ldstr          ")"
+  IL_03da: callvirt       System.String::EndsWith
+  IL_03df: brfalse.s      994
+  IL_03e1: ret            
+  IL_03e2: ldarg.0        
+  IL_03e3: ldloc.2        
+  IL_03e4: ldloc.2        
+  IL_03e5: ldfld          BuildingNameplate::textLabel
+  IL_03ea: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_Tag
+  IL_03ef: unbox.any      typeref:DaggerfallWorkshop.BuildingSummary
+  IL_03f4: call           MapHours::SetToolTip
+  IL_03f9: ldloc.1        
+  IL_03fa: ldc.i4.1       
+  IL_03fb: add            
+  IL_03fc: stloc.1        
+  IL_03fd: ldloc.1        
+  IL_03fe: ldloc.0        
+  IL_03ff: ldlen          
+  IL_0400: conv.i4        
+  IL_0401: blt.s          933
+  IL_0403: ldc.i4.0       
+  IL_0404: stsfld         MapHours::justOpenedMap
+  IL_0409: ret            
+
+---- MapHours::SetToolTip rva=220c
+  maxstack=8 locals_sig=token(0x11000002) size=134
+  IL_0418: ldsfld         MapHours::buildingsList
+  IL_041d: ldarg.2        
+  IL_041e: ldloca.s       local(0x0000)
+  IL_0420: callvirt       ::TryGetValue
+  IL_0425: brfalse.s      1093
+  IL_0427: ldsfld         MapHours::justOpenedMap
+  IL_042c: brfalse.s      1152
+  IL_042e: ldsfld         MapHours::buildingsList
+  IL_0433: ldarg.2        
+  IL_0434: callvirt       ::get_Item
+  IL_0439: ldc.i4.1       
+  IL_043a: ldarg.0        
+  IL_043b: ldarg.1        
+  IL_043c: ldarg.2        
+  IL_043d: call           MapHours::GetBuildingOpenClosedText
+  IL_0442: stelem.ref     
+  IL_0443: br.s           1152
+  IL_0445: ldarg.0        
+  IL_0446: ldarg.2        
+  IL_0447: call           MapHours::GetBuildingQualityText
+  IL_044c: stloc.1        
+  IL_044d: ldsfld         MapHours::buildingsList
+  IL_0452: ldarg.2        
+  IL_0453: ldc.i4.4       
+  IL_0454: newarr         typeref:System.String
+  IL_0459: dup            
+  IL_045a: ldc.i4.0       
+  IL_045b: ldarg.0        
+  IL_045c: ldarg.1        
+  IL_045d: ldarg.2        
+  IL_045e: call           MapHours::GetBuildingHours
+  IL_0463: stelem.ref     
+  IL_0464: dup            
+  IL_0465: ldc.i4.1       
+  IL_0466: ldarg.0        
+  IL_0467: ldarg.1        
+  IL_0468: ldarg.2        
+  IL_0469: call           MapHours::GetBuildingOpenClosedText
+  IL_046e: stelem.ref     
+  IL_046f: dup            
+  IL_0470: ldc.i4.2       
+  IL_0471: ldloc.1        
+  IL_0472: ldc.i4.0       
+  IL_0473: ldelem.ref     
+  IL_0474: stelem.ref     
+  IL_0475: dup            
+  IL_0476: ldc.i4.3       
+  IL_0477: ldloc.1        
+  IL_0478: ldc.i4.1       
+  IL_0479: ldelem.ref     
+  IL_047a: stelem.ref     
+  IL_047b: callvirt       ::Add
+  IL_0480: ldarg.1        
+  IL_0481: ldfld          BuildingNameplate::textLabel
+  IL_0486: dup            
+  IL_0487: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_ToolTipText
+  IL_048c: ldarg.0        
+  IL_048d: ldarg.2        
+  IL_048e: call           MapHours::GetStoredToolTipText
+  IL_0493: call           System.String::Concat
+  IL_0498: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::set_ToolTipText
+  IL_049d: ret            
+
+---- MapHours::GetStoredToolTipText rva=22a0
+  maxstack=3 locals_sig=token(0x11000003) size=474
+  IL_04ac: ldsfld         MapHours::buildingsList
+  IL_04b1: ldarg.1        
+  IL_04b2: callvirt       ::get_Item
+  IL_04b7: ldc.i4.0       
+  IL_04b8: ldelem.ref     
+  IL_04b9: callvirt       System.String::get_Length
+  IL_04be: brtrue.s       1282
+  IL_04c0: ldsfld         MapHours::buildingsList
+  IL_04c5: ldarg.1        
+  IL_04c6: callvirt       ::get_Item
+  IL_04cb: ldc.i4.1       
+  IL_04cc: ldelem.ref     
+  IL_04cd: callvirt       System.String::get_Length
+  IL_04d2: brtrue.s       1282
+  IL_04d4: ldsfld         MapHours::buildingsList
+  IL_04d9: ldarg.1        
+  IL_04da: callvirt       ::get_Item
+  IL_04df: ldc.i4.2       
+  IL_04e0: ldelem.ref     
+  IL_04e1: callvirt       System.String::get_Length
+  IL_04e6: brtrue.s       1282
+  IL_04e8: ldsfld         MapHours::buildingsList
+  IL_04ed: ldarg.1        
+  IL_04ee: callvirt       ::get_Item
+  IL_04f3: ldc.i4.3       
+  IL_04f4: ldelem.ref     
+  IL_04f5: callvirt       System.String::get_Length
+  IL_04fa: brtrue.s       1282
+  IL_04fc: ldstr          ""
+  IL_0501: ret            
+  IL_0502: ldstr          ""
+  IL_0507: stloc.0        
+  IL_0508: ldsfld         MapHours::buildingsList
+  IL_050d: ldarg.1        
+  IL_050e: callvirt       ::get_Item
+  IL_0513: ldc.i4.0       
+  IL_0514: ldelem.ref     
+  IL_0515: stloc.1        
+  IL_0516: ldsfld         MapHours::buildingsList
+  IL_051b: ldarg.1        
+  IL_051c: callvirt       ::get_Item
+  IL_0521: ldc.i4.1       
+  IL_0522: ldelem.ref     
+  IL_0523: stloc.2        
+  IL_0524: ldarg.0        
+  IL_0525: ldarg.1        
+  IL_0526: call           MapHours::GetQualityText
+  IL_052b: stloc.3        
+  IL_052c: ldloc.3        
+  IL_052d: callvirt       System.String::get_Length
+  IL_0532: ldc.i4.0       
+  IL_0533: ble.s          1368
+  IL_0535: ldsfld         MapHours::MapHoursSettings
+  IL_053a: ldstr          "ToolTips"
+  IL_053f: ldstr          "ShowQualityNextToBuildingName"
+  IL_0544: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0549: brfalse.s      1368
+  IL_054b: ldloc.0        
+  IL_054c: ldstr          " "
+  IL_0551: ldloc.3        
+  IL_0552: call           System.String::Concat
+  IL_0557: stloc.0        
+  IL_0558: ldsfld         MapHours::MapHoursSettings
+  IL_055d: ldstr          "ToolTips"
+  IL_0562: ldstr          "HoursBeforeOpenClosed"
+  IL_0567: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_056c: brfalse.s      1514
+  IL_056e: ldloc.1        
+  IL_056f: callvirt       System.String::get_Length
+  IL_0574: brfalse.s      1491
+  IL_0576: ldloc.0        
+  IL_0577: call           System.Environment::get_NewLine
+  IL_057c: ldloc.1        
+  IL_057d: call           System.String::Concat
+  IL_0582: stloc.0        
+  IL_0583: ldsfld         MapHours::MapHoursSettings
+  IL_0588: ldstr          "ToolTips"
+  IL_058d: ldstr          "ShowHoursAndOpenClosedInSameLine"
+  IL_0592: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0597: brfalse.s      1462
+  IL_0599: ldloc.2        
+  IL_059a: callvirt       System.String::get_Length
+  IL_059f: brfalse        1624
+  IL_05a4: ldloc.0        
+  IL_05a5: ldstr          " "
+  IL_05aa: ldloc.2        
+  IL_05ab: call           System.String::Concat
+  IL_05b0: stloc.0        
+  IL_05b1: br             1624
+  IL_05b6: ldloc.2        
+  IL_05b7: callvirt       System.String::get_Length
+  IL_05bc: brfalse        1624
+  IL_05c1: ldloc.0        
+  IL_05c2: call           System.Environment::get_NewLine
+  IL_05c7: ldloc.2        
+  IL_05c8: call           System.String::Concat
+  IL_05cd: stloc.0        
+  IL_05ce: br             1624
+  IL_05d3: ldloc.2        
+  IL_05d4: callvirt       System.String::get_Length
+  IL_05d9: brfalse.s      1624
+  IL_05db: ldloc.0        
+  IL_05dc: call           System.Environment::get_NewLine
+  IL_05e1: ldloc.2        
+  IL_05e2: call           System.String::Concat
+  IL_05e7: stloc.0        
+  IL_05e8: br.s           1624
+  IL_05ea: ldloc.2        
+  IL_05eb: callvirt       System.String::get_Length
+  IL_05f0: brfalse.s      1603
+  IL_05f2: ldloc.0        
+  IL_05f3: call           System.Environment::get_NewLine
+  IL_05f8: ldloc.2        
+  IL_05f9: call           System.String::Concat
+  IL_05fe: stloc.0        
+  IL_05ff: ldsfld         MapHours::MapHoursSettings
+  IL_0604: ldstr          "ToolTips"
+  IL_0609: ldstr          "ShowHoursAndOpenClosedInSameLine"
+  IL_060e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0613: brfalse.s      1580
+  IL_0615: ldloc.1        
+  IL_0616: callvirt       System.String::get_Length
+  IL_061b: brfalse.s      1624
+  IL_061d: ldloc.0        
+  IL_061e: ldstr          " "
+  IL_0623: ldloc.1        
+  IL_0624: call           System.String::Concat
+  IL_0629: stloc.0        
+  IL_062a: br.s           1624
+  IL_062c: ldloc.1        
+  IL_062d: callvirt       System.String::get_Length
+  IL_0632: brfalse.s      1624
+  IL_0634: ldloc.0        
+  IL_0635: call           System.Environment::get_NewLine
+  IL_063a: ldloc.1        
+  IL_063b: call           System.String::Concat
+  IL_0640: stloc.0        
+  IL_0641: br.s           1624
+  IL_0643: ldloc.1        
+  IL_0644: callvirt       System.String::get_Length
+  IL_0649: brfalse.s      1624
+  IL_064b: ldloc.0        
+  IL_064c: call           System.Environment::get_NewLine
+  IL_0651: ldloc.1        
+  IL_0652: call           System.String::Concat
+  IL_0657: stloc.0        
+  IL_0658: ldloc.3        
+  IL_0659: callvirt       System.String::get_Length
+  IL_065e: ldc.i4.0       
+  IL_065f: ble.s          1668
+  IL_0661: ldsfld         MapHours::MapHoursSettings
+  IL_0666: ldstr          "ToolTips"
+  IL_066b: ldstr          "ShowQualityNextToBuildingName"
+  IL_0670: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0675: brtrue.s       1668
+  IL_0677: ldloc.0        
+  IL_0678: call           System.Environment::get_NewLine
+  IL_067d: ldloc.3        
+  IL_067e: call           System.String::Concat
+  IL_0683: stloc.0        
+  IL_0684: ldloc.0        
+  IL_0685: ret            
+
+---- MapHours::GetQualityText rva=2488
+  maxstack=3 locals_sig=token(0x11000004) size=210
+  IL_0694: ldsfld         MapHours::buildingsList
+  IL_0699: ldarg.1        
+  IL_069a: callvirt       ::get_Item
+  IL_069f: ldc.i4.2       
+  IL_06a0: ldelem.ref     
+  IL_06a1: callvirt       System.String::get_Length
+  IL_06a6: brtrue.s       1730
+  IL_06a8: ldsfld         MapHours::buildingsList
+  IL_06ad: ldarg.1        
+  IL_06ae: callvirt       ::get_Item
+  IL_06b3: ldc.i4.3       
+  IL_06b4: ldelem.ref     
+  IL_06b5: callvirt       System.String::get_Length
+  IL_06ba: brtrue.s       1730
+  IL_06bc: ldstr          ""
+  IL_06c1: ret            
+  IL_06c2: ldstr          ""
+  IL_06c7: stloc.0        
+  IL_06c8: ldsfld         MapHours::buildingsList
+  IL_06cd: ldarg.1        
+  IL_06ce: callvirt       ::get_Item
+  IL_06d3: ldc.i4.2       
+  IL_06d4: ldelem.ref     
+  IL_06d5: stloc.1        
+  IL_06d6: ldsfld         MapHours::buildingsList
+  IL_06db: ldarg.1        
+  IL_06dc: callvirt       ::get_Item
+  IL_06e1: ldc.i4.3       
+  IL_06e2: ldelem.ref     
+  IL_06e3: stloc.2        
+  IL_06e4: ldsfld         MapHours::MapHoursSettings
+  IL_06e9: ldstr          "ToolTips"
+  IL_06ee: ldstr          "QualityNumberBeforeQualityText"
+  IL_06f3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_06f8: brfalse.s      1840
+  IL_06fa: ldloc.1        
+  IL_06fb: callvirt       System.String::get_Length
+  IL_0700: brfalse.s      1802
+  IL_0702: ldloc.0        
+  IL_0703: ldloc.1        
+  IL_0704: call           System.String::Concat
+  IL_0709: stloc.0        
+  IL_070a: ldloc.2        
+  IL_070b: callvirt       System.String::get_Length
+  IL_0710: brfalse.s      1892
+  IL_0712: ldloc.1        
+  IL_0713: callvirt       System.String::get_Length
+  IL_0718: brfalse.s      1830
+  IL_071a: ldloc.0        
+  IL_071b: ldstr          " "
+  IL_0720: call           System.String::Concat
+  IL_0725: stloc.0        
+  IL_0726: ldloc.0        
+  IL_0727: ldloc.2        
+  IL_0728: call           System.String::Concat
+  IL_072d: stloc.0        
+  IL_072e: br.s           1892
+  IL_0730: ldloc.2        
+  IL_0731: callvirt       System.String::get_Length
+  IL_0736: brfalse.s      1856
+  IL_0738: ldloc.0        
+  IL_0739: ldloc.2        
+  IL_073a: call           System.String::Concat
+  IL_073f: stloc.0        
+  IL_0740: ldloc.1        
+  IL_0741: callvirt       System.String::get_Length
+  IL_0746: brfalse.s      1892
+  IL_0748: ldloc.2        
+  IL_0749: callvirt       System.String::get_Length
+  IL_074e: brfalse.s      1884
+  IL_0750: ldloc.0        
+  IL_0751: ldstr          " "
+  IL_0756: call           System.String::Concat
+  IL_075b: stloc.0        
+  IL_075c: ldloc.0        
+  IL_075d: ldloc.1        
+  IL_075e: call           System.String::Concat
+  IL_0763: stloc.0        
+  IL_0764: ldloc.0        
+  IL_0765: ret            
+
+---- MapHours::GetBuildingQualityText rva=2568
+  maxstack=4 locals_sig=token(0x11000005) size=148
+  IL_0774: ldc.i4.2       
+  IL_0775: newarr         typeref:System.String
+  IL_077a: dup            
+  IL_077b: ldc.i4.0       
+  IL_077c: ldstr          ""
+  IL_0781: stelem.ref     
+  IL_0782: dup            
+  IL_0783: ldc.i4.1       
+  IL_0784: ldstr          ""
+  IL_0789: stelem.ref     
+  IL_078a: stloc.0        
+  IL_078b: ldarg.0        
+  IL_078c: ldarg.1        
+  IL_078d: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0792: call           MapHours::IsQualityTextSupported
+  IL_0797: brtrue.s       1947
+  IL_0799: ldloc.0        
+  IL_079a: ret            
+  IL_079b: ldarg.0        
+  IL_079c: ldarg.1        
+  IL_079d: call           MapHours::GetShopQualityNumber
+  IL_07a2: stloc.1        
+  IL_07a3: ldsfld         MapHours::MapHoursSettings
+  IL_07a8: ldarga.s       argument(0x0001)
+  IL_07aa: ldflda         DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_07af: constrained.   typeref:BuildingTypes
+  IL_07b5: callvirt       System.Object::ToString
+  IL_07ba: ldstr          "ShowQualityNumber"
+  IL_07bf: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_07c4: brfalse.s      2009
+  IL_07c6: ldloc.0        
+  IL_07c7: ldc.i4.0       
+  IL_07c8: ldstr          "({0})"
+  IL_07cd: ldloc.1        
+  IL_07ce: box            typeref:System.Int32
+  IL_07d3: call           System.String::Format
+  IL_07d8: stelem.ref     
+  IL_07d9: ldsfld         MapHours::MapHoursSettings
+  IL_07de: ldarga.s       argument(0x0001)
+  IL_07e0: ldflda         DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_07e5: constrained.   typeref:BuildingTypes
+  IL_07eb: callvirt       System.Object::ToString
+  IL_07f0: ldstr          "ShowQualityText"
+  IL_07f5: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_07fa: brfalse.s      2054
+  IL_07fc: ldloc.0        
+  IL_07fd: ldc.i4.1       
+  IL_07fe: ldarg.0        
+  IL_07ff: ldloc.1        
+  IL_0800: call           MapHours::GetShopQualityText
+  IL_0805: stelem.ref     
+  IL_0806: ldloc.0        
+  IL_0807: ret            
+
+---- MapHours::GetShopQualityNumber rva=2608
+  maxstack=8 locals_sig=None size=48
+  IL_0809: ldarg.1        
+  IL_080a: ldfld          DaggerfallWorkshop.BuildingSummary::Quality
+  IL_080f: ldc.i4.3       
+  IL_0810: bgt.s          2068
+  IL_0812: ldc.i4.1       
+  IL_0813: ret            
+  IL_0814: ldarg.1        
+  IL_0815: ldfld          DaggerfallWorkshop.BuildingSummary::Quality
+  IL_081a: ldc.i4.7       
+  IL_081b: bgt.s          2079
+  IL_081d: ldc.i4.2       
+  IL_081e: ret            
+  IL_081f: ldarg.1        
+  IL_0820: ldfld          DaggerfallWorkshop.BuildingSummary::Quality
+  IL_0825: ldc.i4.s       13
+  IL_0827: bgt.s          2091
+  IL_0829: ldc.i4.3       
+  IL_082a: ret            
+  IL_082b: ldarg.1        
+  IL_082c: ldfld          DaggerfallWorkshop.BuildingSummary::Quality
+  IL_0831: ldc.i4.s       17
+  IL_0833: bgt.s          2103
+  IL_0835: ldc.i4.4       
+  IL_0836: ret            
+  IL_0837: ldc.i4.5       
+  IL_0838: ret            
+
+---- MapHours::GetShopQualityText rva=2639
+  maxstack=8 locals_sig=None size=56
+  IL_083a: ldarg.1        
+  IL_083b: ldc.i4.1       
+  IL_083c: sub            
+  IL_083d: switch         [2132, 2138, 2144, 2150]
+  IL_0852: br.s           2156
+  IL_0854: ldstr          "(Rusty)"
+  IL_0859: ret            
+  IL_085a: ldstr          "(Sturdy)"
+  IL_085f: ret            
+  IL_0860: ldstr          "(Practical)"
+  IL_0865: ret            
+  IL_0866: ldstr          "(Appointed)"
+  IL_086b: ret            
+  IL_086c: ldstr          "(Soothing)"
+  IL_0871: ret            
+
+---- MapHours::IsQualityTextSupported rva=2672
+  maxstack=8 locals_sig=None size=61
+  IL_0873: ldsfld         MapHours::MapHoursSettings
+  IL_0878: ldarga.s       argument(0x0001)
+  IL_087a: constrained.   typeref:BuildingTypes
+  IL_0880: callvirt       System.Object::ToString
+  IL_0885: ldstr          "ShowQualityNumber"
+  IL_088a: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_088f: brtrue.s       2222
+  IL_0891: ldsfld         MapHours::MapHoursSettings
+  IL_0896: ldarga.s       argument(0x0001)
+  IL_0898: constrained.   typeref:BuildingTypes
+  IL_089e: callvirt       System.Object::ToString
+  IL_08a3: ldstr          "ShowQualityText"
+  IL_08a8: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_08ad: ret            
+  IL_08ae: ldc.i4.1       
+  IL_08af: ret            
+
+---- MapHours::IsBuildingAlwaysAccessible rva=26b0
+  maxstack=4 locals_sig=None size=77
+  IL_08bc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08c1: callvirt       DaggerfallWorkshop.Game.GameManager::get_GuildManager
+  IL_08c6: ldarg.2        
+  IL_08c7: ldfld          DaggerfallWorkshop.BuildingSummary::FactionId
+  IL_08cc: callvirt       DaggerfallWorkshop.Game.Guilds.GuildManager::GetGuild
+  IL_08d1: callvirt       DaggerfallWorkshop.Game.Guilds.IGuild::HallAccessAnytime
+  IL_08d6: brfalse.s      2266
+  IL_08d8: ldc.i4.1       
+  IL_08d9: ret            
+  IL_08da: ldarg.1        
+  IL_08db: ldfld          BuildingNameplate::textLabel
+  IL_08e0: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_ToolTipText
+  IL_08e5: ldsfld         MapHours::locationDungeonName
+  IL_08ea: callvirt       System.String::Equals
+  IL_08ef: brfalse.s      2291
+  IL_08f1: ldc.i4.1       
+  IL_08f2: ret            
+  IL_08f3: ldarg.0        
+  IL_08f4: ldarg.1        
+  IL_08f5: ldarg.2        
+  IL_08f6: call           MapHours::GetOpeningHoursInt
+  IL_08fb: ldarg.0        
+  IL_08fc: ldarg.1        
+  IL_08fd: ldarg.2        
+  IL_08fe: call           MapHours::GetClosingHoursInt
+  IL_0903: bne.un.s       2311
+  IL_0905: ldc.i4.1       
+  IL_0906: ret            
+  IL_0907: ldc.i4.0       
+  IL_0908: ret            
+
+---- MapHours::GetOpeningHoursInt rva=270c
+  maxstack=6 locals_sig=token(0x11000006) size=258
+  IL_0918: ldsfld         MapHours::openHours
+  IL_091d: ldlen          
+  IL_091e: conv.i4        
+  IL_091f: ldarg.2        
+  IL_0920: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0925: bgt            2564
+  IL_092a: ldsfld         MapHours::debugHelper
+  IL_092f: ldarg.2        
+  IL_0930: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0935: callvirt       ::ContainsKey
+  IL_093a: brtrue         2564
+  IL_093f: ldsfld         MapHours::openHours
+  IL_0944: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::openHours
+  IL_0949: call           methodspec:System.Linq.Enumerable::SequenceEqual
+  IL_094e: brtrue.s       2471
+  IL_0950: ldstr          "MapHours WARNING: openHours data changed by another mod - potentially incorrect openHours:
+                            [{0}] != [{1}]
+                            {2} != : {3}"
+  IL_0955: ldc.i4.4       
+  IL_0956: newarr         typeref:System.Object
+  IL_095b: dup            
+  IL_095c: ldc.i4.0       
+  IL_095d: ldstr          ", "
+  IL_0962: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::openHours
+  IL_0967: call           methodspec:System.String::Join
+  IL_096c: stelem.ref     
+  IL_096d: dup            
+  IL_096e: ldc.i4.1       
+  IL_096f: ldstr          ", "
+  IL_0974: ldsfld         MapHours::openHours
+  IL_0979: call           methodspec:System.String::Join
+  IL_097e: stelem.ref     
+  IL_097f: dup            
+  IL_0980: ldc.i4.2       
+  IL_0981: ldsfld         MapHours::openHours
+  IL_0986: ldlen          
+  IL_0987: conv.i4        
+  IL_0988: box            typeref:System.Int32
+  IL_098d: stelem.ref     
+  IL_098e: dup            
+  IL_098f: ldc.i4.3       
+  IL_0990: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::openHours
+  IL_0995: ldlen          
+  IL_0996: conv.i4        
+  IL_0997: box            typeref:System.Int32
+  IL_099c: stelem.ref     
+  IL_099d: call           System.String::Format
+  IL_09a2: call           UnityEngine.Debug::Log
+  IL_09a7: ldstr          "MapHours WARNING: Can't find opening hours for Building Type: 
+                    buildingNameplate: {0}, 
+                    BuildingType (int): {1}, 
+                    BuildingType (string): {2},
+                    openHours: [{3}]
+                    "
+  IL_09ac: ldc.i4.4       
+  IL_09ad: newarr         typeref:System.Object
+  IL_09b2: dup            
+  IL_09b3: ldc.i4.0       
+  IL_09b4: ldarg.1        
+  IL_09b5: ldfld          BuildingNameplate::name
+  IL_09ba: stelem.ref     
+  IL_09bb: dup            
+  IL_09bc: ldc.i4.1       
+  IL_09bd: ldarg.2        
+  IL_09be: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_09c3: box            typeref:System.Int32
+  IL_09c8: stelem.ref     
+  IL_09c9: dup            
+  IL_09ca: ldc.i4.2       
+  IL_09cb: ldarg.2        
+  IL_09cc: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_09d1: box            typeref:BuildingTypes
+  IL_09d6: stelem.ref     
+  IL_09d7: dup            
+  IL_09d8: ldc.i4.3       
+  IL_09d9: ldstr          ", "
+  IL_09de: ldsfld         MapHours::openHours
+  IL_09e3: call           methodspec:System.String::Join
+  IL_09e8: stelem.ref     
+  IL_09e9: call           System.String::Format
+  IL_09ee: call           UnityEngine.Debug::Log
+  IL_09f3: ldsfld         MapHours::debugHelper
+  IL_09f8: ldarg.2        
+  IL_09f9: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_09fe: ldarg.2        
+  IL_09ff: callvirt       ::set_Item
+  IL_0a04: ldsfld         MapHours::openHours
+  IL_0a09: ldarg.2        
+  IL_0a0a: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0a0f: ldelem.u1      
+  IL_0a10: stloc.0        
+  IL_0a11: ldloc.0        
+  IL_0a12: ldc.i4.s       24
+  IL_0a14: blt.s          2584
+  IL_0a16: ldc.i4.0       
+  IL_0a17: stloc.0        
+  IL_0a18: ldloc.0        
+  IL_0a19: ret            
+
+---- MapHours::GetClosingHoursInt rva=281c
+  maxstack=6 locals_sig=token(0x11000006) size=258
+  IL_0a28: ldsfld         MapHours::closeHours
+  IL_0a2d: ldlen          
+  IL_0a2e: conv.i4        
+  IL_0a2f: ldarg.2        
+  IL_0a30: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0a35: bgt            2836
+  IL_0a3a: ldsfld         MapHours::debugHelper
+  IL_0a3f: ldarg.2        
+  IL_0a40: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0a45: callvirt       ::ContainsKey
+  IL_0a4a: brtrue         2836
+  IL_0a4f: ldsfld         MapHours::closeHours
+  IL_0a54: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::closeHours
+  IL_0a59: call           methodspec:System.Linq.Enumerable::SequenceEqual
+  IL_0a5e: brtrue.s       2743
+  IL_0a60: ldstr          "MapHours WARNING: closeHours data changed by another mod - potentially incorrect closeHours:
+                            [{0}] != [{1}]
+                            {2} != : {3}"
+  IL_0a65: ldc.i4.4       
+  IL_0a66: newarr         typeref:System.Object
+  IL_0a6b: dup            
+  IL_0a6c: ldc.i4.0       
+  IL_0a6d: ldstr          ", "
+  IL_0a72: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::closeHours
+  IL_0a77: call           methodspec:System.String::Join
+  IL_0a7c: stelem.ref     
+  IL_0a7d: dup            
+  IL_0a7e: ldc.i4.1       
+  IL_0a7f: ldstr          ", "
+  IL_0a84: ldsfld         MapHours::closeHours
+  IL_0a89: call           methodspec:System.String::Join
+  IL_0a8e: stelem.ref     
+  IL_0a8f: dup            
+  IL_0a90: ldc.i4.2       
+  IL_0a91: ldsfld         MapHours::closeHours
+  IL_0a96: ldlen          
+  IL_0a97: conv.i4        
+  IL_0a98: box            typeref:System.Int32
+  IL_0a9d: stelem.ref     
+  IL_0a9e: dup            
+  IL_0a9f: ldc.i4.3       
+  IL_0aa0: ldsfld         DaggerfallWorkshop.Game.PlayerActivate::closeHours
+  IL_0aa5: ldlen          
+  IL_0aa6: conv.i4        
+  IL_0aa7: box            typeref:System.Int32
+  IL_0aac: stelem.ref     
+  IL_0aad: call           System.String::Format
+  IL_0ab2: call           UnityEngine.Debug::Log
+  IL_0ab7: ldstr          "MapHours WARNING: Can't find closing hours for Building Type: 
+                    buildingNameplate: {0}, 
+                    BuildingType (int): {1}, 
+                    BuildingType (string): {2},
+                    closeHours: [{3}]
+                    "
+  IL_0abc: ldc.i4.4       
+  IL_0abd: newarr         typeref:System.Object
+  IL_0ac2: dup            
+  IL_0ac3: ldc.i4.0       
+  IL_0ac4: ldarg.1        
+  IL_0ac5: ldfld          BuildingNameplate::name
+  IL_0aca: stelem.ref     
+  IL_0acb: dup            
+  IL_0acc: ldc.i4.1       
+  IL_0acd: ldarg.2        
+  IL_0ace: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0ad3: box            typeref:System.Int32
+  IL_0ad8: stelem.ref     
+  IL_0ad9: dup            
+  IL_0ada: ldc.i4.2       
+  IL_0adb: ldarg.2        
+  IL_0adc: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0ae1: box            typeref:BuildingTypes
+  IL_0ae6: stelem.ref     
+  IL_0ae7: dup            
+  IL_0ae8: ldc.i4.3       
+  IL_0ae9: ldstr          ", "
+  IL_0aee: ldsfld         MapHours::closeHours
+  IL_0af3: call           methodspec:System.String::Join
+  IL_0af8: stelem.ref     
+  IL_0af9: call           System.String::Format
+  IL_0afe: call           UnityEngine.Debug::Log
+  IL_0b03: ldsfld         MapHours::debugHelper
+  IL_0b08: ldarg.2        
+  IL_0b09: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0b0e: ldarg.2        
+  IL_0b0f: callvirt       ::set_Item
+  IL_0b14: ldsfld         MapHours::closeHours
+  IL_0b19: ldarg.2        
+  IL_0b1a: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0b1f: ldelem.u1      
+  IL_0b20: stloc.0        
+  IL_0b21: ldloc.0        
+  IL_0b22: ldc.i4.s       24
+  IL_0b24: blt.s          2856
+  IL_0b26: ldc.i4.0       
+  IL_0b27: stloc.0        
+  IL_0b28: ldloc.0        
+  IL_0b29: ret            
+
+---- MapHours::GetSpecialDungeonName rva=292c
+  maxstack=5 locals_sig=token(0x11000007) size=202
+  IL_0b38: ldarg.0        
+  IL_0b39: ldfld          LocationSummary::RegionName
+  IL_0b3e: ldstr          "Daggerfall"
+  IL_0b43: call           System.String::op_Equality
+  IL_0b48: brfalse.s      2931
+  IL_0b4a: ldarg.0        
+  IL_0b4b: ldfld          LocationSummary::LocationName
+  IL_0b50: ldstr          "Daggerfall"
+  IL_0b55: call           System.String::op_Equality
+  IL_0b5a: brfalse.s      2931
+  IL_0b5c: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0b61: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0b66: ldc.i4         475
+  IL_0b6b: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetText
+  IL_0b70: stloc.0        
+  IL_0b71: br.s           3056
+  IL_0b73: ldarg.0        
+  IL_0b74: ldfld          LocationSummary::RegionName
+  IL_0b79: ldstr          "Wayrest"
+  IL_0b7e: call           System.String::op_Equality
+  IL_0b83: brfalse.s      2990
+  IL_0b85: ldarg.0        
+  IL_0b86: ldfld          LocationSummary::LocationName
+  IL_0b8b: ldstr          "Wayrest"
+  IL_0b90: call           System.String::op_Equality
+  IL_0b95: brfalse.s      2990
+  IL_0b97: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0b9c: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0ba1: ldc.i4         476
+  IL_0ba6: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetText
+  IL_0bab: stloc.0        
+  IL_0bac: br.s           3056
+  IL_0bae: ldarg.0        
+  IL_0baf: ldfld          LocationSummary::RegionName
+  IL_0bb4: ldstr          "Sentinel"
+  IL_0bb9: call           System.String::op_Equality
+  IL_0bbe: brfalse.s      3049
+  IL_0bc0: ldarg.0        
+  IL_0bc1: ldfld          LocationSummary::LocationName
+  IL_0bc6: ldstr          "Sentinel"
+  IL_0bcb: call           System.String::op_Equality
+  IL_0bd0: brfalse.s      3049
+  IL_0bd2: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0bd7: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_TextProvider
+  IL_0bdc: ldc.i4         477
+  IL_0be1: callvirt       DaggerfallWorkshop.Utility.ITextProvider::GetText
+  IL_0be6: stloc.0        
+  IL_0be7: br.s           3056
+  IL_0be9: ldarg.0        
+  IL_0bea: ldfld          LocationSummary::LocationName
+  IL_0bef: stloc.0        
+  IL_0bf0: ldloc.0        
+  IL_0bf1: ldc.i4.1       
+  IL_0bf2: newarr         typeref:System.Char
+  IL_0bf7: dup            
+  IL_0bf8: ldc.i4.0       
+  IL_0bf9: ldc.i4.s       46
+  IL_0bfb: stelem.i2      
+  IL_0bfc: callvirt       System.String::TrimEnd
+  IL_0c01: ret            
+
+---- MapHours::GetBuildingOpenClosedText rva=2a04
+  maxstack=3 locals_sig=None size=148
+  IL_0c10: ldsfld         MapHours::MapHoursSettings
+  IL_0c15: ldarga.s       argument(0x0002)
+  IL_0c17: ldflda         DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0c1c: constrained.   typeref:BuildingTypes
+  IL_0c22: callvirt       System.Object::ToString
+  IL_0c27: ldstr          "ShowOpenClosed"
+  IL_0c2c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0c31: brtrue.s       3129
+  IL_0c33: ldstr          ""
+  IL_0c38: ret            
+  IL_0c39: ldsfld         MapHours::MapHoursSettings
+  IL_0c3e: ldstr          "ToolTips"
+  IL_0c43: ldstr          "DontShowOpenClosedForAlwaysAccessible"
+  IL_0c48: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0c4d: brfalse.s      3167
+  IL_0c4f: ldarg.0        
+  IL_0c50: ldarg.1        
+  IL_0c51: ldarg.2        
+  IL_0c52: call           MapHours::IsBuildingAlwaysAccessible
+  IL_0c57: brfalse.s      3167
+  IL_0c59: ldstr          ""
+  IL_0c5e: ret            
+  IL_0c5f: ldsfld         MapHours::MapHoursSettings
+  IL_0c64: ldstr          "ToolTips"
+  IL_0c69: ldstr          "OpenIfUnlocked"
+  IL_0c6e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0c73: brfalse.s      3211
+  IL_0c75: ldarg.0        
+  IL_0c76: ldarg.1        
+  IL_0c77: ldarg.2        
+  IL_0c78: call           MapHours::IsBuildingLocked
+  IL_0c7d: brfalse.s      3205
+  IL_0c7f: ldstr          "(CLOSED)"
+  IL_0c84: ret            
+  IL_0c85: ldstr          "(OPEN)"
+  IL_0c8a: ret            
+  IL_0c8b: ldarg.2        
+  IL_0c8c: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0c91: call           DaggerfallWorkshop.Game.PlayerActivate::IsBuildingOpen
+  IL_0c96: brtrue.s       3230
+  IL_0c98: ldstr          "(CLOSED)"
+  IL_0c9d: ret            
+  IL_0c9e: ldstr          "(OPEN)"
+  IL_0ca3: ret            
+
+---- MapHours::GetBuildingHours rva=2aa4
+  maxstack=7 locals_sig=token(0x11000008) size=223
+  IL_0cb0: ldsfld         MapHours::MapHoursSettings
+  IL_0cb5: ldarga.s       argument(0x0002)
+  IL_0cb7: ldflda         DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0cbc: constrained.   typeref:BuildingTypes
+  IL_0cc2: callvirt       System.Object::ToString
+  IL_0cc7: ldstr          "ShowHours"
+  IL_0ccc: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0cd1: brtrue.s       3289
+  IL_0cd3: ldstr          ""
+  IL_0cd8: ret            
+  IL_0cd9: ldarg.2        
+  IL_0cda: ldfld          DaggerfallWorkshop.BuildingSummary::BuildingType
+  IL_0cdf: ldc.i4.s       18
+  IL_0ce1: ceq            
+  IL_0ce3: stloc.0        
+  IL_0ce4: ldsfld         MapHours::MapHoursSettings
+  IL_0ce9: ldstr          "ToolTips"
+  IL_0cee: ldstr          "DontShowHoursForAlwaysAccessible"
+  IL_0cf3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0cf8: brfalse.s      3341
+  IL_0cfa: ldloc.0        
+  IL_0cfb: brtrue.s       3335
+  IL_0cfd: ldarg.0        
+  IL_0cfe: ldarg.1        
+  IL_0cff: ldarg.2        
+  IL_0d00: call           MapHours::IsBuildingAlwaysAccessible
+  IL_0d05: brfalse.s      3341
+  IL_0d07: ldstr          ""
+  IL_0d0c: ret            
+  IL_0d0d: ldloc.0        
+  IL_0d0e: brfalse.s      3401
+  IL_0d10: ldc.i4.5       
+  IL_0d11: newarr         typeref:System.String
+  IL_0d16: dup            
+  IL_0d17: ldc.i4.0       
+  IL_0d18: ldstr          "("
+  IL_0d1d: stelem.ref     
+  IL_0d1e: dup            
+  IL_0d1f: ldc.i4.1       
+  IL_0d20: ldarg.0        
+  IL_0d21: ldc.i4.0       
+  IL_0d22: call           MapHours::ConvertTime
+  IL_0d27: stelem.ref     
+  IL_0d28: dup            
+  IL_0d29: ldc.i4.2       
+  IL_0d2a: ldstr          " - "
+  IL_0d2f: stelem.ref     
+  IL_0d30: dup            
+  IL_0d31: ldc.i4.3       
+  IL_0d32: ldarg.0        
+  IL_0d33: ldc.i4.s       25
+  IL_0d35: call           MapHours::ConvertTime
+  IL_0d3a: stelem.ref     
+  IL_0d3b: dup            
+  IL_0d3c: ldc.i4.4       
+  IL_0d3d: ldstr          ")"
+  IL_0d42: stelem.ref     
+  IL_0d43: call           System.String::Concat
+  IL_0d48: ret            
+  IL_0d49: ldc.i4.5       
+  IL_0d4a: newarr         typeref:System.String
+  IL_0d4f: dup            
+  IL_0d50: ldc.i4.0       
+  IL_0d51: ldstr          "("
+  IL_0d56: stelem.ref     
+  IL_0d57: dup            
+  IL_0d58: ldc.i4.1       
+  IL_0d59: ldarg.0        
+  IL_0d5a: ldarg.0        
+  IL_0d5b: ldarg.1        
+  IL_0d5c: ldarg.2        
+  IL_0d5d: call           MapHours::GetOpeningHoursInt
+  IL_0d62: call           MapHours::ConvertTime
+  IL_0d67: stelem.ref     
+  IL_0d68: dup            
+  IL_0d69: ldc.i4.2       
+  IL_0d6a: ldstr          " - "
+  IL_0d6f: stelem.ref     
+  IL_0d70: dup            
+  IL_0d71: ldc.i4.3       
+  IL_0d72: ldarg.0        
+  IL_0d73: ldarg.0        
+  IL_0d74: ldarg.1        
+  IL_0d75: ldarg.2        
+  IL_0d76: call           MapHours::GetClosingHoursInt
+  IL_0d7b: call           MapHours::ConvertTime
+  IL_0d80: stelem.ref     
+  IL_0d81: dup            
+  IL_0d82: ldc.i4.4       
+  IL_0d83: ldstr          ")"
+  IL_0d88: stelem.ref     
+  IL_0d89: call           System.String::Concat
+  IL_0d8e: ret            
+
+---- MapHours::IsBuildingLocked rva=2b8f
+  maxstack=8 locals_sig=None size=45
+  IL_0d90: ldarg.1        
+  IL_0d91: ldfld          BuildingNameplate::textLabel
+  IL_0d96: callvirt       DaggerfallWorkshop.Game.UserInterface.BaseScreenComponent::get_ToolTipText
+  IL_0d9b: ldsfld         MapHours::locationDungeonName
+  IL_0da0: callvirt       System.String::Equals
+  IL_0da5: brfalse.s      3497
+  IL_0da7: ldc.i4.0       
+  IL_0da8: ret            
+  IL_0da9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0dae: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerActivate
+  IL_0db3: ldarg.2        
+  IL_0db4: callvirt       DaggerfallWorkshop.Game.PlayerActivate::BuildingIsUnlocked
+  IL_0db9: ldc.i4.0       
+  IL_0dba: ceq            
+  IL_0dbc: ret            
+
+---- MapHours::ConvertTime rva=2bc0
+  maxstack=6 locals_sig=token(0x11000009) size=80
+  IL_0dcc: ldarg.1        
+  IL_0dcd: ldc.i4.s       24
+  IL_0dcf: blt.s          3540
+  IL_0dd1: ldc.i4.0       
+  IL_0dd2: starg.s        argument(0x0001)
+  IL_0dd4: ldsfld         MapHours::MapHoursSettings
+  IL_0dd9: ldstr          "ToolTips"
+  IL_0dde: ldstr          "Use12HourTimeFormatting"
+  IL_0de3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0de8: brfalse.s      3587
+  IL_0dea: ldc.i4.1       
+  IL_0deb: ldc.i4.1       
+  IL_0dec: ldc.i4.1       
+  IL_0ded: ldarg.1        
+  IL_0dee: ldc.i4.0       
+  IL_0def: ldc.i4.0       
+  IL_0df0: newobj         System.DateTime::.ctor
+  IL_0df5: stloc.0        
+  IL_0df6: ldloca.s       local(0x0000)
+  IL_0df8: ldstr          "hh:mm tt"
+  IL_0dfd: call           System.DateTime::ToString
+  IL_0e02: ret            
+  IL_0e03: ldc.i4.1       
+  IL_0e04: ldc.i4.1       
+  IL_0e05: ldc.i4.1       
+  IL_0e06: ldarg.1        
+  IL_0e07: ldc.i4.0       
+  IL_0e08: ldc.i4.0       
+  IL_0e09: newobj         System.DateTime::.ctor
+  IL_0e0e: stloc.0        
+  IL_0e0f: ldloca.s       local(0x0000)
+  IL_0e11: ldstr          "HH:mm"
+  IL_0e16: call           System.DateTime::ToString
+  IL_0e1b: ret            
+
+---- MapHours::IsBuildingSupported rva=2c1c
+  maxstack=3 locals_sig=None size=75
+  IL_0e28: ldsfld         MapHours::MapHoursSettings
+  IL_0e2d: ldarga.s       argument(0x0001)
+  IL_0e2f: constrained.   typeref:BuildingTypes
+  IL_0e35: callvirt       System.Object::ToString
+  IL_0e3a: ldstr          "ShowHours"
+  IL_0e3f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0e44: brtrue.s       3684
+  IL_0e46: ldsfld         MapHours::MapHoursSettings
+  IL_0e4b: ldarga.s       argument(0x0001)
+  IL_0e4d: constrained.   typeref:BuildingTypes
+  IL_0e53: callvirt       System.Object::ToString
+  IL_0e58: ldstr          "ShowOpenClosed"
+  IL_0e5d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0e62: brfalse.s      3686
+  IL_0e64: ldc.i4.1       
+  IL_0e65: ret            
+  IL_0e66: ldarg.0        
+  IL_0e67: ldarg.1        
+  IL_0e68: call           MapHours::IsQualityTextSupported
+  IL_0e6d: brfalse.s      3697
+  IL_0e6f: ldc.i4.1       
+  IL_0e70: ret            
+  IL_0e71: ldc.i4.0       
+  IL_0e72: ret            
+
+---- MapHours::.ctor rva=2c73
+  maxstack=8 locals_sig=None size=7
+  IL_0e74: ldarg.0        
+  IL_0e75: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0e7a: ret            
+
+---- MapHours::.cctor rva=2c7c
+  maxstack=3 locals_sig=None size=79
+  IL_0e88: newobj         ::.ctor
+  IL_0e8d: stsfld         MapHours::buildingsList
+  IL_0e92: newobj         ::.ctor
+  IL_0e97: stsfld         MapHours::debugHelper
+  IL_0e9c: ldc.i4.0       
+  IL_0e9d: stsfld         MapHours::justOpenedMap
+  IL_0ea2: ldnull         
+  IL_0ea3: stsfld         MapHours::locationDungeonName
+  IL_0ea8: ldc.i4.s       18
+  IL_0eaa: newarr         typeref:System.Byte
+  IL_0eaf: dup            
+  IL_0eb0: ldtoken        <PrivateImplementationDetails>::3DE5130E8CBB15743D60F5FCB51F8F98E5B54B80
+  IL_0eb5: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0eba: stsfld         MapHours::openHours
+  IL_0ebf: ldc.i4.s       18
+  IL_0ec1: newarr         typeref:System.Byte
+  IL_0ec6: dup            
+  IL_0ec7: ldtoken        <PrivateImplementationDetails>::03A5A5F9191D3EF298ACBDB4008287A5CE0A35A5
+  IL_0ecc: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0ed1: stsfld         MapHours::closeHours
+  IL_0ed6: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['03A5A5F9191D3EF298ACBDB4008287A5CE0A35A5', '3DE5130E8CBB15743D60F5FCB51F8F98E5B54B80'])
+==== TYPE .__StaticArrayInitTypeSize=18 (fields: [])

@@ -1,0 +1,159 @@
+Quest: AZCULTEXITCITY_ORDINARYGOOD4
+    DisplayName: SIGIL Ordinary Encounter 4 - Good (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Small battle between mercenaries from __location_ 
+<ce> and creatures of %crn wilderness begins
+
+Message:  1021
+<ce> Thanks for your help, %ra. %god bless you.
+<--->
+<ce> Traveling around the %crn without attracting
+<ce> attention is getting harder and harder.
+<--->
+<ce> Thanks!
+<--->
+<ce> I'll need a drink in __place_ after that.
+
+ 
+QBN:
+Place _location_ remote fighters
+Place _place_ remote tavern
+Foe _ally11_ is Monk
+Foe _ally12_ is Monk
+Foe _ally21_ is Rogue_Rider	
+Foe _ally22_ is Bard
+Foe _foe21_ is Giant
+Foe _foe22_ is Grizzley_bear
+
+Clock _cooldown_ 00:25
+Clock _wave_ 00:01
+
+---- Quest startup
+    start timer _cooldown_
+    start timer _wave_
+    create foe _ally11_ every 0 minutes 1 times with 100% success
+    create foe _ally12_ every 0 minutes 1 times with 100% success
+    create foe _ally21_ every 0 minutes 1 times with 100% success
+    create foe _ally22_ every 0 minutes 1 times with 100% success
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _ally11_ infighting true
+    change foe _ally12_ infighting true
+    change foe _ally21_ infighting true
+    change foe _ally22_ infighting true
+    change foe _ally11_ team 1
+    change foe _ally12_ team 1
+    change foe _ally21_ team 1
+    change foe _ally22_ team 1
+    clear _teamfight_
+
+_wave_ task:
+    say 1020
+    start task _teamfight2_
+    create foe _foe21_ every 0 minutes 1 times with 100% success
+    create foe _foe22_ every 0 minutes 1 times with 100% success
+
+_teamfight2_ task:
+    daily from 00:00 to 23:59
+    change foe _foe21_ infighting true
+    change foe _foe22_ infighting true
+    change foe _foe21_ team 0
+    change foe _foe22_ team 0
+    clear _teamfight2_
+
+_click1_ task:
+    clicked foe _ally11_
+
+_click2_ task:
+    clicked foe _ally12_
+
+_click3_ task:
+    clicked foe _ally21_
+
+_click4_ task:
+    clicked foe _ally22_
+
+_killen3_ task:
+    killed 1 _foe21_ 
+
+_killen4_ task:
+    killed 1 _foe22_
+
+_pac_ task:
+    when _killen3_ and _killen4_
+    restrain foe _ally11_
+    restrain foe _ally12_
+    restrain foe _ally21_
+    restrain foe _ally22_
+
+_talk1_ task:
+    when _killen3_ and _killen4_ and _click1_
+    say 1021
+    clear _talk1_
+
+_talk2_ task:
+    when _killen3_ and _killen4_ and _click2_
+    say 1021
+    clear _talk2_
+
+_talk3_ task:
+    when _killen3_ and _killen4_ and _click3_
+    say 1021
+    clear _talk3_
+
+_talk4_ task:
+    when _killen3_ and _killen4_ and _click4_
+    say 1021
+    clear _talk4_
+
+_injury11_ task:
+    injured _ally11_
+    cast Heal spell on _ally11_
+    cast Shield spell on _ally11_
+    cast Orc_Strength spell on _ally11_
+    clear _injury11_
+
+_injury12_ task:
+    injured _ally12_
+    cast Heal spell on _ally12_
+    cast Shield spell on _ally12_
+    cast Orc_Strength spell on _ally12_
+    clear _injury12_
+
+_injury21_ task:
+    injured _ally21_
+    cast Feet_of_Notorgo spell on _ally21_
+    cast Orc_Strength spell on _ally21_
+    cast Shield spell on _ally21_
+    cast Heal spell on _ally21_
+    clear _injury21_
+
+_injury22_ task:
+    injured _ally22_
+    cast Feet_of_Notorgo spell on _ally22_
+    cast Orc_Strength spell on _ally22_
+    cast Shield spell on _ally22_
+    cast Heal spell on _ally22_
+    clear _injury22_
+
+_cooldown_ task:
+    end quest

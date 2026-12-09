@@ -1,0 +1,786 @@
+{
+    "FactionId": 0,
+    "BuildingType": 18,
+    "Quality": 5,
+    "NameSeed": 0,
+    "RmbSubRecord": {
+        "XPos": 3679,
+        "ZPos": 2728,
+        "YRotation": -255,
+        "Exterior": {
+            "Header": {
+                "Num3dObjectRecords": 2,
+                "NumFlatObjectRecords": 0,
+                "NumSection3Records": 0,
+                "NumPeopleRecords": 0,
+                "NumDoorRecords": 0
+            },
+            "Block3dObjectRecords": [
+                {
+                    "ModelId": "503",
+                    "ModelIdNum": 503,
+                    "ObjectType": 4,
+                    "XPos": -256,
+                    "YPos": 0,
+                    "ZPos": -187,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                }
+            ],
+            "BlockFlatObjectRecords": [],
+            "BlockSection3Records": [],
+            "BlockPeopleRecords": [],
+            "BlockDoorRecords": []
+        },
+        "Interior": {
+            "Header": {
+                "Num3dObjectRecords": 10,
+                "NumFlatObjectRecords": 8,
+                "NumSection3Records": 9,
+                "NumPeopleRecords": 1,
+                "NumDoorRecords": 2
+            },
+            "Block3dObjectRecords": [
+                {
+                    "ModelId": "41000",
+                    "ModelIdNum": 41000,
+                    "ObjectType": 3,
+                    "XPos": -244,
+                    "YPos": 0,
+                    "ZPos": 10,
+                    "XRotation": 0,
+                    "YRotation": -2036,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41000",
+                    "ModelIdNum": 41000,
+                    "ObjectType": 3,
+                    "XPos": -151,
+                    "YPos": 0,
+                    "ZPos": 16,
+                    "XRotation": 0,
+                    "YRotation": -1012,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41003",
+                    "ModelIdNum": 41003,
+                    "ObjectType": 3,
+                    "XPos": -397,
+                    "YPos": 2,
+                    "ZPos": -401,
+                    "XRotation": 0,
+                    "YRotation": -244,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41017",
+                    "ModelIdNum": 41017,
+                    "ObjectType": 3,
+                    "XPos": -80,
+                    "YPos": 2,
+                    "ZPos": -401,
+                    "XRotation": 0,
+                    "YRotation": -1524,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41112",
+                    "ModelIdNum": 41112,
+                    "ObjectType": 3,
+                    "XPos": -427,
+                    "YPos": 1,
+                    "ZPos": -192,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41105",
+                    "ModelIdNum": 41105,
+                    "ObjectType": 3,
+                    "XPos": -368,
+                    "YPos": 2,
+                    "ZPos": -204,
+                    "XRotation": 0,
+                    "YRotation": -449,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3002",
+                    "ModelIdNum": 3002,
+                    "ObjectType": 13,
+                    "XPos": 57,
+                    "YPos": -62,
+                    "ZPos": -194,
+                    "XRotation": 0,
+                    "YRotation": 0,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "1328",
+                    "ModelIdNum": 1328,
+                    "ObjectType": 13,
+                    "XPos": 68,
+                    "YPos": 1,
+                    "ZPos": -409,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": 16,
+                    "YPos": -62,
+                    "ZPos": 20,
+                    "XRotation": 0,
+                    "YRotation": -1792,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -413,
+                    "YPos": -62,
+                    "ZPos": -409,
+                    "XRotation": 0,
+                    "YRotation": -768,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -83,
+                    "YPos": -62,
+                    "ZPos": 61,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -314,
+                    "YPos": -62,
+                    "ZPos": -450,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -454,
+                    "YPos": -62,
+                    "ZPos": -79,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -315,
+                    "YPos": -62,
+                    "ZPos": 61,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -82,
+                    "YPos": -62,
+                    "ZPos": -450,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -454,
+                    "YPos": -62,
+                    "ZPos": -311,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": -414,
+                    "YPos": -62,
+                    "ZPos": 20,
+                    "XRotation": 0,
+                    "YRotation": -1280,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3004",
+                    "ModelIdNum": 3004,
+                    "ObjectType": 13,
+                    "XPos": 17,
+                    "YPos": -62,
+                    "ZPos": -409,
+                    "XRotation": 0,
+                    "YRotation": -256,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3018",
+                    "ModelIdNum": 3018,
+                    "ObjectType": 13,
+                    "XPos": -199,
+                    "YPos": -62,
+                    "ZPos": 61,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3018",
+                    "ModelIdNum": 3018,
+                    "ObjectType": 13,
+                    "XPos": -198,
+                    "YPos": -62,
+                    "ZPos": -450,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3018",
+                    "ModelIdNum": 3018,
+                    "ObjectType": 13,
+                    "XPos": -454,
+                    "YPos": -62,
+                    "ZPos": -195,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -202,
+                    "YPos": -186,
+                    "ZPos": -46,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": -170
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -202,
+                    "YPos": -314,
+                    "ZPos": -267,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": -170
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -203,
+                    "YPos": -186,
+                    "ZPos": -340,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -203,
+                    "YPos": -314,
+                    "ZPos": -119,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": 1,
+                    "YPos": -154,
+                    "ZPos": -349,
+                    "XRotation": 0,
+                    "YRotation": -256,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -397,
+                    "YPos": -154,
+                    "ZPos": -347,
+                    "XRotation": 0,
+                    "YRotation": -768,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -357,
+                    "YPos": -186,
+                    "ZPos": -77,
+                    "XRotation": 0,
+                    "YRotation": -1280,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": 1,
+                    "YPos": -154,
+                    "ZPos": -43,
+                    "XRotation": 0,
+                    "YRotation": -1792,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -344,
+                    "YPos": -186,
+                    "ZPos": -195,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": -1877
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -123,
+                    "YPos": -314,
+                    "ZPos": -195,
+                    "XRotation": 0,
+                    "YRotation": 0,
+                    "ZRotation": -170
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -54,
+                    "YPos": -186,
+                    "ZPos": -193,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": -170
+                },
+                {
+                    "ModelId": "2008",
+                    "ModelIdNum": 2008,
+                    "ObjectType": 13,
+                    "XPos": -275,
+                    "YPos": -314,
+                    "ZPos": -193,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": -170
+                },
+                {
+                    "ModelId": "41811",
+                    "ModelIdNum": 41811,
+                    "ObjectType": 3,
+                    "XPos": -418,
+                    "YPos": 1,
+                    "ZPos": -77,
+                    "XRotation": 0,
+                    "YRotation": -1621,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3017",
+                    "ModelIdNum": 3017,
+                    "ObjectType": 13,
+                    "XPos": -1,
+                    "YPos": 2,
+                    "ZPos": -78,
+                    "XRotation": 0,
+                    "YRotation": 0,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "3016",
+                    "ModelIdNum": 3016,
+                    "ObjectType": 13,
+                    "XPos": 57,
+                    "YPos": -62,
+                    "ZPos": -310,
+                    "XRotation": 0,
+                    "YRotation": 0,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -13,
+                    "YPos": 3,
+                    "ZPos": -427,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -432,
+                    "YPos": 3,
+                    "ZPos": -380,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -384,
+                    "YPos": 3,
+                    "ZPos": 41,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": 36,
+                    "YPos": 3,
+                    "ZPos": -8,
+                    "XRotation": 0,
+                    "YRotation": 0,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -13,
+                    "YPos": 3,
+                    "ZPos": -88,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -93,
+                    "YPos": 3,
+                    "ZPos": -380,
+                    "XRotation": 0,
+                    "YRotation": -1024,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -384,
+                    "YPos": 3,
+                    "ZPos": -300,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "4003",
+                    "ModelIdNum": 4003,
+                    "ObjectType": 13,
+                    "XPos": -306,
+                    "YPos": 3,
+                    "ZPos": -8,
+                    "XRotation": 0,
+                    "YRotation": 0,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41116",
+                    "ModelIdNum": 41116,
+                    "ObjectType": 3,
+                    "XPos": 7,
+                    "YPos": 0,
+                    "ZPos": 15,
+                    "XRotation": 0,
+                    "YRotation": -1280,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41124",
+                    "ModelIdNum": 41124,
+                    "ObjectType": 0,
+                    "XPos": -442,
+                    "YPos": -32,
+                    "ZPos": -305,
+                    "XRotation": 0,
+                    "YRotation": -512,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41100",
+                    "ModelIdNum": 41100,
+                    "ObjectType": 0,
+                    "XPos": -280,
+                    "YPos": -14,
+                    "ZPos": -418,
+                    "XRotation": 0,
+                    "YRotation": -256,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41240",
+                    "ModelIdNum": 41240,
+                    "ObjectType": 0,
+                    "XPos": -200,
+                    "YPos": -34,
+                    "ZPos": 23,
+                    "XScale": 0.5,
+                    "YScale": 0.5,
+                    "ZScale": 0.4,
+                    "XRotation": 0,
+                    "YRotation": -1536,
+                    "ZRotation": 0
+                },
+                {
+                    "ModelId": "41240",
+                    "ModelIdNum": 41240,
+                    "ObjectType": 0,
+                    "XPos": -185,
+                    "YPos": -34,
+                    "ZPos": -46,
+                    "XScale": 0.5,
+                    "YScale": 0.5,
+                    "ZScale": 0.4,
+                    "XRotation": 0,
+                    "YRotation": -1365,
+                    "ZRotation": 0
+                }
+            ],
+            "BlockFlatObjectRecords": [
+                {
+                    "Position": 0,
+                    "XPos": 6,
+                    "YPos": -6,
+                    "ZPos": -225,
+                    "TextureArchive": 199,
+                    "TextureRecord": 8,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -203,
+                    "YPos": 0,
+                    "ZPos": -203,
+                    "TextureArchive": 210,
+                    "TextureRecord": 1,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -74,
+                    "YPos": 0,
+                    "ZPos": 31,
+                    "TextureArchive": 205,
+                    "TextureRecord": 0,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -24,
+                    "YPos": 0,
+                    "ZPos": -398,
+                    "TextureArchive": 205,
+                    "TextureRecord": 17,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": 2,
+                    "YPos": -2,
+                    "ZPos": -378,
+                    "TextureArchive": 205,
+                    "TextureRecord": 19,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -417,
+                    "YPos": -28,
+                    "ZPos": -225,
+                    "TextureArchive": 210,
+                    "TextureRecord": 4,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -435,
+                    "YPos": -28,
+                    "ZPos": -225,
+                    "TextureArchive": 205,
+                    "TextureRecord": 12,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -425,
+                    "YPos": -27,
+                    "ZPos": -171,
+                    "TextureArchive": 200,
+                    "TextureRecord": 0,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -362,
+                    "YPos": -24,
+                    "ZPos": -216,
+                    "TextureArchive": 218,
+                    "TextureRecord": 4,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -117,
+                    "YPos": 0,
+                    "ZPos": -374,
+                    "TextureArchive": 218,
+                    "TextureRecord": 1,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": 5,
+                    "YPos": 0,
+                    "ZPos": -55,
+                    "TextureArchive": 204,
+                    "TextureRecord": 1,
+                    "FactionID": 0,
+                    "Flags": 0
+                },
+                {
+                    "Position": 0,
+                    "XPos": -326,
+                    "YPos": -1,
+                    "ZPos": -380,
+                    "TextureArchive": 210,
+                    "TextureRecord": 20,
+                    "FactionID": 0,
+                    "Flags": 0
+                }
+            ],
+            "BlockSection3Records": [
+                {
+                    "XPos": -128,
+                    "YPos": 0,
+                    "ZPos": -64
+                },
+                {
+                    "XPos": -128,
+                    "YPos": 0,
+                    "ZPos": 64
+                },
+                {
+                    "XPos": -128,
+                    "YPos": 0,
+                    "ZPos": 192
+                },
+                {
+                    "XPos": 0,
+                    "YPos": 0,
+                    "ZPos": 192
+                },
+                {
+                    "XPos": 128,
+                    "YPos": 0,
+                    "ZPos": 192
+                },
+                {
+                    "XPos": 0,
+                    "YPos": 0,
+                    "ZPos": 64
+                },
+                {
+                    "XPos": 128,
+                    "YPos": 0,
+                    "ZPos": 64
+                },
+                {
+                    "XPos": 128,
+                    "YPos": 0,
+                    "ZPos": -64
+                },
+                {
+                    "XPos": 0,
+                    "YPos": 0,
+                    "ZPos": -64
+                }
+            ],
+            "BlockPeopleRecords": [
+                {
+                    "Position": 6157,
+                    "XPos": -339,
+                    "YPos": -1,
+                    "ZPos": -94,
+                    "TextureArchive": 184,
+                    "TextureRecord": 5,
+                    "FactionID": 0,
+                    "Flags": 33
+                },
+                {
+                    "Position": 6158,
+                    "XPos": -159,
+                    "YPos": 0,
+                    "ZPos": -402,
+                    "TextureArchive": 182,
+                    "TextureRecord": 20,
+                    "FactionID": 0,
+                    "Flags": 0
+                }
+            ],
+            "BlockDoorRecords": []
+        }
+    },
+    "AutoMapData": null
+}

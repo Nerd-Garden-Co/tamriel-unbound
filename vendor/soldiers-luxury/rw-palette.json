@@ -1,0 +1,421 @@
+{
+  "format": "tuo-rw-palette",
+  "pack": "soldiers-luxury",
+  "version": "1.3",
+  "law": "src/scenes/modWorldData.js (the loose WorldData arm) - the RW World lane opens and edits the files themselves",
+  "record": {
+    "placed_by": "rw",
+    "kit": "<id>",
+    "edit": "the RW World lane opens the asset file; a saved edit is the file (pack kind world)"
+  },
+  "kits": [
+    {
+      "id": "soldiers-luxury.custga17-512-building0",
+      "kind": "building",
+      "title": "CUSTGA17.RMB record 0 (BLOCKS.BSA 512)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/CUSTGA17.RMB-512-building0.json"
+      ],
+      "target": "block CUSTGA17.RMB at BLOCKS.BSA index 512, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 19,
+        "interiorModels": 90
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighaa00-672-building16",
+      "kind": "building",
+      "title": "FIGHAA00.RMB record 16 (BLOCKS.BSA 672)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHAA00.RMB-672-building16.json"
+      ],
+      "target": "block FIGHAA00.RMB at BLOCKS.BSA index 672, record 16",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 7,
+        "interiorModels": 80
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighaa01-804-building0",
+      "kind": "building",
+      "title": "FIGHAA01.RMB record 0 (BLOCKS.BSA 804)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHAA01.RMB-804-building0.json"
+      ],
+      "target": "block FIGHAA01.RMB at BLOCKS.BSA index 804, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 7,
+        "interiorModels": 81
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighaa02-676-building11",
+      "kind": "building",
+      "title": "FIGHAA02.RMB record 11 (BLOCKS.BSA 676)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHAA02.RMB-676-building11.json"
+      ],
+      "target": "block FIGHAA02.RMB at BLOCKS.BSA index 676, record 11",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 7,
+        "interiorModels": 80
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighbl00-677-building0",
+      "kind": "building",
+      "title": "FIGHBL00.RMB record 0 (BLOCKS.BSA 677)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHBL00.RMB-677-building0.json"
+      ],
+      "target": "block FIGHBL00.RMB at BLOCKS.BSA index 677, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 41,
+        "buildingType": 14,
+        "quality": 7,
+        "interiorModels": 80
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighbm00-705-building0",
+      "kind": "building",
+      "title": "FIGHBM00.RMB record 0 (BLOCKS.BSA 705)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHBM00.RMB-705-building0.json"
+      ],
+      "target": "block FIGHBM00.RMB at BLOCKS.BSA index 705, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 7,
+        "interiorModels": 80
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighgl00-106-building0",
+      "kind": "building",
+      "title": "FIGHGL00.RMB record 0 (BLOCKS.BSA 106)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHGL00.RMB-106-building0.json"
+      ],
+      "target": "block FIGHGL00.RMB at BLOCKS.BSA index 106, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 41,
+        "buildingType": 14,
+        "quality": 7,
+        "interiorModels": 80
+      }
+    },
+    {
+      "id": "soldiers-luxury.fighgm00-113-building0",
+      "kind": "building",
+      "title": "FIGHGM00.RMB record 0 (BLOCKS.BSA 113)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/FIGHGM00.RMB-113-building0.json"
+      ],
+      "target": "block FIGHGM00.RMB at BLOCKS.BSA index 113, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 7,
+        "interiorModels": 80
+      }
+    },
+    {
+      "id": "soldiers-luxury.kcanbl00-714-building0",
+      "kind": "building",
+      "title": "KCANBL00.RMB record 0 (BLOCKS.BSA 714)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KCANBL00.RMB-714-building0.json"
+      ],
+      "target": "block KCANBL00.RMB at BLOCKS.BSA index 714, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 9,
+        "interiorModels": 88
+      }
+    },
+    {
+      "id": "soldiers-luxury.kcangl00-123-building7",
+      "kind": "building",
+      "title": "KCANGL00.RMB record 7 (BLOCKS.BSA 123)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KCANGL00.RMB-123-building7.json"
+      ],
+      "target": "block KCANGL00.RMB at BLOCKS.BSA index 123, record 7",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 9,
+        "interiorModels": 88
+      }
+    },
+    {
+      "id": "soldiers-luxury.kdraal00-379-building15",
+      "kind": "building",
+      "title": "KDRAAL00.RMB record 15 (BLOCKS.BSA 379)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KDRAAL00.RMB-379-building15.json"
+      ],
+      "target": "block KDRAAL00.RMB at BLOCKS.BSA index 379, record 15",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 10,
+        "interiorModels": 87
+      }
+    },
+    {
+      "id": "soldiers-luxury.kdraal01-275-building14",
+      "kind": "building",
+      "title": "KDRAAL01.RMB record 14 (BLOCKS.BSA 275)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KDRAAL01.RMB-275-building14.json"
+      ],
+      "target": "block KDRAAL01.RMB at BLOCKS.BSA index 275, record 14",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 10,
+        "interiorModels": 87
+      }
+    },
+    {
+      "id": "soldiers-luxury.kflaal00-791-building0",
+      "kind": "building",
+      "title": "KFLAAL00.RMB record 0 (BLOCKS.BSA 791)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KFLAAL00.RMB-791-building0.json"
+      ],
+      "target": "block KFLAAL00.RMB at BLOCKS.BSA index 791, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 0,
+        "interiorModels": 86
+      }
+    },
+    {
+      "id": "soldiers-luxury.kflaal01-606-building16",
+      "kind": "building",
+      "title": "KFLAAL01.RMB record 16 (BLOCKS.BSA 606)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KFLAAL01.RMB-606-building16.json"
+      ],
+      "target": "block KFLAAL01.RMB at BLOCKS.BSA index 606, record 16",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 10,
+        "interiorModels": 86
+      }
+    },
+    {
+      "id": "soldiers-luxury.khawbl00-499-building0",
+      "kind": "building",
+      "title": "KHAWBL00.RMB record 0 (BLOCKS.BSA 499)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KHAWBL00.RMB-499-building0.json"
+      ],
+      "target": "block KHAWBL00.RMB at BLOCKS.BSA index 499, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 11,
+        "interiorModels": 90
+      }
+    },
+    {
+      "id": "soldiers-luxury.kowlal00-808-building0",
+      "kind": "building",
+      "title": "KOWLAL00.RMB record 0 (BLOCKS.BSA 808)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KOWLAL00.RMB-808-building0.json"
+      ],
+      "target": "block KOWLAL00.RMB at BLOCKS.BSA index 808, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 10,
+        "interiorModels": 87
+      }
+    },
+    {
+      "id": "soldiers-luxury.kowlal01-809-building17",
+      "kind": "building",
+      "title": "KOWLAL01.RMB record 17 (BLOCKS.BSA 809)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KOWLAL01.RMB-809-building17.json"
+      ],
+      "target": "block KOWLAL01.RMB at BLOCKS.BSA index 809, record 17",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 12,
+        "interiorModels": 87
+      }
+    },
+    {
+      "id": "soldiers-luxury.kraval00-802-building18",
+      "kind": "building",
+      "title": "KRAVAL00.RMB record 18 (BLOCKS.BSA 802)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KRAVAL00.RMB-802-building18.json"
+      ],
+      "target": "block KRAVAL00.RMB at BLOCKS.BSA index 802, record 18",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 14,
+        "quality": 12,
+        "interiorModels": 83
+      }
+    },
+    {
+      "id": "soldiers-luxury.kraval01-472-building2",
+      "kind": "building",
+      "title": "KRAVAL01.RMB record 2 (BLOCKS.BSA 472)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KRAVAL01.RMB-472-building2.json"
+      ],
+      "target": "block KRAVAL01.RMB at BLOCKS.BSA index 472, record 2",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 10,
+        "interiorModels": 83
+      }
+    },
+    {
+      "id": "soldiers-luxury.krosal00-810-building18",
+      "kind": "building",
+      "title": "KROSAL00.RMB record 18 (BLOCKS.BSA 810)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KROSAL00.RMB-810-building18.json"
+      ],
+      "target": "block KROSAL00.RMB at BLOCKS.BSA index 810, record 18",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 12,
+        "interiorModels": 85
+      }
+    },
+    {
+      "id": "soldiers-luxury.krosal01-596-building0",
+      "kind": "building",
+      "title": "KROSAL01.RMB record 0 (BLOCKS.BSA 596)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KROSAL01.RMB-596-building0.json"
+      ],
+      "target": "block KROSAL01.RMB at BLOCKS.BSA index 596, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 0,
+        "interiorModels": 85
+      }
+    },
+    {
+      "id": "soldiers-luxury.kscaal00-473-building0",
+      "kind": "building",
+      "title": "KSCAAL00.RMB record 0 (BLOCKS.BSA 473)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KSCAAL00.RMB-473-building0.json"
+      ],
+      "target": "block KSCAAL00.RMB at BLOCKS.BSA index 473, record 0",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 0,
+        "interiorModels": 89
+      }
+    },
+    {
+      "id": "soldiers-luxury.kscaal01-412-building19",
+      "kind": "building",
+      "title": "KSCAAL01.RMB record 19 (BLOCKS.BSA 412)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KSCAAL01.RMB-412-building19.json"
+      ],
+      "target": "block KSCAAL01.RMB at BLOCKS.BSA index 412, record 19",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 12,
+        "interiorModels": 89
+      }
+    },
+    {
+      "id": "soldiers-luxury.kwhegl00-47-building15",
+      "kind": "building",
+      "title": "KWHEGL00.RMB record 15 (BLOCKS.BSA 47)",
+      "law": "worldDataReplacement.js getBuildingReplacementData (ReplaceRmbBlockBuildingData: the record's two halves and its building data)",
+      "assets": [
+        "vendor/soldiers-luxury/WorldData/KWHEGL00.RMB-47-building15.json"
+      ],
+      "target": "block KWHEGL00.RMB at BLOCKS.BSA index 47, record 15",
+      "settings": {},
+      "record": {
+        "factionId": 0,
+        "buildingType": 11,
+        "quality": 7,
+        "interiorModels": 87
+      }
+    }
+  ]
+}

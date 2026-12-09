@@ -1,0 +1,81 @@
+Quest: BWENC000
+DisplayName: Basic Wilderness Encounters Start
+
+QRC:
+  
+
+QBN:
+
+Clock _delay_ 04:00 10:00
+Clock _teleportcooldown_ 02:00 03:00
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+
+variable _encounter_
+variable _teleported_
+
+_teleportcheck_ task:
+	setvar _teleported_
+	start timer _teleportcooldown_
+
+_teleportcooldown_ task:
+	clear _teleportcheck_
+	clear _teleported_
+
+_exitsanywhere_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits farmhome
+	when pc exits hamlet
+	when pc exits cult
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+	when pc exits poorhome
+	when pc exits graveyard
+	when pc exits keep
+	when pc exits labyrinth
+	when pc exits ruin
+	when pc exits coven
+	clear _entersanywhere_
+	start timer _delay_
+
+_entersanywhere_ task:
+	when pc enters city
+	when pc enters village
+	when pc enters farmhome
+	when pc enters hamlet
+	when pc enters cult
+	when pc enters templehome
+	when pc enters wealthyhome
+	when pc enters tavernhome
+	when pc enters poorhome
+	when pc enters graveyard
+	when pc enters keep
+	when pc enters labyrinth
+	when pc enters ruin
+	when pc enters coven
+	clear _exitsanywhere_
+	clear _delay_
+
+_delay_ task:
+	setvar _encounter_
+
+_daytime_ task:
+	daily from 06:00 to 18:00
+
+_nighttime_ task:
+	when not _daytime_
+
+_dayencounter_ task:
+    when _daytime_ and _encounter_ and not _teleported_
+    start quest BWENC002
+	start quest BWENC000
+	end quest
+
+_nightencounter_ task:
+    when _nighttime_ and _encounter_ and not _teleported_
+    start quest BWENC003
+	start quest BWENC000
+	end quest

@@ -1,0 +1,125 @@
+Quest: AZCULTNEW_TRAINERWITCH
+DisplayName: SIGIL New Encounter - Witch Trainer 
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>           Now you know a little more about a culture that
+<ce>                          is foreign to you.
+<ce>
+<ce>         Have a safe journey and may the danger pass you by.
+
+Message:  1005
+<ce>       You see a woman in tattered armour praying. She quickly
+<ce>     notices you and scrutinises you closely. Her gaze turns cold
+<ce>    inside you. Apparently this is a member of the witches' coven!
+<ce>    The witch then stands up and stares calmly into the distance.
+<ce>
+<ce>       Though dangerous, she doesn't seem hostile and can teach
+<ce>                        you a rare knowledge.
+
+Message:  1006
+<ce>      Hmm, you don't appear to be a bandit or one of the priests
+<ce>      who are so fond of annoying us. That makes me happy. I'm a
+<ce>    member of the witch coven, and I'm temporarily in the %crn on
+<ce>      personal business. Soon my trail will be cold here, but in
+<ce>         the meantime I meditate and rest from my long trek.
+<ce>
+<ce>        I can tell you stories of creatures from Oblivion and
+<ce>        what I have heard from other witches to pass the time.
+<ce>               Perhaps you will learn new things about
+<ce>                      Daedra and their language.
+
+Message:  1007
+<ce>                          As you wish, %ra.
+<ce>                  I wish you an interesting journey.
+
+Message:  1008
+<ce>           The witch bounced away from you and disappeared
+<ce>                      in a cloud of green smoke.
+<ce>
+<ce>               After a few seconds, you feel a surge of
+<ce>         magical energy nearby and hear a loud hissing sound.
+
+Message:  1009
+<ce>      Hmm, you don't appear to be a bandit or one of the priests
+<ce>      who are so fond of annoying us. That makes me happy. I'm a
+<ce>    member of the witch coven, and I'm temporarily in the %crn on
+<ce>      personal business. Soon my trail will be cold here, but in
+<ce>         the meantime I meditate and rest from my long trek.
+<ce>
+<ce>         I can tell you about orc culture, their attitude to
+<ce>         honour and how to earn their trust as an interesting
+<ce>           way to pass the time. Perhaps you will learn new
+<ce>                things about orcs and their language.
+
+QBN:
+
+---- Quest startup
+
+Clock _cooldown_ 00:18
+Clock _talking_ 00:00
+
+Foe _trainer_ is 1 Witch_Defender
+Foe _punishment_ is 1 Medusa
+
+-- Quest start-up:
+    start timer _talking_
+    start timer _cooldown_
+    pick one of _A1_ _A2_
+    create foe _trainer_ every 0 minutes 1 times with 100% success
+    restrain foe _trainer_
+    cast Shield spell on _trainer_
+    cast Spell_Resistance spell on _trainer_
+
+variable _A1_
+variable _A2_
+
+_talking_ task:
+    say 1005
+
+_clicknpc_ task:
+    clicked foe _trainer_
+
+_trainerclicked1_ task:
+    when _clicknpc_ and _A1_
+    prompt 1006 yes _train1_ no _no_
+    clear _trainerclicked1_
+
+_trainerclicked2_ task:
+    when _clicknpc_ and _A2_
+    prompt 1009 yes _train2_ no _no_
+    clear _trainerclicked2_
+
+_cooldown_ task:
+    remove foe _trainer_
+    end quest
+
+_no_ task:
+    say 1007
+
+_train1_ task:
+    train pc Daedric
+    remove foe _trainer_
+
+_train2_ task:
+    train pc Orcish
+    remove foe _trainer_
+
+_injury1_ task:
+    injured _trainer_
+    remove foe _trainer_
+    say 1008
+    create foe _punishment_ every 0 minutes 1 times with 100% success

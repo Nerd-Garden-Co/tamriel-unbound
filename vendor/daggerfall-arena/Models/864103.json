@@ -1,0 +1,18 @@
+{
+ "model": 864103,
+ "mesh": "model60506-node",
+ "frame": "the prefab root's - Unity's, so the port's model space (the classic model's own, turned `pieces[0].turn`)",
+ "source": {"vertices":137,"triangles":61,"submeshes":4,"aabb":{"center":[0,0.3989245295524597,0.0056640468537807465],"extent":[1.7499979734420776,1.7249984741210938,0.12500004470348358]}},
+ "uv": "the classic record's, every corner to a whole repeat (15 of 61 triangles hold a corner moved by whole repeats); the textures REPEAT, so it draws the same pixel",
+ "collider": {"kind":"box","size":[3.4999959468841553,3.4499969482421875,0.25000008940696716],"center":[0,0.3989245295524597,0.0056640468537807465],"isTrigger":false,"enabled":true},
+ "gate": {"component":"ArenaGate","raiseHeight":3.5,"openingDuration":5,"holdOpenSeconds":2,"closingDuration":5,"openingSound":"SelectClassDrums","closingSound":"SelectClassDrums","volume":1},
+ "slots": [
+  {"archive":90,"record":2,"material":"TEXTURE.090_2-material"},
+  {"archive":90,"record":12,"material":"TEXTURE.090_12-material"},
+  {"archive":67,"record":15,"material":"TEXTURE.067_15-material"},
+  {"archive":0,"record":45,"material":"TEXTURE.000_45-material"}
+ ],
+ "pieces": [
+  {"model":60506,"turn":2,"at":[0,0,0],"keep":"all"}
+ ]
+}

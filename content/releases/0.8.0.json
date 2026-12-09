@@ -1,0 +1,1745 @@
+{
+  "date": null,
+  "highlights": [
+    {
+      "kac": "added",
+      "key": "first-light",
+      "test": "hold",
+      "text": "Every new character wakes in Privateer's Hold. Oswin waits by the fire with a lit torch for you. The dungeons of the Bay stay dark, so carry your light."
+    },
+    {
+      "kac": "fixed",
+      "key": "travel-arrivals",
+      "test": "travel",
+      "text": "Fast travel no longer sets you down inside a building, inside a rock or on a roof. A journey that cannot finish puts you back where you set out and tells you why."
+    },
+    {
+      "kac": "added",
+      "key": "realm-fights",
+      "mode": [
+        "online"
+      ],
+      "server": true,
+      "test": "combat",
+      "text": "On the realm, the server runs the foes of the open world. Blows, arrows and spells land the same for everyone in the fight."
+    },
+    {
+      "kac": "added",
+      "key": "inn-beds",
+      "mode": [
+        "online"
+      ],
+      "server": true,
+      "test": "homes",
+      "text": "On the realm, rent a bed at an inn by the week. Your first two weeks of rent are free, once per account."
+    },
+    {
+      "kac": "changed",
+      "key": "keys-laptop",
+      "test": "keys",
+      "text": "New default keys work on any laptop or Steam Deck keyboard. No action needs a number pad, and keys you set yourself stay as they are."
+    },
+    {
+      "kac": "changed",
+      "key": "map-look",
+      "test": "map",
+      "text": "The travel map (V) has a clearer look: stronger names and borders, larger place marks and text that is easier to read."
+    }
+  ],
+  "kind": "testing",
+  "knownIssues": [
+    {
+      "key": "ki-memory",
+      "test": "smooth",
+      "text": "The desktop app can use 4 to 5 GB of memory in a long session with deep dungeons. We plan to bring it down."
+    },
+    {
+      "key": "ki-exit-hitch",
+      "test": "smooth",
+      "text": "Once in a session, a few seconds after you leave a dungeon, you can see one short hitch while the game tidies its memory. A fix is planned."
+    },
+    {
+      "key": "ki-teleport-fill",
+      "test": "smooth",
+      "text": "After a teleport, the countryside round a town can take some seconds to fill in."
+    },
+    {
+      "key": "ki-publisher",
+      "text": "Windows and macOS can warn on the first start, because the app has no publisher certificate and no Apple signature yet. The macOS build is for Apple Silicon (arm64) only. Each download comes with a signature file to check."
+    },
+    {
+      "key": "ki-offline-only",
+      "text": "Some things in Thine Own Tale are not on the realm yet. They come in later updates."
+    },
+    {
+      "key": "ki-gear",
+      "test": "combat",
+      "text": "On the realm, most bonuses on the gear you wear do not change your blows yet. The Cast When Strikes enchantment of a weapon does count."
+    },
+    {
+      "key": "ki-dispel",
+      "test": "combat",
+      "text": "On the realm, Dispel Undead and Dispel Daedra do not yet destroy foes in the open world. They work in Thine Own Tale. A fix is planned for 0.8.1."
+    },
+    {
+      "key": "ki-leech",
+      "test": "combat",
+      "text": "On the realm, Vampiric and Health Leech weapons do not yet heal you when you strike foes in the open world. They work in Thine Own Tale. A fix is planned for 0.8.1."
+    },
+    {
+      "key": "ki-heals",
+      "test": "combat",
+      "text": "On the realm, potions, food, bandages, rest and temples do not heal you or refill your magicka yet. The game says so and keeps the item. Spells and wands still heal you. These come back in the first patch."
+    },
+    {
+      "key": "ki-inn-chest",
+      "test": "homes",
+      "text": "Only you can open your inn chest for now. Friends at your chest and in your home come in a later update."
+    },
+    {
+      "key": "ki-commissions",
+      "text": "Commissions are not in this test."
+    },
+    {
+      "key": "ki-seats",
+      "text": "Town seats are not in this test."
+    },
+    {
+      "key": "ki-title-unpaid",
+      "text": "The title at the end of one questline is not awarded yet. A fix is planned for 0.8.1."
+    },
+    {
+      "key": "ki-rename",
+      "test": "account",
+      "text": "Staff cannot rename a character yet. In this test, staff deal with an offensive name by a ban. The realm refuses the obvious ones when you make a character."
+    },
+    {
+      "key": "ki-name-filter",
+      "test": "account",
+      "text": "The name filter can refuse a real name of two words when one word is filtered. Such a name on a character from Thine Own Tale cannot change yet. Make a new character, or ask staff."
+    },
+    {
+      "key": "ki-restart-travel",
+      "test": "travel",
+      "text": "After an unplanned restart of the realm, travel again if your blows do not land or the world round you looks empty. To sign out and in again is not enough."
+    },
+    {
+      "key": "ki-health-restart",
+      "test": "report",
+      "text": "After a realm restart, you may come back at full health."
+    },
+    {
+      "key": "ki-near-move",
+      "test": "travel",
+      "text": "After a short move that the game makes for you, other players can see you some way off from where you stand. This stops when you next travel or move far. Your own view and your blows are correct."
+    },
+    {
+      "key": "ki-feel-choice",
+      "test": "settings",
+      "text": "If you set **Gradual Start And Stop** off or **Look Smoothing** to Medium before this update, set it again. That choice was the old default, so the game did not save it."
+    },
+    {
+      "key": "ki-numbers",
+      "text": "Numbers can still change, above all prices and the strength of foes."
+    }
+  ],
+  "report": {
+    "text": "In the game, on the realm, type `/bug` to open the report form. Only the developers read it.\nTo report a player, use `/report` or choose Report beside their name in the player list of the chat.\nIn Discord, post in the #testers channel.\nPut the build number from About in every report. Say if you played in Thine Own Tale or on the realm.\nFor a crash, copy the text of the crash screen into your report."
+  },
+  "schema": 1,
+  "sections": [
+    {
+      "id": "new",
+      "items": [
+        {
+          "kac": "added",
+          "key": "oswin-hold",
+          "test": "hold",
+          "text": "Oswin sits by the fire in Privateer's Hold. His first gift to a new character is a lit torch. Talk to him again for his lessons, one at a time. Your journal keeps them."
+        },
+        {
+          "kac": "added",
+          "key": "realm-foes",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, everyone in a fight sees the same foes. You see the wind-up before a blow lands, and a foe staggers when you hurt it."
+        },
+        {
+          "kac": "added",
+          "key": "realm-bows",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, arrows and bolts now hit the foes of the open world."
+        },
+        {
+          "kac": "added",
+          "key": "realm-spells",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, spells you cast at the foes of the open world now land. Spells that you cast from a wand or another item count too."
+        },
+        {
+          "kac": "added",
+          "key": "realm-self-casts",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, spells you cast on yourself, such as a heal or a boost to a skill, now count in those fights."
+        },
+        {
+          "kac": "added",
+          "key": "realm-party-gifts",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "Heal or help a party member with an aimed spell, a blast or a bolt, and the realm counts it. Your own share of a blast counts too."
+        },
+        {
+          "kac": "added",
+          "key": "peer-words",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, you now see the blows, torches, mounts, climbs and deaths of other players, and what they gather."
+        },
+        {
+          "kac": "added",
+          "key": "realm-riders",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "afflictions",
+          "text": "Foes on the realm can now give you disease, paralysis and drains on your attributes. Free Action protects you from paralysis."
+        },
+        {
+          "kac": "added",
+          "key": "realm-riders-clock",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "afflictions",
+          "text": "A disease or a poison does not run while you are signed out. Its clock starts again when you return."
+        },
+        {
+          "kac": "added",
+          "key": "realm-builds",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "Your race and your class now count in realm fights."
+        },
+        {
+          "kac": "added",
+          "key": "inn-beds-detail",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "On the realm, rent a bed at an inn by the week. A week costs about 5,000 gold, and a good haggler pays less."
+        },
+        {
+          "kac": "added",
+          "key": "inn-chest",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "A rented bed comes with a chest that only you can open."
+        },
+        {
+          "kac": "added",
+          "key": "starter-rent",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "Your first two weeks of inn rent are free, once per account. The credit pays rent only. It never turns into gold."
+        },
+        {
+          "kac": "changed",
+          "key": "inn-nights",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "On the realm, a room for the night ends when its nights run out, two real hours a night. Then you can rent again in that town."
+        },
+        {
+          "kac": "added",
+          "key": "inn-refund",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "Gold that an inn owes you, such as a refund for a room, comes back into your purse the next time you enter a tavern. A line tells you how much."
+        },
+        {
+          "kac": "added",
+          "key": "guilds",
+          "server": true,
+          "test": "guilds",
+          "text": "Seven Tamriel Unbound guilds, each with a hall in its towns. Join one, rise through its ranks, use its services and see its banners on the hall."
+        },
+        {
+          "kac": "added",
+          "key": "guild-roll",
+          "server": true,
+          "test": "guilds",
+          "text": "The guild roll keeps your place in these guilds beside Daggerfall's own guilds."
+        },
+        {
+          "kac": "added",
+          "key": "bards",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "guilds",
+          "text": "Bards can play a tune in a tavern, and everyone in the room hears the same tune."
+        },
+        {
+          "kac": "added",
+          "key": "map-services",
+          "test": "map",
+          "text": "The travel map can list the services of a town. It marks the dungeons you entered and the dungeons you cleared."
+        },
+        {
+          "kac": "added",
+          "key": "alchemy-act",
+          "test": "crafts",
+          "text": "Alchemy has its own act at the retort. Keep the heat in the band for a clean brew and more practice. Quick brew and Gentle give a plain brew."
+        },
+        {
+          "kac": "added",
+          "key": "alchemy-retry",
+          "test": "crafts",
+          "text": "If the retort goes cold, you can try again. You keep your ingredients."
+        },
+        {
+          "kac": "added",
+          "key": "anvil-parts",
+          "test": "crafts",
+          "text": "The anvil shows the parts of a piece (blade, guard, pommel, wrap) as you choose its materials."
+        },
+        {
+          "kac": "changed",
+          "key": "maker-name",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "crafts",
+          "text": "On the realm, the maker's name on a crafted piece shows only for the crafter that the realm saw make it. A piece made offline, or with an edited maker name, shows no maker."
+        },
+        {
+          "kac": "added",
+          "key": "house-crafted",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "A crafted piece that you place in a home now keeps its maker's mark and its history. Before, every placed piece came out plain."
+        },
+        {
+          "kac": "added",
+          "key": "trees-wood",
+          "server": true,
+          "test": "world",
+          "text": "More trees in wooded lands give wood when you cut them: woodlands, rainforest, mountain woods, haunted woods, subtropical lands and swamps."
+        },
+        {
+          "kac": "added",
+          "key": "traps",
+          "test": "mods",
+          "text": "Dungeon Traps: the dungeons of Daggerfall now hide traps. Find them, disarm them in Steal mode, or set them off from afar with an arrow or a spell."
+        },
+        {
+          "kac": "added",
+          "key": "banks-overhaul",
+          "mode": [
+            "offline"
+          ],
+          "test": "mods",
+          "text": "Banks Overhaul, in Thine Own Tale: the bank counter shows the bonus on your deposit and the days until it pays. It is off on the realm."
+        },
+        {
+          "kac": "added",
+          "key": "blood-dirt",
+          "test": "mods",
+          "text": "Blood N' Dirt: foes show blood and dirt as a fight wears them down."
+        },
+        {
+          "kac": "added",
+          "key": "free-rein",
+          "test": "mods",
+          "text": "Free Rein: you ride a horse with the reins, as in later Elder Scrolls games. It gallops on its stamina, and it leans and slows on a slope."
+        },
+        {
+          "kac": "added",
+          "key": "remember-transport",
+          "test": "mods",
+          "text": "Remember Transport Mode: leave a building or a dungeon, and you are back on the horse or the wagon you rode in on."
+        },
+        {
+          "kac": "added",
+          "key": "mods-count",
+          "test": "mods",
+          "text": "Close to a hundred Daggerfall Unity mods are now part of the game. Credits names each mod and the people who made it."
+        },
+        {
+          "kac": "added",
+          "key": "lamps",
+          "test": "world",
+          "text": "Lamps stand in the streets of some towns each day. Find 500 of them to earn a title."
+        },
+        {
+          "kac": "added",
+          "key": "loading-scenes",
+          "test": "world",
+          "text": "Eleven scenes from across the Iliac Bay now show while the world loads. Eight of them are new."
+        },
+        {
+          "kac": "added",
+          "key": "mail-post",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "report",
+          "text": "Mail from the developers reaches your mailbox in the game again. It brings notices, and now and then a gift that you claim on the character you play online."
+        },
+        {
+          "kac": "added",
+          "key": "notes-pane",
+          "test": "notes",
+          "text": "Patch notes are now in the game. Open them from the main menu or the pause menu at any time, also offline. After a later update, the title screen offers the new notes once."
+        },
+        {
+          "kac": "added",
+          "key": "notes-launcher",
+          "test": "notes",
+          "text": "The desktop launcher shows the notes of the installed version before you sign in, also with no network and with the update check off.",
+          "where": [
+            "desktop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "changed",
+      "items": [
+        {
+          "kac": "changed",
+          "key": "welcome-tour",
+          "test": "hold",
+          "text": "The welcome tour now greets you to Tamriel Unbound."
+        },
+        {
+          "kac": "changed",
+          "key": "no-prompts",
+          "test": "hold",
+          "text": "Quests, guild invites and other offers no longer pop up. You find them in the world: from people, at the hall of a guild, in letters and in your journal."
+        },
+        {
+          "kac": "changed",
+          "key": "tutorials-held",
+          "test": "hold",
+          "text": "The Tutorials tab lists only what you can play in this test."
+        },
+        {
+          "kac": "changed",
+          "key": "mods-always-on",
+          "test": "settings",
+          "text": "Mods that are part of the game are always on. They no longer have a switch."
+        },
+        {
+          "kac": "changed",
+          "key": "rules-operator",
+          "server": true,
+          "test": "settings",
+          "text": "Game rules, such as loot rarity, dungeon sizes and weather events, are no longer your own switches. The realm sets them, and Thine Own Tale uses its defaults."
+        },
+        {
+          "kac": "changed",
+          "key": "reflexes",
+          "server": true,
+          "test": "chargen",
+          "text": "Character creation no longer asks about reflexes. Every character fights at the same reflex speed. The realm sets it, and in Thine Own Tale it is Average."
+        },
+        {
+          "kac": "changed",
+          "key": "chargen-born",
+          "test": "chargen",
+          "text": "In character creation, the Skills and Review screens now show the values your character is born with, from your race and your history answers. Point at a number to see how it adds up."
+        },
+        {
+          "kac": "changed",
+          "key": "torch-flame",
+          "test": "light",
+          "text": "Your carried torch now burns with the color of a flame, in towns and in dungeons. It gives more light than the torches and lanterns on the walls."
+        },
+        {
+          "kac": "changed",
+          "key": "light-spell",
+          "test": "light",
+          "text": "The Light spell gives a white light that stays level and follows you, as in Daggerfall."
+        },
+        {
+          "kac": "changed",
+          "key": "dark-online",
+          "mode": [
+            "online"
+          ],
+          "test": "light",
+          "text": "On the realm, the classic look's dungeons are as dark as the enhanced look's. No look sees more than another."
+        },
+        {
+          "kac": "changed",
+          "key": "keys-1",
+          "test": "keys",
+          "text": "New default keys work on a laptop. No action needs a number pad. Every number-pad key still works as a second key."
+        },
+        {
+          "kac": "changed",
+          "key": "keys-2",
+          "test": "keys",
+          "text": "Kick is B. The torch lights or goes out on G, and O drops it. I opens your inventory beside F6, and F1 opens your status."
+        },
+        {
+          "kac": "changed",
+          "key": "keys-3",
+          "test": "keys",
+          "text": "F3 and F4 switch the shoulder and the auto view. The rod and the bait are [ and ]. The horse whistle is `;`."
+        },
+        {
+          "kac": "changed",
+          "key": "keys-5",
+          "test": "keys",
+          "text": "Keys you set yourself stay as they are. If an older save already uses a key that the new layout wants, that action keeps its old key, and the game tells you once."
+        },
+        {
+          "kac": "changed",
+          "key": "map-modern",
+          "test": "map",
+          "text": "The travel map (V) has a new look: stronger names and borders, larger place marks and text that is easier to read. No kind of place is told apart by color alone."
+        },
+        {
+          "kac": "changed",
+          "key": "map-zoom",
+          "test": "map",
+          "text": "The map zooms with = and -. Hold Shift on the dungeon map to change the field of view."
+        },
+        {
+          "kac": "changed",
+          "key": "travel-law",
+          "test": "travel",
+          "text": "A land trip that you choose on the map is always the journey on the road, in Thine Own Tale and on the realm."
+        },
+        {
+          "kac": "changed",
+          "key": "travel-jumps",
+          "test": "travel",
+          "text": "Only teleport magic, Recall, ship passage and hired carriages take you through a black screen."
+        },
+        {
+          "kac": "changed",
+          "key": "travel-refusal",
+          "mode": [
+            "online"
+          ],
+          "test": "travel",
+          "text": "When the realm refuses a move, the reason now shows in your chat."
+        },
+        {
+          "kac": "changed",
+          "key": "house-prices",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "On the realm, houses cost about seven times more, and a guild hall costs the price of its house and half again. A home is now a goal for later. An inn bed is the first roof."
+        },
+        {
+          "kac": "changed",
+          "key": "gift-spells",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, a helpful spell cast as a blast or a bolt helps your party and passes over foes. Thine Own Tale keeps the rule of Daggerfall. Tell us what you think."
+        },
+        {
+          "kac": "changed",
+          "key": "online-prices",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "economy",
+          "text": "On the realm, shops ask about 12% more, services cost a little more, and foes and quests pay less gold. Essentials, repairs and upkeep keep their price."
+        },
+        {
+          "kac": "changed",
+          "key": "offline-prices",
+          "mode": [
+            "offline"
+          ],
+          "test": "economy",
+          "text": "Thine Own Tale keeps the old prices."
+        },
+        {
+          "kac": "changed",
+          "key": "firmament-words",
+          "test": "firmament",
+          "text": "The Firmament has new words. A keystone is now a Lodestar, a notable is a Bright star, a road is a Path, and Craft points are Craft stars."
+        },
+        {
+          "kac": "changed",
+          "key": "firmament-pace",
+          "test": "firmament",
+          "text": "The Firmament takes about one and a half times longer to fill. Its window tells you what each star adds and when a cap stops it."
+        },
+        {
+          "kac": "changed",
+          "key": "lore-words",
+          "test": "world",
+          "text": "Some words now fit the Elder Scrolls better. **Practice** replaces XP, **Rise** replaces Ascend, **New reading** replaces Respec, and the travel view is **The Bay from above**."
+        },
+        {
+          "kac": "changed",
+          "key": "speed-matters",
+          "test": "feel",
+          "text": "Speed now counts as Daggerfall Unity intends. A fast character swings and reloads sooner, tires more slowly and steps out of the way of a blow more often."
+        },
+        {
+          "kac": "changed",
+          "key": "feel-pass",
+          "test": "feel",
+          "text": "Movement, combat and the camera feel smoother. Speed builds up with ease, the jump forgives you, you land with weight, and each weapon class has its own hit stop."
+        },
+        {
+          "kac": "changed",
+          "key": "kick-online",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "feel",
+          "text": "On the realm, a kick lands on the foes of the open world like any other blow."
+        },
+        {
+          "kac": "fixed",
+          "key": "weapon-sway",
+          "test": "feel",
+          "text": "Your weapon sways again when you stand still."
+        },
+        {
+          "kac": "changed",
+          "key": "feel-defaults",
+          "test": "settings",
+          "text": "A new profile now starts with **Gradual Start And Stop** on, **Look Smoothing** at none, and weapon sway and recoil on. The torch in your hand sways with your weapon."
+        },
+        {
+          "kac": "changed",
+          "key": "drug-stack",
+          "test": "crafts",
+          "text": "Drugs now stack in one slot of your pack. On the realm, a stack of drugs no longer holds a character for review."
+        },
+        {
+          "kac": "changed",
+          "key": "steam-deck-look",
+          "test": "settings",
+          "text": "On a Steam Deck, **Look Smoothing** starts at 0.5 on a first start, because the trackpads act as the mouse there.",
+          "where": [
+            "desktop"
+          ]
+        },
+        {
+          "kac": "changed",
+          "key": "comfort",
+          "test": "settings",
+          "text": "Comfort settings for view bob, camera shake, camera kick and the wider view at a sprint are now in Settings."
+        },
+        {
+          "kac": "changed",
+          "key": "reduced-motion",
+          "test": "settings",
+          "text": "Reduced Motion follows the setting of your system until you change it, and it tells you so."
+        },
+        {
+          "kac": "changed",
+          "key": "pads",
+          "test": "keys",
+          "text": "Xbox, PlayStation, Switch and Steam Deck pads are recognized, and each shows its own buttons on the screen."
+        },
+        {
+          "kac": "changed",
+          "key": "us-english",
+          "test": "settings",
+          "text": "Player text uses US English. Messages on the realm are plain sentences."
+        },
+        {
+          "kac": "changed",
+          "key": "fonts-local",
+          "test": "settings",
+          "text": "The fonts now come with the game. The browser game asks no outside font service for them.",
+          "where": [
+            "browser"
+          ]
+        },
+        {
+          "kac": "changed",
+          "key": "version",
+          "test": "install",
+          "text": "Releases have numbers now. The title screen and Credits show v0.8.0. About shows the full build number for bug reports."
+        },
+        {
+          "kac": "changed",
+          "key": "credits",
+          "test": "install",
+          "text": "Credits name the mods and the people behind the game in one place. They no longer show contact e-mail addresses."
+        },
+        {
+          "kac": "changed",
+          "key": "name-shown",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "On the realm, the name over another player is now the name of their character. A player can choose to show the name of their account instead."
+        },
+        {
+          "kac": "changed",
+          "key": "account-card",
+          "mode": [
+            "online"
+          ],
+          "test": "account",
+          "text": "On the title screen, the mark of your profile opens your account card when you are signed in. Sign out and Change password are there."
+        },
+        {
+          "kac": "security",
+          "key": "desktop-electron",
+          "test": "install",
+          "text": "The desktop app runs on a supported release of Electron, with current security fixes.",
+          "where": [
+            "desktop"
+          ]
+        },
+        {
+          "kac": "added",
+          "key": "desktop-online",
+          "mode": [
+            "online"
+          ],
+          "test": "install",
+          "text": "The desktop app plays on the realm, as the browser game does.",
+          "where": [
+            "desktop"
+          ]
+        },
+        {
+          "kac": "changed",
+          "key": "desktop-updates",
+          "test": "install",
+          "text": "The desktop app now looks for updates and news on the release page of the game on GitHub.",
+          "where": [
+            "desktop"
+          ]
+        },
+        {
+          "kac": "changed",
+          "key": "site-links",
+          "test": "install",
+          "text": "The download, issues and source links of the website, and its credits row, now point at the Nerd-Garden-Co page of the game on GitHub.",
+          "where": [
+            "browser"
+          ]
+        },
+        {
+          "kac": "changed",
+          "key": "cure-paralysis",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "afflictions",
+          "text": "On the realm, a potion, temple or item no longer cures a paralysis from a foe. The potion or charge is still used up. Your own Cure Paralyzation or Free Action spell still frees you."
+        },
+        {
+          "kac": "changed",
+          "key": "server-health",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, the realm keeps your health and magicka. A saved game no longer restores them. After a death on the realm, you get up at half health when you next enter the world."
+        }
+      ]
+    },
+    {
+      "id": "fixed",
+      "items": [
+        {
+          "kac": "fixed",
+          "key": "travel-roofs",
+          "test": "travel",
+          "text": "Fast travel no longer sets you down inside a building, inside a rock or on a roof."
+        },
+        {
+          "kac": "fixed",
+          "key": "travel-fail-back",
+          "test": "travel",
+          "text": "A journey that cannot finish now puts you back where you set out. The screen does not stay black, and the game tells you why."
+        },
+        {
+          "kac": "fixed",
+          "key": "travel-busy",
+          "test": "travel",
+          "text": "When you cannot travel yet, the map and Recall now say so."
+        },
+        {
+          "kac": "fixed",
+          "key": "travel-foes-rock",
+          "test": "travel",
+          "text": "A foe stuck inside rock no longer counts as an enemy nearby, so it no longer stops your travel."
+        },
+        {
+          "kac": "fixed",
+          "key": "window-pause",
+          "mode": [
+            "offline"
+          ],
+          "test": "combat",
+          "text": "In Thine Own Tale, a foe in a dungeon no longer lands a blow while a window such as the Recall prompt is open."
+        },
+        {
+          "kac": "fixed",
+          "key": "recall-wall",
+          "test": "travel",
+          "text": "A Recall to a building whose door cannot open now sets you at the edge of the town, not inside a wall."
+        },
+        {
+          "kac": "fixed",
+          "key": "travel-stand",
+          "test": "travel",
+          "text": "If a respawn, a load or a jump cannot place you, the game now sets you down on the nearest open ground and tells you. You are no longer left nowhere."
+        },
+        {
+          "kac": "fixed",
+          "key": "unstuck-busy",
+          "mode": [
+            "online"
+          ],
+          "test": "travel",
+          "text": "On the realm, `/unstuck` tells you when you are busy. It spends its wait only when it works."
+        },
+        {
+          "kac": "fixed",
+          "key": "shops-open",
+          "test": "world",
+          "text": "Shop counters, yards, shelves and taverns open again."
+        },
+        {
+          "kac": "fixed",
+          "key": "chat-channels",
+          "mode": [
+            "online"
+          ],
+          "test": "report",
+          "text": "The **Trade** and **Looking for Group** chat channels work again."
+        },
+        {
+          "kac": "fixed",
+          "key": "sync-card",
+          "mode": [
+            "online"
+          ],
+          "test": "settings",
+          "text": "The online sync card no longer offers to switch off a setting that the realm holds."
+        },
+        {
+          "kac": "fixed",
+          "key": "old-names",
+          "test": "install",
+          "text": "Old product names in update messages and option text now read Tamriel Unbound."
+        },
+        {
+          "kac": "fixed",
+          "key": "house-refund",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "When you sell a house with its furniture, you get back half of what you paid for each piece."
+        },
+        {
+          "kac": "fixed",
+          "key": "realm-statements",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "guilds",
+          "text": "On the realm, the hall of a guild chapter can now be confirmed, and guild receipts count toward chapter reputation and Merit. Motherlode strikes work too."
+        },
+        {
+          "kac": "fixed",
+          "key": "house-measure",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "On the realm, the price of a house now comes from the building itself. Many town houses that cost the lowest price now cost what their size says."
+        },
+        {
+          "kac": "fixed",
+          "key": "bank-real",
+          "test": "economy",
+          "text": "Bank payments now check that the money is really in the account."
+        },
+        {
+          "kac": "fixed",
+          "key": "health-bar",
+          "mode": [
+            "online"
+          ],
+          "test": "combat",
+          "text": "On the realm, your health bar no longer shows full for a moment when you sign in hurt."
+        },
+        {
+          "kac": "fixed",
+          "key": "wand-heal",
+          "mode": [
+            "online"
+          ],
+          "test": "combat",
+          "text": "On the realm, a wand that heals now heals you on the server too when you use it directly."
+        },
+        {
+          "kac": "fixed",
+          "key": "item-cast-refuse",
+          "mode": [
+            "online"
+          ],
+          "test": "combat",
+          "text": "On the realm, a wand or other item that the realm refuses to cast now tells you that the realm does not know it yet. A wand you just looted works on the realm within about a second."
+        },
+        {
+          "kac": "fixed",
+          "key": "refused-cast",
+          "mode": [
+            "online"
+          ],
+          "test": "combat",
+          "text": "Online, a spell the realm refuses no longer costs you its magicka."
+        },
+        {
+          "kac": "fixed",
+          "key": "spellbook-now",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, a spell that you buy, make or move in your spellbook works on the foes of the open world at once. Before, the realm could refuse it for up to three minutes."
+        },
+        {
+          "kac": "fixed",
+          "key": "renamed-spell",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, a stock spell that you renamed or gave a new icon casts at the foes of the open world again. Before, the realm said that it did not know the spell."
+        },
+        {
+          "kac": "fixed",
+          "key": "self-cast-icon",
+          "mode": [
+            "online"
+          ],
+          "test": "combat",
+          "text": "On the realm, after two quick shields or resists of different kinds, the icon of the second no longer drops while it is still active."
+        },
+        {
+          "kac": "fixed",
+          "key": "poison-arrow",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "combat",
+          "text": "On the realm, a poisoned arrow uses its poison only if it lands and draws blood, as in Thine Own Tale."
+        },
+        {
+          "kac": "fixed",
+          "key": "kill-retry",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "loot",
+          "text": "Kills are no longer lost when the realm stores them slowly. The loot pile, your kill credit and your Renown share are saved a few seconds later, and the pile appears then."
+        },
+        {
+          "kac": "fixed",
+          "key": "world-moves",
+          "mode": [
+            "online"
+          ],
+          "test": "travel",
+          "text": "After a server restart, your character, other players and creatures no longer stop on your screen. A game tab that stays hidden for a long time now stays connected."
+        },
+        {
+          "kac": "fixed",
+          "key": "reconnect-fast",
+          "mode": [
+            "online"
+          ],
+          "test": "travel",
+          "text": "On the realm, if your connection drops a second time in one session, the game reconnects as fast as it did the first time."
+        },
+        {
+          "kac": "fixed",
+          "key": "market-gold-buy",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "economy",
+          "text": "On the market, a purchase in gold, of goods or of materials, no longer fails with a server error."
+        },
+        {
+          "kac": "fixed",
+          "key": "wealth-marks",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "economy",
+          "text": "Rent, homes, the market, guild dues, refunds and the guild vault no longer mark the rest of your gold as unexplained. Such a mark could hold a character from trades and the market."
+        },
+        {
+          "kac": "fixed",
+          "key": "save-lost",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "If the realm lost the last save of a character, it now refuses the next save of that character. It asks you to contact support."
+        },
+        {
+          "kac": "fixed",
+          "key": "desktop-update-held",
+          "test": "install",
+          "text": "On the desktop app, an update that failed to install once no longer holds back later updates.",
+          "where": [
+            "desktop"
+          ]
+        },
+        {
+          "kac": "fixed",
+          "key": "desktop-update-stall",
+          "test": "install",
+          "text": "On the desktop app, a download that stalls is tried again within the hour. A finished update now installs before you play, not when you quit.",
+          "where": [
+            "desktop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "items": [
+        {
+          "kac": "security",
+          "key": "sign-in-guard",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "Sign-in and account recovery are better protected. After too many wrong passwords for one name, the realm turns more tries away. A correct password never counts against you."
+        },
+        {
+          "kac": "security",
+          "key": "password-change",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "A password change or new recovery codes count only the wrong tries."
+        },
+        {
+          "kac": "changed",
+          "key": "name-taken",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "A name that another player already has is refused at once when you register."
+        },
+        {
+          "kac": "security",
+          "key": "passwords",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "A password needs at least 12 characters. The realm refuses a password that is known from public breaches."
+        },
+        {
+          "kac": "changed",
+          "key": "stay-signed-in",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "You stay signed in for up to 90 days, unless 30 days pass with no visit."
+        },
+        {
+          "kac": "changed",
+          "key": "name-filter",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "The realm now refuses a name for a character when a filtered word stands in it as a word of its own."
+        },
+        {
+          "kac": "security",
+          "key": "server-links",
+          "test": "account",
+          "text": "A link that names a different game server is ignored, unless it names one you already use. Your sign-in never goes to a server you did not choose."
+        },
+        {
+          "kac": "security",
+          "key": "dev-links",
+          "test": "install",
+          "text": "Release builds no longer open developer test links."
+        },
+        {
+          "kac": "changed",
+          "key": "separate-characters",
+          "mode": [
+            "online"
+          ],
+          "test": "account",
+          "text": "Characters on the realm and characters in Thine Own Tale are separate. Your offline saves do not change."
+        },
+        {
+          "kac": "changed",
+          "key": "privacy-v2",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "A new Privacy Policy and new Terms. You must be 16 or older to play on the realm."
+        },
+        {
+          "kac": "changed",
+          "key": "reaccept",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "On your next visit to the realm, one screen asks you to accept them. \"Not now\" keeps Thine Own Tale open to you."
+        },
+        {
+          "kac": "added",
+          "key": "report-player",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "report",
+          "text": "Report a player with `/report`, or choose Report beside their name in the player list of the chat. Put a name with spaces in \"quotes\"."
+        },
+        {
+          "kac": "changed",
+          "key": "chat-evidence",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "The realm keeps no chat. A report sends your words and the recent lines between you two, and moderators read it. Those lines are deleted 30 days after the case closes."
+        },
+        {
+          "kac": "changed",
+          "key": "bug-command",
+          "mode": [
+            "online"
+          ],
+          "test": "report",
+          "text": "Type `/bug` to open the report form for a bug or an exploit. Only the developers read it."
+        },
+        {
+          "kac": "added",
+          "key": "restart-notice",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "report",
+          "text": "Before a planned restart of the realm, every player sees a notice 15, 10, 5 and 1 minutes ahead."
+        },
+        {
+          "kac": "added",
+          "key": "restore",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "Staff can now restore a character that was deleted by mistake, for 30 days after the delete."
+        },
+        {
+          "kac": "added",
+          "key": "recovery-reissue",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "account",
+          "text": "If you lose your recovery codes, staff can send new ones after a short wait, with a letter to your account."
+        },
+        {
+          "kac": "changed",
+          "key": "loot-fighters",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "loot",
+          "text": "Only those who fought a foe can take from its pile. Party members who were out in the open world at its death can take too."
+        },
+        {
+          "kac": "security",
+          "key": "craft-safety",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "crafts",
+          "text": "A crafted piece that is listed, on its way to a buyer or offered in a trade cannot be tempered, mended, salvaged or disenchanted."
+        },
+        {
+          "kac": "security",
+          "key": "salvaged",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "crafts",
+          "text": "A piece you salvaged can no longer be sold, listed, put up for auction, bought, disenchanted or tempered. The market says that the piece is gone."
+        },
+        {
+          "kac": "security",
+          "key": "salvaged-homes",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "A salvaged piece in a home or on a display shows no maker's mark and no history."
+        },
+        {
+          "kac": "security",
+          "key": "house-review",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "While a save is under review, its character cannot sell a house, put items into a chest or claim deeded houses."
+        },
+        {
+          "kac": "changed",
+          "key": "three-houses",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "A character can hold at most three deeded houses, one in each region."
+        },
+        {
+          "kac": "changed",
+          "key": "order-house",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "homes",
+          "text": "On the realm, a house that a knightly order gives you sells to the bank for at most 85,000 gold. A house that you bought sells as before."
+        },
+        {
+          "kac": "changed",
+          "key": "guild-treasury",
+          "mode": [
+            "online"
+          ],
+          "server": true,
+          "test": "guilds",
+          "text": "Gold for a guild treasury comes from the purse of your character on the realm."
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "items": [
+        {
+          "kac": "changed",
+          "key": "first-sight",
+          "test": "smooth",
+          "text": "Fewer hitches the first time you see the sea, rain or snow, or a new sky. The game prepares their graphics ahead of time, side by side."
+        },
+        {
+          "kac": "changed",
+          "key": "start-stall",
+          "test": "smooth",
+          "text": "The game prepares its main graphics together at the start, so the start stalls less."
+        },
+        {
+          "kac": "fixed",
+          "key": "dungeon-exit",
+          "test": "smooth",
+          "text": "Your game no longer freezes for a moment when you leave a dungeon."
+        },
+        {
+          "kac": "fixed",
+          "key": "teleport-arrive",
+          "test": "smooth",
+          "text": "Arrivals by teleport, Recall, ship passage or a load stall less. The world builds round you over more frames."
+        },
+        {
+          "kac": "fixed",
+          "key": "title-memory",
+          "test": "smooth",
+          "text": "The desktop app frees memory when you go back to the title screen.",
+          "where": [
+            "desktop"
+          ]
+        },
+        {
+          "kac": "changed",
+          "key": "settings-save",
+          "test": "smooth",
+          "text": "On the desktop app, a setting saves with no wait for the disk. Game saves still wait, so a finished save survives a power cut.",
+          "where": [
+            "desktop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "removed",
+      "items": [
+        {
+          "kac": "removed",
+          "key": "motion-blur",
+          "test": "settings",
+          "text": "The Motion Blur options are gone, because the game never drew motion blur."
+        },
+        {
+          "kac": "removed",
+          "key": "player-packs",
+          "test": "settings",
+          "text": "The game no longer loads mod packs or translations that you add yourself. Every mod comes with the game."
+        },
+        {
+          "kac": "removed",
+          "key": "classic-levelup-only",
+          "only": [
+            "changelog",
+            "github"
+          ],
+          "text": "An optional level-up rule from a later Elder Scrolls game is gone. A character that used it switches to the classic level-up and keeps a level-up it already earned."
+        },
+        {
+          "kac": "removed",
+          "key": "old-cosmetics",
+          "only": [
+            "changelog",
+            "github"
+          ],
+          "server": true,
+          "text": "Cosmetic aura rings and a title set that never reached players are removed."
+        },
+        {
+          "kac": "removed",
+          "key": "handheld-guns",
+          "only": [
+            "changelog",
+            "github"
+          ],
+          "text": "Handheld gun art, sounds and tools are removed."
+        },
+        {
+          "kac": "changed",
+          "key": "license",
+          "only": [
+            "changelog",
+            "github"
+          ],
+          "text": "The license now lists the parts of the project it does not cover, and it names Morrowind beside Daggerfall. Every build carries the license and the licenses of the libraries it bundles."
+        }
+      ]
+    }
+  ],
+  "summary": "Tamriel Unbound 0.8.0 is the first build for testers outside the team. It brings Daggerfall's Iliac Bay to your browser and your desktop, alone in Thine Own Tale or together on the realm. Numbers can still change. Tell us what feels wrong.",
+  "testers": {
+    "areas": [
+      {
+        "expect": "The title screen and Credits show v0.8.0, or v0.8.0-rc.N on a test build. About shows the full build number.\nCredits name the mods and the people behind the game. Old product names do not show in update messages or options.",
+        "key": "install",
+        "report": "A different number in any of the three places, with a screenshot of each.",
+        "steps": [
+          "Install the desktop app (Windows installer, macOS disk image for Apple Silicon or Linux AppImage), or open the browser game.",
+          "Start the game. Look at the title screen and at About.",
+          "Open Credits."
+        ],
+        "title": "Install, start and update",
+        "why": "0.8.0 is the first build with a version number, and the desktop app reads its notes and updates from the new release page."
+      },
+      {
+        "expect": "The notes of v0.8.0 open in each place, also offline. Lines for the realm or for one platform say so.\n0.8.0 is the first version with notes in the game, so the title screen shows no \"New in\" card for it.",
+        "key": "notes",
+        "report": "A place where the notes do not open, with a screenshot.",
+        "steps": [
+          "Open Patch notes from the main menu, then from the pause menu.",
+          "Turn your network off and open them again. On the desktop, start the app with no network.",
+          "In the desktop launcher, read the notes panel with the update check on, then off."
+        ],
+        "title": "Patch notes in the game and the launcher",
+        "why": "The notes now ship with the game and must open with no network."
+      },
+      {
+        "expect": "No step asks about reflexes. Back, Cancel and a reload never leave you stuck. Attribute points stop at their limits.\nSkills and Review show the values your character is born with. Every choice is the same after you sign in again. The new character wakes in Privateer's Hold.",
+        "key": "chargen",
+        "report": "The step, your choices, and a screenshot of the step that failed.",
+        "steps": [
+          "Make a character on the realm in a browser. Go through every step: Homeland, Sex, Class, History, Name, Face, Attributes, Skills, Review.",
+          "Make one with a class from the list and one with your own class.",
+          "Go back one step at a time from Review, then go forward again. Cancel once in the middle.",
+          "Reload the page in the middle of the wizard, then make the character.",
+          "Use a name with special letters, such as an Argonian name. Then make a second character on the same account.",
+          "Sign out and in again. Look at the race, class, attributes, skills, name and face of your character.",
+          "Do the same once in the desktop app and once in Thine Own Tale (New Game)."
+        ],
+        "title": "Character creation, in the browser and on the desktop",
+        "why": "The reflexes question is gone, and every character fights at one speed. The wizard must work end to end in a browser, the way most new players arrive."
+      },
+      {
+        "expect": "Oswin sits by the fire, and his first gift is a lit torch. His lessons come when you talk to him, and your journal keeps them.\nNo quest offer, guild invite or other offer pops up at any time. You find quests and guilds in the world. The welcome tour greets you to Tamriel Unbound.",
+        "key": "hold",
+        "report": "Any window that asks you to accept something, a torch that does not light, or Oswin outside the Hold.",
+        "steps": [
+          "Make a new character and wake in the Hold.",
+          "Find Oswin by the fire. Talk to him.",
+          "Talk to him again for each lesson. Open your journal.",
+          "Press G to put the torch out and light it again. Press O to drop it, then take it back."
+        ],
+        "title": "The first minutes in Privateer's Hold",
+        "why": "Every new character starts here. Oswin gives the first torch, and he teaches through talk, not through boxes."
+      },
+      {
+        "expect": "The torch has the color of a flame and gives more light than a wall torch or lantern. The Light spell is white, stays level when you look up or down, and follows you.\nOn the realm, both looks are equally dark.",
+        "key": "light",
+        "report": "A screenshot of the torch beside a wall light, and the name of the dungeon.",
+        "steps": [
+          "In a dungeon, hold your torch near a wall lantern. Then step away from both.",
+          "Cast the Light spell, or use a Light item. Walk, look up and look down.",
+          "On the realm, switch between the classic look and the enhanced look in a dark hall."
+        ],
+        "title": "Darkness and light",
+        "why": "Dungeons are dark by design. Your carried light must beat the lights on the walls."
+      },
+      {
+        "expect": "A land trip that you choose on the map is the journey on the road. Only teleport magic, Recall, ship passage and hired carriages go through a black screen.\nYou arrive on open ground, never inside a building, a rock or on a roof. If a journey cannot finish, you are back where you set out, the screen is not black, and a message says why.\nWhen you cannot travel yet, the map says so. On the realm, a refused move shows its reason in your chat. `/unstuck` gets you out, or tells you why it cannot.",
+        "key": "travel",
+        "report": "Where you set out, where you went, how (map, ship, Recall or teleport), what you saw, and a screenshot of where you ended up. Add the town and the time of day.",
+        "steps": [
+          "Open the travel map (V) and travel over land to ten towns of different sizes, by day and by night.",
+          "Travel to a town by ship passage, by Recall and by a guild teleport.",
+          "Try to travel while a foe is near. Try again when it is gone.",
+          "On the realm, use `/unstuck` indoors and outdoors. Use `/unstuck cancel` once."
+        ],
+        "title": "Travel, arrival and /unstuck",
+        "why": "Fast travel could leave you inside a building, on a roof or stuck behind a black screen. This build fixes the causes we found."
+      },
+      {
+        "expect": "Every name and label is easy to read and does not cover another at the default zoom. No kind of place is told apart by color alone.\nThe side column never hides your position or the place you picked.",
+        "key": "map",
+        "report": "The screen size, the zoom level, and a screenshot of any text you cannot read.",
+        "steps": [
+          "Open the map at 720p, 1080p and 1440p if you can, and at each zoom level (= and -).",
+          "Search for a town. Open its card and its services.",
+          "Look at a dungeon you entered and one you cleared.",
+          "On the dungeon map, hold Shift and change the field of view."
+        ],
+        "title": "The travel map",
+        "why": "The map (V) has a new, clearer look, and it lists town services and marks the dungeons you entered and cleared."
+      },
+      {
+        "expect": "You see the wind-up before the blow of a foe. Your hits make the foe stagger. Arrows, bolts and spells hurt foes. Two friends in the same fight see the same health on the foe.\nA heal on yourself or on a party member counts, also from a blast or a bolt, and your own share of a blast counts. A helpful blast passes over foes. Race and class change how the fight goes.",
+        "key": "combat",
+        "report": "The name of the foe, your weapon or spell, the size of your party, and what each player saw. A short video helps most.",
+        "steps": [
+          "Fight a foe in the open world with a melee weapon, then with a bow. Kick it once.",
+          "Cast an attack spell at a foe: one aimed, one blast, one bolt. Then use a wand.",
+          "In a fight, cast a heal or a boost on yourself.",
+          "In a party, heal or help a party member with an aimed spell, a blast and a bolt.",
+          "Cast a helpful blast while a foe stands in it.",
+          "Make two characters of a different race and class, and fight the same kind of foe with each."
+        ],
+        "title": "Fights with the foes of the open world, on the realm",
+        "why": "On the realm, the server now runs the foes of the open world, so every player in a fight sees the same fight. Your attacks, spells and party help must reach the server."
+      },
+      {
+        "expect": "The effect shows on you and in your status. Free Action stops paralysis. A disease does not get worse while you are signed out. A cure ends it.",
+        "key": "afflictions",
+        "report": "The foe, the effect, how long it lasted, and how you cured it.",
+        "steps": [
+          "Fight foes that can make you sick, hold you still or drain you.",
+          "With Free Action on you, fight a foe that can paralyze.",
+          "Catch a disease, sign out for some minutes, and sign in again.",
+          "Cure it at a temple or with a potion."
+        ],
+        "title": "Disease, paralysis and drains from foes, on the realm",
+        "why": "Foes on the realm can now give you disease, paralysis and drains on your attributes, and the server keeps track."
+      },
+      {
+        "expect": "The fighters and the party members who were outside can take. A player who did not fight and was not outside in the party is refused with a message.",
+        "key": "loot",
+        "report": "Who fought, who was in the party and where, who tried to take, and what each saw.",
+        "steps": [
+          "Kill a foe alone. Take from its pile.",
+          "Kill a foe with a friend in your party. Both of you take from the pile.",
+          "Ask a friend in your party to wait inside an inn while you kill a foe outside. Ask them to try the pile after.",
+          "Ask a player who did not fight, and who is not in your party, to try the pile."
+        ],
+        "title": "Loot piles: who may take",
+        "why": "Only those who fought a foe, and their party out in the open world, may take from its pile."
+      },
+      {
+        "expect": "A week costs about 5,000 gold. The first two weeks are free once per account, not once per character. The free weeks pay rent only and never turn into gold. Only you can open your chest.\nA night lasts two real hours. A guild hall costs the price of its house and half again.",
+        "key": "homes",
+        "report": "The inn and the town, the price you saw, the first or second rent of your account, and a screenshot of the price.",
+        "steps": [
+          "Rent a bed at an inn. Haggle once.",
+          "Look at the price of the first week on a new account. Then rent with a second character on the same account.",
+          "Put an item in the chest by your bed. Ask a friend to open it.",
+          "Rent a room for one night. Wait until the night runs out, then rent again in that town.",
+          "Look at the price of a house and of a guild hall."
+        ],
+        "title": "Inn beds, homes and prices",
+        "why": "On the realm you can rent a bed at an inn by the week, and your first two weeks are free. Houses cost about seven times more than before, so an inn is the first roof."
+      },
+      {
+        "expect": "Each key does its action. The number-pad keys still work as second keys. Your own keys stay as you set them. An older save keeps a key it already used and tells you once.\nThe game shows the buttons of your own pad.",
+        "key": "keys",
+        "report": "The key, what it did, and whether the profile was new or old.",
+        "steps": [
+          "Start a new profile. Try B (kick), G (torch on or off), O (drop the torch) and I (inventory).",
+          "Try F1 (status), F3 and F4 (view), [ and ] (rod and bait), and `;` (horse whistle).",
+          "Load an older save that had its own keys. Look for a message that shows once.",
+          "Change a key in Controls. Restart. Check that it stayed.",
+          "Connect an Xbox, PlayStation, Switch or Steam Deck pad. Look at the buttons the game shows."
+        ],
+        "title": "Keys and pads",
+        "why": "The default keys changed, so that no action needs a number pad."
+      },
+      {
+        "expect": "A new profile starts with **Gradual Start And Stop** on, **Look Smoothing** at none, and weapon sway and recoil on.\nThe comfort settings are in Settings. Mods that are part of the game have no switch. Reduced Motion follows your system until you change it, and says so.",
+        "key": "settings",
+        "report": "A switch that turns game content on or off, with a screenshot of where it is.",
+        "steps": [
+          "Start a new profile and open Settings. Look at Controls, the comfort settings and Reduced Motion.",
+          "Look for switches that turn content on or off (mods, traps, quests, the economy).",
+          "Turn on the reduced-motion setting of your system, then start the game."
+        ],
+        "title": "Settings and their defaults",
+        "why": "Game content is always on and has no switch. Only your own preferences are settings now: graphics, sound, controls, comfort and access."
+      },
+      {
+        "expect": "No menu, tile, card, map mark, chat command or text points to a feature you cannot use. Nothing tells you that a feature is on its way.",
+        "key": "hidden",
+        "report": "A screenshot and the exact place: the menu path, the town or the text you saw.",
+        "steps": [
+          "As you play, look at menus, Settings, the map, chat commands, the hall of each guild, journals and the Credits."
+        ],
+        "title": "Things that are not in this build",
+        "why": "Some parts of the game are not part of 0.8.0. You should not see a door to them."
+      },
+      {
+        "expect": "One screen asks you to accept the new Terms and Privacy Policy before you enter the realm. \"Not now\" keeps Thine Own Tale open.\nA password needs at least 12 characters, and a known breached password is refused. A taken name is refused at once. A correct password always works after a few wrong ones.\nThe name over another player is the name of their character.",
+        "key": "account",
+        "report": "The screen you saw and its text. Never put a password in a report.",
+        "steps": [
+          "With an account made before this build, enter the realm.",
+          "Choose \"Not now\" once. Then enter again and accept.",
+          "Make a new account with a short password, then with a common password, then with a strong one.",
+          "Make an account with a name that is already taken.",
+          "Sign in with a wrong password a few times, then with the right one.",
+          "Look at the name over another player. Then open your account card from the title screen."
+        ],
+        "title": "Privacy, Terms and your account",
+        "why": "A new Privacy Policy and new Terms, and better protection for your sign-in."
+      },
+      {
+        "expect": "Each report gets an answer that it arrived. Notices show 15, 10, 5 and 1 minutes before a restart. Both chat channels work.",
+        "key": "report",
+        "report": "The time you sent each report and the answer you got.",
+        "steps": [
+          "Send a test report with `/bug`.",
+          "Report a player who agreed to the test, with `/report` and with Report beside their name.",
+          "Stay on the realm across a planned restart.",
+          "Write in the **Trade** and **Looking for Group** channels.",
+          "Open your mailbox."
+        ],
+        "title": "Reports, /bug, mail and restart notices",
+        "why": "You can now report a player, and the realm warns everyone before a planned restart."
+      },
+      {
+        "expect": "Traps show only after you notice them, and you can disarm or shoot them. The bank line shows the bonus and the days until it pays. Blood and dirt grow as a fight goes on.\nYou steer a horse with the reins, and it gallops on its stamina. After a building or a dungeon you are back on your mount.",
+        "key": "mods",
+        "report": "The mod, the place, and a screenshot.",
+        "steps": [
+          "Walk through a few of the dungeons of Daggerfall. Look for traps. Disarm one in Steal mode. Shoot one from a distance.",
+          "In Thine Own Tale, at a bank, look at the deposit line (Banks Overhaul).",
+          "Fight until foes show blood and dirt (Blood N' Dirt).",
+          "Ride a horse over open ground (Free Rein).",
+          "Ride into a town, enter a building, and come out."
+        ],
+        "title": "Mods that are now part of the game",
+        "why": "Several Daggerfall Unity mods are now part of the game for everyone."
+      },
+      {
+        "expect": "No freeze when you leave a dungeon, and fewer stalls when you arrive. Fewer hitches the first time you see the sea, rain or snow. Memory drops when you return to the title screen.",
+        "key": "smooth",
+        "report": "Your graphics settings, your hardware (CPU, graphics card, memory), the place, and a short video if a stall shows.",
+        "steps": [
+          "Leave a dungeon five times. Arrive by teleport, Recall and ship five times.",
+          "Enter a large city. Watch the first half minute.",
+          "On the desktop, play for an hour with deep dungeons. Watch the memory in the task manager of your system. Go back to the title screen and look again."
+        ],
+        "title": "Smooth play and memory",
+        "why": "This build removes several stalls and frees memory on the desktop."
+      },
+      {
+        "expect": "More trees give wood in wooded lands. Lamps stand in some towns each day. Shops and taverns open. Eleven load scenes show.\nThe game uses Elder Scrolls words, such as **practice**, **Rise**, **New reading** and **The Bay from above**.",
+        "key": "world",
+        "report": "A word that sounds wrong for the Bay, with a screenshot.",
+        "steps": [
+          "Cut trees for wood in woodlands, a swamp and mountain woods.",
+          "Look for lamps in the streets of towns.",
+          "Open shop counters, yards, shelves and taverns.",
+          "Watch the scenes while the world loads."
+        ],
+        "title": "The world: trees, lamps, shops, scenes and words",
+        "why": "The world has more wood, lamps to find, shops that open again and words that fit the Elder Scrolls."
+      },
+      {
+        "expect": "A clean brew when the heat stays in the band. A cold retort lets you try again and keeps your ingredients. The anvil shows the blade, guard, pommel and wrap as you choose.\nA listed piece cannot be worked until you take it back.",
+        "key": "crafts",
+        "report": "The recipe, the station and what you got.",
+        "steps": [
+          "Brew at a retort. Try Quick brew and Gentle too, and let the retort go cold once.",
+          "Choose materials at an anvil.",
+          "On the realm, list a crafted piece on the market. Then try to temper it."
+        ],
+        "title": "Crafts",
+        "why": "Alchemy and the anvil have new acts, and the realm guards crafted and salvaged pieces."
+      },
+      {
+        "expect": "The guild roll shows your place. Banners show on the hall. Your friend hears the same tune at the same time.",
+        "key": "guilds",
+        "report": "The guild, the town, and what each player heard.",
+        "steps": [
+          "Join a Tamriel Unbound guild at its hall, rise one rank, and use a service.",
+          "Play a tune in a tavern with a friend in the room."
+        ],
+        "title": "Guilds and bards",
+        "why": "Each of the seven Tamriel Unbound guilds has a hall in its towns, and bards play for the whole room."
+      },
+      {
+        "expect": "On the realm, shops ask about 12% more and foes and quests pay less gold. Essentials, repairs and upkeep keep their price. Thine Own Tale keeps the old prices.\nA purchase on the market goes through.",
+        "key": "economy",
+        "report": "The item, the shop, and both prices.",
+        "steps": [
+          "On the realm and in Thine Own Tale, buy and sell the same items at the same kind of shop.",
+          "On the realm, buy something on the market with gold."
+        ],
+        "title": "Prices and gold",
+        "why": "The realm has its own prices, and Thine Own Tale keeps the old ones."
+      },
+      {
+        "expect": "The new words show: Lodestar, Bright star, Path and Craft stars. The window tells you what each star adds and when a cap stops it.",
+        "key": "firmament",
+        "report": "A star whose text does not match what it does.",
+        "steps": [
+          "Open the Firmament window. Read the words on the stars. Earn a star."
+        ],
+        "title": "The Firmament",
+        "why": "The Firmament has new words and a slower pace."
+      },
+      {
+        "expect": "Speed builds up with ease, the jump forgives you, and you land with weight. Each weapon class has its own hit stop. Your weapon sways when you stand still. A fast character swings and reloads sooner.",
+        "key": "feel",
+        "report": "What felt wrong, the weapon, and your settings for movement and the camera.",
+        "steps": [
+          "Walk, run, jump and land. Fight with each weapon class.",
+          "Stand still with a weapon ready. Compare a fast character with a slow one."
+        ],
+        "title": "Feel",
+        "why": "Movement, combat and the camera have a new feel."
+      }
+    ],
+    "intro": "Thank you for your help. This is the first build for people outside the team, so expect rough edges.\nYou can play in two ways. **Thine Own Tale** is offline play, alone. **The realm** is the online world, with other players. Some areas below are for one of them only.\nPlay as you would normally play. You do not need to break the game on purpose. If you find a way to cheat, report it with `/bug` and do not use it.\nNumbers can change in later builds: prices, damage, the strength of foes. Tell us when a number feels wrong, and why.\nIn every report, put the build number from About, your browser or desktop app, and where you were. Say what you did, step by step, what you expected and what happened."
+  },
+  "title": "The Bay opens to testers",
+  "version": "0.8.0"
+}

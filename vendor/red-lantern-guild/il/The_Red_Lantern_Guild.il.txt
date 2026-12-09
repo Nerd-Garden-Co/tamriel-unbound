@@ -1,0 +1,1215 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE DaggerfallWorkshop.Game.Guilds.RedLanternGuild (fields: ['factionId', 'newLine', 'welcomeTokens', 'eligibleTokens', 'ineligibleLowSkillTokens', 'ineligibleBadRepTokens', 'ineligibleLowPerTokens', 'promotionTokens', 'perReqs', 'rankTitles', 'guildSkills', 'trainingSkills'])
+
+---- RedLanternGuild::get_RankTitles rva=2050
+  maxstack=8 locals_sig=None size=6
+  IL_0251: ldsfld         RedLanternGuild::rankTitles
+  IL_0256: ret            
+
+---- RedLanternGuild::get_GuildSkills rva=2057
+  maxstack=8 locals_sig=None size=6
+  IL_0258: ldsfld         RedLanternGuild::guildSkills
+  IL_025d: ret            
+
+---- RedLanternGuild::get_TrainingSkills rva=205e
+  maxstack=8 locals_sig=None size=6
+  IL_025f: ldsfld         RedLanternGuild::trainingSkills
+  IL_0264: ret            
+
+---- RedLanternGuild::get_FactionId rva=2065
+  maxstack=8 locals_sig=None size=6
+  IL_0266: ldc.i4         1300
+  IL_026b: ret            
+
+---- RedLanternGuild::GetFactionId rva=2065
+  maxstack=8 locals_sig=None size=6
+  IL_0266: ldc.i4         1300
+  IL_026b: ret            
+
+---- RedLanternGuild::CalculateNewRank rva=206c
+  maxstack=3 locals_sig=token(0x11000001) size=39
+  IL_0278: ldarg.0        
+  IL_0279: ldarg.1        
+  IL_027a: call           DaggerfallWorkshop.Game.Guilds.Guild::CalculateNewRank
+  IL_027f: stloc.0        
+  IL_0280: ldarg.1        
+  IL_0281: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0286: ldc.i4.5       
+  IL_0287: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetPermanentStatValue
+  IL_028c: stloc.1        
+  IL_028d: br.s           659
+  IL_028f: ldloc.0        
+  IL_0290: ldc.i4.1       
+  IL_0291: sub            
+  IL_0292: stloc.0        
+  IL_0293: ldloc.1        
+  IL_0294: ldsfld         RedLanternGuild::perReqs
+  IL_0299: ldloc.0        
+  IL_029a: ldelem.i4      
+  IL_029b: blt.s          655
+  IL_029d: ldloc.0        
+  IL_029e: ret            
+
+---- RedLanternGuild::TokensPromotion rva=209f
+  maxstack=8 locals_sig=None size=16
+  IL_02a0: ldsfld         RedLanternGuild::promotionTokens
+  IL_02a5: callvirt       System.Array::Clone
+  IL_02aa: castclass      typespec:1b000001
+  IL_02af: ret            
+
+---- RedLanternGuild::CanRest rva=20b0
+  maxstack=8 locals_sig=None size=7
+  IL_02b1: ldarg.0        
+  IL_02b2: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::IsMember
+  IL_02b7: ret            
+
+---- RedLanternGuild::HallAccessAnytime rva=20b0
+  maxstack=8 locals_sig=None size=7
+  IL_02b1: ldarg.0        
+  IL_02b2: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::IsMember
+  IL_02b7: ret            
+
+---- RedLanternGuild::FreeHealing rva=20b8
+  maxstack=8 locals_sig=None size=13
+  IL_02b9: ldarg.0        
+  IL_02ba: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02bf: ldc.i4.1       
+  IL_02c0: clt            
+  IL_02c2: ldc.i4.0       
+  IL_02c3: ceq            
+  IL_02c5: ret            
+
+---- RedLanternGuild::ReducedCureCost rva=20c6
+  maxstack=8 locals_sig=None size=13
+  IL_02c7: ldarg.0        
+  IL_02c8: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_02cd: ldc.i4.7       
+  IL_02ce: bge.s          722
+  IL_02d0: ldarg.1        
+  IL_02d1: ret            
+  IL_02d2: ldc.i4.0       
+  IL_02d3: ret            
+
+---- RedLanternGuild::CanAccessService rva=20d4
+  maxstack=2 locals_sig=None size=114
+  IL_02e0: ldarg.1        
+  IL_02e1: switch         [783, 781, 848, 848, 848, 796, 822, 835]
+  IL_0306: ldarg.1        
+  IL_0307: ldc.i4.s       16
+  IL_0309: beq.s          809
+  IL_030b: br.s           848
+  IL_030d: ldc.i4.1       
+  IL_030e: ret            
+  IL_030f: ldarg.0        
+  IL_0310: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0315: ldc.i4.2       
+  IL_0316: clt            
+  IL_0318: ldc.i4.0       
+  IL_0319: ceq            
+  IL_031b: ret            
+  IL_031c: ldarg.0        
+  IL_031d: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0322: ldc.i4.3       
+  IL_0323: clt            
+  IL_0325: ldc.i4.0       
+  IL_0326: ceq            
+  IL_0328: ret            
+  IL_0329: ldarg.0        
+  IL_032a: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_032f: ldc.i4.4       
+  IL_0330: clt            
+  IL_0332: ldc.i4.0       
+  IL_0333: ceq            
+  IL_0335: ret            
+  IL_0336: ldarg.0        
+  IL_0337: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_033c: ldc.i4.5       
+  IL_033d: clt            
+  IL_033f: ldc.i4.0       
+  IL_0340: ceq            
+  IL_0342: ret            
+  IL_0343: ldarg.0        
+  IL_0344: ldfld          DaggerfallWorkshop.Game.Guilds.Guild::rank
+  IL_0349: ldc.i4.6       
+  IL_034a: clt            
+  IL_034c: ldc.i4.0       
+  IL_034d: ceq            
+  IL_034f: ret            
+  IL_0350: ldc.i4.0       
+  IL_0351: ret            
+
+---- RedLanternGuild::Join rva=2152
+  maxstack=8 locals_sig=None size=7
+  IL_0353: ldarg.0        
+  IL_0354: call           DaggerfallWorkshop.Game.Guilds.Guild::Join
+  IL_0359: ret            
+
+---- RedLanternGuild::IsEligibleToJoin rva=215c
+  maxstack=6 locals_sig=token(0x11000001) size=75
+  IL_0368: ldarg.1        
+  IL_0369: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_FactionData
+  IL_036e: ldarg.0        
+  IL_036f: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::GetFactionId
+  IL_0374: callvirt       DaggerfallWorkshop.Game.Player.PersistentFactionData::GetReputation
+  IL_0379: ldarg.0        
+  IL_037a: ldarg.1        
+  IL_037b: ldc.i4.0       
+  IL_037c: ldloca.s       local(0x0000)
+  IL_037e: ldloca.s       local(0x0001)
+  IL_0380: call           DaggerfallWorkshop.Game.Guilds.Guild::CalculateNumHighLowSkills
+  IL_0385: ldsfld         DaggerfallWorkshop.Game.Guilds.Guild::rankReqReputation
+  IL_038a: ldc.i4.0       
+  IL_038b: ldelem.i4      
+  IL_038c: blt.s          945
+  IL_038e: ldloc.0        
+  IL_038f: ldc.i4.0       
+  IL_0390: ble.s          945
+  IL_0392: ldloc.1        
+  IL_0393: ldloc.0        
+  IL_0394: add            
+  IL_0395: ldc.i4.1       
+  IL_0396: ble.s          945
+  IL_0398: ldarg.1        
+  IL_0399: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_039e: ldc.i4.5       
+  IL_039f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetPermanentStatValue
+  IL_03a4: ldsfld         RedLanternGuild::perReqs
+  IL_03a9: ldc.i4.0       
+  IL_03aa: ldelem.i4      
+  IL_03ab: clt            
+  IL_03ad: ldc.i4.0       
+  IL_03ae: ceq            
+  IL_03b0: ret            
+  IL_03b1: ldc.i4.0       
+  IL_03b2: ret            
+
+---- RedLanternGuild::TokensIneligible rva=21b4
+  maxstack=3 locals_sig=token(0x11000002) size=61
+  IL_03c0: ldsfld         RedLanternGuild::ineligibleLowSkillTokens
+  IL_03c5: stloc.0        
+  IL_03c6: ldarg.0        
+  IL_03c7: ldarg.1        
+  IL_03c8: callvirt       DaggerfallWorkshop.Game.Guilds.Guild::GetReputation
+  IL_03cd: ldc.i4.0       
+  IL_03ce: bge.s          982
+  IL_03d0: ldsfld         RedLanternGuild::ineligibleBadRepTokens
+  IL_03d5: stloc.0        
+  IL_03d6: ldarg.1        
+  IL_03d7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_03dc: ldc.i4.5       
+  IL_03dd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::GetPermanentStatValue
+  IL_03e2: ldsfld         RedLanternGuild::perReqs
+  IL_03e7: ldc.i4.0       
+  IL_03e8: ldelem.i4      
+  IL_03e9: bge.s          1019
+  IL_03eb: ldsfld         RedLanternGuild::ineligibleLowPerTokens
+  IL_03f0: callvirt       System.Array::Clone
+  IL_03f5: castclass      typespec:1b000001
+  IL_03fa: stloc.0        
+  IL_03fb: ldloc.0        
+  IL_03fc: ret            
+
+---- RedLanternGuild::TokensEligible rva=21fd
+  maxstack=8 locals_sig=None size=6
+  IL_03fe: ldsfld         RedLanternGuild::eligibleTokens
+  IL_0403: ret            
+
+---- RedLanternGuild::TokensWelcome rva=2204
+  maxstack=8 locals_sig=None size=16
+  IL_0405: ldsfld         RedLanternGuild::welcomeTokens
+  IL_040a: callvirt       System.Array::Clone
+  IL_040f: castclass      typespec:1b000001
+  IL_0414: ret            
+
+---- RedLanternGuild::.ctor rva=2215
+  maxstack=8 locals_sig=None size=7
+  IL_0416: ldarg.0        
+  IL_0417: call           DaggerfallWorkshop.Game.Guilds.Guild::.ctor
+  IL_041c: ret            
+
+---- RedLanternGuild::.cctor rva=2220
+  maxstack=4 locals_sig=None size=1969
+  IL_042c: ldc.i4         253
+  IL_0431: call           DaggerfallConnect.Arena2.TextFile::CreateFormatToken
+  IL_0436: stsfld         RedLanternGuild::newLine
+  IL_043b: ldc.i4.s       32
+  IL_043d: newarr         typeref:Token
+  IL_0442: dup            
+  IL_0443: ldc.i4.0       
+  IL_0444: ldstr          "Welcome to the Red Lantern, %pcn."
+  IL_0449: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_044e: stelem         typeref:Token
+  IL_0453: dup            
+  IL_0454: ldc.i4.1       
+  IL_0455: ldsfld         RedLanternGuild::newLine
+  IL_045a: stelem         typeref:Token
+  IL_045f: dup            
+  IL_0460: ldc.i4.2       
+  IL_0461: ldstr          " "
+  IL_0466: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_046b: stelem         typeref:Token
+  IL_0470: dup            
+  IL_0471: ldc.i4.3       
+  IL_0472: ldsfld         RedLanternGuild::newLine
+  IL_0477: stelem         typeref:Token
+  IL_047c: dup            
+  IL_047d: ldc.i4.4       
+  IL_047e: ldstr          "Pleasure is our primary business, but we run"
+  IL_0483: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0488: stelem         typeref:Token
+  IL_048d: dup            
+  IL_048e: ldc.i4.5       
+  IL_048f: ldsfld         RedLanternGuild::newLine
+  IL_0494: stelem         typeref:Token
+  IL_0499: dup            
+  IL_049a: ldc.i4.6       
+  IL_049b: ldstr          "discreet and profitable sidelines in the"
+  IL_04a0: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_04a5: stelem         typeref:Token
+  IL_04aa: dup            
+  IL_04ab: ldc.i4.7       
+  IL_04ac: ldsfld         RedLanternGuild::newLine
+  IL_04b1: stelem         typeref:Token
+  IL_04b6: dup            
+  IL_04b7: ldc.i4.8       
+  IL_04b8: ldstr          "gathering and dissemination of reliable"
+  IL_04bd: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_04c2: stelem         typeref:Token
+  IL_04c7: dup            
+  IL_04c8: ldc.i4.s       9
+  IL_04ca: ldsfld         RedLanternGuild::newLine
+  IL_04cf: stelem         typeref:Token
+  IL_04d4: dup            
+  IL_04d5: ldc.i4.s       10
+  IL_04d7: ldstr          "information. It has to be said, on occasion,"
+  IL_04dc: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_04e1: stelem         typeref:Token
+  IL_04e6: dup            
+  IL_04e7: ldc.i4.s       11
+  IL_04e9: ldsfld         RedLanternGuild::newLine
+  IL_04ee: stelem         typeref:Token
+  IL_04f3: dup            
+  IL_04f4: ldc.i4.s       12
+  IL_04f6: ldstr          "we also sow somewhat less reliable disinformation,"
+  IL_04fb: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0500: stelem         typeref:Token
+  IL_0505: dup            
+  IL_0506: ldc.i4.s       13
+  IL_0508: ldsfld         RedLanternGuild::newLine
+  IL_050d: stelem         typeref:Token
+  IL_0512: dup            
+  IL_0513: ldc.i4.s       14
+  IL_0515: ldstr          "but that is on behalf of our more clandestine allies."
+  IL_051a: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_051f: stelem         typeref:Token
+  IL_0524: dup            
+  IL_0525: ldc.i4.s       15
+  IL_0527: ldsfld         RedLanternGuild::newLine
+  IL_052c: stelem         typeref:Token
+  IL_0531: dup            
+  IL_0532: ldc.i4.s       16
+  IL_0534: ldstr          " "
+  IL_0539: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_053e: stelem         typeref:Token
+  IL_0543: dup            
+  IL_0544: ldc.i4.s       17
+  IL_0546: ldsfld         RedLanternGuild::newLine
+  IL_054b: stelem         typeref:Token
+  IL_0550: dup            
+  IL_0551: ldc.i4.s       18
+  IL_0553: ldstr          "So, prepare for seduction, secrets and blackmail."
+  IL_0558: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_055d: stelem         typeref:Token
+  IL_0562: dup            
+  IL_0563: ldc.i4.s       19
+  IL_0565: ldsfld         RedLanternGuild::newLine
+  IL_056a: stelem         typeref:Token
+  IL_056f: dup            
+  IL_0570: ldc.i4.s       20
+  IL_0572: ldstr          "But more of that later, first you must prove"
+  IL_0577: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_057c: stelem         typeref:Token
+  IL_0581: dup            
+  IL_0582: ldc.i4.s       21
+  IL_0584: ldsfld         RedLanternGuild::newLine
+  IL_0589: stelem         typeref:Token
+  IL_058e: dup            
+  IL_058f: ldc.i4.s       22
+  IL_0591: ldstr          "yourself in the business of pleasure."
+  IL_0596: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_059b: stelem         typeref:Token
+  IL_05a0: dup            
+  IL_05a1: ldc.i4.s       23
+  IL_05a3: ldsfld         RedLanternGuild::newLine
+  IL_05a8: stelem         typeref:Token
+  IL_05ad: dup            
+  IL_05ae: ldc.i4.s       24
+  IL_05b0: ldstr          " "
+  IL_05b5: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_05ba: stelem         typeref:Token
+  IL_05bf: dup            
+  IL_05c0: ldc.i4.s       25
+  IL_05c2: ldsfld         RedLanternGuild::newLine
+  IL_05c7: stelem         typeref:Token
+  IL_05cc: dup            
+  IL_05cd: ldc.i4.s       26
+  IL_05cf: ldstr          "Hone your powers of seduction and manipulation."
+  IL_05d4: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_05d9: stelem         typeref:Token
+  IL_05de: dup            
+  IL_05df: ldc.i4.s       27
+  IL_05e1: ldsfld         RedLanternGuild::newLine
+  IL_05e6: stelem         typeref:Token
+  IL_05eb: dup            
+  IL_05ec: ldc.i4.s       28
+  IL_05ee: ldstr          "Then, and only then, will we trust you with"
+  IL_05f3: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_05f8: stelem         typeref:Token
+  IL_05fd: dup            
+  IL_05fe: ldc.i4.s       29
+  IL_0600: ldsfld         RedLanternGuild::newLine
+  IL_0605: stelem         typeref:Token
+  IL_060a: dup            
+  IL_060b: ldc.i4.s       30
+  IL_060d: ldstr          "the more discreet and demanding tasks."
+  IL_0612: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0617: stelem         typeref:Token
+  IL_061c: dup            
+  IL_061d: ldc.i4.s       31
+  IL_061f: ldsfld         RedLanternGuild::newLine
+  IL_0624: stelem         typeref:Token
+  IL_0629: stsfld         RedLanternGuild::welcomeTokens
+  IL_062e: ldc.i4.s       36
+  IL_0630: newarr         typeref:Token
+  IL_0635: dup            
+  IL_0636: ldc.i4.0       
+  IL_0637: ldstr          "Yes. you look like you would be very"
+  IL_063c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0641: stelem         typeref:Token
+  IL_0646: dup            
+  IL_0647: ldc.i4.1       
+  IL_0648: ldsfld         RedLanternGuild::newLine
+  IL_064d: stelem         typeref:Token
+  IL_0652: dup            
+  IL_0653: ldc.i4.2       
+  IL_0654: ldstr          "suited to our line of work and a great"
+  IL_0659: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_065e: stelem         typeref:Token
+  IL_0663: dup            
+  IL_0664: ldc.i4.3       
+  IL_0665: ldsfld         RedLanternGuild::newLine
+  IL_066a: stelem         typeref:Token
+  IL_066f: dup            
+  IL_0670: ldc.i4.4       
+  IL_0671: ldstr          "asset to our guild of the Red Lantern. You"
+  IL_0676: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_067b: stelem         typeref:Token
+  IL_0680: dup            
+  IL_0681: ldc.i4.5       
+  IL_0682: ldsfld         RedLanternGuild::newLine
+  IL_0687: stelem         typeref:Token
+  IL_068c: dup            
+  IL_068d: ldc.i4.6       
+  IL_068e: ldstr          "must be willing and able to seduce any and all,"
+  IL_0693: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0698: stelem         typeref:Token
+  IL_069d: dup            
+  IL_069e: ldc.i4.7       
+  IL_069f: ldsfld         RedLanternGuild::newLine
+  IL_06a4: stelem         typeref:Token
+  IL_06a9: dup            
+  IL_06aa: ldc.i4.8       
+  IL_06ab: ldstr          "as and when we ask."
+  IL_06b0: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_06b5: stelem         typeref:Token
+  IL_06ba: dup            
+  IL_06bb: ldc.i4.s       9
+  IL_06bd: ldsfld         RedLanternGuild::newLine
+  IL_06c2: stelem         typeref:Token
+  IL_06c7: dup            
+  IL_06c8: ldc.i4.s       10
+  IL_06ca: ldstr          " "
+  IL_06cf: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_06d4: stelem         typeref:Token
+  IL_06d9: dup            
+  IL_06da: ldc.i4.s       11
+  IL_06dc: ldsfld         RedLanternGuild::newLine
+  IL_06e1: stelem         typeref:Token
+  IL_06e6: dup            
+  IL_06e7: ldc.i4.s       12
+  IL_06e9: ldstr          "It can be a dirty job, if you get my meaning,"
+  IL_06ee: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_06f3: stelem         typeref:Token
+  IL_06f8: dup            
+  IL_06f9: ldc.i4.s       13
+  IL_06fb: ldsfld         RedLanternGuild::newLine
+  IL_0700: stelem         typeref:Token
+  IL_0705: dup            
+  IL_0706: ldc.i4.s       14
+  IL_0708: ldstr          "but you know what they say; where there's muck"
+  IL_070d: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0712: stelem         typeref:Token
+  IL_0717: dup            
+  IL_0718: ldc.i4.s       15
+  IL_071a: ldsfld         RedLanternGuild::newLine
+  IL_071f: stelem         typeref:Token
+  IL_0724: dup            
+  IL_0725: ldc.i4.s       16
+  IL_0727: ldstr          "there's gold."
+  IL_072c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0731: stelem         typeref:Token
+  IL_0736: dup            
+  IL_0737: ldc.i4.s       17
+  IL_0739: ldsfld         RedLanternGuild::newLine
+  IL_073e: stelem         typeref:Token
+  IL_0743: dup            
+  IL_0744: ldc.i4.s       18
+  IL_0746: ldstr          "As a member you will be able to access any Red"
+  IL_074b: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0750: stelem         typeref:Token
+  IL_0755: dup            
+  IL_0756: ldc.i4.s       19
+  IL_0758: ldsfld         RedLanternGuild::newLine
+  IL_075d: stelem         typeref:Token
+  IL_0762: dup            
+  IL_0763: ldc.i4.s       20
+  IL_0765: ldstr          "Lantern bawdy house and it's services at any time"
+  IL_076a: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_076f: stelem         typeref:Token
+  IL_0774: dup            
+  IL_0775: ldc.i4.s       21
+  IL_0777: ldsfld         RedLanternGuild::newLine
+  IL_077c: stelem         typeref:Token
+  IL_0781: dup            
+  IL_0782: ldc.i4.s       22
+  IL_0784: ldstr          "of the day or night, and be able to rest there as"
+  IL_0789: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_078e: stelem         typeref:Token
+  IL_0793: dup            
+  IL_0794: ldc.i4.s       23
+  IL_0796: ldsfld         RedLanternGuild::newLine
+  IL_079b: stelem         typeref:Token
+  IL_07a0: dup            
+  IL_07a1: ldc.i4.s       24
+  IL_07a3: ldstr          "and when you wish. As you rise in the ranks,"
+  IL_07a8: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07ad: stelem         typeref:Token
+  IL_07b2: dup            
+  IL_07b3: ldc.i4.s       25
+  IL_07b5: ldsfld         RedLanternGuild::newLine
+  IL_07ba: stelem         typeref:Token
+  IL_07bf: dup            
+  IL_07c0: ldc.i4.s       26
+  IL_07c2: ldstr          "you will also gain access to our trainers, healers,"
+  IL_07c7: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07cc: stelem         typeref:Token
+  IL_07d1: dup            
+  IL_07d2: ldc.i4.s       27
+  IL_07d4: ldsfld         RedLanternGuild::newLine
+  IL_07d9: stelem         typeref:Token
+  IL_07de: dup            
+  IL_07df: ldc.i4.s       28
+  IL_07e1: ldstr          "spymasters, potion sellers and potion mixers."
+  IL_07e6: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_07eb: stelem         typeref:Token
+  IL_07f0: dup            
+  IL_07f1: ldc.i4.s       29
+  IL_07f3: ldsfld         RedLanternGuild::newLine
+  IL_07f8: stelem         typeref:Token
+  IL_07fd: dup            
+  IL_07fe: ldc.i4.s       30
+  IL_0800: ldstr          " "
+  IL_0805: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_080a: stelem         typeref:Token
+  IL_080f: dup            
+  IL_0810: ldc.i4.s       31
+  IL_0812: ldsfld         RedLanternGuild::newLine
+  IL_0817: stelem         typeref:Token
+  IL_081c: dup            
+  IL_081d: ldc.i4.s       32
+  IL_081f: ldstr          "So, do you still want to join the Red Lantern?"
+  IL_0824: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0829: stelem         typeref:Token
+  IL_082e: dup            
+  IL_082f: ldc.i4.s       33
+  IL_0831: ldsfld         RedLanternGuild::newLine
+  IL_0836: stelem         typeref:Token
+  IL_083b: dup            
+  IL_083c: ldc.i4.s       34
+  IL_083e: ldstr          " "
+  IL_0843: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0848: stelem         typeref:Token
+  IL_084d: dup            
+  IL_084e: ldc.i4.s       35
+  IL_0850: ldsfld         RedLanternGuild::newLine
+  IL_0855: stelem         typeref:Token
+  IL_085a: stsfld         RedLanternGuild::eligibleTokens
+  IL_085f: ldc.i4.8       
+  IL_0860: newarr         typeref:Token
+  IL_0865: dup            
+  IL_0866: ldc.i4.0       
+  IL_0867: ldstr          "No offense, but you don't meet with our"
+  IL_086c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0871: stelem         typeref:Token
+  IL_0876: dup            
+  IL_0877: ldc.i4.1       
+  IL_0878: ldsfld         RedLanternGuild::newLine
+  IL_087d: stelem         typeref:Token
+  IL_0882: dup            
+  IL_0883: ldc.i4.2       
+  IL_0884: ldstr          "exacting standards. A little too innocent,"
+  IL_0889: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_088e: stelem         typeref:Token
+  IL_0893: dup            
+  IL_0894: ldc.i4.3       
+  IL_0895: ldsfld         RedLanternGuild::newLine
+  IL_089a: stelem         typeref:Token
+  IL_089f: dup            
+  IL_08a0: ldc.i4.4       
+  IL_08a1: ldstr          "if you get my meaning. Come back when"
+  IL_08a6: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_08ab: stelem         typeref:Token
+  IL_08b0: dup            
+  IL_08b1: ldc.i4.5       
+  IL_08b2: ldsfld         RedLanternGuild::newLine
+  IL_08b7: stelem         typeref:Token
+  IL_08bc: dup            
+  IL_08bd: ldc.i4.6       
+  IL_08be: ldstr          "you're a bit more experienced."
+  IL_08c3: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_08c8: stelem         typeref:Token
+  IL_08cd: dup            
+  IL_08ce: ldc.i4.7       
+  IL_08cf: ldsfld         RedLanternGuild::newLine
+  IL_08d4: stelem         typeref:Token
+  IL_08d9: stsfld         RedLanternGuild::ineligibleLowSkillTokens
+  IL_08de: ldc.i4.8       
+  IL_08df: newarr         typeref:Token
+  IL_08e4: dup            
+  IL_08e5: ldc.i4.0       
+  IL_08e6: ldstr          "Due to concerns over your reputation and our"
+  IL_08eb: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_08f0: stelem         typeref:Token
+  IL_08f5: dup            
+  IL_08f6: ldc.i4.1       
+  IL_08f7: ldsfld         RedLanternGuild::newLine
+  IL_08fc: stelem         typeref:Token
+  IL_0901: dup            
+  IL_0902: ldc.i4.2       
+  IL_0903: ldstr          "revenue, we're going to have to refuse you."
+  IL_0908: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_090d: stelem         typeref:Token
+  IL_0912: dup            
+  IL_0913: ldc.i4.3       
+  IL_0914: ldsfld         RedLanternGuild::newLine
+  IL_0919: stelem         typeref:Token
+  IL_091e: dup            
+  IL_091f: ldc.i4.4       
+  IL_0920: ldstr          "Our clientele might be put off by"
+  IL_0925: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_092a: stelem         typeref:Token
+  IL_092f: dup            
+  IL_0930: ldc.i4.5       
+  IL_0931: ldsfld         RedLanternGuild::newLine
+  IL_0936: stelem         typeref:Token
+  IL_093b: dup            
+  IL_093c: ldc.i4.6       
+  IL_093d: ldstr          "fraternizing with the likes of you."
+  IL_0942: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0947: stelem         typeref:Token
+  IL_094c: dup            
+  IL_094d: ldc.i4.7       
+  IL_094e: ldsfld         RedLanternGuild::newLine
+  IL_0953: stelem         typeref:Token
+  IL_0958: stsfld         RedLanternGuild::ineligibleBadRepTokens
+  IL_095d: ldc.i4.s       12
+  IL_095f: newarr         typeref:Token
+  IL_0964: dup            
+  IL_0965: ldc.i4.0       
+  IL_0966: ldstr          "I'm sorry, %pcn, but we must refuse you."
+  IL_096b: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0970: stelem         typeref:Token
+  IL_0975: dup            
+  IL_0976: ldc.i4.1       
+  IL_0977: ldsfld         RedLanternGuild::newLine
+  IL_097c: stelem         typeref:Token
+  IL_0981: dup            
+  IL_0982: ldc.i4.2       
+  IL_0983: ldstr          "While we provide our amorous services to"
+  IL_0988: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_098d: stelem         typeref:Token
+  IL_0992: dup            
+  IL_0993: ldc.i4.3       
+  IL_0994: ldsfld         RedLanternGuild::newLine
+  IL_0999: stelem         typeref:Token
+  IL_099e: dup            
+  IL_099f: ldc.i4.4       
+  IL_09a0: ldstr          "even the most undesirable of clients,"
+  IL_09a5: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_09aa: stelem         typeref:Token
+  IL_09af: dup            
+  IL_09b0: ldc.i4.5       
+  IL_09b1: ldsfld         RedLanternGuild::newLine
+  IL_09b6: stelem         typeref:Token
+  IL_09bb: dup            
+  IL_09bc: ldc.i4.6       
+  IL_09bd: ldstr          "we expect our members to at least"
+  IL_09c2: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_09c7: stelem         typeref:Token
+  IL_09cc: dup            
+  IL_09cd: ldc.i4.7       
+  IL_09ce: ldsfld         RedLanternGuild::newLine
+  IL_09d3: stelem         typeref:Token
+  IL_09d8: dup            
+  IL_09d9: ldc.i4.8       
+  IL_09da: ldstr          "have a certain level of desirability and,"
+  IL_09df: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_09e4: stelem         typeref:Token
+  IL_09e9: dup            
+  IL_09ea: ldc.i4.s       9
+  IL_09ec: ldsfld         RedLanternGuild::newLine
+  IL_09f1: stelem         typeref:Token
+  IL_09f6: dup            
+  IL_09f7: ldc.i4.s       10
+  IL_09f9: ldstr          "dare I say, personality."
+  IL_09fe: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0a03: stelem         typeref:Token
+  IL_0a08: dup            
+  IL_0a09: ldc.i4.s       11
+  IL_0a0b: ldsfld         RedLanternGuild::newLine
+  IL_0a10: stelem         typeref:Token
+  IL_0a15: stsfld         RedLanternGuild::ineligibleLowPerTokens
+  IL_0a1a: ldc.i4.s       10
+  IL_0a1c: newarr         typeref:Token
+  IL_0a21: dup            
+  IL_0a22: ldc.i4.0       
+  IL_0a23: ldstr          "I have some good news for you,  %pcn."
+  IL_0a28: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0a2d: stelem         typeref:Token
+  IL_0a32: dup            
+  IL_0a33: ldc.i4.1       
+  IL_0a34: ldsfld         RedLanternGuild::newLine
+  IL_0a39: stelem         typeref:Token
+  IL_0a3e: dup            
+  IL_0a3f: ldc.i4.2       
+  IL_0a40: ldstr          "You're really proving a usefull asset"
+  IL_0a45: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0a4a: stelem         typeref:Token
+  IL_0a4f: dup            
+  IL_0a50: ldc.i4.3       
+  IL_0a51: ldsfld         RedLanternGuild::newLine
+  IL_0a56: stelem         typeref:Token
+  IL_0a5b: dup            
+  IL_0a5c: ldc.i4.4       
+  IL_0a5d: ldstr          "to our fine Guild of pleasure and"
+  IL_0a62: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0a67: stelem         typeref:Token
+  IL_0a6c: dup            
+  IL_0a6d: ldc.i4.5       
+  IL_0a6e: ldsfld         RedLanternGuild::newLine
+  IL_0a73: stelem         typeref:Token
+  IL_0a78: dup            
+  IL_0a79: ldc.i4.6       
+  IL_0a7a: ldstr          "seduction. You've earned a promotion to"
+  IL_0a7f: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0a84: stelem         typeref:Token
+  IL_0a89: dup            
+  IL_0a8a: ldc.i4.7       
+  IL_0a8b: ldsfld         RedLanternGuild::newLine
+  IL_0a90: stelem         typeref:Token
+  IL_0a95: dup            
+  IL_0a96: ldc.i4.8       
+  IL_0a97: ldstr          "the rank of %lev. Congratulations."
+  IL_0a9c: call           DaggerfallConnect.Arena2.TextFile::CreateTextToken
+  IL_0aa1: stelem         typeref:Token
+  IL_0aa6: dup            
+  IL_0aa7: ldc.i4.s       9
+  IL_0aa9: ldsfld         RedLanternGuild::newLine
+  IL_0aae: stelem         typeref:Token
+  IL_0ab3: stsfld         RedLanternGuild::promotionTokens
+  IL_0ab8: ldc.i4.s       10
+  IL_0aba: newarr         typeref:System.Int32
+  IL_0abf: dup            
+  IL_0ac0: ldtoken        <PrivateImplementationDetails>::95D4129BA60F80774395CC53F3B164B7FF896488
+  IL_0ac5: call           System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+  IL_0aca: stsfld         RedLanternGuild::perReqs
+  IL_0acf: ldc.i4.s       10
+  IL_0ad1: newarr         typeref:System.String
+  IL_0ad6: dup            
+  IL_0ad7: ldc.i4.0       
+  IL_0ad8: ldstr          "Hussy"
+  IL_0add: stelem.ref     
+  IL_0ade: dup            
+  IL_0adf: ldc.i4.1       
+  IL_0ae0: ldstr          "Floozy"
+  IL_0ae5: stelem.ref     
+  IL_0ae6: dup            
+  IL_0ae7: ldc.i4.2       
+  IL_0ae8: ldstr          "Strumpet"
+  IL_0aed: stelem.ref     
+  IL_0aee: dup            
+  IL_0aef: ldc.i4.3       
+  IL_0af0: ldstr          "Harlot"
+  IL_0af5: stelem.ref     
+  IL_0af6: dup            
+  IL_0af7: ldc.i4.4       
+  IL_0af8: ldstr          "Coquette"
+  IL_0afd: stelem.ref     
+  IL_0afe: dup            
+  IL_0aff: ldc.i4.5       
+  IL_0b00: ldstr          "Consort"
+  IL_0b05: stelem.ref     
+  IL_0b06: dup            
+  IL_0b07: ldc.i4.6       
+  IL_0b08: ldstr          "Courtesan"
+  IL_0b0d: stelem.ref     
+  IL_0b0e: dup            
+  IL_0b0f: ldc.i4.7       
+  IL_0b10: ldstr          "Concubine"
+  IL_0b15: stelem.ref     
+  IL_0b16: dup            
+  IL_0b17: ldc.i4.8       
+  IL_0b18: ldstr          "Madam"
+  IL_0b1d: stelem.ref     
+  IL_0b1e: dup            
+  IL_0b1f: ldc.i4.s       9
+  IL_0b21: ldstr          "Grand Madam"
+  IL_0b26: stelem.ref     
+  IL_0b27: stsfld         RedLanternGuild::rankTitles
+  IL_0b2c: newobj         ::.ctor
+  IL_0b31: dup            
+  IL_0b32: ldc.i4.2       
+  IL_0b33: callvirt       ::Add
+  IL_0b38: dup            
+  IL_0b39: ldc.i4.1       
+  IL_0b3a: callvirt       ::Add
+  IL_0b3f: dup            
+  IL_0b40: ldc.i4.s       14
+  IL_0b42: callvirt       ::Add
+  IL_0b47: dup            
+  IL_0b48: ldc.i4.s       15
+  IL_0b4a: callvirt       ::Add
+  IL_0b4f: dup            
+  IL_0b50: ldc.i4.s       16
+  IL_0b52: callvirt       ::Add
+  IL_0b57: dup            
+  IL_0b58: ldc.i4.s       20
+  IL_0b5a: callvirt       ::Add
+  IL_0b5f: dup            
+  IL_0b60: ldc.i4.s       30
+  IL_0b62: callvirt       ::Add
+  IL_0b67: dup            
+  IL_0b68: ldc.i4.s       28
+  IL_0b6a: callvirt       ::Add
+  IL_0b6f: dup            
+  IL_0b70: ldc.i4.s       26
+  IL_0b72: callvirt       ::Add
+  IL_0b77: dup            
+  IL_0b78: ldc.i4.s       24
+  IL_0b7a: callvirt       ::Add
+  IL_0b7f: stsfld         RedLanternGuild::guildSkills
+  IL_0b84: newobj         ::.ctor
+  IL_0b89: dup            
+  IL_0b8a: ldc.i4.2       
+  IL_0b8b: callvirt       ::Add
+  IL_0b90: dup            
+  IL_0b91: ldc.i4.1       
+  IL_0b92: callvirt       ::Add
+  IL_0b97: dup            
+  IL_0b98: ldc.i4.s       14
+  IL_0b9a: callvirt       ::Add
+  IL_0b9f: dup            
+  IL_0ba0: ldc.i4.s       15
+  IL_0ba2: callvirt       ::Add
+  IL_0ba7: dup            
+  IL_0ba8: ldc.i4.s       16
+  IL_0baa: callvirt       ::Add
+  IL_0baf: dup            
+  IL_0bb0: ldc.i4.s       20
+  IL_0bb2: callvirt       ::Add
+  IL_0bb7: dup            
+  IL_0bb8: ldc.i4.s       30
+  IL_0bba: callvirt       ::Add
+  IL_0bbf: dup            
+  IL_0bc0: ldc.i4.s       28
+  IL_0bc2: callvirt       ::Add
+  IL_0bc7: dup            
+  IL_0bc8: ldc.i4.s       26
+  IL_0bca: callvirt       ::Add
+  IL_0bcf: dup            
+  IL_0bd0: ldc.i4.s       24
+  IL_0bd2: callvirt       ::Add
+  IL_0bd7: stsfld         RedLanternGuild::trainingSkills
+  IL_0bdc: ret            
+==== TYPE RedLantern.RedLanternMod (fields: ['mod'])
+
+---- RedLanternMod::Init rva=29dd
+  maxstack=8 locals_sig=None size=33
+  IL_0bde: ldarg.0        
+  IL_0bdf: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0be4: stsfld         RedLanternMod::mod
+  IL_0be9: ldsfld         RedLanternMod::mod
+  IL_0bee: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0bf3: newobj         UnityEngine.GameObject::.ctor
+  IL_0bf8: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0bfd: pop            
+  IL_0bfe: ret            
+
+---- RedLanternMod::Awake rva=29ff
+  maxstack=8 locals_sig=None size=17
+  IL_0c00: call           RedLanternMod::InitMod
+  IL_0c05: ldsfld         RedLanternMod::mod
+  IL_0c0a: ldc.i4.1       
+  IL_0c0b: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0c10: ret            
+
+---- RedLanternMod::InitMod rva=2a14
+  maxstack=2 locals_sig=None size=166
+  IL_0c20: ldstr          "Begin mod init: RedLantern"
+  IL_0c25: call           UnityEngine.Debug::Log
+  IL_0c2a: call           RedLanternMod::RegisterFactionIds
+  IL_0c2f: brfalse.s      3248
+  IL_0c31: ldc.i4.8       
+  IL_0c32: ldtoken        typedef:DaggerfallWorkshop.Game.Guilds.RedLanternGuild
+  IL_0c37: call           System.Type::GetTypeFromHandle
+  IL_0c3c: call           DaggerfallWorkshop.Game.Guilds.GuildManager::RegisterCustomGuild
+  IL_0c41: brtrue.s       3150
+  IL_0c43: ldstr          "GuildGroup GGroup8 is already in use, unable to register Red Lantern Guild."
+  IL_0c48: newobj         System.Exception::.ctor
+  IL_0c4d: throw          
+  IL_0c4e: ldstr          "RedLanternGuild"
+  IL_0c53: call           DaggerfallWorkshop.Game.Questing.QuestListsManager::RegisterQuestList
+  IL_0c58: brtrue.s       3173
+  IL_0c5a: ldstr          "Quest list name is already in use, unable to register Red Lantern Guild quest list."
+  IL_0c5f: newobj         System.Exception::.ctor
+  IL_0c64: throw          
+  IL_0c65: ldc.i4         1300
+  IL_0c6a: ldc.i4.1       
+  IL_0c6b: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0c70: pop            
+  IL_0c71: ldc.i4         1301
+  IL_0c76: ldc.i4.0       
+  IL_0c77: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0c7c: pop            
+  IL_0c7d: ldc.i4         1302
+  IL_0c82: ldc.i4.6       
+  IL_0c83: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0c88: pop            
+  IL_0c89: ldc.i4         1303
+  IL_0c8e: ldc.i4.7       
+  IL_0c8f: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0c94: pop            
+  IL_0c95: ldc.i4         1304
+  IL_0c9a: ldc.i4.s       16
+  IL_0c9c: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0ca1: pop            
+  IL_0ca2: ldc.i4         1305
+  IL_0ca7: ldc.i4.5       
+  IL_0ca8: call           DaggerfallWorkshop.Game.Guilds.Services::RegisterGuildService
+  IL_0cad: pop            
+  IL_0cae: br.s           3259
+  IL_0cb0: ldstr          "Faction id's are already in use, unable to register factions for Red Lantern Guild."
+  IL_0cb5: newobj         System.Exception::.ctor
+  IL_0cba: throw          
+  IL_0cbb: ldstr          "Finished mod init: RedLantern"
+  IL_0cc0: call           UnityEngine.Debug::Log
+  IL_0cc5: ret            
+
+---- RedLanternMod::RegisterFactionIds rva=2ac8
+  maxstack=5 locals_sig=token(0x11000003) size=874
+  IL_0cd4: ldc.i4         1300
+  IL_0cd9: ldloca.s       local(0x0001)
+  IL_0cdb: initobj        typeref:FactionData
+  IL_0ce1: ldloca.s       local(0x0001)
+  IL_0ce3: ldc.i4         1300
+  IL_0ce8: stfld          FactionData::id
+  IL_0ced: ldloca.s       local(0x0001)
+  IL_0cef: ldc.i4         512
+  IL_0cf4: stfld          FactionData::parent
+  IL_0cf9: ldloca.s       local(0x0001)
+  IL_0cfb: ldc.i4.2       
+  IL_0cfc: stfld          FactionData::type
+  IL_0d01: ldloca.s       local(0x0001)
+  IL_0d03: ldstr          "The Red Lantern"
+  IL_0d08: stfld          FactionData::name
+  IL_0d0d: ldloca.s       local(0x0001)
+  IL_0d0f: ldc.i4.m1      
+  IL_0d10: stfld          FactionData::summon
+  IL_0d15: ldloca.s       local(0x0001)
+  IL_0d17: ldc.i4.m1      
+  IL_0d18: stfld          FactionData::region
+  IL_0d1d: ldloca.s       local(0x0001)
+  IL_0d1f: ldc.i4.s       40
+  IL_0d21: stfld          FactionData::power
+  IL_0d26: ldloca.s       local(0x0001)
+  IL_0d28: ldc.i4.s       42
+  IL_0d2a: stfld          FactionData::ally1
+  IL_0d2f: ldloca.s       local(0x0001)
+  IL_0d31: ldc.i4         129
+  IL_0d36: stfld          FactionData::ally2
+  IL_0d3b: ldloca.s       local(0x0001)
+  IL_0d3d: ldc.i4.5       
+  IL_0d3e: stfld          FactionData::enemy1
+  IL_0d43: ldloca.s       local(0x0001)
+  IL_0d45: ldc.i4.m1      
+  IL_0d46: stfld          FactionData::face
+  IL_0d4b: ldloca.s       local(0x0001)
+  IL_0d4d: ldc.i4.m1      
+  IL_0d4e: stfld          FactionData::race
+  IL_0d53: ldloca.s       local(0x0001)
+  IL_0d55: ldc.i4.4       
+  IL_0d56: stfld          FactionData::sgroup
+  IL_0d5b: ldloca.s       local(0x0001)
+  IL_0d5d: ldc.i4.8       
+  IL_0d5e: stfld          FactionData::ggroup
+  IL_0d63: ldloca.s       local(0x0001)
+  IL_0d65: newobj         ::.ctor
+  IL_0d6a: dup            
+  IL_0d6b: ldc.i4         1301
+  IL_0d70: callvirt       ::Add
+  IL_0d75: dup            
+  IL_0d76: ldc.i4         1302
+  IL_0d7b: callvirt       ::Add
+  IL_0d80: dup            
+  IL_0d81: ldc.i4         1303
+  IL_0d86: callvirt       ::Add
+  IL_0d8b: dup            
+  IL_0d8c: ldc.i4         1304
+  IL_0d91: callvirt       ::Add
+  IL_0d96: dup            
+  IL_0d97: ldc.i4         1305
+  IL_0d9c: callvirt       ::Add
+  IL_0da1: stfld          FactionData::children
+  IL_0da6: ldloc.1        
+  IL_0da7: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0dac: stloc.0        
+  IL_0dad: ldc.i4         1301
+  IL_0db2: ldloca.s       local(0x0001)
+  IL_0db4: initobj        typeref:FactionData
+  IL_0dba: ldloca.s       local(0x0001)
+  IL_0dbc: ldc.i4         1301
+  IL_0dc1: stfld          FactionData::id
+  IL_0dc6: ldloca.s       local(0x0001)
+  IL_0dc8: ldc.i4         1300
+  IL_0dcd: stfld          FactionData::parent
+  IL_0dd2: ldloca.s       local(0x0001)
+  IL_0dd4: ldc.i4.2       
+  IL_0dd5: stfld          FactionData::type
+  IL_0dda: ldloca.s       local(0x0001)
+  IL_0ddc: ldstr          "Red Lantern Trainers"
+  IL_0de1: stfld          FactionData::name
+  IL_0de6: ldloca.s       local(0x0001)
+  IL_0de8: ldc.i4.m1      
+  IL_0de9: stfld          FactionData::summon
+  IL_0dee: ldloca.s       local(0x0001)
+  IL_0df0: ldc.i4.m1      
+  IL_0df1: stfld          FactionData::region
+  IL_0df6: ldloca.s       local(0x0001)
+  IL_0df8: ldc.i4.s       20
+  IL_0dfa: stfld          FactionData::power
+  IL_0dff: ldloca.s       local(0x0001)
+  IL_0e01: ldc.i4.m1      
+  IL_0e02: stfld          FactionData::face
+  IL_0e07: ldloca.s       local(0x0001)
+  IL_0e09: ldc.i4.m1      
+  IL_0e0a: stfld          FactionData::race
+  IL_0e0f: ldloca.s       local(0x0001)
+  IL_0e11: ldc.i4.4       
+  IL_0e12: stfld          FactionData::sgroup
+  IL_0e17: ldloca.s       local(0x0001)
+  IL_0e19: ldc.i4.8       
+  IL_0e1a: stfld          FactionData::ggroup
+  IL_0e1f: ldloca.s       local(0x0001)
+  IL_0e21: ldnull         
+  IL_0e22: stfld          FactionData::children
+  IL_0e27: ldloc.1        
+  IL_0e28: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0e2d: ldloc.0        
+  IL_0e2e: and            
+  IL_0e2f: stloc.0        
+  IL_0e30: ldc.i4         1302
+  IL_0e35: ldloca.s       local(0x0001)
+  IL_0e37: initobj        typeref:FactionData
+  IL_0e3d: ldloca.s       local(0x0001)
+  IL_0e3f: ldc.i4         1302
+  IL_0e44: stfld          FactionData::id
+  IL_0e49: ldloca.s       local(0x0001)
+  IL_0e4b: ldc.i4         1300
+  IL_0e50: stfld          FactionData::parent
+  IL_0e55: ldloca.s       local(0x0001)
+  IL_0e57: ldc.i4.2       
+  IL_0e58: stfld          FactionData::type
+  IL_0e5d: ldloca.s       local(0x0001)
+  IL_0e5f: ldstr          "Red Lantern Apothecaries"
+  IL_0e64: stfld          FactionData::name
+  IL_0e69: ldloca.s       local(0x0001)
+  IL_0e6b: ldc.i4.m1      
+  IL_0e6c: stfld          FactionData::summon
+  IL_0e71: ldloca.s       local(0x0001)
+  IL_0e73: ldc.i4.m1      
+  IL_0e74: stfld          FactionData::region
+  IL_0e79: ldloca.s       local(0x0001)
+  IL_0e7b: ldc.i4.s       20
+  IL_0e7d: stfld          FactionData::power
+  IL_0e82: ldloca.s       local(0x0001)
+  IL_0e84: ldc.i4.m1      
+  IL_0e85: stfld          FactionData::face
+  IL_0e8a: ldloca.s       local(0x0001)
+  IL_0e8c: ldc.i4.m1      
+  IL_0e8d: stfld          FactionData::race
+  IL_0e92: ldloca.s       local(0x0001)
+  IL_0e94: ldc.i4.4       
+  IL_0e95: stfld          FactionData::sgroup
+  IL_0e9a: ldloca.s       local(0x0001)
+  IL_0e9c: ldc.i4.8       
+  IL_0e9d: stfld          FactionData::ggroup
+  IL_0ea2: ldloca.s       local(0x0001)
+  IL_0ea4: ldnull         
+  IL_0ea5: stfld          FactionData::children
+  IL_0eaa: ldloc.1        
+  IL_0eab: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0eb0: ldloc.0        
+  IL_0eb1: and            
+  IL_0eb2: stloc.0        
+  IL_0eb3: ldc.i4         1303
+  IL_0eb8: ldloca.s       local(0x0001)
+  IL_0eba: initobj        typeref:FactionData
+  IL_0ec0: ldloca.s       local(0x0001)
+  IL_0ec2: ldc.i4         1303
+  IL_0ec7: stfld          FactionData::id
+  IL_0ecc: ldloca.s       local(0x0001)
+  IL_0ece: ldc.i4         1300
+  IL_0ed3: stfld          FactionData::parent
+  IL_0ed8: ldloca.s       local(0x0001)
+  IL_0eda: ldc.i4.2       
+  IL_0edb: stfld          FactionData::type
+  IL_0ee0: ldloca.s       local(0x0001)
+  IL_0ee2: ldstr          "Red Lantern Mixers"
+  IL_0ee7: stfld          FactionData::name
+  IL_0eec: ldloca.s       local(0x0001)
+  IL_0eee: ldc.i4.m1      
+  IL_0eef: stfld          FactionData::summon
+  IL_0ef4: ldloca.s       local(0x0001)
+  IL_0ef6: ldc.i4.m1      
+  IL_0ef7: stfld          FactionData::region
+  IL_0efc: ldloca.s       local(0x0001)
+  IL_0efe: ldc.i4.s       20
+  IL_0f00: stfld          FactionData::power
+  IL_0f05: ldloca.s       local(0x0001)
+  IL_0f07: ldc.i4.m1      
+  IL_0f08: stfld          FactionData::face
+  IL_0f0d: ldloca.s       local(0x0001)
+  IL_0f0f: ldc.i4.m1      
+  IL_0f10: stfld          FactionData::race
+  IL_0f15: ldloca.s       local(0x0001)
+  IL_0f17: ldc.i4.4       
+  IL_0f18: stfld          FactionData::sgroup
+  IL_0f1d: ldloca.s       local(0x0001)
+  IL_0f1f: ldc.i4.8       
+  IL_0f20: stfld          FactionData::ggroup
+  IL_0f25: ldloca.s       local(0x0001)
+  IL_0f27: ldnull         
+  IL_0f28: stfld          FactionData::children
+  IL_0f2d: ldloc.1        
+  IL_0f2e: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0f33: ldloc.0        
+  IL_0f34: and            
+  IL_0f35: stloc.0        
+  IL_0f36: ldc.i4         1304
+  IL_0f3b: ldloca.s       local(0x0001)
+  IL_0f3d: initobj        typeref:FactionData
+  IL_0f43: ldloca.s       local(0x0001)
+  IL_0f45: ldc.i4         1304
+  IL_0f4a: stfld          FactionData::id
+  IL_0f4f: ldloca.s       local(0x0001)
+  IL_0f51: ldc.i4         1300
+  IL_0f56: stfld          FactionData::parent
+  IL_0f5b: ldloca.s       local(0x0001)
+  IL_0f5d: ldc.i4.2       
+  IL_0f5e: stfld          FactionData::type
+  IL_0f63: ldloca.s       local(0x0001)
+  IL_0f65: ldstr          "Red Lantern Spymasters"
+  IL_0f6a: stfld          FactionData::name
+  IL_0f6f: ldloca.s       local(0x0001)
+  IL_0f71: ldc.i4.m1      
+  IL_0f72: stfld          FactionData::summon
+  IL_0f77: ldloca.s       local(0x0001)
+  IL_0f79: ldc.i4.m1      
+  IL_0f7a: stfld          FactionData::region
+  IL_0f7f: ldloca.s       local(0x0001)
+  IL_0f81: ldc.i4.s       20
+  IL_0f83: stfld          FactionData::power
+  IL_0f88: ldloca.s       local(0x0001)
+  IL_0f8a: ldc.i4.m1      
+  IL_0f8b: stfld          FactionData::face
+  IL_0f90: ldloca.s       local(0x0001)
+  IL_0f92: ldc.i4.m1      
+  IL_0f93: stfld          FactionData::race
+  IL_0f98: ldloca.s       local(0x0001)
+  IL_0f9a: ldc.i4.4       
+  IL_0f9b: stfld          FactionData::sgroup
+  IL_0fa0: ldloca.s       local(0x0001)
+  IL_0fa2: ldc.i4.8       
+  IL_0fa3: stfld          FactionData::ggroup
+  IL_0fa8: ldloca.s       local(0x0001)
+  IL_0faa: ldnull         
+  IL_0fab: stfld          FactionData::children
+  IL_0fb0: ldloc.1        
+  IL_0fb1: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_0fb6: ldloc.0        
+  IL_0fb7: and            
+  IL_0fb8: stloc.0        
+  IL_0fb9: ldc.i4         1305
+  IL_0fbe: ldloca.s       local(0x0001)
+  IL_0fc0: initobj        typeref:FactionData
+  IL_0fc6: ldloca.s       local(0x0001)
+  IL_0fc8: ldc.i4         1305
+  IL_0fcd: stfld          FactionData::id
+  IL_0fd2: ldloca.s       local(0x0001)
+  IL_0fd4: ldc.i4         1300
+  IL_0fd9: stfld          FactionData::parent
+  IL_0fde: ldloca.s       local(0x0001)
+  IL_0fe0: ldc.i4.2       
+  IL_0fe1: stfld          FactionData::type
+  IL_0fe6: ldloca.s       local(0x0001)
+  IL_0fe8: ldstr          "Red Lantern Healers"
+  IL_0fed: stfld          FactionData::name
+  IL_0ff2: ldloca.s       local(0x0001)
+  IL_0ff4: ldc.i4.m1      
+  IL_0ff5: stfld          FactionData::summon
+  IL_0ffa: ldloca.s       local(0x0001)
+  IL_0ffc: ldc.i4.m1      
+  IL_0ffd: stfld          FactionData::region
+  IL_1002: ldloca.s       local(0x0001)
+  IL_1004: ldc.i4.s       20
+  IL_1006: stfld          FactionData::power
+  IL_100b: ldloca.s       local(0x0001)
+  IL_100d: ldc.i4.m1      
+  IL_100e: stfld          FactionData::face
+  IL_1013: ldloca.s       local(0x0001)
+  IL_1015: ldc.i4.m1      
+  IL_1016: stfld          FactionData::race
+  IL_101b: ldloca.s       local(0x0001)
+  IL_101d: ldc.i4.4       
+  IL_101e: stfld          FactionData::sgroup
+  IL_1023: ldloca.s       local(0x0001)
+  IL_1025: ldc.i4.8       
+  IL_1026: stfld          FactionData::ggroup
+  IL_102b: ldloca.s       local(0x0001)
+  IL_102d: ldnull         
+  IL_102e: stfld          FactionData::children
+  IL_1033: ldloc.1        
+  IL_1034: call           DaggerfallConnect.Arena2.FactionFile::RegisterCustomFaction
+  IL_1039: ldloc.0        
+  IL_103a: and            
+  IL_103b: stloc.0        
+  IL_103c: ldloc.0        
+  IL_103d: ret            
+
+---- RedLanternMod::.ctor rva=2e3e
+  maxstack=8 locals_sig=None size=7
+  IL_103f: ldarg.0        
+  IL_1040: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1045: ret            
+==== TYPE .<PrivateImplementationDetails> (fields: ['95D4129BA60F80774395CC53F3B164B7FF896488'])
+==== TYPE .__StaticArrayInitTypeSize=40 (fields: [])

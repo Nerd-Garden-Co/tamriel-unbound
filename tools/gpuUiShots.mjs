@@ -1,0 +1,32 @@
+// GPU-CONTAINER UI SHOTS: the website, the main menu and its Settings page, each as a PNG (tools/out/gpu-ui-*.png) plus the stylesheets that were live.
+import { createServer } from 'vite';
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+process.env.PLAYWRIGHT_BROWSERS_PATH ??= '/opt/pw-browsers';
+const PORT = 5245;
+fs.mkdirSync('tools/out', { recursive: true });
+const server = await createServer({ root: process.cwd(), server: { port: PORT, strictPort: true, hmr: false, watch: null }, logLevel: 'error' });
+await server.listen();
+const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=gl-egl', '--disable-gpu-sandbox', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
+const page = await (await browser.newContext({ viewport: { width: 1438, height: 730 } })).newPage();
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+page.on('dialog', (d) => { d.dismiss().catch(() => {}); });
+const shot = async (name) => { await page.screenshot({ path: `tools/out/gpu-ui-${name}.png` }); console.log('shot', name); };
+const facts = (tag) => page.evaluate((t) => ({ tag: t, title: document.title, body: document.body.className, sheets: document.styleSheets.length, calm: !!document.querySelector('style[id*=calm],style[data-ui*=calm]'), logoSrcs: [...document.images].map((i) => i.src.split('/').slice(-2).join('/')).slice(0, 6), rail: [...document.querySelectorAll('nav button, [role=tab], .rail button')].map((b) => b.textContent.trim()).filter(Boolean).slice(0, 14) }), tag).then((f) => console.log(JSON.stringify(f)));
+await page.goto(`http://localhost:${PORT}/index.html`, { waitUntil: 'load' });   // the landing page by name: U60 keeps the bare root for the game's probe alone
+await page.waitForTimeout(2500);
+await shot('website'); await facts('website');
+await page.goto(`http://localhost:${PORT}/play/?nointro&novideo`, { waitUntil: 'load' });
+const t0 = Date.now();
+const up = await page.waitForFunction(() => [...document.querySelectorAll('button, [role=button], a')].some((x) => x.textContent.trim() === 'Settings'), null, { timeout: 150000 }).then(() => true, () => false);
+console.log('menu rail appeared:', up, `after ${Math.round((Date.now() - t0) / 1000)}s`);
+if (!up) console.log('DOM text:', JSON.stringify((await page.evaluate(() => document.body.innerText)).slice(0, 400)), 'canvas:', await page.evaluate(() => document.querySelectorAll('canvas').length));
+await page.waitForTimeout(3000);
+await shot('menu'); await facts('menu');
+const clicked = await page.evaluate(() => { const b = [...document.querySelectorAll('button, [role=button], a')].find((x) => x.textContent.trim() === 'Settings'); if (b) { b.click(); return true; } return false; });
+console.log('clicked Settings', clicked);
+await page.waitForTimeout(2500);
+await shot('settings'); await facts('settings');
+console.log('page errors', errors.length, errors.slice(0, 3));
+await browser.close(); await server.close(); process.exit(up && errors.length === 0 ? 0 : 1);

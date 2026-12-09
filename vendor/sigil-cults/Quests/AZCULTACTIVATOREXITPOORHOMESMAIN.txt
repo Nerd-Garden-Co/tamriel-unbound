@@ -1,0 +1,147 @@
+Quest: AZCULTACTIVATOREXITPOORHOMESMAIN
+DisplayName: SIGIL Main Exit Poorhomes / Tavernhomes Quests Hub
+-- Message panels
+QRC:
+ 
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+QBN:
+ 
+Clock _cooldown1_ 00:50
+Clock _cooldown2_ 00:35
+Clock _cooldown3_ 00:45
+Clock _cooldown4_ 00:40
+Clock _eventtimecheck_ 00:40
+
+---- Quest startup
+	cast Teleport-Effect effect do _magiccheck_
+	start timer _eventtimecheck_
+
+_eventtimecheck_ task:
+	pick one of _questaddon_ _questaddon2_ _questaddon2_ _questaddon3_ _questaddon4_
+
+variable _eventtrue_
+variable _eventtimepass_
+variable _eventfalse_
+variable _eventbad_
+variable _eventgood_
+
+_questaddon_ task:
+	start timer _cooldown1_
+
+_questaddon2_ task:
+	start timer _cooldown2_
+
+_questaddon3_ task:
+	start timer _cooldown3_
+
+_questaddon4_ task:
+	start timer _cooldown4_
+
+_cooldown1_ task:
+	setvar _eventtimepass_
+
+_cooldown2_ task:
+	setvar _eventtimepass_
+
+_cooldown3_ task:
+	setvar _eventtimepass_
+
+_cooldown4_ task:
+	setvar _eventtimepass_
+
+_magiccheck_ task:
+    start quest AZCULTRECALLCHECK 
+    end quest
+
+_reset_ task:
+	start quest AZCULTRES 
+	end quest
+
+
+---------**Time Detection**---
+_daytime_ task:
+	daily from 5:00 to 20:00
+
+-----------**Entering/Exiting Area**---
+_entersanywhere_ task:
+    when pc enters anywhere
+    start quest AZCULTSTART
+	end quest
+
+_chanceday_ task:
+	when _eventtimepass_ and _daytime_
+	pick one of _eventtrue_ _eventfalse_ _eventfalse_ 
+	pick one of _eventbad_ _eventgood_ _eventbad_ _eventgood_ _eventgood_ _eventbad_ _eventgood_
+	start task _reset_
+
+_chancenight_ task:
+	when _eventtimepass_ and not _daytime_
+	pick one of _eventtrue_ _eventfalse_ 
+	pick one of _eventbad_ _eventgood_ _eventbad_ _eventbad_ _eventgood_ _eventbad_
+	start task _reset_
+
+_eventselection1_ task:
+	when _eventtrue_ and _eventgood_
+	pick one of _poorhomegood_ _homegeneric_ _homemonsters_ _culthomegood_ _poorhomegood_ _homegeneric_ _poorhomegood_ _poorhomegood_ _homegeneric_ _culthomegood_ _trainerling_ _newgeneric2_ _montrader_ _threeteamcom_ _trainerherm_ _trainerwitch_ 
+
+_eventselection2_ task:
+	when _eventtrue_ and _eventbad_
+	pick one of _poorhomebad_ _homegeneric_ _homemonsters_ _culthomebad_ _peddleramb_ _homemonsters_ _homemonsters_ _culthomebad_ _homegeneric_ _newgeneric2_ _homegeneric_ _poorhomebad_ _homegeneric_ _poorhomebad_ _treachdem_ _newgeneric2_ 
+
+
+_poorhomegood_ task:
+    start quest AZCULTEXITFARM_POORHOMEGOODMAIN 
+    
+_homegeneric_ task:
+    start quest AZCULTEXITFARM_HOMEGENERICMAIN
+
+_homemonsters_ task:
+    start quest AZCULTEXITFARM_HOMEMONSTERSMAIN
+
+_poorhomebad_ task:
+    start quest AZCULTEXITFARM_POORHOMEBADMAIN
+
+_culthomegood_ task:
+	start quest AZCULTEXITFARM_CULTGOODMAIN
+
+_culthomebad_ task:
+	start quest AZCULTEXITFARM_CULTBADMAIN
+
+_treachdem_ task:
+	start quest AZCULTNEW_DBDEMON
+
+_newgeneric2_ task:
+	start quest AZCULTNEW_GENERICMAIN2
+
+_peddleramb_ task:
+	start quest AZCULTNEW_MERCHANTAMB
+
+_montrader_ task:
+    start quest AZCULTNEW_MONTRADERMAIN
+
+_threeteamcom_ task:
+	start quest AZCULTNEW_THREEGROUPS
+
+_trainerherm_ task:
+	start quest AZCULTNEW_TRAINERHERMIT
+
+_trainerwitch_ task:
+	start quest AZCULTNEW_TRAINERWITCH
+
+_trainerling_ task:
+	start quest AZCULTNEW_TRAINERLING
+

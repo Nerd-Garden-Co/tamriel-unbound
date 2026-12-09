@@ -1,0 +1,1420 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE BetterRidingViewMod.BetterRidingView (fields: ['horse_vertical_positioning', 'horse_center_position', 'horse_center_angle', 'horse_down_position', 'horse_down_angle', 'dynamic_horse_jumping', 'max_horse_jump_height', 'random_jump_height_range_value', 'horse_jump_up_time', 'horse_jump_down_time', 'easing_up_function_num', 'easing_down_function_num', 'horse_tween_type', 'current_tween_value', 'tween_elapsed_time', 'on_ground', 'horizontal_lerp_strength', 'horse_horizontal_position_target', 'horse_horizontal_position', 'gameObjectPlayerAdvanced', 'previous_camera_y_angle', 'previous_on_foot', 'camera_angle_x', 'normalized_angle_x', 'horse_texture_offset_y', 'enable_horse_horizontal_positioning', 'max_horse_random_jump_height', 'better_riding_view_draw_horse', 'eye_of_the_beholder_compatibility', 'eye_of_the_beholder_component', 'eye_of_the_beholder_current_offset', 'eye_of_the_beholder_previous_offset', 'eye_of_the_beholder_offset', 'eye_of_the_beholder', 'roleplay_realism_mod', 'roleplay_realism_compatibility', 'rr_enhanced_riding_module_enabled', 'roleplay_and_realism', 'riding_texture', 'mod', 'screenRect', 'nativeScreenHeight'])
+
+---- BetterRidingView::Init rva=2050
+  maxstack=3 locals_sig=None size=98
+  IL_025c: ldarg.0        
+  IL_025d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0262: stsfld         BetterRidingView::mod
+  IL_0267: ldsfld         BetterRidingView::mod
+  IL_026c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0271: newobj         UnityEngine.GameObject::.ctor
+  IL_0276: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027b: pop            
+  IL_027c: ldsfld         BetterRidingView::mod
+  IL_0281: ldnull         
+  IL_0282: ldftn          BetterRidingView::LoadSettings
+  IL_0288: newobj         ::.ctor
+  IL_028d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0292: ldsfld         BetterRidingView::mod
+  IL_0297: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_029c: ldsfld         BetterRidingView::mod
+  IL_02a1: ldnull         
+  IL_02a2: ldftn          BetterRidingView::MessageReceiver
+  IL_02a8: newobj         DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageReceiver::.ctor
+  IL_02ad: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_MessageReceiver
+  IL_02b2: ldsfld         BetterRidingView::mod
+  IL_02b7: ldc.i4.1       
+  IL_02b8: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02bd: ret            
+
+---- BetterRidingView::LoadSettings rva=20c0
+  maxstack=3 locals_sig=None size=369
+  IL_02cc: ldarg.0        
+  IL_02cd: ldstr          "VerticalPositioning"
+  IL_02d2: ldstr          "VerticalPositioning"
+  IL_02d7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_02dc: stsfld         BetterRidingView::horse_vertical_positioning
+  IL_02e1: ldarg.0        
+  IL_02e2: ldstr          "VerticalPositioning"
+  IL_02e7: ldstr          "HorseCenterPosition"
+  IL_02ec: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_02f1: conv.r4        
+  IL_02f2: stsfld         BetterRidingView::horse_center_position
+  IL_02f7: ldarg.0        
+  IL_02f8: ldstr          "VerticalPositioning"
+  IL_02fd: ldstr          "HorseCenterAngle"
+  IL_0302: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetFloat
+  IL_0307: stsfld         BetterRidingView::horse_center_angle
+  IL_030c: ldarg.0        
+  IL_030d: ldstr          "VerticalPositioning"
+  IL_0312: ldstr          "HorseDownPosition"
+  IL_0317: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_031c: conv.r4        
+  IL_031d: stsfld         BetterRidingView::horse_down_position
+  IL_0322: ldarg.0        
+  IL_0323: ldstr          "VerticalPositioning"
+  IL_0328: ldstr          "HorseDownAngle"
+  IL_032d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetFloat
+  IL_0332: stsfld         BetterRidingView::horse_down_angle
+  IL_0337: ldarg.0        
+  IL_0338: ldstr          "DynamicJumping"
+  IL_033d: ldstr          "DynamicHorseJumping"
+  IL_0342: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0347: stsfld         BetterRidingView::dynamic_horse_jumping
+  IL_034c: ldarg.0        
+  IL_034d: ldstr          "DynamicJumping"
+  IL_0352: ldstr          "MaxJumpHeight"
+  IL_0357: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetFloat
+  IL_035c: stsfld         BetterRidingView::max_horse_jump_height
+  IL_0361: ldarg.0        
+  IL_0362: ldstr          "DynamicJumping"
+  IL_0367: ldstr          "RandomJumpHeightRange"
+  IL_036c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetFloat
+  IL_0371: stsfld         BetterRidingView::random_jump_height_range_value
+  IL_0376: ldarg.0        
+  IL_0377: ldstr          "DynamicJumping"
+  IL_037c: ldstr          "JumpUpTime"
+  IL_0381: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetFloat
+  IL_0386: stsfld         BetterRidingView::horse_jump_up_time
+  IL_038b: ldarg.0        
+  IL_038c: ldstr          "DynamicJumping"
+  IL_0391: ldstr          "JumpDownTime"
+  IL_0396: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetFloat
+  IL_039b: stsfld         BetterRidingView::horse_jump_down_time
+  IL_03a0: ldarg.0        
+  IL_03a1: ldstr          "DynamicJumping"
+  IL_03a6: ldstr          "JumpUpEasing"
+  IL_03ab: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_03b0: stsfld         BetterRidingView::easing_up_function_num
+  IL_03b5: ldarg.0        
+  IL_03b6: ldstr          "DynamicJumping"
+  IL_03bb: ldstr          "JumpDownEasing"
+  IL_03c0: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_03c5: stsfld         BetterRidingView::easing_down_function_num
+  IL_03ca: ldarg.0        
+  IL_03cb: ldstr          "HorizontalPositioning"
+  IL_03d0: ldstr          "HorseHorizontalPosition"
+  IL_03d5: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_03da: conv.r4        
+  IL_03db: stsfld         BetterRidingView::horse_horizontal_position_target
+  IL_03e0: ldarg.0        
+  IL_03e1: ldstr          "HorizontalPositioning"
+  IL_03e6: ldstr          "LerpStrength"
+  IL_03eb: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_03f0: conv.r4        
+  IL_03f1: ldc.r4         100.0
+  IL_03f6: div            
+  IL_03f7: stsfld         BetterRidingView::horizontal_lerp_strength
+  IL_03fc: ldsfld         BetterRidingView::horizontal_lerp_strength
+  IL_0401: ldc.r4         1.0
+  IL_0406: bge.un.s       1042
+  IL_0408: ldsfld         BetterRidingView::horse_horizontal_position_target
+  IL_040d: stsfld         BetterRidingView::horse_horizontal_position
+  IL_0412: ldarg.0        
+  IL_0413: ldstr          "Compatibility"
+  IL_0418: ldstr          "EyeOfTheBeholder"
+  IL_041d: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0422: stsfld         BetterRidingView::eye_of_the_beholder_compatibility
+  IL_0427: ldarg.0        
+  IL_0428: ldstr          "Compatibility"
+  IL_042d: ldstr          "RoleplayAndRealism"
+  IL_0432: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0437: stsfld         BetterRidingView::roleplay_realism_compatibility
+  IL_043c: ret            
+
+---- BetterRidingView::MessageReceiver rva=223d
+  maxstack=8 locals_sig=None size=40
+  IL_043e: ldarg.0        
+  IL_043f: ldstr          "DrawHorse"
+  IL_0444: call           System.String::op_Equality
+  IL_0449: brfalse.s      1106
+  IL_044b: ldc.i4.1       
+  IL_044c: stsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_0451: ret            
+  IL_0452: ldarg.0        
+  IL_0453: ldstr          "StopDrawHorse"
+  IL_0458: call           System.String::op_Equality
+  IL_045d: brfalse.s      1125
+  IL_045f: ldc.i4.0       
+  IL_0460: stsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_0465: ret            
+
+---- BetterRidingView::Start rva=2268
+  maxstack=3 locals_sig=token(0x11000001) size=338
+  IL_0474: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0479: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_047e: ldc.i4.0       
+  IL_047f: stfld          DaggerfallWorkshop.Game.TransportManager::DrawHorse
+  IL_0484: ldarg.0        
+  IL_0485: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_048a: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_048f: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0494: stfld          BetterRidingView::previous_on_foot
+  IL_0499: ldarg.0        
+  IL_049a: ldstr          "PlayerAdvanced"
+  IL_049f: call           UnityEngine.GameObject::Find
+  IL_04a4: stfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_04a9: ldarg.0        
+  IL_04aa: ldftn          BetterRidingView::Teleported
+  IL_04b0: newobj         OnTeleportToCoordinatesEventHandler::.ctor
+  IL_04b5: call           DaggerfallWorkshop.StreamingWorld::add_OnTeleportToCoordinates
+  IL_04ba: ldarg.0        
+  IL_04bb: ldftn          BetterRidingView::ExteriorTransition
+  IL_04c1: newobj         OnTransitionExteriorEventHandler::.ctor
+  IL_04c6: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionExterior
+  IL_04cb: ldarg.0        
+  IL_04cc: ldstr          "Eye Of The Beholder"
+  IL_04d1: call           UnityEngine.GameObject::Find
+  IL_04d6: stfld          BetterRidingView::eye_of_the_beholder
+  IL_04db: ldarg.0        
+  IL_04dc: ldfld          BetterRidingView::eye_of_the_beholder
+  IL_04e1: ldnull         
+  IL_04e2: call           UnityEngine.Object::op_Inequality
+  IL_04e7: brfalse        1395
+  IL_04ec: ldarg.0        
+  IL_04ed: ldfld          BetterRidingView::eye_of_the_beholder
+  IL_04f2: callvirt       methodspec:UnityEngine.GameObject::GetComponents
+  IL_04f7: stloc.0        
+  IL_04f8: ldc.i4.0       
+  IL_04f9: stloc.1        
+  IL_04fa: br.s           1389
+  IL_04fc: ldloc.0        
+  IL_04fd: ldloc.1        
+  IL_04fe: ldelem.ref     
+  IL_04ff: stloc.2        
+  IL_0500: ldloc.2        
+  IL_0501: callvirt       System.Object::GetType
+  IL_0506: stloc.3        
+  IL_0507: ldloc.3        
+  IL_0508: callvirt       System.Object::ToString
+  IL_050d: ldstr          "EyeOfTheBeholder"
+  IL_0512: call           System.String::op_Equality
+  IL_0517: brfalse.s      1385
+  IL_0519: ldarg.0        
+  IL_051a: ldloc.2        
+  IL_051b: stfld          BetterRidingView::eye_of_the_beholder_component
+  IL_0520: ldloc.3        
+  IL_0521: ldstr          "offset"
+  IL_0526: ldc.i4.s       52
+  IL_0528: callvirt       System.Type::GetField
+  IL_052d: stloc.s        local(0x0004)
+  IL_052f: ldloc.s        local(0x0004)
+  IL_0531: ldnull         
+  IL_0532: call           System.Reflection.FieldInfo::op_Inequality
+  IL_0537: brfalse.s      1385
+  IL_0539: ldarg.0        
+  IL_053a: ldloc.s        local(0x0004)
+  IL_053c: stfld          BetterRidingView::eye_of_the_beholder_offset
+  IL_0541: ldarg.0        
+  IL_0542: ldarg.0        
+  IL_0543: ldfld          BetterRidingView::eye_of_the_beholder_offset
+  IL_0548: ldarg.0        
+  IL_0549: ldfld          BetterRidingView::eye_of_the_beholder_component
+  IL_054e: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_0553: unbox.any      typeref:System.Boolean
+  IL_0558: stfld          BetterRidingView::eye_of_the_beholder_previous_offset
+  IL_055d: ldarg.0        
+  IL_055e: ldarg.0        
+  IL_055f: ldfld          BetterRidingView::eye_of_the_beholder_previous_offset
+  IL_0564: stfld          BetterRidingView::eye_of_the_beholder_current_offset
+  IL_0569: ldloc.1        
+  IL_056a: ldc.i4.1       
+  IL_056b: add            
+  IL_056c: stloc.1        
+  IL_056d: ldloc.1        
+  IL_056e: ldloc.0        
+  IL_056f: ldlen          
+  IL_0570: conv.i4        
+  IL_0571: blt.s          1276
+  IL_0573: ldarg.0        
+  IL_0574: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0579: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_057e: callvirt       DaggerfallWorkshop.Game.TransportManager::get_RidingTexture
+  IL_0583: stfld          BetterRidingView::riding_texture
+  IL_0588: ldarg.0        
+  IL_0589: ldstr          "RoleplayRealism"
+  IL_058e: call           UnityEngine.GameObject::Find
+  IL_0593: stfld          BetterRidingView::roleplay_and_realism
+  IL_0598: ldarg.0        
+  IL_0599: ldfld          BetterRidingView::roleplay_and_realism
+  IL_059e: ldnull         
+  IL_059f: call           UnityEngine.Object::op_Inequality
+  IL_05a4: brfalse.s      1477
+  IL_05a6: ldarg.0        
+  IL_05a7: ldfld          BetterRidingView::roleplay_realism_mod
+  IL_05ac: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_05b1: ldstr          "EnhancedRiding"
+  IL_05b6: ldstr          "enhancedRiding"
+  IL_05bb: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_05c0: stsfld         BetterRidingView::rr_enhanced_riding_module_enabled
+  IL_05c5: ret            
+
+---- BetterRidingView::Teleported rva=23c6
+  maxstack=8 locals_sig=None size=7
+  IL_05c7: ldarg.0        
+  IL_05c8: call           BetterRidingView::HorseWhipFix
+  IL_05cd: ret            
+
+---- BetterRidingView::ExteriorTransition rva=23ce
+  maxstack=8 locals_sig=None size=38
+  IL_05cf: ldarg.0        
+  IL_05d0: ldarg.0        
+  IL_05d1: ldfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_05d6: callvirt       UnityEngine.GameObject::get_transform
+  IL_05db: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_05e0: ldfld          UnityEngine.Vector3::y
+  IL_05e5: stfld          BetterRidingView::previous_camera_y_angle
+  IL_05ea: ldsfld         BetterRidingView::horse_horizontal_position_target
+  IL_05ef: stsfld         BetterRidingView::horse_horizontal_position
+  IL_05f4: ret            
+
+---- BetterRidingView::HorseWhipFix rva=23f8
+  maxstack=3 locals_sig=None size=91
+  IL_0604: ldsfld         BetterRidingView::horizontal_lerp_strength
+  IL_0609: ldc.r4         1.0
+  IL_060e: bge.s          1569
+  IL_0610: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0615: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_061a: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_061f: brfalse.s      1570
+  IL_0621: ret            
+  IL_0622: ldarg.0        
+  IL_0623: ldc.i4.0       
+  IL_0624: stfld          BetterRidingView::enable_horse_horizontal_positioning
+  IL_0629: ldarg.0        
+  IL_062a: ldstr          "EnableHorizontalPositioning"
+  IL_062f: ldc.r4         0.5
+  IL_0634: call           UnityEngine.MonoBehaviour::Invoke
+  IL_0639: ldarg.0        
+  IL_063a: ldarg.0        
+  IL_063b: ldfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_0640: callvirt       UnityEngine.GameObject::get_transform
+  IL_0645: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_064a: ldfld          UnityEngine.Vector3::y
+  IL_064f: stfld          BetterRidingView::previous_camera_y_angle
+  IL_0654: ldsfld         BetterRidingView::horse_horizontal_position_target
+  IL_0659: stsfld         BetterRidingView::horse_horizontal_position
+  IL_065e: ret            
+
+---- BetterRidingView::EnableHorizontalPositioning rva=245f
+  maxstack=8 locals_sig=None size=8
+  IL_0660: ldarg.0        
+  IL_0661: ldc.i4.1       
+  IL_0662: stfld          BetterRidingView::enable_horse_horizontal_positioning
+  IL_0667: ret            
+
+---- BetterRidingView::NormalizeValue rva=2468
+  maxstack=8 locals_sig=None size=8
+  IL_0669: ldarg.0        
+  IL_066a: ldarg.1        
+  IL_066b: sub            
+  IL_066c: ldarg.2        
+  IL_066d: ldarg.1        
+  IL_066e: sub            
+  IL_066f: div            
+  IL_0670: ret            
+
+---- BetterRidingView::GetValueFromNormalize rva=2471
+  maxstack=8 locals_sig=None size=8
+  IL_0672: ldarg.1        
+  IL_0673: ldarg.0        
+  IL_0674: ldarg.2        
+  IL_0675: ldarg.1        
+  IL_0676: sub            
+  IL_0677: mul            
+  IL_0678: add            
+  IL_0679: ret            
+
+---- BetterRidingView::NormalizeTo180Angle rva=247a
+  maxstack=8 locals_sig=None size=19
+  IL_067b: ldarg.1        
+  IL_067c: ldc.r4         180.0
+  IL_0681: ble.un.s       1676
+  IL_0683: ldarg.1        
+  IL_0684: ldc.r4         360.0
+  IL_0689: sub            
+  IL_068a: starg.s        argument(0x0001)
+  IL_068c: ldarg.1        
+  IL_068d: ret            
+
+---- BetterRidingView::GetYRotationDifference rva=2490
+  maxstack=2 locals_sig=token(0x11000002) size=65
+  IL_069c: ldarg.0        
+  IL_069d: ldfld          BetterRidingView::previous_camera_y_angle
+  IL_06a2: ldarg.0        
+  IL_06a3: ldfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_06a8: callvirt       UnityEngine.GameObject::get_transform
+  IL_06ad: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_06b2: ldfld          UnityEngine.Vector3::y
+  IL_06b7: sub            
+  IL_06b8: stloc.0        
+  IL_06b9: ldloc.0        
+  IL_06ba: ldc.r4         180.0
+  IL_06bf: ble.un.s       1739
+  IL_06c1: ldloc.0        
+  IL_06c2: ldc.r4         360.0
+  IL_06c7: sub            
+  IL_06c8: stloc.0        
+  IL_06c9: br.s           1755
+  IL_06cb: ldloc.0        
+  IL_06cc: ldc.r4         -180.0
+  IL_06d1: bge.un.s       1755
+  IL_06d3: ldloc.0        
+  IL_06d4: ldc.r4         360.0
+  IL_06d9: add            
+  IL_06da: stloc.0        
+  IL_06db: ldloc.0        
+  IL_06dc: ret            
+
+---- BetterRidingView::EnteredRiding rva=24dd
+  maxstack=8 locals_sig=None size=51
+  IL_06de: ldsfld         BetterRidingView::horizontal_lerp_strength
+  IL_06e3: ldc.r4         1.0
+  IL_06e8: blt.un.s       1771
+  IL_06ea: ret            
+  IL_06eb: ldarg.0        
+  IL_06ec: ldarg.0        
+  IL_06ed: ldfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_06f2: callvirt       UnityEngine.GameObject::get_transform
+  IL_06f7: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_06fc: ldfld          UnityEngine.Vector3::y
+  IL_0701: stfld          BetterRidingView::previous_camera_y_angle
+  IL_0706: ldsfld         BetterRidingView::horse_horizontal_position_target
+  IL_070b: stsfld         BetterRidingView::horse_horizontal_position
+  IL_0710: ret            
+
+---- BetterRidingView::GetMaxHorseJumpHeight rva=2514
+  maxstack=3 locals_sig=token(0x11000002) size=73
+  IL_0720: ldsfld         BetterRidingView::random_jump_height_range_value
+  IL_0725: ldc.r4         1.0
+  IL_072a: bne.un.s       1842
+  IL_072c: ldsfld         BetterRidingView::max_horse_jump_height
+  IL_0731: ret            
+  IL_0732: ldsfld         BetterRidingView::random_jump_height_range_value
+  IL_0737: ldsfld         BetterRidingView::horse_center_position
+  IL_073c: ldsfld         BetterRidingView::max_horse_jump_height
+  IL_0741: call           BetterRidingView::GetValueFromNormalize
+  IL_0746: stloc.0        
+  IL_0747: ldc.r4         0.0
+  IL_074c: ldc.r4         1.0
+  IL_0751: call           UnityEngine.Random::Range
+  IL_0756: ldloc.0        
+  IL_0757: ldsfld         BetterRidingView::max_horse_jump_height
+  IL_075c: call           BetterRidingView::GetValueFromNormalize
+  IL_0761: conv.r8        
+  IL_0762: call           System.Math::Ceiling
+  IL_0767: conv.r4        
+  IL_0768: ret            
+
+---- BetterRidingView::GetHorseTextureOffset rva=256c
+  maxstack=4 locals_sig=None size=114
+  IL_0778: ldarg.0        
+  IL_0779: ldarg.0        
+  IL_077a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_077f: callvirt       DaggerfallWorkshop.Game.GameManager::get_MainCamera
+  IL_0784: callvirt       UnityEngine.Component::get_transform
+  IL_0789: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_078e: ldfld          UnityEngine.Vector3::x
+  IL_0793: call           BetterRidingView::NormalizeTo180Angle
+  IL_0798: neg            
+  IL_0799: stfld          BetterRidingView::camera_angle_x
+  IL_079e: ldarg.0        
+  IL_079f: ldarg.0        
+  IL_07a0: ldfld          BetterRidingView::camera_angle_x
+  IL_07a5: ldsfld         BetterRidingView::horse_center_angle
+  IL_07aa: ldsfld         BetterRidingView::horse_down_angle
+  IL_07af: call           UnityEngine.Mathf::Clamp
+  IL_07b4: stfld          BetterRidingView::camera_angle_x
+  IL_07b9: ldarg.0        
+  IL_07ba: ldarg.0        
+  IL_07bb: ldfld          BetterRidingView::camera_angle_x
+  IL_07c0: ldsfld         BetterRidingView::horse_center_angle
+  IL_07c5: ldsfld         BetterRidingView::horse_down_angle
+  IL_07ca: call           BetterRidingView::NormalizeValue
+  IL_07cf: stfld          BetterRidingView::normalized_angle_x
+  IL_07d4: ldarg.0        
+  IL_07d5: ldfld          BetterRidingView::normalized_angle_x
+  IL_07da: ldsfld         BetterRidingView::horse_center_position
+  IL_07df: ldsfld         BetterRidingView::horse_down_position
+  IL_07e4: call           BetterRidingView::GetValueFromNormalize
+  IL_07e9: ret            
+
+---- BetterRidingView::IncrementTweenUp rva=25ec
+  maxstack=4 locals_sig=token(0x11000003) size=106
+  IL_07f8: ldarg.0        
+  IL_07f9: call           BetterRidingView::GetHorseTextureOffset
+  IL_07fe: stloc.0        
+  IL_07ff: ldsfld         BetterRidingView::horse_center_position
+  IL_0804: ldloc.0        
+  IL_0805: ldarg.1        
+  IL_0806: add            
+  IL_0807: call           UnityEngine.Mathf::Min
+  IL_080c: stloc.1        
+  IL_080d: ldarg.0        
+  IL_080e: ldfld          BetterRidingView::tween_elapsed_time
+  IL_0813: ldsfld         BetterRidingView::horse_jump_up_time
+  IL_0818: ble.un.s       2085
+  IL_081a: ldarg.0        
+  IL_081b: ldsfld         BetterRidingView::horse_jump_up_time
+  IL_0820: stfld          BetterRidingView::tween_elapsed_time
+  IL_0825: ldarg.0        
+  IL_0826: ldarg.0        
+  IL_0827: ldfld          BetterRidingView::tween_elapsed_time
+  IL_082c: ldc.r4         0.0
+  IL_0831: ldsfld         BetterRidingView::horse_jump_up_time
+  IL_0836: call           BetterRidingView::NormalizeValue
+  IL_083b: ldsfld         BetterRidingView::easing_up_function_num
+  IL_0840: call           BetterRidingViewEasing::Interpolate
+  IL_0845: ldloc.0        
+  IL_0846: ldloc.1        
+  IL_0847: call           BetterRidingView::GetValueFromNormalize
+  IL_084c: stfld          BetterRidingView::current_tween_value
+  IL_0851: ldsfld         BetterRidingView::horse_center_position
+  IL_0856: ldarg.0        
+  IL_0857: ldfld          BetterRidingView::current_tween_value
+  IL_085c: call           UnityEngine.Mathf::Min
+  IL_0861: ret            
+
+---- BetterRidingView::IncrementTweenDown rva=2664
+  maxstack=4 locals_sig=token(0x11000003) size=99
+  IL_0870: ldarg.0        
+  IL_0871: ldfld          BetterRidingView::current_tween_value
+  IL_0876: stloc.0        
+  IL_0877: ldarg.0        
+  IL_0878: call           BetterRidingView::GetHorseTextureOffset
+  IL_087d: stloc.1        
+  IL_087e: ldarg.0        
+  IL_087f: ldfld          BetterRidingView::tween_elapsed_time
+  IL_0884: ldsfld         BetterRidingView::horse_jump_down_time
+  IL_0889: ble.un.s       2198
+  IL_088b: ldarg.0        
+  IL_088c: ldsfld         BetterRidingView::horse_jump_down_time
+  IL_0891: stfld          BetterRidingView::tween_elapsed_time
+  IL_0896: ldarg.0        
+  IL_0897: ldarg.0        
+  IL_0898: ldfld          BetterRidingView::tween_elapsed_time
+  IL_089d: ldc.r4         0.0
+  IL_08a2: ldsfld         BetterRidingView::horse_jump_down_time
+  IL_08a7: call           BetterRidingView::NormalizeValue
+  IL_08ac: ldsfld         BetterRidingView::easing_down_function_num
+  IL_08b1: call           BetterRidingViewEasing::Interpolate
+  IL_08b6: ldloc.0        
+  IL_08b7: ldloc.1        
+  IL_08b8: call           BetterRidingView::GetValueFromNormalize
+  IL_08bd: stfld          BetterRidingView::current_tween_value
+  IL_08c2: ldsfld         BetterRidingView::horse_center_position
+  IL_08c7: ldarg.0        
+  IL_08c8: ldfld          BetterRidingView::current_tween_value
+  IL_08cd: call           UnityEngine.Mathf::Min
+  IL_08d2: ret            
+
+---- BetterRidingView::LateUpdate rva=26d4
+  maxstack=3 locals_sig=token(0x11000002) size=738
+  IL_08e0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08e5: callvirt       DaggerfallWorkshop.Game.GameManager::get_StateManager
+  IL_08ea: callvirt       DaggerfallWorkshop.Game.StateManager::get_GameInProgress
+  IL_08ef: brfalse.s      2296
+  IL_08f1: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_08f6: brfalse.s      2297
+  IL_08f8: ret            
+  IL_08f9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_08fe: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0903: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0908: brtrue.s       2418
+  IL_090a: ldsfld         BetterRidingView::eye_of_the_beholder_compatibility
+  IL_090f: brfalse.s      2391
+  IL_0911: ldarg.0        
+  IL_0912: ldfld          BetterRidingView::eye_of_the_beholder
+  IL_0917: ldnull         
+  IL_0918: call           UnityEngine.Object::op_Inequality
+  IL_091d: brfalse.s      2391
+  IL_091f: ldarg.0        
+  IL_0920: ldfld          BetterRidingView::eye_of_the_beholder_offset
+  IL_0925: ldarg.0        
+  IL_0926: ldfld          BetterRidingView::eye_of_the_beholder_component
+  IL_092b: callvirt       System.Reflection.FieldInfo::GetValue
+  IL_0930: unbox.any      typeref:System.Boolean
+  IL_0935: brfalse.s      2367
+  IL_0937: ldc.i4.0       
+  IL_0938: stsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_093d: br.s           2418
+  IL_093f: ldc.i4.1       
+  IL_0940: stsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_0945: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_094a: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_094f: ldc.i4.0       
+  IL_0950: stfld          DaggerfallWorkshop.Game.TransportManager::DrawHorse
+  IL_0955: br.s           2418
+  IL_0957: ldsfld         BetterRidingView::eye_of_the_beholder_compatibility
+  IL_095c: brtrue.s       2418
+  IL_095e: ldarg.0        
+  IL_095f: ldfld          BetterRidingView::eye_of_the_beholder
+  IL_0964: ldnull         
+  IL_0965: call           UnityEngine.Object::op_Inequality
+  IL_096a: brfalse.s      2418
+  IL_096c: ldc.i4.1       
+  IL_096d: stsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_0972: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0977: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_097c: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0981: brtrue.s       2555
+  IL_0983: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0988: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_098d: callvirt       DaggerfallWorkshop.Game.TransportManager::get_RidingTexture
+  IL_0992: ldfld          DaggerfallWorkshop.ImageData::texture
+  IL_0997: ldnull         
+  IL_0998: call           UnityEngine.Object::op_Inequality
+  IL_099d: brfalse.s      2484
+  IL_099f: ldarg.0        
+  IL_09a0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09a5: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_09aa: callvirt       DaggerfallWorkshop.Game.TransportManager::get_RidingTexture
+  IL_09af: stfld          BetterRidingView::riding_texture
+  IL_09b4: ldsfld         BetterRidingView::roleplay_realism_compatibility
+  IL_09b9: brfalse.s      2555
+  IL_09bb: ldarg.0        
+  IL_09bc: ldfld          BetterRidingView::roleplay_and_realism
+  IL_09c1: ldnull         
+  IL_09c2: call           UnityEngine.Object::op_Inequality
+  IL_09c7: brfalse.s      2555
+  IL_09c9: ldsfld         BetterRidingView::rr_enhanced_riding_module_enabled
+  IL_09ce: brfalse.s      2555
+  IL_09d0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09d5: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_09da: callvirt       System.Object::GetType
+  IL_09df: ldstr          "ridingTexture"
+  IL_09e4: ldc.i4.s       52
+  IL_09e6: callvirt       System.Type::GetField
+  IL_09eb: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09f0: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_09f5: ldnull         
+  IL_09f6: callvirt       System.Reflection.FieldInfo::SetValue
+  IL_09fb: ldarg.0        
+  IL_09fc: ldfld          BetterRidingView::previous_on_foot
+  IL_0a01: brfalse.s      2586
+  IL_0a03: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a08: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0a0d: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0a12: brtrue.s       2586
+  IL_0a14: ldarg.0        
+  IL_0a15: call           BetterRidingView::EnteredRiding
+  IL_0a1a: ldarg.0        
+  IL_0a1b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a20: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0a25: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0a2a: stfld          BetterRidingView::previous_on_foot
+  IL_0a2f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a34: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0a39: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0a3e: brfalse.s      2625
+  IL_0a40: ret            
+  IL_0a41: ldarg.0        
+  IL_0a42: ldfld          BetterRidingView::enable_horse_horizontal_positioning
+  IL_0a47: brfalse.s      2718
+  IL_0a49: ldsfld         BetterRidingView::horizontal_lerp_strength
+  IL_0a4e: ldc.r4         1.0
+  IL_0a53: bge.un.s       2745
+  IL_0a55: ldarg.0        
+  IL_0a56: call           BetterRidingView::GetYRotationDifference
+  IL_0a5b: stloc.0        
+  IL_0a5c: ldarg.0        
+  IL_0a5d: ldarg.0        
+  IL_0a5e: ldfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_0a63: callvirt       UnityEngine.GameObject::get_transform
+  IL_0a68: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_0a6d: ldfld          UnityEngine.Vector3::y
+  IL_0a72: stfld          BetterRidingView::previous_camera_y_angle
+  IL_0a77: ldsfld         BetterRidingView::horse_horizontal_position
+  IL_0a7c: ldloc.0        
+  IL_0a7d: add            
+  IL_0a7e: stsfld         BetterRidingView::horse_horizontal_position
+  IL_0a83: ldsfld         BetterRidingView::horse_horizontal_position
+  IL_0a88: ldsfld         BetterRidingView::horse_horizontal_position_target
+  IL_0a8d: ldsfld         BetterRidingView::horizontal_lerp_strength
+  IL_0a92: call           UnityEngine.Mathf::Lerp
+  IL_0a97: stsfld         BetterRidingView::horse_horizontal_position
+  IL_0a9c: br.s           2745
+  IL_0a9e: ldarg.0        
+  IL_0a9f: ldarg.0        
+  IL_0aa0: ldfld          BetterRidingView::gameObjectPlayerAdvanced
+  IL_0aa5: callvirt       UnityEngine.GameObject::get_transform
+  IL_0aaa: callvirt       UnityEngine.Transform::get_eulerAngles
+  IL_0aaf: ldfld          UnityEngine.Vector3::y
+  IL_0ab4: stfld          BetterRidingView::previous_camera_y_angle
+  IL_0ab9: ldsfld         BetterRidingView::horse_vertical_positioning
+  IL_0abe: brtrue.s       2763
+  IL_0ac0: ldsfld         BetterRidingView::horse_center_position
+  IL_0ac5: stsfld         BetterRidingView::horse_texture_offset_y
+  IL_0aca: ret            
+  IL_0acb: ldsfld         BetterRidingView::dynamic_horse_jumping
+  IL_0ad0: brfalse        2913
+  IL_0ad5: ldarg.0        
+  IL_0ad6: ldfld          BetterRidingView::on_ground
+  IL_0adb: brfalse.s      2854
+  IL_0add: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ae2: callvirt       DaggerfallWorkshop.Game.GameManager::get_AcrobatMotor
+  IL_0ae7: callvirt       DaggerfallWorkshop.Game.AcrobatMotor::get_Jumping
+  IL_0aec: brtrue.s       2815
+  IL_0aee: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0af3: callvirt       DaggerfallWorkshop.Game.GameManager::get_AcrobatMotor
+  IL_0af8: callvirt       DaggerfallWorkshop.Game.AcrobatMotor::get_Falling
+  IL_0afd: brfalse.s      2913
+  IL_0aff: ldarg.0        
+  IL_0b00: ldarg.0        
+  IL_0b01: call           BetterRidingView::GetMaxHorseJumpHeight
+  IL_0b06: stfld          BetterRidingView::max_horse_random_jump_height
+  IL_0b0b: ldarg.0        
+  IL_0b0c: ldc.i4.1       
+  IL_0b0d: stfld          BetterRidingView::horse_tween_type
+  IL_0b12: ldarg.0        
+  IL_0b13: ldc.i4.0       
+  IL_0b14: stfld          BetterRidingView::on_ground
+  IL_0b19: ldarg.0        
+  IL_0b1a: ldc.r4         0.0
+  IL_0b1f: stfld          BetterRidingView::tween_elapsed_time
+  IL_0b24: br.s           2913
+  IL_0b26: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b2b: callvirt       DaggerfallWorkshop.Game.GameManager::get_AcrobatMotor
+  IL_0b30: callvirt       DaggerfallWorkshop.Game.AcrobatMotor::get_Jumping
+  IL_0b35: brtrue.s       2913
+  IL_0b37: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b3c: callvirt       DaggerfallWorkshop.Game.GameManager::get_AcrobatMotor
+  IL_0b41: callvirt       DaggerfallWorkshop.Game.AcrobatMotor::get_Falling
+  IL_0b46: brtrue.s       2913
+  IL_0b48: ldarg.0        
+  IL_0b49: ldc.i4.2       
+  IL_0b4a: stfld          BetterRidingView::horse_tween_type
+  IL_0b4f: ldarg.0        
+  IL_0b50: ldc.i4.1       
+  IL_0b51: stfld          BetterRidingView::on_ground
+  IL_0b56: ldarg.0        
+  IL_0b57: ldc.r4         0.0
+  IL_0b5c: stfld          BetterRidingView::tween_elapsed_time
+  IL_0b61: ldarg.0        
+  IL_0b62: ldfld          BetterRidingView::horse_tween_type
+  IL_0b67: brtrue.s       2933
+  IL_0b69: ldarg.0        
+  IL_0b6a: call           BetterRidingView::GetHorseTextureOffset
+  IL_0b6f: stsfld         BetterRidingView::horse_texture_offset_y
+  IL_0b74: ret            
+  IL_0b75: ldarg.0        
+  IL_0b76: ldarg.0        
+  IL_0b77: ldfld          BetterRidingView::tween_elapsed_time
+  IL_0b7c: call           UnityEngine.Time::get_deltaTime
+  IL_0b81: add            
+  IL_0b82: stfld          BetterRidingView::tween_elapsed_time
+  IL_0b87: ldarg.0        
+  IL_0b88: ldfld          BetterRidingView::horse_tween_type
+  IL_0b8d: ldc.i4.1       
+  IL_0b8e: bne.un.s       2978
+  IL_0b90: ldarg.0        
+  IL_0b91: ldarg.0        
+  IL_0b92: ldfld          BetterRidingView::max_horse_random_jump_height
+  IL_0b97: call           BetterRidingView::IncrementTweenUp
+  IL_0b9c: stsfld         BetterRidingView::horse_texture_offset_y
+  IL_0ba1: ret            
+  IL_0ba2: ldarg.0        
+  IL_0ba3: call           BetterRidingView::IncrementTweenDown
+  IL_0ba8: stsfld         BetterRidingView::horse_texture_offset_y
+  IL_0bad: ldarg.0        
+  IL_0bae: ldfld          BetterRidingView::tween_elapsed_time
+  IL_0bb3: ldsfld         BetterRidingView::horse_jump_down_time
+  IL_0bb8: blt.un.s       3009
+  IL_0bba: ldarg.0        
+  IL_0bbb: ldc.i4.0       
+  IL_0bbc: stfld          BetterRidingView::horse_tween_type
+  IL_0bc1: ret            
+
+---- BetterRidingView::OnGUI rva=29c4
+  maxstack=5 locals_sig=token(0x11000004) size=465
+  IL_0bd0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bd5: callvirt       DaggerfallWorkshop.Game.GameManager::get_StateManager
+  IL_0bda: callvirt       DaggerfallWorkshop.Game.StateManager::get_GameInProgress
+  IL_0bdf: brfalse.s      3048
+  IL_0be1: ldsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_0be6: brtrue.s       3049
+  IL_0be8: ret            
+  IL_0be9: call           UnityEngine.Event::get_current
+  IL_0bee: callvirt       UnityEngine.Event::get_type
+  IL_0bf3: stloc.0        
+  IL_0bf4: ldloca.s       local(0x0000)
+  IL_0bf6: ldc.i4.7       
+  IL_0bf7: box            typeref:UnityEngine.EventType
+  IL_0bfc: constrained.   typeref:UnityEngine.EventType
+  IL_0c02: callvirt       System.Object::Equals
+  IL_0c07: brfalse        3488
+  IL_0c0c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c11: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0c16: callvirt       DaggerfallWorkshop.Game.TransportManager::get_IsOnFoot
+  IL_0c1b: brfalse.s      3102
+  IL_0c1d: ret            
+  IL_0c1e: ldarg.0        
+  IL_0c1f: ldflda         BetterRidingView::riding_texture
+  IL_0c24: ldfld          DaggerfallWorkshop.ImageData::texture
+  IL_0c29: ldnull         
+  IL_0c2a: call           UnityEngine.Object::op_Inequality
+  IL_0c2f: brfalse        3488
+  IL_0c34: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0c39: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_0c3e: stloc.s        local(0x0005)
+  IL_0c40: ldloca.s       local(0x0005)
+  IL_0c42: call           ::get_HasValue
+  IL_0c47: brfalse.s      3172
+  IL_0c49: ldarg.0        
+  IL_0c4a: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0c4f: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_CustomScreenRect
+  IL_0c54: stloc.s        local(0x0005)
+  IL_0c56: ldloca.s       local(0x0005)
+  IL_0c58: call           ::get_Value
+  IL_0c5d: stfld          BetterRidingView::screenRect
+  IL_0c62: br.s           3205
+  IL_0c64: ldarg.0        
+  IL_0c65: ldc.r4         0.0
+  IL_0c6a: ldc.r4         0.0
+  IL_0c6f: call           UnityEngine.Screen::get_width
+  IL_0c74: conv.r4        
+  IL_0c75: call           UnityEngine.Screen::get_height
+  IL_0c7a: conv.r4        
+  IL_0c7b: newobj         UnityEngine.Rect::.ctor
+  IL_0c80: stfld          BetterRidingView::screenRect
+  IL_0c85: ldc.i4.2       
+  IL_0c86: call           UnityEngine.GUI::set_depth
+  IL_0c8b: ldarg.0        
+  IL_0c8c: ldflda         BetterRidingView::screenRect
+  IL_0c91: call           UnityEngine.Rect::get_height
+  IL_0c96: conv.r4        
+  IL_0c97: ldarg.0        
+  IL_0c98: ldfld          BetterRidingView::nativeScreenHeight
+  IL_0c9d: div            
+  IL_0c9e: stloc.1        
+  IL_0c9f: ldloc.1        
+  IL_0ca0: ldc.r4         0.800000011920929
+  IL_0ca5: mul            
+  IL_0ca6: stloc.2        
+  IL_0ca7: ldc.r4         0.0
+  IL_0cac: stloc.3        
+  IL_0cad: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0cb2: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_0cb7: brfalse.s      3304
+  IL_0cb9: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0cbe: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUD
+  IL_0cc3: brfalse.s      3304
+  IL_0cc5: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0cca: callvirt       DaggerfallWorkshop.SettingsManager::get_LargeHUDOffsetHorse
+  IL_0ccf: brfalse.s      3304
+  IL_0cd1: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0cd6: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_DaggerfallHUD
+  IL_0cdb: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallHUD::get_LargeHUD
+  IL_0ce0: callvirt       DaggerfallWorkshop.Game.UserInterface.HUDLarge::get_ScreenHeight
+  IL_0ce5: conv.i4        
+  IL_0ce6: conv.r4        
+  IL_0ce7: stloc.3        
+  IL_0ce8: ldc.r4         0.0
+  IL_0ced: stloc.s        local(0x0004)
+  IL_0cef: ldloc.3        
+  IL_0cf0: ldsfld         BetterRidingView::horse_texture_offset_y
+  IL_0cf5: add            
+  IL_0cf6: stloc.3        
+  IL_0cf7: ldloc.s        local(0x0004)
+  IL_0cf9: ldsfld         BetterRidingView::horse_horizontal_position
+  IL_0cfe: add            
+  IL_0cff: stloc.s        local(0x0004)
+  IL_0d01: ldarg.0        
+  IL_0d02: ldflda         BetterRidingView::screenRect
+  IL_0d07: call           UnityEngine.Rect::get_x
+  IL_0d0c: ldarg.0        
+  IL_0d0d: ldflda         BetterRidingView::screenRect
+  IL_0d12: call           UnityEngine.Rect::get_width
+  IL_0d17: ldc.r4         2.0
+  IL_0d1c: div            
+  IL_0d1d: add            
+  IL_0d1e: ldarg.0        
+  IL_0d1f: ldflda         BetterRidingView::riding_texture
+  IL_0d24: ldfld          DaggerfallWorkshop.ImageData::width
+  IL_0d29: conv.r4        
+  IL_0d2a: ldloc.2        
+  IL_0d2b: mul            
+  IL_0d2c: ldc.r4         2.0
+  IL_0d31: div            
+  IL_0d32: sub            
+  IL_0d33: ldloc.s        local(0x0004)
+  IL_0d35: add            
+  IL_0d36: ldarg.0        
+  IL_0d37: ldflda         BetterRidingView::screenRect
+  IL_0d3c: call           UnityEngine.Rect::get_y
+  IL_0d41: ldarg.0        
+  IL_0d42: ldflda         BetterRidingView::screenRect
+  IL_0d47: call           UnityEngine.Rect::get_height
+  IL_0d4c: add            
+  IL_0d4d: ldarg.0        
+  IL_0d4e: ldflda         BetterRidingView::riding_texture
+  IL_0d53: ldfld          DaggerfallWorkshop.ImageData::height
+  IL_0d58: conv.r4        
+  IL_0d59: ldloc.1        
+  IL_0d5a: mul            
+  IL_0d5b: sub            
+  IL_0d5c: ldloc.3        
+  IL_0d5d: sub            
+  IL_0d5e: ldarg.0        
+  IL_0d5f: ldflda         BetterRidingView::riding_texture
+  IL_0d64: ldfld          DaggerfallWorkshop.ImageData::width
+  IL_0d69: conv.r4        
+  IL_0d6a: ldloc.2        
+  IL_0d6b: mul            
+  IL_0d6c: ldarg.0        
+  IL_0d6d: ldflda         BetterRidingView::riding_texture
+  IL_0d72: ldfld          DaggerfallWorkshop.ImageData::height
+  IL_0d77: conv.r4        
+  IL_0d78: ldloc.1        
+  IL_0d79: mul            
+  IL_0d7a: newobj         UnityEngine.Rect::.ctor
+  IL_0d7f: ldarg.0        
+  IL_0d80: ldflda         BetterRidingView::riding_texture
+  IL_0d85: ldfld          DaggerfallWorkshop.ImageData::texture
+  IL_0d8a: ldc.i4.0       
+  IL_0d8b: ldc.i4.1       
+  IL_0d8c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d91: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0d96: callvirt       DaggerfallWorkshop.Game.TransportManager::get_Tint
+  IL_0d9b: call           DaggerfallWorkshop.Game.DaggerfallUI::DrawTexture
+  IL_0da0: ret            
+
+---- BetterRidingView::.ctor rva=2ba1
+  maxstack=8 locals_sig=None size=60
+  IL_0da2: ldarg.0        
+  IL_0da3: ldc.i4.1       
+  IL_0da4: stfld          BetterRidingView::on_ground
+  IL_0da9: ldarg.0        
+  IL_0daa: ldc.i4.1       
+  IL_0dab: stfld          BetterRidingView::previous_on_foot
+  IL_0db0: ldarg.0        
+  IL_0db1: ldc.i4.1       
+  IL_0db2: stfld          BetterRidingView::enable_horse_horizontal_positioning
+  IL_0db7: ldarg.0        
+  IL_0db8: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0dbd: ldstr          "d828b782-46e9-40e7-8ae6-19cde308032e"
+  IL_0dc2: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetModFromGUID
+  IL_0dc7: stfld          BetterRidingView::roleplay_realism_mod
+  IL_0dcc: ldarg.0        
+  IL_0dcd: ldc.r4         200.0
+  IL_0dd2: stfld          BetterRidingView::nativeScreenHeight
+  IL_0dd7: ldarg.0        
+  IL_0dd8: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0ddd: ret            
+
+---- BetterRidingView::.cctor rva=2be0
+  maxstack=1 locals_sig=None size=169
+  IL_0dec: ldc.i4.1       
+  IL_0ded: stsfld         BetterRidingView::horse_vertical_positioning
+  IL_0df2: ldc.r4         0.0
+  IL_0df7: stsfld         BetterRidingView::horse_center_position
+  IL_0dfc: ldc.r4         0.0
+  IL_0e01: stsfld         BetterRidingView::horse_center_angle
+  IL_0e06: ldc.r4         0.0
+  IL_0e0b: stsfld         BetterRidingView::horse_down_position
+  IL_0e10: ldc.r4         0.0
+  IL_0e15: stsfld         BetterRidingView::horse_down_angle
+  IL_0e1a: ldc.i4.1       
+  IL_0e1b: stsfld         BetterRidingView::dynamic_horse_jumping
+  IL_0e20: ldc.r4         0.0
+  IL_0e25: stsfld         BetterRidingView::max_horse_jump_height
+  IL_0e2a: ldc.r4         1.0
+  IL_0e2f: stsfld         BetterRidingView::random_jump_height_range_value
+  IL_0e34: ldc.r4         0.0
+  IL_0e39: stsfld         BetterRidingView::horse_jump_up_time
+  IL_0e3e: ldc.r4         0.0
+  IL_0e43: stsfld         BetterRidingView::horse_jump_down_time
+  IL_0e48: ldc.i4.0       
+  IL_0e49: stsfld         BetterRidingView::easing_up_function_num
+  IL_0e4e: ldc.i4.0       
+  IL_0e4f: stsfld         BetterRidingView::easing_down_function_num
+  IL_0e54: ldc.r4         0.10000000149011612
+  IL_0e59: stsfld         BetterRidingView::horizontal_lerp_strength
+  IL_0e5e: ldc.r4         0.0
+  IL_0e63: stsfld         BetterRidingView::horse_horizontal_position_target
+  IL_0e68: ldc.r4         0.0
+  IL_0e6d: stsfld         BetterRidingView::horse_horizontal_position
+  IL_0e72: ldc.r4         0.0
+  IL_0e77: stsfld         BetterRidingView::horse_texture_offset_y
+  IL_0e7c: ldc.i4.1       
+  IL_0e7d: stsfld         BetterRidingView::better_riding_view_draw_horse
+  IL_0e82: ldc.i4.0       
+  IL_0e83: stsfld         BetterRidingView::eye_of_the_beholder_compatibility
+  IL_0e88: ldc.i4.0       
+  IL_0e89: stsfld         BetterRidingView::roleplay_realism_compatibility
+  IL_0e8e: ldc.i4.0       
+  IL_0e8f: stsfld         BetterRidingView::rr_enhanced_riding_module_enabled
+  IL_0e94: ret            
+==== TYPE BetterRidingViewMod.BetterRidingViewEasing (fields: ['PI', 'HALFPI'])
+
+---- BetterRidingViewEasing::Interpolate rva=2c98
+  maxstack=1 locals_sig=None size=248
+  IL_0ea4: ldarg.1        
+  IL_0ea5: switch         [3842, 3849, 3856, 3863, 3870, 3877, 3884, 3891, 3898, 3905, 3912, 3919, 3926, 3933, 3940, 3947, 3954, 3961, 3968, 3975, 3982, 3989]
+  IL_0f02: ldarg.0        
+  IL_0f03: call           BetterRidingViewEasing::SineEaseIn
+  IL_0f08: ret            
+  IL_0f09: ldarg.0        
+  IL_0f0a: call           BetterRidingViewEasing::SineEaseOut
+  IL_0f0f: ret            
+  IL_0f10: ldarg.0        
+  IL_0f11: call           BetterRidingViewEasing::SineEaseInOut
+  IL_0f16: ret            
+  IL_0f17: ldarg.0        
+  IL_0f18: call           BetterRidingViewEasing::QuadraticEaseOut
+  IL_0f1d: ret            
+  IL_0f1e: ldarg.0        
+  IL_0f1f: call           BetterRidingViewEasing::QuadraticEaseIn
+  IL_0f24: ret            
+  IL_0f25: ldarg.0        
+  IL_0f26: call           BetterRidingViewEasing::QuadraticEaseInOut
+  IL_0f2b: ret            
+  IL_0f2c: ldarg.0        
+  IL_0f2d: call           BetterRidingViewEasing::CubicEaseIn
+  IL_0f32: ret            
+  IL_0f33: ldarg.0        
+  IL_0f34: call           BetterRidingViewEasing::CubicEaseOut
+  IL_0f39: ret            
+  IL_0f3a: ldarg.0        
+  IL_0f3b: call           BetterRidingViewEasing::CubicEaseInOut
+  IL_0f40: ret            
+  IL_0f41: ldarg.0        
+  IL_0f42: call           BetterRidingViewEasing::QuinticEaseIn
+  IL_0f47: ret            
+  IL_0f48: ldarg.0        
+  IL_0f49: call           BetterRidingViewEasing::QuinticEaseOut
+  IL_0f4e: ret            
+  IL_0f4f: ldarg.0        
+  IL_0f50: call           BetterRidingViewEasing::QuinticEaseInOut
+  IL_0f55: ret            
+  IL_0f56: ldarg.0        
+  IL_0f57: call           BetterRidingViewEasing::CircularEaseIn
+  IL_0f5c: ret            
+  IL_0f5d: ldarg.0        
+  IL_0f5e: call           BetterRidingViewEasing::CircularEaseOut
+  IL_0f63: ret            
+  IL_0f64: ldarg.0        
+  IL_0f65: call           BetterRidingViewEasing::CircularEaseInOut
+  IL_0f6a: ret            
+  IL_0f6b: ldarg.0        
+  IL_0f6c: call           BetterRidingViewEasing::QuarticEaseIn
+  IL_0f71: ret            
+  IL_0f72: ldarg.0        
+  IL_0f73: call           BetterRidingViewEasing::QuarticEaseOut
+  IL_0f78: ret            
+  IL_0f79: ldarg.0        
+  IL_0f7a: call           BetterRidingViewEasing::QuarticEaseInOut
+  IL_0f7f: ret            
+  IL_0f80: ldarg.0        
+  IL_0f81: call           BetterRidingViewEasing::ExponentialEaseIn
+  IL_0f86: ret            
+  IL_0f87: ldarg.0        
+  IL_0f88: call           BetterRidingViewEasing::ExponentialEaseOut
+  IL_0f8d: ret            
+  IL_0f8e: ldarg.0        
+  IL_0f8f: call           BetterRidingViewEasing::ExponentialEaseInOut
+  IL_0f94: ret            
+  IL_0f95: ldarg.0        
+  IL_0f96: call           BetterRidingViewEasing::Linear
+  IL_0f9b: ret            
+
+---- BetterRidingViewEasing::Linear rva=2d9c
+  maxstack=8 locals_sig=None size=2
+  IL_0f9d: ldarg.0        
+  IL_0f9e: ret            
+
+---- BetterRidingViewEasing::SineEaseIn rva=2d9f
+  maxstack=8 locals_sig=None size=25
+  IL_0fa0: ldarg.0        
+  IL_0fa1: ldc.r4         1.0
+  IL_0fa6: sub            
+  IL_0fa7: ldc.r4         1.5707963705062866
+  IL_0fac: mul            
+  IL_0fad: call           UnityEngine.Mathf::Sin
+  IL_0fb2: ldc.r4         1.0
+  IL_0fb7: add            
+  IL_0fb8: ret            
+
+---- BetterRidingViewEasing::SineEaseOut rva=2db9
+  maxstack=8 locals_sig=None size=13
+  IL_0fba: ldarg.0        
+  IL_0fbb: ldc.r4         1.5707963705062866
+  IL_0fc0: mul            
+  IL_0fc1: call           UnityEngine.Mathf::Sin
+  IL_0fc6: ret            
+
+---- BetterRidingViewEasing::SineEaseInOut rva=2dc7
+  maxstack=8 locals_sig=None size=25
+  IL_0fc8: ldc.r4         0.5
+  IL_0fcd: ldc.r4         1.0
+  IL_0fd2: ldarg.0        
+  IL_0fd3: ldc.r4         3.1415927410125732
+  IL_0fd8: mul            
+  IL_0fd9: call           UnityEngine.Mathf::Cos
+  IL_0fde: sub            
+  IL_0fdf: mul            
+  IL_0fe0: ret            
+
+---- BetterRidingViewEasing::QuadraticEaseIn rva=2de1
+  maxstack=8 locals_sig=None size=4
+  IL_0fe2: ldarg.0        
+  IL_0fe3: ldarg.0        
+  IL_0fe4: mul            
+  IL_0fe5: ret            
+
+---- BetterRidingViewEasing::QuadraticEaseOut rva=2de6
+  maxstack=8 locals_sig=None size=11
+  IL_0fe7: ldarg.0        
+  IL_0fe8: ldarg.0        
+  IL_0fe9: ldc.r4         2.0
+  IL_0fee: sub            
+  IL_0fef: mul            
+  IL_0ff0: neg            
+  IL_0ff1: ret            
+
+---- BetterRidingViewEasing::QuadraticEaseInOut rva=2df2
+  maxstack=8 locals_sig=None size=42
+  IL_0ff3: ldarg.0        
+  IL_0ff4: ldc.r4         0.5
+  IL_0ff9: bge.un.s       4101
+  IL_0ffb: ldc.r4         2.0
+  IL_1000: ldarg.0        
+  IL_1001: mul            
+  IL_1002: ldarg.0        
+  IL_1003: mul            
+  IL_1004: ret            
+  IL_1005: ldc.r4         -2.0
+  IL_100a: ldarg.0        
+  IL_100b: mul            
+  IL_100c: ldarg.0        
+  IL_100d: mul            
+  IL_100e: ldc.r4         4.0
+  IL_1013: ldarg.0        
+  IL_1014: mul            
+  IL_1015: add            
+  IL_1016: ldc.r4         1.0
+  IL_101b: sub            
+  IL_101c: ret            
+
+---- BetterRidingViewEasing::CubicEaseIn rva=2e1d
+  maxstack=8 locals_sig=None size=6
+  IL_101e: ldarg.0        
+  IL_101f: ldarg.0        
+  IL_1020: mul            
+  IL_1021: ldarg.0        
+  IL_1022: mul            
+  IL_1023: ret            
+
+---- BetterRidingViewEasing::CubicEaseOut rva=2e24
+  maxstack=2 locals_sig=token(0x11000002) size=20
+  IL_1030: ldarg.0        
+  IL_1031: ldc.r4         1.0
+  IL_1036: sub            
+  IL_1037: stloc.0        
+  IL_1038: ldloc.0        
+  IL_1039: ldloc.0        
+  IL_103a: mul            
+  IL_103b: ldloc.0        
+  IL_103c: mul            
+  IL_103d: ldc.r4         1.0
+  IL_1042: add            
+  IL_1043: ret            
+
+---- BetterRidingViewEasing::CubicEaseInOut rva=2e44
+  maxstack=2 locals_sig=token(0x11000002) size=52
+  IL_1050: ldarg.0        
+  IL_1051: ldc.r4         0.5
+  IL_1056: bge.un.s       4196
+  IL_1058: ldc.r4         4.0
+  IL_105d: ldarg.0        
+  IL_105e: mul            
+  IL_105f: ldarg.0        
+  IL_1060: mul            
+  IL_1061: ldarg.0        
+  IL_1062: mul            
+  IL_1063: ret            
+  IL_1064: ldc.r4         2.0
+  IL_1069: ldarg.0        
+  IL_106a: mul            
+  IL_106b: ldc.r4         2.0
+  IL_1070: sub            
+  IL_1071: stloc.0        
+  IL_1072: ldc.r4         0.5
+  IL_1077: ldloc.0        
+  IL_1078: mul            
+  IL_1079: ldloc.0        
+  IL_107a: mul            
+  IL_107b: ldloc.0        
+  IL_107c: mul            
+  IL_107d: ldc.r4         1.0
+  IL_1082: add            
+  IL_1083: ret            
+
+---- BetterRidingViewEasing::QuinticEaseIn rva=2e84
+  maxstack=8 locals_sig=None size=10
+  IL_1085: ldarg.0        
+  IL_1086: ldarg.0        
+  IL_1087: mul            
+  IL_1088: ldarg.0        
+  IL_1089: mul            
+  IL_108a: ldarg.0        
+  IL_108b: mul            
+  IL_108c: ldarg.0        
+  IL_108d: mul            
+  IL_108e: ret            
+
+---- BetterRidingViewEasing::QuinticEaseOut rva=2e90
+  maxstack=2 locals_sig=token(0x11000002) size=24
+  IL_109c: ldarg.0        
+  IL_109d: ldc.r4         1.0
+  IL_10a2: sub            
+  IL_10a3: stloc.0        
+  IL_10a4: ldloc.0        
+  IL_10a5: ldloc.0        
+  IL_10a6: mul            
+  IL_10a7: ldloc.0        
+  IL_10a8: mul            
+  IL_10a9: ldloc.0        
+  IL_10aa: mul            
+  IL_10ab: ldloc.0        
+  IL_10ac: mul            
+  IL_10ad: ldc.r4         1.0
+  IL_10b2: add            
+  IL_10b3: ret            
+
+---- BetterRidingViewEasing::QuinticEaseInOut rva=2eb4
+  maxstack=2 locals_sig=token(0x11000002) size=60
+  IL_10c0: ldarg.0        
+  IL_10c1: ldc.r4         0.5
+  IL_10c6: bge.un.s       4312
+  IL_10c8: ldc.r4         16.0
+  IL_10cd: ldarg.0        
+  IL_10ce: mul            
+  IL_10cf: ldarg.0        
+  IL_10d0: mul            
+  IL_10d1: ldarg.0        
+  IL_10d2: mul            
+  IL_10d3: ldarg.0        
+  IL_10d4: mul            
+  IL_10d5: ldarg.0        
+  IL_10d6: mul            
+  IL_10d7: ret            
+  IL_10d8: ldc.r4         2.0
+  IL_10dd: ldarg.0        
+  IL_10de: mul            
+  IL_10df: ldc.r4         2.0
+  IL_10e4: sub            
+  IL_10e5: stloc.0        
+  IL_10e6: ldc.r4         0.5
+  IL_10eb: ldloc.0        
+  IL_10ec: mul            
+  IL_10ed: ldloc.0        
+  IL_10ee: mul            
+  IL_10ef: ldloc.0        
+  IL_10f0: mul            
+  IL_10f1: ldloc.0        
+  IL_10f2: mul            
+  IL_10f3: ldloc.0        
+  IL_10f4: mul            
+  IL_10f5: ldc.r4         1.0
+  IL_10fa: add            
+  IL_10fb: ret            
+
+---- BetterRidingViewEasing::CircularEaseIn rva=2efc
+  maxstack=8 locals_sig=None size=21
+  IL_10fd: ldc.r4         1.0
+  IL_1102: ldc.r4         1.0
+  IL_1107: ldarg.0        
+  IL_1108: ldarg.0        
+  IL_1109: mul            
+  IL_110a: sub            
+  IL_110b: call           UnityEngine.Mathf::Sqrt
+  IL_1110: sub            
+  IL_1111: ret            
+
+---- BetterRidingViewEasing::CircularEaseOut rva=2f12
+  maxstack=8 locals_sig=None size=15
+  IL_1113: ldc.r4         2.0
+  IL_1118: ldarg.0        
+  IL_1119: sub            
+  IL_111a: ldarg.0        
+  IL_111b: mul            
+  IL_111c: call           UnityEngine.Mathf::Sqrt
+  IL_1121: ret            
+
+---- BetterRidingViewEasing::CircularEaseInOut rva=2f24
+  maxstack=6 locals_sig=None size=87
+  IL_1130: ldarg.0        
+  IL_1131: ldc.r4         0.5
+  IL_1136: bge.un.s       4441
+  IL_1138: ldc.r4         0.5
+  IL_113d: ldc.r4         1.0
+  IL_1142: ldc.r4         1.0
+  IL_1147: ldc.r4         4.0
+  IL_114c: ldarg.0        
+  IL_114d: ldarg.0        
+  IL_114e: mul            
+  IL_114f: mul            
+  IL_1150: sub            
+  IL_1151: call           UnityEngine.Mathf::Sqrt
+  IL_1156: sub            
+  IL_1157: mul            
+  IL_1158: ret            
+  IL_1159: ldc.r4         0.5
+  IL_115e: ldc.r4         2.0
+  IL_1163: ldarg.0        
+  IL_1164: mul            
+  IL_1165: ldc.r4         3.0
+  IL_116a: sub            
+  IL_116b: neg            
+  IL_116c: ldc.r4         2.0
+  IL_1171: ldarg.0        
+  IL_1172: mul            
+  IL_1173: ldc.r4         1.0
+  IL_1178: sub            
+  IL_1179: mul            
+  IL_117a: call           UnityEngine.Mathf::Sqrt
+  IL_117f: ldc.r4         1.0
+  IL_1184: add            
+  IL_1185: mul            
+  IL_1186: ret            
+
+---- BetterRidingViewEasing::QuarticEaseIn rva=2f87
+  maxstack=8 locals_sig=None size=8
+  IL_1188: ldarg.0        
+  IL_1189: ldarg.0        
+  IL_118a: mul            
+  IL_118b: ldarg.0        
+  IL_118c: mul            
+  IL_118d: ldarg.0        
+  IL_118e: mul            
+  IL_118f: ret            
+
+---- BetterRidingViewEasing::QuarticEaseOut rva=2f90
+  maxstack=3 locals_sig=token(0x11000002) size=28
+  IL_119c: ldarg.0        
+  IL_119d: ldc.r4         1.0
+  IL_11a2: sub            
+  IL_11a3: stloc.0        
+  IL_11a4: ldloc.0        
+  IL_11a5: ldloc.0        
+  IL_11a6: mul            
+  IL_11a7: ldloc.0        
+  IL_11a8: mul            
+  IL_11a9: ldc.r4         1.0
+  IL_11ae: ldarg.0        
+  IL_11af: sub            
+  IL_11b0: mul            
+  IL_11b1: ldc.r4         1.0
+  IL_11b6: add            
+  IL_11b7: ret            
+
+---- BetterRidingViewEasing::QuarticEaseInOut rva=2fb8
+  maxstack=2 locals_sig=token(0x11000002) size=50
+  IL_11c4: ldarg.0        
+  IL_11c5: ldc.r4         0.5
+  IL_11ca: bge.un.s       4570
+  IL_11cc: ldc.r4         8.0
+  IL_11d1: ldarg.0        
+  IL_11d2: mul            
+  IL_11d3: ldarg.0        
+  IL_11d4: mul            
+  IL_11d5: ldarg.0        
+  IL_11d6: mul            
+  IL_11d7: ldarg.0        
+  IL_11d8: mul            
+  IL_11d9: ret            
+  IL_11da: ldarg.0        
+  IL_11db: ldc.r4         1.0
+  IL_11e0: sub            
+  IL_11e1: stloc.0        
+  IL_11e2: ldc.r4         -8.0
+  IL_11e7: ldloc.0        
+  IL_11e8: mul            
+  IL_11e9: ldloc.0        
+  IL_11ea: mul            
+  IL_11eb: ldloc.0        
+  IL_11ec: mul            
+  IL_11ed: ldloc.0        
+  IL_11ee: mul            
+  IL_11ef: ldc.r4         1.0
+  IL_11f4: add            
+  IL_11f5: ret            
+
+---- BetterRidingViewEasing::ExponentialEaseIn rva=2ff6
+  maxstack=8 locals_sig=None size=34
+  IL_11f7: ldarg.0        
+  IL_11f8: ldc.r4         0.0
+  IL_11fd: beq.s          4631
+  IL_11ff: ldc.r4         2.0
+  IL_1204: ldc.r4         10.0
+  IL_1209: ldarg.0        
+  IL_120a: ldc.r4         1.0
+  IL_120f: sub            
+  IL_1210: mul            
+  IL_1211: call           UnityEngine.Mathf::Pow
+  IL_1216: ret            
+  IL_1217: ldarg.0        
+  IL_1218: ret            
+
+---- BetterRidingViewEasing::ExponentialEaseOut rva=3019
+  maxstack=8 locals_sig=None size=34
+  IL_121a: ldarg.0        
+  IL_121b: ldc.r4         1.0
+  IL_1220: beq.s          4666
+  IL_1222: ldc.r4         1.0
+  IL_1227: ldc.r4         2.0
+  IL_122c: ldc.r4         -10.0
+  IL_1231: ldarg.0        
+  IL_1232: mul            
+  IL_1233: call           UnityEngine.Mathf::Pow
+  IL_1238: sub            
+  IL_1239: ret            
+  IL_123a: ldarg.0        
+  IL_123b: ret            
+
+---- BetterRidingViewEasing::ExponentialEaseInOut rva=303c
+  maxstack=4 locals_sig=None size=102
+  IL_1248: ldarg.0        
+  IL_1249: conv.r8        
+  IL_124a: ldc.r8         0.0
+  IL_1253: beq.s          4706
+  IL_1255: ldarg.0        
+  IL_1256: conv.r8        
+  IL_1257: ldc.r8         1.0
+  IL_1260: bne.un.s       4708
+  IL_1262: ldarg.0        
+  IL_1263: ret            
+  IL_1264: ldarg.0        
+  IL_1265: ldc.r4         0.5
+  IL_126a: bge.un.s       4746
+  IL_126c: ldc.r4         0.5
+  IL_1271: ldc.r4         2.0
+  IL_1276: ldc.r4         20.0
+  IL_127b: ldarg.0        
+  IL_127c: mul            
+  IL_127d: ldc.r4         10.0
+  IL_1282: sub            
+  IL_1283: call           UnityEngine.Mathf::Pow
+  IL_1288: mul            
+  IL_1289: ret            
+  IL_128a: ldc.r4         -0.5
+  IL_128f: ldc.r4         2.0
+  IL_1294: ldc.r4         -20.0
+  IL_1299: ldarg.0        
+  IL_129a: mul            
+  IL_129b: ldc.r4         10.0
+  IL_12a0: add            
+  IL_12a1: call           UnityEngine.Mathf::Pow
+  IL_12a6: mul            
+  IL_12a7: ldc.r4         1.0
+  IL_12ac: add            
+  IL_12ad: ret            
+
+---- BetterRidingViewEasing::.ctor rva=30ae
+  maxstack=8 locals_sig=None size=7
+  IL_12af: ldarg.0        
+  IL_12b0: call           UnityEngine.MonoBehaviour::.ctor
+  IL_12b5: ret            
+==== TYPE .HorseTweenType (fields: ['value__', 'None', 'TweenUp', 'TweenDown'])

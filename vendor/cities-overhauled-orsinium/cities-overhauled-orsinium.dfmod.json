@@ -1,0 +1,34 @@
+{
+    "ModTitle": "Cities Overhauled - Orsinium",
+    "ModVersion": "1.7",
+    "ModAuthor": "Cities Overhauled Team",
+    "ContactInfo": "dotWayton on Nexus or Lysandus Tomb Discord",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Overhauls orsinium into a full city! ",
+    "GUID": "3f1b562f-058d-42e5-904b-7da5eab60157",
+    "Files": [
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/ARMROS01.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/GENROS01.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/MARKOS00.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/FIGHOS01.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/location-26-18.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/CUSTAA09.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/WALLOS08.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/RESIOS01.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/WALLOS10.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/WALLOS11.RMB.json",
+        "Assets/Game/Mods/Cities Overhauled - Orsinium/WorldData/WALLOS09.RMB.json"
+    ],
+    "Dependencies": [
+        {
+            "Name": "daggerfall expanded textures",
+            "IsOptional": false,
+            "IsPeer": false
+        },
+        {
+            "Name": "rmb resource pack",
+            "IsOptional": false,
+            "IsPeer": false
+        }
+    ]
+}

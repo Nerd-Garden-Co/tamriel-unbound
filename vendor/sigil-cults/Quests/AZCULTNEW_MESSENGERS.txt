@@ -1,0 +1,144 @@
+Quest: AZCULTNEW_MESSENGERS
+DisplayName: SIGIL New Encounter - Messengers from the Court
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+Message:  1020
+<ce>            Please do not disturb from packing and getting
+<ce>                   ready for the long journey, %ra.
+                                     <--->
+<ce>              Have a good journey on the road traveller.
+                                     <--->
+<ce>            Who are you? And why are you interrupting me?
+
+Message:  1022
+<ce>         Unexpectedly you see messengers together with elite
+<ce>                bodyguards from the court of the %crn
+<ce>         settling down for a short rest. They are not paying
+<ce>            much attention to you and are about to leave.
+
+Message:  1023
+<ce>                  Do you have any idea who you have
+<ce>                      raised your hand against?
+<ce>
+<ce>                    Guards! Kill that filthy %ra!
+
+QBN:
+
+Foe _ms1_ is 1 Royal_Knight
+Foe _ms2_ is 1 Royal_Knight
+Foe _ms3_ is 1 Bard
+Foe _ms4_ is 1 Mage
+
+Clock _cooldown_ 00:25
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _talking_
+    start timer _cooldown_
+    create foe _ms1_ every 0 minutes 1 times with 100% success
+    create foe _ms2_ every 0 minutes 1 times with 100% success
+    create foe _ms3_ every 0 minutes 1 times with 100% success
+    create foe _ms4_ every 0 minutes 1 times with 100% success
+    restrain foe _ms1_
+    restrain foe _ms2_
+    restrain foe _ms3_
+    restrain foe _ms4_
+
+_talking_ task:
+    say 1022
+
+_cooldown_ task:
+    remove foe _ms1_
+    remove foe _ms2_
+    remove foe _ms3_
+    remove foe _ms4_
+    end quest
+
+_click1_ task:
+    clicked foe _ms3_
+    say 1020
+
+_provoke1_ task:
+    injured _ms1_
+    change foe _ms1_ infighting true
+    change foe _ms2_ infighting true
+    change foe _ms3_ infighting true
+    change foe _ms4_ infighting true
+    change foe _ms1_ team 0
+    change foe _ms2_ team 0
+    change foe _ms3_ team 0
+    change foe _ms4_ team 0
+    cast Feet_of_Notorgo spell on _ms1_
+    cast Heal spell on _ms1_
+    cast Nimbleness spell on _ms1_
+    cast Orc_Strength spell on _ms1_
+
+_provoke2_ task:
+    injured _ms2_
+    change foe _ms1_ infighting true
+    change foe _ms2_ infighting true
+    change foe _ms3_ infighting true
+    change foe _ms4_ infighting true
+    change foe _ms1_ team 0
+    change foe _ms2_ team 0
+    change foe _ms3_ team 0
+    change foe _ms4_ team 0
+    cast Feet_of_Notorgo spell on _ms2_
+    cast Heal spell on _ms2_
+    cast Nimbleness spell on _ms2_
+    cast Orc_Strength spell on _ms2_
+
+_provoke3_ task:
+    injured _ms3_
+    change foe _ms1_ infighting true
+    change foe _ms2_ infighting true
+    change foe _ms3_ infighting true
+    change foe _ms4_ infighting true
+    change foe _ms1_ team 0
+    change foe _ms2_ team 0
+    change foe _ms3_ team 0
+    change foe _ms4_ team 0
+    cast Shield spell on _ms3_
+    cast Heal spell on _ms3_
+
+_provoke4_ task:
+    injured _ms4_
+    change foe _ms1_ infighting true
+    change foe _ms2_ infighting true
+    change foe _ms3_ infighting true
+    change foe _ms4_ infighting true
+    change foe _ms1_ team 0
+    change foe _ms2_ team 0
+    change foe _ms3_ team 0
+    change foe _ms4_ team 0
+    cast Shield spell on _ms4_
+    cast Heal spell on _ms4_
+
+_yell_ task:
+    when _provoke1_ or _provoke2_ or _provoke3_ or _provoke4_
+    say 1023
+    legal repute -1
+
+_kill1_ task:
+    killed 1 _ms3_
+    legal repute -2
+
+_kill2_ task:
+    killed 1 _ms4_
+    legal repute -1

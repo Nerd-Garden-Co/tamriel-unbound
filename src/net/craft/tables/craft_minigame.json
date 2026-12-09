@@ -1,0 +1,19 @@
+{
+  "CRAFT_MINIGAME": {
+    "disciplines": {
+      "smithing": { "heatRate": 0.08, "coolRate": 0.16, "bandBase": 0.30, "peakSkew": 0.55 },
+      "alchemy": { "heatRate": 0.11, "coolRate": 0.20, "bandBase": 0.34, "peakSkew": 0.48 },
+      "cooking": { "heatRate": 0.06, "coolRate": 0.12, "bandBase": 0.38, "peakSkew": 0.50 },
+      "medical": { "heatRate": 0.05, "coolRate": 0.10, "bandBase": 0.42, "peakSkew": 0.52 },
+      "tailoring": { "heatRate": 0.07, "coolRate": 0.14, "bandBase": 0.36, "peakSkew": 0.50 },
+      "carpentry": { "heatRate": 0.07, "coolRate": 0.14, "bandBase": 0.34, "peakSkew": 0.52 },
+      "masonry": { "heatRate": 0.05, "coolRate": 0.10, "bandBase": 0.40, "peakSkew": 0.55 },
+      "jewelcrafting": { "heatRate": 0.09, "coolRate": 0.18, "bandBase": 0.28, "peakSkew": 0.50 }
+    },
+    "discipline_of": { "outfitting": "tailoring" },
+    "finish": { "flawless": 0.85, "clean": 0.55, "plain": 0.25 },
+    "steps": { "flawless": 1, "clean": 1, "plain": 0, "rough": -1 },
+    "grade_cap": { "flawless": 4, "clean": 3, "plain": 3, "rough": 3 },
+    "burn": { "below_fine": "heaviest_slot", "fine_up": "all_slots", "destroy_from": "masterwork", "destroy": 0.10 }
+  }
+}

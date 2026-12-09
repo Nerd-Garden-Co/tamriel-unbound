@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "skill-books",
+  "title": "Skill Books",
+  "version": "1.0.8",
+  "author": "Ralzar",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42 after DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "character",
+  "switch": {
+    "default": true,
+    "description": "Books that train skills (Nexus 235), rebuilt EVE Online / Mortal Online style: a book is a plan into a training queue that runs on the clock, each grade capped by level, masters may write manuals that train to 70 in three quarters of the time. This row only shows the pack; the rule itself is the ruleset's (skillbooks.ENABLED)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "The four item rows (ItemTemplates.json), the six pictures (551/552 plain and red, 553, 554) out of the bundle at their own size, the manifest, the settings and the DLL's IL dump; the loot and item laws restated 1:1 in src/systems/skillBooks/ and crates/tuo-entity/src/skill_books/; the training itself rebuilt to the owner's ruling (M2-11-report.md)",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 42)",
+    "contact": "Ralzar (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/235"
+  },
+  "registry": {
+    "takes": "templates 551-554 (group Books), the six pictures, the manifest, modsettings and the IL (`il/`, read never run); the loot hooks (a human's or a brute's body, a bookseller's shelf) and the mint 1:1; the reading rebuilt as a training plan per DIRECTIVE 42 (c); the port's own row 557 (a master's manual, the red advanced cover) and 28 readable texts through the books door",
+    "upstream": "Ralzar",
+    "readFrom": "shipped `.zip` `Skill Books-235-1-0-8-1648895327` (Nexus 235), the bundle `skill books.dfmod` read with the tree's UnityFS reader (sha256 `552cab06f559bb59`)",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42, after DIRECTIVE 40: \"permissions have been give on all mods\" - E:\\Mods2 is the second folder; the author's own words are not in the archive - open until quoted)",
+    "slice": "M2-11 (DIRECTIVE 42)",
+    "sourceRecord": "-"
+  }
+}

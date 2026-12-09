@@ -1,0 +1,201 @@
+Quest: AZCULTEXITGRAVE_MARAUDERS2
+    DisplayName: SIGIL Marauders Encounter Variant 2 (near graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Your movement attracted a group of gang members transporting 
+<ce> stolen possessions from killed merchant to __citym_
+<ce> and they decided to attack you out of fear and greed.
+
+Message:  1021
+<ce> Looted possessions are yours to claim.
+
+QBN:
+
+Place _citym_ remote generalstore
+Item _item1_ random_map
+Item _item2_ gold range 300 to 700
+Item _item3_ potion key 221871
+
+Foe _mar1_ is 2 Warrior
+Foe _mar2_ is 1 Barbarian
+Foe _mar3_ is 2 Nightblade
+Foe _mar4_ is 1 Acrobat
+Foe _mar5_ is 2 Nightblade
+Foe _mar6_ is 1 Assassin
+Foe _mar7_ is 2 Ranger
+
+Clock _cooldown_ 00:20
+Clock _wave_ 00:01
+Clock _talking_ 00:00
+
+---- Quest startup
+    start timer _cooldown_
+    start timer _wave_
+    start timer _talking_
+
+_talking_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest
+
+_wave_ task:
+    pick one of _wave1_ _wave2_ _wave3_ _wave4_ _wave5_ _wave6_ 
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _mar1_ infighting true
+    change foe _mar1_ team 0
+    change foe _mar2_ infighting true
+    change foe _mar2_ team 0
+    change foe _mar3_ infighting true
+    change foe _mar3_ team 0
+    change foe _mar4_ infighting true
+    change foe _mar4_ team 0
+    change foe _mar5_ infighting true
+    change foe _mar5_ team 0
+    change foe _mar6_ infighting true
+    change foe _mar6_ team 0
+    change foe _mar7_ infighting true
+    change foe _mar7_ team 0
+    clear _teamfight_
+
+_wave1_ task:
+    create foe _mar1_ every 0 minutes 1 times with 100% success
+    create foe _mar2_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_wave2_ task:
+    create foe _mar2_ every 0 minutes 1 times with 100% success
+    create foe _mar3_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_wave3_ task:
+    create foe _mar3_ every 0 minutes 1 times with 100% success
+    create foe _mar4_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_wave4_ task:
+    create foe _mar4_ every 0 minutes 1 times with 100% success
+    create foe _mar5_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_wave5_ task:
+    create foe _mar1_ every 0 minutes 1 times with 100% success
+    create foe _mar6_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_wave6_ task:
+    create foe _mar6_ every 0 minutes 1 times with 100% success
+    create foe _mar7_ every 0 minutes 1 times with 100% success
+	start timer _cooldown_
+
+_injury1_ task:
+    injured _mar1_
+    cast Heal spell on _mar1_
+    cast Orc_Strength spell on _mar1_
+
+_injury2_ task:
+    injured _mar2_
+    cast Heal spell on _mar2_
+    cast Orc_Strength spell on _mar2_
+    cast Feet_of_Notorgo spell on _mar2_
+
+_injury3_ task:
+    injured _mar7_
+    cast Heal spell on _mar7_
+    cast Orc_Strength spell on _mar7_
+
+_injury4_ task:
+    injured _mar3_
+    cast Heal spell on _mar3_
+    cast Nimbleness spell on _mar3_
+    cast Feet_of_Notorgo spell on _mar3_
+
+_injury5_ task:
+    injured _mar5_
+    cast Heal spell on _mar5_
+    cast Nimbleness spell on _mar5_
+
+_kill1a_ task:
+    killed 2 _mar1_
+
+_kill1b_ task:
+    killed 1 _mar2_
+
+_kill1_ task:
+    when _kill1a_ and _kill1b_
+
+_kill2a_ task:
+    killed 1 _mar2_
+
+_kill2b_ task:
+    killed 2 _mar3_
+
+_kill2_ task:
+    when _kill2a_ and _kill2b_
+
+_kill3a_ task:
+    killed 2 _mar3_
+
+_kill3b_ task:
+    killed 1 _mar4_
+
+_kill3_ task:
+    when _kill3a_ and _kill3b_
+
+_kill4a_ task:
+    killed 1 _mar4_
+
+_kill4b_ task:
+    killed 2 _mar5_
+
+_kill4_ task:
+    when _kill4a_ and _kill4b_
+
+_kill5a_ task:
+    killed 2 _mar1_
+
+_kill5b_ task:
+    killed 1 _mar6_
+
+_kill5_ task:
+    when _kill5a_ and _kill5b_
+
+_kill6a_ task:
+    killed 1 _mar6_
+
+_kill6b_ task:
+    killed 2 _mar7_
+
+_kill6_ task:
+    when _kill6a_ and _kill6b_
+
+_reward_ task:
+    when _kill1_ or _kill2_ or _kill3_ or _kill4_ or _kill5_ or _kill6_
+    legal repute +1
+    say 1021
+    get item _item1_
+    make _item1_ permanent
+    get item _item2_
+    make _item2_ permanent
+    get item _item3_
+    make _item3_ permanent
+    end quest

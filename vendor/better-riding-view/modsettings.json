@@ -1,0 +1,217 @@
+{
+    "Version": "1.1.0",
+    "Sections": [
+        {
+            "Name": "VerticalPositioning",
+            "Description": "Position horse dynamically with the camera's vertical position.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "VerticalPositioning",
+                    "Description": "Without this, the horse will just be positioned vertically at the \"Horse Center Position.\"",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": -10000,
+                    "Max": 10000,
+                    "Value": 0,
+                    "Name": "HorseCenterPosition",
+                    "Description": "Horse's position when at the \"center\" position. 0 = middle of screen.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Min": -90.0,
+                    "Max": 0.0,
+                    "Value": -10.0,
+                    "Name": "HorseCenterAngle",
+                    "Description": "Camera angle where horse will be positioned at it's \"center\" position. 0 = middle of screen.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+                },
+                {
+                    "Min": -10000,
+                    "Max": 10000,
+                    "Value": -570,
+                    "Name": "HorseDownPosition",
+                    "Description": "Horse's position when at the \"down\" position. 0 = middle of screen.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Min": 0.0,
+                    "Max": 90.0,
+                    "Value": 40.0,
+                    "Name": "HorseDownAngle",
+                    "Description": "Camera angle where horse will be positioned at the \"bottom\" position. 90 = looking straight up",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "HorizontalPositioning",
+            "Description": "Lerp horse left/right with the camera's horizontal movement.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Min": -10000,
+                    "Max": 10000,
+                    "Value": 0,
+                    "Name": "HorseHorizontalPosition",
+                    "Description": "Horse's position horizontally. 0 = center of screen.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                },
+                {
+                    "Min": 0,
+                    "Max": 100,
+                    "Value": 8,
+                    "Name": "LerpStrength",
+                    "Description": "Interpret as having \"0.\" in front of your value. If set to 100, will not lerp and will just be set to \"Horse Horizontal Position\".",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderIntKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "DynamicJumping",
+            "Description": "Position horse dynamically when jumping.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "DynamicHorseJumping",
+                    "Description": "Simulates horse jump by moving horse up when jumping/falling and back down when on the ground.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Min": 0.0,
+                    "Max": 100.0,
+                    "Value": 50.0,
+                    "Name": "MaxJumpHeight",
+                    "Description": "How far horse can go up from the Down Position. Horse will never go above the set \"Horse Center Position\".",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+                },
+                {
+                    "Min": 0.0,
+                    "Max": 1.0,
+                    "Value": 0.4,
+                    "Name": "RandomJumpHeightRange",
+                    "Description": "Selects a random number from 1.0 (maximum jump height) to selected value. If value is 1.0, jump will always be at maximum. ",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+                },
+                {
+                    "Min": 0.0,
+                    "Max": 10.0,
+                    "Value": 0.5,
+                    "Name": "JumpUpTime",
+                    "Description": "How long it takes to ease the horse postion up. In seconds.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+                },
+                {
+                    "Min": 0.0,
+                    "Max": 10.0,
+                    "Value": 0.5,
+                    "Name": "JumpDownTime",
+                    "Description": "How long it takes for horse to come back down after landing. In seconds.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.SliderFloatKey"
+                },
+                {
+                    "Options": [
+                        "SineEaseIn",
+                        "SineEaseOut",
+                        "SineEaseInOut",
+                        "QuadraticEaseOut",
+                        "QuadraticEaseIn",
+                        "QuadraticEaseInOut",
+                        "CubicEaseIn",
+                        "CubicEaseOut",
+                        "CubicEaseInOut",
+                        "QuinticEaseIn",
+                        "QuinticEaseOut",
+                        "QuinticEaseInOut",
+                        "CircularEaseIn",
+                        "CircularEaseOut",
+                        "CircularEaseInOut",
+                        "QuarticEaseIn",
+                        "QuarticEaseOut",
+                        "QuarticEaseInOut",
+                        "ExponentialEaseIn",
+                        "ExponentialEaseOut",
+                        "ExponentialEaseInOut",
+                        "Linear"
+                    ],
+                    "Value": 16,
+                    "Name": "JumpUpEasing",
+                    "Description": "The easing function used when jumping upwards.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                },
+                {
+                    "Options": [
+                        "SineEaseIn",
+                        "SineEaseOut",
+                        "SineEaseInOut",
+                        "QuadraticEaseOut",
+                        "QuadraticEaseIn",
+                        "QuadraticEaseInOut",
+                        "CubicEaseIn",
+                        "CubicEaseOut",
+                        "CubicEaseInOut",
+                        "QuinticEaseIn",
+                        "QuinticEaseOut",
+                        "QuinticEaseInOut",
+                        "CircularEaseIn",
+                        "CircularEaseOut",
+                        "CircularEaseInOut",
+                        "QuarticEaseIn",
+                        "QuarticEaseOut",
+                        "QuarticEaseInOut",
+                        "ExponentialEaseIn",
+                        "ExponentialEaseOut",
+                        "ExponentialEaseInOut",
+                        "Linear"
+                    ],
+                    "Value": 1,
+                    "Name": "JumpDownEasing",
+                    "Description": "The easing function used when jumping downwards.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.MultipleChoiceKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "Compatibility",
+            "Description": "Compatibility with other mods",
+            "IsAdvanced": true,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "EyeOfTheBeholder",
+                    "Description": "Disables horse when you go into third person. If you don't have the mod, this will do nothing.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "RoleplayAndRealism",
+                    "Description": "Disables Roleplay& Realism's horse texture. If you don't have the mod, or its \"Enhanced Riding\" module is disabled ON GAME START, this will do nothing.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        }
+    ]
+}

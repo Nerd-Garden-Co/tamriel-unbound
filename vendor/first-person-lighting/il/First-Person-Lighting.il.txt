@@ -1,0 +1,1794 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE FirstPersonLighting.FirstPersonLightingMod (fields: ['Mod', 'Instance', 'useGropeLight', 'allowExtinguishFlames', 'alterTorchlight', 'PlayerLighting', 'PlayerTint', 'gropeLight', 'gropeRange', 'submergedGropeRange', 'magicLight', 'visibilityCache', 'lights', 'PlayerTorch', 'torchLight', 'torchSmoother', 'guttering', 'tickTimeBuffer', 'tickTimeInterval', 'lastLightItem', 'shadowTint'])
+
+---- FirstPersonLightingMod::Init rva=2050
+  maxstack=4 locals_sig=None size=142
+  IL_025c: ldarg.0        
+  IL_025d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0262: stsfld         FirstPersonLightingMod::Mod
+  IL_0267: ldsfld         FirstPersonLightingMod::Mod
+  IL_026c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0271: newobj         UnityEngine.GameObject::.ctor
+  IL_0276: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027b: stsfld         FirstPersonLightingMod::Instance
+  IL_0280: ldsfld         FirstPersonLightingMod::Mod
+  IL_0285: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetSettings
+  IL_028a: dup            
+  IL_028b: ldstr          "Options"
+  IL_0290: ldstr          "GropeLight"
+  IL_0295: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_029a: stsfld         FirstPersonLightingMod::useGropeLight
+  IL_029f: dup            
+  IL_02a0: ldstr          "Options"
+  IL_02a5: ldstr          "ExtinguishFlames"
+  IL_02aa: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_02af: stsfld         FirstPersonLightingMod::allowExtinguishFlames
+  IL_02b4: ldstr          "Options"
+  IL_02b9: ldstr          "MovementAffectsTorches"
+  IL_02be: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_02c3: stsfld         FirstPersonLightingMod::alterTorchlight
+  IL_02c8: ldsfld         FirstPersonLightingMod::Mod
+  IL_02cd: ldnull         
+  IL_02ce: ldftn          FirstPersonLightingMod::MessageReceiver
+  IL_02d4: newobj         DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageReceiver::.ctor
+  IL_02d9: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_MessageReceiver
+  IL_02de: ldsfld         FirstPersonLightingMod::Mod
+  IL_02e3: ldc.i4.1       
+  IL_02e4: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02e9: ret            
+
+---- FirstPersonLightingMod::MessageReceiver rva=20ec
+  maxstack=3 locals_sig=token(0x11000001) size=360
+  IL_02f8: ldarg.2        
+  IL_02f9: brtrue.s       774
+  IL_02fb: ldstr          "First-Person-Lighting: MessageReceiver: expecting callback object, got null."
+  IL_0300: call           UnityEngine.Debug::LogError
+  IL_0305: ret            
+  IL_0306: ldarg.0        
+  IL_0307: ldstr          "entityLighting"
+  IL_030c: ldc.i4.5       
+  IL_030d: callvirt       System.String::Equals
+  IL_0312: brfalse.s      854
+  IL_0314: ldarg.1        
+  IL_0315: isinst         typeref:DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour
+  IL_031a: dup            
+  IL_031b: stloc.0        
+  IL_031c: brfalse.s      828
+  IL_031e: ldsfld         FirstPersonLightingMod::Instance
+  IL_0323: ldloc.0        
+  IL_0324: callvirt       FirstPersonLightingMod::GetEntityLighting
+  IL_0329: stloc.1        
+  IL_032a: ldarg.2        
+  IL_032b: ldstr          "colorReply"
+  IL_0330: ldloc.1        
+  IL_0331: box            typeref:UnityEngine.Color
+  IL_0336: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::Invoke
+  IL_033b: ret            
+  IL_033c: ldstr          "First-Person-Lighting:  MessageReceiver: 'entityLighting' expects a DaggerfallEntityBehaviour object, got {0}."
+  IL_0341: ldtoken        typeref:System.Object
+  IL_0346: call           System.Type::GetTypeFromHandle
+  IL_034b: call           System.String::Format
+  IL_0350: call           UnityEngine.Debug::LogError
+  IL_0355: ret            
+  IL_0356: ldarg.0        
+  IL_0357: ldstr          "locationLighting"
+  IL_035c: ldc.i4.5       
+  IL_035d: callvirt       System.String::Equals
+  IL_0362: brfalse.s      943
+  IL_0364: ldarg.1        
+  IL_0365: dup            
+  IL_0366: stloc.3        
+  IL_0367: isinst         typeref:UnityEngine.Vector3
+  IL_036c: brfalse.s      917
+  IL_036e: ldloc.3        
+  IL_036f: unbox.any      typeref:UnityEngine.Vector3
+  IL_0374: stloc.2        
+  IL_0375: ldsfld         FirstPersonLightingMod::Instance
+  IL_037a: ldloc.2        
+  IL_037b: callvirt       FirstPersonLightingMod::MeasureLight
+  IL_0380: stloc.s        local(0x0004)
+  IL_0382: ldarg.2        
+  IL_0383: ldstr          "colorReply"
+  IL_0388: ldloc.s        local(0x0004)
+  IL_038a: box            typeref:UnityEngine.Color
+  IL_038f: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::Invoke
+  IL_0394: ret            
+  IL_0395: ldstr          "First-Person-Lighting:  MessageReceiver: 'locationLighting' expects a Vector3 object, got {0}."
+  IL_039a: ldtoken        typeref:System.Object
+  IL_039f: call           System.Type::GetTypeFromHandle
+  IL_03a4: call           System.String::Format
+  IL_03a9: call           UnityEngine.Debug::LogError
+  IL_03ae: ret            
+  IL_03af: ldarg.0        
+  IL_03b0: ldstr          "playerTint"
+  IL_03b5: ldc.i4.5       
+  IL_03b6: callvirt       System.String::Equals
+  IL_03bb: brfalse.s      988
+  IL_03bd: ldsfld         FirstPersonLightingMod::Instance
+  IL_03c2: callvirt       FirstPersonLightingMod::GetPlayerTint
+  IL_03c7: stloc.s        local(0x0005)
+  IL_03c9: ldarg.2        
+  IL_03ca: ldstr          "colorReply"
+  IL_03cf: ldloc.s        local(0x0005)
+  IL_03d1: box            typeref:UnityEngine.Color
+  IL_03d6: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::Invoke
+  IL_03db: ret            
+  IL_03dc: ldarg.0        
+  IL_03dd: ldstr          "gropeLightRange"
+  IL_03e2: ldc.i4.5       
+  IL_03e3: callvirt       System.String::Equals
+  IL_03e8: brfalse.s      1098
+  IL_03ea: ldsfld         FirstPersonLightingMod::useGropeLight
+  IL_03ef: brtrue.s       1027
+  IL_03f1: ldarg.2        
+  IL_03f2: ldstr          "floatReply"
+  IL_03f7: ldc.i4.0       
+  IL_03f8: box            typeref:System.Int32
+  IL_03fd: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::Invoke
+  IL_0402: ret            
+  IL_0403: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0408: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_040d: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerSubmerged
+  IL_0412: brfalse.s      1071
+  IL_0414: ldarg.2        
+  IL_0415: ldstr          "floatReply"
+  IL_041a: ldsfld         FirstPersonLightingMod::Instance
+  IL_041f: ldfld          FirstPersonLightingMod::submergedGropeRange
+  IL_0424: box            typeref:System.Single
+  IL_0429: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::Invoke
+  IL_042e: ret            
+  IL_042f: ldarg.2        
+  IL_0430: ldstr          "floatReply"
+  IL_0435: ldsfld         FirstPersonLightingMod::Instance
+  IL_043a: ldfld          FirstPersonLightingMod::gropeRange
+  IL_043f: box            typeref:System.Single
+  IL_0444: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::Invoke
+  IL_0449: ret            
+  IL_044a: ldstr          "First-Person-Lighting:  MessageReceiver: unknown message '"
+  IL_044f: ldarg.0        
+  IL_0450: ldstr          "'."
+  IL_0455: call           System.String::Concat
+  IL_045a: call           UnityEngine.Debug::LogError
+  IL_045f: ret            
+
+---- FirstPersonLightingMod::Start rva=2260
+  maxstack=4 locals_sig=token(0x11000002) size=176
+  IL_046c: ldstr          "Start(): First-Person-Lighting"
+  IL_0471: call           UnityEngine.Debug::Log
+  IL_0476: ldsfld         FirstPersonLightingMod::alterTorchlight
+  IL_047b: brfalse.s      1247
+  IL_047d: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0482: callvirt       DaggerfallWorkshop.SettingsManager::get_PlayerTorchFromItems
+  IL_0487: brfalse.s      1247
+  IL_0489: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_048e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0493: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_0498: ldc.i4.0       
+  IL_0499: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_049e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04a3: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_04a8: callvirt       UnityEngine.GameObject::get_transform
+  IL_04ad: ldstr          "SmoothFollower"
+  IL_04b2: callvirt       UnityEngine.Transform::Find
+  IL_04b7: stloc.0        
+  IL_04b8: ldarg.0        
+  IL_04b9: ldloc.0        
+  IL_04ba: ldstr          "Torch"
+  IL_04bf: callvirt       UnityEngine.Transform::Find
+  IL_04c4: callvirt       UnityEngine.Component::get_gameObject
+  IL_04c9: stfld          FirstPersonLightingMod::PlayerTorch
+  IL_04ce: ldarg.0        
+  IL_04cf: ldarg.0        
+  IL_04d0: ldfld          FirstPersonLightingMod::PlayerTorch
+  IL_04d5: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_04da: stfld          FirstPersonLightingMod::torchLight
+  IL_04df: ldarg.0        
+  IL_04e0: call           FirstPersonLightingMod::AddGropeLight
+  IL_04e5: ldarg.0        
+  IL_04e6: call           FirstPersonLightingMod::AddMagicLight
+  IL_04eb: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_04f0: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_04f5: ldc.i4         1773
+  IL_04fa: ldc.i4.s       22
+  IL_04fc: ldtoken        typedef:FirstPersonLighting.AlchemicalFlare
+  IL_0501: call           System.Type::GetTypeFromHandle
+  IL_0506: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::RegisterCustomItem
+  IL_050b: ldarg.0        
+  IL_050c: call           FirstPersonLightingMod::GatherLights
+  IL_0511: ldstr          "Finished Start(): First-Person-Lighting"
+  IL_0516: call           UnityEngine.Debug::Log
+  IL_051b: ret            
+
+---- FirstPersonLightingMod::Update rva=231c
+  maxstack=2 locals_sig=None size=156
+  IL_0528: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_052d: brfalse.s      1328
+  IL_052f: ret            
+  IL_0530: call           UnityEngine.Time::get_frameCount
+  IL_0535: ldc.i4.s       20
+  IL_0537: rem            
+  IL_0538: brtrue.s       1344
+  IL_053a: ldarg.0        
+  IL_053b: call           FirstPersonLightingMod::GatherLights
+  IL_0540: call           UnityEngine.Time::get_frameCount
+  IL_0545: ldc.i4.5       
+  IL_0546: rem            
+  IL_0547: brtrue.s       1418
+  IL_0549: ldarg.0        
+  IL_054a: ldfld          FirstPersonLightingMod::visibilityCache
+  IL_054f: callvirt       ::Clear
+  IL_0554: ldarg.0        
+  IL_0555: ldarg.0        
+  IL_0556: call           FirstPersonLightingMod::GetPlayerTint
+  IL_055b: stfld          FirstPersonLightingMod::PlayerTint
+  IL_0560: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0565: callvirt       DaggerfallWorkshop.Game.GameManager::get_RightHandWeapon
+  IL_056a: ldarg.0        
+  IL_056b: ldfld          FirstPersonLightingMod::PlayerTint
+  IL_0570: callvirt       DaggerfallWorkshop.Game.FPSWeapon::set_Tint
+  IL_0575: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_057a: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_057f: ldarg.0        
+  IL_0580: ldfld          FirstPersonLightingMod::PlayerTint
+  IL_0585: callvirt       DaggerfallWorkshop.Game.TransportManager::set_Tint
+  IL_058a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_058f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0594: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerSubmerged
+  IL_0599: brfalse.s      1448
+  IL_059b: ldsfld         FirstPersonLightingMod::allowExtinguishFlames
+  IL_05a0: brfalse.s      1448
+  IL_05a2: ldarg.0        
+  IL_05a3: call           FirstPersonLightingMod::ExtinguishFlames
+  IL_05a8: call           UnityEngine.Time::get_frameCount
+  IL_05ad: ldc.i4.6       
+  IL_05ae: rem            
+  IL_05af: brtrue.s       1475
+  IL_05b1: ldarg.0        
+  IL_05b2: call           FirstPersonLightingMod::AdjustGropeLight
+  IL_05b7: ldarg.0        
+  IL_05b8: call           FirstPersonLightingMod::AdjustPlayerTorchOrLantern
+  IL_05bd: ldarg.0        
+  IL_05be: call           FirstPersonLightingMod::CheckActivateMagicLight
+  IL_05c3: ret            
+
+---- FirstPersonLightingMod::ExtinguishFlames rva=23c4
+  maxstack=2 locals_sig=token(0x11000003) size=40
+  IL_05d0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_05d5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_05da: stloc.0        
+  IL_05db: ldloc.0        
+  IL_05dc: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_LightSource
+  IL_05e1: brfalse.s      1527
+  IL_05e3: ldloc.0        
+  IL_05e4: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_LightSource
+  IL_05e9: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEnchanted
+  IL_05ee: brtrue.s       1527
+  IL_05f0: ldloc.0        
+  IL_05f1: ldnull         
+  IL_05f2: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_LightSource
+  IL_05f7: ret            
+
+---- FirstPersonLightingMod::AddGropeLight rva=23f8
+  maxstack=4 locals_sig=token(0x11000004) size=136
+  IL_0604: ldstr          "GropeLight"
+  IL_0609: newobj         UnityEngine.GameObject::.ctor
+  IL_060e: stloc.0        
+  IL_060f: ldarg.0        
+  IL_0610: ldloc.0        
+  IL_0611: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0616: stfld          FirstPersonLightingMod::gropeLight
+  IL_061b: ldarg.0        
+  IL_061c: ldfld          FirstPersonLightingMod::gropeLight
+  IL_0621: ldc.i4.2       
+  IL_0622: callvirt       UnityEngine.Light::set_type
+  IL_0627: ldarg.0        
+  IL_0628: ldfld          FirstPersonLightingMod::gropeLight
+  IL_062d: ldarg.0        
+  IL_062e: ldfld          FirstPersonLightingMod::gropeRange
+  IL_0633: callvirt       UnityEngine.Light::set_range
+  IL_0638: ldarg.0        
+  IL_0639: ldfld          FirstPersonLightingMod::gropeLight
+  IL_063e: ldc.r4         0.5
+  IL_0643: ldc.r4         0.20000000298023224
+  IL_0648: ldc.r4         0.5
+  IL_064d: newobj         UnityEngine.Color::.ctor
+  IL_0652: callvirt       UnityEngine.Light::set_color
+  IL_0657: ldarg.0        
+  IL_0658: ldfld          FirstPersonLightingMod::gropeLight
+  IL_065d: ldc.r4         1.0
+  IL_0662: callvirt       UnityEngine.Light::set_intensity
+  IL_0667: ldarg.0        
+  IL_0668: ldfld          FirstPersonLightingMod::gropeLight
+  IL_066d: ldc.i4.0       
+  IL_066e: callvirt       UnityEngine.Light::set_shadows
+  IL_0673: ldarg.0        
+  IL_0674: ldfld          FirstPersonLightingMod::gropeLight
+  IL_0679: ldc.i4.2       
+  IL_067a: callvirt       UnityEngine.Object::set_hideFlags
+  IL_067f: ldarg.0        
+  IL_0680: ldfld          FirstPersonLightingMod::gropeLight
+  IL_0685: ldc.i4.0       
+  IL_0686: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_068b: ret            
+
+---- FirstPersonLightingMod::AddMagicLight rva=248c
+  maxstack=4 locals_sig=token(0x11000004) size=111
+  IL_0698: ldstr          "MagicWeaponLight"
+  IL_069d: newobj         UnityEngine.GameObject::.ctor
+  IL_06a2: stloc.0        
+  IL_06a3: ldarg.0        
+  IL_06a4: ldloc.0        
+  IL_06a5: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_06aa: stfld          FirstPersonLightingMod::magicLight
+  IL_06af: ldarg.0        
+  IL_06b0: ldfld          FirstPersonLightingMod::magicLight
+  IL_06b5: ldc.i4.2       
+  IL_06b6: callvirt       UnityEngine.Light::set_type
+  IL_06bb: ldarg.0        
+  IL_06bc: ldfld          FirstPersonLightingMod::magicLight
+  IL_06c1: ldc.r4         3.0
+  IL_06c6: callvirt       UnityEngine.Light::set_range
+  IL_06cb: ldarg.0        
+  IL_06cc: ldfld          FirstPersonLightingMod::magicLight
+  IL_06d1: ldc.r4         0.5
+  IL_06d6: ldc.r4         0.5
+  IL_06db: ldc.r4         1.0
+  IL_06e0: newobj         UnityEngine.Color::.ctor
+  IL_06e5: callvirt       UnityEngine.Light::set_color
+  IL_06ea: ldarg.0        
+  IL_06eb: ldfld          FirstPersonLightingMod::magicLight
+  IL_06f0: ldc.r4         1.0
+  IL_06f5: callvirt       UnityEngine.Light::set_intensity
+  IL_06fa: ldarg.0        
+  IL_06fb: ldfld          FirstPersonLightingMod::magicLight
+  IL_0700: ldc.i4.0       
+  IL_0701: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_0706: ret            
+
+---- FirstPersonLightingMod::AdjustGropeLight rva=2508
+  maxstack=4 locals_sig=token(0x11000003) size=356
+  IL_0714: ldsfld         FirstPersonLightingMod::useGropeLight
+  IL_0719: brtrue.s       1820
+  IL_071b: ret            
+  IL_071c: ldarg.0        
+  IL_071d: ldfld          FirstPersonLightingMod::gropeLight
+  IL_0722: ldarg.0        
+  IL_0723: ldflda         FirstPersonLightingMod::PlayerLighting
+  IL_0728: call           UnityEngine.Color::get_grayscale
+  IL_072d: ldc.r4         0.05000000074505806
+  IL_0732: cgt.un         
+  IL_0734: ldc.i4.0       
+  IL_0735: ceq            
+  IL_0737: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_073c: ldarg.0        
+  IL_073d: ldfld          FirstPersonLightingMod::gropeLight
+  IL_0742: callvirt       UnityEngine.Behaviour::get_enabled
+  IL_0747: brtrue.s       1866
+  IL_0749: ret            
+  IL_074a: ldarg.0        
+  IL_074b: ldc.r4         2.5999999046325684
+  IL_0750: stfld          FirstPersonLightingMod::gropeRange
+  IL_0755: ldarg.0        
+  IL_0756: ldc.r4         2.299999952316284
+  IL_075b: stfld          FirstPersonLightingMod::submergedGropeRange
+  IL_0760: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0765: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_076a: stloc.0        
+  IL_076b: ldloc.0        
+  IL_076c: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_0771: brfalse.s      1920
+  IL_0773: ldarg.0        
+  IL_0774: ldc.r4         3.799999952316284
+  IL_0779: stfld          FirstPersonLightingMod::gropeRange
+  IL_077e: br.s           1993
+  IL_0780: ldarg.0        
+  IL_0781: call           FirstPersonLightingMod::CheckIsVampire
+  IL_0786: brfalse.s      1941
+  IL_0788: ldarg.0        
+  IL_0789: ldc.r4         4.199999809265137
+  IL_078e: stfld          FirstPersonLightingMod::gropeRange
+  IL_0793: br.s           1993
+  IL_0795: ldloc.0        
+  IL_0796: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_BirthRaceTemplate
+  IL_079b: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_07a0: ldc.i4.7       
+  IL_07a1: bne.un.s       1968
+  IL_07a3: ldarg.0        
+  IL_07a4: ldc.r4         3.5
+  IL_07a9: stfld          FirstPersonLightingMod::gropeRange
+  IL_07ae: br.s           1993
+  IL_07b0: ldloc.0        
+  IL_07b1: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_BirthRaceTemplate
+  IL_07b6: ldfld          DaggerfallWorkshop.Game.Entity.RaceTemplate::ID
+  IL_07bb: ldc.i4.8       
+  IL_07bc: bne.un.s       1993
+  IL_07be: ldarg.0        
+  IL_07bf: ldc.r4         8.0
+  IL_07c4: stfld          FirstPersonLightingMod::submergedGropeRange
+  IL_07c9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_07ce: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_07d3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Career
+  IL_07d8: ldfld          DaggerfallConnect.DFCareer::AcuteHearing
+  IL_07dd: brfalse.s      2033
+  IL_07df: ldarg.0        
+  IL_07e0: ldarg.0        
+  IL_07e1: ldfld          FirstPersonLightingMod::gropeRange
+  IL_07e6: ldc.r4         1.2000000476837158
+  IL_07eb: add            
+  IL_07ec: stfld          FirstPersonLightingMod::gropeRange
+  IL_07f1: ldloc.0        
+  IL_07f2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ImprovedAcuteHearing
+  IL_07f7: brfalse.s      2059
+  IL_07f9: ldarg.0        
+  IL_07fa: ldarg.0        
+  IL_07fb: ldfld          FirstPersonLightingMod::gropeRange
+  IL_0800: ldc.r4         1.2000000476837158
+  IL_0805: add            
+  IL_0806: stfld          FirstPersonLightingMod::gropeRange
+  IL_080b: ldarg.0        
+  IL_080c: ldfld          FirstPersonLightingMod::gropeLight
+  IL_0811: callvirt       UnityEngine.Component::get_transform
+  IL_0816: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_081b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0820: callvirt       UnityEngine.GameObject::get_transform
+  IL_0825: callvirt       UnityEngine.Transform::get_position
+  IL_082a: call           UnityEngine.Vector3::get_up
+  IL_082f: ldc.r4         0.4000000059604645
+  IL_0834: call           UnityEngine.Vector3::op_Multiply
+  IL_0839: call           UnityEngine.Vector3::op_Subtraction
+  IL_083e: callvirt       UnityEngine.Transform::set_position
+  IL_0843: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0848: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_084d: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerSubmerged
+  IL_0852: brfalse.s      2150
+  IL_0854: ldarg.0        
+  IL_0855: ldfld          FirstPersonLightingMod::gropeLight
+  IL_085a: ldarg.0        
+  IL_085b: ldfld          FirstPersonLightingMod::submergedGropeRange
+  IL_0860: callvirt       UnityEngine.Light::set_range
+  IL_0865: ret            
+  IL_0866: ldarg.0        
+  IL_0867: ldfld          FirstPersonLightingMod::gropeLight
+  IL_086c: ldarg.0        
+  IL_086d: ldfld          FirstPersonLightingMod::gropeRange
+  IL_0872: callvirt       UnityEngine.Light::set_range
+  IL_0877: ret            
+
+---- FirstPersonLightingMod::CheckIsVampire rva=2678
+  maxstack=2 locals_sig=token(0x11000005) size=93
+  IL_0884: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0889: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_088e: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::get_EffectBundles
+  IL_0893: stloc.0        
+  IL_0894: ldc.i4.0       
+  IL_0895: stloc.1        
+  IL_0896: br.s           2263
+  IL_0898: ldloc.0        
+  IL_0899: ldloc.1        
+  IL_089a: ldelem.ref     
+  IL_089b: ldfld          DaggerfallWorkshop.Game.MagicAndEffects.LiveEffectBundle::liveEffects
+  IL_08a0: callvirt       ::GetEnumerator
+  IL_08a5: stloc.2        
+  IL_08a6: br.s           2234
+  IL_08a8: ldloca.s       local(0x0002)
+  IL_08aa: call           ::get_Current
+  IL_08af: isinst         typeref:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.VampirismInfection
+  IL_08b4: brfalse.s      2234
+  IL_08b6: ldc.i4.1       
+  IL_08b7: stloc.3        
+  IL_08b8: leave.s        2271
+  IL_08ba: ldloca.s       local(0x0002)
+  IL_08bc: call           ::MoveNext
+  IL_08c1: brtrue.s       2216
+  IL_08c3: leave.s        2259
+  IL_08c5: ldloca.s       local(0x0002)
+  IL_08c7: constrained.   typespec:1b000003
+  IL_08cd: callvirt       System.IDisposable::Dispose
+  IL_08d2: endfinally     
+  IL_08d3: ldloc.1        
+  IL_08d4: ldc.i4.1       
+  IL_08d5: add            
+  IL_08d6: stloc.1        
+  IL_08d7: ldloc.1        
+  IL_08d8: ldloc.0        
+  IL_08d9: ldlen          
+  IL_08da: conv.i4        
+  IL_08db: blt.s          2200
+  IL_08dd: ldc.i4.0       
+  IL_08de: ret            
+  IL_08df: ldloc.3        
+  IL_08e0: ret            
+
+---- FirstPersonLightingMod::AdjustPlayerTorchOrLantern rva=26f4
+  maxstack=4 locals_sig=token(0x11000006) size=663
+  IL_0900: ldarg.0        
+  IL_0901: ldfld          FirstPersonLightingMod::torchLight
+  IL_0906: call           UnityEngine.Object::op_Implicit
+  IL_090b: brtrue.s       2318
+  IL_090d: ret            
+  IL_090e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0913: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0918: stloc.0        
+  IL_0919: ldloc.0        
+  IL_091a: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_LightSource
+  IL_091f: stloc.1        
+  IL_0920: ldloc.1        
+  IL_0921: brtrue.s       2363
+  IL_0923: ldarg.0        
+  IL_0924: ldfld          FirstPersonLightingMod::PlayerTorch
+  IL_0929: ldc.i4.0       
+  IL_092a: callvirt       UnityEngine.GameObject::SetActive
+  IL_092f: ldarg.0        
+  IL_0930: ldc.r4         0.0
+  IL_0935: stfld          FirstPersonLightingMod::torchSmoother
+  IL_093a: ret            
+  IL_093b: ldloc.1        
+  IL_093c: ldarg.0        
+  IL_093d: ldfld          FirstPersonLightingMod::lastLightItem
+  IL_0942: beq.s          2390
+  IL_0944: ldarg.0        
+  IL_0945: ldloc.1        
+  IL_0946: stfld          FirstPersonLightingMod::lastLightItem
+  IL_094b: ldarg.0        
+  IL_094c: ldc.r4         0.0
+  IL_0951: stfld          FirstPersonLightingMod::torchSmoother
+  IL_0956: ldloc.1        
+  IL_0957: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_095c: ldc.i4         247
+  IL_0961: ceq            
+  IL_0963: stloc.2        
+  IL_0964: ldloc.1        
+  IL_0965: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_096a: ldc.i4         253
+  IL_096f: beq.s          2432
+  IL_0971: ldloc.1        
+  IL_0972: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0977: ldc.i4         269
+  IL_097c: ceq            
+  IL_097e: br.s           2433
+  IL_0980: ldc.i4.1       
+  IL_0981: stloc.3        
+  IL_0982: ldloc.1        
+  IL_0983: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0988: ldc.i4         248
+  IL_098d: ceq            
+  IL_098f: stloc.s        local(0x0004)
+  IL_0991: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0996: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ItemHelper
+  IL_099b: ldc.i4.s       9
+  IL_099d: ldc.i4.0       
+  IL_099e: callvirt       DaggerfallWorkshop.Game.Items.ItemHelper::GetItemTemplate
+  IL_09a3: ldfld          DaggerfallConnect.FallExe.ItemTemplate::capacityOrTarget
+  IL_09a8: conv.r4        
+  IL_09a9: ldloc.2        
+  IL_09aa: brtrue.s       2494
+  IL_09ac: ldloc.s        local(0x0004)
+  IL_09ae: brtrue.s       2487
+  IL_09b0: ldc.r4         0.5
+  IL_09b5: br.s           2499
+  IL_09b7: ldc.r4         0.699999988079071
+  IL_09bc: br.s           2499
+  IL_09be: ldc.r4         1.0
+  IL_09c3: stloc.s        local(0x0005)
+  IL_09c5: ldloc.s        local(0x0005)
+  IL_09c7: mul            
+  IL_09c8: stloc.s        local(0x0006)
+  IL_09ca: ldloc.s        local(0x0005)
+  IL_09cc: stloc.s        local(0x0007)
+  IL_09ce: ldloc.2        
+  IL_09cf: ldloc.3        
+  IL_09d0: or             
+  IL_09d1: brfalse.s      2570
+  IL_09d3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_09d8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerController
+  IL_09dd: callvirt       UnityEngine.CharacterController::get_velocity
+  IL_09e2: stloc.s        local(0x000B)
+  IL_09e4: ldloca.s       local(0x000B)
+  IL_09e6: call           UnityEngine.Vector3::get_magnitude
+  IL_09eb: ldc.r4         2.0
+  IL_09f0: sub            
+  IL_09f1: ldc.r4         0.0
+  IL_09f6: call           UnityEngine.Mathf::Max
+  IL_09fb: ldc.r4         4.0
+  IL_0a00: div            
+  IL_0a01: stloc.s        local(0x000A)
+  IL_0a03: ldloc.s        local(0x0005)
+  IL_0a05: ldloc.s        local(0x000A)
+  IL_0a07: sub            
+  IL_0a08: stloc.s        local(0x0007)
+  IL_0a0a: ldarg.0        
+  IL_0a0b: ldarg.0        
+  IL_0a0c: ldfld          FirstPersonLightingMod::torchSmoother
+  IL_0a11: ldloc.s        local(0x0007)
+  IL_0a13: call           UnityEngine.Time::get_deltaTime
+  IL_0a18: mul            
+  IL_0a19: ldc.r4         8.0
+  IL_0a1e: mul            
+  IL_0a1f: add            
+  IL_0a20: stfld          FirstPersonLightingMod::torchSmoother
+  IL_0a25: ldarg.0        
+  IL_0a26: ldarg.0        
+  IL_0a27: ldfld          FirstPersonLightingMod::torchSmoother
+  IL_0a2c: ldc.r4         0.10000000149011612
+  IL_0a31: ldc.r4         1.0
+  IL_0a36: call           UnityEngine.Mathf::Clamp
+  IL_0a3b: stfld          FirstPersonLightingMod::torchSmoother
+  IL_0a40: ldarg.0        
+  IL_0a41: ldfld          FirstPersonLightingMod::torchSmoother
+  IL_0a46: ldc.r4         0.10000000149011612
+  IL_0a4b: ble.un.s       2672
+  IL_0a4d: ldarg.0        
+  IL_0a4e: ldarg.0        
+  IL_0a4f: ldfld          FirstPersonLightingMod::torchSmoother
+  IL_0a54: call           UnityEngine.Time::get_time
+  IL_0a59: ldc.r4         15.0
+  IL_0a5e: mul            
+  IL_0a5f: call           UnityEngine.Mathf::Cos
+  IL_0a64: ldc.r4         60.0
+  IL_0a69: div            
+  IL_0a6a: add            
+  IL_0a6b: stfld          FirstPersonLightingMod::torchSmoother
+  IL_0a70: ldarg.0        
+  IL_0a71: ldarg.0        
+  IL_0a72: ldfld          FirstPersonLightingMod::tickTimeBuffer
+  IL_0a77: call           UnityEngine.Time::get_deltaTime
+  IL_0a7c: add            
+  IL_0a7d: stfld          FirstPersonLightingMod::tickTimeBuffer
+  IL_0a82: ldc.i4.1       
+  IL_0a83: stloc.s        local(0x0009)
+  IL_0a85: ldarg.0        
+  IL_0a86: ldfld          FirstPersonLightingMod::torchLight
+  IL_0a8b: ldloc.s        local(0x0006)
+  IL_0a8d: callvirt       UnityEngine.Light::set_range
+  IL_0a92: ldarg.0        
+  IL_0a93: ldfld          FirstPersonLightingMod::tickTimeBuffer
+  IL_0a98: ldc.r4         20.0
+  IL_0a9d: ble.un.s       2840
+  IL_0a9f: ldarg.0        
+  IL_0aa0: ldc.r4         0.0
+  IL_0aa5: stfld          FirstPersonLightingMod::tickTimeBuffer
+  IL_0aaa: ldloc.1        
+  IL_0aab: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0ab0: ldc.i4.0       
+  IL_0ab1: ble.s          2753
+  IL_0ab3: ldloc.1        
+  IL_0ab4: dup            
+  IL_0ab5: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0aba: ldc.i4.1       
+  IL_0abb: sub            
+  IL_0abc: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0ac1: ldloc.1        
+  IL_0ac2: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0ac7: brtrue.s       2840
+  IL_0ac9: ldloc.0        
+  IL_0aca: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_LightSource
+  IL_0acf: ldloc.1        
+  IL_0ad0: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::CompareItems
+  IL_0ad5: brfalse.s      2840
+  IL_0ad7: call           DaggerfallWorkshop.Game.TextManager::get_Instance
+  IL_0adc: ldstr          "lightDies"
+  IL_0ae1: ldc.i4.0       
+  IL_0ae2: ldc.i4.0       
+  IL_0ae3: callvirt       DaggerfallWorkshop.Game.TextManager::GetLocalizedText
+  IL_0ae8: ldstr          "%it"
+  IL_0aed: ldloc.1        
+  IL_0aee: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemName
+  IL_0af3: callvirt       System.String::Replace
+  IL_0af8: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0afd: ldc.i4.0       
+  IL_0afe: stloc.s        local(0x0009)
+  IL_0b00: ldloc.0        
+  IL_0b01: ldnull         
+  IL_0b02: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_LightSource
+  IL_0b07: ldloc.2        
+  IL_0b08: ldloc.3        
+  IL_0b09: or             
+  IL_0b0a: brfalse.s      2840
+  IL_0b0c: ldloc.0        
+  IL_0b0d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0b12: ldloc.1        
+  IL_0b13: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_0b18: ldloc.1        
+  IL_0b19: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0b1e: ldc.i4.3       
+  IL_0b1f: bge.s          2904
+  IL_0b21: ldc.r4         0.8500000238418579
+  IL_0b26: ldarg.0        
+  IL_0b27: ldfld          FirstPersonLightingMod::guttering
+  IL_0b2c: call           UnityEngine.Mathf::Cos
+  IL_0b31: ldc.r4         0.20000000298023224
+  IL_0b36: mul            
+  IL_0b37: add            
+  IL_0b38: stloc.s        local(0x0008)
+  IL_0b3a: ldarg.0        
+  IL_0b3b: ldarg.0        
+  IL_0b3c: ldfld          FirstPersonLightingMod::guttering
+  IL_0b41: ldc.r4         -0.019999999552965164
+  IL_0b46: ldc.r4         0.05999999865889549
+  IL_0b4b: call           UnityEngine.Random::Range
+  IL_0b50: add            
+  IL_0b51: stfld          FirstPersonLightingMod::guttering
+  IL_0b56: br.s           2922
+  IL_0b58: ldc.r4         1.25
+  IL_0b5d: stloc.s        local(0x0008)
+  IL_0b5f: ldarg.0        
+  IL_0b60: ldc.r4         0.0
+  IL_0b65: stfld          FirstPersonLightingMod::guttering
+  IL_0b6a: ldarg.0        
+  IL_0b6b: ldfld          FirstPersonLightingMod::torchLight
+  IL_0b70: ldarg.0        
+  IL_0b71: ldfld          FirstPersonLightingMod::torchSmoother
+  IL_0b76: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_0b7b: callvirt       DaggerfallWorkshop.SettingsManager::get_PlayerTorchLightScale
+  IL_0b80: mul            
+  IL_0b81: ldloc.s        local(0x0008)
+  IL_0b83: mul            
+  IL_0b84: callvirt       UnityEngine.Light::set_intensity
+  IL_0b89: ldarg.0        
+  IL_0b8a: ldfld          FirstPersonLightingMod::PlayerTorch
+  IL_0b8f: ldloc.s        local(0x0009)
+  IL_0b91: callvirt       UnityEngine.GameObject::SetActive
+  IL_0b96: ret            
+
+---- FirstPersonLightingMod::CheckActivateMagicLight rva=2998
+  maxstack=4 locals_sig=token(0x11000004) size=113
+  IL_0ba4: ldarg.0        
+  IL_0ba5: ldfld          FirstPersonLightingMod::magicLight
+  IL_0baa: ldc.i4.0       
+  IL_0bab: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_0bb0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bb5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerSpellCasting
+  IL_0bba: callvirt       DaggerfallWorkshop.Game.FPSSpellCasting::get_IsPlayingAnim
+  IL_0bbf: brfalse.s      3086
+  IL_0bc1: ldarg.0        
+  IL_0bc2: ldfld          FirstPersonLightingMod::magicLight
+  IL_0bc7: ldc.i4.1       
+  IL_0bc8: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_0bcd: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0bd2: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0bd7: stloc.0        
+  IL_0bd8: ldarg.0        
+  IL_0bd9: ldfld          FirstPersonLightingMod::magicLight
+  IL_0bde: callvirt       UnityEngine.Component::get_transform
+  IL_0be3: ldloc.0        
+  IL_0be4: callvirt       UnityEngine.GameObject::get_transform
+  IL_0be9: callvirt       UnityEngine.Transform::get_position
+  IL_0bee: ldloc.0        
+  IL_0bef: callvirt       UnityEngine.GameObject::get_transform
+  IL_0bf4: callvirt       UnityEngine.Transform::get_forward
+  IL_0bf9: ldc.r4         0.5
+  IL_0bfe: call           UnityEngine.Vector3::op_Multiply
+  IL_0c03: call           UnityEngine.Vector3::op_Addition
+  IL_0c08: callvirt       UnityEngine.Transform::set_position
+  IL_0c0d: ret            
+  IL_0c0e: ldarg.0        
+  IL_0c0f: call           FirstPersonLightingMod::CheckActivateMagicWeaponLight
+  IL_0c14: ret            
+
+---- FirstPersonLightingMod::CheckActivateMagicWeaponLight rva=2a18
+  maxstack=4 locals_sig=token(0x11000007) size=469
+  IL_0c24: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c29: callvirt       DaggerfallWorkshop.Game.GameManager::get_WeaponManager
+  IL_0c2e: stloc.0        
+  IL_0c2f: ldloc.0        
+  IL_0c30: ldfld          DaggerfallWorkshop.Game.WeaponManager::Sheathed
+  IL_0c35: brfalse.s      3128
+  IL_0c37: ret            
+  IL_0c38: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c3d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0c42: dup            
+  IL_0c43: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0c48: ldc.i4.s       19
+  IL_0c4a: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0c4f: stloc.1        
+  IL_0c50: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0c55: ldc.i4.s       21
+  IL_0c57: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0c5c: stloc.2        
+  IL_0c5d: ldloc.0        
+  IL_0c5e: callvirt       DaggerfallWorkshop.Game.WeaponManager::get_UsingRightHand
+  IL_0c63: brtrue.s       3176
+  IL_0c65: ldloc.2        
+  IL_0c66: br.s           3177
+  IL_0c68: ldloc.1        
+  IL_0c69: stloc.3        
+  IL_0c6a: ldloc.3        
+  IL_0c6b: brfalse.s      3189
+  IL_0c6d: ldloc.3        
+  IL_0c6e: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEnchanted
+  IL_0c73: brtrue.s       3190
+  IL_0c75: ret            
+  IL_0c76: ldarg.0        
+  IL_0c77: ldfld          FirstPersonLightingMod::magicLight
+  IL_0c7c: ldc.i4.1       
+  IL_0c7d: callvirt       UnityEngine.Behaviour::set_enabled
+  IL_0c82: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c87: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0c8c: stloc.s        local(0x0004)
+  IL_0c8e: ldarg.0        
+  IL_0c8f: ldfld          FirstPersonLightingMod::magicLight
+  IL_0c94: callvirt       UnityEngine.Component::get_transform
+  IL_0c99: ldloc.s        local(0x0004)
+  IL_0c9b: callvirt       UnityEngine.GameObject::get_transform
+  IL_0ca0: callvirt       UnityEngine.Transform::get_position
+  IL_0ca5: ldloc.s        local(0x0004)
+  IL_0ca7: callvirt       UnityEngine.GameObject::get_transform
+  IL_0cac: callvirt       UnityEngine.Transform::get_forward
+  IL_0cb1: ldc.r4         0.5
+  IL_0cb6: call           UnityEngine.Vector3::op_Multiply
+  IL_0cbb: call           UnityEngine.Vector3::op_Addition
+  IL_0cc0: callvirt       UnityEngine.Transform::set_position
+  IL_0cc5: ldloc.0        
+  IL_0cc6: ldfld          DaggerfallWorkshop.Game.WeaponManager::ScreenWeapon
+  IL_0ccb: dup            
+  IL_0ccc: callvirt       DaggerfallWorkshop.Game.FPSWeapon::GetCurrentFrame
+  IL_0cd1: stloc.s        local(0x0005)
+  IL_0cd3: ldc.r4         0.0
+  IL_0cd8: stloc.s        local(0x0006)
+  IL_0cda: ldc.r4         0.0
+  IL_0cdf: stloc.s        local(0x0007)
+  IL_0ce1: callvirt       DaggerfallWorkshop.Game.FPSWeapon::get_WeaponState
+  IL_0ce6: stloc.s        local(0x0008)
+  IL_0ce8: ldloc.s        local(0x0008)
+  IL_0cea: ldc.i4.1       
+  IL_0ceb: sub            
+  IL_0cec: switch         [3338, 3357, 3429, 3448, 3393, 3467]
+  IL_0d09: ret            
+  IL_0d0a: ldc.r4         0.5
+  IL_0d0f: ldloc.s        local(0x0005)
+  IL_0d11: conv.r4        
+  IL_0d12: ldc.r4         0.15000000596046448
+  IL_0d17: mul            
+  IL_0d18: sub            
+  IL_0d19: stloc.s        local(0x0006)
+  IL_0d1b: br.s           3484
+  IL_0d1d: ldc.r4         0.30000001192092896
+  IL_0d22: ldloc.s        local(0x0005)
+  IL_0d24: conv.r4        
+  IL_0d25: ldc.r4         0.10000000149011612
+  IL_0d2a: mul            
+  IL_0d2b: sub            
+  IL_0d2c: stloc.s        local(0x0006)
+  IL_0d2e: ldc.r4         0.6000000238418579
+  IL_0d33: ldloc.s        local(0x0005)
+  IL_0d35: conv.r4        
+  IL_0d36: ldc.r4         0.10000000149011612
+  IL_0d3b: mul            
+  IL_0d3c: sub            
+  IL_0d3d: stloc.s        local(0x0007)
+  IL_0d3f: br.s           3484
+  IL_0d41: ldc.r4         0.6000000238418579
+  IL_0d46: ldloc.s        local(0x0005)
+  IL_0d48: conv.r4        
+  IL_0d49: ldc.r4         0.10000000149011612
+  IL_0d4e: mul            
+  IL_0d4f: sub            
+  IL_0d50: stloc.s        local(0x0006)
+  IL_0d52: ldc.r4         -0.6000000238418579
+  IL_0d57: ldloc.s        local(0x0005)
+  IL_0d59: conv.r4        
+  IL_0d5a: ldc.r4         0.10000000149011612
+  IL_0d5f: mul            
+  IL_0d60: add            
+  IL_0d61: stloc.s        local(0x0007)
+  IL_0d63: br.s           3484
+  IL_0d65: ldc.r4         0.6000000238418579
+  IL_0d6a: ldloc.s        local(0x0005)
+  IL_0d6c: conv.r4        
+  IL_0d6d: ldc.r4         0.15000000596046448
+  IL_0d72: mul            
+  IL_0d73: sub            
+  IL_0d74: stloc.s        local(0x0007)
+  IL_0d76: br.s           3484
+  IL_0d78: ldc.r4         -0.6000000238418579
+  IL_0d7d: ldloc.s        local(0x0005)
+  IL_0d7f: conv.r4        
+  IL_0d80: ldc.r4         0.15000000596046448
+  IL_0d85: mul            
+  IL_0d86: add            
+  IL_0d87: stloc.s        local(0x0007)
+  IL_0d89: br.s           3484
+  IL_0d8b: ldc.r4         -0.4000000059604645
+  IL_0d90: ldloc.s        local(0x0005)
+  IL_0d92: conv.r4        
+  IL_0d93: ldc.r4         0.15000000596046448
+  IL_0d98: mul            
+  IL_0d99: add            
+  IL_0d9a: stloc.s        local(0x0006)
+  IL_0d9c: ldarg.0        
+  IL_0d9d: ldfld          FirstPersonLightingMod::magicLight
+  IL_0da2: callvirt       UnityEngine.Component::get_transform
+  IL_0da7: dup            
+  IL_0da8: callvirt       UnityEngine.Transform::get_position
+  IL_0dad: ldloc.s        local(0x0004)
+  IL_0daf: callvirt       UnityEngine.GameObject::get_transform
+  IL_0db4: callvirt       UnityEngine.Transform::get_up
+  IL_0db9: ldloc.s        local(0x0006)
+  IL_0dbb: call           UnityEngine.Vector3::op_Multiply
+  IL_0dc0: call           UnityEngine.Vector3::op_Addition
+  IL_0dc5: callvirt       UnityEngine.Transform::set_position
+  IL_0dca: ldarg.0        
+  IL_0dcb: ldfld          FirstPersonLightingMod::magicLight
+  IL_0dd0: callvirt       UnityEngine.Component::get_transform
+  IL_0dd5: dup            
+  IL_0dd6: callvirt       UnityEngine.Transform::get_position
+  IL_0ddb: ldloc.s        local(0x0004)
+  IL_0ddd: callvirt       UnityEngine.GameObject::get_transform
+  IL_0de2: callvirt       UnityEngine.Transform::get_right
+  IL_0de7: ldloc.s        local(0x0007)
+  IL_0de9: call           UnityEngine.Vector3::op_Multiply
+  IL_0dee: call           UnityEngine.Vector3::op_Addition
+  IL_0df3: callvirt       UnityEngine.Transform::set_position
+  IL_0df8: ret            
+
+---- FirstPersonLightingMod::GatherLights rva=2bfc
+  maxstack=2 locals_sig=token(0x11000008) size=127
+  IL_0e08: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e0d: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0e12: callvirt       UnityEngine.GameObject::get_transform
+  IL_0e17: callvirt       UnityEngine.Transform::get_position
+  IL_0e1c: stloc.0        
+  IL_0e1d: ldarg.0        
+  IL_0e1e: ldfld          FirstPersonLightingMod::lights
+  IL_0e23: callvirt       ::Clear
+  IL_0e28: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_0e2d: stloc.1        
+  IL_0e2e: ldc.i4.0       
+  IL_0e2f: stloc.2        
+  IL_0e30: br.s           3712
+  IL_0e32: ldloc.1        
+  IL_0e33: ldloc.2        
+  IL_0e34: ldelem.ref     
+  IL_0e35: stloc.3        
+  IL_0e36: ldloc.3        
+  IL_0e37: callvirt       UnityEngine.Behaviour::get_isActiveAndEnabled
+  IL_0e3c: brfalse.s      3708
+  IL_0e3e: ldloc.3        
+  IL_0e3f: callvirt       UnityEngine.Light::get_type
+  IL_0e44: ldc.i4.2       
+  IL_0e45: beq.s          3663
+  IL_0e47: ldloc.3        
+  IL_0e48: callvirt       UnityEngine.Light::get_type
+  IL_0e4d: brtrue.s       3708
+  IL_0e4f: ldloc.3        
+  IL_0e50: callvirt       UnityEngine.Object::get_hideFlags
+  IL_0e55: ldc.i4.2       
+  IL_0e56: beq.s          3708
+  IL_0e58: ldloc.3        
+  IL_0e59: callvirt       UnityEngine.Component::get_transform
+  IL_0e5e: callvirt       UnityEngine.Transform::get_position
+  IL_0e63: ldloc.0        
+  IL_0e64: call           UnityEngine.Vector3::Distance
+  IL_0e69: ldc.r4         50.0
+  IL_0e6e: bge.un.s       3708
+  IL_0e70: ldarg.0        
+  IL_0e71: ldfld          FirstPersonLightingMod::lights
+  IL_0e76: ldloc.3        
+  IL_0e77: callvirt       ::Add
+  IL_0e7c: ldloc.2        
+  IL_0e7d: ldc.i4.1       
+  IL_0e7e: add            
+  IL_0e7f: stloc.2        
+  IL_0e80: ldloc.2        
+  IL_0e81: ldloc.1        
+  IL_0e82: ldlen          
+  IL_0e83: conv.i4        
+  IL_0e84: blt.s          3634
+  IL_0e86: ret            
+
+---- FirstPersonLightingMod::GetEntityLighting rva=2c88
+  maxstack=3 locals_sig=token(0x11000009) size=41
+  IL_0e94: ldarg.0        
+  IL_0e95: ldfld          FirstPersonLightingMod::visibilityCache
+  IL_0e9a: ldarg.1        
+  IL_0e9b: ldloca.s       local(0x0000)
+  IL_0e9d: callvirt       ::TryGetValue
+  IL_0ea2: brfalse.s      3750
+  IL_0ea4: ldloc.0        
+  IL_0ea5: ret            
+  IL_0ea6: ldarg.0        
+  IL_0ea7: ldarg.1        
+  IL_0ea8: call           FirstPersonLightingMod::MeasureLight
+  IL_0ead: stloc.1        
+  IL_0eae: ldarg.0        
+  IL_0eaf: ldfld          FirstPersonLightingMod::visibilityCache
+  IL_0eb4: ldarg.1        
+  IL_0eb5: ldloc.1        
+  IL_0eb6: callvirt       ::Add
+  IL_0ebb: ldloc.1        
+  IL_0ebc: ret            
+
+---- FirstPersonLightingMod::GetPlayerTint rva=2cc0
+  maxstack=4 locals_sig=token(0x1100000A) size=147
+  IL_0ecc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ed1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntityBehaviour
+  IL_0ed6: stloc.0        
+  IL_0ed7: ldarg.0        
+  IL_0ed8: ldarg.0        
+  IL_0ed9: ldloc.0        
+  IL_0eda: call           FirstPersonLightingMod::GetEntityLighting
+  IL_0edf: stfld          FirstPersonLightingMod::PlayerLighting
+  IL_0ee4: ldarg.0        
+  IL_0ee5: ldfld          FirstPersonLightingMod::PlayerLighting
+  IL_0eea: stloc.1        
+  IL_0eeb: ldloc.0        
+  IL_0eec: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0ef1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsMagicallyConcealed
+  IL_0ef6: brfalse.s      3933
+  IL_0ef8: ldloc.0        
+  IL_0ef9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0efe: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsAShade
+  IL_0f03: brtrue.s       3852
+  IL_0f05: call           UnityEngine.Color::get_white
+  IL_0f0a: br.s           3857
+  IL_0f0c: ldsfld         FirstPersonLightingMod::shadowTint
+  IL_0f11: stloc.1        
+  IL_0f12: ldloc.0        
+  IL_0f13: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0f18: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsBlending
+  IL_0f1d: brfalse.s      3908
+  IL_0f1f: ldloca.s       local(0x0001)
+  IL_0f21: ldc.r4         0.05000000074505806
+  IL_0f26: call           UnityEngine.Time::get_time
+  IL_0f2b: ldc.r4         8.0
+  IL_0f30: mul            
+  IL_0f31: call           UnityEngine.Mathf::Cos
+  IL_0f36: ldc.r4         0.07000000029802322
+  IL_0f3b: mul            
+  IL_0f3c: add            
+  IL_0f3d: stfld          UnityEngine.Color::a
+  IL_0f42: br.s           3933
+  IL_0f44: ldloc.0        
+  IL_0f45: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_0f4a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_IsInvisible
+  IL_0f4f: brfalse.s      3933
+  IL_0f51: ldloca.s       local(0x0001)
+  IL_0f53: ldc.r4         0.07500000298023224
+  IL_0f58: stfld          UnityEngine.Color::a
+  IL_0f5d: ldloc.1        
+  IL_0f5e: ret            
+
+---- FirstPersonLightingMod::MeasureLight rva=2d5f
+  maxstack=8 locals_sig=None size=40
+  IL_0f60: ldarg.1        
+  IL_0f61: ldnull         
+  IL_0f62: call           UnityEngine.Object::op_Equality
+  IL_0f67: brfalse.s      3951
+  IL_0f69: call           UnityEngine.Color::get_clear
+  IL_0f6e: ret            
+  IL_0f6f: ldarg.0        
+  IL_0f70: ldarg.1        
+  IL_0f71: callvirt       UnityEngine.Component::get_transform
+  IL_0f76: callvirt       UnityEngine.Transform::get_position
+  IL_0f7b: ldarg.1        
+  IL_0f7c: callvirt       UnityEngine.Component::get_gameObject
+  IL_0f81: ldc.i4.m1      
+  IL_0f82: call           FirstPersonLightingMod::MeasureLight
+  IL_0f87: ret            
+
+---- FirstPersonLightingMod::MeasureLight rva=2d88
+  maxstack=8 locals_sig=None size=10
+  IL_0f89: ldarg.0        
+  IL_0f8a: ldarg.1        
+  IL_0f8b: ldnull         
+  IL_0f8c: ldc.i4.1       
+  IL_0f8d: call           FirstPersonLightingMod::MeasureLight
+  IL_0f92: ret            
+
+---- FirstPersonLightingMod::MeasureLight rva=2d94
+  maxstack=4 locals_sig=token(0x1100000B) size=554
+  IL_0fa0: ldc.i4.1       
+  IL_0fa1: stloc.0        
+  IL_0fa2: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0fa7: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_0fac: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInSunlight
+  IL_0fb1: brfalse.s      4126
+  IL_0fb3: ldstr          "SunLight"
+  IL_0fb8: call           UnityEngine.GameObject::Find
+  IL_0fbd: callvirt       methodspec:UnityEngine.GameObject::GetComponentInChildren
+  IL_0fc2: stloc.2        
+  IL_0fc3: ldloc.2        
+  IL_0fc4: callvirt       UnityEngine.Component::get_transform
+  IL_0fc9: callvirt       UnityEngine.Transform::get_forward
+  IL_0fce: stloc.3        
+  IL_0fcf: ldarg.1        
+  IL_0fd0: ldloc.3        
+  IL_0fd1: call           UnityEngine.Vector3::op_UnaryNegation
+  IL_0fd6: ldc.r4         inf
+  IL_0fdb: ldloc.0        
+  IL_0fdc: call           UnityEngine.Physics::Raycast
+  IL_0fe1: brfalse.s      4106
+  IL_0fe3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0fe8: callvirt       DaggerfallWorkshop.Game.GameManager::get_SunlightManager
+  IL_0fed: ldfld          DaggerfallWorkshop.Game.SunlightManager::IndirectLight
+  IL_0ff2: stloc.s        local(0x0004)
+  IL_0ff4: ldloc.s        local(0x0004)
+  IL_0ff6: callvirt       UnityEngine.Light::get_color
+  IL_0ffb: ldloc.s        local(0x0004)
+  IL_0ffd: callvirt       UnityEngine.Light::get_intensity
+  IL_1002: call           UnityEngine.Color::op_Multiply
+  IL_1007: stloc.1        
+  IL_1008: br.s           4133
+  IL_100a: ldloc.2        
+  IL_100b: callvirt       UnityEngine.Light::get_color
+  IL_1010: ldloc.2        
+  IL_1011: callvirt       UnityEngine.Light::get_intensity
+  IL_1016: call           UnityEngine.Color::op_Multiply
+  IL_101b: stloc.1        
+  IL_101c: br.s           4133
+  IL_101e: ldarg.0        
+  IL_101f: call           FirstPersonLightingMod::GetAmbientLight
+  IL_1024: stloc.1        
+  IL_1025: ldarg.0        
+  IL_1026: ldfld          FirstPersonLightingMod::lights
+  IL_102b: callvirt       ::GetEnumerator
+  IL_1030: stloc.s        local(0x0005)
+  IL_1032: br             4443
+  IL_1037: ldloca.s       local(0x0005)
+  IL_1039: call           ::get_Current
+  IL_103e: stloc.s        local(0x0006)
+  IL_1040: ldloc.s        local(0x0006)
+  IL_1042: ldnull         
+  IL_1043: call           UnityEngine.Object::op_Equality
+  IL_1048: brtrue         4443
+  IL_104d: ldloc.s        local(0x0006)
+  IL_104f: callvirt       UnityEngine.Behaviour::get_isActiveAndEnabled
+  IL_1054: brfalse        4443
+  IL_1059: ldarg.1        
+  IL_105a: ldloc.s        local(0x0006)
+  IL_105c: callvirt       UnityEngine.Component::get_transform
+  IL_1061: callvirt       UnityEngine.Transform::get_position
+  IL_1066: call           UnityEngine.Vector3::op_Subtraction
+  IL_106b: stloc.s        local(0x0007)
+  IL_106d: ldloca.s       local(0x0007)
+  IL_106f: call           UnityEngine.Vector3::get_magnitude
+  IL_1074: stloc.s        local(0x0008)
+  IL_1076: ldloc.s        local(0x0008)
+  IL_1078: ldloc.s        local(0x0006)
+  IL_107a: callvirt       UnityEngine.Light::get_range
+  IL_107f: bgt            4443
+  IL_1084: ldloc.s        local(0x0006)
+  IL_1086: callvirt       UnityEngine.Light::get_type
+  IL_108b: brtrue.s       4251
+  IL_108d: ldarg.0        
+  IL_108e: ldloc.s        local(0x0006)
+  IL_1090: ldarg.1        
+  IL_1091: call           FirstPersonLightingMod::CheckInSpotlight
+  IL_1096: brfalse        4443
+  IL_109b: ldc.i4.0       
+  IL_109c: stloc.s        local(0x0009)
+  IL_109e: ldloc.s        local(0x0006)
+  IL_10a0: callvirt       UnityEngine.Component::get_transform
+  IL_10a5: callvirt       UnityEngine.Transform::get_position
+  IL_10aa: ldloca.s       local(0x0007)
+  IL_10ac: call           UnityEngine.Vector3::get_normalized
+  IL_10b1: ldloc.s        local(0x0008)
+  IL_10b3: ldarg.3        
+  IL_10b4: call           UnityEngine.Physics::RaycastAll
+  IL_10b9: stloc.s        local(0x000A)
+  IL_10bb: ldc.i4.0       
+  IL_10bc: stloc.s        local(0x000B)
+  IL_10be: br.s           4378
+  IL_10c0: ldloc.s        local(0x000A)
+  IL_10c2: ldloc.s        local(0x000B)
+  IL_10c4: ldelem         typeref:UnityEngine.RaycastHit
+  IL_10c9: stloc.s        local(0x000C)
+  IL_10cb: ldloca.s       local(0x000C)
+  IL_10cd: call           UnityEngine.RaycastHit::get_collider
+  IL_10d2: callvirt       UnityEngine.Component::get_gameObject
+  IL_10d7: stloc.s        local(0x000D)
+  IL_10d9: ldloc.s        local(0x000D)
+  IL_10db: ldloc.s        local(0x0006)
+  IL_10dd: callvirt       UnityEngine.Component::get_gameObject
+  IL_10e2: call           UnityEngine.Object::op_Equality
+  IL_10e7: brtrue.s       4372
+  IL_10e9: ldloc.s        local(0x000D)
+  IL_10eb: ldarg.2        
+  IL_10ec: call           UnityEngine.Object::op_Equality
+  IL_10f1: brtrue.s       4372
+  IL_10f3: ldloc.s        local(0x000D)
+  IL_10f5: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_10fa: call           UnityEngine.Object::op_Implicit
+  IL_10ff: brtrue.s       4372
+  IL_1101: ldloca.s       local(0x000C)
+  IL_1103: call           UnityEngine.RaycastHit::get_distance
+  IL_1108: ldc.r4         0.3499999940395355
+  IL_110d: blt.s          4372
+  IL_110f: ldc.i4.1       
+  IL_1110: stloc.s        local(0x0009)
+  IL_1112: br.s           4386
+  IL_1114: ldloc.s        local(0x000B)
+  IL_1116: ldc.i4.1       
+  IL_1117: add            
+  IL_1118: stloc.s        local(0x000B)
+  IL_111a: ldloc.s        local(0x000B)
+  IL_111c: ldloc.s        local(0x000A)
+  IL_111e: ldlen          
+  IL_111f: conv.i4        
+  IL_1120: blt.s          4288
+  IL_1122: ldloc.s        local(0x0009)
+  IL_1124: brtrue.s       4443
+  IL_1126: ldloc.s        local(0x0006)
+  IL_1128: callvirt       UnityEngine.Light::get_range
+  IL_112d: ldloc.s        local(0x0008)
+  IL_112f: sub            
+  IL_1130: ldloc.s        local(0x0006)
+  IL_1132: callvirt       UnityEngine.Light::get_range
+  IL_1137: div            
+  IL_1138: stloc.s        local(0x000E)
+  IL_113a: ldloc.1        
+  IL_113b: ldloc.s        local(0x0006)
+  IL_113d: callvirt       UnityEngine.Light::get_color
+  IL_1142: ldloc.s        local(0x0006)
+  IL_1144: callvirt       UnityEngine.Light::get_intensity
+  IL_1149: call           UnityEngine.Color::op_Multiply
+  IL_114e: ldloc.s        local(0x000E)
+  IL_1150: call           UnityEngine.Color::op_Multiply
+  IL_1155: call           UnityEngine.Color::op_Addition
+  IL_115a: stloc.1        
+  IL_115b: ldloca.s       local(0x0005)
+  IL_115d: call           ::MoveNext
+  IL_1162: brtrue         4151
+  IL_1167: leave.s        4471
+  IL_1169: ldloca.s       local(0x0005)
+  IL_116b: constrained.   typespec:1b000005
+  IL_1171: callvirt       System.IDisposable::Dispose
+  IL_1176: endfinally     
+  IL_1177: ldloca.s       local(0x0001)
+  IL_1179: ldc.r4         1.0
+  IL_117e: ldloc.1        
+  IL_117f: ldfld          UnityEngine.Color::r
+  IL_1184: call           UnityEngine.Mathf::Min
+  IL_1189: stfld          UnityEngine.Color::r
+  IL_118e: ldloca.s       local(0x0001)
+  IL_1190: ldc.r4         1.0
+  IL_1195: ldloc.1        
+  IL_1196: ldfld          UnityEngine.Color::g
+  IL_119b: call           UnityEngine.Mathf::Min
+  IL_11a0: stfld          UnityEngine.Color::g
+  IL_11a5: ldloca.s       local(0x0001)
+  IL_11a7: ldc.r4         1.0
+  IL_11ac: ldloc.1        
+  IL_11ad: ldfld          UnityEngine.Color::b
+  IL_11b2: call           UnityEngine.Mathf::Min
+  IL_11b7: stfld          UnityEngine.Color::b
+  IL_11bc: ldloca.s       local(0x0001)
+  IL_11be: ldc.r4         1.0
+  IL_11c3: stfld          UnityEngine.Color::a
+  IL_11c8: ldloc.1        
+  IL_11c9: ret            
+
+---- FirstPersonLightingMod::CheckInSpotlight rva=2fe8
+  maxstack=3 locals_sig=token(0x1100000C) size=61
+  IL_11f4: ldarg.1        
+  IL_11f5: callvirt       UnityEngine.Component::get_transform
+  IL_11fa: callvirt       UnityEngine.Transform::get_forward
+  IL_11ff: ldarg.2        
+  IL_1200: ldarg.1        
+  IL_1201: callvirt       UnityEngine.Component::get_transform
+  IL_1206: callvirt       UnityEngine.Transform::get_position
+  IL_120b: call           UnityEngine.Vector3::op_Subtraction
+  IL_1210: stloc.1        
+  IL_1211: ldloca.s       local(0x0001)
+  IL_1213: call           UnityEngine.Vector3::get_normalized
+  IL_1218: stloc.0        
+  IL_1219: ldloc.0        
+  IL_121a: call           UnityEngine.Vector3::Angle
+  IL_121f: ldarg.1        
+  IL_1220: callvirt       UnityEngine.Light::get_spotAngle
+  IL_1225: ldc.r4         2.0
+  IL_122a: div            
+  IL_122b: cgt.un         
+  IL_122d: ldc.i4.0       
+  IL_122e: ceq            
+  IL_1230: ret            
+
+---- FirstPersonLightingMod::GetAmbientLight rva=3034
+  maxstack=3 locals_sig=token(0x1100000D) size=261
+  IL_1240: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1245: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_124a: stloc.0        
+  IL_124b: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1250: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_1255: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_125a: stloc.1        
+  IL_125b: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_1260: callvirt       DaggerfallWorkshop.SettingsManager::get_AmbientLitInteriors
+  IL_1265: stloc.2        
+  IL_1266: ldloc.0        
+  IL_1267: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_126c: brtrue.s       4787
+  IL_126e: ldloc.0        
+  IL_126f: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeon
+  IL_1274: brtrue.s       4787
+  IL_1276: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_127b: callvirt       DaggerfallWorkshop.Game.GameManager::get_SunlightManager
+  IL_1280: stloc.3        
+  IL_1281: ldloc.3        
+  IL_1282: callvirt       DaggerfallWorkshop.Game.SunlightManager::get_DaylightScale
+  IL_1287: ldloc.3        
+  IL_1288: ldfld          DaggerfallWorkshop.Game.SunlightManager::ScaleFactor
+  IL_128d: mul            
+  IL_128e: stloc.s        local(0x0004)
+  IL_1290: ldloc.1        
+  IL_1291: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::ExteriorNightAmbientLight
+  IL_1296: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_129b: callvirt       DaggerfallWorkshop.SettingsManager::get_NightAmbientLightScale
+  IL_12a0: call           UnityEngine.Color::op_Multiply
+  IL_12a5: ldloc.1        
+  IL_12a6: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::ExteriorNoonAmbientLight
+  IL_12ab: ldloc.s        local(0x0004)
+  IL_12ad: call           UnityEngine.Color::Lerp
+  IL_12b2: ret            
+  IL_12b3: ldloc.0        
+  IL_12b4: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_12b9: brfalse.s      4859
+  IL_12bb: ldloc.0        
+  IL_12bc: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeon
+  IL_12c1: brtrue.s       4859
+  IL_12c3: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_12c8: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_12cd: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_12d2: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_IsNight
+  IL_12d7: brfalse.s      4842
+  IL_12d9: ldloc.2        
+  IL_12da: brtrue.s       4835
+  IL_12dc: ldloc.1        
+  IL_12dd: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorNightAmbientLight
+  IL_12e2: ret            
+  IL_12e3: ldloc.1        
+  IL_12e4: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorNightAmbientLight_AmbientOnly
+  IL_12e9: ret            
+  IL_12ea: ldloc.2        
+  IL_12eb: brtrue.s       4852
+  IL_12ed: ldloc.1        
+  IL_12ee: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorAmbientLight
+  IL_12f3: ret            
+  IL_12f4: ldloc.1        
+  IL_12f5: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::InteriorAmbientLight_AmbientOnly
+  IL_12fa: ret            
+  IL_12fb: ldloc.0        
+  IL_12fc: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_1301: brfalse.s      4927
+  IL_1303: ldloc.0        
+  IL_1304: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeon
+  IL_1309: brfalse.s      4927
+  IL_130b: ldloc.0        
+  IL_130c: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeonCastle
+  IL_1311: brfalse.s      4890
+  IL_1313: ldloc.1        
+  IL_1314: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::CastleAmbientLight
+  IL_1319: ret            
+  IL_131a: ldloc.0        
+  IL_131b: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideSpecialArea
+  IL_1320: brfalse.s      4905
+  IL_1322: ldloc.1        
+  IL_1323: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::SpecialAreaLight
+  IL_1328: ret            
+  IL_1329: ldloc.1        
+  IL_132a: ldfld          DaggerfallWorkshop.Game.PlayerAmbientLight::DungeonAmbientLight
+  IL_132f: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_1334: callvirt       DaggerfallWorkshop.SettingsManager::get_DungeonAmbientLightScale
+  IL_1339: call           UnityEngine.Color::op_Multiply
+  IL_133e: ret            
+  IL_133f: call           UnityEngine.Color::get_gray
+  IL_1344: ret            
+
+---- FirstPersonLightingMod::.ctor rva=3148
+  maxstack=2 locals_sig=None size=73
+  IL_1354: ldarg.0        
+  IL_1355: call           UnityEngine.Color::get_gray
+  IL_135a: stfld          FirstPersonLightingMod::PlayerLighting
+  IL_135f: ldarg.0        
+  IL_1360: call           UnityEngine.Color::get_white
+  IL_1365: stfld          FirstPersonLightingMod::PlayerTint
+  IL_136a: ldarg.0        
+  IL_136b: ldc.r4         3.0
+  IL_1370: stfld          FirstPersonLightingMod::gropeRange
+  IL_1375: ldarg.0        
+  IL_1376: ldc.r4         2.0
+  IL_137b: stfld          FirstPersonLightingMod::submergedGropeRange
+  IL_1380: ldarg.0        
+  IL_1381: newobj         ::.ctor
+  IL_1386: stfld          FirstPersonLightingMod::visibilityCache
+  IL_138b: ldarg.0        
+  IL_138c: newobj         ::.ctor
+  IL_1391: stfld          FirstPersonLightingMod::lights
+  IL_1396: ldarg.0        
+  IL_1397: call           UnityEngine.MonoBehaviour::.ctor
+  IL_139c: ret            
+
+---- FirstPersonLightingMod::.cctor rva=319d
+  maxstack=8 locals_sig=None size=31
+  IL_139e: ldc.r4         0.10000000149011612
+  IL_13a3: ldc.r4         0.10000000149011612
+  IL_13a8: ldc.r4         0.10000000149011612
+  IL_13ad: ldc.r4         0.5
+  IL_13b2: newobj         UnityEngine.Color::.ctor
+  IL_13b7: stsfld         FirstPersonLightingMod::shadowTint
+  IL_13bc: ret            
+==== TYPE FirstPersonLighting.AlchemicalFlare (fields: ['AlchemicalFlareTemplateIndex', 'baseValue'])
+
+---- AlchemicalFlare::.ctor rva=31bd
+  maxstack=8 locals_sig=None size=8
+  IL_13be: ldarg.0        
+  IL_13bf: ldc.i4.6       
+  IL_13c0: call           AlchemicalFlare::.ctor
+  IL_13c5: ret            
+
+---- AlchemicalFlare::.ctor rva=31c6
+  maxstack=8 locals_sig=None size=28
+  IL_13c7: ldarg.0        
+  IL_13c8: ldc.i4.s       22
+  IL_13ca: ldc.i4         1773
+  IL_13cf: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::.ctor
+  IL_13d4: ldarg.0        
+  IL_13d5: ldarg.1        
+  IL_13d6: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::value
+  IL_13db: ldarg.0        
+  IL_13dc: ldc.i4.8       
+  IL_13dd: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::stackCount
+  IL_13e2: ret            
+
+---- AlchemicalFlare::GetSaveData rva=31e3
+  maxstack=8 locals_sig=None size=28
+  IL_13e4: ldarg.0        
+  IL_13e5: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::GetSaveData
+  IL_13ea: dup            
+  IL_13eb: ldtoken        typedef:FirstPersonLighting.AlchemicalFlare
+  IL_13f0: call           System.Type::GetTypeFromHandle
+  IL_13f5: callvirt       System.Object::ToString
+  IL_13fa: stfld          DaggerfallWorkshop.Game.Serialization.ItemData_v1::className
+  IL_13ff: ret            
+
+---- AlchemicalFlare::get_ItemName rva=3200
+  maxstack=8 locals_sig=None size=6
+  IL_1401: ldstr          "Alchemical Flare"
+  IL_1406: ret            
+
+---- AlchemicalFlare::get_LongName rva=3207
+  maxstack=8 locals_sig=None size=7
+  IL_1408: ldarg.0        
+  IL_1409: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_ItemName
+  IL_140e: ret            
+
+---- AlchemicalFlare::UseItem rva=3210
+  maxstack=4 locals_sig=None size=69
+  IL_141c: ldarg.1        
+  IL_141d: ldarg.0        
+  IL_141e: call           DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::IsAStack
+  IL_1423: brtrue.s       5160
+  IL_1425: ldarg.0        
+  IL_1426: br.s           5168
+  IL_1428: ldarg.1        
+  IL_1429: ldarg.0        
+  IL_142a: ldc.i4.1       
+  IL_142b: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::SplitStack
+  IL_1430: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::RemoveItem
+  IL_1435: ldstr          "Alchemical Flare"
+  IL_143a: newobj         UnityEngine.GameObject::.ctor
+  IL_143f: dup            
+  IL_1440: callvirt       UnityEngine.GameObject::get_transform
+  IL_1445: call           DaggerfallWorkshop.Utility.GameObjectHelper::GetBestParent
+  IL_144a: callvirt       UnityEngine.Transform::set_parent
+  IL_144f: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_1454: pop            
+  IL_1455: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_145a: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::PopToHUD
+  IL_145f: ldc.i4.1       
+  IL_1460: ret            
+
+---- AlchemicalFlare::IsStackable rva=3261
+  maxstack=8 locals_sig=None size=2
+  IL_1462: ldc.i4.1       
+  IL_1463: ret            
+==== TYPE FirstPersonLighting.LitFlare (fields: ['litAlchemicalFlareTexture', 'flameFlare', 'flareStrike', 'flareHiss', 'flameObject', 'flameLight', 'lensFlare', 'rigidBody', 'audioSource', 'startTime', 'runTime'])
+
+---- LitFlare::Start rva=3264
+  maxstack=5 locals_sig=token(0x1100000E) size=709
+  IL_1470: ldsfld         FirstPersonLightingMod::Mod
+  IL_1475: stloc.0        
+  IL_1476: ldarg.0        
+  IL_1477: ldloc.0        
+  IL_1478: ldstr          "LitAlchemicalFlare"
+  IL_147d: ldc.i4.0       
+  IL_147e: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_1483: stfld          LitFlare::litAlchemicalFlareTexture
+  IL_1488: ldarg.0        
+  IL_1489: ldloc.0        
+  IL_148a: ldstr          "AlchemicalFlare"
+  IL_148f: ldc.i4.0       
+  IL_1490: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_1495: stfld          LitFlare::flameFlare
+  IL_149a: ldarg.0        
+  IL_149b: ldloc.0        
+  IL_149c: ldstr          "FlareStrike"
+  IL_14a1: ldc.i4.0       
+  IL_14a2: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_14a7: stfld          LitFlare::flareStrike
+  IL_14ac: ldarg.0        
+  IL_14ad: ldloc.0        
+  IL_14ae: ldstr          "FlareHiss"
+  IL_14b3: ldc.i4.0       
+  IL_14b4: callvirt       methodspec:DaggerfallWorkshop.Game.Utility.ModSupport.Mod::GetAsset
+  IL_14b9: stfld          LitFlare::flareHiss
+  IL_14be: ldarg.0        
+  IL_14bf: call           UnityEngine.Time::get_time
+  IL_14c4: stfld          LitFlare::startTime
+  IL_14c9: ldarg.0        
+  IL_14ca: ldc.r4         35.0
+  IL_14cf: ldc.r4         0.0
+  IL_14d4: ldc.r4         9.0
+  IL_14d9: call           UnityEngine.Random::Range
+  IL_14de: add            
+  IL_14df: stfld          LitFlare::runTime
+  IL_14e4: ldarg.0        
+  IL_14e5: call           UnityEngine.Component::get_gameObject
+  IL_14ea: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_14ef: ldarg.0        
+  IL_14f0: ldfld          LitFlare::litAlchemicalFlareTexture
+  IL_14f5: stloc.1        
+  IL_14f6: ldloc.1        
+  IL_14f7: ldc.r4         0.10000000149011612
+  IL_14fc: ldc.r4         0.10000000149011612
+  IL_1501: newobj         UnityEngine.Vector2::.ctor
+  IL_1506: ldc.i4.0       
+  IL_1507: callvirt       DaggerfallWorkshop.Billboard::SetMaterial
+  IL_150c: pop            
+  IL_150d: ldarg.0        
+  IL_150e: ldstr          "Flare Flame"
+  IL_1513: newobj         UnityEngine.GameObject::.ctor
+  IL_1518: stfld          LitFlare::flameObject
+  IL_151d: ldarg.0        
+  IL_151e: ldfld          LitFlare::flameObject
+  IL_1523: callvirt       UnityEngine.GameObject::get_transform
+  IL_1528: ldarg.0        
+  IL_1529: call           UnityEngine.Component::get_gameObject
+  IL_152e: callvirt       UnityEngine.GameObject::get_transform
+  IL_1533: callvirt       UnityEngine.Transform::set_parent
+  IL_1538: ldarg.0        
+  IL_1539: ldfld          LitFlare::flameObject
+  IL_153e: callvirt       UnityEngine.GameObject::get_transform
+  IL_1543: ldc.r4         0.0
+  IL_1548: ldc.r4         0.05999999865889549
+  IL_154d: ldc.r4         0.0
+  IL_1552: newobj         UnityEngine.Vector3::.ctor
+  IL_1557: callvirt       UnityEngine.Transform::set_localPosition
+  IL_155c: ldarg.0        
+  IL_155d: ldarg.0        
+  IL_155e: ldfld          LitFlare::flameObject
+  IL_1563: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_1568: stfld          LitFlare::flameLight
+  IL_156d: ldarg.0        
+  IL_156e: ldfld          LitFlare::flameLight
+  IL_1573: ldc.i4.2       
+  IL_1574: callvirt       UnityEngine.Light::set_type
+  IL_1579: ldc.r4         0.30000001192092896
+  IL_157e: ldc.r4         1.0
+  IL_1583: call           UnityEngine.Random::Range
+  IL_1588: stloc.2        
+  IL_1589: ldc.r4         0.30000001192092896
+  IL_158e: ldc.r4         1.0
+  IL_1593: call           UnityEngine.Random::Range
+  IL_1598: stloc.3        
+  IL_1599: ldc.r4         0.30000001192092896
+  IL_159e: ldc.r4         1.0
+  IL_15a3: call           UnityEngine.Random::Range
+  IL_15a8: stloc.s        local(0x0004)
+  IL_15aa: ldloca.s       local(0x0005)
+  IL_15ac: ldloc.2        
+  IL_15ad: ldloc.3        
+  IL_15ae: ldloc.s        local(0x0004)
+  IL_15b0: call           UnityEngine.Color::.ctor
+  IL_15b5: ldarg.0        
+  IL_15b6: ldfld          LitFlare::flameLight
+  IL_15bb: ldloc.s        local(0x0005)
+  IL_15bd: callvirt       UnityEngine.Light::set_color
+  IL_15c2: ldarg.0        
+  IL_15c3: ldfld          LitFlare::flameLight
+  IL_15c8: ldc.r4         8.0
+  IL_15cd: callvirt       UnityEngine.Light::set_range
+  IL_15d2: ldarg.0        
+  IL_15d3: ldarg.0        
+  IL_15d4: ldfld          LitFlare::flameObject
+  IL_15d9: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_15de: stfld          LitFlare::lensFlare
+  IL_15e3: ldarg.0        
+  IL_15e4: ldfld          LitFlare::lensFlare
+  IL_15e9: ldarg.0        
+  IL_15ea: ldfld          LitFlare::flameFlare
+  IL_15ef: callvirt       UnityEngine.LensFlare::set_flare
+  IL_15f4: ldarg.0        
+  IL_15f5: ldfld          LitFlare::lensFlare
+  IL_15fa: ldloc.s        local(0x0005)
+  IL_15fc: callvirt       UnityEngine.LensFlare::set_color
+  IL_1601: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1606: callvirt       DaggerfallWorkshop.Game.GameManager::get_MainCamera
+  IL_160b: callvirt       UnityEngine.Component::get_transform
+  IL_1610: callvirt       UnityEngine.Transform::get_forward
+  IL_1615: stloc.s        local(0x0006)
+  IL_1617: ldarg.0        
+  IL_1618: call           UnityEngine.Component::get_gameObject
+  IL_161d: callvirt       UnityEngine.GameObject::get_transform
+  IL_1622: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1627: callvirt       DaggerfallWorkshop.Game.GameManager::get_MainCamera
+  IL_162c: callvirt       UnityEngine.Component::get_transform
+  IL_1631: callvirt       UnityEngine.Transform::get_position
+  IL_1636: ldloc.s        local(0x0006)
+  IL_1638: call           UnityEngine.Vector3::op_Addition
+  IL_163d: callvirt       UnityEngine.Transform::set_position
+  IL_1642: ldarg.0        
+  IL_1643: call           UnityEngine.Component::get_gameObject
+  IL_1648: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_164d: dup            
+  IL_164e: ldc.r4         0.10000000149011612
+  IL_1653: ldc.r4         0.10000000149011612
+  IL_1658: ldc.r4         0.10000000149011612
+  IL_165d: newobj         UnityEngine.Vector3::.ctor
+  IL_1662: callvirt       UnityEngine.BoxCollider::set_size
+  IL_1667: dup            
+  IL_1668: ldc.i4.0       
+  IL_1669: callvirt       UnityEngine.Collider::set_isTrigger
+  IL_166e: newobj         UnityEngine.PhysicMaterial::.ctor
+  IL_1673: dup            
+  IL_1674: ldc.r4         0.05000000074505806
+  IL_1679: callvirt       UnityEngine.PhysicMaterial::set_bounciness
+  IL_167e: dup            
+  IL_167f: ldc.r4         0.8999999761581421
+  IL_1684: callvirt       UnityEngine.PhysicMaterial::set_dynamicFriction
+  IL_1689: dup            
+  IL_168a: ldc.r4         0.8999999761581421
+  IL_168f: callvirt       UnityEngine.PhysicMaterial::set_staticFriction
+  IL_1694: callvirt       UnityEngine.Collider::set_material
+  IL_1699: ldarg.0        
+  IL_169a: ldarg.0        
+  IL_169b: call           UnityEngine.Component::get_gameObject
+  IL_16a0: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_16a5: stfld          LitFlare::rigidBody
+  IL_16aa: ldarg.0        
+  IL_16ab: ldfld          LitFlare::rigidBody
+  IL_16b0: ldloc.s        local(0x0006)
+  IL_16b2: ldc.r4         12.0
+  IL_16b7: call           UnityEngine.Vector3::op_Multiply
+  IL_16bc: callvirt       UnityEngine.Rigidbody::set_velocity
+  IL_16c1: ldarg.0        
+  IL_16c2: ldfld          LitFlare::rigidBody
+  IL_16c7: ldc.r4         0.10000000149011612
+  IL_16cc: callvirt       UnityEngine.Rigidbody::set_mass
+  IL_16d1: ldarg.0        
+  IL_16d2: ldfld          LitFlare::rigidBody
+  IL_16d7: ldc.i4.1       
+  IL_16d8: callvirt       UnityEngine.Rigidbody::set_collisionDetectionMode
+  IL_16dd: ldarg.0        
+  IL_16de: ldarg.0        
+  IL_16df: call           UnityEngine.Component::get_gameObject
+  IL_16e4: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_16e9: stfld          LitFlare::audioSource
+  IL_16ee: ldarg.0        
+  IL_16ef: ldfld          LitFlare::audioSource
+  IL_16f4: ldc.r4         1.0
+  IL_16f9: callvirt       UnityEngine.AudioSource::set_spatialBlend
+  IL_16fe: ldarg.0        
+  IL_16ff: ldfld          LitFlare::audioSource
+  IL_1704: ldc.r4         0.0
+  IL_1709: callvirt       UnityEngine.AudioSource::set_panStereo
+  IL_170e: ldarg.0        
+  IL_170f: ldfld          LitFlare::audioSource
+  IL_1714: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_1719: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_171e: callvirt       UnityEngine.AudioSource::set_volume
+  IL_1723: ldarg.0        
+  IL_1724: ldfld          LitFlare::audioSource
+  IL_1729: ldarg.0        
+  IL_172a: ldfld          LitFlare::flareStrike
+  IL_172f: callvirt       UnityEngine.AudioSource::PlayOneShot
+  IL_1734: ret            
+
+---- LitFlare::Update rva=3538
+  maxstack=3 locals_sig=token(0x1100000F) size=288
+  IL_1744: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_1749: brfalse.s      5964
+  IL_174b: ret            
+  IL_174c: ldarg.0        
+  IL_174d: ldfld          LitFlare::startTime
+  IL_1752: ldarg.0        
+  IL_1753: ldfld          LitFlare::runTime
+  IL_1758: add            
+  IL_1759: call           UnityEngine.Time::get_time
+  IL_175e: sub            
+  IL_175f: stloc.0        
+  IL_1760: ldloc.0        
+  IL_1761: ldc.r4         0.0
+  IL_1766: bgt.un.s       6004
+  IL_1768: ldarg.0        
+  IL_1769: call           UnityEngine.Component::get_gameObject
+  IL_176e: call           UnityEngine.Object::Destroy
+  IL_1773: ret            
+  IL_1774: ldarg.0        
+  IL_1775: ldfld          LitFlare::audioSource
+  IL_177a: callvirt       UnityEngine.AudioSource::get_loop
+  IL_177f: brtrue.s       6093
+  IL_1781: ldloc.0        
+  IL_1782: ldarg.0        
+  IL_1783: ldfld          LitFlare::runTime
+  IL_1788: ldc.r4         1.0
+  IL_178d: sub            
+  IL_178e: ble.un.s       6093
+  IL_1790: ldarg.0        
+  IL_1791: ldfld          LitFlare::audioSource
+  IL_1796: ldarg.0        
+  IL_1797: ldfld          LitFlare::flareHiss
+  IL_179c: callvirt       UnityEngine.AudioSource::set_clip
+  IL_17a1: ldarg.0        
+  IL_17a2: ldfld          LitFlare::audioSource
+  IL_17a7: ldc.i4.1       
+  IL_17a8: callvirt       UnityEngine.AudioSource::set_loop
+  IL_17ad: ldarg.0        
+  IL_17ae: ldfld          LitFlare::audioSource
+  IL_17b3: call           DaggerfallWorkshop.DaggerfallUnity::get_Settings
+  IL_17b8: callvirt       DaggerfallWorkshop.SettingsManager::get_SoundVolume
+  IL_17bd: callvirt       UnityEngine.AudioSource::set_volume
+  IL_17c2: ldarg.0        
+  IL_17c3: ldfld          LitFlare::audioSource
+  IL_17c8: callvirt       UnityEngine.AudioSource::Play
+  IL_17cd: ldc.r4         0.800000011920929
+  IL_17d2: ldc.r4         1.0
+  IL_17d7: call           UnityEngine.Random::Range
+  IL_17dc: stloc.1        
+  IL_17dd: ldloc.0        
+  IL_17de: ldarg.0        
+  IL_17df: ldfld          LitFlare::runTime
+  IL_17e4: ldc.r4         3.0
+  IL_17e9: sub            
+  IL_17ea: ble.un.s       6143
+  IL_17ec: ldloc.1        
+  IL_17ed: ldarg.0        
+  IL_17ee: ldfld          LitFlare::runTime
+  IL_17f3: ldloc.0        
+  IL_17f4: sub            
+  IL_17f5: ldc.r4         3.0
+  IL_17fa: div            
+  IL_17fb: mul            
+  IL_17fc: stloc.1        
+  IL_17fd: br.s           6184
+  IL_17ff: ldloc.0        
+  IL_1800: ldc.r4         3.0
+  IL_1805: bge.un.s       6184
+  IL_1807: ldloc.1        
+  IL_1808: ldloc.0        
+  IL_1809: ldc.r4         3.0
+  IL_180e: div            
+  IL_180f: mul            
+  IL_1810: stloc.1        
+  IL_1811: ldarg.0        
+  IL_1812: ldfld          LitFlare::audioSource
+  IL_1817: dup            
+  IL_1818: callvirt       UnityEngine.AudioSource::get_volume
+  IL_181d: ldc.r4         0.9800000190734863
+  IL_1822: mul            
+  IL_1823: callvirt       UnityEngine.AudioSource::set_volume
+  IL_1828: ldarg.0        
+  IL_1829: ldfld          LitFlare::lensFlare
+  IL_182e: ldloc.1        
+  IL_182f: callvirt       UnityEngine.LensFlare::set_brightness
+  IL_1834: ldarg.0        
+  IL_1835: ldfld          LitFlare::flameLight
+  IL_183a: ldloc.1        
+  IL_183b: callvirt       UnityEngine.Light::set_intensity
+  IL_1840: ldarg.0        
+  IL_1841: ldfld          LitFlare::rigidBody
+  IL_1846: callvirt       UnityEngine.Rigidbody::get_velocity
+  IL_184b: call           UnityEngine.Vector3::get_zero
+  IL_1850: call           UnityEngine.Vector3::op_Equality
+  IL_1855: brfalse.s      6243
+  IL_1857: ldarg.0        
+  IL_1858: ldfld          LitFlare::rigidBody
+  IL_185d: ldc.i4.0       
+  IL_185e: callvirt       UnityEngine.Rigidbody::set_collisionDetectionMode
+  IL_1863: ret            
+
+---- LitFlare::.ctor rva=3664
+  maxstack=8 locals_sig=None size=7
+  IL_1865: ldarg.0        
+  IL_1866: call           UnityEngine.MonoBehaviour::.ctor
+  IL_186b: ret            

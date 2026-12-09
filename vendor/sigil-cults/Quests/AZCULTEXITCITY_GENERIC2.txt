@@ -1,0 +1,85 @@
+Quest: AZCULTEXITCITY_GENERIC2
+    DisplayName: SIGIL Generic Event 2 - Tresspassing Travellers (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> Hello, %ra! Hope we do not 
+<ce> disturb your own travel. 
+    <--->
+<ce> We are currently tresspassing and
+<ce> are slightly new to %crn. 
+    <--->
+<ce> Be a guest in our small camp, %ra! 
+    <--->
+<ce> %crn is rather nice place to be 
+<ce> this time of the year.
+    <--->
+<ce> I can only wish the best of luck to you. 
+<ce> %god bless your path. 
+
+Message:  1022
+<ce> Group of travellers made a small camp
+<ce> nearby. They do not seem to be hostile.
+
+QBN: 
+Foe _trav1_ is 2 Bard
+Foe _trav2_ is 2 Archer
+
+Clock _cooldown_ 00:18
+Clock _talking_ 00:00
+
+
+---- Quest startup
+start timer _talking_
+start timer _cooldown_
+create foe _trav1_ every 0 minutes 1 times with 100% success
+create foe _trav2_ every 0 minutes 1 times with 100% success
+restrain foe _trav1_
+restrain foe _trav2_
+
+_talking_ task:
+    say 1022 
+
+_cooldown_ task:
+    end quest
+
+_click1_ task:
+    clicked foe _trav1_
+    say 1020 
+    clear _click1_
+
+_click2_ task:
+    clicked foe _trav2_
+    say 1020 
+    clear _click2_
+
+_injury1_ task:
+    injured _trav1_
+    change foe _trav1_ infighting true
+    change foe _trav1_ team 0
+    change foe _trav2_ infighting true
+    change foe _trav2_ team 0
+
+_injury2_ task:
+    injured _trav2_
+    change foe _trav1_ infighting true
+    change foe _trav1_ team 0
+    change foe _trav2_ infighting true
+    change foe _trav2_ team 0
+

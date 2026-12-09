@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "dungeon-traps",
+  "title": "Dungeon Traps",
+  "version": "1.2.1",
+  "author": "GoatBoy-11",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Traps in dungeons (GoatBoy-11's Dungeon Traps, read off its sources): spikes, arrows, darts, blades, crushers, boulders, rockfalls, logs, glyphs, gas vents, descending ceilings, closing walls, bear traps, alarm plates, nets, flame jets, spear walls, trapped chests and doors, mimics. The same dungeon always gets the same traps; hidden triggers must be noticed (Stealth, Luck) and can be disarmed in steal mode. Takes effect on the next dungeon entered."
+  },
+  "online": "player",
+  "credits": {
+    "what": "Deterministic dungeon traps (MB-L2): twenty trap kinds laid on a dungeon's own marker spots by its seed, noticed by Stealth and Luck, disarmed in steal mode, hurting player, monsters and followers per the settings; the mimic's sprites (archives 2848/2851/2852) and its three cries carried as the bundle holds them - the law restated off the mod's twelve C# sources.",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/dungeon-traps/README.md",
+    "contact": "GoatBoy-11 (https://github.com/GoatBoy-11/dungeon_traps)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/1464"
+  },
+  "registry": {
+    "takes": "the manifest, the twelve C# sources, modsettings and the two mimic tables verbatim; the 228 RGBA32 sprites of archives 2848 (standard), 2851 (low) and 2852 (HD) as PNG with their 42 xml scales; the three Vorbis cries as Ogg (packets untouched)",
+    "upstream": "GoatBoy-11",
+    "readFrom": "shipped `.zip` `Dungeon Traps 1.2.1 1464 1.2.1 2026-11-15T15-06Z RX66mwW3u`, its `Windows/dungeon_traps.dfmod` (the Linux and macOS bundles carry the same assets); the rules off the shipped sources (`Scripts/`)",
+    "permission": "granted (owner 2026-11-29) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+    "slice": "MB-L2",
+    "sourceRecord": "-"
+  }
+}

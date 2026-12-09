@@ -1,0 +1,257 @@
+Quest: TEMPLEJ2
+DisplayName: A Mind Swap
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>            Welcome, %pcn. __questgiver_ would appreciate
+<ce>           your help with an embarrassing situation. One of
+<ce>         our mystics has been conducting a magical experiment
+<ce>            with entering the minds of intelligent beings
+<ce>            to experience their memories. While most such
+<ce>          experiments have been safe and yielded interesting
+<ce>         results, our monk misspoke the incantation last time
+<ce>            and ended up fusing his conscious mind with a
+<ce>           harpy, swapping memories and falling into a deep
+<ce>          stupor. The harpy escaped in a state of confusion.
+<ce>
+<ce>          We know one way to restore his memory and mind for
+<ce>             sure, but this requires the assistance of a
+<ce>                 rather skilled member of the temple.
+<ce>                Will you save our troubled brother and
+<ce>                    help __questgiver_ save face?
+
+RefuseQuest:  [1001]
+<ce>              The ideals of comradeship seem to be alien
+<ce>                to you, %ra. I hope that you will help
+<ce>                      others more in the future.
+
+AcceptQuest:  [1002]
+<ce>           Take this _part1_ and _part2_ with you. You will
+<ce>             need to use the _part1_ on the monk and the
+<ce>             _part2_ on the harpy, before doing anything
+<ce>          else. Applying both alchemical liquids will defuse
+<ce>          the shared consciousness, so you can safely break
+<ce>           the memory link between the two subjects without
+<ce>                   destroying minds in the process.
+<ce>
+<ce>           There are two ways to break the link: the first
+<ce>        option is to kill the harpy; the second is to persuade
+<ce>        the harpy to speak the reverse incantation. Persuasion
+<ce>         is possible with the help of the Tongues spell or by
+<ce>         sufficient knowledge of the Harpy language. How you
+<ce>                approach the task is up to you, %pcn.
+<ce>            The monk is located at _house1_ in __house1_,
+<ce>            while the Harpy went to the dreadful __grave_.
+<ce>          I can only wish you the best of luck in your task.
+
+QuestComplete:  [1004]
+<ce>              By helping the poor monk and successfully
+<ce>                 dealing with a sensitive matter for
+<ce>               __questgiver_ you have earned the trust
+<ce>              of our clergy. We look forward to working
+<ce>                       with you in the future.
+
+RumorsDuringQuest:  [1005]
+<ce>       A __questgiver_ mystic seems to be in some kind of coma.
+
+QuestorPostSuccess:  [1008]
+<ce> The monk from the previous task sends hearty greetings to you, %pcn.
+
+QuestorPostFailure:  [1009]
+<ce>     We need to stop experiments with memory transferring, ehhh.
+
+QuestLogEntry:  [1010]
+%qdt: 
+ __questgiver_ requires me to use _part1_ on
+ a monk at _house1_ located in __house1_ area
+ and to use _part2_ on harpy in __grave_ area
+ in any order I wish. Afterwards, I must either
+ kill the harpy or deal peacefully with sufficient 
+ language knowledge or with Tongues spell. 
+ I'm limited to =timer_ days.
+
+Message:  1011
+<ce>              The monk appears to be catatonic. He does
+<ce>           not respond in any visible way to your actions.
+<ce>
+<ce>          The best way to help the poor fellow is to use the
+<ce>           _part1_ on him to start defusing the mind link.
+
+Message:  1012
+<ce>          Using the _part1_ on the mystic has made the monk
+<ce>              more responsive, but he still cannot talk
+<ce>                   properly. You need to travel to
+<ce>                 __grave_ to untangle the mind link.
+
+Message:  1013
+<ce>                Just after you enter __grave_ a savage
+<ce>                 harpy starts to fly straight to you.
+<ce>                  The harpy looks rather exhausted.
+<ce>            You should not kill the creature at this time.
+
+Message:  1014
+<ce>              By applying _part2_ on the harpy, you have
+<ce>             been able to temporarily pacify the creature
+<ce>                and partially untangle the mind link.
+<ce>                 Now, you need to travel to __house1_
+<ce>                   to complete the process, if you
+<ce>                       haven't done so already.
+
+Message:  1015
+<ce>           The mind link is untangled. Your only remaining
+<ce>             part of the task is to deal with the harpy,
+<ce>              either by slaying the creature or by using
+<ce>         language knowledge to resolve the matter peacefully.
+
+Message:  1016
+%qdt:
+ Either slay a harpy inside __grave_ or cast Tongues spell
+ or just talk with harpy in her native language.
+ Still =timer_ days with me. 
+
+Message:  1017
+<ce>                 By talking with the harpy using your
+<ce>                  knowledge of her own language, the
+<ce>                 creature quickly agrees to sever the
+<ce>                  mind link in exchange for leaving
+<ce>                     __grave_ and civilized parts
+<ce>                         of %crn peacefully.
+
+Message:  1018
+%qdt: 
+ Return to __questgiver_ in
+ ___questgiver_ to report success
+ with reversing the mind swap.
+
+Message:  1019
+<ce>                  By casting the Tongues spell, you
+<ce>                 manage to speak to the harpy in her
+<ce>                language. The creature quickly agrees
+<ce>                  to sever the mind link in exchange
+<ce>                  for leaving __grave_ and civilized
+<ce>                      parts of %crn peacefully.
+
+Message:  1020
+<ce>             You made a big mistake by killing the harpy
+<ce>                 without defusing their minds first.
+
+Message:  1021
+<ce>               You manage to forcefully sever the link
+<ce>              between the monk and the harpy by slaying
+<ce>                         the savage creature.
+
+QBN:
+Item _reward_ magic_item
+Item _reward2_ potion
+Item _part1_ item class 20 subclass 4
+Item _part2_ item class 20 subclass 6
+Place _house1_ remote apothecary
+Place _grave_ remote graveyard
+
+Person _questgiver_ group Questor
+Person _monk_ faction The_School_of_Julianos male
+
+Foe _harpy_ is 1 Harpy
+Foe _harpy2_ is 1 Harpy
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    get item _part1_
+    get item _part2_
+    place npc _monk_ at _house1_
+    pc at _grave_ set _inside1_
+
+_skill1_ task:
+    when skill Harpy is at least 20
+
+_talk1_ task:
+    clicked npc _monk_
+    say 1011
+    start task _use1_
+
+_use1_ task:
+    _part1_ used do _activate1_
+
+_activate1_ task:
+    say 1012
+    take _part1_ from pc
+    hide npc _monk_
+
+_inside1_ task:
+    say 1013
+    create foe _harpy_ every 0 minutes 1 times with 100% success
+    start task _use2_
+
+_use2_ task:
+    _part2_ used do _activate2_
+
+_killed1_ task:
+    killed _harpy_
+    say 1020
+    change repute with _questgiver_ by -2
+    end quest
+
+_activate2_ task:
+    say 1014
+    take _part2_ from pc
+    remove foe _harpy_
+
+_junction_ task:
+    when _activate1_ and _activate2_
+    say 1015
+    log 1016 step 1
+
+_click1_ task:
+    clicked foe _harpy2_
+
+_showdown_ task:
+    when _inside1_ and _junction_
+    create foe _harpy2_ every 0 minutes 1 times with 100% success
+    restrain foe _harpy2_
+    start task _cast_
+
+_talk3_ task:
+    when _click1_ and _skill1_
+    say 1017
+    log 1018 step 2
+    remove foe _harpy2_
+
+_cast_ task:
+    cast Tongues spell do _talk4_
+
+_talk4_ task:
+    say 1019
+    log 1018 step 3
+    remove foe _harpy2_
+
+_injury_ task:
+    injured _harpy2_
+    cast Orc_Strength spell on _harpy2_
+    cast Shield spell on _harpy2_
+
+_killed2_ task:
+    killed _harpy2_
+    say 1021
+    log 1018 step 4
+
+_victory_ task:
+    when _qgclicked_ and _talk3_
+    when _qgclicked_ and _talk4_
+    when _qgclicked_ and _killed2_
+    give pc _reward_
+    give pc _reward2_
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _junction_
+    clear _qgclicked_ _clearclick_

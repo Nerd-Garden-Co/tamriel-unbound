@@ -1,0 +1,307 @@
+Quest: URBANRANGENCOUNTER
+DisplayName: Basic Urban Encounters - Rangers
+
+QRC:
+
+Message:  1017
+<ce> A group of exhausted Rangers patrolling
+<ce> the wilderness are spending some down time
+<ce> in %cn.
+<--->
+<ce> A patrol of brave Rangers are spending
+<ce> some quiet time in %cn 
+<ce> between their watches out in the wilderness.
+<--->
+<ce> After their exhausting patrols some Rangers
+<ce> are taking advantage of the amenities in
+<ce> %cn.
+<--->
+<ce> Some Rangers have stopped off in %cn
+<ce> during their difficult patrol of the wilderness.
+
+Message:  1018
+%qdt
+ Met some Rangers at %cn in
+ %reg, they'd been tracking
+ some bandits in the locale, but lost them,
+ so are stocking up on supplies before 
+ getting back to the hunt.
+
+Message:  1019
+<ce> We've been hunting a troublesome band of bandits that
+<ce> have been robbing their way through this area, but we need some 
+<ce> much needed rest and to stock up on supplies.
+<ce> It's tiring work you know.
+<ce> 
+<ce> Say! If you see these bandits on your travels ... 
+<ce> you will let us know, won't you?
+<--->
+<ce> A gang of marauding bandits has been evading us for days.
+<ce> We could survive out in the wilderness no longer - 
+<ce> we had to come to town for supplies and a proper bed
+<ce> in which to get a decent night's sleep for a change.
+<ce> 
+<ce> Oh! And if at any time you see these bandits ... 
+<ce> you will let us know, won't you?
+<--->
+<ce> What do you want? Can't you see we're busy bandit hunting.
+<ce> There's a particularly pernicious gang of them round here.
+<ce> Somewhere! We just came to town to stock up our supplies
+<ce> and rest... then it's back to the chase.
+<ce> 
+<ce> Oh by the way! If you see these bandits ... 
+<ce> you will let us know, won't you?
+
+Message:  1020
+<ce> You will? That's great! You're really helping us out!
+<ce> The bandits could be anywhere, so if you see them just 
+<ce> come running to us and then we'll have at it.
+<--->
+<ce> That's music to my ears, %pcn.
+<ce> These bandits are notoriously violent so if you come
+<ce> across them, keep quiet and come tell us, we'll show them
+<ce> what true violence looks like.
+<--->
+<ce> You're a friend indeed, %pcn.
+<ce> These bandits are notorious in %reg and their end has been
+<ce> a long time coming. If you spot them, let us know and
+<ce> then we'll give them a surprise to remember.
+
+Message:  1021
+<ce> (A Ranger slaps you on the back)
+<ce> Well done, %pcf! You really helped us out!
+<ce> Can't really pay you for your efforts, but I can give
+<ce> some information that you may be able to use.
+<ce> ---
+<ce> There's a substantial bounty on the head of a certain
+<ce> Nightblade called =nightblade_. I have it on good authority that
+<ce> this wanted thief and murderer can be found in _tavern_
+<ce> of __tavern_ most nights. I'm unable to do
+<ce> anything about it because I'm tied up here hunting bandits,
+<ce> but you... well, you're a free agent.
+<ce> ---
+<ce> If you get this Nightblade, and by get I mean kill, go
+<ce> see _banker_ at _bank_
+<ce> in __bank_ before =traveltime_ days is out to
+<ce> claim the reward %g1 put up.
+
+Message:  1022
+%qdt
+ Helped some Rangers to fight a group of bandits.
+ As payment they told me of a substantial bounty on a
+ Nightblade called =nightblade_ who can be found
+ most nights in _tavern_ of __tavern_.
+ 
+ If I kill this Nightblade I can collect the reward from
+ _banker_ at _bank_ in __bank_.
+ I have =traveltime_ days to claim the reward.
+
+Message:  1023
+<ce> You have killed the wanted thief and murderer!
+<ce> Now report to _banker_ to claim your reward.
+
+Message:  1024
+<ce> You managed to kill that scoundrel =nightblade_!
+<ce> Splendid news, %g1's been a scourge on this bank and it's
+<ce> employees for months now.
+<ce> ---
+<ce> Yes, I will happily pay you the reward of _reward_ gold pieces,
+<ce> you've done us a great service. Thank you so much, %pcf.
+
+Message:  1025
+%qdt
+ Following a tip off from some Rangers I managed to kill
+ the wanted thief and murderer =nightblade_.
+ I claimed a reward of _reward_ gold pieces from _banker_
+ in _bank_ of __bank_.
+
+Message:  1026
+<ce> I quite understand, %ra.
+<ce> Why should you get your hands dirty.
+<ce> You just go on your way and ignore us.
+
+QBN:
+
+Person _banker_ group Banker
+
+Foe _3ranger_ is 3 Ranger
+Foe _4ranger_ is 4 Ranger
+Foe _5rogue_ is 5 Rogue
+Foe _6rogue_ is 6 Rogue
+Foe _nightblade_ is Nightblade
+
+Place _tavern_ remote tavern
+Place _bank_ remote bank
+
+Item _reward_ gold range 3000 to 6000
+
+Clock _traveltime_ 18.00:00 28.00:00
+Clock _wait_ 00:01 00:02
+Clock _leave1_ 00:03
+Clock _leave2_ 00:03
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+    pc at _tavern_ set _insidetavern_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+variable _delay_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+
+_start_ task:
+    when _delay_ and not _prevented_
+    say 1017
+    restrain foe _3ranger_
+    restrain foe _4ranger_
+	pick one of _3rangers_ _4rangers_
+
+variable _insidetavern_
+
+_3rangers_ task:
+	create foe _3ranger_ every 0 minutes 1 times with 100% success
+
+_4rangers_ task:
+	create foe _4ranger_ every 0 minutes 1 times with 100% success
+
+
+_click3ranger_ task:
+    clicked foe _3ranger_
+
+_click4ranger_ task:
+    clicked foe _4ranger_
+
+_wound3ranger_ task:
+    injured _3ranger_
+
+_wound4ranger_ task:
+    injured _4ranger_
+
+_talk2ranger_ task:
+    when _click3ranger_ and not _wound3ranger_
+    prompt 1019 yes _help_ no _donthelp_
+
+_talk3ranger_ task:
+    when _click4ranger_ and not _wound4ranger_
+    prompt 1019 yes _help_ no _donthelp_
+
+_help_ task:
+    say 1020
+    start timer _wait_
+    log 1018 step 0
+	change foe _3ranger_ team 1
+	change foe _4ranger_ team 1
+ 	change foe _5rogue_ team 0
+ 	change foe _6rogue_ team 0
+    pick one of _5rogues_ _6rogues_
+
+variable _wait_
+variable _5rogues_
+variable _6rogues_
+
+_5roguesattack_ task:
+    when _5rogues_ and _wait_
+   	create foe _5rogue_ every 0 minutes 1 times with 100% success
+
+_6roguesattack_ task:
+    when _6rogues_ and _wait_
+   	create foe _6rogue_ every 0 minutes 1 times with 100% success
+
+_killed5rogue_ task:
+    killed 5 _5rogue_
+
+_killed6rogue_ task:
+    killed 6 _6rogue_
+
+_killed3ranger_ task:
+    killed 3 _3ranger_
+
+_killed4ranger_ task:
+    killed 4 _4ranger_
+
+_roguesdead_ task:
+    when _killed5rogue_ or _killed6rogue_
+
+_rangersdead_ task:
+    when _killed3ranger_ or _killed4ranger_
+
+_helped_ task:
+    when _roguesdead_ and not _rangersdead_
+    say 1021
+    place npc _banker_ at _bank_
+    remove log step 0
+    log 1022 step 1
+    start timer _leave1_
+    start timer _traveltime_
+
+_daytime_ task:
+    daily from 06:00 to 18:00
+
+_placenightblade_ task:
+    when _insidetavern_ and not _daytime_
+    place foe _nightblade_ at _tavern_
+
+_killednightblade_ task:
+    killed _nightblade_
+
+_nightbladedead_ task:
+    when _killednightblade_
+    say 1023
+
+_bankerclicked_ task:
+    clicked npc _banker_
+
+_success_ task:
+    when _bankerclicked_ and _nightbladedead_
+    say 1024
+    give pc _reward_
+    remove log step 1
+    log 1025 step 2
+    end quest
+
+_donthelp_ task:
+    say 1026
+    start timer _leave2_
+
+_leave1_ task:
+	remove foe _3ranger_
+	remove foe _4ranger_
+
+_leave2_ task:
+	remove foe _3ranger_
+	remove foe _4ranger_
+    end quest
+
+_traveltime_ task:
+    end quest

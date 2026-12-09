@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "basic-urban-encounters",
+  "title": "Basic Urban Encounters",
+  "version": "1.5",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": false,
+    "description": "Harbinger451's Basic Urban Encounters (STANDARD): clock-driven mob and ally spawns in settlements, day and night, by climate; infighting hard-coded. Off by default - the port's living world spawns its own (Nexus 858)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "28 quests and the QuestList-BasicUrbanEncounters table, verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/858"
+  },
+  "registry": {
+    "takes": "the BUENC000-003 clock quests, the 24 URBAN*ENCOUNTER* quests and QuestList-BasicUrbanEncounters.txt, verbatim; the readme beside them",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip Basic Urban Encounters STANDARD-858-1-5-1742844554 (sha256 e13616153997905a...), QuestPacks/Harbinger451/BasicUrbanEncounters Quests/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

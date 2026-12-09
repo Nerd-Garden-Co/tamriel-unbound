@@ -1,0 +1,194 @@
+Quest: URBANUNDEENCOUNTER
+DisplayName: Basic Urban Encounters - Undead
+
+QRC:
+
+Message:  1017
+<ce> An eldritch dread shivers down your spine!
+<--->
+<ce> You hear a cadaverous moan that chills you to the bone!
+<--->
+<ce> A sepulchral horror suddenly overwhelms you!
+<--->
+<ce> Some careless Necromancer has lost control of
+<ce> their undead minions.
+
+QBN:
+
+Foe _1ghost_ is Ghost
+Foe _1mummy_ is Mummy
+Foe _1skeleton_ is Skeletal_warrior
+Foe _1vampire_ is Vampire
+Foe _1wraith_ is Wraith
+Foe _1zombie_ is Zombie
+Foe _2skeleton_ is 2 Skeletal_warrior
+Foe _2zombie_ is 2 Zombie
+Foe _3skeleton_ is 3 Skeletal_warrior
+
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    start timer _timeout_
+    setvar _active_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+variable _active_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _1ghost_ infighting true
+    change foe _1ghost_ team 13
+    change foe _1mummy_ infighting true
+    change foe _1mummy_ team 13
+    change foe _1skeleton_ infighting true
+    change foe _1skeleton_ team 13
+    change foe _1vampire_ infighting true
+    change foe _1vampire_ team 13
+    change foe _1wraith_ infighting true
+    change foe _1wraith_ team 13
+    change foe _1zombie_ infighting true
+    change foe _1zombie_ team 13
+    change foe _2skeleton_ infighting true
+    change foe _2skeleton_ team 13
+    change foe _2zombie_ infighting true
+    change foe _2zombie_ team 13
+    change foe _3skeleton_ infighting true
+    change foe _3skeleton_ team 13
+    clear _infighting_
+
+_desert_ task:
+    climate base desert
+
+_desertencounter_ task:
+    when _desert_ and _active_
+	pick one of _1ghosts_ _1mummies_ _2mummies_ _3mummies_ _1vampires_ _1wraiths_ _1zombies_ _1skeletons_ _2skeletons_ _3skeletons_ _4skeletons_
+
+_mountain_ task:
+    climate base mountain
+
+_mountainencounter_ task:
+    when _mountain_ and _active_
+	pick one of _1ghosts_ _2ghosts_ _1mummies_ _1vampires_ _1wraiths_ _1zombies_ _2zombies_ _1skeletons_ _2skeletons_ _3skeletons_ _4skeletons_
+
+_temperate_ task:
+    climate base temperate
+
+_temperateencounter_ task:
+    when _temperate_ and _active_
+	pick one of _1ghosts_ _2ghosts_ _1mummies_ _1vampires_ _1wraiths_ _1zombies_ _2zombies_ _1skeletons_ _2skeletons_ _3skeletons_ _4skeletons_
+
+_swamp_ task:
+    climate base swamp
+
+_swampencounter_ task:
+    when _swamp_ and _active_
+	pick one of _1ghosts_ _1mummies_ _2mummies_ _1vampires_ _1wraiths_ _1zombies_ _2zombies_ _3zombies_ _1skeletons_ _2skeletons_ _3skeletons_
+
+_1ghosts_ task:
+	create foe _1ghost_ every 0 minutes 1 times with 100% success
+
+_2ghosts_ task:
+	create foe _1ghost_ every 0 minutes 1 times with 100% success
+	create foe _1ghost_ every 0 minutes 1 times with 100% success
+
+_1mummies_ task:
+	create foe _1mummy_ every 0 minutes 1 times with 100% success
+
+_2mummies_ task:
+	create foe _1mummy_ every 0 minutes 1 times with 100% success
+	create foe _1mummy_ every 0 minutes 1 times with 100% success
+
+_3mummies_ task:
+	create foe _1mummy_ every 0 minutes 1 times with 100% success
+	create foe _1mummy_ every 0 minutes 1 times with 100% success
+	create foe _1mummy_ every 0 minutes 1 times with 100% success
+
+_1vampires_ task:
+	create foe _1vampire_ every 0 minutes 1 times with 100% success
+
+_1wraiths_ task:
+	create foe _1wraith_ every 0 minutes 1 times with 100% success
+
+_1zombies_ task:
+	create foe _1zombie_ every 0 minutes 1 times with 100% success
+
+_2zombies_ task:
+	create foe _2zombie_ every 0 minutes 1 times with 100% success
+
+_3zombies_ task:
+	create foe _1zombie_ every 0 minutes 1 times with 100% success
+	create foe _2zombie_ every 0 minutes 1 times with 100% success
+
+_1skeletons_ task:
+	create foe _1skeleton_ every 0 minutes 1 times with 100% success
+
+_2skeletons_ task:
+	create foe _2skeleton_ every 0 minutes 1 times with 100% success
+
+_3skeletons_ task:
+	create foe _3skeleton_ every 0 minutes 1 times with 100% success
+
+_4skeletons_ task:
+	create foe _2skeleton_ every 0 minutes 1 times with 100% success
+	create foe _2skeleton_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

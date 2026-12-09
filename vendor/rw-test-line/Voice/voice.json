@@ -1,0 +1,46 @@
+{
+  "format": "tuo-voice",
+  "version": 1,
+  "pack": "rw-test-line",
+  "rows": [
+    {
+      "quest": "RWTL01",
+      "message": 1013,
+      "variant": 0,
+      "speaker": "Aldis Venn",
+      "textHash": "a86d0f3e1c1b08173b2ca796a87950469a1db03d",
+      "durationMs": 1200,
+      "file": "RWTL01/1013.ogg",
+      "engine": "recorded",
+      "voiceId": "qv5-sine",
+      "licence": "CC0 (the port's own test tone)",
+      "authoredAt": "2026-11-27T20:00:00Z"
+    },
+    {
+      "quest": "RWTL01",
+      "message": 1014,
+      "variant": 0,
+      "speaker": "npc",
+      "textHash": "22486e7ef6e8bc2b43a4ee87d5cae9a50105b9f9",
+      "durationMs": 800,
+      "file": "RWTL01/1014.0.ogg",
+      "engine": "recorded",
+      "voiceId": "qv5-sine",
+      "licence": "CC0 (the port's own test tone)",
+      "authoredAt": "2026-11-27T20:00:00Z"
+    },
+    {
+      "quest": "RWTL01",
+      "message": 1014,
+      "variant": 1,
+      "speaker": "npc",
+      "textHash": "6fffc5f9eed82a05575a436de6054316dc64a3ee",
+      "durationMs": 600,
+      "file": "RWTL01/1014.1.ogg",
+      "engine": "recorded",
+      "voiceId": "qv5-sine",
+      "licence": "CC0 (the port's own test tone)",
+      "authoredAt": "2026-11-27T20:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+Quest: WITCH001
+DisplayName: Curse of the Werewolf
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> Yes, it be within our power to inflict
+<ce> such a Curse of the Werewolf upon a person. 
+<ce> Who dost thou have in mind?
+<ce> What? Upon thy self?
+<ce> Most unusual, but not unheard of.
+<ce> Is't thou sure that this be the
+<ce> right path for thee?
+
+RefuseQuest:  [1001]
+<ce> Probably wise, %pcn.
+
+AcceptQuest:  [1002]
+<ce> Very well, it can be done with relative
+<ce> ease, but comes at a cost, and not just to
+<ce> the soul, but to the purse as well.
+<ce> So first, let us discuss against what amount
+<ce> of gold your dark wishes are weighed.
+
+QuestFail:  [1003]
+<ce> "Thou tries to trick us, %pcn!
+<ce> Your purse is light, so ..."
+<ce> Though _questgiver_'s lips did not move beyond
+<ce> that, you hear a fell voice on the wind...
+<ce> "A curse of the pox be upon thee %pcn!"
+
+QuestComplete:  [1004]
+<ce> The dread curse is wrought, %pcn.
+<ce> Expect ominous dreams for the next three days,
+<ce> then your wish will indeed come true.
+<ce> If fortune be good to you, please
+<ce> remember us poor witches. We always
+<ce> be in need of allies, cursed or not.
+
+QuestorPostsuccess:  [1008]
+Friend to ==questgiver_, dost thy curse of the werewolf deliver all that was hoped?
+
+QuestLogEntry:  [1010]
+%qdt
+_questgiver_ of ==questgiver_ 
+at ___questgiver_
+offered me the Curse of the Werewolf
+in exchange for 2500 gold.
+
+Message:  1011
+%qdt
+_questgiver_ of ==questgiver_ 
+at ___questgiver_
+granted me the Curse of the Werewolf
+in exchange for 2500 gold.
+
+Message:  1012
+<ce> 2500 gold pieces be the cost of thy wish.
+<ce> Be thou willing and able to pay for this curse?
+
+Message:  1013
+<ce> I understand your indecision, %pcn.
+<ce> It would be a bold step indeed.
+
+Message:  1014
+<ce> Though _questgiver_'s mouth remains closed,
+<ce> you hear a fell voice on the wind...
+<ce> "The curse of the werewolf be upon thee %pcn!"
+
+
+QBN:
+
+Person _questgiver_ group Questor
+
+--	Quest start-up:
+	log 1010 step 0 
+	prompt 1012 yes _pcpay_ no _pctight_
+
+_pcpay_ task:
+    pay 2500 money do _pcpaid_ otherwise do _pcpoor_
+
+_pctight_ task:
+	say 1013
+    remove log step 0
+    end quest
+
+_pcpaid_ task:
+	say 1014
+	infect player as werewolf
+	give pc nothing
+    remove log step 0
+	log 1011 step 1
+	end quest 
+
+_pcpoor_ task:
+	say 1003
+	remove log step 0
+	make pc ill with Witches'_Pox 
+	end quest 

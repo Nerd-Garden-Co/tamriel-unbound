@@ -1,0 +1,241 @@
+{
+  "format": "tuo-starting-sets",
+  "pack": "usable-starting-equipment",
+  "quests": {
+    "_STARTIB": 3,
+    "_STARTHD": 3
+  },
+  "fallback": [
+    [
+      "ShortBlade",
+      113
+    ],
+    [
+      "LongBlade",
+      120
+    ],
+    [
+      "BluntWeapon",
+      124
+    ],
+    [
+      "Axe",
+      128
+    ],
+    [
+      "Archery",
+      129
+    ]
+  ],
+  "sets": [
+    {
+      "classIndex": 0,
+      "name": "Mage",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 116,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "classIndex": 1,
+      "name": "Spellsword",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 119,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 2,
+      "name": "Battlemage",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 119,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 3,
+      "name": "Sorcerer",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 116,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "classIndex": 4,
+      "name": "Healer",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 124,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 5,
+      "name": "Nightblade",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 116,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 6,
+      "name": "Bard",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 116,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 7,
+      "name": "Burglar",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 114,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "classIndex": 8,
+      "name": "Rogue",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 119,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 9,
+      "name": "Acrobat",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 116,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 10,
+      "name": "Thief",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 116,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 11,
+      "name": "Assassin",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 120,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 12,
+      "name": "Monk",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 115,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "classIndex": 13,
+      "name": "Archer",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 130,
+          "material": 0
+        },
+        {
+          "group": "Weapons",
+          "templateIndex": 127,
+          "material": 1
+        },
+        {
+          "group": "Weapons",
+          "templateIndex": 131,
+          "material": 0,
+          "stackCount": 24
+        }
+      ]
+    },
+    {
+      "classIndex": 14,
+      "name": "Ranger",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 127,
+          "material": 1
+        }
+      ]
+    },
+    {
+      "classIndex": 15,
+      "name": "Barbarian",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 126,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 16,
+      "name": "Warrior",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 118,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "classIndex": 17,
+      "name": "Knight",
+      "items": [
+        {
+          "group": "Weapons",
+          "templateIndex": 120,
+          "material": 0
+        }
+      ]
+    }
+  ]
+}

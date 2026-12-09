@@ -1,0 +1,28 @@
+{
+  "format": "tuo-pack",
+  "name": "adoring-fans",
+  "title": "Adoring Fans",
+  "version": "1.0",
+  "author": "Harbinger451",
+  "licence": "permission granted (the owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "quests",
+  "switch": {
+    "default": true,
+    "description": "Harbinger451's Adoring Fans: at 40 commoner rep some commoners become fans, one may follow you, heals and motivates once a day; lost at legal rep -40 or vampirism. Needs Quest Actions Extension's vitals actions (Nexus 891)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "3 quests and the QuestList-AdoringFans table, verbatim out of the shipped archive",
+    "terms": "Permission granted to Tamriel Unbound by the author (the owner's record 2026-11-29, DIRECTIVE 40: permission recorded on all mods)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/891"
+  },
+  "registry": {
+    "takes": "the 3 ADORINGF01-03 quests and QuestList-AdoringFans.txt, verbatim; the readme beside them",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped .zip Adoring Fans-891-1-0-1734434866 (sha256 0837cc7d45a00f64...), QuestPacks/Harbinger451/AdoringFans Quests/ flattened to Quests/",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40) - RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) until quoted",
+    "slice": "MB-Q2 (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

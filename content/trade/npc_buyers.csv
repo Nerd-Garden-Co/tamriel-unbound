@@ -1,0 +1,18 @@
+place_type,title,faction,dialogue_bank,stands_at,pays_in,note
+city,provisioner,merchants,provisioner,shop:general,gold,the general store's counter
+city,steward,crown,steward,palace,gold,the palace - luxuries
+village,provisioner,merchants,provisioner,tavern,gold,the tavern keeper
+hamlet,provisioner,merchants,provisioner,tavern,gold,
+castle,steward,crown,steward,keep,gold,the manor or keep door
+fort,quartermaster,crown,quartermaster,gate,gold,the fort's gate / the town watch house; a port garrison speaks for the Northwest Fleet
+temple,abbot,temple,abbot,nave,gold,
+hall:fighters,guildmaster,guild,guildmaster.fighters,hall,gold,
+hall:mages,guildmaster,guild,guildmaster.mages,hall,gold,
+hall:thieves,guildmaster,guild,guildmaster.thieves,hall,gold,
+hall:tuo,guildmaster,guild,guildmaster.tuo,hall,gold,
+mine,mineReeve,merchants,mineReeve,mouth,gold|metal:iron,pays in ore as well as gold
+farm,farmReeve,commoners,farmReeve,door,gold|grain,the farm's own grain
+port,harbourmaster,crown,harbourmaster,office,gold,exists (the board's own voice)
+lighthouse,lampkeeper,crown,lampkeeper,tower,gold,portHost's lightkeeper
+camp:lawful,sutler,camp,sutler.lawful,edge,gold,
+camp:bandit,sutler,camp,sutler.bandit,edge,gold,

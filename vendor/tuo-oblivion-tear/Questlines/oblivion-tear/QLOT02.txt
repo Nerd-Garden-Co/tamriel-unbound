@@ -1,0 +1,186 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 2 of 8 - the rumours. Started by the line's runner: Idrenn's letter
+-- by courier, then a tavern in another town where a frightened woman sells ash-sigils to anyone who asks the right
+-- way. One `ask` (coin or pressure), two outcomes; the Wardkeepers hear of the pressure on the sheet's standing.
+-- What she tells is RUMOUR - the name of the coven's meeting place; the line treats it as such until step 3 proves it.
+Quest: QLOT02
+DisplayName: What the Tavern Knows
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>       Idrenn Saule has stopped waiting for word from
+<ce>                        the taverns.
+
+QuestComplete:  [1004]
+<ce>       "For a name," Idrenn says, and counts _gold_ gold
+<ce>                     into your hand.
+
+QuestLogEntry:  [1010]
+%qdt:
+ Idrenn Saule has written: someone at _tavern_ in
+ __tavern_ sells ash-sigils, the mark the Scions of
+ the Razor wear. I am to find out where the Scions
+ meet, and bring the name to Idrenn at _temple_
+ in __temple_.
+
+Message:  1011
+%pcn,
+
+     The sigils the Scions burn into their palms
+ are sold, not made. A tapster at _tavern_ in
+ __tavern_ sells them under the counter. Ask her
+ where they are carried to. Gently, if you can.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>         A temple runner in grey finds you on the road
+<ce>        and hands over a letter sealed with candle-wax.
+
+Message:  1013
+<ce>       Vessa Dunmoor wipes the same cup three times
+<ce>       before she looks at you. "Sigils? I sell what
+<ce>       people buy. Ash and a stamp. Harmless."
+<ce>
+<ce>       She lowers her voice. "The ones who buy them go
+<ce>       somewhere after. I know where. I would rather
+<ce>                     not have known."
+
+Message:  1014
+Idrenn Saule? The Wardkeeper. She has been asking after a tapster.
+<--->
+Ash-sigils? Some fool's fashion. They burn them into their hands.
+<--->
+They say the Scions pay the tapster at _tavern_ well, and frighten her better.
+
+Message:  1015
+%qdt:
+ Vessa Dunmoor told me where the Scions of the
+ Razor carry their sigils: a circle in the deep
+ places, where they chant for Dagon. Idrenn Saule
+ is waiting for the name at _temple_ in __temple_.
+
+Message:  1030
+<ce>        "You want the place. What is it worth to you,
+<ce>                 and what is it worth to me?"
+
+Message:  1031
+Buy her a drink, and the next one, and wait.
+
+Message:  1032
+Lean on the counter and let her see the blade.
+
+Message:  1040
+<ce>       Two cups later Vessa draws a circle in spilled
+<ce>       ale and a line beneath it. "Under there," she
+<ce>       says. "A circle of braziers in the deep places.
+<ce>       They call it the Ember Hall. Do not tell them who
+<ce>                       told you."
+
+Message:  1041
+<ce>        Vessa goes white and very quick. "A circle of
+<ce>       braziers in the deep places. They call it the
+<ce>       Ember Hall. That is all I know, that is all I
+<ce>       know." She does not look at you again, and the
+<ce>                room has gone quiet.
+
+Message:  1042
+<ce>       "The tapster," Idrenn says. "I heard how you asked
+<ce>        her. The Order keeps a door shut, %pcf. It does
+<ce>        not frighten tavern women. Next time, buy the
+<ce>        drink." She pays all the same. "The Ember Hall.
+<ce>                   I know the name."
+
+Message:  1043
+<ce>        "The Ember Hall." Idrenn writes it down. "An old
+<ce>        name for an old place. You asked her kindly; the
+<ce>        Order will remember that. Rest. The next letter
+<ce>                      will not be gentle."
+
+Message:  1044
+<ce>         "Not yet, %pcf. Bring me the name of the place
+<ce>                    and we will talk."
+
+-- Symbols used in the QRC file:
+--
+--               %pcf occurs 2 times.
+--               %pcn occurs 1 time.
+--               %qdt occurs 2 times.
+--             _gold_ occurs 1 time.
+--           _tavern_ occurs 3 times.
+--          __tavern_ occurs 2 times.
+--           _temple_ occurs 3 times.
+--          __temple_ occurs 3 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+Person _vessa_ group Resident1 anyInfo 1014
+
+Place _temple_ remote temple
+Place _tavern_ remote tavern
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	ql name _vessa_ Vessa_Dunmoor
+	place npc _idrenn_ at _temple_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	place npc _vessa_ at _tavern_
+	start timer _wait_
+
+_met_ task:
+	clicked npc _vessa_
+	say 1013
+	ask 1030 choices 1031 _tocoin_ 1032 _topress_
+
+variable _tocoin_
+variable _topress_
+
+_coinway_ task:
+	when _tocoin_
+	say 1040
+	log 1015 step 1
+	start task _told_
+
+_pressway_ task:
+	when _topress_
+	say 1041
+	log 1015 step 1
+	start task _told_
+
+variable _told_
+
+_spoke_ task:
+	clicked npc _idrenn_
+
+_notyet_ task:
+	when _spoke_ and not _told_
+	say 1044
+	clear _spoke_ _notyet_
+
+_paidcoin_ task:
+	when _spoke_ and _tocoin_
+	say 1043
+	outcome _kindly_
+	give pc _gold_
+	end quest
+
+_paidpress_ task:
+	when _spoke_ and _topress_
+	say 1042
+	outcome _pressed_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

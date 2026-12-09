@@ -1,0 +1,116 @@
+Quest: AZCULTEXITDEXTERIORS_BOUNTYH
+    DisplayName: SIGIL Bounty Hunters (Near Ruins)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> A group of bounty hunters has found their targets
+<ce> specified by the customer. The battle is about to begin.
+
+QBN: 
+Foe _b1_ is Bounty_Hunter	
+Foe _b2_ is Bounty_Hunter	
+Foe _b3_ is Bounty_Hunter	
+Foe _b4_ is Bounty_Hunter	
+Foe _t1_ is Thief
+Foe _t2_ is Rogue
+Foe _t3_ is Burglar
+
+Clock _cooldown_ 00:32
+Clock _wave_ 00:01
+Clock _talking_ 00:00
+
+---- Quest startup
+start timer _talking_
+start timer _cooldown_
+start timer _wave_
+create foe _b1_ every 0 minutes 1 times with 100% success
+create foe _b2_ every 0 minutes 1 times with 100% success
+create foe _b3_ every 0 minutes 1 times with 100% success
+create foe _b4_ every 0 minutes 1 times with 100% success
+change foe _b1_ infighting true
+change foe _b2_ infighting true
+change foe _b3_ infighting true
+change foe _b4_ infighting true
+change foe _b1_ team 1
+change foe _b2_ team 1
+change foe _b3_ team 1
+change foe _b4_ team 1
+
+_talking_ task:
+    say 1020
+
+_cooldown_ task:
+    remove foe _b1_
+    remove foe _b2_
+    remove foe _b3_
+    remove foe _b4_
+    remove foe _t1_
+    remove foe _t2_
+    remove foe _t3_
+    end quest
+
+_wave_ task:
+    create foe _t1_ every 0 minutes 1 times with 100% success
+    create foe _t2_ every 0 minutes 1 times with 100% success
+    create foe _t3_ every 0 minutes 1 times with 100% success
+    change foe _t1_ infighting true
+    change foe _t2_ infighting true
+    change foe _t3_ infighting true
+    change foe _t1_ team 0
+    change foe _t2_ team 0
+    change foe _t3_ team 0
+
+_injury1_ task:
+    injured _b1_
+    cast Orc_Strength spell on _b1_
+    cast Troll's_Blood spell on _b1_
+    cast Heal spell on _b1_
+    cast Feet_of_Notorgo spell on _b1_
+
+_injury2_ task:
+    injured _b2_
+    cast Orc_Strength spell on _b2_
+    cast Troll's_Blood spell on _b2_
+    cast Heal spell on _b2_
+    cast Feet_of_Notorgo spell on _b2_
+
+_injury3_ task:
+    injured _b3_
+    cast Orc_Strength spell on _b3_
+    cast Troll's_Blood spell on _b3_
+    cast Heal spell on _b3_
+    cast Feet_of_Notorgo spell on _b3_
+
+_injury4_ task:
+    injured _b4_
+    cast Orc_Strength spell on _b4_
+    cast Troll's_Blood spell on _b4_
+    cast Heal spell on _b4_
+    cast Feet_of_Notorgo spell on _b4_
+
+_injury5_ task:
+    injured _t2_
+    cast Troll's_Blood spell on _t2_
+    cast Feet_of_Notorgo spell on _t2_
+    cast Heal spell on _t2_
+
+_injury6_ task:
+    injured _t1_
+    cast Feet_of_Notorgo spell on _t1_
+    cast Troll's_Blood spell on _t1_

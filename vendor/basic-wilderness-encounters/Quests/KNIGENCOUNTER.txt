@@ -1,0 +1,209 @@
+Quest: KNIGENCOUNTER
+DisplayName: Basic Wilderness Encounters - Friendly Knights
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is watching you!
+<--->
+<ce> You can't help but think this might be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+Message:  1019
+<ce> Well met, friend! Boy are you in the wrong place at the
+<ce> wrong time, we're hunting a viscious band of monsters that
+<ce> have been rampaging through this locale. The signs indicate
+<ce> they could be back through here any minute. Make yourself
+<ce> scarce and get as far away as possible, or stay here with
+<ce> us. Debatable which is the safer option for you...
+<ce> so take your chances as you see fit.
+<--->
+<ce> You better run, fool!
+<ce> A pack of marauding monsters has been tracking us for days!
+<ce> We can run no longer - we make our last stand here!
+<--->
+<ce> What do you want? Can't you see we're busy monster hunting!
+<ce> There's a particularly pernicious pack of them round here!
+<ce> Somewhere!
+
+QBN:
+
+Foe _2knight_ is 2 Knight
+Foe _3knight_ is 3 Knight
+Foe _4knight_ is 4 Knight
+Foe _2battlemage_ is 2 Battle_mage
+Foe _3battlemage_ is 3 Battle_mage
+Foe _4battlemage_ is 4 Battle_mage
+Foe _2giant_ is 2 Giant
+Foe _2dragonling_ is 2 Dragonling
+Foe _2harpy_ is 2 Harpy
+Foe _2spriggan_ is 2 Spriggan
+Foe _3nymph_ is 3 Nymph
+Foe _4centaur_ is 4 Centaur
+Foe _2landdreugh_ is 2 Land_Dreugh
+
+Clock _wait_ 00:02 00:05
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+    say 1017
+    restrain foe _2knight_
+    restrain foe _3knight_
+    restrain foe _4knight_
+    restrain foe _2battlemage_
+    restrain foe _3battlemage_
+    restrain foe _4battlemage_
+    start timer _timeout_
+	pick one of _2knights_ _3knights _4knights_ _2battlemages_ _3battlemages_ _4battlemages_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+_2knights_ task:
+	create foe _2knight_ every 0 minutes 1 times with 100% success
+
+_3knights task:
+	create foe _3knight_ every 0 minutes 1 times with 100% success
+
+_4knights_ task:
+	create foe _4knight_ every 0 minutes 1 times with 100% success
+
+_2battlemages_ task:
+	create foe _2battlemage_ every 0 minutes 1 times with 100% success
+
+_3battlemages_ task:
+	create foe _3battlemage_ every 0 minutes 1 times with 100% success
+
+_4battlemages_ task:
+	create foe _4battlemage_ every 0 minutes 1 times with 100% success
+
+_click2knight_ task:
+    clicked foe _2knight_
+
+_click3knight_ task:
+    clicked foe _3knight_
+
+_click4knight_ task:
+    clicked foe _4knight_
+
+_click2battlemage_ task:
+    clicked foe _2battlemage_
+
+_click3battlemage_ task:
+    clicked foe _3battlemage_
+
+_click4battlemage_ task:
+    clicked foe _4battlemage_
+
+_clickknights_ task:
+    when _click2knight_ or _click3knight_ or _click4knight_ or _click2battlemage_ or _click3battlemage_ or _click4battlemage_
+
+_wound2knight_ task:
+    injured _2knight_
+
+_wound3knight_ task:
+    injured _3knight_
+
+_wound4knight_ task:
+    injured _4knight_
+
+_wound2battlemage_ task:
+    injured _2battlemage_
+
+_wound3battlemage_ task:
+    injured _3battlemage_
+
+_wound4battlemage_ task:
+    injured _4battlemage_
+
+_woundknights_ task:
+    when _wound2knight_ or _wound3knight_ or _wound4knight_ or _wound2battlemage_ or _wound3battlemage_ or _wound4battlemage_
+
+_talkknights_ task:
+    when _clickknights_ and not _woundknights_
+    say 1019
+    start timer _wait_
+
+variable _wait_
+
+_desert_ task:
+    climate base desert
+
+_desertencounter_ task:
+    when _desert_ and _wait_
+    pick one of _2dragonlings_ _2harpies_ _3nymphs_ _4centaurs_ _2landdreughs_
+
+_mountain_ task:
+    climate base mountain
+
+_mountainencounter_ task:
+    when _mountain_ and _wait_
+    pick one of _2giants_ _2dragonlings_ _2harpies_ _2spriggans_ _3nymphs_ _4centaurs_
+
+_temperate_ task:
+    climate base temperate
+
+_temperateencounter_ task:
+    when _temperate_ and _wait_
+    pick one of _2giants_ _2dragonlings_ _2harpies_ _2spriggans_ _3nymphs_ _4centaurs_
+
+_swamp_ task:
+    climate base swamp
+
+_swampencounter_ task:
+    when _swamp_ and _wait_
+    pick one of _2dragonlings_ _2harpies_ _2spriggans_ _3nymphs_ _4centaurs_ _2landdreughs_
+
+variable _2giants_
+variable _2dragonlings_
+variable _2harpies_
+variable _2spriggans_
+variable _3nymphs_
+variable _4centaurs_
+variable _2landdreughs_
+
+_2giantsattack_ task:
+    when _2giants_
+   	create foe _2giant_ every 0 minutes 1 times with 100% success
+
+_2dragonlingsattack_ task:
+    when _2dragonlings_
+   	create foe _2dragonling_ every 0 minutes 1 times with 100% success
+
+_2harpiesattack_ task:
+    when _2harpies_
+   	create foe _2harpy_ every 0 minutes 1 times with 100% success
+
+_2spriggansattack_ task:
+    when _2spriggans_
+   	create foe _2spriggan_ every 0 minutes 1 times with 100% success
+
+_3nymphsattack_ task:
+    when _3nymphs_
+   	create foe _3nymph_ every 0 minutes 1 times with 100% success
+
+_4centaursattack_ task:
+    when _4centaurs_
+   	create foe _4centaur_ every 0 minutes 1 times with 100% success
+
+_2landdreughsattack_ task:
+    when _2landdreughs_
+   	create foe _2landdreugh_ every 0 minutes 1 times with 100% success
+
+_timeout_ task:
+    end quest 

@@ -1,0 +1,65 @@
+Quest: AZCULTEXITGRAVE_GENERICMAIN
+    DisplayName: SIGIL Generic Events Variant Selector (Near Graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:04
+Clock _eventtimecheck_ 00:01
+
+---- Quest startup
+    start timer _eventtimecheck_
+    start timer _cooldown_
+
+_eventtimecheck_ task:
+    setvar _eventtimepass_
+
+_desert_ task:
+    climate base desert
+
+_temperate_ task:
+    climate base temperate
+
+_mountain_ task:
+    climate base mountain
+
+_swamp_ task:
+    climate base swamp
+
+variable _eventtimepass_
+
+_cooldown_ task:
+    end quest
+
+_eventcheck1_ task:
+    when _eventtimepass_ and _mountain_ 
+    start quest AZCULTEXITGRAVE_MOUNTGENERIC
+
+_eventcheck2_ task:
+    when _eventtimepass_ and _temperate_ 
+    start quest AZCULTEXITGRAVE_TEMPERGENERIC
+
+_eventcheck3_ task:
+    when _eventtimepass_ and _desert_ 
+    start quest AZCULTEXITGRAVE_DESERTGENERIC
+
+_eventcheck4_ task:
+    when _eventtimepass_ and _swamp_ 
+    start quest AZCULTEXITGRAVE_SWAMPGENERIC
+    

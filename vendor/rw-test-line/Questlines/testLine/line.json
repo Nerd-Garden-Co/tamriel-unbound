@@ -1,0 +1,52 @@
+{
+  "format": "tuo-storyline",
+  "version": 1,
+  "id": "testLine",
+  "group": "intro",
+  "tier": 2,
+  "title": "The Tester's Errand",
+  "lead": "A conjurer of the Mages Guild wants a stranger to carry a word and keep a secret.",
+  "giver": "Aldis Venn, a conjurer of the Mages Guild",
+  "opens": { "level": 3, "online": true },
+  "steps": [
+    { "quest": "RWTL01", "title": "A Word Carried" },
+    { "quest": "RWTL02", "title": "A Secret Kept", "needs": [] }
+  ],
+  "sheets": {
+    "RWTL01": {
+      "quest": "RWTL01", "tier": 2,
+      "objectives": [
+        { "id": "meet", "text": "Meet Aldis Venn at _hall_ in __hall_", "open": { "task": "_courier_" }, "done": { "task": "_met_" }, "mark": "_hall_" }
+      ],
+      "success": "met",
+      "outcomes": [
+        { "id": "met", "text": "Aldis Venn told you what word to carry.", "on": { "task": "_met_" }, "pay": "standard" },
+        { "id": "failed", "text": "Aldis Venn left _hall_ without you.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    },
+    "RWTL02": {
+      "quest": "RWTL02", "tier": 2,
+      "objectives": [
+        { "id": "meet", "text": "Meet Aldis Venn at _hall_ in __hall_", "open": { "task": "_courier_" }, "done": { "task": "_met_" }, "mark": "_hall_" },
+        { "id": "decide", "text": "Decide whether the secret is kept or sold", "open": { "task": "_met_" }, "done": { "any": [ { "task": "_keepway_" }, { "task": "_sellway_" } ] } }
+      ],
+      "branches": [
+        { "id": "secret", "text": "Keep the conjurer's secret, or sell it to the Guild's rival?", "choices": [
+          { "id": "keep", "text": "Keep it", "sets": "_tokeep_" },
+          { "id": "sell", "text": "Sell it", "sets": "_tosell_" }
+        ] }
+      ],
+      "outcomes": [
+        { "id": "keep", "text": "You kept Aldis Venn's secret, and the Guild paid for a tongue that holds.", "on": { "task": "_keepway_" }, "pay": "standard", "standing": { "The_Mages_Guild": 5 }, "named": { "name": "The Tester's Blade", "kind": "weapon", "base": "Longsword" } },
+        { "id": "sell", "text": "You sold the secret. The rival paid well, and the Guild heard of it.", "on": { "task": "_sellway_" }, "pay": "greater", "standing": { "The_Mages_Guild": -3 } },
+        { "id": "failed", "text": "Aldis Venn stopped waiting for your answer.", "on": { "ended": true }, "pay": "none", "failure": true }
+      ]
+    }
+  },
+  "offers": [ { "kind": "board" }, { "kind": "courier", "delay": [1, 2] } ],
+  "rewards": {
+    "RWTL02": { "*": { "recipes": ["smith.test-ingot"] }, "keep": { "marks": 25 } }
+  },
+  "service": { "witness": {}, "title": "tester", "titleAt": 1 },
+  "ladder": { "guild": "MagesGuild", "rank": 2 }
+}

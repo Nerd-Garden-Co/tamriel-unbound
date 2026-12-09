@@ -1,0 +1,107 @@
+Quest: AZCULTNEW_MERCHANTAMB
+DisplayName: SIGIL New Encounter - Thugs and a Lonely Peddler  
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                   Heaven be praised for such help!
+<ce>
+<ce>           %oth, I owe you a debt of gratitude. I will tell
+<ce>        my friends in the trade business about you and I think
+<ce>      word of your bravery will get you a much easier discount.
+<ce>         I don't have much with me at the moment and some of
+<ce>        the merchandise was broken during the battle, but keep
+<ce>          the Potion of Stamina. You need it more than I do.
+<ce>
+<ce>                            %god bless you!
+
+Message:  1020
+<ce>        A small group of bandits consisting of a human, an orc
+<ce>       and two lizardmen ambushed a peddler. He probably wasn't
+<ce>                         their first victim.
+<ce>
+<ce>        Of the whole group, only the orc is well equipped for
+<ce>         open combat. Whether you help the merchant or not is
+<ce>             up to you, but if you do it should pay off.
+
+QBN:
+Item _item_ potion key 221871
+Person _merchant_ faction The_Merchants
+Foe _mer_ is Warrior
+Foe _bn1_ is Orc_sergeant
+Foe _bn2_ is 2 Lizard_Man	
+Foe _bn3_ is Rogue
+
+Clock _cooldown_ 00:25
+
+---- Quest startup
+    start timer _cooldown_
+    say 1020
+    create foe _mer_ every 0 minutes 1 times with 100% success
+    create foe _bn1_ every 0 minutes 1 times with 100% success
+    create foe _bn2_ every 0 minutes 1 times with 100% success
+    create foe _bn3_ every 0 minutes 1 times with 100% success
+    cast Shield spell on _mer_
+    cast Nimbleness spell on _mer_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _mer_ infighting true
+    change foe _mer_ team 1
+    change foe _bn1_ infighting true
+    change foe _bn1_ team 0
+    change foe _bn2_ infighting true
+    change foe _bn2_ team 0
+    change foe _bn3_ infighting true
+    change foe _bn3_ team 0
+    clear _teamfight_
+
+_cooldown_ task:
+    end quest
+
+_injury1_ task:
+    injured _mer_
+    cast Troll's_Blood spell on _mer_
+    clear _injury1_
+
+_injury2_ task:
+    injured _bn1_
+    cast Troll's_Blood spell on _bn1_
+    cast Feet_of_Notorgo spell on _bn1_
+
+_injury3_ task:
+    injured _bn3_
+    cast Orc_Strength spell on _bn3_
+
+_kill1_ task:
+    killed _bn1_
+
+_kill2_ task:
+    killed _bn2_
+
+_kill3_ task:
+    killed _bn3_
+
+_killsun_ task:
+    killed _mer_
+    end quest
+
+_success_ task:
+    when _kill1_ and _kill2_ and _kill3_
+    give pc _item_
+    remove foe _mer_
+    change repute with _merchant_ by +2
+    end quest
+

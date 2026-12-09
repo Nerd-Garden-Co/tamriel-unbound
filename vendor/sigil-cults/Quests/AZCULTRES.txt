@@ -1,0 +1,37 @@
+Quest: AZCULTRES
+DisplayName: SIGIL Main Reset Hub
+
+QRC:
+
+QuestorOffer:  [1000]
+
+RefuseQuest:  [1001]
+<ce>           
+
+AcceptQuest:  [1002]
+<ce>           
+
+QuestFail:  [1003]
+<ce>                     
+
+QuestComplete:  [1004]
+<ce>                 
+ 
+
+QBN:
+
+Clock _cooldown_ 06:00
+
+---- Quest startup
+
+start timer _cooldown_
+
+variable _act_
+
+_cooldown_ task:
+    setvar _act_ 
+
+_exitsCity_ task:
+    when _act_
+	start quest AZCULTSTART
+    end quest

@@ -1,0 +1,274 @@
+Quest: TEMPLE7
+DisplayName: Envoy to Fighters Guild
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>           Nice to see you, %pcn. My name is _questgiver_.
+<ce>         Your help with solving the problems of __questgiver_
+<ce>              is becoming more and more valuable to us.
+<ce>
+<ce>              I suppose that a new diplomatic mission to
+<ce>              the Fighters Guild can be assigned to you.
+<ce>        We have important documents that bring a considerable
+<ce>          risk to the courier each time we send the package.
+<ce>                 Are you interested in this mission?
+
+RefuseQuest:  [1001]
+<ce>                  Someone else will take the package
+<ce>                      and get the job done, %ra.
+                                     <--->
+<ce>                            Ehhh, go away.
+
+AcceptQuest:  [1002]
+<ce>          Great. Your task will lead you to _guild_, located
+<ce>     in __guild_ nearby. _merc_, a Fighters Guild representative,
+<ce>             will take your package and that will be all.
+<ce>
+<ce>       However, shady criminal lords of the Thieves Guild have
+<ce>        their own interest in the package. Expect intruders at
+<ce>      any point. _merc_ will not test your loyalty. Instead, he
+<ce>      needs someone else from __questgiver_ to accompany you, so
+<ce>        brother _bro_ will travel too. Pick him up in _tavern_
+<ce>                          before traveling.
+<ce>                I hope you make it in one piece, %ra.
+
+QuestFail:  [1003]
+<ce>          You're either a really bad courier or a traitor to
+<ce>           __questgiver_. Our council is losing confidence
+<ce>                            in you, %pct.
+
+QuestComplete:  [1004]
+<ce>        Awesome! I have been anticipating your success, %pcn.
+<ce>          Our council will discuss your future withoptimism.
+
+RumorsDuringQuest:  [1005]
+ I heard that __questgiver_ is trying to improve its standing with the Fighters Guild, probably
+ for the sake of getting better and cheaper soldiers for dangerous work.
+
+RumorsPostFailure:  [1006]
+ Everyone in __questgiver_ is shaming some poor %ra. Some people in the Fighters Guild also
+ seem to be doing the same.
+
+RumorsPostSuccess:  [1007]
+ Mercenaries and clerics of __questgiver_ have been more active recently. I even noticed some
+ Fighters Guild members visiting the temple for blessings before life threatening missions.
+
+QuestorPostSuccess:  [1008]
+<ce>                   Nice to see you, %pcn. Of course
+<ce>               I remember you after the previous envoy.
+
+QuestorPostFailure:  [1009]
+<ce>                 Ohhh, I still have a headache after
+<ce>               your failure. One more such big failure
+<ce>                     and we will kick you out of
+<ce>                            __questgiver_.
+
+Message:  1010
+%qdt: 
+ _questgiver_ wants me to deliver a special package 
+ to a nearby pick up point in _guild_ located in
+ __guild_ area. Thieves Guild operatives can and will
+ interfere, so I must be prepared. But first, I must
+ accompany _bro_ in _tavern_ to deliver a package to
+ _merc_. I have =timer_ days in total.
+
+Message:  1011
+<ce>                                %pcn,
+<ce>
+<ce>            We know about your affairs with __questgiver_.
+<ce>         _bro_ is our hostage in _house1_. You must come here
+<ce>       with the package and we will discuss your next actions.
+<ce>
+<ce>                    Be quick or _bro_ will suffer.
+
+Message:  1012
+<ce>       [You notice that _bro_ is not in _tavern_ at the moment.
+<ce>       It is probably best to wait outside, near the entrance.]
+
+Message:  1013
+<ce>            A shady figure in a green cloak silently walks
+<ce>            straight to you and holds out a small letter.
+<ce>               Your questions are met with silence and
+<ce>                            a blank smile.
+
+Message:  1014
+%qdt:
+ I must deal with _thief_ to rescue local fellow
+ _bro_ in _house1_ and proceed to the next part
+ of my mission, directly to _guild_ 
+ in __guild_.
+ Still, =timer_ days to go
+
+Message:  1015
+<ce>             Come here, %ra. The package you're currently
+<ce>           holding in that sack would be very useful to the
+<ce>           Thieves Guild in %crn. You give us the package,
+<ce>                we release _bro_ and your actions will
+<ce>                     be remembered in a good way.
+<ce>                  Or you may try to play a tough one
+<ce>                    and get yourself killed, hehe.
+<ce>
+<ce>                [Do you choose to give the package to
+<ce>                   _thief_ or fight your way out?]
+
+Message:  1016
+<ce>                          Good choice, %pcn.
+<ce>           Now you and _bro_ can walk free out of _house1_.
+<ce>       Ohh and before you leave, take this enchanted _reward2_
+<ce>       for your cooperation, compliments of the Thieves Guild.
+
+Message:  1017
+<ce>               Ehhh, not a very good choice, %pcn, but
+<ce>        at least I can take possessions from your dead bodies
+
+Message:  1018
+<ce>                [You manage to kill _thief_. Now it is
+<ce>            time to rescue _bro_ and get out of _house1_.]
+
+Message:  1019
+<ce>            Dear %pcn, I cannot find the words to express
+<ce>          the depth of my gratitude for saving my life from
+<ce>             those outlaws! Nevertheless, we must quickly
+<ce>             proceed to __guild_ and meet up with _merc_.
+
+Message:  1020
+<ce>           It is marvelous to see both you and _bro_ coming
+<ce>         to _guild_ in one piece. We already know about this
+<ce>            kidnapping and informed %crn court about this.
+<ce>               [You give _package_ to _merc_ and _bro_
+<ce>            started to discuss different contract details.
+<ce>                       Your job here is done.]
+
+Message:  1021
+%qdt:
+ Feels like my job is done. I need to hurry back 
+ to meet up with _questgiver_ in __house1_.
+
+Message:  1022
+<ce>              What are you doing here alone and without
+<ce>                _bro_? Go away and do not come without
+<ce>                                _bro_.
+<ce>
+<ce>           I need HIM to discuss the contract. Without HIS
+<ce>                     words nothing will be done.
+
+QBN:
+Item _reward_ gold
+Item _reward1_ potion
+Item _package_ large_sack
+Item _letter_ letter used 1011
+Item _reward2_ magic_item
+
+Person _questgiver_ group Questor male
+Person _bro_ faction Generic_Temple male
+Person _thief_ faction The_Thieves_Guild
+Person _merc_ faction The_Fighters_Guild
+Place _guild_ remote magery
+Place _tavern_ local tavern
+Place _house1_ local house
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+Clock _timer2_ 00:06
+
+Foe _hum1_ is 1 Acrobat
+Foe _hum3_ is 1 Burglar
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    get item _package_
+    place npc _merc_ at _guild_
+    pc at _tavern_ set _trigger_
+
+variable _trigger_
+_messenger_ task:
+    when _trigger_
+    say 1012
+
+_messanger2_ task:
+    when _messenger_
+    start timer _timer2_
+
+_timer2_ task:
+    give pc _letter_ notify 1013
+    log 1014 step 1
+    place npc _thief_ at _house1_
+
+_junction1_ task:
+    clicked npc _thief_
+    prompt 1015 yes _give_ no _rescue_
+
+variable _give_
+variable _rescue_
+
+_give1_ task:
+    when _give_ and _junction1_
+    say 1016
+    get item _reward2_
+    make _reward2_ permanent
+    hide npc _thief_
+    change repute with _thief_ by +3
+    change repute with _questgiver_ by -3
+    change repute with _merc_ by -2
+    legal repute -3
+    end quest
+
+_rescue1_ task:
+    when _rescue_ and _junction1_
+    say 1017
+    hide npc _thief_
+    place foe _hum1_ at _house1_
+    cast Shield spell on _hum1_
+
+_slay1_ task:
+    killed _hum1_
+    say 1018
+    change repute with _thief_ by -2
+    place npc _bro_ at _house1_
+
+_resolved_ task:
+    clicked npc _bro_
+    add _bro_ face
+    say 1019
+    hide npc _bro_
+
+_ambushed_ task:
+    when _resolved_
+    create foe _hum3_ every 15 minutes 2 times with 35% success
+
+_click1_ task:
+    clicked npc _merc_
+
+_merctalk1_ task:
+    when _click1_ and _resolved_
+    say 1020
+    take _package_ from pc
+    log 1021 step 2
+    hide npc _merc_
+    drop _bro_ face
+
+_merctalk2_ task:
+    when _click1_ and not _resolved_
+    say 1022
+    clear _click1_
+
+_victory_ task:
+    when _merctalk1_ and _qgclicked_
+    give pc _reward_
+    give pc _reward1_
+    change repute with _questgiver_ by +2
+    change repute with _merc_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    change repute with _questgiver_ by -2
+    change repute with _merc_ by -2
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _merctalk1_
+    clear _qgclicked_ _clearclick_

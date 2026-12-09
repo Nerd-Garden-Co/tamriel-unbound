@@ -1,0 +1,29 @@
+{
+  "format": "tuo-pack",
+  "name": "free-rein",
+  "title": "Free Rein",
+  "version": "1.4",
+  "author": "RedRoryOTheGlen",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "textures",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Modern-TES horse riding - the reins, the gallop by token or stamina, the balk and the trample, the lean and the slope, the riding widget (archive 112389) and the mod's own 62 clips. The law runs from the mount rig and the pack ships switched on (Nexus 854)."
+  },
+  "online": "player",
+  "credits": {
+    "what": "62 riding-widget pictures (archive 112389), the mod settings and the assembly, verbatim out of `free rein.dfmod`",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "RedRoryOTheGlen (Nexus 854)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/854"
+  },
+  "registry": {
+    "takes": "the 62 pictures, the modsettings and the assembly byte for byte; the 62 clips as Ogg (every one Vorbis in the bundle, the packets whole, the container rebuilt around the vendored setup headers); the riding law restated off the IL (src/systems/freeRein/, crates/tuo-world/src/travel/transport/free_rein/), pinned both ends",
+    "upstream": "RedRoryOTheGlen",
+    "readFrom": "shipped archive `Free Rein-854-1-4-2026-09-12T00-24Z-rxSSknzmq`, bundle `Mods/free rein.dfmod` read with the client's own unityBundle.js",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 42: permission granted for every E:\\Mods2 mod); the author's own words are not in the archive",
+    "slice": "M2-8 (DIRECTIVE 42 g) - vendored; M2-8b - the law, the clips, the 55 keys classified (DIRECTIVE 47); the hosts over HORSE-1's riders seam are M2-8b's Shared lines",
+    "sourceRecord": "-"
+  }
+}

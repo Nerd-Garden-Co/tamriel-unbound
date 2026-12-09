@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "new-canon-locations",
+  "title": "New Canon Locations",
+  "version": "0.38",
+  "author": "author not named in the archive (Nexus 83)",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "world",
+  "switch": { "default": true, "description": "Twenty-two towns, forts and dungeons of the Bay's wider canon placed in their regions - Camlorn, Farrun, Evermore, Elinhir, Dragonstar, Belkarth, Cloud Spring, King's Guard, Dunlain Falls, Heldorn Mount and twelve more (Nexus 83)." },
+  "online": "player",
+  "credits": {
+    "what": "The twenty-two new-location files (WorldData/locationnew-<name>-<region>.json) byte for byte as the archive ships them",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "the mod's author (Nexus 83, not named in the archive)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/83"
+  },
+  "registry": {
+    "takes": "the 22 `locationnew-*-<region>.json` files (18 towns and hamlets, 4 stand-alone dungeons; 3,852 buildings, 114 dungeon blocks), byte for byte, read by the world-data door as a mod's loose WorldData",
+    "upstream": "author not named in the archive (Nexus 83; MODS-PLAN names Uncanny_Valley from memory, unconfirmed)",
+    "readFrom": "shipped `.zip` `New Canon Locations-83-0-38-1617653335` (Nexus 83), the loose WorldData files copied",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-W (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

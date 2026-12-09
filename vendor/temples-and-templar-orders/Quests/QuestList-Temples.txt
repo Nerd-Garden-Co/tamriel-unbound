@@ -1,0 +1,44 @@
+--AzimovHaas Quest Pack - part dedicated to Temples
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+TEMPLE1, HolyOrder, M, 0, 0, a quest to liquidate a local cultist 
+TEMPLE2, HolyOrder, M, 2, 0, a quest to commense funeral rites in a remote crypt
+TEMPLE3, HolyOrder, M, 0, 0, a quest to provide guidance for potential converts 
+TEMPLE4, HolyOrder, M, 1, 0, a quest to deal with trader dabbling in cursed items 
+TEMPLE5, HolyOrder, M, 0, 0, a quest to increase relations between temple and mages guild 
+TEMPLE6, HolyOrder, M, 1, 0, a quest to defeat a dark champion 
+TEMPLE7, HolyOrder, M, 0, 0, a quest to increase relations between temple and fighters guild 
+TEMPLE8, HolyOrder, M, 0, 0, a quest to conduct a piligrimage
+TEMPLE9, HolyOrder, M, 4, 0, a quest to rescue monk who is imprisoned by daedra lord 
+TEMPLE10, HolyOrder, M, 1, 0, a quest to solve a case of persistent ghost
+TEMPLE11, HolyOrder, M, 4, 0, a quest to protect a hamlet from vampiric raid 
+TEMPLE12, HolyOrder, M, 1, 0, a quest to meet with tinker and deliver device to mystic
+TEMPLE13, HolyOrder, M, 1, 0, a quest to deal with maddened templars 
+TEMPLE14, HolyOrder, N, 0, 0, a quest to deliver books (for non-members)
+TEMPLE15, HolyOrder, N, 0, 0, a quest to find two icons (for non-members)
+TEMPLET1, HolyOrder, T, 1, 0, a quest to gather ingridients for a special potion of scry into past 
+TEMPLET2, HolyOrder, T, 0, 0, a quest to pacify two escaped dragonlings
+TEMPLEA1, HolyOrder, A, 1, 0, a quest to gather information about local vampire cult 
+TEMPLEA2, HolyOrder, A, 0, 0, a quest to escort a renegade necromancer 
+TEMPLEK1, HolyOrder, K, 0, 0, a quest to liquidate a group of bandits
+TEMPLEK2, HolyOrder, K, 1, 0, a quest to deal with disease spreading spirit 
+TEMPLER1, HolyOrder, R, 0, 0, a quest to bewitch a patron of temple 
+TEMPLER2, HolyOrder, R, 1, 0, a quest to protect a priestess of Mara 
+TEMPLED1, HolyOrder, D, 1, 0, a quest to dispatch a daedra seductress 
+TEMPLED2, HolyOrder, D, 0, 0, a quest to collect two historical items from a gang 
+TEMPLES1, HolyOrder, S, 1, 0, a quest to rescue templar who is imprisoned in dungeon 
+TEMPLES2, HolyOrder, S, 0, 0, a quest to help healer with a garden 
+TEMPLEJ1, HolyOrder, J, 1, 0, a quest to destroy an enchanted atronach 
+TEMPLEJ2, HolyOrder, J, 0, 0, a quest to close a mental link between a monk and a harpy 
+TEMPLEZ1, HolyOrder, Z, 0, 0, a quest to resupply a rural shrine 
+TEMPLEZ2, HolyOrder, Z, 1, 0, a quest collect a important canvas from group of orcs 
+
+

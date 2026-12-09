@@ -1,0 +1,5 @@
+{
+  "what": "ThiefOverhaulFixer.Start writes these two 32-entry tables over PlayerActivate.openHours / closeHours (the DLL's two static blobs, read as data by dnfile): DFU's 25 entries for building types 0..24 with types 18..31 open 1 / close 0 (never open) in place of DFU's residences 6..18 and the ship's always-open row",
+  "openHours": [7, 8, 9, 8, 0, 9, 10, 10, 9, 6, 9, 11, 9, 9, 0, 0, 10, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  "closeHours": [22, 16, 19, 15, 25, 21, 19, 20, 18, 23, 23, 23, 20, 20, 25, 25, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}

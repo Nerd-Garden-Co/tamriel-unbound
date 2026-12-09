@@ -1,0 +1,53 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "varied-enemy-appearances",
+ "version": "1.3.1",
+ "law": "src/characters/foeVariation.js placedVariation (Rust crates/tuo-render/src/bodies/variation.rs placed_variation): one law, two placers",
+ "record": {
+  "placed_by": "rw",
+  "foe": "<mobile type id>",
+  "at": "[x, y, z] (room frame)",
+  "seed": "uint32 optional (rolled from the foe's number when absent)",
+  "scale": "[w, h, w] optional, each 0.25..1.75 (the mod's MaxScalePercent 75)",
+  "tint": "[r, g, b] optional, each 0..1 (a multiply, never brighter than white)",
+  "settings": "{}"
+ },
+ "note": "No asset of its own: the law scales and tints the foe's own billboard. A hand-placed foe that names scale/tint keeps them exactly; one that names only a seed rolls as the mod does; one that names nothing rolls from its number as a table-placed foe does.",
+ "textures": [],
+ "overrides": [
+  {
+   "id": "varied-enemy-appearances.override",
+   "kind": "foe-override",
+   "title": "Varied appearance (scale + tint)",
+   "law": "placedVariation(record, foeFacts, settings, seed32)",
+   "target": "the placed foe's own billboard - its scale about its feet and its tint on its batch",
+   "assets": [],
+   "settings": {
+    "scale": {
+     "type": "vec3",
+     "min": 0.25,
+     "max": 1.75,
+     "default": [
+      1,
+      1,
+      1
+     ]
+    },
+    "tint": {
+     "type": "rgb",
+     "min": 0,
+     "max": 1,
+     "default": [
+      1,
+      1,
+      1
+     ]
+    },
+    "seed": {
+     "type": "uint32",
+     "optional": true
+    }
+   }
+  }
+ ]
+}

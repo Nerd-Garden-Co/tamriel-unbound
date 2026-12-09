@@ -1,0 +1,589 @@
+-- Quest: Bards And Balladeers Quest BARDS006
+-- Edited for Daggerfall Unity by Harbinger451
+Quest: BARDS006
+DisplayName: Entertain a Party of Adventurers
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce> There's a tavern here in %reg looking for
+<ce> a bard to perform for a party of adventurers.
+<ce> Are you interested?
+<--->
+<ce> A tavern in %reg is looking for a bard
+<ce> to entertain a party of adventurers.
+<ce> I bet you'd be great for that?
+<--->
+<ce> A regional tavern is desperate for a good balladeer
+<ce> to entertain a party of adventurers.
+<ce> Perhaps you could give it a go?
+<--->
+<ce> I heard there's an inn here in %reg looking for
+<ce> a bard to entertain a party of adventurers.
+<ce> I bet you'd be perfect for that?
+
+RefuseQuest:  [1001]
+<ce> Maybe you're right, %pcf.
+<ce> These adventurer types can get a little boistrous.
+<--->
+<ce> It was only a suggestion.
+<ce> Don't bite my head off!
+<--->
+<ce> No.
+<ce> Me either.
+<--->
+<ce> Quite right, I suppose.
+<ce> I don't blame you, sounds like hard work.
+<--->
+<ce> Probably for the best, %pcf.
+<ce> You probably don't have the personality to hold
+<ce> the attention of a rowdy bunch of adventurers!
+
+AcceptQuest:  [1002]
+<ce> Go to _tavern_ in __tavern_, 
+<ce> This band of adventurers will
+<ce> be there for =traveltime_ days, 
+<ce> you might be able to earn some decent gold.
+<--->
+<ce> _tavern_ in __tavern_ needs a bard within
+<ce> the next =traveltime_ days to entertain this bunch of
+<ce> adventurers. Show 'em what you got and make some money. 
+<--->
+<ce> _tavern_ in __tavern_ is hosting a party
+<ce> of adventurers. They need some fresh talent
+<ce> to keep this group entertained
+<ce> for the next =traveltime_ days so 
+<ce> I'm sure you'll be welcomed.
+<--->
+<ce> Try _tavern_ in __tavern_,
+<ce> it's a popular watering hole so you shouldn't
+<ce> have a problem getting them to try you out.
+<ce> They have a band of trevelers staying there
+<ce> so you should be fine for the next =traveltime_ days.
+<--->
+<ce> Go to _tavern_ in __tavern_,
+<ce> They'll gladly let a new bard try out to keep
+<ce> these adventurers occupied.
+<ce> Get there within =traveltime_ days, I'm telling you... 
+<ce> You could make a mint!
+<--->
+<ce> _tavern_ in __tavern_ are in desperate
+<ce> need of bardic entertainment for these adventurers.
+<ce> Get there within =traveltime_ days, I'm telling you... 
+<ce> You could make a bundle!
+
+QuestFail:  [1003]
+<ce> The innkeeper shouts above the boos,
+<ce> "That was the worst performance I ever heard!"
+<--->
+<ce> The innkeeper angrily says,
+<ce> "That was terrible... truly terrible!
+<ce> I should charge you for the lost custom."
+<--->
+<ce> The innkeeper shouts above the boos,
+<ce> "That was a travesty... an absolute travesty!"
+<--->
+<ce> The innkeeper angrily shouts something at you,
+<ce> but you can't hear what he says over the boos and whistles!
+
+QuestComplete:  [1004]
+<ce> The innkeeper comes up to you and slaps you on the back,
+<ce> "Well done, %pcn! You gave it your best shot."
+<--->
+<ce> The innkeeper comes up to you and says to you cheerfully,
+<ce> "Well, that could have been a lot worse... good job!"
+<--->
+<ce> The innkeeper comes up to you and shakes your hand and says,
+<ce> "Good job, %pcn! You earned every penny for that performance!"
+<--->
+<ce> The innkeeper comes up to you and gives you a playful punch,
+<ce> "You gave it all you got and believe me, you deserve every penny!"
+
+RumorsDuringQuest:  [1005]
+_tavern_ are letting almost anyone perform there these days.
+<--->
+The bards are being kept busy at the moment.
+<--->
+During bad times, the people need entertaining. Needless to say, the bards are busier than ever.
+
+RumorsPostfailure:  [1006]
+I hear some %ra tried to pass themself off as a bard. These rubes never learn.
+<--->
+Some hapless %ra fancied themself as a bard in _tavern_. So bad... almost caused a riot.
+<--->
+There was a dreadful %ra bard in _tavern_ the other day. Tone deaf apparently.
+
+RumorsPostsuccess:  [1007]
+People were throwing money at some young bard at _tavern_ recently.
+<--->
+There was a talented %ra bard in _tavern_ the other day. The patrons couldn't get enough.
+<--->
+Some talented %ra bard was a sensation in _tavern_. Raked it in, they say.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I heard your performance went well. Good for you!
+<--->
+I heard your performance in _tavern_ was a success, %pcf. Well done!
+
+QuestorPostfailure:  [1009]
+Oh, it's you, %pcf. Heard your performance in _tavern_ didn't go down too well.
+<--->
+I heard your performance in _tavern_ was a bit of a flop. Oh well, better luck next time.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit _tavern_ of __tavern_ 
+and perform as a bard for a band of adventurers.
+I have =traveltime_ days to find the time to do it. I should
+talk to a Ranger called =adventurer1_, once I'm there.
+
+Message:  1011
+<ce> The leader of this group of aventurers is
+<ce> a Ranger called =adventurer1_. Talk to %g2
+<ce> when you get there.
+
+Message:  1012
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit _tavern_ of __tavern_ 
+and perform as a bard for a band of adventurers.
+I have =traveltime_ days to find the time to do it. I should
+talk to a Knight called =soldier1_, once I'm there.
+
+Message:  1013
+<ce> The leader of this group of aventurers is
+<ce> a Knight called =soldier1_. Talk to %g2
+<ce> when you get there.
+
+Message:  1014
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit _tavern_ of __tavern_ 
+and perform as a bard for a band of adventurers.
+I have =traveltime_ days to find the time to do it. I should
+talk to a Rogue called =rogue1_, once I'm there.
+
+Message:  1015
+<ce> The leader of this group of aventurers is
+<ce> a Rogue called =rogue1_. Talk to %g2
+<ce> when you get there.
+
+Message:  1016
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+recommended I visit _tavern_ of __tavern_ 
+and perform as a bard for a band of adventurers.
+I have =traveltime_ days to find the time to do it. I should
+talk to a Orc Warlord called =orc1_, once I'm there.
+
+Message:  1019
+<ce> Are you here to perform for me and my friends? 
+<--->
+<ce> Would you like to perform a ballad for my compatriots and I?
+<--->
+<ce> How about a ballad for me and the boys?
+<--->
+<ce> You look like a bard! Fancy performing for my adventurous band?
+
+Message:  1020
+<ce> The adventurer hands you some lyrics and you give them a quick read.
+<ce> You clear your throat as the tavern becomes quiet.
+<ce> You start to sing...
+<--->
+<ce> The adventurer hands you some lyrics and you give them a quick read.
+<ce> You ready yourself to perform as a hush descends on the tavern.
+<ce> You start to sing...
+<--->
+<ce> The adventurer hands you some lyrics and you give them a quick read.
+<ce> The tavern becomes quiet as you prepare to perform.
+<ce> You start to sing...
+<--->
+<ce> The adventurer hands you some lyrics and you give them a quick read.
+<ce> You could hear a pin drop as you ready yourself to perform.
+<ce> You start to sing...
+
+Message:  1017
+<ce> (Ballad Number Sixteen)
+<ce>
+ Merrily, merrily shall I live now
+ She shall curtsey and he shall bow
+ O'er the stream, lush flowerful bough
+ In the fields, the slave doth plough
+ Furrow not, my love, thy brow
+ The hog doth nuzzle with his sow
+ I am free, my love, art thou?
+ Swear not, my love, a sacred vow
+ Strange, I want to be with thou.
+
+Message:  1018
+<ce> (Ballad Number Seventeen)
+<ce>
+ All follow this, and come to dust
+ Her face was fair and round her bust
+ No law against love can be just
+ If thou likes, thou may call it lust
+ I despair about doing what I must
+ The sword in the scabbard doth rust
+ There is no love where there is no trust
+ To the bright sky winged birds do thrust
+ Perhaps my song fills thee with disgust
+ To be strong, my love, thou must adjust
+ See thee that knight, strong and robust?
+ Fill me with a wanderlust.
+
+Message:  1021
+<ce> You stammered some of the words and the audience is not happy.
+<ce> They boo and hiss and whistle at you.
+<ce> Some even send rotten tomatoes flying your way.
+<ce> The party of adventurers are not at all pleased.
+<--->
+<ce> The audience stare at you perplexed.
+<ce> Slowly they start to boo and whistle at you.
+<ce> A rotten tomato flies past your ear.
+<ce> The party of adventurers are not at all pleased.
+<--->
+<ce> The audience errupts in shouts of disgust.
+<ce> "Boo! Get off!" "Rubbish!" "What was that?!"
+<ce> The party of adventurers are not at all pleased.
+<--->
+<ce> After some laughs from the audience they start to boo.
+<ce> "Maybe this barding lark is not for you!" Someone shouts.
+<ce> The audience laugh even more.
+<ce> The party of adventurers are not at all pleased.
+<--->
+<ce> The audience stare at you dumbfounded.
+<ce> Someone shouts, "What a load of rubbish!"
+<ce> Some of the audience take the phrase up as a chant.
+<ce> The party of adventurers are not at all pleased.
+
+Message:  1022
+<ce> Your performance wasn't great, but it touched enough hearts
+<ce> for the audience to throw you a few coins.
+<ce> The party of adventurers seem moderately pleased.
+<--->
+<ce> It could have gone better, but at least you didn't embarrass yourself.
+<ce> You get a small round of applause and a few coins tossed your way.
+<ce> The party of adventurers seem moderately pleased.
+<--->
+<ce> The audience aren't exactly thrilled, but
+<ce> you manage to earn a hand-full of coins.
+<ce> The party of adventurers seem moderately pleased.
+
+Message:  1023
+<ce> You get a warm enough reception from the audience.
+<ce> They apploud your efforts and you get a good few coins tossed your way.
+<ce> The party of adventurers seem happy with your performance.
+<--->
+<ce> You get a decent round of applause from the patrons at the tavern
+<ce> and they throw a respectable amount of coin to show their appreciation.
+<ce> The party of adventurers seem happy with your performance.
+<--->
+<ce> You get a warm round of applause and
+<ce> a decent amount of coin in appreciation.
+<ce> The party of adventurers seem happy with your performance.
+
+Message:  1024
+<ce> You get a standing ovation from the patrons in the tavern and you
+<ce> earn a very respectable amount of coin from the appreciative audience.
+<ce> The party of adventurers seem delighted with your performance.
+<--->
+<ce> The patrons in the tavern cheer your performance and give you a
+<ce> riotous round of applause. You earn a good amount of coin in tips.
+<ce> The party of adventurers seem delighted with your performance.
+<--->
+<ce> The audience errupts in shouts of praise.
+<ce> You get a standing ovation and earn a large purse-full of coins.
+<ce> The party of adventurers seem delighted with your performance.
+<--->
+<ce> The audience stare at you dumbfounded.
+<ce> Someone shouts, "%pcn!", and you get a deafoning round of applause.
+<ce> Some of the audience take up your name as a chant.
+<ce> You earn a sack-full of coins in tips and appreciation.
+<ce> The party of adventurers seem delighted with your performance.
+<--->
+<ce> The audience errupts in a chorus of adulation.
+<ce> "Bravo!" "Well done!" "Genius!" "Fantastic!"
+<ce> You are weighed down by the coins you've earned.
+<ce> The party of adventurers seem delighted with your performance.
+
+Message:  1025
+%qdt:
+I went to perform as a bard in
+_tavern_ of __tavern_
+for a party of adventurers, but chickened
+out at the last minute. Maybe next time.
+
+Message:  1026
+%qdt:
+I performed as a bard in
+_tavern_ of __tavern_
+for a band of adventurers and it went
+really well. I earned _gold1_ gold pieces.
+
+Message:  1027
+%qdt:
+I performed as a bard in
+_tavern_ of __tavern_
+for a group of adventurers. It went
+moderately well. I earned _gold2_ gold pieces.
+
+Message:  1028
+%qdt:
+I performed as a bard in
+_tavern_ of __tavern_
+for a party of adventurers. At least I didn't
+embarrass myself. I earned _gold3_ gold pieces.
+
+Message:  1029
+%qdt:
+I performed as a bard in
+_tavern_ of __tavern_
+for a band of adventurers. It was a
+disaster. I earned zero gold pieces.
+
+Message:  1030
+<ce> The leader of this group of aventurers is
+<ce> a Orc Warlord called =orc1_. Talk to %g2
+<ce> when you get there.
+
+Message:  1031
+<ce> Then why are you waisting my time. Go away!
+<--->
+<ce> Then leave me alone, I'm busy!
+<--->
+<ce> Then stop waisting my time, I have things to do!
+
+QBN:
+
+Item _gold1_ gold range 151 to 300
+Item _gold2_ gold range 31 to 150
+Item _gold3_ gold range 10 to 30
+Item _song1_ book key 798760916
+Item _song2_ book key 798760917
+
+Person _qgiver_ group Questor
+Person _commoner_ group Resident1
+Person _innkeeper_ group Innkeeper
+
+Clock _traveltime_ 10.00:00 15.00:00
+
+Place _tavern_ remote tavern
+
+Foe _adventurer1_ is Ranger
+Foe _adventurer2_ is 3 Warrior
+Foe _adventurer3_ is 2 Mage
+Foe _soldier1_ is Knight
+Foe _soldier2_ is 3 Archer
+Foe _soldier3_ is 2 Battle_mage
+Foe _rogue1_ is Rogue
+Foe _rogue2_ is 3 Thief
+Foe _rogue3_ is 2 Nightblade
+Foe _orc1_ is Orc_warlord
+Foe _orc2_ is 3 Orc
+Foe _orc3_ is 2 Orc_shaman
+
+-- Quest start-up:
+	make _song1_ permanent
+	make _song2_ permanent
+	pc at _tavern_ set _inside_
+	start timer _traveltime_
+	pick one of _adventurers1_ _soldiers1_ _rogues1_ _orcs1_
+
+variable _inside_
+
+_traveltime_ task:
+	remove log step 0
+	end quest
+
+_weak_ task:
+	when attribute Personality is at least 0
+
+_even_ task:
+	when attribute Personality is at least 55
+
+_strong_ task:
+	when attribute Personality is at least 70
+
+_verystrong_ task:
+	when attribute Personality is at least 85
+
+_worstchance_ task:
+	when _weak_ and not _even_
+
+_evenchance_ task:
+	when _even_ and not _strong_
+
+_goodchance_ task:
+	when _strong_ and not _verystrong_
+
+_bestchance_ task:
+	when _verystrong_
+
+_adventurers1_ task:
+	say 1011
+	log 1010 step 0
+
+_adventurers2_ task:
+	when _adventurers1_ and _inside_
+	create foe _adventurer1_ every 0 minutes 1 times with 100% success
+	restrain foe _adventurer1_
+
+_adventurer1clicked_ task:
+	clicked foe _adventurer1_
+
+_adventurers3_ task:
+	when _adventurer1clicked_
+	create foe _adventurer2_ every 0 minutes 1 times with 100% success
+	create foe _adventurer3_ every 0 minutes 1 times with 100% success
+	restrain foe _adventurer2_
+	restrain foe _adventurer3_
+	prompt 1019 yes _perform_ no _backout_
+
+_soldiers1_ task:
+	say 1013
+	log 1012 step 0
+
+_soldiers2_ task:
+	when _soldiers1_ and _inside_
+	create foe _soldier1_ every 0 minutes 1 times with 100% success
+	restrain foe _soldier1_
+
+_soldier1clicked_ task:
+	clicked foe _soldier1_
+
+_soldiers3_ task:
+	when _soldier1clicked_
+	create foe _soldier2_ every 0 minutes 1 times with 100% success
+	create foe _soldier3_ every 0 minutes 1 times with 100% success
+	restrain foe _soldier2_
+	restrain foe _soldier3_
+	prompt 1019 yes _perform_ no _backout_
+
+_rogues1_ task:
+	say 1015
+	log 1014 step 0
+
+_rogues2_ task:
+	when _rogues1_ and _inside_
+	create foe _rogue1_ every 0 minutes 1 times with 100% success
+	restrain foe _rogue1_
+
+_rogue1clicked_ task:
+	clicked foe _rogue1_
+
+_rogues3_ task:
+	when _rogue1clicked_
+	create foe _rogue2_ every 0 minutes 1 times with 100% success
+	create foe _rogue3_ every 0 minutes 1 times with 100% success
+	restrain foe _rogue2_
+	restrain foe _rogue3_
+	prompt 1019 yes _perform_ no _backout_
+
+_orcs1_ task:
+	say 1030
+	log 1016 step 0
+
+_orcs2_ task:
+	when _orcs1_ and _inside_
+	create foe _orc1_ every 0 minutes 1 times with 100% success
+	restrain foe _orc1_
+
+_orc1clicked_ task:
+	clicked foe _orc1_
+
+_orcs3_ task:
+	when _orc1clicked_
+	create foe _orc2_ every 0 minutes 1 times with 100% success
+	create foe _orc3_ every 0 minutes 1 times with 100% success
+	restrain foe _orc2_
+	restrain foe _orc3_
+	train pc Orcish
+	prompt 1019 yes _perform_ no _backout_
+
+_perform_ task:
+	say 1020
+	pick one of _ballad1_ _ballad2_
+
+_ballad1_ task:
+	say 1017
+	get item _song1_
+
+_ballad2_ task:
+	say 1018
+	get item _song2_
+
+_ballad1worst_ task:
+	when _ballad1_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad1even_ task:
+	when _ballad1_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad1good_ task:
+	when _ballad1_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_
+	
+_ballad1best_ task:
+	when _ballad1_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_
+	
+_ballad2worst_ task:
+	when _ballad2_ and _worstchance_
+	pick one of _disaster_ _fairlywell_ _fairlywell_ _moderatelywell_
+	
+_ballad2even_ task:
+	when _ballad2_ and _evenchance_
+	pick one of _fairlywell_ _moderatelywell_ _moderatelywell_ _reallywell_
+	
+_ballad2good_ task:
+	when _ballad2_ and _goodchance_
+	pick one of _moderatelywell_ _reallywell_
+	
+_ballad2best_ task:
+	when _ballad2_ and _bestchance_
+	pick one of _moderatelywell_ _reallywell_ _reallywell_ _reallywell_
+	
+_disaster_ task:
+	say 1021
+	change repute with _qgiver_ by +5
+	say 1003
+	remove log step 0
+	log 1029 step 1
+	change repute with _innkeeper_ by -1
+	end quest
+
+_fairlywell_ task:
+	say 1022
+	give pc _gold3_
+	remove log step 0
+	log 1028 step 1
+	end quest
+
+_moderatelywell_ task:
+	say 1023
+	give pc _gold2_
+	remove log step 0
+	log 1027 step 1
+	change repute with _commoner_ by +1
+	change repute with _innkeeper_ by +1
+	legal repute +1
+	end quest
+
+_reallywell_ task:
+	say 1024
+	give pc _gold1_
+	remove log step 0
+	log 1026 step 1
+	change repute with _commoner_ by +2
+	change repute with _innkeeper_ by +2
+	legal repute +2
+	end quest
+
+_backout_ task:
+	say 1031
+	remove log step 0
+	log 1025 step 1
+	end quest
+	

@@ -1,0 +1,280 @@
+-- Quest: Thieves Guild Pimps And Pushers Quest TGPAP006
+-- Written for Daggerfall Unity by Harbinger451
+Quest: TGPAP006
+DisplayName: Escort an Escort
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                   Don't know if ya know this, %lev,
+<ce>                but the tavern prostitutes 'ere in %reg
+<ce>             all work with us - it's a profitable sideline!
+<ce>                Per'aps you can 'elp us with one who's
+<ce>                       got int' a spot o' bother?
+
+RefuseQuest:  [1001]
+<ce> Well, if YOU ever find yourself in need o' 'elp,
+<ce> I hope ya find someone more obligin' than you.
+
+AcceptQuest:  [1002]
+<ce>                      Go see _prostitute_ at _tavern_
+<ce>                     'ere in town an' then escort 'em
+<ce>                       t' _tavern2_ in __tavern2_.
+<ce>                            Simple as that!
+<ce>                 They're bein' 'arassed by some low-life
+<ce>                   that's got fixated on 'em apparently,
+<ce>                       so we need t' relocate 'em.
+<ce>                You got =traveltime_ days t' get 'em there
+<ce>                         and report back here. 
+
+QuestFail:  [1003]
+
+QuestComplete:  [1004]
+<ce>                     ... here's your _reward_ gold.
+
+RumorsDuringQuest:  [1005]
+I hear =obsessive_ has been acting strange lately. Got %g2self obsessed with some prostitute.
+<--->
+I hear that prostitute, _prostitute_, is being harassed by some loon Archer. Occupational hazard I would have thought.
+<--->
+There must be something in the air, the prostitutes are busier than ever.
+
+RumorsPostsuccess:  [1007]
+_prostitute_ finally got away from =obsessive_ then. What a nut %g1 was!
+<--->
+_prostitute_ has been distracted lately. Fallen hard for %g2 attractive saviour, apparently.
+<--->
+I don't know what the Empire's been putting in the oats lately, but the prostitutes are doing a roaring trade.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. Ya did a good job with gettin' _prostitute_ t' safety.
+<--->
+_prostitute_ won't stop singin' your praises, %pcf. You'd think you saved their life or somethin'.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ of ___qgiver_
+asked me to escort a prostitute called
+_prostitute_ in _tavern_
+of __tavern_ to
+_tavern2_ at __tavern2_.
+I have =traveltime_ days get them there
+and then report back.
+
+Message:  1011
+<ce> You from the Thieves Guild?
+<ce> Thank the gods!
+<ce> Let's get the Oblivion out of here!
+<ce> That =obsessive_ has been getting really weird!
+<ce> Say's if I ever leave %g2, %g2 an' %g3 blood
+<ce> comrades 'll track me down an' murder me.
+<ce> I'm not even with %g2! Never 'ave been!
+<ce> Last time I saw %g2 %g1'd carverd my name
+<ce> across %g3 chest. I'm scared, %g1's completely mad!
+<ce> Quick, get me to __tavern2_ as quick as ya can!
+
+Message:  1012
+<ce> HEY! Where do you think you're going with 
+<ce> _obsessive_'s true love?
+
+--Message:  1013
+--<ce> Damn! You dare defy me, %lev?!
+--<ce> I'll track you down _prostitute_! YOU BELONG TO ME!
+--<ce> (the obsessive stalker runs away in a panic)
+
+Message:  1014
+<ce> Damn you, %lev?!
+<ce> You'll pay for meddling in the affairs
+<ce> of our blood comrade, =obsessive_!
+<ce> You'll pay with your own worthless blood!
+
+Message:  1015
+<ce> Thank you for getting me here safely, %pcn.
+<ce> I won't feel safe till =obsessive_ is dead though.
+<ce> Please can you 'ang around for a bit?
+<ce> I'm sure %g1'll 'ave followed us.
+<ce> That maniac 'll turn up here I'm positive!
+<ce> Just stay in this tavern for a day at least.
+<ce> Please?!
+
+Message:  1016
+<ce> You will. Oh that's great!
+<ce> I realize I'm probably bein' paranoid,
+<ce> but I feel much safer with you 'ere.
+
+Message:  1017
+<ce> You won't?!
+<ce> Well, I suppose you've done your job.
+<ce> But, if I get murdered by =obsessive_,
+<ce> it's entirely your fault, %pcf.
+
+Message:  1018
+<ce> _prostitute_! _prostitute_!
+<ce> It's all for you, _prostitute_!
+<ce> We all die here, _prostitute_!
+<ce> I'll kill you, _prostitute_,
+<ce> then I'll kill myself!
+<ce> We'll be together, FOR EVER!
+
+Message:  1019
+<ce> You killed 'em! You killed 'em!
+<ce> Thank you so much, %pcn.
+<ce> That's such a weight off my mind.
+<ce> I can continue happily now, knowing that
+<ce> crazy Archer will never bother me again.
+<ce> You should report back to _qgiver_
+<ce> and get your reward. You deserve it.
+
+Message:  1020
+%qdt
+I successfully escorted a prostitute called
+_prostitute_ from _tavern_
+of __tavern_ to
+_tavern2_ at __tavern2_
+for the Thieves Guild.
+I was rewarded _reward_ gold pieces.
+
+Message:  1021
+<ce>                          Well done, %pcn!
+<ce>                 _prostitute_ is nicely ensconced in
+<ce>                     _tavern2_ an' back at work...
+                                     <--->
+<ce>                    Ya managed t' get _prostitute_
+<ce>                      t' __tavern2_ safely then.
+<ce>                            Good job, %pcf...
+
+Message:  1022
+<ce>                               Ah! %pcn!
+<ce>                   You got _prostitute_ t' _tavern2_,
+<ce>                    as, strictly speaking, required...
+<ce>               but I'm afraid that obsessive nut turned up
+<ce>                  not long after you left. Killed %g2 and
+<ce>                         then killed himself.
+<ce>                 I'm not sure ya deserve it, but I guess...
+
+--Message:  1023
+--<ce> You killed 'em! You killed 'em!
+--<ce> Thank you so much, %pcn.
+--<ce> That's such a weight off my mind.
+--<ce> I can continue happily now, knowing that
+--<ce> crazy Archer will never bother me again.
+--<ce> Now just get me to _tavern2_
+--<ce> and I'm all set.
+
+--Message:  1024
+--<ce> Thank you for getting me here safely, %pcn.
+--<ce> I could never have done it without you.
+--<ce> You should report back to _qgiver_
+--<ce> and get your reward. You deserve it.
+
+
+QBN:
+
+Person _qgiver_ group Questor
+Person _prostitute_ faction The_Prostitutes
+
+Place _tavern_ local tavern
+Place _tavern2_ remote tavern
+
+Clock _traveltime_ 18.00:00 24.00:00
+Clock _delay1_ 00:01
+Clock _delay2_ 02:00 06:00
+
+Item _reward_ gold
+
+Foe _obsessive_ is Archer
+Foe _brothers_ is 2 Archer
+Foe _brothers2_ is 2 Archer
+
+-- Quest start-up:
+	start timer _traveltime_
+	log 1010 step 0
+	place npc _prostitute_ at _tavern_
+    pc at _tavern2_ set _inside_
+
+variable _traveltime_ 
+variable _inside_
+
+_outoftime_ task:
+    when _traveltime_ and not _success_ or _success2_
+	remove log step 0
+	end quest
+
+_prostituteclicked_ task:
+	clicked npc _prostitute_
+
+_clickprostitute_ task:
+	when _prostituteclicked_
+	say 1011
+    hide npc _prostitute_
+    add _prostitute_ face
+    start timer _delay1_
+
+_delay1_ task:
+    say 1012
+    create foe _brothers_ every 0 minutes 1 times with 100% success
+
+--_woundedobsessive_ task:
+--    injured _obsessive_ saying 1013
+--    remove foe _obsessive_
+--    create foe _brothers_ every 120 minutes 10 times with 5% success
+
+_woundedbrothers_ task:
+    injured _brothers_ saying 1014
+
+_intavern2_ task:
+    when _inside_ and _clickprostitute_
+    prompt 1015 yes _yes_ no _no_
+    drop _prostitute_ face
+    place npc _prostitute_ at _tavern2_
+    start timer _delay2_
+
+_yes_ task:
+    say 1016
+
+_no_ task:
+    say 1017
+
+variable _delay2_
+
+--_intavern2a_ task:
+--    when _inside_ and _killedobsessive2_
+--    say 1024
+--    drop _prostitute_ face
+--    place npc _prostitute_ at _tavern2_
+
+_obsessiveattack_ task:
+    when _delay2_ and _inside_
+    create foe _obsessive_ every 0 minutes 1 times with 100% success
+    create foe _brothers2_ every 0 minutes 1 times with 100% success
+    say 1018
+
+_killedobsessive_ task:
+    killed _obsessive_
+
+_killedobsessive1_ task:
+    when _killedobsessive_ and _intavern2_
+    say 1019
+
+--_killedobsessive2_ task:
+--    when _killedobsessive_ and not _intavern2_
+--    say 1023
+
+_qgiverclicked_ task:
+    clicked npc _qgiver_
+
+_success_ task:
+    when _qgiverclicked_ and _killedobsessive_
+    say 1021
+    give pc _reward_
+    remove log step 0
+    log 1020 step 1
+    end quest
+
+_success2_ task:
+    when _qgiverclicked_ and _intavern2_ and not _killedobsessive_
+    say 1022
+    give pc _reward_
+    remove log step 0
+    log 1020 step 1
+    end quest

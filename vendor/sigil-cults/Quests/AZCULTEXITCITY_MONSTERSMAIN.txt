@@ -1,0 +1,100 @@
+Quest: AZCULTEXITCITY_MONSTERSMAIN
+    DisplayName: SIGIL Monsters Spawn Variant Selector (Near City)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:04
+Clock _eventtimecheck_ 00:03
+Clock _enccheck_ 00:01
+
+---- Quest startup
+    start timer _eventtimecheck_
+    start timer _cooldown_
+    start timer _enccheck_
+
+----------**Check Skills Ability**---
+
+_stealth1_ task:
+    when skill Stealth is at least 45
+
+_stealth2_ task:
+    when skill Stealth is at least 60
+
+---------*Chance Selection**---
+
+_stealthcheck_ task:
+    when _stealthntry_ and _stealth1_
+    pick one of _chancepass_ _chancefail_ _chancefail_
+
+_stealthcheck2_ task:
+    when _stealthntry_ and _stealth2_
+    pick one of _chancepass_ _chancefail_
+
+_stealthcheck3_ task:
+    when _stealthntry_ and not _stealth1_
+    pick one of _chancepass_ _chancefail_ _chancefail_ _chancefail_
+
+_checkpass_ task:
+    when _chancepass_ and _enccheck_
+    stop timer _eventtimecheck_
+
+variable _eventtrue_
+variable _eventtimepass_
+variable _stealthntry_
+variable _enccheck_
+variable _chancepass_
+variable _chancefail_
+
+_luck_ task:
+    when attribute Luck is at least 65
+
+_cooldown_ task:
+    end quest
+
+_eventtimecheck_ task:
+    setvar _eventtimepass_
+
+_eventcheck_ task:
+    when _eventtimepass_
+    pick one of _eventtrue_
+
+----------**SelectEventCheck**---
+
+_eventoutcome1_ task:
+    when _eventtrue_ and _luck_
+    pick one of _mon1_ _mon2_ _mon3_
+
+_eventoutcome2_ task:
+    when _eventtrue_ and not _luck_
+    pick one of _mon1_ _mon2_ _mon3_ _monb_
+
+----------**Outcome Selection**---
+
+_mon1_ task:
+    start quest AZCULTEXITCITY_MONSTERSORCGROUP
+
+_mon2_ task:
+    start quest AZCULTEXITCITY_MONSTERSNATUREGROUP
+
+_mon3_ task:
+    start quest AZCULTEXITCITY_MONSTERSLYCAGROUP
+
+_monb_ task:
+    start quest AZCULTEXITCITY_MONSTERSVAMPGROUP

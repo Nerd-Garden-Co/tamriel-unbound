@@ -1,0 +1,59 @@
+{
+    "Contributes": {
+        "QuestLists": [
+            "GreatKnight"
+        ],
+        "LooseQuestsList": [
+            "JH_CGK1",
+            "JH_CGK9",
+            "JH_CGK8",
+            "JH_CGK5",
+            "JH_CGK2",
+            "JH_CGK6b",
+            "JH_CGK10a",
+            "JH_CGK3a",
+            "readme-GreatKnight",
+            "JH_CGK6a",
+            "JH_CGK7",
+            "JH_CGK10b",
+            "JH_CGK3b",
+            "JH_CGK4",
+            "JH_CGK4a",
+            "JH_CGK11"
+        ]
+    },
+    "ModTitle": "Chronicle of the Great Knight",
+    "ModVersion": "1.03",
+    "ModAuthor": "Jehuty",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "A short campaign involving The Great Knight, an NPC in Daggerfall lore Offered automatically for new characters, and can be activated on existing characters using the console.",
+    "GUID": "814be630-b8a7-4b1a-9c27-814b94d46d1c",
+    "Files": [
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK1.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK9.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK8.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/QuestList-GreatKnight.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK5.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK2.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK6b.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK10a.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK3a.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/readme-GreatKnight.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK6a.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK7.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK10b.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK3b.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK4.txt",
+        "Assets/Game/Mods/chronicle-great-knight.dfmod.json",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK4a.txt",
+        "Assets/Game/Mods/QuestPacks/chronicle-great-knight/JH_CGK11.txt"
+    ],
+    "Dependencies": [
+        {
+            "Name": "quest actions extension",
+            "IsOptional": false,
+            "IsPeer": false,
+            "Version": "1.12.0"
+        }
+    ]
+}

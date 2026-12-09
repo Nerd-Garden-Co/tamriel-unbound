@@ -1,0 +1,30 @@
+Quest: AZCULTRECALLCHECK
+DisplayName: SIGIL Recall Spell Failsafe 
+
+QRC:
+
+QuestorOffer:  [1000]
+
+RefuseQuest:  [1001]
+<ce>           
+
+AcceptQuest:  [1002]
+<ce>           
+
+QuestFail:  [1003]
+<ce>                     
+
+QuestComplete:  [1004]
+<ce>                 
+
+QBN:
+Clock _cooldown_ 06:00
+
+
+---- Quest startup
+
+start timer _cooldown_
+
+_cooldown_ task:
+	start quest AZCULTSTART
+    end quest

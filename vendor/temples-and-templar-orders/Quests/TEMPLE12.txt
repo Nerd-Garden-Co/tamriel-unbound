@@ -1,0 +1,320 @@
+Quest: TEMPLE12
+DisplayName: Scrying Device for Mystic
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 %pcn, I was hoping to meet a devotee
+<ce>              as respected and accomplished as you for a
+<ce>             vital mission. We need a courier to deliver
+<ce>            a scrying device to a mystic who is stationed
+<ce>            in a secluded dungeon. The mystic in question
+<ce>               delves in visions of the future, but the
+<ce>             previous device broke sooner than expected,
+<ce>                  so we're out of contact right now.
+<ce>
+<ce>                       Do you agree to help us?
+
+RefuseQuest:  [1001]
+<ce>            Well, we have a couple more worthy candidates,
+<ce>                      but I was counting on you.
+
+AcceptQuest:  [1002]
+<ce>            Your willingness to serve __questgiver_ honors
+<ce>         your reputation. The first thing that you must do is
+<ce>             traverse %crn towards _house1_ in __house1_.
+<ce>         Grab the replacement device from our Temple tinker,
+<ce>           _tinker_, and check that it's working properly.
+<ce>             Afterwards, you must delve into __dung_ and
+<ce>               deliver the device to our seer. You may
+<ce>           encounter *slight* resistance from a local cult
+<ce>             of renegade sorcerers, who want the scrying
+<ce>                     item for their own purposes.
+<ce>
+<ce>                   Stay alert and %god be with you.
+
+QuestComplete:  [1004]
+<ce>           Thank you. Everything works as intended and the
+<ce>           mystic is happy. It seems that you are destined
+<ce>          for a greater role in __questgiver_ one day, %pcn.
+
+RumorsDuringQuest:  [1005]
+ __questgiver_ and a group of renegade sorcerers are waging a small war over a small scarab. Ha!
+
+RumorsPostFailure:  [1006]
+ __questgiver_ lost a scrying orb and now they're negotiating with the Fighters Guild to hunt some weird cult down.
+
+RumorsPostSuccess:  [1007]
+ Some cultists have gone into hiding among the villagers after failing to seize a scrying orb from __questgiver_.
+
+QuestorPostSuccess:  [1008]
+<ce>             %god provides us with people like you, %pcn!
+
+QuestorPostFailure:  [1009]
+<ce>             I have not much to talk with you right now.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ needs my help with
+ delivering the device to mystic
+ in __dung_. 
+ My first place of interest
+ is _house1_ located in __house1_.
+ I need to grab the device and
+ check it for potential defects 
+ or problems.
+ An unnamed cult can interfere 
+ with my affairs at any point, so 
+ I must stay alert at all times.
+ I have =timer_ days for 
+ this mission. 
+
+Message:  1011
+<ce>                   I have been expecting you, %pcn.
+<ce>               My name is _tinker_. This scarab should
+<ce>            be working properly and hopefully that mystic
+<ce>                 in __dung_ will be happy along with
+<ce>                   __questgiver_. I spent the last
+<ce>                     day on this little bastard!
+
+Message:  1012
+<ce>                   I have been expecting you, %pcn.
+<ce>              My name is _tinker_. The scarab is working
+<ce>            for the most part, but you should check it one
+<ce>                  more time. I can only hope for the
+<ce>                         correct calibration!
+
+Message:  1013
+<ce>             The _pala1_ seems to be in working condition
+<ce>          and you can hear the voice of _questgiver_ asking
+<ce>              about technical parameters of the device.
+<ce>                  You check all of them and the work
+<ce>                  of _tinker_ seems to be flawless.
+
+Message:  1014
+%qdt:
+ _pala1_ is working. 
+ I need to go into the __dung_ 
+ area and descend into 
+ local dungeon. Mystic is
+ waiting for me to deliver 
+ a precious device.
+ =timer_ days are still left. 
+
+Message:  1015
+<ce>             The _pala2_ seems to be in working condition
+<ce>              and you can hear the voice of _questgiver_
+<ce>               asking about technical parameters of the
+<ce>              device. You check all of them and notice a
+<ce>                 weird disturbance. It seems that the
+<ce>                   device is not working properly.
+
+Message:  1016
+%qdt:
+ _pala2_ is not working properly.
+ I need to go back to _tinker_ and
+ ask him to fix it. Afterward, I
+ must go into __dung_ and give
+ _pala2_ to the mystic.
+ =timer_ days are 
+ still left.
+
+Message:  1017
+<ce>              The defective device has attracted members
+<ce>              of a hostile cult who are willing to spill
+<ce>                 blood for the item in any condition.
+
+Message:  1018
+<ce>             Damn me, %pcn! Sorry for the inconvenience.
+<ce>
+<ce>            [_tinker_ quickly replaces a couple of shining
+<ce>            stones in the scarab and turns a small detail
+<ce>                            upside down.]
+<ce>
+<ce>                Here we go! Also, take this as a small
+<ce>                    compensation for the trouble.
+<ce>                        Luck be with you, %ra.
+
+Message:  1019
+<ce>               You suspect that you're being followed.
+<ce>                As you turn around, the cultists draw
+<ce>            their weapons and clearly intend to use them.
+
+Message:  1020
+<ce>             Two more members of the murderous cult have
+<ce>         been following you. Their attitude is not improving.
+
+Message:  1021
+<ce>                   Ohhh, you're from __questgiver_.
+<ce>                    You have a delivery, I assume.
+<ce>
+<ce>          [You give the device to the mystic and everything
+<ce>                      seems to work perfectly.]
+<ce>
+<ce>          I have a lot to tell and share with _questgiver_,
+<ce>                   but your important work is done.
+<ce>              I hope nothing will spoil your path back.
+
+Message:  1022
+%qdt:
+ My only task from now on
+ is to return to the walls of
+ __questgiver_ 
+ in ___questgiver_. 
+ Still, =timer_ days left. 
+
+Message:  1023
+<ce>                As you blindly stumble upon the floor,
+<ce>                    you find a colorful _potion_!
+
+Message:  1024
+<ce>                  An assassin emerges in yet another
+<ce>                effort to strike a blow for the cult.
+<ce>                   Now that you no longer have the
+<ce>                device, perhaps a few more casualties
+<ce>                     will force them into hiding.
+
+QBN:
+Item _reward_ gold
+Item _reward2_ magic_item
+Item _pala1_ scarab
+Item _pala2_ scarab
+Item _item2_ gold range 150 to 250
+Item _potion_ potion
+
+Person _questgiver_ group Questor
+Person _tinker_ faction The_Crafters male
+Person _seer_ faction Mixers_of_Akatosh
+Place _house1_ remote house
+Place _dung_ remote dungeon
+
+Foe _cult1_ is 1 Sorceror
+Foe _cult2_ is 2 Spellsword
+Foe _cult3_ is 1 Assassin
+
+Clock _timer_ 00:00 0 flag 17 range 0 2
+Clock _ambush1_ 00:11
+Clock _ambush2_ 00:02
+Clock _timer3_ 00:11
+Clock _check_ 00:09
+Clock _lastam_ 04:30
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    reveal _dung_
+    place npc _tinker_ at _house1_
+    pick one of _A1_ _A2_
+    pc at _dung_ set _inside1_
+
+_click1_ task:
+    clicked npc _tinker_
+
+variable _A1_
+variable _A2_
+
+_skill1_ task:
+    when attribute Luck is at least 75
+
+_devicegiven1_ task:
+    say 1011
+    when _click1_ and _A1_
+    get item _pala1_
+    start task _test1_
+
+_devicegiven2_ task:
+    say 1012
+    when _click1_ and _A2_
+    get item _pala2_
+    start task _test2_
+
+_test1_ task:
+    _pala1_ used do _working_
+
+_test2_ task:
+    _pala2_ used do _broken_
+
+_working_ task:
+    say 1013
+    log 1014 step 1
+    place npc _seer_ at _dung_
+    hide npc _tinker_
+    start timer _ambush1_
+
+_broken_ task:
+    say 1015
+    log 1016 step 2
+    start timer _ambush2_
+
+_ambush2_ task:
+    say 1017
+    create foe _cult2_ every 0 minutes 1 times with 100% success
+
+_repair_ task:
+    when _click1_ and _broken_
+    say 1018
+    get item _item2_
+    make _item2_ permanent
+    place npc _seer_ at _dung_
+    hide npc _tinker_
+    start timer _ambush1_
+
+_ambush1_ task:
+    say 1019
+    create foe _cult1_ every 0 minutes 1 times with 100% success
+    create foe _cult2_ every 0 minutes 1 times with 100% success
+
+_inside1_ task:
+    start timer _timer3_
+
+_timer3_ task:
+    say 1020
+    create foe _cult1_ every 0 minutes 1 times with 100% success
+
+_click2_ task:
+    clicked npc _seer_
+
+_delivered_ task:
+    when _click2_ and _repair_ or _click2_ and _working_
+    say 1021
+    take _pala1_ from pc
+    take _pala2_ from pc
+    log 1022 step 3
+    start timer _check_
+    hide npc _seer_
+    start timer _lastam_
+
+_check_ task:
+    start task _prize_
+
+_prize_ task:
+    when _skill1_ and _check_
+    say 1023
+    get item _potion_
+    make _potion_ permanent
+    start timer _lastam_
+
+_lastam_ task:
+    say 1024
+    create foe _cult3_ every 0 minutes 1 times with 100% success
+
+_victory_ task:
+    when _qgclicked_ and _delivered_
+    give pc _reward_
+    give pc _reward2_
+    change repute with _questgiver_ by +2
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _delivered_
+    clear _qgclicked_ _clearclick_
+
+_clearclick2_ task:
+    when _click1_ and not _broken_
+    clear _click1_ _clearclick2_

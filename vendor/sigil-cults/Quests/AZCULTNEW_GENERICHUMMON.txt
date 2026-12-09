@@ -1,0 +1,141 @@
+Quest: AZCULTNEW_GENERICHUMMON
+DisplayName: SIGIL New Generic Event - Big Creature and Small Humanoid
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:30
+
+Foe _monster1d_ is Ogre
+Foe _monster2d_ is Stone_Golem	
+Foe _monster3d_ is Bounty_Hunter	
+Foe _monster1t_ is Iron_Golem	
+Foe _monster2t_ is Stone_Golem	
+Foe _monster3t_ is Necromancer_Glaivier			
+Foe _monster1m_ is Ice_Golem	
+Foe _monster2m_ is Stone_Golem	
+Foe _monster3m_ is Necromancer_Acolyte		
+Foe _monster1s_ is Troll
+Foe _monster2s_ is Iron_Golem
+Foe _monster3s_ is Bounty_Hunter		
+
+---- Quest startup
+
+    setvar _chancecheck_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _monster1d_ infighting true
+    change foe _monster2d_ infighting true
+    change foe _monster3d_ infighting true
+    change foe _monster1t_ infighting true
+    change foe _monster2t_ infighting true
+    change foe _monster3t_ infighting true
+    change foe _monster1m_ infighting true
+    change foe _monster2m_ infighting true
+    change foe _monster3m_ infighting true
+    change foe _monster1s_ infighting true
+    change foe _monster2s_ infighting true
+    change foe _monster3s_ infighting true
+    change foe _monster1d_ team 0
+    change foe _monster2d_ team 0
+    change foe _monster3d_ team 0
+    change foe _monster1t_ team 0
+    change foe _monster2t_ team 0
+    change foe _monster3t_ team 0
+    change foe _monster1m_ team 0
+    change foe _monster2m_ team 0
+    change foe _monster3m_ team 0
+    change foe _monster1s_ team 0
+    change foe _monster2s_ team 0
+    change foe _monster3s_ team 0
+    clear _teamfight_
+
+variable _chancecheck_
+
+_cooldown_ task:
+    end quest
+
+_desert_ task:
+    climate base desert
+
+_temperate_ task:
+    climate base temperate
+
+_mountain_ task:
+    climate base mountain
+
+_swamp_ task:
+    climate base swamp
+
+_chancecheck1_ task:
+    when _chancecheck_ and _desert_
+    pick one of _spawn1d_ _spawn2d_
+
+_spawn1d_ task:
+    create foe _monster1d_ every 0 minutes 1 times with 100% success
+    create foe _monster3d_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_spawn2d_ task:
+    create foe _monster2d_ every 0 minutes 1 times with 100% success
+    create foe _monster3d_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_chancecheck2_ task:
+    when _chancecheck_ and _temperate_
+    pick one of _spawn1t_ _spawn2t_
+
+_spawn1t_ task:
+    create foe _monster1t_ every 0 minutes 1 times with 100% success
+    create foe _monster3t_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_spawn2t_ task:
+    create foe _monster2t_ every 0 minutes 1 times with 100% success
+    create foe _monster3t_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_chancecheck3_ task:
+    when _chancecheck_ and _mountain_
+    pick one of _spawn1m_ _spawn2m_
+
+_spawn1m_ task:
+    create foe _monster1m_ every 0 minutes 1 times with 100% success
+    create foe _monster3m_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_spawn2m_ task:
+    create foe _monster2m_ every 0 minutes 1 times with 100% success
+    create foe _monster3m_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_chancecheck4_ task:
+    when _chancecheck_ and _swamp_
+    pick one of _spawn1s_ _spawn2s_
+
+_spawn1s_ task:
+    create foe _monster1s_ every 0 minutes 1 times with 100% success
+    create foe _monster3s_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_
+
+_spawn2s_ task:
+    create foe _monster2s_ every 0 minutes 1 times with 100% success
+    create foe _monster3s_ every 0 minutes 1 times with 100% success
+    start timer _cooldown_

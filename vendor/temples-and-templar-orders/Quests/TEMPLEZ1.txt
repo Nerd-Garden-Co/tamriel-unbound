@@ -1,0 +1,216 @@
+Quest: TEMPLEZ1
+DisplayName: Countryside Contract
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                 Zenithar blesses your work whenever
+<ce>                it may be, %pcn. A rural shrine that's
+<ce>               well acquainted with us has been running
+<ce>                out of supplies due to recent holidays
+<ce>             and celebrations, so we need to resupply the
+<ce>                  shrine with the help of a caravan.
+<ce>
+<ce>              Bandits in %crn do not pay much attention
+<ce>             to religion, so we expect at least one band
+<ce>                  to wait in the shadows to ambush.
+<ce>
+<ce>                  Do you want to be hired as part of
+<ce>                       the caravan guards team?
+
+RefuseQuest:  [1001]
+<ce>        We will find the right man for the task anyway, %pcn.
+
+AcceptQuest:  [1002]
+<ce>                   Great! Now go to _general_ here
+<ce>                    in __general_ and meet up with
+<ce>                    two other members of the team.
+<ce>                  You will be moving to a rural area
+<ce>             as soon as possible, so prepare accordingly.
+<ce>
+<ce>              Talk to the local priest at __shrine_ and
+<ce>               wait until the transaction is completed.
+<ce>               Repel bandits or any other danger to the
+<ce>                safety of the shrine. You have 8 days
+<ce>                        for the whole affair.
+
+QuestComplete:  [1004]
+<ce>                 This is the usual fee for completing
+<ce>                  escort missions for __questgiver_.
+<ce>               And I must say that the whole operation
+<ce>             would have failed, if not for your bravery.
+
+QuestorPostSuccess:  [1008]
+<ce>                         Welcome back, %pcn!
+
+QuestorPostFailure:  [1009]
+<ce>               Be quick and do not waste my time, %ra.
+
+QuestLogEntry:  [1010]
+%qdt:
+ _questgiver_ requires me to
+ go in _general_ here at
+ __general_ and meet up with
+ two other guards.
+ We will go to __shrine_ 
+ as fast as we can. I must talk
+ to the local priest there and
+ stand guard during the transaction. 
+ My time is limited 
+ to =timer_ days.
+
+Message:  1011
+<ce>                 You talk to both guards and agree on
+<ce>                  formal roles. The caravan will be
+<ce>                       moving to __shrine_ with
+<ce>                   the whole team. It is advised to
+<ce>                     move as quickly as possible.
+
+Message:  1012
+<ce>                 The caravan reached its destination.
+<ce>               The local priest and head of the shrine,
+<ce>                _priest_, greets everyone briefly and
+<ce>                 starts making arrangements with the
+<ce>                caravan master. They estimate that you
+<ce>                and two other guards will need to wait
+<ce>                       for three hours at most.
+
+Message:  1013
+<ce>                 A local group of bandits emboldened
+<ce>                 by superior numbers decide to attack
+<ce>                the caravan and everyone guarding it.
+
+Message:  1014
+<ce>                    A wandering group of monsters
+<ce>                  attracted to the unusual activity
+<ce>                    in __shrine_ and emboldened by
+<ce>                  superior numbers decide to plunder
+<ce>                    the caravan for reasons known
+<ce>                            only to them.
+
+Message:  1015
+<ce>              The shrine is finally safe and resupplied.
+<ce>                 You may report back to __questgiver_
+<ce>                     for your hardearned reward.
+
+Message:  1016
+%qdt:
+ Reporting to __questgiver_ 
+ in ___questgiver_ is your final  
+ part of escort mission.  
+
+QBN:
+Item _reward_ gold
+
+Person _questgiver_ group Questor
+Person _guard1_ faction Generic_Temple
+Person _priest_ faction The_Resolution_of_Z'en
+Person _guard2_ faction Generic_Knightly_Order
+Place _general_ local house
+Place _shrine_ remote cult
+
+Foe _ban1_ is 3 Archer
+Foe _ban2_ is 3 Rogue
+Foe _wild1_ is 2 Spriggan
+Foe _wild2_ is 2 Harpy
+Foe _wild3_ is 2 Centaur
+Foe _ally_ is 2 Warrior
+
+Clock _timer_ 8.00:00
+Clock _ambush1_ 01:00
+Clock _ambush2_ 02:00
+Clock _finish_ 03:00
+
+--	Quest start-up:
+    start timer _timer_
+    log 1010 step 0
+    place npc _guard2_ at _general_
+    pc at _shrine_ set _inside1_
+    pick one of _A1_ _A2_ _A3_
+
+_teamfight_ task:
+    daily from 00:00 to 23:59
+    change foe _ally_ infighting true
+    change foe _ban1_ infighting true
+    change foe _ban2_ infighting true
+    change foe _wild1_ infighting true
+    change foe _wild2_ infighting true
+    change foe _wild3_ infighting true
+    change foe _ally_ team 1
+    change foe _ban1_ team 0
+    change foe _ban2_ team 0
+    change foe _wild1_ team 0
+    change foe _wild2_ team 0
+    change foe _wild3_ team 0
+    clear _teamfight_
+
+_talk1_ task:
+    clicked npc _guard2_
+    say 1011
+    add _guard1_ face
+    add _guard2_ face
+    hide npc _guard2_
+
+variable _inside1_
+
+_talk22_ task:
+    when _inside1_ and _talk1_
+    say 1012
+    drop _guard1_ face
+    drop _guard2_ face
+    create foe _ally_ every 0 minutes 1 times with 100% success
+    start timer _ambush1_
+    start timer _ambush2_
+    start timer _finish_
+
+_injury1_ task:
+    injured _ally_
+    cast Heal spell on _ally_
+    cast Orc_Strength spell on _ally_
+    clear _injury1_
+
+_ambush1_ task:
+    say 1013
+    create foe _ban1_ every 0 minutes 1 times with 100% success
+    create foe _ban2_ every 0 minutes 1 times with 100% success
+
+variable _ambush2_
+variable _A1_
+variable _A2_
+variable _A3_
+
+_fight1_ task:
+    when _ambush2_ and _A1_
+    say 1014
+    create foe _wild1_ every 0 minutes 1 times with 100% success
+
+_fight2_ task:
+    when _ambush2_ and _A2_
+    say 1014
+    create foe _wild2_ every 0 minutes 1 times with 100% success
+
+_fight3_ task:
+    when _ambush2_ and _A3_
+    say 1014
+    create foe _wild3_ every 0 minutes 1 times with 100% success
+
+_finish_ task:
+    say 1015
+    log 1016 step 1
+    enemies clear
+
+_victory_ task:
+    when _qgclicked_ and _finish_
+    give pc _reward_
+    change repute with _questgiver_ by +1
+    end quest
+
+_qgclicked_ task:
+    clicked npc _questgiver_
+
+_timer_ task:
+    end quest
+
+_clearclick_ task:
+    when _qgclicked_ and not _finish_
+    clear _qgclicked_ _clearclick_

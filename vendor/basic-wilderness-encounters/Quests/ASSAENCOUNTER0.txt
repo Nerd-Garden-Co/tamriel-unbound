@@ -1,0 +1,84 @@
+Quest: ASSAENCOUNTER0
+DisplayName: Basic Wilderness Encounters - Enemy Assassins
+
+QRC:
+
+Message:  1017
+<ce> You sense that someone is stalking you!
+<--->
+<ce> You can't help but think this would be a good
+<ce> place for an ambush!
+<--->
+<ce> You suddenly get the feeling you are not alone!
+<--->
+<ce> The tension in the air becomes palpable!
+<--->
+<ce> An out-of-place sound puts you on high alert!
+
+QBN:
+
+Foe _2assassin_ is 2 Assassin
+Foe _3assassin_ is 3 Assassin
+Foe _4assassin_ is 4 Assassin
+Foe _2nightblade_ is 2 Nightblade
+Foe _3nightblade_ is 3 Nightblade
+Foe _4nightblade_ is 4 Nightblade
+
+Clock _timeout_ 02:03
+Clock _delay_ 00:03
+
+--	Quest start-up:
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+_delay_ task:
+	say 1017
+    start timer _timeout_
+	pick one of _2assassins_ _3assassins_ _4assassins_ _2nightblades_ _3nightblades_ _4nightblades_
+
+_teleportcheck_ task:
+	end quest
+
+_enteranywhere_ task:
+    when pc enters anywhere
+	end quest
+
+variable _timeout_
+
+_infighting_ task:
+    daily from 00:00 to 23:59
+    change foe _2assassin_ infighting true
+    change foe _2assassin_ team 20
+    change foe _3assassin_ infighting true
+    change foe _3assassin_ team 20
+    change foe _4assassin_ infighting true
+    change foe _4assassin_ team 20
+    change foe _2nightblade_ infighting true
+    change foe _2nightblade_ team 20
+    change foe _3nightblade_ infighting true
+    change foe _3nightblade_ team 20
+    change foe _4nightblade_ infighting true
+    change foe _4nightblade_ team 20
+    clear _infighting_
+
+_2assassins_ task:
+	create foe _2assassin_ every 0 minutes 1 times with 100% success
+
+_3assassins_ task:
+	create foe _3assassin_ every 0 minutes 1 times with 100% success
+
+_4assassins_ task:
+	create foe _4assassin_ every 0 minutes 1 times with 100% success
+
+_2nightblades_ task:
+	create foe _2nightblade_ every 0 minutes 1 times with 100% success
+
+_3nightblades_ task:
+	create foe _3nightblade_ every 0 minutes 1 times with 100% success
+
+_4nightblades_ task:
+	create foe _4nightblade_ every 0 minutes 1 times with 100% success
+
+_failsafe_ task:
+    when _timeout_
+    end quest

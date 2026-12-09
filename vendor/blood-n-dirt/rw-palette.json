@@ -1,0 +1,227 @@
+{
+ "format": "tuo-rw-palette",
+ "pack": "blood-n-dirt",
+ "version": "1.0.1",
+ "law": "src/combat/bloodNDirt.js startOverlayPlaced (Rust crates/tuo-render/src/bodies/blood_dirt.rs start_overlay_placed): one law, two placers",
+ "record": {
+  "placed_by": "rw",
+  "foe": "<mobile type id>",
+  "at": "[x, y, z] (room frame)",
+  "seed": "uint32 optional",
+  "maskRow": "int optional, 0..5 (a pattern row of the generic mask)",
+  "turn": "int optional, 0..7 (the mask's facing column offset)",
+  "startDirt": "float optional, 0..0.7",
+  "combatSeconds": "float optional, >= 0 (fighting seconds it starts with; 90 is filthy)",
+  "settings": "{}"
+ },
+ "note": "The decal is the mod's one mask, cut into eight facing columns of six 1:2 cells; a placed foe picks its row and turn by hand or by seed. The draw (the mask over the sprite under a blend mode) is a billboard shader arm the port does not have yet - the record is carried and read when it lands.",
+ "textures": [
+  "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+ ],
+ "decals": [
+  {
+   "id": "blood-n-dirt.mask-row-0",
+   "kind": "decal-mask",
+   "title": "Blood and dirt mask, pattern row 0",
+   "law": "startOverlayPlaced({ maskRow: 0 })",
+   "target": "the foe's own billboard, the mask cell sampled over the sprite and turned with it",
+   "assets": [
+    "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+   ],
+   "cell": {
+    "columns": 8,
+    "row": 0,
+    "cellSize": "128x256"
+   },
+   "settings": {
+    "turn": {
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "default": 0
+    },
+    "startDirt": {
+     "type": "float",
+     "min": 0,
+     "max": 0.7,
+     "default": 0
+    },
+    "combatSeconds": {
+     "type": "float",
+     "min": 0,
+     "default": 0
+    }
+   }
+  },
+  {
+   "id": "blood-n-dirt.mask-row-1",
+   "kind": "decal-mask",
+   "title": "Blood and dirt mask, pattern row 1",
+   "law": "startOverlayPlaced({ maskRow: 1 })",
+   "target": "the foe's own billboard, the mask cell sampled over the sprite and turned with it",
+   "assets": [
+    "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+   ],
+   "cell": {
+    "columns": 8,
+    "row": 1,
+    "cellSize": "128x256"
+   },
+   "settings": {
+    "turn": {
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "default": 0
+    },
+    "startDirt": {
+     "type": "float",
+     "min": 0,
+     "max": 0.7,
+     "default": 0
+    },
+    "combatSeconds": {
+     "type": "float",
+     "min": 0,
+     "default": 0
+    }
+   }
+  },
+  {
+   "id": "blood-n-dirt.mask-row-2",
+   "kind": "decal-mask",
+   "title": "Blood and dirt mask, pattern row 2",
+   "law": "startOverlayPlaced({ maskRow: 2 })",
+   "target": "the foe's own billboard, the mask cell sampled over the sprite and turned with it",
+   "assets": [
+    "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+   ],
+   "cell": {
+    "columns": 8,
+    "row": 2,
+    "cellSize": "128x256"
+   },
+   "settings": {
+    "turn": {
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "default": 0
+    },
+    "startDirt": {
+     "type": "float",
+     "min": 0,
+     "max": 0.7,
+     "default": 0
+    },
+    "combatSeconds": {
+     "type": "float",
+     "min": 0,
+     "default": 0
+    }
+   }
+  },
+  {
+   "id": "blood-n-dirt.mask-row-3",
+   "kind": "decal-mask",
+   "title": "Blood and dirt mask, pattern row 3",
+   "law": "startOverlayPlaced({ maskRow: 3 })",
+   "target": "the foe's own billboard, the mask cell sampled over the sprite and turned with it",
+   "assets": [
+    "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+   ],
+   "cell": {
+    "columns": 8,
+    "row": 3,
+    "cellSize": "128x256"
+   },
+   "settings": {
+    "turn": {
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "default": 0
+    },
+    "startDirt": {
+     "type": "float",
+     "min": 0,
+     "max": 0.7,
+     "default": 0
+    },
+    "combatSeconds": {
+     "type": "float",
+     "min": 0,
+     "default": 0
+    }
+   }
+  },
+  {
+   "id": "blood-n-dirt.mask-row-4",
+   "kind": "decal-mask",
+   "title": "Blood and dirt mask, pattern row 4",
+   "law": "startOverlayPlaced({ maskRow: 4 })",
+   "target": "the foe's own billboard, the mask cell sampled over the sprite and turned with it",
+   "assets": [
+    "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+   ],
+   "cell": {
+    "columns": 8,
+    "row": 4,
+    "cellSize": "128x256"
+   },
+   "settings": {
+    "turn": {
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "default": 0
+    },
+    "startDirt": {
+     "type": "float",
+     "min": 0,
+     "max": 0.7,
+     "default": 0
+    },
+    "combatSeconds": {
+     "type": "float",
+     "min": 0,
+     "default": 0
+    }
+   }
+  },
+  {
+   "id": "blood-n-dirt.mask-row-5",
+   "kind": "decal-mask",
+   "title": "Blood and dirt mask, pattern row 5",
+   "law": "startOverlayPlaced({ maskRow: 5 })",
+   "target": "the foe's own billboard, the mask cell sampled over the sprite and turned with it",
+   "assets": [
+    "vendor/blood-n-dirt/Textures/BloodMask_Generic.png"
+   ],
+   "cell": {
+    "columns": 8,
+    "row": 5,
+    "cellSize": "128x256"
+   },
+   "settings": {
+    "turn": {
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "default": 0
+    },
+    "startDirt": {
+     "type": "float",
+     "min": 0,
+     "max": 0.7,
+     "default": 0
+    },
+    "combatSeconds": {
+     "type": "float",
+     "min": 0,
+     "default": 0
+    }
+   }
+  }
+ ]
+}

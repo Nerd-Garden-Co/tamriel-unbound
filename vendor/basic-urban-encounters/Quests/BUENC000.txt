@@ -1,0 +1,91 @@
+Quest: BUENC000
+DisplayName: Basic Urban Encounters Start
+
+QRC:
+  
+
+QBN:
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+Clock _delay_ 00:02 00:06 
+Clock _restart_ 12:00 24:00
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	start timer _restart_
+	cast Recall spell do _teleportcheck_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_ or _exitsettlement_
+
+variable _delay_
+
+_teleportcheck_ task:
+	start quest BUENC000
+	end quest
+
+_entersettlement_ task:
+	when pc enters city
+	when pc enters village
+	when pc enters hamlet
+	when pc enters templehome
+	when pc enters wealthyhome
+	when pc enters tavernhome
+	clear _exitsettlement_
+	start timer _delay_
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+	clear _entersettlement_
+
+_daytime_ task:
+	daily from 06:00 to 17:59
+
+_nighttime_ task:
+	when not _daytime_
+
+_dayencounter_ task:
+    when _daytime_ and _delay_ and not _prevented_
+    start quest BUENC002
+
+_nightencounter_ task:
+    when _nighttime_ and _delay_ and not _prevented_
+    start quest BUENC003
+
+_restart_ task:
+	start quest BUENC000
+    end quest 

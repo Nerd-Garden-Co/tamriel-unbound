@@ -1,0 +1,54 @@
+Quest: AZCULTEXITFARM_FARMHOMEGOODMAIN
+    DisplayName: SIGIL Farm Homes Related Variant Selector - Good 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+QBN:
+
+Clock _cooldown_ 00:04
+Clock _eventtimecheck_ 00:01
+
+---- Quest startup
+    start timer _eventtimecheck_
+    start timer _cooldown_
+
+variable _eventtimepass_
+
+_cooldown_ task:
+    end quest
+
+_eventtimecheck_ task:
+    setvar _eventtimepass_
+
+_eventcheck_ task:
+    when _eventtimepass_
+    pick one of _eventtrue_
+
+----------**SelectEventCheck**---
+
+_eventtrue_ task:
+    pick one of _event1_ _event2_ _event3_ 
+
+_event1_ task:
+    start quest AZCULTEXITFARM_FARMHOMEGOOD1
+
+_event2_ task:
+    start quest AZCULTEXITFARM_FARMHOMEGOOD2
+
+_event3_ task:
+    start quest AZCULTEXITFARM_FARMHOMEGOOD3

@@ -1,0 +1,103 @@
+-- QV4 (2026-11-27): the storyline fixture's second step - one `ask`, two outcomes, the line's end. The port's own
+-- test content (vendor/rw-test-line/README.md).
+Quest: RWTL02
+DisplayName: A Secret Kept
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>      Aldis Venn has stopped waiting for your answer.
+
+QuestComplete:  [1004]
+<ce>        Aldis Venn counts out _gold_ gold for a tongue
+<ce>                         that holds.
+
+QuestLogEntry:  [1010]
+%qdt:
+ Aldis Venn has written again: the secret I carry is
+ mine to keep or to sell. He wants my answer at
+ _hall_ in __hall_.
+
+Message:  1011
+%pcn,
+
+     The rival has heard you carry my word. Keep it,
+ or sell it - the choice is yours. Come to _hall_
+ in __hall_ and tell me which.
+
+<ce>                              Aldis Venn
+
+Message:  1012
+<ce>        The Guild's courier, and a stranger behind him
+<ce>                   who watches you read.
+
+Message:  1013
+<ce>       Aldis Venn sets a purse on the table between you.
+<ce>       "Well? Is the secret kept, or sold?"
+
+Message:  1014
+Aldis Venn? There has been a stranger asking after him for days.
+
+Message:  1030
+<ce>       "Keep it, or sell it to the rival?"
+
+Message:  1031
+Keep it. A secret is meant to be kept.
+
+Message:  1032
+Sell it. A secret is worth coin.
+
+Message:  1040
+<ce>       "Kept, then," Aldis says. "The Guild will know
+<ce>                    who holds a tongue."
+
+Message:  1041
+<ce>       The stranger pays in the rival's coin, and the
+<ce>                 Guild hears of it by dusk.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 100 to 200
+
+Person _venn_ faction The_Mages_Guild male anyInfo 1014
+
+Place _hall_ remote magery
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+--	Quest start-up:
+	ql name _venn_ Aldis_Venn
+	place npc _venn_ at _hall_
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	start timer _wait_
+
+_met_ task:
+	clicked npc _venn_
+	say 1013
+	ask 1030 choices 1031 _tokeep_ 1032 _tosell_
+
+variable _tokeep_
+variable _tosell_
+
+_keepway_ task:
+	when _tokeep_
+	say 1040
+	outcome _keep_
+	give pc _gold_
+	end quest
+
+_sellway_ task:
+	when _tosell_
+	say 1041
+	outcome _sell_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

@@ -1,0 +1,1671 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE .LousyLycans (fields: ['mod', 'instance', 'playerEntity', 'playerRace', 'timeNow', 'playerEnterExit', 'playerEffectManager', 'waxWarning', 'fullWarning', 'fullMoon', 'nightVision', 'beastWithRing', 'horrorWakeup', 'resetBars', 'strAtt', 'intAtt', 'wilAtt', 'agiAtt', 'endAtt', 'perAtt', 'spdAtt', 'skillModAmount', 'dodging', 'centaurian', 'daedric', 'dragonish', 'etiquette', 'giantish', 'harpy', 'impish', 'lockpicking', 'nymph', 'orcish', 'pickpocket', 'spriggan', 'streetwise', 'killAll', 'endPosX', 'endPosY', 'dropCollection', 'raiseTime', 'movePlayer'])
+
+---- LousyLycans::Init rva=2050
+  maxstack=3 locals_sig=None size=141
+  IL_025c: ldarg.0        
+  IL_025d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0262: stsfld         LousyLycans::mod
+  IL_0267: ldsfld         LousyLycans::mod
+  IL_026c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_0271: newobj         UnityEngine.GameObject::.ctor
+  IL_0276: dup            
+  IL_0277: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_027c: pop            
+  IL_027d: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_0282: stsfld         LousyLycans::instance
+  IL_0287: ldnull         
+  IL_0288: ldftn          LousyLycans::WereBuffs_OnNewMagicRound
+  IL_028e: newobj         OnNewMagicRoundEventHandler::.ctor
+  IL_0293: call           DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::add_OnNewMagicRound
+  IL_0298: ldnull         
+  IL_0299: ldftn          LousyLycans::WaxingMoon_OnNewMagicRound
+  IL_029f: newobj         OnNewMagicRoundEventHandler::.ctor
+  IL_02a4: call           DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::add_OnNewMagicRound
+  IL_02a9: ldnull         
+  IL_02aa: ldftn          LousyLycans::FullMoon_OnNewMagicRound
+  IL_02b0: newobj         OnNewMagicRoundEventHandler::.ctor
+  IL_02b5: call           DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::add_OnNewMagicRound
+  IL_02ba: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02bf: ldsfld         <>c::<>9__2_0
+  IL_02c4: dup            
+  IL_02c5: brtrue.s       734
+  IL_02c7: pop            
+  IL_02c8: ldsfld         <>c::<>9
+  IL_02cd: ldftn          <>c::<Init>b__2_0
+  IL_02d3: newobj         ::.ctor
+  IL_02d8: dup            
+  IL_02d9: stsfld         <>c::<>9__2_0
+  IL_02de: ldstr          "You awake with a snarl!"
+  IL_02e3: callvirt       DaggerfallWorkshop.Game.GameManager::RegisterPreventRestCondition
+  IL_02e8: ret            
+
+---- LousyLycans::Awake rva=20e9
+  maxstack=8 locals_sig=None size=1
+  IL_02ea: ret            
+
+---- LousyLycans::Update rva=20ec
+  maxstack=3 locals_sig=token(0x11000001) size=441
+  IL_02f8: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_02fd: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_IsReady
+  IL_0302: brfalse.s      791
+  IL_0304: ldsfld         LousyLycans::playerEnterExit
+  IL_0309: call           UnityEngine.Object::op_Implicit
+  IL_030e: brfalse.s      791
+  IL_0310: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0315: brfalse.s      792
+  IL_0317: ret            
+  IL_0318: ldsfld         LousyLycans::resetBars
+  IL_031d: brfalse.s      865
+  IL_031f: ldc.i4.0       
+  IL_0320: stsfld         LousyLycans::resetBars
+  IL_0325: ldsfld         LousyLycans::playerEntity
+  IL_032a: ldsfld         LousyLycans::playerEntity
+  IL_032f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxHealth
+  IL_0334: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentHealth
+  IL_0339: ldsfld         LousyLycans::playerEntity
+  IL_033e: ldsfld         LousyLycans::playerEntity
+  IL_0343: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_0348: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentFatigue
+  IL_034d: ldsfld         LousyLycans::playerEntity
+  IL_0352: ldsfld         LousyLycans::playerEntity
+  IL_0357: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_035c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_0361: ldsfld         LousyLycans::playerEntity
+  IL_0366: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_036b: brfalse        1049
+  IL_0370: ldsfld         LousyLycans::playerEntity
+  IL_0375: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsResting
+  IL_037a: brtrue         1049
+  IL_037f: ldsfld         LousyLycans::nightVision
+  IL_0384: brtrue         1077
+  IL_0389: ldc.i4.1       
+  IL_038a: stsfld         LousyLycans::nightVision
+  IL_038f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0394: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_0399: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_LightSource
+  IL_039e: brfalse.s      944
+  IL_03a0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03a5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_03aa: ldnull         
+  IL_03ab: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_LightSource
+  IL_03b0: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_03b5: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_03ba: stloc.0        
+  IL_03bb: ldstr          "NightVision"
+  IL_03c0: newobj         UnityEngine.GameObject::.ctor
+  IL_03c5: stloc.1        
+  IL_03c6: ldloc.1        
+  IL_03c7: callvirt       UnityEngine.GameObject::get_transform
+  IL_03cc: ldloc.0        
+  IL_03cd: callvirt       UnityEngine.GameObject::get_transform
+  IL_03d2: callvirt       UnityEngine.Transform::set_parent
+  IL_03d7: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_03dc: ldloc.0        
+  IL_03dd: callvirt       UnityEngine.GameObject::get_transform
+  IL_03e2: callvirt       UnityEngine.Component::get_gameObject
+  IL_03e7: ldloc.1        
+  IL_03e8: callvirt       UnityEngine.GameObject::get_transform
+  IL_03ed: call           LousyLycans::AddLight
+  IL_03f2: pop            
+  IL_03f3: ldsfld         LousyLycans::playerEntity
+  IL_03f8: ldsfld         LousyLycans::playerEntity
+  IL_03fd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_0402: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentFatigue
+  IL_0407: ldsfld         LousyLycans::playerEntity
+  IL_040c: ldc.i4.0       
+  IL_040d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_0412: call           LousyLycans::DropAllItems
+  IL_0417: br.s           1077
+  IL_0419: ldsfld         LousyLycans::nightVision
+  IL_041e: brfalse.s      1077
+  IL_0420: ldc.i4.0       
+  IL_0421: stsfld         LousyLycans::nightVision
+  IL_0426: ldstr          "NightVision"
+  IL_042b: call           UnityEngine.GameObject::Find
+  IL_0430: call           UnityEngine.Object::Destroy
+  IL_0435: ldsfld         LousyLycans::horrorWakeup
+  IL_043a: brfalse.s      1200
+  IL_043c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0441: callvirt       DaggerfallWorkshop.Game.GameManager::get_IsPlayerOnHUD
+  IL_0446: brfalse.s      1200
+  IL_0448: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_044d: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0452: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::get_FadeInProgress
+  IL_0457: brtrue.s       1200
+  IL_0459: ldc.i4.0       
+  IL_045a: stsfld         LousyLycans::horrorWakeup
+  IL_045f: call           LousyLycans::WakeUp
+  IL_0464: call           LousyLycans::ResetNeedToKillInnocent
+  IL_0469: ldc.i4.1       
+  IL_046a: stsfld         LousyLycans::resetBars
+  IL_046f: ldsfld         LousyLycans::playerEntity
+  IL_0474: ldsfld         LousyLycans::playerEntity
+  IL_0479: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxHealth
+  IL_047e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentHealth
+  IL_0483: ldsfld         LousyLycans::playerEntity
+  IL_0488: ldsfld         LousyLycans::playerEntity
+  IL_048d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_0492: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentFatigue
+  IL_0497: ldsfld         LousyLycans::playerEntity
+  IL_049c: ldsfld         LousyLycans::playerEntity
+  IL_04a1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_04a6: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_04ab: call           LousyLycans::DeadPersonLoot
+  IL_04b0: ret            
+
+---- LousyLycans::WakeUp rva=22b4
+  maxstack=4 locals_sig=token(0x11000002) size=112
+  IL_04c0: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_04c5: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_04ca: ldc.r4         0.5
+  IL_04cf: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::FadeHUDFromBlack
+  IL_04d4: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_04d9: call           DaggerfallWorkshop.Game.DaggerfallUI::get_UIManager
+  IL_04de: callvirt       DaggerfallWorkshop.Game.UserInterface.IUserInterfaceManager::get_TopWindow
+  IL_04e3: ldc.i4.0       
+  IL_04e4: ldc.i4.m1      
+  IL_04e5: newobj         DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::.ctor
+  IL_04ea: stloc.0        
+  IL_04eb: ldc.i4.5       
+  IL_04ec: newarr         typeref:System.String
+  IL_04f1: dup            
+  IL_04f2: ldc.i4.0       
+  IL_04f3: ldstr          "You awake, disoriented and naked."
+  IL_04f8: stelem.ref     
+  IL_04f9: dup            
+  IL_04fa: ldc.i4.1       
+  IL_04fb: ldstr          " "
+  IL_0500: stelem.ref     
+  IL_0501: dup            
+  IL_0502: ldc.i4.2       
+  IL_0503: ldstr          "You have lost a day."
+  IL_0508: stelem.ref     
+  IL_0509: dup            
+  IL_050a: ldc.i4.3       
+  IL_050b: ldstr          ""
+  IL_0510: stelem.ref     
+  IL_0511: dup            
+  IL_0512: ldc.i4.4       
+  IL_0513: ldstr          "What horrors did you commit during the full moon...?"
+  IL_0518: stelem.ref     
+  IL_0519: stloc.1        
+  IL_051a: ldloc.0        
+  IL_051b: ldloc.1        
+  IL_051c: ldnull         
+  IL_051d: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::SetText
+  IL_0522: ldloc.0        
+  IL_0523: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::Show
+  IL_0528: ldloc.0        
+  IL_0529: ldc.i4.1       
+  IL_052a: callvirt       DaggerfallWorkshop.Game.UserInterfaceWindows.DaggerfallMessageBox::set_ClickAnywhereToClose
+  IL_052f: ret            
+
+---- LousyLycans::WereBuffs_OnNewMagicRound rva=2330
+  maxstack=4 locals_sig=token(0x11000003) size=1118
+  IL_053c: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0541: brtrue         2457
+  IL_0546: ldsfld         LousyLycans::playerEntity
+  IL_054b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_CurrentHealth
+  IL_0550: ldc.i4.0       
+  IL_0551: ble            2457
+  IL_0556: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_055b: callvirt       DaggerfallWorkshop.Game.GameManager::get_EntityEffectBroker
+  IL_0560: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectBroker::get_SyntheticTimeIncrease
+  IL_0565: brtrue         2457
+  IL_056a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_056f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0574: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasLycanthropy
+  IL_0579: brfalse        2122
+  IL_057e: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0583: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0588: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::GetRacialOverrideEffect
+  IL_058d: isinst         typeref:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect
+  IL_0592: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect::get_InfectionType
+  IL_0597: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_059c: ldc.i4.0       
+  IL_059d: ldc.i4.0       
+  IL_059e: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_05a3: brfalse.s      1460
+  IL_05a5: ldsfld         LousyLycans::playerEntity
+  IL_05aa: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_05af: call           LousyLycans::PacifyWere
+  IL_05b4: ldc.i4.1       
+  IL_05b5: bne.un.s       1533
+  IL_05b7: ldsfld         LousyLycans::playerEntity
+  IL_05bc: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_05c1: brfalse.s      1503
+  IL_05c3: ldc.i4.s       -20
+  IL_05c5: stsfld         LousyLycans::strAtt
+  IL_05ca: ldc.i4.0       
+  IL_05cb: stsfld         LousyLycans::agiAtt
+  IL_05d0: ldc.i4.s       -20
+  IL_05d2: stsfld         LousyLycans::endAtt
+  IL_05d7: ldc.i4.0       
+  IL_05d8: stsfld         LousyLycans::spdAtt
+  IL_05dd: br.s           1601
+  IL_05df: ldc.i4.s       -40
+  IL_05e1: stsfld         LousyLycans::strAtt
+  IL_05e6: ldc.i4.s       -30
+  IL_05e8: stsfld         LousyLycans::agiAtt
+  IL_05ed: ldc.i4.s       -40
+  IL_05ef: stsfld         LousyLycans::endAtt
+  IL_05f4: ldc.i4.s       -30
+  IL_05f6: stsfld         LousyLycans::spdAtt
+  IL_05fb: br.s           1601
+  IL_05fd: ldsfld         LousyLycans::playerEntity
+  IL_0602: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_0607: brfalse.s      1573
+  IL_0609: ldc.i4.0       
+  IL_060a: stsfld         LousyLycans::strAtt
+  IL_060f: ldc.i4.s       -20
+  IL_0611: stsfld         LousyLycans::agiAtt
+  IL_0616: ldc.i4.0       
+  IL_0617: stsfld         LousyLycans::endAtt
+  IL_061c: ldc.i4.s       -20
+  IL_061e: stsfld         LousyLycans::spdAtt
+  IL_0623: br.s           1601
+  IL_0625: ldc.i4.s       -30
+  IL_0627: stsfld         LousyLycans::strAtt
+  IL_062c: ldc.i4.s       -40
+  IL_062e: stsfld         LousyLycans::agiAtt
+  IL_0633: ldc.i4.s       -30
+  IL_0635: stsfld         LousyLycans::endAtt
+  IL_063a: ldc.i4.s       -40
+  IL_063c: stsfld         LousyLycans::spdAtt
+  IL_0641: ldsfld         LousyLycans::playerEntity
+  IL_0646: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_064b: brfalse        1997
+  IL_0650: ldc.i4.0       
+  IL_0651: stsfld         LousyLycans::skillModAmount
+  IL_0656: ldc.i4.s       30
+  IL_0658: stsfld         LousyLycans::dodging
+  IL_065d: ldsfld         LousyLycans::playerEntity
+  IL_0662: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0667: ldc.i4.s       11
+  IL_0669: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_066e: stsfld         LousyLycans::centaurian
+  IL_0673: ldsfld         LousyLycans::playerEntity
+  IL_0678: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_067d: ldc.i4.s       9
+  IL_067f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0684: stsfld         LousyLycans::daedric
+  IL_0689: ldsfld         LousyLycans::playerEntity
+  IL_068e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0693: ldc.i4.7       
+  IL_0694: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0699: stsfld         LousyLycans::dragonish
+  IL_069e: ldsfld         LousyLycans::playerEntity
+  IL_06a3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_06a8: ldc.i4.1       
+  IL_06a9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_06ae: stsfld         LousyLycans::etiquette
+  IL_06b3: ldsfld         LousyLycans::playerEntity
+  IL_06b8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_06bd: ldc.i4.6       
+  IL_06be: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_06c3: stsfld         LousyLycans::giantish
+  IL_06c8: ldsfld         LousyLycans::playerEntity
+  IL_06cd: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_06d2: ldc.i4.5       
+  IL_06d3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_06d8: stsfld         LousyLycans::harpy
+  IL_06dd: ldsfld         LousyLycans::playerEntity
+  IL_06e2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_06e7: ldc.i4.s       12
+  IL_06e9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_06ee: stsfld         LousyLycans::impish
+  IL_06f3: ldsfld         LousyLycans::playerEntity
+  IL_06f8: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_06fd: ldc.i4.s       13
+  IL_06ff: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0704: stsfld         LousyLycans::lockpicking
+  IL_0709: ldsfld         LousyLycans::playerEntity
+  IL_070e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0713: ldc.i4.8       
+  IL_0714: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0719: stsfld         LousyLycans::nymph
+  IL_071e: ldsfld         LousyLycans::playerEntity
+  IL_0723: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0728: ldc.i4.4       
+  IL_0729: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_072e: stsfld         LousyLycans::orcish
+  IL_0733: ldsfld         LousyLycans::playerEntity
+  IL_0738: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_073d: ldc.i4.s       15
+  IL_073f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_0744: stsfld         LousyLycans::pickpocket
+  IL_0749: ldsfld         LousyLycans::playerEntity
+  IL_074e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0753: ldc.i4.s       10
+  IL_0755: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_075a: stsfld         LousyLycans::spriggan
+  IL_075f: ldsfld         LousyLycans::playerEntity
+  IL_0764: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Skills
+  IL_0769: ldc.i4.2       
+  IL_076a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallSkills::GetLiveSkillValue
+  IL_076f: stsfld         LousyLycans::streetwise
+  IL_0774: ldsfld         LousyLycans::playerEntity
+  IL_0779: ldc.i4.0       
+  IL_077a: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_077f: ldsfld         LousyLycans::playerEntity
+  IL_0784: ldsfld         LousyLycans::playerEntity
+  IL_0789: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_078e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentFatigue
+  IL_0793: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0798: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_079d: ldc.i4.0       
+  IL_079e: callvirt       DaggerfallWorkshop.Game.TransportManager::set_TransportMode
+  IL_07a3: ldstr          "NightVision"
+  IL_07a8: call           UnityEngine.GameObject::Find
+  IL_07ad: ldnull         
+  IL_07ae: call           UnityEngine.Object::op_Equality
+  IL_07b3: brfalse        2170
+  IL_07b8: ldstr          "lightsNode == null"
+  IL_07bd: call           UnityEngine.Debug::Log
+  IL_07c2: ldc.i4.0       
+  IL_07c3: stsfld         LousyLycans::nightVision
+  IL_07c8: br             2170
+  IL_07cd: ldc.i4.s       -25
+  IL_07cf: stsfld         LousyLycans::skillModAmount
+  IL_07d4: ldc.i4.0       
+  IL_07d5: stsfld         LousyLycans::dodging
+  IL_07da: ldc.i4.0       
+  IL_07db: stsfld         LousyLycans::centaurian
+  IL_07e0: ldc.i4.0       
+  IL_07e1: stsfld         LousyLycans::daedric
+  IL_07e6: ldc.i4.0       
+  IL_07e7: stsfld         LousyLycans::dragonish
+  IL_07ec: ldc.i4.0       
+  IL_07ed: stsfld         LousyLycans::etiquette
+  IL_07f2: ldc.i4.0       
+  IL_07f3: stsfld         LousyLycans::giantish
+  IL_07f8: ldc.i4.0       
+  IL_07f9: stsfld         LousyLycans::harpy
+  IL_07fe: ldc.i4.0       
+  IL_07ff: stsfld         LousyLycans::impish
+  IL_0804: ldc.i4.0       
+  IL_0805: stsfld         LousyLycans::lockpicking
+  IL_080a: ldc.i4.0       
+  IL_080b: stsfld         LousyLycans::nymph
+  IL_0810: ldc.i4.0       
+  IL_0811: stsfld         LousyLycans::orcish
+  IL_0816: ldc.i4.0       
+  IL_0817: stsfld         LousyLycans::pickpocket
+  IL_081c: ldc.i4.0       
+  IL_081d: stsfld         LousyLycans::spriggan
+  IL_0822: ldc.i4.0       
+  IL_0823: stsfld         LousyLycans::streetwise
+  IL_0828: ldstr          "NightVision"
+  IL_082d: call           UnityEngine.GameObject::Find
+  IL_0832: stloc.2        
+  IL_0833: ldloc.2        
+  IL_0834: ldnull         
+  IL_0835: call           UnityEngine.Object::op_Inequality
+  IL_083a: brfalse.s      2170
+  IL_083c: ldc.i4.0       
+  IL_083d: stsfld         LousyLycans::nightVision
+  IL_0842: ldloc.2        
+  IL_0843: call           UnityEngine.Object::Destroy
+  IL_0848: br.s           2170
+  IL_084a: ldc.i4.0       
+  IL_084b: stsfld         LousyLycans::strAtt
+  IL_0850: ldc.i4.0       
+  IL_0851: stsfld         LousyLycans::intAtt
+  IL_0856: ldc.i4.0       
+  IL_0857: stsfld         LousyLycans::wilAtt
+  IL_085c: ldc.i4.0       
+  IL_085d: stsfld         LousyLycans::agiAtt
+  IL_0862: ldc.i4.0       
+  IL_0863: stsfld         LousyLycans::endAtt
+  IL_0868: ldc.i4.0       
+  IL_0869: stsfld         LousyLycans::perAtt
+  IL_086e: ldc.i4.0       
+  IL_086f: stsfld         LousyLycans::spdAtt
+  IL_0874: ldc.i4.0       
+  IL_0875: stsfld         LousyLycans::skillModAmount
+  IL_087a: ldc.i4.8       
+  IL_087b: newarr         typeref:System.Int32
+  IL_0880: stloc.0        
+  IL_0881: ldloc.0        
+  IL_0882: ldc.i4.0       
+  IL_0883: ldsfld         LousyLycans::strAtt
+  IL_0888: stelem.i4      
+  IL_0889: ldloc.0        
+  IL_088a: ldc.i4.1       
+  IL_088b: ldsfld         LousyLycans::intAtt
+  IL_0890: stelem.i4      
+  IL_0891: ldloc.0        
+  IL_0892: ldc.i4.2       
+  IL_0893: ldsfld         LousyLycans::wilAtt
+  IL_0898: stelem.i4      
+  IL_0899: ldloc.0        
+  IL_089a: ldc.i4.3       
+  IL_089b: ldsfld         LousyLycans::agiAtt
+  IL_08a0: stelem.i4      
+  IL_08a1: ldloc.0        
+  IL_08a2: ldc.i4.4       
+  IL_08a3: ldsfld         LousyLycans::endAtt
+  IL_08a8: stelem.i4      
+  IL_08a9: ldloc.0        
+  IL_08aa: ldc.i4.5       
+  IL_08ab: ldsfld         LousyLycans::perAtt
+  IL_08b0: stelem.i4      
+  IL_08b1: ldloc.0        
+  IL_08b2: ldc.i4.6       
+  IL_08b3: ldsfld         LousyLycans::spdAtt
+  IL_08b8: stelem.i4      
+  IL_08b9: ldsfld         LousyLycans::playerEffectManager
+  IL_08be: ldloc.0        
+  IL_08bf: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::MergeDirectStatMods
+  IL_08c4: ldc.i4.s       35
+  IL_08c6: newarr         typeref:System.Int32
+  IL_08cb: stloc.1        
+  IL_08cc: ldloc.1        
+  IL_08cd: ldc.i4.s       20
+  IL_08cf: ldsfld         LousyLycans::dodging
+  IL_08d4: stelem.i4      
+  IL_08d5: ldloc.1        
+  IL_08d6: ldc.i4.s       17
+  IL_08d8: ldsfld         LousyLycans::skillModAmount
+  IL_08dd: stelem.i4      
+  IL_08de: ldloc.1        
+  IL_08df: ldc.i4.s       21
+  IL_08e1: ldsfld         LousyLycans::skillModAmount
+  IL_08e6: stelem.i4      
+  IL_08e7: ldloc.1        
+  IL_08e8: ldc.i4.s       16
+  IL_08ea: ldsfld         LousyLycans::skillModAmount
+  IL_08ef: stelem.i4      
+  IL_08f0: ldloc.1        
+  IL_08f1: ldc.i4.s       34
+  IL_08f3: ldsfld         LousyLycans::skillModAmount
+  IL_08f8: stelem.i4      
+  IL_08f9: ldloc.1        
+  IL_08fa: ldc.i4.s       18
+  IL_08fc: ldsfld         LousyLycans::skillModAmount
+  IL_0901: stelem.i4      
+  IL_0902: ldloc.1        
+  IL_0903: ldc.i4.s       30
+  IL_0905: ldsfld         LousyLycans::skillModAmount
+  IL_090a: stelem.i4      
+  IL_090b: ldloc.1        
+  IL_090c: ldc.i4.3       
+  IL_090d: ldsfld         LousyLycans::skillModAmount
+  IL_0912: stelem.i4      
+  IL_0913: ldloc.1        
+  IL_0914: ldc.i4.s       11
+  IL_0916: ldsfld         LousyLycans::centaurian
+  IL_091b: neg            
+  IL_091c: stelem.i4      
+  IL_091d: ldloc.1        
+  IL_091e: ldc.i4.s       9
+  IL_0920: ldsfld         LousyLycans::daedric
+  IL_0925: neg            
+  IL_0926: stelem.i4      
+  IL_0927: ldloc.1        
+  IL_0928: ldc.i4.7       
+  IL_0929: ldsfld         LousyLycans::dragonish
+  IL_092e: neg            
+  IL_092f: stelem.i4      
+  IL_0930: ldloc.1        
+  IL_0931: ldc.i4.1       
+  IL_0932: ldsfld         LousyLycans::etiquette
+  IL_0937: neg            
+  IL_0938: stelem.i4      
+  IL_0939: ldloc.1        
+  IL_093a: ldc.i4.6       
+  IL_093b: ldsfld         LousyLycans::giantish
+  IL_0940: neg            
+  IL_0941: stelem.i4      
+  IL_0942: ldloc.1        
+  IL_0943: ldc.i4.5       
+  IL_0944: ldsfld         LousyLycans::harpy
+  IL_0949: neg            
+  IL_094a: stelem.i4      
+  IL_094b: ldloc.1        
+  IL_094c: ldc.i4.s       12
+  IL_094e: ldsfld         LousyLycans::impish
+  IL_0953: neg            
+  IL_0954: stelem.i4      
+  IL_0955: ldloc.1        
+  IL_0956: ldc.i4.s       13
+  IL_0958: ldsfld         LousyLycans::lockpicking
+  IL_095d: neg            
+  IL_095e: stelem.i4      
+  IL_095f: ldloc.1        
+  IL_0960: ldc.i4.8       
+  IL_0961: ldsfld         LousyLycans::nymph
+  IL_0966: neg            
+  IL_0967: stelem.i4      
+  IL_0968: ldloc.1        
+  IL_0969: ldc.i4.4       
+  IL_096a: ldsfld         LousyLycans::orcish
+  IL_096f: neg            
+  IL_0970: stelem.i4      
+  IL_0971: ldloc.1        
+  IL_0972: ldc.i4.s       15
+  IL_0974: ldsfld         LousyLycans::pickpocket
+  IL_0979: neg            
+  IL_097a: stelem.i4      
+  IL_097b: ldloc.1        
+  IL_097c: ldc.i4.s       10
+  IL_097e: ldsfld         LousyLycans::spriggan
+  IL_0983: neg            
+  IL_0984: stelem.i4      
+  IL_0985: ldloc.1        
+  IL_0986: ldc.i4.2       
+  IL_0987: ldsfld         LousyLycans::streetwise
+  IL_098c: neg            
+  IL_098d: stelem.i4      
+  IL_098e: ldsfld         LousyLycans::playerEffectManager
+  IL_0993: ldloc.1        
+  IL_0994: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::MergeDirectSkillMods
+  IL_0999: ret            
+
+---- LousyLycans::PacifyWere rva=279c
+  maxstack=3 locals_sig=token(0x11000004) size=161
+  IL_09a8: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_09ad: stloc.0        
+  IL_09ae: ldc.i4.0       
+  IL_09af: stloc.1        
+  IL_09b0: br             2623
+  IL_09b5: ldloc.0        
+  IL_09b6: ldloc.1        
+  IL_09b7: ldelem.ref     
+  IL_09b8: stloc.2        
+  IL_09b9: ldloc.2        
+  IL_09ba: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_09bf: ldc.i4.4       
+  IL_09c0: bne.un.s       2619
+  IL_09c2: ldloc.2        
+  IL_09c3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_09c8: isinst         typeref:DaggerfallWorkshop.Game.Entity.EnemyEntity
+  IL_09cd: stloc.3        
+  IL_09ce: ldloc.2        
+  IL_09cf: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_09d4: stloc.s        local(0x0004)
+  IL_09d6: ldloc.2        
+  IL_09d7: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_09dc: stloc.s        local(0x0005)
+  IL_09de: ldloc.s        local(0x0004)
+  IL_09e0: call           UnityEngine.Object::op_Implicit
+  IL_09e5: brfalse.s      2619
+  IL_09e7: ldloc.s        local(0x0004)
+  IL_09e9: callvirt       DaggerfallWorkshop.Game.EnemySenses::get_HasEncounteredPlayer
+  IL_09ee: brfalse.s      2619
+  IL_09f0: ldloc.3        
+  IL_09f1: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_09f6: ldfld          DaggerfallWorkshop.MobileEnemy::Team
+  IL_09fb: ldc.i4.s       9
+  IL_09fd: bne.un.s       2619
+  IL_09ff: ldloc.s        local(0x0005)
+  IL_0a01: callvirt       DaggerfallWorkshop.Game.EnemyMotor::get_IsHostile
+  IL_0a06: brfalse.s      2619
+  IL_0a08: ldloc.3        
+  IL_0a09: callvirt       DaggerfallWorkshop.Game.Entity.EnemyEntity::get_MobileEnemy
+  IL_0a0e: ldfld          DaggerfallWorkshop.MobileEnemy::Team
+  IL_0a13: ldc.i4.1       
+  IL_0a14: beq.s          2619
+  IL_0a16: ldarg.0        
+  IL_0a17: brfalse.s      2619
+  IL_0a19: ldloc.s        local(0x0005)
+  IL_0a1b: ldc.i4.0       
+  IL_0a1c: callvirt       DaggerfallWorkshop.Game.EnemyMotor::set_IsHostile
+  IL_0a21: ldstr          "Pacified "
+  IL_0a26: ldloc.3        
+  IL_0a27: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Name
+  IL_0a2c: ldstr          " using your lycanthropy."
+  IL_0a31: call           System.String::Concat
+  IL_0a36: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0a3b: ldloc.1        
+  IL_0a3c: ldc.i4.1       
+  IL_0a3d: add            
+  IL_0a3e: stloc.1        
+  IL_0a3f: ldloc.1        
+  IL_0a40: ldloc.0        
+  IL_0a41: ldlen          
+  IL_0a42: conv.i4        
+  IL_0a43: blt            2485
+  IL_0a48: ret            
+
+---- LousyLycans::WaxingMoon_OnNewMagicRound rva=284c
+  maxstack=5 locals_sig=None size=321
+  IL_0a58: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0a5d: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_0a62: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_0a67: stsfld         LousyLycans::timeNow
+  IL_0a6c: ldsfld         LousyLycans::timeNow
+  IL_0a71: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_MinuteOfDay
+  IL_0a76: ldc.i4         720
+  IL_0a7b: beq.s          2702
+  IL_0a7d: ldsfld         LousyLycans::timeNow
+  IL_0a82: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_MinuteOfDay
+  IL_0a87: ldc.i4         1080
+  IL_0a8c: bne.un.s       2708
+  IL_0a8e: ldc.i4.0       
+  IL_0a8f: stsfld         LousyLycans::waxWarning
+  IL_0a94: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0a99: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0a9e: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasLycanthropy
+  IL_0aa3: brfalse        2968
+  IL_0aa8: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0aad: brtrue         2968
+  IL_0ab2: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0ab7: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0abc: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::get_FadeInProgress
+  IL_0ac1: brtrue         2968
+  IL_0ac6: ldc.i4.1       
+  IL_0ac7: call           LousyLycans::FullTonight
+  IL_0acc: brfalse.s      2852
+  IL_0ace: ldsfld         LousyLycans::waxWarning
+  IL_0ad3: brtrue.s       2852
+  IL_0ad5: ldc.i4.1       
+  IL_0ad6: stsfld         LousyLycans::waxWarning
+  IL_0adb: ldstr          "Masser is waxing..."
+  IL_0ae0: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0ae5: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0aea: ldstr          "TravelOptions"
+  IL_0aef: ldstr          "showMessage"
+  IL_0af4: ldstr          "The coming night will have a full moon..."
+  IL_0af9: ldnull         
+  IL_0afa: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0aff: ldstr          "The coming night will have a full moon."
+  IL_0b04: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0b09: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0b0e: ldstr          "TravelOptions"
+  IL_0b13: ldstr          "showMessage"
+  IL_0b18: ldstr          "The coming night will have a full moon."
+  IL_0b1d: ldnull         
+  IL_0b1e: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0b23: ret            
+  IL_0b24: ldc.i4.0       
+  IL_0b25: call           LousyLycans::FullTonight
+  IL_0b2a: brfalse.s      2946
+  IL_0b2c: ldsfld         LousyLycans::waxWarning
+  IL_0b31: brtrue.s       2946
+  IL_0b33: ldc.i4.1       
+  IL_0b34: stsfld         LousyLycans::waxWarning
+  IL_0b39: ldstr          "Secunda is waxing..."
+  IL_0b3e: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0b43: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0b48: ldstr          "TravelOptions"
+  IL_0b4d: ldstr          "showMessage"
+  IL_0b52: ldstr          "The coming night will have a full moon..."
+  IL_0b57: ldnull         
+  IL_0b58: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0b5d: ldstr          "The coming night will have a full moon."
+  IL_0b62: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0b67: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0b6c: ldstr          "TravelOptions"
+  IL_0b71: ldstr          "showMessage"
+  IL_0b76: ldstr          "The coming night will have a full moon."
+  IL_0b7b: ldnull         
+  IL_0b7c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0b81: ret            
+  IL_0b82: ldc.i4.1       
+  IL_0b83: call           LousyLycans::FullTonight
+  IL_0b88: brtrue.s       2968
+  IL_0b8a: ldc.i4.0       
+  IL_0b8b: call           LousyLycans::FullTonight
+  IL_0b90: brtrue.s       2968
+  IL_0b92: ldc.i4.0       
+  IL_0b93: stsfld         LousyLycans::waxWarning
+  IL_0b98: ret            
+
+---- LousyLycans::FullMoonWake rva=2999
+  maxstack=8 locals_sig=None size=47
+  IL_0b9a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0b9f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0ba4: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasLycanthropy
+  IL_0ba9: brfalse.s      3015
+  IL_0bab: ldsfld         LousyLycans::timeNow
+  IL_0bb0: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_SecundaLunarPhase
+  IL_0bb5: ldc.i4.4       
+  IL_0bb6: beq.s          3013
+  IL_0bb8: ldsfld         LousyLycans::timeNow
+  IL_0bbd: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_MassarLunarPhase
+  IL_0bc2: ldc.i4.4       
+  IL_0bc3: bne.un.s       3015
+  IL_0bc5: ldc.i4.1       
+  IL_0bc6: ret            
+  IL_0bc7: ldc.i4.0       
+  IL_0bc8: ret            
+
+---- LousyLycans::FullMoon_OnNewMagicRound rva=29cc
+  maxstack=5 locals_sig=token(0x11000005) size=646
+  IL_0bd8: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_0bdd: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_IsReady
+  IL_0be2: brfalse.s      3080
+  IL_0be4: ldsfld         LousyLycans::playerEnterExit
+  IL_0be9: call           UnityEngine.Object::op_Implicit
+  IL_0bee: brfalse.s      3080
+  IL_0bf0: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0bf5: brtrue.s       3080
+  IL_0bf7: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0bfc: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0c01: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::get_FadeInProgress
+  IL_0c06: brfalse.s      3081
+  IL_0c08: ret            
+  IL_0c09: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0c0e: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0c13: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasLycanthropy
+  IL_0c18: brfalse        3677
+  IL_0c1d: ldsfld         LousyLycans::playerEntity
+  IL_0c22: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsResting
+  IL_0c27: brtrue         3677
+  IL_0c2c: call           LousyLycans::IsWearingHircineRing
+  IL_0c31: brfalse.s      3133
+  IL_0c33: ldsfld         LousyLycans::beastWithRing
+  IL_0c38: brfalse        3565
+  IL_0c3d: ldsfld         LousyLycans::fullMoon
+  IL_0c42: brfalse        3347
+  IL_0c47: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0c4c: ldstr          "TravelOptions"
+  IL_0c51: ldstr          "pauseTravel"
+  IL_0c56: ldnull         
+  IL_0c57: ldnull         
+  IL_0c58: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0c5d: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0c62: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0c67: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::SmashHUDToBlack
+  IL_0c6c: ldsfld         LousyLycans::playerEntity
+  IL_0c71: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0c76: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0c7b: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_0c80: brfalse.s      3213
+  IL_0c82: ldsfld         LousyLycans::playerEntity
+  IL_0c87: ldc.i4.1       
+  IL_0c88: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_PreventEnemySpawns
+  IL_0c8d: ldc.i4         109000
+  IL_0c92: ldc.i4         1000
+  IL_0c97: ldc.i4         4000
+  IL_0c9c: call           UnityEngine.Random::Range
+  IL_0ca1: add            
+  IL_0ca2: stloc.0        
+  IL_0ca3: ldsfld         LousyLycans::timeNow
+  IL_0ca8: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_IsDay
+  IL_0cad: brfalse.s      3255
+  IL_0caf: ldloc.0        
+  IL_0cb0: ldc.i4         20000
+  IL_0cb5: sub            
+  IL_0cb6: stloc.0        
+  IL_0cb7: ldsfld         LousyLycans::timeNow
+  IL_0cbc: ldloc.0        
+  IL_0cbd: conv.r4        
+  IL_0cbe: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::RaiseTime
+  IL_0cc3: ldsfld         LousyLycans::playerEnterExit
+  IL_0cc8: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInsideDungeon
+  IL_0ccd: brfalse.s      3286
+  IL_0ccf: call           LousyLycans::DungeonMoon
+  IL_0cd4: br.s           3314
+  IL_0cd6: ldsfld         LousyLycans::playerEnterExit
+  IL_0cdb: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_0ce0: brfalse.s      3309
+  IL_0ce2: ldsfld         LousyLycans::playerEnterExit
+  IL_0ce7: ldc.i4.0       
+  IL_0ce8: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::TransitionExterior
+  IL_0ced: call           LousyLycans::RandomLocation
+  IL_0cf2: ldsfld         LousyLycans::playerEntity
+  IL_0cf7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_0cfc: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_0d01: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_0d06: brfalse.s      3347
+  IL_0d08: ldsfld         LousyLycans::playerEntity
+  IL_0d0d: ldc.i4.1       
+  IL_0d0e: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_PreventEnemySpawns
+  IL_0d13: ldsfld         LousyLycans::timeNow
+  IL_0d18: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_SecundaLunarPhase
+  IL_0d1d: ldc.i4.4       
+  IL_0d1e: beq.s          3373
+  IL_0d20: ldsfld         LousyLycans::timeNow
+  IL_0d25: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_MassarLunarPhase
+  IL_0d2a: ldc.i4.4       
+  IL_0d2b: bne.un.s       3494
+  IL_0d2d: ldsfld         LousyLycans::fullWarning
+  IL_0d32: brtrue.s       3423
+  IL_0d34: ldstr          "The moon calls to you. You are unable to resist its pull."
+  IL_0d39: ldc.i4.0       
+  IL_0d3a: ldnull         
+  IL_0d3b: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0d40: pop            
+  IL_0d41: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0d46: ldstr          "TravelOptions"
+  IL_0d4b: ldstr          "pauseTravel"
+  IL_0d50: ldnull         
+  IL_0d51: ldnull         
+  IL_0d52: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0d57: ldc.i4.1       
+  IL_0d58: stsfld         LousyLycans::fullWarning
+  IL_0d5d: br.s           3512
+  IL_0d5f: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d64: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_0d69: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::HasLycanthropy
+  IL_0d6e: brfalse.s      3486
+  IL_0d70: ldsfld         LousyLycans::fullMoon
+  IL_0d75: brtrue.s       3486
+  IL_0d77: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0d7c: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0d81: ldc.i4.0       
+  IL_0d82: callvirt       DaggerfallWorkshop.Game.TransportManager::set_TransportMode
+  IL_0d87: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0d8c: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0d91: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::SmashHUDToBlack
+  IL_0d96: ldc.i4.1       
+  IL_0d97: stsfld         LousyLycans::fullMoon
+  IL_0d9c: br.s           3512
+  IL_0d9e: ldc.i4.0       
+  IL_0d9f: stsfld         LousyLycans::fullMoon
+  IL_0da4: br.s           3512
+  IL_0da6: ldc.i4.0       
+  IL_0da7: stsfld         LousyLycans::fullMoon
+  IL_0dac: ldc.i4.0       
+  IL_0dad: stsfld         LousyLycans::fullWarning
+  IL_0db2: ldc.i4.0       
+  IL_0db3: stsfld         LousyLycans::beastWithRing
+  IL_0db8: ldsfld         LousyLycans::killAll
+  IL_0dbd: brfalse        3677
+  IL_0dc2: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0dc7: brtrue         3677
+  IL_0dcc: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_0dd1: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_0dd6: ldc.r4         0.5
+  IL_0ddb: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::FadeHUDFromBlack
+  IL_0de0: ldc.i4.0       
+  IL_0de1: stsfld         LousyLycans::killAll
+  IL_0de6: ldc.i4.1       
+  IL_0de7: call           LousyLycans::KillAll
+  IL_0dec: ret            
+  IL_0ded: ldsfld         LousyLycans::timeNow
+  IL_0df2: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_SecundaLunarPhase
+  IL_0df7: ldc.i4.4       
+  IL_0df8: beq.s          3591
+  IL_0dfa: ldsfld         LousyLycans::timeNow
+  IL_0dff: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_MassarLunarPhase
+  IL_0e04: ldc.i4.4       
+  IL_0e05: bne.un.s       3659
+  IL_0e07: ldsfld         LousyLycans::fullWarning
+  IL_0e0c: brtrue.s       3640
+  IL_0e0e: ldstr          "The moon calls to you, but the Hircine Ring protects you. As long as you stay in your human shape."
+  IL_0e13: ldc.i4.0       
+  IL_0e14: ldnull         
+  IL_0e15: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0e1a: pop            
+  IL_0e1b: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0e20: ldstr          "TravelOptions"
+  IL_0e25: ldstr          "pauseTravel"
+  IL_0e2a: ldnull         
+  IL_0e2b: ldnull         
+  IL_0e2c: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::SendModMessage
+  IL_0e31: ldc.i4.1       
+  IL_0e32: stsfld         LousyLycans::fullWarning
+  IL_0e37: ret            
+  IL_0e38: ldsfld         LousyLycans::playerEntity
+  IL_0e3d: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_IsInBeastForm
+  IL_0e42: brfalse.s      3677
+  IL_0e44: ldc.i4.1       
+  IL_0e45: stsfld         LousyLycans::beastWithRing
+  IL_0e4a: ret            
+  IL_0e4b: ldc.i4.0       
+  IL_0e4c: stsfld         LousyLycans::fullMoon
+  IL_0e51: ldc.i4.0       
+  IL_0e52: stsfld         LousyLycans::fullWarning
+  IL_0e57: ldc.i4.0       
+  IL_0e58: stsfld         LousyLycans::beastWithRing
+  IL_0e5d: ret            
+
+---- LousyLycans::DropAllItems rva=2c60
+  maxstack=4 locals_sig=token(0x11000006) size=327
+  IL_0e6c: call           LousyLycans::UnequipAll
+  IL_0e71: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0e76: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0e7b: stloc.0        
+  IL_0e7c: newobj         ::.ctor
+  IL_0e81: stloc.1        
+  IL_0e82: ldc.i4.0       
+  IL_0e83: stloc.3        
+  IL_0e84: br.s           3837
+  IL_0e86: ldsfld         LousyLycans::playerEntity
+  IL_0e8b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0e90: ldloc.3        
+  IL_0e91: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::GetItem
+  IL_0e96: stloc.s        local(0x0004)
+  IL_0e98: ldloc.s        local(0x0004)
+  IL_0e9a: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_QuestItemSymbol
+  IL_0e9f: brtrue.s       3833
+  IL_0ea1: ldloc.s        local(0x0004)
+  IL_0ea3: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsQuestItem
+  IL_0ea8: brtrue.s       3833
+  IL_0eaa: ldloc.s        local(0x0004)
+  IL_0eac: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsSummoned
+  IL_0eb1: brtrue.s       3833
+  IL_0eb3: ldloc.s        local(0x0004)
+  IL_0eb5: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0eba: ldc.i4         132
+  IL_0ebf: beq.s          3833
+  IL_0ec1: ldloc.s        local(0x0004)
+  IL_0ec3: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0ec8: ldc.i4.s       93
+  IL_0eca: beq.s          3833
+  IL_0ecc: ldloc.s        local(0x0004)
+  IL_0ece: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_TemplateIndex
+  IL_0ed3: ldc.i4.s       94
+  IL_0ed5: beq.s          3833
+  IL_0ed7: ldloc.s        local(0x0004)
+  IL_0ed9: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsEquipped
+  IL_0ede: brfalse.s      3825
+  IL_0ee0: ldloc.s        local(0x0004)
+  IL_0ee2: dup            
+  IL_0ee3: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0ee8: ldc.i4.2       
+  IL_0ee9: div            
+  IL_0eea: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_0eef: br.s           3833
+  IL_0ef1: ldloc.1        
+  IL_0ef2: ldloc.s        local(0x0004)
+  IL_0ef4: callvirt       ::Add
+  IL_0ef9: ldloc.3        
+  IL_0efa: ldc.i4.1       
+  IL_0efb: add            
+  IL_0efc: stloc.3        
+  IL_0efd: ldloc.3        
+  IL_0efe: ldsfld         LousyLycans::playerEntity
+  IL_0f03: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0f08: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::get_Count
+  IL_0f0d: blt            3718
+  IL_0f12: ldsfld         LousyLycans::playerEntity
+  IL_0f17: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_GoldPieces
+  IL_0f1c: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateGoldPieces
+  IL_0f21: stloc.2        
+  IL_0f22: ldloc.1        
+  IL_0f23: ldloc.2        
+  IL_0f24: callvirt       ::Add
+  IL_0f29: ldsfld         LousyLycans::playerEntity
+  IL_0f2e: ldc.i4.0       
+  IL_0f2f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_GoldPieces
+  IL_0f34: ldloc.1        
+  IL_0f35: callvirt       ::get_Count
+  IL_0f3a: ldc.i4.1       
+  IL_0f3b: blt.s          4018
+  IL_0f3d: ldloc.0        
+  IL_0f3e: call           DaggerfallWorkshop.DaggerfallUnity::get_NextUID
+  IL_0f43: ldc.i4         216
+  IL_0f48: ldc.i4.m1      
+  IL_0f49: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateDroppedLootContainer
+  IL_0f4e: stloc.s        local(0x0005)
+  IL_0f50: ldloc.s        local(0x0005)
+  IL_0f52: ldc.i4.1       
+  IL_0f53: stfld          DaggerfallWorkshop.DaggerfallLoot::customDrop
+  IL_0f58: ldloc.s        local(0x0005)
+  IL_0f5a: ldc.i4.1       
+  IL_0f5b: stfld          DaggerfallWorkshop.DaggerfallLoot::playerOwned
+  IL_0f60: ldloc.1        
+  IL_0f61: callvirt       ::GetEnumerator
+  IL_0f66: stloc.s        local(0x0006)
+  IL_0f68: br.s           3980
+  IL_0f6a: ldloca.s       local(0x0006)
+  IL_0f6c: call           ::get_Current
+  IL_0f71: stloc.s        local(0x0007)
+  IL_0f73: ldloc.s        local(0x0005)
+  IL_0f75: callvirt       DaggerfallWorkshop.DaggerfallLoot::get_Items
+  IL_0f7a: ldloc.s        local(0x0007)
+  IL_0f7c: ldsfld         LousyLycans::playerEntity
+  IL_0f81: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_0f86: ldc.i4.0       
+  IL_0f87: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::Transfer
+  IL_0f8c: ldloca.s       local(0x0006)
+  IL_0f8e: call           ::MoveNext
+  IL_0f93: brtrue.s       3946
+  IL_0f95: leave.s        4005
+  IL_0f97: ldloca.s       local(0x0006)
+  IL_0f99: constrained.   typespec:1b000003
+  IL_0f9f: callvirt       System.IDisposable::Dispose
+  IL_0fa4: endfinally     
+  IL_0fa5: ldstr          "You tear off your clothes and armor."
+  IL_0faa: ldc.i4.0       
+  IL_0fab: ldnull         
+  IL_0fac: call           DaggerfallWorkshop.Game.DaggerfallUI::MessageBox
+  IL_0fb1: pop            
+  IL_0fb2: ret            
+
+---- LousyLycans::UnequipAll rva=2dc4
+  maxstack=2 locals_sig=None size=469
+  IL_0fd0: ldsfld         LousyLycans::playerEntity
+  IL_0fd5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0fda: ldc.i4.s       12
+  IL_0fdc: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0fe1: pop            
+  IL_0fe2: ldsfld         LousyLycans::playerEntity
+  IL_0fe7: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0fec: ldc.i4.s       15
+  IL_0fee: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_0ff3: pop            
+  IL_0ff4: ldsfld         LousyLycans::playerEntity
+  IL_0ff9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_0ffe: ldc.i4.s       13
+  IL_1000: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1005: pop            
+  IL_1006: ldsfld         LousyLycans::playerEntity
+  IL_100b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1010: ldc.i4.s       21
+  IL_1012: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1017: pop            
+  IL_1018: ldsfld         LousyLycans::playerEntity
+  IL_101d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1022: ldc.i4.s       19
+  IL_1024: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1029: pop            
+  IL_102a: ldsfld         LousyLycans::playerEntity
+  IL_102f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1034: ldc.i4.s       20
+  IL_1036: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_103b: pop            
+  IL_103c: ldsfld         LousyLycans::playerEntity
+  IL_1041: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1046: ldc.i4.s       18
+  IL_1048: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_104d: pop            
+  IL_104e: ldsfld         LousyLycans::playerEntity
+  IL_1053: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1058: ldc.i4.s       17
+  IL_105a: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_105f: pop            
+  IL_1060: ldsfld         LousyLycans::playerEntity
+  IL_1065: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_106a: ldc.i4.s       14
+  IL_106c: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1071: pop            
+  IL_1072: ldsfld         LousyLycans::playerEntity
+  IL_1077: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_107c: ldc.i4.s       16
+  IL_107e: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1083: pop            
+  IL_1084: ldsfld         LousyLycans::playerEntity
+  IL_1089: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_108e: ldc.i4.s       26
+  IL_1090: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_1095: pop            
+  IL_1096: ldsfld         LousyLycans::playerEntity
+  IL_109b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10a0: ldc.i4.s       23
+  IL_10a2: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_10a7: pop            
+  IL_10a8: ldsfld         LousyLycans::playerEntity
+  IL_10ad: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10b2: ldc.i4.s       24
+  IL_10b4: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::GetItem
+  IL_10b9: pop            
+  IL_10ba: ldsfld         LousyLycans::playerEntity
+  IL_10bf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10c4: ldc.i4.s       12
+  IL_10c6: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_10cb: pop            
+  IL_10cc: ldsfld         LousyLycans::playerEntity
+  IL_10d1: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10d6: ldc.i4.s       15
+  IL_10d8: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_10dd: pop            
+  IL_10de: ldsfld         LousyLycans::playerEntity
+  IL_10e3: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10e8: ldc.i4.s       13
+  IL_10ea: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_10ef: pop            
+  IL_10f0: ldsfld         LousyLycans::playerEntity
+  IL_10f5: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_10fa: ldc.i4.s       21
+  IL_10fc: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_1101: pop            
+  IL_1102: ldsfld         LousyLycans::playerEntity
+  IL_1107: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_110c: ldc.i4.s       19
+  IL_110e: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_1113: pop            
+  IL_1114: ldsfld         LousyLycans::playerEntity
+  IL_1119: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_111e: ldc.i4.s       20
+  IL_1120: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_1125: pop            
+  IL_1126: ldsfld         LousyLycans::playerEntity
+  IL_112b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1130: ldc.i4.s       18
+  IL_1132: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_1137: pop            
+  IL_1138: ldsfld         LousyLycans::playerEntity
+  IL_113d: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1142: ldc.i4.s       17
+  IL_1144: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_1149: pop            
+  IL_114a: ldsfld         LousyLycans::playerEntity
+  IL_114f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1154: ldc.i4.s       14
+  IL_1156: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_115b: pop            
+  IL_115c: ldsfld         LousyLycans::playerEntity
+  IL_1161: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1166: ldc.i4.s       16
+  IL_1168: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_116d: pop            
+  IL_116e: ldsfld         LousyLycans::playerEntity
+  IL_1173: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_1178: ldc.i4.s       26
+  IL_117a: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_117f: pop            
+  IL_1180: ldsfld         LousyLycans::playerEntity
+  IL_1185: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_118a: ldc.i4.s       23
+  IL_118c: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_1191: pop            
+  IL_1192: ldsfld         LousyLycans::playerEntity
+  IL_1197: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_119c: ldc.i4.s       24
+  IL_119e: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::UnequipItem
+  IL_11a3: pop            
+  IL_11a4: ret            
+
+---- LousyLycans::RandomLocation rva=2fa8
+  maxstack=4 locals_sig=token(0x11000007) size=251
+  IL_11b4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11b9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_11be: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentMapPixel
+  IL_11c3: ldfld          DaggerfallConnect.Utility.DFPosition::X
+  IL_11c8: stloc.0        
+  IL_11c9: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_11ce: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerGPS
+  IL_11d3: callvirt       DaggerfallWorkshop.PlayerGPS::get_CurrentMapPixel
+  IL_11d8: ldfld          DaggerfallConnect.Utility.DFPosition::Y
+  IL_11dd: stloc.1        
+  IL_11de: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_11e3: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ContentReader
+  IL_11e8: callvirt       DaggerfallWorkshop.Utility.ContentReader::get_MapFileReader
+  IL_11ed: ldloc.0        
+  IL_11ee: ldloc.1        
+  IL_11ef: callvirt       DaggerfallConnect.Arena2.MapsFile::GetClimateIndex
+  IL_11f4: ldc.i4         223
+  IL_11f9: beq.s          4696
+  IL_11fb: ldloc.0        
+  IL_11fc: ldc.i4.m1      
+  IL_11fd: ldc.i4.2       
+  IL_11fe: call           UnityEngine.Random::Range
+  IL_1203: add            
+  IL_1204: stsfld         LousyLycans::endPosX
+  IL_1209: ldloc.1        
+  IL_120a: ldc.i4.m1      
+  IL_120b: ldc.i4.2       
+  IL_120c: call           UnityEngine.Random::Range
+  IL_1211: add            
+  IL_1212: stsfld         LousyLycans::endPosY
+  IL_1217: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_121c: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_ContentReader
+  IL_1221: callvirt       DaggerfallWorkshop.Utility.ContentReader::get_MapFileReader
+  IL_1226: ldsfld         LousyLycans::endPosX
+  IL_122b: ldsfld         LousyLycans::endPosY
+  IL_1230: callvirt       DaggerfallConnect.Arena2.MapsFile::GetClimateIndex
+  IL_1235: ldc.i4         223
+  IL_123a: beq.s          4603
+  IL_123c: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1241: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_1246: ldsfld         LousyLycans::endPosX
+  IL_124b: ldsfld         LousyLycans::endPosY
+  IL_1250: ldc.i4.5       
+  IL_1251: callvirt       DaggerfallWorkshop.StreamingWorld::TeleportToCoordinates
+  IL_1256: br.s           4714
+  IL_1258: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_125d: callvirt       DaggerfallWorkshop.Game.GameManager::get_StreamingWorld
+  IL_1262: ldloc.0        
+  IL_1263: ldloc.1        
+  IL_1264: ldc.i4.5       
+  IL_1265: callvirt       DaggerfallWorkshop.StreamingWorld::TeleportToCoordinates
+  IL_126a: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_126f: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_1274: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::GetRacialOverrideEffect
+  IL_1279: isinst         typeref:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect
+  IL_127e: ldc.i4.0       
+  IL_127f: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect::MorphSelf
+  IL_1284: ldsfld         LousyLycans::playerEntity
+  IL_1289: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_128e: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_1293: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_1298: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_129d: ldc.i4         250
+  IL_12a2: sub            
+  IL_12a3: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_LastTimePlayerAteOrDrankAtTavern
+  IL_12a8: ldc.i4.1       
+  IL_12a9: stsfld         LousyLycans::killAll
+  IL_12ae: ret            
+
+---- LousyLycans::KillAll rva=30b0
+  maxstack=3 locals_sig=token(0x11000008) size=218
+  IL_12bc: call           methodspec:UnityEngine.Object::FindObjectsOfType
+  IL_12c1: stloc.0        
+  IL_12c2: ldloc.0        
+  IL_12c3: ldlen          
+  IL_12c4: conv.i4        
+  IL_12c5: stloc.1        
+  IL_12c6: ldc.i4.0       
+  IL_12c7: stloc.2        
+  IL_12c8: ldc.i4.0       
+  IL_12c9: stloc.3        
+  IL_12ca: ldsfld         LousyLycans::playerEntity
+  IL_12cf: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Stats
+  IL_12d4: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallStats::get_LiveLuck
+  IL_12d9: ldc.i4.4       
+  IL_12da: div            
+  IL_12db: stloc.s        local(0x0004)
+  IL_12dd: ldc.i4.0       
+  IL_12de: stloc.s        local(0x0005)
+  IL_12e0: br.s           4922
+  IL_12e2: ldloc.0        
+  IL_12e3: ldloc.s        local(0x0005)
+  IL_12e5: ldelem.ref     
+  IL_12e6: stloc.s        local(0x0006)
+  IL_12e8: ldloc.s        local(0x0006)
+  IL_12ea: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_12ef: ldc.i4.4       
+  IL_12f0: beq.s          4860
+  IL_12f2: ldloc.s        local(0x0006)
+  IL_12f4: ldfld          DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::EntityType
+  IL_12f9: ldc.i4.5       
+  IL_12fa: bne.un.s       4916
+  IL_12fc: ldloc.3        
+  IL_12fd: ldc.i4.1       
+  IL_12fe: add            
+  IL_12ff: stloc.3        
+  IL_1300: ldarg.0        
+  IL_1301: brfalse.s      4888
+  IL_1303: ldloc.2        
+  IL_1304: ldc.i4.1       
+  IL_1305: add            
+  IL_1306: stloc.2        
+  IL_1307: ldloc.s        local(0x0006)
+  IL_1309: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_130e: ldc.i4.0       
+  IL_130f: ldc.i4.0       
+  IL_1310: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::SetHealth
+  IL_1315: pop            
+  IL_1316: br.s           4916
+  IL_1318: ldloc.s        local(0x0004)
+  IL_131a: call           DaggerfallWorkshop.Game.Utility.Dice100::SuccessRoll
+  IL_131f: brfalse.s      4916
+  IL_1321: ldloc.2        
+  IL_1322: ldc.i4.1       
+  IL_1323: add            
+  IL_1324: stloc.2        
+  IL_1325: ldloc.s        local(0x0006)
+  IL_1327: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_132c: ldc.i4.0       
+  IL_132d: ldc.i4.0       
+  IL_132e: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::SetHealth
+  IL_1333: pop            
+  IL_1334: ldloc.s        local(0x0005)
+  IL_1336: ldc.i4.1       
+  IL_1337: add            
+  IL_1338: stloc.s        local(0x0005)
+  IL_133a: ldloc.s        local(0x0005)
+  IL_133c: ldloc.1        
+  IL_133d: blt.s          4834
+  IL_133f: ldc.i4.1       
+  IL_1340: stsfld         LousyLycans::horrorWakeup
+  IL_1345: ldsfld         LousyLycans::playerEntity
+  IL_134a: ldsfld         LousyLycans::playerEntity
+  IL_134f: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxHealth
+  IL_1354: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentHealth
+  IL_1359: ldsfld         LousyLycans::playerEntity
+  IL_135e: ldsfld         LousyLycans::playerEntity
+  IL_1363: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxFatigue
+  IL_1368: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentFatigue
+  IL_136d: ldsfld         LousyLycans::playerEntity
+  IL_1372: ldsfld         LousyLycans::playerEntity
+  IL_1377: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_MaxMagicka
+  IL_137c: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::set_CurrentMagicka
+  IL_1381: call           DaggerfallWorkshop.Game.DaggerfallUI::get_Instance
+  IL_1386: callvirt       DaggerfallWorkshop.Game.DaggerfallUI::get_FadeBehaviour
+  IL_138b: ldc.r4         0.5
+  IL_1390: callvirt       DaggerfallWorkshop.Game.FadeBehaviour::FadeHUDFromBlack
+  IL_1395: ret            
+
+---- LousyLycans::AddLight rva=3196
+  maxstack=8 locals_sig=None size=50
+  IL_1397: ldarg.0        
+  IL_1398: ldfld          DaggerfallWorkshop.DaggerfallUnity::Option_DungeonLightPrefab
+  IL_139d: callvirt       UnityEngine.Component::get_gameObject
+  IL_13a2: ldsfld         System.String::Empty
+  IL_13a7: ldarg.2        
+  IL_13a8: ldarg.1        
+  IL_13a9: callvirt       UnityEngine.GameObject::get_transform
+  IL_13ae: callvirt       UnityEngine.Transform::get_position
+  IL_13b3: call           DaggerfallWorkshop.Utility.GameObjectHelper::InstantiatePrefab
+  IL_13b8: dup            
+  IL_13b9: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_13be: ldc.r4         20.0
+  IL_13c3: callvirt       UnityEngine.Light::set_range
+  IL_13c8: ret            
+
+---- LousyLycans::IsWearingHircineRing rva=31cc
+  maxstack=2 locals_sig=token(0x11000009) size=51
+  IL_13d8: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_13dd: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_13e2: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_ItemEquipTable
+  IL_13e7: callvirt       DaggerfallWorkshop.Game.Items.ItemEquipTable::get_EquipTable
+  IL_13ec: stloc.0        
+  IL_13ed: ldloc.0        
+  IL_13ee: brfalse.s      5108
+  IL_13f0: ldloc.0        
+  IL_13f1: ldlen          
+  IL_13f2: brtrue.s       5110
+  IL_13f4: ldc.i4.0       
+  IL_13f5: ret            
+  IL_13f6: ldloc.0        
+  IL_13f7: ldc.i4.4       
+  IL_13f8: ldelem.ref     
+  IL_13f9: call           LousyLycans::IsHircineRingItem
+  IL_13fe: brtrue.s       5129
+  IL_1400: ldloc.0        
+  IL_1401: ldc.i4.5       
+  IL_1402: ldelem.ref     
+  IL_1403: call           LousyLycans::IsHircineRingItem
+  IL_1408: ret            
+  IL_1409: ldc.i4.1       
+  IL_140a: ret            
+
+---- LousyLycans::IsHircineRingItem rva=320b
+  maxstack=8 locals_sig=None size=23
+  IL_140c: ldarg.0        
+  IL_140d: brfalse.s      5153
+  IL_140f: ldarg.0        
+  IL_1410: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::get_IsArtifact
+  IL_1415: brfalse.s      5153
+  IL_1417: ldarg.0        
+  IL_1418: ldc.i4.s       26
+  IL_141a: ldc.i4.3       
+  IL_141b: callvirt       DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::ContainsEnchantment
+  IL_1420: ret            
+  IL_1421: ldc.i4.0       
+  IL_1422: ret            
+
+---- LousyLycans::FullTonight rva=3224
+  maxstack=3 locals_sig=token(0x11000005) size=48
+  IL_1430: ldarg.0        
+  IL_1431: brtrue.s       5174
+  IL_1433: ldc.i4.m1      
+  IL_1434: br.s           5175
+  IL_1436: ldc.i4.3       
+  IL_1437: stloc.0        
+  IL_1438: ldsfld         LousyLycans::timeNow
+  IL_143d: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::get_DayOfYear
+  IL_1442: ldsfld         LousyLycans::timeNow
+  IL_1447: ldfld          DaggerfallWorkshop.Utility.DaggerfallDateTime::Year
+  IL_144c: ldc.i4.s       12
+  IL_144e: mul            
+  IL_144f: ldc.i4.s       30
+  IL_1451: mul            
+  IL_1452: add            
+  IL_1453: ldloc.0        
+  IL_1454: add            
+  IL_1455: ldc.i4.s       32
+  IL_1457: rem            
+  IL_1458: ldc.i4.s       31
+  IL_145a: bne.un.s       5214
+  IL_145c: ldc.i4.1       
+  IL_145d: ret            
+  IL_145e: ldc.i4.0       
+  IL_145f: ret            
+
+---- LousyLycans::DungeonMoon rva=3260
+  maxstack=3 locals_sig=None size=79
+  IL_146c: ldsfld         LousyLycans::playerEnterExit
+  IL_1471: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::MovePlayerToDungeonStart
+  IL_1476: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_147b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_1480: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::GetRacialOverrideEffect
+  IL_1485: isinst         typeref:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect
+  IL_148a: ldc.i4.0       
+  IL_148b: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect::MorphSelf
+  IL_1490: ldsfld         LousyLycans::playerEntity
+  IL_1495: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_149a: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_149f: ldfld          DaggerfallWorkshop.WorldTime::DaggerfallDateTime
+  IL_14a4: callvirt       DaggerfallWorkshop.Utility.DaggerfallDateTime::ToClassicDaggerfallTime
+  IL_14a9: ldc.i4         250
+  IL_14ae: sub            
+  IL_14af: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::set_LastTimePlayerAteOrDrankAtTavern
+  IL_14b4: ldc.i4.0       
+  IL_14b5: call           LousyLycans::KillAll
+  IL_14ba: ret            
+
+---- LousyLycans::ResetNeedToKillInnocent rva=32bb
+  maxstack=8 locals_sig=None size=26
+  IL_14bc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_14c1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEffectManager
+  IL_14c6: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.EntityEffectManager::GetRacialOverrideEffect
+  IL_14cb: isinst         typeref:DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect
+  IL_14d0: callvirt       DaggerfallWorkshop.Game.MagicAndEffects.MagicEffects.LycanthropyEffect::UpdateSatiation
+  IL_14d5: ret            
+
+---- LousyLycans::DeadPersonLoot rva=32d8
+  maxstack=6 locals_sig=token(0x1100000A) size=363
+  IL_14e4: ldsfld         LousyLycans::playerEntity
+  IL_14e9: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Gender
+  IL_14ee: brtrue.s       5451
+  IL_14f0: ldc.i4         152
+  IL_14f5: ldc.i4         154
+  IL_14fa: call           UnityEngine.Random::Range
+  IL_14ff: ldsfld         LousyLycans::playerEntity
+  IL_1504: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1509: ldc.i4.m1      
+  IL_150a: ldc.i4.0       
+  IL_150b: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateMensClothing
+  IL_1510: stloc.0        
+  IL_1511: ldc.i4         147
+  IL_1516: ldc.i4         151
+  IL_151b: call           UnityEngine.Random::Range
+  IL_1520: ldsfld         LousyLycans::playerEntity
+  IL_1525: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_152a: ldc.i4.m1      
+  IL_152b: ldc.i4.0       
+  IL_152c: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateMensClothing
+  IL_1531: stloc.1        
+  IL_1532: ldc.i4         154
+  IL_1537: ldsfld         LousyLycans::playerEntity
+  IL_153c: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1541: ldc.i4.m1      
+  IL_1542: ldc.i4.0       
+  IL_1543: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateMensClothing
+  IL_1548: stloc.2        
+  IL_1549: br.s           5540
+  IL_154b: ldc.i4         211
+  IL_1550: ldc.i4         214
+  IL_1555: call           UnityEngine.Random::Range
+  IL_155a: ldsfld         LousyLycans::playerEntity
+  IL_155f: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1564: ldc.i4.m1      
+  IL_1565: ldc.i4.0       
+  IL_1566: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateWomensClothing
+  IL_156b: stloc.0        
+  IL_156c: ldc.i4         186
+  IL_1571: ldc.i4         190
+  IL_1576: call           UnityEngine.Random::Range
+  IL_157b: ldsfld         LousyLycans::playerEntity
+  IL_1580: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_1585: ldc.i4.m1      
+  IL_1586: ldc.i4.0       
+  IL_1587: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateWomensClothing
+  IL_158c: stloc.1        
+  IL_158d: ldc.i4         191
+  IL_1592: ldsfld         LousyLycans::playerEntity
+  IL_1597: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_Race
+  IL_159c: ldc.i4.m1      
+  IL_159d: ldc.i4.0       
+  IL_159e: call           DaggerfallWorkshop.Game.Items.ItemBuilder::CreateWomensClothing
+  IL_15a3: stloc.2        
+  IL_15a4: ldloc.0        
+  IL_15a5: dup            
+  IL_15a6: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_15ab: ldc.i4.2       
+  IL_15ac: div            
+  IL_15ad: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_15b2: ldloc.1        
+  IL_15b3: dup            
+  IL_15b4: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_15b9: ldc.i4.2       
+  IL_15ba: div            
+  IL_15bb: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_15c0: ldloc.2        
+  IL_15c1: dup            
+  IL_15c2: ldfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_15c7: ldc.i4.2       
+  IL_15c8: div            
+  IL_15c9: stfld          DaggerfallWorkshop.Game.Items.DaggerfallUnityItem::currentCondition
+  IL_15ce: ldc.i4         128
+  IL_15d3: ldc.i4         147
+  IL_15d8: call           UnityEngine.Random::Range
+  IL_15dd: stloc.3        
+  IL_15de: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_15e3: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_15e8: callvirt       UnityEngine.GameObject::get_transform
+  IL_15ed: callvirt       UnityEngine.Transform::get_position
+  IL_15f2: call           UnityEngine.Vector3::get_forward
+  IL_15f7: ldc.r4         2.0
+  IL_15fc: call           UnityEngine.Vector3::op_Multiply
+  IL_1601: call           UnityEngine.Vector3::op_Addition
+  IL_1606: stloc.s        local(0x0004)
+  IL_1608: ldloca.s       local(0x0003)
+  IL_160a: constrained.   typeref:DaggerfallWorkshop.MobileTypes
+  IL_1610: callvirt       System.Object::ToString
+  IL_1615: ldloc.3        
+  IL_1616: ldloc.s        local(0x0004)
+  IL_1618: ldc.i4.0       
+  IL_1619: ldnull         
+  IL_161a: ldc.i4.0       
+  IL_161b: call           DaggerfallWorkshop.Utility.GameObjectHelper::CreateEnemy
+  IL_1620: callvirt       methodspec:UnityEngine.GameObject::GetComponent
+  IL_1625: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntityBehaviour::get_Entity
+  IL_162a: dup            
+  IL_162b: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_1630: ldloc.0        
+  IL_1631: ldc.i4.2       
+  IL_1632: ldc.i4.0       
+  IL_1633: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_1638: dup            
+  IL_1639: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_Items
+  IL_163e: ldloc.1        
+  IL_163f: ldc.i4.2       
+  IL_1640: ldc.i4.0       
+  IL_1641: callvirt       DaggerfallWorkshop.Game.Items.ItemCollection::AddItem
+  IL_1646: ldc.i4.0       
+  IL_1647: ldc.i4.0       
+  IL_1648: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::SetHealth
+  IL_164d: pop            
+  IL_164e: ret            
+
+---- LousyLycans::.ctor rva=344f
+  maxstack=8 locals_sig=None size=7
+  IL_1650: ldarg.0        
+  IL_1651: call           UnityEngine.MonoBehaviour::.ctor
+  IL_1656: ret            
+
+---- LousyLycans::.cctor rva=3458
+  maxstack=1 locals_sig=None size=290
+  IL_1664: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_1669: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEntity
+  IL_166e: stsfld         LousyLycans::playerEntity
+  IL_1673: ldsfld         LousyLycans::playerEntity
+  IL_1678: callvirt       DaggerfallWorkshop.Game.Entity.PlayerEntity::get_RaceTemplate
+  IL_167d: stsfld         LousyLycans::playerRace
+  IL_1682: call           DaggerfallWorkshop.DaggerfallUnity::get_Instance
+  IL_1687: callvirt       DaggerfallWorkshop.DaggerfallUnity::get_WorldTime
+  IL_168c: callvirt       DaggerfallWorkshop.WorldTime::get_Now
+  IL_1691: stsfld         LousyLycans::timeNow
+  IL_1696: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_169b: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_16a0: stsfld         LousyLycans::playerEnterExit
+  IL_16a5: ldsfld         LousyLycans::playerEntity
+  IL_16aa: callvirt       DaggerfallWorkshop.Game.Entity.DaggerfallEntity::get_EntityBehaviour
+  IL_16af: callvirt       methodspec:UnityEngine.Component::GetComponent
+  IL_16b4: stsfld         LousyLycans::playerEffectManager
+  IL_16b9: ldc.i4.0       
+  IL_16ba: stsfld         LousyLycans::waxWarning
+  IL_16bf: ldc.i4.0       
+  IL_16c0: stsfld         LousyLycans::fullWarning
+  IL_16c5: ldc.i4.0       
+  IL_16c6: stsfld         LousyLycans::fullMoon
+  IL_16cb: ldc.i4.0       
+  IL_16cc: stsfld         LousyLycans::nightVision
+  IL_16d1: ldc.i4.0       
+  IL_16d2: stsfld         LousyLycans::beastWithRing
+  IL_16d7: ldc.i4.0       
+  IL_16d8: stsfld         LousyLycans::horrorWakeup
+  IL_16dd: ldc.i4.0       
+  IL_16de: stsfld         LousyLycans::resetBars
+  IL_16e3: ldc.i4.0       
+  IL_16e4: stsfld         LousyLycans::strAtt
+  IL_16e9: ldc.i4.0       
+  IL_16ea: stsfld         LousyLycans::intAtt
+  IL_16ef: ldc.i4.0       
+  IL_16f0: stsfld         LousyLycans::wilAtt
+  IL_16f5: ldc.i4.0       
+  IL_16f6: stsfld         LousyLycans::agiAtt
+  IL_16fb: ldc.i4.0       
+  IL_16fc: stsfld         LousyLycans::endAtt
+  IL_1701: ldc.i4.0       
+  IL_1702: stsfld         LousyLycans::perAtt
+  IL_1707: ldc.i4.0       
+  IL_1708: stsfld         LousyLycans::spdAtt
+  IL_170d: ldc.i4.0       
+  IL_170e: stsfld         LousyLycans::skillModAmount
+  IL_1713: ldc.i4.0       
+  IL_1714: stsfld         LousyLycans::dodging
+  IL_1719: ldc.i4.0       
+  IL_171a: stsfld         LousyLycans::centaurian
+  IL_171f: ldc.i4.0       
+  IL_1720: stsfld         LousyLycans::daedric
+  IL_1725: ldc.i4.0       
+  IL_1726: stsfld         LousyLycans::dragonish
+  IL_172b: ldc.i4.0       
+  IL_172c: stsfld         LousyLycans::etiquette
+  IL_1731: ldc.i4.0       
+  IL_1732: stsfld         LousyLycans::giantish
+  IL_1737: ldc.i4.0       
+  IL_1738: stsfld         LousyLycans::harpy
+  IL_173d: ldc.i4.0       
+  IL_173e: stsfld         LousyLycans::impish
+  IL_1743: ldc.i4.0       
+  IL_1744: stsfld         LousyLycans::lockpicking
+  IL_1749: ldc.i4.0       
+  IL_174a: stsfld         LousyLycans::nymph
+  IL_174f: ldc.i4.0       
+  IL_1750: stsfld         LousyLycans::orcish
+  IL_1755: ldc.i4.0       
+  IL_1756: stsfld         LousyLycans::pickpocket
+  IL_175b: ldc.i4.0       
+  IL_175c: stsfld         LousyLycans::spriggan
+  IL_1761: ldc.i4.0       
+  IL_1762: stsfld         LousyLycans::streetwise
+  IL_1767: ldc.i4.0       
+  IL_1768: stsfld         LousyLycans::killAll
+  IL_176d: ldc.i4.0       
+  IL_176e: stsfld         LousyLycans::endPosX
+  IL_1773: ldc.i4.0       
+  IL_1774: stsfld         LousyLycans::endPosY
+  IL_1779: ldc.i4.0       
+  IL_177a: stsfld         LousyLycans::raiseTime
+  IL_177f: ldc.i4.0       
+  IL_1780: stsfld         LousyLycans::movePlayer
+  IL_1785: ret            
+==== TYPE .<>c (fields: ['<>9', '<>9__2_0'])
+
+---- <>c::.cctor rva=3586
+  maxstack=8 locals_sig=None size=11
+  IL_1787: newobj         <>c::.ctor
+  IL_178c: stsfld         <>c::<>9
+  IL_1791: ret            
+
+---- <>c::.ctor rva=3592
+  maxstack=8 locals_sig=None size=7
+  IL_1793: ldarg.0        
+  IL_1794: call           System.Object::.ctor
+  IL_1799: ret            
+
+---- <>c::<Init>b__2_0 rva=359a
+  maxstack=8 locals_sig=None size=6
+  IL_179b: call           LousyLycans::FullMoonWake
+  IL_17a0: ret            

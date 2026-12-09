@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "book-imports",
+  "title": "Book Imports",
+  "version": "0.1",
+  "author": "author not named in the archive (Nexus 299)",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "switch": { "default": true, "description": "129 books from Battlespire and Morrowind - the 2920 series, A Dance in Fire, The Wolf Queen, The Poison Song, Arcana Restored, The Waters of Oblivion - on the shelves and in loot, curated to the port's year (Nexus 299)." },
+  "online": "player",
+  "credits": {
+    "what": "129 of the mod's 131 mapped books (Books/*.TXT) and its two mapping files, curated: two flagged (LORE.md), the mappings rewritten as strict JSON",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29); the texts are Bethesda's, as the mod ships them",
+    "contact": "the mod's author (Nexus 299, not named in the archive)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/299"
+  },
+  "registry": {
+    "takes": "129 books (`Books/*.TXT`, BOK files, byte for byte) and the two mappings (`Books/Mapping/BattlespireBooks.json`, `MorrowindBooks.json`) rewritten as strict JSON with the flagged rows out; `LORE.md` is the per-book curation (era, author, canon, shipped or flagged)",
+    "upstream": "author not named in the archive (Nexus 299)",
+    "readFrom": "shipped `.zip` `Book Imports-299-0-1-1659117340` (Nexus 299); NOT `UninstallBIIB.bat` nor its lists, never run; the two test files (MEME, TESTBOOK) and the QA book left",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-B (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}

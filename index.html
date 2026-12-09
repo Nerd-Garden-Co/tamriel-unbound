@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tamriel Unbound</title>
+  <!-- the phone's chrome colour (theme-color) is injected at build from the skin's ink token -->
+  <meta name="description" content="An open-source reimplementation of a classic 1996 RPG. Bring your own copy of The Elder Scrolls II: Daggerfall; nothing is uploaded." />
+  <meta property="og:title" content="Tamriel Unbound" />
+  <meta property="og:description" content="A hardcore sandbox built on a Daggerfall port: sail open seas, fight in the Arena, brave the PvP Wild Zones. Play free in the browser or as a downloadable app, from your own copy of The Elder Scrolls II: Daggerfall." />
+  <meta property="og:type" content="website" />
+  <!--
+    THE DOOR IN FRONT OF THE DOOR (U60, restyled U63). The game lives at
+    ./play/. This page mounts none of it: no module, no canvas, no game
+    data. Its palette, its fonts and its NIGHT SKY are injected by
+    scripts/landingHtml.mjs from the game's own sources - the enhanced
+    skin's tokens, the skin's one fonts request, and pixelGround's ramp,
+    seed and star law rebuilt in CSS - so the page cannot drift from the
+    menu it opens onto. Every colour below is a var() or one of the
+    pixel face's own literals; test/ui/enhanced/landing.test.js holds it to that.
+  -->
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    /* FIX-D: Pixelify Sans's 5 reads as an 8; the digit five is Silkscreen's
+       (OFL, vendor/silkscreen-five/), one glyph as a data URI, the same
+       face src/ui/pixelifyFive.js gives the game. */
+    @font-face { font-family: 'Pixelify Five'; unicode-range: U+0035; font-display: swap; src: url(data:font/woff2;base64,d09GMgABAAAAAAIIAA0AAAAABKQAAAG5AAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcIAZgADQRCAo8UQE2AiQDCAsGAAQgBYQEByAb0gMRFZQRZF8mbyrtyKnsmUtW0uh5eajRkkYiwmd9zzwevvZ7PXd3A4jjU0BFqJDHE1p0Mq4uqiyrUX1VpBcA/QCAwLv/sfo5F6Rn9t09Ls65/8pEjkFdE/m2A84AIXIHmiZwJJFm0pbQC2cFlGjCRS2xqAUWJRAZpScLgtmEN4H2INg9T6DZqHGxacuuvRoVqAhYvaSloI70IIWdVRLHLfgNBOxl356deyxZYUWpr+rJNb8JiK/pmJSRkNErC/QqJlEUgRWVXLV6ESBEVQESKEjoRA+gAFJrOROtuU2rFi1ORpsvt1y9+lW3f3N7TL8NBMKGS6Nj8yes/za5Bg8HfwuvHq+zWX05l2uol0Dwz5V3RP1cQJeUzrud3rstkMyqCwJGSQINDsuiNGGRJvRaJGn3iGytlxSz0U6dvbHww+rNxh0babDbhyLLJzB13YBvnsCnqKuRDUnSwnPAMmETnOcpx2EEPp+mbgw1LSumfKYqw0bLELM6SbGdRm08TAsa7XeSzTUZDFX+dPS7X+6RR5RVmJvg9p8MY4EtHAlMk2kyC+YFf/8E/GKovmqrnuLEDhW0/Ak2MwEAAA==) format('woff2'); }
+    body {
+      margin: 0; min-height: 100dvh; position: relative;
+      color: #d8cfae; background: #0a0c11;
+      font-family: 'Pixelify Five', 'Pixelify Sans', monospace; font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: none;
+      /* U63: Pixelify Sans ships an `fi` LIGATURE whose glyph reads as a
+         capital A - "files" becomes "Ales", "first" becomes "Arst".
+         Caught on the first render of this page and fixed in the skin
+         too, because the whole enhanced UI is set in this face. */
+      font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
+    }
+    /* THE NIGHT is the page itself: one fixed layer behind everything,
+       so the sky does not scroll away from the words standing on it. */
+    .night { position: fixed; inset: 0; z-index: -1; }
+
+    a { color: #d8cfae; text-decoration: none; border-bottom: 2px solid #7d7460; }
+    a:hover, a:focus-visible { outline: none; color: rgb(243,239,44); border-color: var(--brass); text-shadow: 2px 2px 0 rgb(93,77,12); }
+    /* SITE1 (2026-09-15, Nerd-Garden-Co: "remove the fancy font from the site for
+       capital letters (keep the daggerfall Enhanced title unchanged)"):
+       JACQUARD 12 IS THE WORDMARK'S FACE, AND NOTHING ELSE'S. It was set
+       on every heading, every step numeral and every Q&A term, and its
+       capitals are the ornate part - an H, a G, a P at 52px carry more
+       flourish than a section title is asking for. The page keeps its
+       own pixel face for those, which is what the body, the sub-line and
+       every tracked caps rule were already set in, so the site now has
+       ONE text face plus a wordmark rather than two competing for the
+       same words. The title itself is untouched. */
+    h1, h2, h3 { font-family: 'Pixelify Five', 'Pixelify Sans', monospace; font-weight: 400; margin: 0; text-shadow: 4px 4px 0 rgba(0,0,0,0.7); }
+    p { margin: 0 0 14px; }
+    .skip { position: absolute; left: 12px; top: -60px; padding: 10px 14px; background: var(--brass); color: #0a0c11; z-index: 10; border: 0; }
+    .skip:focus { top: 12px; }
+
+    /* THE IDIOMS, borrowed one for one from the home face. */
+    .rule { display: flex; align-items: center; gap: 16px; width: min(420px, 70vw); margin: 30px auto 32px; }
+    .rule::before, .rule::after { content: ''; flex: 1; height: 2px; background: #7d7460; opacity: 0.55; }
+    /* BR2: the logo's divider is a gold bar with a RED stone set in it, so
+       the page's own gem is built the same way - a ruby core keeping the
+       four gold tips it already had. This is the ONE place the red is asked
+       to carry the brand; everything else stays brass and parchment, which
+       is what keeps the scheme following the logo rather than shouting it. */
+    .gem {
+      position: relative; width: 2px; height: 2px; background: var(--ruby);
+      box-shadow:
+        0 -4px 0 var(--brass), 0 4px 0 var(--brass), -4px 0 0 var(--brass), 4px 0 0 var(--brass),
+        -2px -2px 0 var(--ruby), 2px -2px 0 var(--ruby), -2px 2px 0 var(--ruby), 2px 2px 0 var(--ruby);
+    }
+    .caps { font-size: 15px; letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; color: #a89f88; text-shadow: 2px 2px 0 rgba(0,0,0,0.7); }
+    /* The ONE box, the About plaque's own shape - here it is Play. */
+    .plaque {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 20px; letter-spacing: 0.18em; text-indent: 0.18em; text-transform: uppercase;
+      color: #d8cfae; min-height: 52px; padding: 12px 34px;
+      background: rgba(10,12,17,0.55); border: 2px solid #7d7460;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.8);
+    }
+    .plaque:hover, .plaque:focus-visible { outline: none; color: rgb(243,239,44); border-color: var(--brass); text-shadow: 2px 2px 0 rgb(93,77,12); }
+    /* The door's three: Play into the browser, Install onto the desk,
+       Discord for the people - the same plaque, side by side, wrapping
+       to a stack on a phone.
+
+       DISCORD WEARS THE PLAQUE AND NOT THE ASKS' SHAPE (Nerd-Garden-Co, 2026-09-15:
+       "Can you add our discord ... Front and center"). The page has
+       exactly two box shapes and that is the whole of its discipline:
+       the plaque is what you PRESS, the corner shape is an ASK.
+       Front and centre is the plaque row, so Discord joins it rather
+       than becoming a third shape or a second corner - no new box rule,
+       no new colour, no icon the other two do not have. Play is still
+       first and still leftmost. */
+    .doorplaques { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    /* THE DOOR: the home face's own stage - centered, boxless, the
+       wordmark over a rule, one thing to press. Its top is the asks' room
+       (SUPPORT1): the corner row is two plaques wide, which reaches over
+       the wordmark on a short window, so the door starts below it at
+       every width rather than on a phone alone. */
+    .door { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 84px 24px 118px; text-align: center; }
+    /* AUDIT BR5 (Nerd-Garden-Co, 2026-10-11: "Use the new logo"): the wordmark is
+       the product's LOGO - the game's own file (src/assets/branding,
+       BR5), at the width the game's front door draws it, over the page's
+       own rule. It is the one picture this page carries. BR3 had made it
+       type (Nerd-Garden-Co, 2026-09-14); the face stays on the heading for its alt. */
+    .wordmark { font-family: 'Jacquard 12', var(--brand); font-size: clamp(40px, 8vw, 84px); line-height: 1; white-space: nowrap; }
+    .dek { max-width: 46ch; margin: 0 auto 24px; }
+    .gate { max-width: 54ch; margin: 0 auto 26px; color: #a89f88; font-size: 15px; }
+    .gate b { color: #d8cfae; font-weight: 400; }
+    .doorlinks { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    /* PLUS-SITE: the sections' four are pressed, so they are slabs too - the plaque's kind a size down */
+    .doorlinks a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 2px solid; color: #d8cfae; }
+
+    /* THE ASKS (U64's corner; PATREON1, 2026-09-25, Nerd-Garden-Co: "Replace website
+       KOFI with patreon"; SUPPORT1, 2026-10-05, Nerd-Garden-Co: "I want to add the
+       kofi link in addition to the patron on the website"). Top right of
+       the door, the ONE thing above the wordmark - Patreon's plaque and
+       Ko-fi's beside it, in the one shape (.ask: a third box rule would
+       break the page's two). Each carries its mark drawn in box-shadow
+       pixels beside the word, because an <img> would be a second raster
+       beside the logo, and the logo is the one picture this site carries
+       (AUDIT BR5). The marks are the
+       GAME's (.supmark, ui/supportAsks.js, injected at serve and build by
+       scripts/landingHtml.mjs) - the same pixels the game's own door
+       draws its two icons in, so the site and the menu cannot ask under
+       two different drawings. */
+    .asks { position: absolute; top: 0; right: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 16px; }
+    .ask {
+      /* 5px over and under: a drawing is laid out whole (the mug's steam
+         is part of its box), so the tallest - the mug's 32px - sets the row
+         and the plaques keep PATREON1's 46px (.asks stretches the other). */
+      display: flex; align-items: center; gap: 14px;
+      padding: 5px 16px; min-height: 44px;
+      font-size: 14px; letter-spacing: 0.14em; text-indent: 0.14em; text-transform: uppercase;
+      color: #d8cfae; background: rgba(10,12,17,0.55); border: 2px solid #7d7460;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.8);
+    }
+    .ask:hover, .ask:focus-visible { outline: none; color: rgb(243,239,44); border-color: var(--brass); text-shadow: 2px 2px 0 rgb(93,77,12); }
+
+    /* THE FOOT: the home face's three zones, at the foot of the door. */
+    .foot {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px;
+      padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+      font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #a89f88;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.7);
+    }
+    .foot a { border: 0; color: #a89f88; }
+    .foot .l { justify-self: start; display: flex; gap: 16px; }
+    .foot .c { justify-self: center; }
+    .foot .r { justify-self: end; }
+    .build::before { content: 'build '; }
+    .build:empty, .stat:empty { display: none; }
+    .stat[data-stat="tests"]::after { content: ' tests'; }
+    .stat[data-stat="lines"]::after { content: ' lines of code'; }
+
+    /* SECTIONS. PLUS-SITE (2026-10-07, Nerd-Garden-Co: "give the main menu the enhanced plus UI treatment and do the same thing for
+       our website"): each a carved WINDOW of the game's stone - its name on the lit band at its head, a box inside it a
+       PANEL. The page gives each box its edge and room; the stone and brass are the kit's, injected after this sheet by
+       scripts/landingHtml.mjs from the game's own tones (ui/enhanced/enhancedFrame.js siteKitCss), as the night and the marks
+       are. Without the kit (the raw file) every edge falls back to the text's colour, never to a colour of its own. */
+    main { max-width: 1000px; margin: 0 auto; padding: 24px 24px 40px; }
+    main > section { position: relative; border: 4px solid; padding: 0 30px 34px; margin: 0 0 44px; text-align: center; }
+    main > section > h2 { font-size: clamp(36px, 5vw, 52px); line-height: 1; margin: 0 -30px; padding: 24px 16px 20px; }
+    main > section > .rule { margin: 18px auto 26px; }
+    .lede { color: #a89f88; max-width: 56ch; margin: 14px auto 30px; font-size: 15px; }
+    .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+    .cols > div, .grid > div { border: 2px solid; padding: 16px 18px 4px; }
+    .cols h3 { font-size: 26px; margin-bottom: 8px; }
+    .cols p { color: #a89f88; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; }
+    .grid dd { margin-bottom: 12px; }
+    .grid dt { font-size: 15px; letter-spacing: 0.18em; text-indent: 0.18em; text-transform: uppercase; color: #d8cfae; text-shadow: 2px 2px 0 rgba(0,0,0,0.8); }
+    .grid dd { margin-top: 6px; margin-left: 0; color: #a89f88; font-size: 15px; }
+
+    .steps { list-style: none; margin: 0 auto; padding: 0; counter-reset: step; text-align: left; max-width: 64ch; }
+    /* a step is a panel, its numeral in a brass-lit socket */
+    .step { display: grid; grid-template-columns: 54px 1fr; gap: 0 18px; padding: 16px 18px 4px; margin: 0 0 12px; border: 2px solid; }
+    .step::before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center;
+      width: 54px; height: 54px; border: 2px solid; font-size: 36px; line-height: 1; color: var(--brass); text-shadow: 2px 2px 0 rgba(0,0,0,0.8); }
+    .step h3 { font-size: 24px; margin-bottom: 6px; }
+    .step p { color: #a89f88; font-size: 15px; }
+    .sources { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; }
+
+    /* a question and its answer, a panel each */
+    .qa { display: flex; flex-direction: column; gap: 12px; text-align: left; margin: 24px 0 0; }
+    .qa > div { display: grid; grid-template-columns: 220px 1fr; gap: 6px 24px; padding: 16px 18px; border: 2px solid; }
+    .qa dt { font-size: 24px; line-height: 1.1; text-shadow: 2px 2px 0 rgba(0,0,0,0.7); }
+    .qa dd { margin: 0; color: #a89f88; font-size: 15px; }
+    .qa dd .meta { display: block; color: #a89f88; font-size: 14px; margin-top: 6px; }
+    /* REL5: the three downloads, each its platform's own file by the name
+       that never moves (releases/latest/download/...) - LINKS, the page's
+       own kind, not a fourth plaque and not a third box. The door's
+       Install lands here. */
+    .qa .dl { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 12px 0 10px; font-size: 18px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .qa dt[id] { scroll-margin-top: 24px; }
+
+    .end { text-align: center; padding: 26px 0 60px; color: #a89f88; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; }
+    .end a { border: 0; color: #a89f88; }
+
+    @media (max-width: 860px) {
+      .cols, .grid { grid-template-columns: 1fr; }
+      .qa > div { grid-template-columns: 1fr; }
+      main { padding: 16px 14px 32px; }
+      main > section { padding: 0 16px 24px; }
+      main > section > h2 { margin: 0 -16px; }
+      .step { grid-template-columns: 44px 1fr; gap: 0 14px; padding: 14px 14px 4px; }
+      .step::before { width: 44px; height: 44px; font-size: 28px; }
+      .door { padding-bottom: 140px; }
+      /* The asks keep ONE row on a phone, where two plaques in full words
+         would wrap onto the wordmark: the mark and the platform's name,
+         the "Support on" set down (the row is labelled Support). */
+      .asks { margin: 12px; }
+      .ask { font-size: 13px; padding: 5px 12px; gap: 12px; }
+      .askverb { display: none; }
+      /* PX1b's own phone rule: three zones wrap the middle one into the
+         build line, so the foot stacks. */
+      .foot { grid-template-columns: 1fr; justify-items: center; gap: 8px; text-align: center; }
+      .foot .l, .foot .c, .foot .r { justify-self: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="night" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="door">
+    <nav class="asks" aria-label="Support">
+      <a class="ask" href="https://www.patreon.com/c/TamrielUnbound" rel="noopener"><svg class="supmark supmark-patreon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg><span><span class="askverb">Support on </span>Patreon</span></a>
+      <a class="ask" href="https://ko-fi.com/tamrielunbound" rel="noopener"><svg class="supmark supmark-kofi" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg><span><span class="askverb">Support on </span>Ko-fi</span></a>
+    </nav>
+    <h1 class="wordmark">Tamriel Unbound</h1>
+    <div class="rule"><i class="gem"></i></div>
+    <p class="dek">A hardcore sandbox built on a Daggerfall port — sail open seas, fight in the Arena, brave the PvP Wild Zones.</p>
+    <p class="gate">You need <b>your own copy</b> of The Elder Scrolls II: Daggerfall, free since 2009. Your game files stay on your device. An account is optional - you only need one to play online or back up your saves.</p>
+    <div class="doorplaques">
+      <a class="plaque" href="./play/">Play</a>
+      <a class="plaque" href="#desktop">Install</a>
+      <a class="plaque" href="https://discord.gg/rhqfUGRkvc" rel="noopener">Discord</a>
+    </div>
+    <nav class="doorlinks caps" aria-label="Sections">
+      <a href="#what">What it is</a>
+      <a href="#how">How to play</a>
+      <a href="#inside">What's in it</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <div class="foot">
+      <span class="l">
+        <a class="build" data-build="" href="https://github.com/Nerd-Garden-Co/tamriel-unbound/commits/main/"></a>
+        <span class="stat" data-stat="tests"></span>
+      </span>
+      <span class="c"><span class="stat" data-stat="lines"></span></span>
+      <span class="r"><a href="https://github.com/Nerd-Garden-Co/tamriel-unbound">Source</a></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="what" aria-labelledby="what-h">
+      <h2 id="what-h">What it is</h2>
+      <div class="rule"><i class="gem"></i></div>
+      <div class="cols">
+        <div>
+          <h3>Built on Daggerfall Unity</h3>
+          <p>Started as a line-by-line translation of Daggerfall Unity's C#. Now its own game, with Daggerfall Unity as the reference.</p>
+        </div>
+        <div>
+          <h3>Rebuilt</h3>
+          <p>A hand-rolled WebGL2 renderer with no engine underneath, and a procedural sky.</p>
+        </div>
+        <div>
+          <h3>In progress</h3>
+          <p>Not finished. You cannot import classic or Daggerfall Unity saves yet, and there is no mod support. The <a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/blob/main/README.md">project notes</a> tracks the rest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How to play</h2>
+      <div class="rule"><i class="gem"></i></div>
+      <p class="lede">Three steps, and the first two only happen once.</p>
+      <ol class="steps">
+        <li class="step"><div>
+          <h3>Get Daggerfall.</h3>
+          <p>Free from any of these.</p>
+          <ul class="sources">
+            <li><a href="https://store.steampowered.com/app/1812390/">Steam</a></li>
+            <li><a href="https://www.gog.com/game/the_elder_scrolls_chapter_ii_daggerfall">GOG</a></li>
+            <li><a href="https://forums.dfworkshop.net/viewtopic.php?t=2360">DaggerfallGameFiles.zip</a></li>
+          </ul>
+        </div></li>
+        <li class="step"><div>
+          <h3>Press Play and pick your ARENA2 folder.</h3>
+          <p>On Steam it is under DF/DAGGER/ARENA2. Pick it or drop it on the page; on a phone, hand over the zip. You will not be asked again.</p>
+        </div></li>
+        <li class="step"><div>
+          <h3>Then play.</h3>
+          <p>You wake in Privateer's Hold, as everyone does. Touch controls appear on their own.</p>
+        </div></li>
+      </ol>
+      <dl class="qa">
+        <div><dt>Controls</dt>
+          <dd>Daggerfall Unity's defaults. WASD and mouse, F6 for the pack, F9 and F11 to quick save and load, Esc for the rest. Rebind anything in Settings.</dd></div>
+
+        <div><dt>Browsers</dt>
+          <dd>Any current one with WebGL2: Chrome, Edge, Firefox or Safari.</dd></div>
+
+        <div><dt>Saves</dt>
+          <dd>In your browser's storage. The desktop app keeps them as real files instead.</dd></div>
+
+        <div><dt id="desktop">The desktop app</dt>
+          <dd>Optional. Saves become real files you can back up, it finds your Daggerfall install and reads ARENA2 straight from disk, and it works offline. The game updates itself before you play on every one, downloading only the files that changed; when the app itself changes, the Windows installer and the Linux AppImage update themselves, and the portable exe and the Mac tell you a new version is out.
+          <span class="dl"><a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/releases/latest/download/TamrielUnbound-win-x64-setup.exe">Windows</a><a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/releases/latest/download/TamrielUnbound-mac-arm64.dmg">macOS</a><a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/releases/latest/download/TamrielUnbound-linux-x86_64.AppImage">Linux</a></span>
+          <span class="meta">On Windows the <code>-setup</code> file installs where you choose; the <code>-portable</code> one runs from wherever you put it (<a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/releases/latest/download/TamrielUnbound-win-x64-portable.exe">get it here</a>). The app is not code-signed yet, so the first launch warns: on Windows choose More info, then Run anyway; on a Mac open it once, then choose Open Anyway under System Settings, Privacy &amp; Security. The Mac build is for Apple silicon. On Linux, make the AppImage executable. <a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/releases/latest">Every file</a>, or <a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/blob/main/the design notes">build it from source</a>.</span></dd></div>
+
+        <div><dt>If it breaks</dt>
+          <dd>Reload first. If it is still broken, file it on the <a href="https://github.com/Nerd-Garden-Co/tamriel-unbound/issues">issue tracker</a> and say what you did.</dd></div>
+      </dl>
+    </section>
+
+    <section id="inside" aria-labelledby="inside-h">
+      <h2 id="inside-h">What's in it</h2>
+      <div class="rule"><i class="gem"></i></div>
+      <p class="lede">All of this is in the game now.</p>
+      <dl class="grid">
+        <div><dt>The world</dt><dd>The whole Iliac Bay, streamed as you walk it. Weather and seasons run on the game's calendar.</dd></div>
+        <div><dt>Towns and people</dt><dd>Shops, taverns, banks and guild halls. People who talk and take offence, a watch that arrests you, a court that tries you.</dd></div>
+        <div><dt>Dungeons</dt><dd>The classic dungeons with their locks, teleporters and traps, and an automap that fills in as you go.</dd></div>
+        <div><dt>Combat</dt><dd>The original game's own hit and damage formulas. Armour wears out, and enemies run when they are losing.</dd></div>
+        <div><dt>Magic</dt><dd>The spellbook, the spell and item makers, and the Daedric artifacts.</dd></div>
+        <div><dt>Your character</dt><dd>The class questions, custom classes and the biography. Then levelling and reputation.</dd></div>
+        <div><dt>Quests</dt><dd>265 of them, running on the game's own scripts and tracked in the journal.</dd></div>
+        <div><dt>The screens</dt><dd>Every classic window laid out from the original art, with a modern set beside it. One press switches.</dd></div>
+        <div><dt>Sound and music</dt><dd>The game's sounds, and its MIDI through a synth written for this project. Your own tracks work too.</dd></div>
+      </dl>
+    </section>
+
+    <section id="credits" aria-labelledby="credits-h">
+      <h2 id="credits-h">Credits</h2>
+      <div class="rule"><i class="gem"></i></div>
+      <dl class="qa">
+        <div><dt><a href="https://github.com/Interkarma/daggerfall-unity">Daggerfall Unity</a></dt>
+          <dd>Interkarma and contributors, MIT licence. Tamriel Unbound is a separate project translated from its C#. Without it there would be nothing to build on.</dd></div>
+
+        <div><dt>The Elder Scrolls II: Daggerfall</dt>
+          <dd>Bethesda Softworks, 1996. A fan project, not affiliated with or endorsed by Bethesda or ZeniMax. The Elder Scrolls and Daggerfall are trademarks of ZeniMax Media Inc.</dd></div>
+
+        <div><dt><a href="https://www.dfworkshop.net/">Daggerfall Workshop</a> and <a href="https://en.uesp.net/wiki/Daggerfall:Daggerfall">UESP</a></dt>
+          <dd>The format documentation the readers were checked against.</dd></div>
+
+        <div><dt><a href="https://github.com/Nerd-Garden-Co">Nerd-Garden-Co</a></dt>
+          <dd>Built Tamriel Unbound. Source, docs and the ledger are on <a href="https://github.com/Nerd-Garden-Co/tamriel-unbound">GitHub</a>.<span class="meta">Set in Jacquard 12 and Pixelify Sans, served from this site.</span></dd></div>
+      </dl>
+    </section>
+
+    <footer class="end">
+      <span>Tamriel Unbound</span>
+      <a class="build" data-build="" href="https://github.com/Nerd-Garden-Co/tamriel-unbound/commits/main/"></a>
+      <a href="https://github.com/Nerd-Garden-Co/tamriel-unbound">Source</a>
+      <a href="./terms/">Terms</a>
+      <a href="./privacy/">Privacy</a>
+    </footer>
+  </main>
+</body>
+</html>

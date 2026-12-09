@@ -1,0 +1,223 @@
+-- Written for Daggerfall Unity by Harbinger451
+Quest: PROST006
+DisplayName: Make Love to a Commoner
+-- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                        Well hello, sweet-cheeks!
+<ce>                 You look like you'd be up for anything?
+                                     <--->
+<ce>                    My, but you're a fit looking %ra!
+<ce>                   I bet you're up for some adventure?
+                                     <--->
+<ce>               You look like a good time waiting to happen.
+<ce>                  Want me to show you where the fun's at?
+                                     <--->
+<ce>                       You're young and healthy.
+<ce>               I bet you can handle what I've got in mind?
+
+RefuseQuest:  [1001]
+<ce>                I'm always here, if you change your mind.
+                                     <--->
+<ce>                   Where's your sense of adventure, %ra.
+                                     <--->
+<ce>                   You'll regret it. Maybe not today.
+<ce>                     Maybe not tomorrow. But soon
+<ce>			        and for the rest of your life.
+                                     <--->
+<ce>                  I'm not going to lie. I'm disappointed.
+
+AcceptQuest:  [1002]
+<ce>                     I knew it the moment I saw you.
+<ce>                 That %pcn is something special, I thought.
+                                     <--->
+<ce>                 How fantastic, I knew you'd be up for it.
+<ce>                      I'm so pleased we could talk.
+                                     <--->
+<ce>                       Wait! What? You said yes?
+<ce>                     How delightful. You honor me.
+                                     <--->
+<ce>                       I'm so glad you said yes?
+<ce>             Some adventures needn't be such a solitary pursuit.
+
+QuestFail:  [1003]
+<ce>                      Ah well, I can always dream.
+                                     <--->
+<ce>                    %oth! Can't blame me for asking.
+                                     <--->
+<ce>                You didn't strike me as the shy type, %pcf.
+<ce>             Oh well, if you change your mind. I'm right here.
+                                    <--->
+<ce>                       What? You don't fancy me?
+<ce>                         then forget i asked.
+
+QuestComplete:  [1004]
+<ce>                         That was amazing, %pcf.
+<ce>                        Please come see me again.
+                                     <--->
+<ce>                 Well, that was quite the coupling, %pcf.
+<ce>                       You know where to find me.
+                                     <--->
+<ce>                   You can come anytime you like, %pcf.
+<ce>                        I'm always here for you.
+                                     <--->
+<ce>               Well that certainly brightened my day, %pcf.
+<ce>                       You really are the best.
+
+RumorsPostsuccess:  [1007]
+_qgiver_'s been distracted lately. Fallen hard for an attractive adventurer, apparently.
+<--->
+_qgiver_ is looking for a particular %ra freebooter. Rocked %g3 world it seems.
+<--->
+_qgiver_'s been mooning about lately, %g1's fallen head-over-heals for some swashbuckling %ra.
+<--->
+A new lover has left _qgiver_ breathless and in a tizzy of love and lust. Seems %g1 doesn't know where to turn.
+
+QuestorPostsuccess:  [1008]
+Oh, it's you, %pcf. I've missed you something awful, my heart breaks when you're not around.
+<--->
+I can't stop singing your praises, %pcf. I think I'm in love with you.
+<--->
+Hey, %pcf, I've been telling anyone who'll listen how good you are in the sack. Now they all want some.
+
+QuestLogEntry:  [1010]
+%qdt
+_qgiver_ in __qgiver_ 
+of ___qgiver_ wants to make love.
+
+Message:  1011
+%qdt:
+I had a delicious dalliance  with _qgiver_
+in __qgiver_ of ___qgiver_.
+Though I may now be infected with something unspeakable in my unmentionables.
+
+Message:  1012
+<ce>                     Now, do you want to fool around?
+                                     <--->
+<ce>                 But I don't want to talk. Let's make love.
+                                     <--->
+<ce>           Enough of the small talk. Let's make sweet, sweet love.
+                                     <--->
+<ce>                        Kiss me, %pcf, I'm yours.
+
+Message:  1013
+<ce>                      Come then, lets get down to
+<ce>                         some serious pleasure.
+<ce>                                  ...
+<ce>                        Touch me. Oh, that's good.
+<ce>                       Caress me. Yes, that's right.
+<ce>                                  ...
+<ce>                           There. Yes, there!
+<ce>                                  ...
+<ce>                           Kiss me! Love me!
+<ce>                                  ...
+<ce>                                 Ooooh!
+<ce>                                  ...
+<ce>                    By the gods, %pcf. That was good!
+<ce>                         You do not disappoint.
+                                     <--->
+<ce>                     All Righty then, lets get down to
+<ce>                        to some serious delights.
+<ce>                                  ...
+<ce>                      Take me. Oh, yes! You know how.
+<ce>                     Rock me, baby. Yes, that's right.
+<ce>                                  ...
+<ce>                            Harder! Faster!
+<ce>                                  ...
+<ce>                         Keep going! Don't stop!
+<ce>                                  ...
+<ce>                               Ooooh, YES!
+<ce>                                  ...
+<ce>                           By %god %g2self,
+<ce>                     but you are so good at it, %pcf!
+                                     <--->
+<ce>                              Splendid news!
+<ce>                                  ...
+<ce>                         Don't hold back, %pcf!
+<ce>                                  ...
+<ce>                       Mmm, yes! Take me! Use me!
+<ce>                  %oth! You really know where it's at.
+<ce>                                  ...
+<ce>                       Oh gods! Oh my! Yes! Yes!
+<ce>                                  ...
+<ce>                      Do it to me! Yeah, that's it!
+<ce>                                  ...
+<ce>                       That's the spot. Yes! YES!
+<ce>                           Aw, aw ahh-wooo!
+<ce>                                  ...
+<ce>                      %oth, that was so good, %pcf.
+
+
+Message:  1014
+%qdt:
+I had a delicious dalliance with _qgiver_
+in __qgiver_ of ___qgiver_.
+
+QBN:
+
+Person _qgiver_ group Questor
+
+Clock _lovewindow_ 05:00
+
+-- Quest start-up:
+    start timer _lovewindow_
+    prompt 1012 yes _pcgame_ no _pcprude_ 
+    log 1010 step 0 
+
+_lovewindow_ task:
+    remove log step 0
+    change repute with _qgiver_ by -5 
+    end quest
+
+_pcgame_ task:
+    pick one of _pcinfect1in3_ _pcclear_ _pcclear_
+
+_pcinfect1in3_ task:
+    pick one of _pcinfect1in9_ _pcclear_ _pcclear_
+
+_pcinfect1in9_ task:
+    pick one of _pcinfect1in27_ _pcclear_ _pcclear_
+
+_pcinfect1in27_ task:
+    pick one of _pox_ _pox_ _leprosy_ _plague_
+
+_pox_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Witches'_Pox
+    end quest
+
+_leprosy_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Leprosy
+    end quest
+
+_plague_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1011 step 1
+    make pc ill with Plague
+    end quest
+
+_pcclear_ task:
+    say 1013
+    train pc Streetwise
+    give pc nothing
+    remove log step 0
+    log 1014 step 1
+    end quest
+
+_pcprude_ task:
+    say 1003
+    remove log step 0
+    end quest

@@ -1,0 +1,276 @@
+{
+  "format": "tuo-rw-palette",
+  "pack": "tempered-interiors",
+  "version": "0.81",
+  "law": "src/systems/interior/tempered/kits.js placeKit",
+  "record": {
+    "placed_by": "rw",
+    "kit": "<id>",
+    "at": "[x, y, z] (room frame)",
+    "normal": "[x, y, z] optional (decals)",
+    "placement": "int optional (a placement index for a texture-set)",
+    "settings": "{ per the kit }"
+  },
+  "textures": [
+    "vendor/tempered-interiors/Textures/BedEndHi.png",
+    "vendor/tempered-interiors/Textures/BedEndLow.png",
+    "vendor/tempered-interiors/Textures/BedSideHi.png",
+    "vendor/tempered-interiors/Textures/BedSideLow.png",
+    "vendor/tempered-interiors/Textures/BedTopHi.png",
+    "vendor/tempered-interiors/Textures/BedTopLow.png",
+    "vendor/tempered-interiors/Textures/WardrobeFrontHi.png",
+    "vendor/tempered-interiors/Textures/WardrobeFrontEdgeHi.png",
+    "vendor/tempered-interiors/Textures/WardrobeSideEdgeHi.png",
+    "vendor/tempered-interiors/Textures/WardrobeSideHi.png",
+    "vendor/tempered-interiors/Textures/DoorHi.png",
+    "vendor/tempered-interiors/Textures/CarpetLow.png",
+    "vendor/tempered-interiors/Textures/CarpetEdgeLow1.png",
+    "vendor/tempered-interiors/Textures/CarpetEdgeLow2.png",
+    "vendor/tempered-interiors/Textures/TapestryLow.png",
+    "vendor/tempered-interiors/Textures/Cord.png",
+    "vendor/tempered-interiors/Textures/Chain.png",
+    "vendor/tempered-interiors/Textures/Stain.png",
+    "vendor/tempered-interiors/Textures/FoodBit.png"
+  ],
+  "kits": [
+    {
+      "id": "tempered.bed-low",
+      "kind": "texture-set",
+      "title": "Bed, poor (Low cloth)",
+      "law": "models.js bedSwaps q<6",
+      "assets": [
+        "vendor/tempered-interiors/Textures/BedTopLow.png",
+        "vendor/tempered-interiors/Textures/BedSideLow.png",
+        "vendor/tempered-interiors/Textures/BedEndLow.png"
+      ],
+      "target": "placement of model 41000-41002",
+      "settings": {}
+    },
+    {
+      "id": "tempered.bed-hi",
+      "kind": "texture-set",
+      "title": "Bed, fine (Hi cloth)",
+      "law": "models.js bedSwaps q>15",
+      "assets": [
+        "vendor/tempered-interiors/Textures/BedTopHi.png",
+        "vendor/tempered-interiors/Textures/BedSideHi.png",
+        "vendor/tempered-interiors/Textures/BedEndHi.png"
+      ],
+      "target": "placement of model 41000-41002",
+      "settings": {}
+    },
+    {
+      "id": "tempered.wardrobe-hi",
+      "kind": "texture-set",
+      "title": "Wardrobe, fine",
+      "law": "models.js wardrobeSwaps q>10",
+      "assets": [
+        "vendor/tempered-interiors/Textures/WardrobeFrontHi.png",
+        "vendor/tempered-interiors/Textures/WardrobeFrontEdgeHi.png",
+        "vendor/tempered-interiors/Textures/WardrobeSideEdgeHi.png",
+        "vendor/tempered-interiors/Textures/WardrobeSideHi.png"
+      ],
+      "target": "placement of model 41800/41801/41003/41004",
+      "settings": {}
+    },
+    {
+      "id": "tempered.carpet-low",
+      "kind": "texture-set",
+      "title": "Carpet, worn (Low weave + edges)",
+      "law": "models.js carpetAdjust q<6 or q<hash%13",
+      "assets": [
+        "vendor/tempered-interiors/Textures/CarpetLow.png",
+        "vendor/tempered-interiors/Textures/CarpetEdgeLow1.png",
+        "vendor/tempered-interiors/Textures/CarpetEdgeLow2.png"
+      ],
+      "target": "placement of model 74800-74808 / 75800-75808",
+      "settings": {
+        "stains": {
+          "type": "int",
+          "min": 0,
+          "max": 12,
+          "default": 1
+        }
+      }
+    },
+    {
+      "id": "tempered.tapestry-low",
+      "kind": "texture-set",
+      "title": "Tapestry, faded",
+      "law": "models.js tapestryAdjust q<10",
+      "assets": [
+        "vendor/tempered-interiors/Textures/TapestryLow.png"
+      ],
+      "target": "placement of model 42500-42571",
+      "settings": {}
+    },
+    {
+      "id": "tempered.door-hi",
+      "kind": "texture-set",
+      "title": "Door, fine",
+      "law": "doors.js doorSwaps q>13",
+      "assets": [
+        "vendor/tempered-interiors/Textures/DoorHi.png"
+      ],
+      "target": "action door 9000",
+      "settings": {}
+    },
+    {
+      "id": "tempered.seat-cloth",
+      "kind": "texture-set",
+      "title": "Chair / table / bench cloth by grade",
+      "law": "models.js chairSwaps/tableSwaps/benchSwaps",
+      "assets": [
+        "ARENA2 TEXTURE.450/087/446/050/321/366/067 (classic records)"
+      ],
+      "target": "placement of a chair, table or bench model",
+      "settings": {
+        "quality": {
+          "type": "int",
+          "min": 0,
+          "max": 20,
+          "default": 10
+        }
+      }
+    },
+    {
+      "id": "tempered.stain",
+      "kind": "decal",
+      "title": "Stain",
+      "law": "filth.js addStain",
+      "assets": [
+        "vendor/tempered-interiors/Textures/Stain.png"
+      ],
+      "target": "a point + normal",
+      "settings": {
+        "count": {
+          "type": "int",
+          "min": 1,
+          "max": 12,
+          "default": 1
+        },
+        "spread": {
+          "type": "float",
+          "min": 0,
+          "max": 3,
+          "default": 0.4
+        }
+      }
+    },
+    {
+      "id": "tempered.food-bits",
+      "kind": "decal",
+      "title": "Food scraps",
+      "law": "filth.js addBits",
+      "assets": [
+        "vendor/tempered-interiors/Textures/FoodBit.png"
+      ],
+      "target": "a room bounds",
+      "settings": {
+        "quality": {
+          "type": "int",
+          "min": 0,
+          "max": 8,
+          "default": 2
+        }
+      }
+    },
+    {
+      "id": "tempered.droppings",
+      "kind": "flat",
+      "title": "Droppings (253/21 at 0.6)",
+      "law": "filth.js addPoop",
+      "assets": [
+        "ARENA2 TEXTURE.253 record 21"
+      ],
+      "target": "a room bounds",
+      "settings": {
+        "quality": {
+          "type": "int",
+          "min": 0,
+          "max": 6,
+          "default": 2
+        }
+      }
+    },
+    {
+      "id": "tempered.skeleton",
+      "kind": "flat",
+      "title": "Closet skeleton (306/1)",
+      "law": "filth.js addSkellies",
+      "assets": [
+        "ARENA2 TEXTURE.306 record 1"
+      ],
+      "target": "a room centre",
+      "settings": {}
+    },
+    {
+      "id": "tempered.rat-spot",
+      "kind": "foe",
+      "title": "Rat (passive vermin)",
+      "law": "rats.js ratSpec",
+      "assets": [
+        "ARENA2 enemy Rat (MobileTypes 0)"
+      ],
+      "target": "a point",
+      "settings": {
+        "size": {
+          "type": "int",
+          "min": 1,
+          "max": 3,
+          "default": 1
+        }
+      }
+    },
+    {
+      "id": "tempered.lamp",
+      "kind": "light",
+      "title": "Lamp preset (archive 210 record + its light)",
+      "law": "lighting.js lightProps / AddLight",
+      "assets": [
+        "ARENA2 TEXTURE.210"
+      ],
+      "target": "a 210 flat",
+      "settings": {
+        "record": {
+          "type": "int",
+          "min": 0,
+          "max": 29,
+          "default": 11
+        },
+        "alignment": {
+          "type": "int",
+          "min": 0,
+          "max": 3,
+          "default": 0
+        }
+      }
+    },
+    {
+      "id": "tempered.hanger",
+      "kind": "static-quad",
+      "title": "Cord / chain to the ceiling",
+      "law": "lighting.js supportFor",
+      "assets": [
+        "vendor/tempered-interiors/Textures/Cord.png",
+        "vendor/tempered-interiors/Textures/Chain.png"
+      ],
+      "target": "a hung lamp",
+      "settings": {}
+    },
+    {
+      "id": "tempered.gloom",
+      "kind": "ambient",
+      "title": "Cellar gloom (ambient by depth under the door)",
+      "law": "lighting.js ambientScale",
+      "assets": [],
+      "target": "the room",
+      "settings": {
+        "ground_y": {
+          "type": "float",
+          "default": 0
+        }
+      }
+    }
+  ]
+}

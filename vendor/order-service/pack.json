@@ -1,0 +1,24 @@
+{
+  "format": "tuo-pack",
+  "name": "order-service",
+  "title": "OrderService",
+  "version": "1.1.1",
+  "author": "Ralzar",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 42 after DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "group": "world",
+  "switch": {
+    "default": true,
+    "description": "Ralzar's shop orders, read off the DLL: an Armorer, a Weapon Smith or a Clothing Store takes an order for a piece it can make at its quality, for a fee paid in advance, ready in a few days. The port's own law (src/net/orders/) carries it as the ORDER SERVICE - orders humans may claim and craft, the shop's own smith after a week - behind the held id order-service; this pack is the mod's data alone: its manifest, its DLL and its two menu panels."
+  },
+  "online": "player",
+  "credits": {
+    "what": "OrderService (M2-12): the two menu panels (BLANKMENU_3, BLANKMENU_4) as data, the manifest, the DLL and its IL; the law restated into src/net/orders/ and crates/tuo-net-law/src/orders/ (DIRECTIVE 42 ruling (b)).",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29, DIRECTIVE 42); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02) - see vendor/order-service/README.md"
+  },
+  "registry": {
+    "upstream": "Nexus mod 529, archive 18-Order-Service-529-1-1-1-1712924283",
+    "read_from": "the compiled DLL's IL (the four C# sources its manifest names do not ship); tools/orderServiceExtract.mjs reads the bundle",
+    "port": "src/net/orders/, src/ui/orders/, crates/tuo-net-law/src/orders/"
+  }
+}

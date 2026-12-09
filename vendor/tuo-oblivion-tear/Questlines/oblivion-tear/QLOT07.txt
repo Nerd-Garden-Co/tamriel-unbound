@@ -1,0 +1,146 @@
+-- DAGON-Q (2026-11-29): THE OBLIVION TEAR, step 7 of 8 - the sealing. Started by the line's runner: Idrenn's letter,
+-- then the Seal itself, where she waits with her candle (`place npc` in a dungeon, as the Lysandus quests seat one)
+-- and the Scions' last Razor-Bearer waits with what the rite has already called. Slay the Bearer, speak to Idrenn,
+-- and the Order's rite is read: the door holds - sealed, not closed. WHILE DAGON'S BREACH IS HELD THIS IS THE LINE'S
+-- LAST REACHABLE STEP (line.json: the next step needs `breach`); the line's title pays here.
+Quest: QLOT07
+DisplayName: The Sealing
+-- Message panels
+QRC:
+
+QuestFail:  [1003]
+<ce>        The Order sealed the door without you, or tried.
+<ce>               Idrenn Saule has stopped waiting.
+
+QuestComplete:  [1004]
+<ce>       "For the door," Idrenn says, and presses _gold_
+<ce>         gold and a Wardkeeper's candle into your hands.
+
+QuestLogEntry:  [1010]
+%qdt:
+ Tonight the Wardkeepers seal the door. Idrenn
+ Saule waits at the Seal in __seal_ with the
+ Order's rite and her candle; the Scions of the
+ Razor will be there first. I am to clear the
+ way and stand with her while the rite is read.
+
+Message:  1011
+%pcn,
+
+     Tonight. The Order has sent what it could -
+ three Wardkeepers and a rite older than any of
+ us - and it has sent me. The Scions will know.
+ Meet me at the Seal in __seal_. Clear the way.
+ I will not read the rite over your body, so do
+ not give me one.
+
+<ce>                              Idrenn Saule
+
+Message:  1012
+<ce>        No runner this time. The letter is under your
+<ce>              door, and the wax is still warm.
+
+Message:  1013
+<ce>       The Scions' last Razor-Bearer falls across the
+<ce>       sigil-stones, and the thing their rite called
+<ce>       shrieks and comes apart into embers. The way to
+<ce>                  the Seal is clear.
+
+Message:  1014
+Idrenn Saule? Gone into the wilds with three priests and a candle, they say.
+<--->
+The Scions? Fewer of them about. Whoever has been killing them, the Bay is grateful.
+<--->
+They say the sky over the deep places looked wrong last night. Red, like a forge door.
+
+Message:  1015
+<ce>        The warm air is a wind now, and it is coming from
+<ce>        below. Idrenn's candle burns somewhere ahead, and
+<ce>         between you and it, the Scions chant for their
+<ce>                         Prince.
+
+Message:  1016
+<ce>         "Not yet," Idrenn says, her eyes on the dark.
+<ce>                "Clear the way. Then we read."
+
+Message:  1017
+%qdt:
+ The way is clear. Idrenn Saule and the Wardkeepers
+ are reading the Order's rite at the Seal.
+
+Message:  1020
+<ce>       Three Wardkeepers read, and Idrenn reads over them,
+<ce>       and the candles burn straight up in a wind that
+<ce>       should bend them flat. The stones cool under your
+<ce>       boots. The wind drops. The door is sealed.
+<ce>
+<ce>       Idrenn does not sit down. "Sealed," she says.
+<ce>       "Not closed. A door opened from within can be
+<ce>       opened again from within, and we have killed
+<ce>       their Herald, not their hope. But tonight it
+<ce>       holds. Tonight that is enough."
+<ce>
+<ce>       "Keep the candle. You are a Wardkeeper now,
+<ce>       whether the Order writes it down or not."
+
+-- Symbols used in the QRC file:
+--
+--               %pcn occurs 1 time.
+--               %qdt occurs 2 times.
+--             _gold_ occurs 1 time.
+--            __seal_ occurs 2 times.
+
+QBN:
+Item _letter_ letter used 1011
+Item _gold_ gold range 200 to 400
+
+Person _idrenn_ faction The_Temple_of_Stendarr female anyInfo 1014
+
+Place _seal_ remote dungeon
+
+Clock _courier_ 01:00 03:00
+Clock _wait_ 60.00:00 0 flag 1 range 0 1
+
+Foe _bearer_ is Sorcerer
+Foe _scion_ is Mage
+Foe _called_ is Fire_atronach
+
+--	Quest start-up:
+	ql name _idrenn_ Idrenn_Saule
+	start timer _courier_
+
+_courier_ task:
+	give pc _letter_ notify 1012
+	log 1010 step 0
+	reveal _seal_
+	place npc _idrenn_ at _seal_
+	place foe _bearer_ at _seal_
+	place foe _scion_ at _seal_
+	place foe _called_ at _seal_
+	pc at _seal_ set _atseal_ saying 1015
+	start timer _wait_
+
+variable _atseal_
+
+_slain_ task:
+	killed 1 _bearer_ saying 1013
+	log 1017 step 1
+
+_spoke_ task:
+	clicked npc _idrenn_
+
+_notyet_ task:
+	when _spoke_ and not _slain_
+	say 1016
+	clear _spoke_ _notyet_
+
+_sealed_ task:
+	when _spoke_ and _slain_
+	say 1020
+	outcome _sealed_
+	give pc _gold_
+	end quest
+
+_wait_ task:
+	say 1003
+	end quest

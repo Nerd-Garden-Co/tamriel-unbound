@@ -1,0 +1,175 @@
+{
+    "Version": "1",
+    "Sections": [
+        {
+            "Name": "Dungeon Types",
+            "Description": "Choose which ordinary dungeon types receive Unique Dungeon Textures. Disabled types use Daggerfall Unity's normal vanilla dungeon texture behavior. Main-story unique dungeons are always left untouched.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": true,
+                    "Name": "Crypt",
+                    "Description": "Enable Unique Dungeon Textures for Crypt. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "OrcStronghold",
+                    "Description": "Enable Unique Dungeon Textures for Orc Stronghold. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "HumanStronghold",
+                    "Description": "Enable Unique Dungeon Textures for Human Stronghold. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Prison",
+                    "Description": "Enable Unique Dungeon Textures for Prison. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "DesecratedTemple",
+                    "Description": "Enable Unique Dungeon Textures for Desecrated Temple. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Mine",
+                    "Description": "Enable Unique Dungeon Textures for Mine. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "NaturalCave",
+                    "Description": "Enable Unique Dungeon Textures for Natural Cave. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Coven",
+                    "Description": "Enable Unique Dungeon Textures for Coven. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "VampireHaunt",
+                    "Description": "Enable Unique Dungeon Textures for Vampire Haunt. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Laboratory",
+                    "Description": "Enable Unique Dungeon Textures for Laboratory. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "HarpyNest",
+                    "Description": "Enable Unique Dungeon Textures for Harpy Nest. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "RuinedCastle",
+                    "Description": "Enable Unique Dungeon Textures for Ruined Castle. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "SpiderNest",
+                    "Description": "Enable Unique Dungeon Textures for Spider Nest. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "GiantStronghold",
+                    "Description": "Enable Unique Dungeon Textures for Giant Stronghold. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "DragonsDen",
+                    "Description": "Enable Unique Dungeon Textures for Dragon's Den. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "BarbarianStronghold",
+                    "Description": "Enable Unique Dungeon Textures for Barbarian Stronghold. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "VolcanicCaves",
+                    "Description": "Enable Unique Dungeon Textures for Volcanic Caves. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "ScorpionNest",
+                    "Description": "Enable Unique Dungeon Textures for Scorpion Nest. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": true,
+                    "Name": "Cemetery",
+                    "Description": "Enable Unique Dungeon Textures for Cemetery. Disable to use normal vanilla DFU dungeon texture behavior.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        },
+        {
+            "Name": "Material Maps",
+            "Description": "Choose which optional material maps Dungeon Variety applies to its replacement textures. Changes take effect after restarting the game.",
+            "IsAdvanced": false,
+            "Keys": [
+                {
+                    "Value": false,
+                    "Name": "Normal Maps",
+                    "Description": "Apply custom normal maps to supported dungeon materials and billboards.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": false,
+                    "Name": "Height Maps",
+                    "Description": "Apply custom height maps for parallax on supported dungeon materials.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                },
+                {
+                    "Value": false,
+                    "Name": "Metallic-Gloss Maps",
+                    "Description": "Apply custom metallic-gloss maps to supported dungeon materials.",
+                    "$version": "v1",
+                    "$type": "DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ToggleKey"
+                }
+            ],
+            "$version": "v1"
+        }
+    ]
+}

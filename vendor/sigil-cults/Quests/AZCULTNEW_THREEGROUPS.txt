@@ -1,0 +1,96 @@
+Quest: AZCULTNEW_THREEGROUPS
+DisplayName: SIGIL New Encounter (Free For All Combat)
+ -- Message panels
+QRC:
+
+QuestorOffer:  [1000]
+<ce>                               AZI 1000
+
+RefuseQuest:  [1001]
+<ce>                               AZI 1001
+
+AcceptQuest:  [1002]
+<ce>                               AZI 1002
+
+QuestFail:  [1003]
+<ce>                               AZI 1003
+
+QuestComplete:  [1004]
+<ce>                               AZI 1004
+
+Message:  1020
+<ce>        Right before your eyes began a major showdown between
+<ce>        a wandering mage along with his creatures, a group of
+<ce>           orcs led by an ogre and a pack of wild monsters.
+
+QBN:
+Foe _gr11_ is 1 Ogre
+Foe _gr12_ is 2 Orc_sergeant
+Foe _gr21_ is 1 Iron_Golem
+Foe _gr22_ is 1 Battle_mage
+Foe _gr23_ is 1 Homunculus
+Foe _gr31_ is 1 Lizard_Warrior
+Foe _gr32_ is 1 Minotaur
+Foe _gr33_ is 1 Wolf
+
+Clock _cooldown_ 00:18
+
+--	Quest start-up:
+    start timer _cooldown_
+    say 1020
+    create foe _gr11_ every 0 minutes 1 times with 100% success
+    create foe _gr12_ every 0 minutes 1 times with 100% success
+    create foe _gr21_ every 0 minutes 1 times with 100% success
+    create foe _gr22_ every 0 minutes 1 times with 100% success
+    create foe _gr23_ every 0 minutes 1 times with 100% success
+    create foe _gr31_ every 0 minutes 1 times with 100% success
+    create foe _gr32_ every 0 minutes 1 times with 100% success
+    create foe _gr33_ every 0 minutes 1 times with 100% success
+
+_teamfight1_ task:
+    daily from 00:00 to 23:59
+    change foe _gr11_ infighting true
+    change foe _gr12_ infighting true
+    change foe _gr21_ infighting true
+    change foe _gr22_ infighting true
+    change foe _gr23_ infighting true
+    change foe _gr22_ infighting true
+    change foe _gr31_ infighting true
+    change foe _gr32_ infighting true
+    change foe _gr33_ infighting true
+    change foe _gr11_ team 0
+    change foe _gr12_ team 0
+    change foe _gr21_ team 2
+    change foe _gr22_ team 2
+    change foe _gr23_ team 2
+    change foe _gr31_ team 3
+    change foe _gr32_ team 3
+    change foe _gr33_ team 3
+    clear _teamfight1_
+
+_injury1_ task:
+    injured _gr11_
+    cast Nimbleness spell on _gr11_
+    cast Troll's_Blood spell on _gr11_
+
+_injury2_ task:
+    injured _gr22_
+    cast Shield spell on _gr22_
+    cast Heal spell on _gr22_
+    cast Orc_Strength spell on _gr22_
+
+_injury3_ task:
+    injured _gr31_
+    cast Nimbleness spell on _gr31_
+
+_injury4_ task:
+    injured _gr12_
+    cast Balyna's_Balm spell on _gr12_
+
+_injury5_ task:
+    injured _gr21_
+    cast Orc_Strength spell on _gr21_
+    cast Shield spell on _gr21_
+
+_cooldown_ task:
+    end quest

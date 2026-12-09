@@ -1,0 +1,255 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE RememberTransportMode.RememberTransportModeModSaveData (fields: ['storedTransportMode'])
+
+---- RememberTransportModeModSaveData::get_SaveDataType rva=2050
+  maxstack=8 locals_sig=None size=11
+  IL_0251: ldtoken        typedef:RememberTransportMode.RememberTransportModeModSaveData
+  IL_0256: call           System.Type::GetTypeFromHandle
+  IL_025b: ret            
+
+---- RememberTransportModeModSaveData::NewSaveData rva=205c
+  maxstack=8 locals_sig=None size=6
+  IL_025d: newobj         RememberTransportModeModSaveData::.ctor
+  IL_0262: ret            
+
+---- RememberTransportModeModSaveData::GetSaveData rva=2063
+  maxstack=8 locals_sig=None size=2
+  IL_0264: ldarg.0        
+  IL_0265: ret            
+
+---- RememberTransportModeModSaveData::RestoreSaveData rva=2068
+  maxstack=2 locals_sig=token(0x11000001) size=20
+  IL_0274: ldarg.1        
+  IL_0275: castclass      typedef:RememberTransportMode.RememberTransportModeModSaveData
+  IL_027a: stloc.0        
+  IL_027b: ldarg.0        
+  IL_027c: ldloc.0        
+  IL_027d: ldfld          RememberTransportModeModSaveData::storedTransportMode
+  IL_0282: stfld          RememberTransportModeModSaveData::storedTransportMode
+  IL_0287: ret            
+
+---- RememberTransportModeModSaveData::.ctor rva=2088
+  maxstack=8 locals_sig=None size=7
+  IL_0289: ldarg.0        
+  IL_028a: call           System.Object::.ctor
+  IL_028f: ret            
+==== TYPE RememberTransportMode.RememberTransportMode (fields: ['rememberTransportModeModSaveData', 'transportManager', 'onShip', 'onShipChanged', 'teleporting', 'mod'])
+
+---- RememberTransportMode::Init rva=2090
+  maxstack=8 locals_sig=None size=44
+  IL_0291: ldarg.0        
+  IL_0292: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0297: stsfld         RememberTransportMode::mod
+  IL_029c: ldsfld         RememberTransportMode::mod
+  IL_02a1: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Title
+  IL_02a6: newobj         UnityEngine.GameObject::.ctor
+  IL_02ab: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_02b0: pop            
+  IL_02b1: ldsfld         RememberTransportMode::mod
+  IL_02b6: ldc.i4.1       
+  IL_02b7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_02bc: ret            
+
+---- RememberTransportMode::Start rva=20c0
+  maxstack=2 locals_sig=None size=125
+  IL_02cc: ldarg.0        
+  IL_02cd: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_02d2: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_02d7: stfld          RememberTransportMode::transportManager
+  IL_02dc: ldsfld         RememberTransportMode::mod
+  IL_02e1: ldarg.0        
+  IL_02e2: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_02e7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_SaveDataInterface
+  IL_02ec: ldarg.0        
+  IL_02ed: ldftn          RememberTransportMode::SaveLoadManager_OnLoad
+  IL_02f3: newobj         OnLoadEventHandler::.ctor
+  IL_02f8: call           DaggerfallWorkshop.Game.Serialization.SaveLoadManager::add_OnLoad
+  IL_02fd: ldarg.0        
+  IL_02fe: ldftn          RememberTransportMode::PlayerEnterExit_OnTransitionExterior
+  IL_0304: newobj         OnTransitionExteriorEventHandler::.ctor
+  IL_0309: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionExterior
+  IL_030e: ldarg.0        
+  IL_030f: ldftn          RememberTransportMode::PlayerEnterExit_OnTransitionExterior
+  IL_0315: newobj         OnTransitionDungeonExteriorEventHandler::.ctor
+  IL_031a: call           DaggerfallWorkshop.Game.PlayerEnterExit::add_OnTransitionDungeonExterior
+  IL_031f: ldarg.0        
+  IL_0320: ldftn          RememberTransportMode::Teleported
+  IL_0326: newobj         OnTeleportToCoordinatesEventHandler::.ctor
+  IL_032b: call           DaggerfallWorkshop.StreamingWorld::add_OnTeleportToCoordinates
+  IL_0330: ldarg.0        
+  IL_0331: ldarg.0        
+  IL_0332: ldfld          RememberTransportMode::transportManager
+  IL_0337: callvirt       DaggerfallWorkshop.Game.TransportManager::IsOnShip
+  IL_033c: stfld          RememberTransportMode::onShip
+  IL_0341: ldarg.0        
+  IL_0342: ldc.i4.0       
+  IL_0343: stfld          RememberTransportMode::onShipChanged
+  IL_0348: ret            
+
+---- RememberTransportMode::SaveLoadManager_OnLoad rva=2149
+  maxstack=8 locals_sig=None size=7
+  IL_034a: ldarg.0        
+  IL_034b: call           RememberTransportMode::EnsureStoredTransportModeIsNotNull
+  IL_0350: ret            
+
+---- RememberTransportMode::Teleported rva=2151
+  maxstack=8 locals_sig=None size=8
+  IL_0352: ldarg.0        
+  IL_0353: ldc.i4.1       
+  IL_0354: stfld          RememberTransportMode::teleporting
+  IL_0359: ret            
+
+---- RememberTransportMode::Update rva=215c
+  maxstack=2 locals_sig=None size=170
+  IL_0368: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_036d: callvirt       DaggerfallWorkshop.Game.GameManager::get_StateManager
+  IL_0372: callvirt       DaggerfallWorkshop.Game.StateManager::get_GameInProgress
+  IL_0377: brfalse.s      913
+  IL_0379: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_037e: brtrue.s       913
+  IL_0380: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0385: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerEnterExit
+  IL_038a: callvirt       DaggerfallWorkshop.Game.PlayerEnterExit::get_IsPlayerInside
+  IL_038f: brfalse.s      914
+  IL_0391: ret            
+  IL_0392: ldarg.0        
+  IL_0393: ldfld          RememberTransportMode::onShipChanged
+  IL_0398: brfalse.s      931
+  IL_039a: ldarg.0        
+  IL_039b: ldc.i4.0       
+  IL_039c: stfld          RememberTransportMode::onShipChanged
+  IL_03a1: br.s           974
+  IL_03a3: ldarg.0        
+  IL_03a4: ldfld          RememberTransportMode::onShip
+  IL_03a9: ldarg.0        
+  IL_03aa: ldfld          RememberTransportMode::transportManager
+  IL_03af: callvirt       DaggerfallWorkshop.Game.TransportManager::IsOnShip
+  IL_03b4: beq.s          974
+  IL_03b6: ldarg.0        
+  IL_03b7: ldarg.0        
+  IL_03b8: ldfld          RememberTransportMode::transportManager
+  IL_03bd: callvirt       DaggerfallWorkshop.Game.TransportManager::IsOnShip
+  IL_03c2: stfld          RememberTransportMode::onShip
+  IL_03c7: ldarg.0        
+  IL_03c8: ldc.i4.1       
+  IL_03c9: stfld          RememberTransportMode::onShipChanged
+  IL_03ce: ldarg.0        
+  IL_03cf: call           RememberTransportMode::EnsureStoredTransportModeIsNotNull
+  IL_03d4: ldarg.0        
+  IL_03d5: ldfld          RememberTransportMode::transportManager
+  IL_03da: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_03df: ldarg.0        
+  IL_03e0: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_03e5: ldflda         RememberTransportModeModSaveData::storedTransportMode
+  IL_03ea: call           ::get_Value
+  IL_03ef: beq.s          1026
+  IL_03f1: ldarg.0        
+  IL_03f2: ldarg.0        
+  IL_03f3: ldfld          RememberTransportMode::transportManager
+  IL_03f8: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_03fd: call           RememberTransportMode::OnTransportModeChanged
+  IL_0402: ldarg.0        
+  IL_0403: ldfld          RememberTransportMode::teleporting
+  IL_0408: brfalse.s      1041
+  IL_040a: ldarg.0        
+  IL_040b: ldc.i4.0       
+  IL_040c: stfld          RememberTransportMode::teleporting
+  IL_0411: ret            
+
+---- RememberTransportMode::EnsureStoredTransportModeIsNotNull rva=2212
+  maxstack=8 locals_sig=None size=46
+  IL_0413: ldarg.0        
+  IL_0414: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_0419: ldflda         RememberTransportModeModSaveData::storedTransportMode
+  IL_041e: call           ::get_HasValue
+  IL_0423: brtrue.s       1088
+  IL_0425: ldarg.0        
+  IL_0426: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_042b: ldarg.0        
+  IL_042c: ldfld          RememberTransportMode::transportManager
+  IL_0431: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_0436: newobj         ::.ctor
+  IL_043b: stfld          RememberTransportModeModSaveData::storedTransportMode
+  IL_0440: ret            
+
+---- RememberTransportMode::OnTransportModeChanged rva=2244
+  maxstack=2 locals_sig=None size=69
+  IL_0450: ldarg.0        
+  IL_0451: ldfld          RememberTransportMode::onShipChanged
+  IL_0456: brfalse.s      1146
+  IL_0458: ldarg.0        
+  IL_0459: call           RememberTransportMode::EnsureStoredTransportModeIsNotNull
+  IL_045e: ldarg.0        
+  IL_045f: ldfld          RememberTransportMode::transportManager
+  IL_0464: ldarg.0        
+  IL_0465: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_046a: ldflda         RememberTransportModeModSaveData::storedTransportMode
+  IL_046f: call           ::get_Value
+  IL_0474: callvirt       DaggerfallWorkshop.Game.TransportManager::set_TransportMode
+  IL_0479: ret            
+  IL_047a: ldarg.0        
+  IL_047b: ldfld          RememberTransportMode::teleporting
+  IL_0480: brfalse.s      1155
+  IL_0482: ret            
+  IL_0483: ldarg.0        
+  IL_0484: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_0489: ldarg.1        
+  IL_048a: newobj         ::.ctor
+  IL_048f: stfld          RememberTransportModeModSaveData::storedTransportMode
+  IL_0494: ret            
+
+---- RememberTransportMode::PlayerEnterExit_OnTransitionExterior rva=2295
+  maxstack=8 locals_sig=None size=7
+  IL_0496: ldarg.0        
+  IL_0497: call           RememberTransportMode::SetToStoredTransportMode
+  IL_049c: ret            
+
+---- RememberTransportMode::SetToStoredTransportMode rva=22a0
+  maxstack=4 locals_sig=None size=160
+  IL_04ac: ldarg.0        
+  IL_04ad: ldfld          RememberTransportMode::onShip
+  IL_04b2: brfalse.s      1310
+  IL_04b4: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04b9: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_04be: callvirt       UnityEngine.GameObject::get_transform
+  IL_04c3: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04c8: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_04cd: callvirt       UnityEngine.GameObject::get_transform
+  IL_04d2: callvirt       UnityEngine.Transform::get_position
+  IL_04d7: ldfld          UnityEngine.Vector3::x
+  IL_04dc: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_04e1: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_04e6: callvirt       UnityEngine.GameObject::get_transform
+  IL_04eb: callvirt       UnityEngine.Transform::get_position
+  IL_04f0: ldfld          UnityEngine.Vector3::y
+  IL_04f5: ldc.r4         1.0
+  IL_04fa: add            
+  IL_04fb: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0500: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerObject
+  IL_0505: callvirt       UnityEngine.GameObject::get_transform
+  IL_050a: callvirt       UnityEngine.Transform::get_position
+  IL_050f: ldfld          UnityEngine.Vector3::z
+  IL_0514: newobj         UnityEngine.Vector3::.ctor
+  IL_0519: callvirt       UnityEngine.Transform::set_position
+  IL_051e: ldarg.0        
+  IL_051f: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_0524: ldflda         RememberTransportModeModSaveData::storedTransportMode
+  IL_0529: call           ::get_HasValue
+  IL_052e: brfalse.s      1355
+  IL_0530: ldarg.0        
+  IL_0531: ldfld          RememberTransportMode::transportManager
+  IL_0536: ldarg.0        
+  IL_0537: ldfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_053c: ldflda         RememberTransportModeModSaveData::storedTransportMode
+  IL_0541: call           ::get_Value
+  IL_0546: callvirt       DaggerfallWorkshop.Game.TransportManager::set_TransportMode
+  IL_054b: ret            
+
+---- RememberTransportMode::.ctor rva=234c
+  maxstack=8 locals_sig=None size=18
+  IL_054d: ldarg.0        
+  IL_054e: newobj         RememberTransportModeModSaveData::.ctor
+  IL_0553: stfld          RememberTransportMode::rememberTransportModeModSaveData
+  IL_0558: ldarg.0        
+  IL_0559: call           UnityEngine.MonoBehaviour::.ctor
+  IL_055e: ret            

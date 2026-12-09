@@ -1,0 +1,932 @@
+==== TYPE .<Module> (fields: [])
+==== TYPE ConfigurableHorseWagonSpeed.ConfigurableHorseWagonSpeedRuntime (fields: ['HarmonyId', 'LogPrefix', 'SettingsSection', 'HorseSetting', 'WagonSetting', 'NormalizeNearEnemiesSetting', 'ShowEnemyMessagesSetting', 'TravelOptionsTitle', 'TravelOptionsActiveMessage', 'SpeedResumedMessage', 'VanillaSettingValue', 'MinimumSettingValue', 'MaximumSettingValue', 'EnemyCheckIntervalSeconds', 'instance', 'harmony', 'owningMod', 'travelOptionsMod', 'patchesInstalled', 'travelOptionsTraversalActive', 'travelOptionsQueryFailed', 'normalizeSpeedNearEnemies', 'showEnemySpeedMessages', 'enemySpeedSuppressed', 'travelOptionsQueryFrame', 'horseSpeedMultiplier', 'wagonSpeedMultiplier', 'travelOptionsActiveCallback', 'initialized', 'runtimeReady', 'enemyCheckWarningIssued', 'nextEnemyCheckTime'])
+
+---- ConfigurableHorseWagonSpeedRuntime::get_RuntimeReady rva=2050
+  maxstack=8 locals_sig=None size=25
+  IL_0251: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_0256: call           UnityEngine.Object::op_Implicit
+  IL_025b: brfalse.s      616
+  IL_025d: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_0262: ldfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_0267: ret            
+  IL_0268: ldc.i4.0       
+  IL_0269: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::get_HorseSpeedMultiplier rva=206a
+  maxstack=8 locals_sig=None size=6
+  IL_026b: ldsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_0270: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::get_WagonSpeedMultiplier rva=2071
+  maxstack=8 locals_sig=None size=6
+  IL_0272: ldsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_0277: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::get_EnemySpeedSuppressed rva=2078
+  maxstack=8 locals_sig=None size=15
+  IL_0279: ldsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_027e: brfalse.s      646
+  IL_0280: ldsfld         ConfigurableHorseWagonSpeedRuntime::enemySpeedSuppressed
+  IL_0285: ret            
+  IL_0286: ldc.i4.0       
+  IL_0287: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::get_TravelOptionsTraversalActive rva=2088
+  maxstack=5 locals_sig=token(0x11000001) size=154
+  IL_0294: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsMod
+  IL_0299: brfalse.s      698
+  IL_029b: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFailed
+  IL_02a0: brtrue.s       698
+  IL_02a2: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsMod
+  IL_02a7: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_Enabled
+  IL_02ac: brfalse.s      698
+  IL_02ae: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsMod
+  IL_02b3: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_MessageReceiver
+  IL_02b8: brtrue.s       700
+  IL_02ba: ldc.i4.0       
+  IL_02bb: ret            
+  IL_02bc: call           UnityEngine.Time::get_frameCount
+  IL_02c1: stloc.0        
+  IL_02c2: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFrame
+  IL_02c7: ldloc.0        
+  IL_02c8: bne.un.s       720
+  IL_02ca: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_02cf: ret            
+  IL_02d0: ldloc.0        
+  IL_02d1: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFrame
+  IL_02d6: ldc.i4.0       
+  IL_02d7: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_02dc: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsMod
+  IL_02e1: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::get_MessageReceiver
+  IL_02e6: ldstr          "isTravelActive"
+  IL_02eb: ldnull         
+  IL_02ec: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsActiveCallback
+  IL_02f1: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageReceiver::Invoke
+  IL_02f6: leave.s        808
+  IL_02f8: stloc.1        
+  IL_02f9: ldc.i4.1       
+  IL_02fa: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFailed
+  IL_02ff: ldc.i4.0       
+  IL_0300: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_0305: ldstr          "{0} Travel Options compatibility was disabled after its active-travel query failed: {1}"
+  IL_030a: ldc.i4.2       
+  IL_030b: newarr         typeref:System.Object
+  IL_0310: dup            
+  IL_0311: ldc.i4.0       
+  IL_0312: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_0317: stelem.ref     
+  IL_0318: dup            
+  IL_0319: ldc.i4.1       
+  IL_031a: ldloc.1        
+  IL_031b: callvirt       System.Exception::get_Message
+  IL_0320: stelem.ref     
+  IL_0321: call           UnityEngine.Debug::LogWarningFormat
+  IL_0326: leave.s        808
+  IL_0328: ldsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_032d: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::Init rva=2140
+  maxstack=5 locals_sig=token(0x11000002) size=152
+  IL_034c: ldarg.0        
+  IL_034d: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0352: brtrue.s       863
+  IL_0354: ldstr          "[ConfigurableHorseWagonSpeed] initialization failed because mod parameters were unavailable."
+  IL_0359: call           UnityEngine.Debug::LogError
+  IL_035e: ret            
+  IL_035f: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_0364: call           UnityEngine.Object::op_Implicit
+  IL_0369: brfalse.s      888
+  IL_036b: ldarg.0        
+  IL_036c: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_0371: ldc.i4.1       
+  IL_0372: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0377: ret            
+  IL_0378: ldstr          "Configurable Horse and Wagon Speed"
+  IL_037d: newobj         UnityEngine.GameObject::.ctor
+  IL_0382: stloc.0        
+  IL_0383: ldloc.0        
+  IL_0384: call           UnityEngine.Object::DontDestroyOnLoad
+  IL_0389: ldloc.0        
+  IL_038a: callvirt       methodspec:UnityEngine.GameObject::AddComponent
+  IL_038f: stsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_0394: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_0399: ldarg.0        
+  IL_039a: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_039f: callvirt       ConfigurableHorseWagonSpeedRuntime::Initialize
+  IL_03a4: ldarg.0        
+  IL_03a5: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_03aa: ldc.i4.1       
+  IL_03ab: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_03b0: leave.s        995
+  IL_03b2: stloc.1        
+  IL_03b3: ldarg.0        
+  IL_03b4: ldfld          DaggerfallWorkshop.Game.Utility.ModSupport.InitParams::Mod
+  IL_03b9: ldc.i4.0       
+  IL_03ba: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_03bf: ldstr          "{0} initialization failed: {1}"
+  IL_03c4: ldc.i4.2       
+  IL_03c5: newarr         typeref:System.Object
+  IL_03ca: dup            
+  IL_03cb: ldc.i4.0       
+  IL_03cc: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_03d1: stelem.ref     
+  IL_03d2: dup            
+  IL_03d3: ldc.i4.1       
+  IL_03d4: ldloc.1        
+  IL_03d5: stelem.ref     
+  IL_03d6: call           UnityEngine.Debug::LogErrorFormat
+  IL_03db: ldloc.0        
+  IL_03dc: call           UnityEngine.Object::Destroy
+  IL_03e1: leave.s        995
+  IL_03e3: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::Initialize rva=21f4
+  maxstack=3 locals_sig=None size=179
+  IL_0400: ldarg.0        
+  IL_0401: ldfld          ConfigurableHorseWagonSpeedRuntime::initialized
+  IL_0406: brfalse.s      1033
+  IL_0408: ret            
+  IL_0409: ldarg.1        
+  IL_040a: stsfld         ConfigurableHorseWagonSpeedRuntime::owningMod
+  IL_040f: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0414: ldnull         
+  IL_0415: call           UnityEngine.Object::op_Inequality
+  IL_041a: brtrue.s       1055
+  IL_041c: ldnull         
+  IL_041d: br.s           1070
+  IL_041f: call           DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::get_Instance
+  IL_0424: ldstr          "TravelOptions"
+  IL_0429: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModManager::GetMod
+  IL_042e: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsMod
+  IL_0433: ldc.i4.0       
+  IL_0434: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_0439: ldc.i4.0       
+  IL_043a: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFailed
+  IL_043f: ldc.i4.m1      
+  IL_0440: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFrame
+  IL_0445: ldc.r4         1.0
+  IL_044a: stsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_044f: ldc.r4         1.0
+  IL_0454: stsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_0459: ldc.i4.1       
+  IL_045a: stsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_045f: ldc.i4.1       
+  IL_0460: stsfld         ConfigurableHorseWagonSpeedRuntime::showEnemySpeedMessages
+  IL_0465: ldc.i4.0       
+  IL_0466: stsfld         ConfigurableHorseWagonSpeedRuntime::enemySpeedSuppressed
+  IL_046b: ldarg.0        
+  IL_046c: ldc.i4.0       
+  IL_046d: stfld          ConfigurableHorseWagonSpeedRuntime::enemyCheckWarningIssued
+  IL_0472: ldarg.0        
+  IL_0473: ldc.r4         0.0
+  IL_0478: stfld          ConfigurableHorseWagonSpeedRuntime::nextEnemyCheckTime
+  IL_047d: ldarg.1        
+  IL_047e: ldnull         
+  IL_047f: ldftn          ConfigurableHorseWagonSpeedRuntime::LoadSettings
+  IL_0485: newobj         ::.ctor
+  IL_048a: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_048f: ldarg.1        
+  IL_0490: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::LoadSettings
+  IL_0495: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_049a: newobj         HarmonyLib.Harmony::.ctor
+  IL_049f: stsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_04a4: ldarg.0        
+  IL_04a5: ldc.i4.1       
+  IL_04a6: stfld          ConfigurableHorseWagonSpeedRuntime::initialized
+  IL_04ab: ldarg.0        
+  IL_04ac: ldc.i4.0       
+  IL_04ad: stfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_04b2: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::Start rva=22b3
+  maxstack=8 locals_sig=None size=14
+  IL_04b4: ldc.i4.0       
+  IL_04b5: newobj         <Start>d__44::.ctor
+  IL_04ba: dup            
+  IL_04bb: ldarg.0        
+  IL_04bc: stfld          <Start>d__44::<>4__this
+  IL_04c1: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::OnEnable rva=22c2
+  maxstack=8 locals_sig=None size=30
+  IL_04c3: ldarg.0        
+  IL_04c4: ldfld          ConfigurableHorseWagonSpeedRuntime::initialized
+  IL_04c9: brfalse.s      1248
+  IL_04cb: ldarg.0        
+  IL_04cc: ldsfld         ConfigurableHorseWagonSpeedRuntime::patchesInstalled
+  IL_04d1: brfalse.s      1242
+  IL_04d3: call           ConfigurableHorseWagonSpeedRuntime::OwnsTargetPatch
+  IL_04d8: br.s           1243
+  IL_04da: ldc.i4.0       
+  IL_04db: stfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_04e0: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::Update rva=22e4
+  maxstack=5 locals_sig=token(0x11000003) size=298
+  IL_04f0: ldarg.0        
+  IL_04f1: ldfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_04f6: brfalse.s      1279
+  IL_04f8: ldsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_04fd: brtrue.s       1288
+  IL_04ff: ldc.i4.0       
+  IL_0500: ldc.i4.0       
+  IL_0501: ldc.i4.0       
+  IL_0502: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_0507: ret            
+  IL_0508: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_050d: stloc.0        
+  IL_050e: ldloc.0        
+  IL_050f: call           UnityEngine.Object::op_Implicit
+  IL_0514: brfalse.s      1315
+  IL_0516: ldloc.0        
+  IL_0517: callvirt       DaggerfallWorkshop.Game.GameManager::get_StateManager
+  IL_051c: callvirt       DaggerfallWorkshop.Game.StateManager::get_GameInProgress
+  IL_0521: brtrue.s       1324
+  IL_0523: ldc.i4.0       
+  IL_0524: ldc.i4.0       
+  IL_0525: ldc.i4.0       
+  IL_0526: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_052b: ret            
+  IL_052c: call           DaggerfallWorkshop.Game.GameManager::get_IsGamePaused
+  IL_0531: brfalse.s      1332
+  IL_0533: ret            
+  IL_0534: ldloc.0        
+  IL_0535: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_053a: stloc.1        
+  IL_053b: ldloc.0        
+  IL_053c: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0541: stloc.2        
+  IL_0542: ldloc.1        
+  IL_0543: call           UnityEngine.Object::op_Implicit
+  IL_0548: brfalse.s      1388
+  IL_054a: ldloc.2        
+  IL_054b: call           UnityEngine.Object::op_Implicit
+  IL_0550: brfalse.s      1388
+  IL_0552: ldloc.1        
+  IL_0553: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsRiding
+  IL_0558: brfalse.s      1388
+  IL_055a: ldloc.2        
+  IL_055b: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_0560: ldc.i4.1       
+  IL_0561: beq.s          1408
+  IL_0563: ldloc.2        
+  IL_0564: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_0569: ldc.i4.2       
+  IL_056a: beq.s          1408
+  IL_056c: ldc.i4.0       
+  IL_056d: ldc.i4.0       
+  IL_056e: ldc.i4.0       
+  IL_056f: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_0574: ldarg.0        
+  IL_0575: ldc.r4         0.0
+  IL_057a: stfld          ConfigurableHorseWagonSpeedRuntime::nextEnemyCheckTime
+  IL_057f: ret            
+  IL_0580: call           UnityEngine.Time::get_unscaledTime
+  IL_0585: stloc.3        
+  IL_0586: ldloc.3        
+  IL_0587: ldarg.0        
+  IL_0588: ldfld          ConfigurableHorseWagonSpeedRuntime::nextEnemyCheckTime
+  IL_058d: bge.un.s       1424
+  IL_058f: ret            
+  IL_0590: ldarg.0        
+  IL_0591: ldloc.3        
+  IL_0592: ldc.r4         0.20000000298023224
+  IL_0597: add            
+  IL_0598: stfld          ConfigurableHorseWagonSpeedRuntime::nextEnemyCheckTime
+  IL_059d: call           ConfigurableHorseWagonSpeedRuntime::get_TravelOptionsTraversalActive
+  IL_05a2: brfalse.s      1453
+  IL_05a4: ldc.i4.0       
+  IL_05a5: ldc.i4.0       
+  IL_05a6: ldc.i4.0       
+  IL_05a7: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_05ac: ret            
+  IL_05ad: nop            
+  IL_05ae: ldloc.0        
+  IL_05af: ldc.i4.1       
+  IL_05b0: ldc.i4.0       
+  IL_05b1: callvirt       DaggerfallWorkshop.Game.GameManager::AreEnemiesNearby
+  IL_05b6: ldloc.2        
+  IL_05b7: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_05bc: stloc.s        local(0x0004)
+  IL_05be: ldloc.s        local(0x0004)
+  IL_05c0: call           ConfigurableHorseWagonSpeedRuntime::HasBoostedTransportSpeed
+  IL_05c5: stloc.s        local(0x0005)
+  IL_05c7: ldarg.0        
+  IL_05c8: ldc.i4.0       
+  IL_05c9: stfld          ConfigurableHorseWagonSpeedRuntime::enemyCheckWarningIssued
+  IL_05ce: ldloc.s        local(0x0005)
+  IL_05d0: and            
+  IL_05d1: ldloc.s        local(0x0004)
+  IL_05d3: ldloc.s        local(0x0005)
+  IL_05d5: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_05da: leave.s        1561
+  IL_05dc: stloc.s        local(0x0006)
+  IL_05de: ldc.i4.0       
+  IL_05df: ldc.i4.0       
+  IL_05e0: ldc.i4.0       
+  IL_05e1: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_05e6: ldarg.0        
+  IL_05e7: ldfld          ConfigurableHorseWagonSpeedRuntime::enemyCheckWarningIssued
+  IL_05ec: brtrue.s       1559
+  IL_05ee: ldarg.0        
+  IL_05ef: ldc.i4.1       
+  IL_05f0: stfld          ConfigurableHorseWagonSpeedRuntime::enemyCheckWarningIssued
+  IL_05f5: ldstr          "{0} enemy proximity check failed; configured speed remains active. {1}"
+  IL_05fa: ldc.i4.2       
+  IL_05fb: newarr         typeref:System.Object
+  IL_0600: dup            
+  IL_0601: ldc.i4.0       
+  IL_0602: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_0607: stelem.ref     
+  IL_0608: dup            
+  IL_0609: ldc.i4.1       
+  IL_060a: ldloc.s        local(0x0006)
+  IL_060c: callvirt       System.Exception::get_Message
+  IL_0611: stelem.ref     
+  IL_0612: call           UnityEngine.Debug::LogWarningFormat
+  IL_0617: leave.s        1561
+  IL_0619: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::OnDisable rva=242c
+  maxstack=8 locals_sig=None size=16
+  IL_062d: ldarg.0        
+  IL_062e: ldc.i4.0       
+  IL_062f: stfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_0634: ldc.i4.0       
+  IL_0635: ldc.i4.0       
+  IL_0636: ldc.i4.0       
+  IL_0637: call           ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed
+  IL_063c: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::OnDestroy rva=2440
+  maxstack=2 locals_sig=None size=154
+  IL_064c: ldarg.0        
+  IL_064d: ldc.i4.0       
+  IL_064e: stfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_0653: ldsfld         ConfigurableHorseWagonSpeedRuntime::owningMod
+  IL_0658: brfalse.s      1637
+  IL_065a: ldsfld         ConfigurableHorseWagonSpeedRuntime::owningMod
+  IL_065f: ldnull         
+  IL_0660: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_LoadSettingsCallback
+  IL_0665: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_066a: brfalse.s      1659
+  IL_066c: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_0671: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_0676: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_067b: ldc.r4         1.0
+  IL_0680: stsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_0685: ldc.r4         1.0
+  IL_068a: stsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_068f: ldc.i4.0       
+  IL_0690: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_0695: ldc.i4.0       
+  IL_0696: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFailed
+  IL_069b: ldc.i4.m1      
+  IL_069c: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFrame
+  IL_06a1: ldc.i4.1       
+  IL_06a2: stsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_06a7: ldc.i4.1       
+  IL_06a8: stsfld         ConfigurableHorseWagonSpeedRuntime::showEnemySpeedMessages
+  IL_06ad: ldc.i4.0       
+  IL_06ae: stsfld         ConfigurableHorseWagonSpeedRuntime::enemySpeedSuppressed
+  IL_06b3: ldc.i4.0       
+  IL_06b4: stsfld         ConfigurableHorseWagonSpeedRuntime::patchesInstalled
+  IL_06b9: ldnull         
+  IL_06ba: stsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_06bf: ldnull         
+  IL_06c0: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsMod
+  IL_06c5: ldnull         
+  IL_06c6: stsfld         ConfigurableHorseWagonSpeedRuntime::owningMod
+  IL_06cb: ldarg.0        
+  IL_06cc: ldc.i4.0       
+  IL_06cd: stfld          ConfigurableHorseWagonSpeedRuntime::initialized
+  IL_06d2: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_06d7: ldarg.0        
+  IL_06d8: call           UnityEngine.Object::op_Equality
+  IL_06dd: brfalse.s      1765
+  IL_06df: ldnull         
+  IL_06e0: stsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_06e5: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::LoadSettings rva=24e8
+  maxstack=3 locals_sig=token(0x11000004) size=113
+  IL_06f4: ldarg.0        
+  IL_06f5: ldstr          "HorseSpeedMultiplier"
+  IL_06fa: call           ConfigurableHorseWagonSpeedRuntime::ReadMultiplier
+  IL_06ff: stloc.0        
+  IL_0700: ldarg.0        
+  IL_0701: ldstr          "WagonSpeedMultiplier"
+  IL_0706: call           ConfigurableHorseWagonSpeedRuntime::ReadMultiplier
+  IL_070b: stloc.1        
+  IL_070c: ldarg.0        
+  IL_070d: ldstr          "NormalizeSpeedNearEnemies"
+  IL_0712: ldc.i4.1       
+  IL_0713: call           ConfigurableHorseWagonSpeedRuntime::ReadToggle
+  IL_0718: stloc.2        
+  IL_0719: ldarg.0        
+  IL_071a: ldstr          "ShowEnemySpeedMessages"
+  IL_071f: ldc.i4.1       
+  IL_0720: call           ConfigurableHorseWagonSpeedRuntime::ReadToggle
+  IL_0725: ldloc.0        
+  IL_0726: stsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_072b: ldloc.1        
+  IL_072c: stsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_0731: ldloc.2        
+  IL_0732: stsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_0737: stsfld         ConfigurableHorseWagonSpeedRuntime::showEnemySpeedMessages
+  IL_073c: ldsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_0741: brtrue.s       1865
+  IL_0743: ldc.i4.0       
+  IL_0744: stsfld         ConfigurableHorseWagonSpeedRuntime::enemySpeedSuppressed
+  IL_0749: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_074e: call           UnityEngine.Object::op_Implicit
+  IL_0753: brfalse.s      1892
+  IL_0755: ldsfld         ConfigurableHorseWagonSpeedRuntime::instance
+  IL_075a: ldc.r4         0.0
+  IL_075f: stfld          ConfigurableHorseWagonSpeedRuntime::nextEnemyCheckTime
+  IL_0764: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::ReadToggle rva=2568
+  maxstack=5 locals_sig=token(0x11000005) size=74
+  IL_0774: ldarg.0        
+  IL_0775: brtrue.s       1913
+  IL_0777: ldarg.2        
+  IL_0778: ret            
+  IL_0779: nop            
+  IL_077a: ldarg.0        
+  IL_077b: ldstr          "MovementSpeed"
+  IL_0780: ldarg.1        
+  IL_0781: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetBool
+  IL_0786: stloc.0        
+  IL_0787: leave.s        1980
+  IL_0789: stloc.1        
+  IL_078a: ldstr          "{0} could not read {1}; using {2}. {3}"
+  IL_078f: ldc.i4.4       
+  IL_0790: newarr         typeref:System.Object
+  IL_0795: dup            
+  IL_0796: ldc.i4.0       
+  IL_0797: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_079c: stelem.ref     
+  IL_079d: dup            
+  IL_079e: ldc.i4.1       
+  IL_079f: ldarg.1        
+  IL_07a0: stelem.ref     
+  IL_07a1: dup            
+  IL_07a2: ldc.i4.2       
+  IL_07a3: ldarg.2        
+  IL_07a4: box            typeref:System.Boolean
+  IL_07a9: stelem.ref     
+  IL_07aa: dup            
+  IL_07ab: ldc.i4.3       
+  IL_07ac: ldloc.1        
+  IL_07ad: callvirt       System.Exception::get_Message
+  IL_07b2: stelem.ref     
+  IL_07b3: call           UnityEngine.Debug::LogWarningFormat
+  IL_07b8: ldarg.2        
+  IL_07b9: stloc.0        
+  IL_07ba: leave.s        1980
+  IL_07bc: ldloc.0        
+  IL_07bd: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::ReadMultiplier rva=25d0
+  maxstack=5 locals_sig=token(0x11000006) size=233
+  IL_07dc: ldarg.0        
+  IL_07dd: brtrue.s       2049
+  IL_07df: ldstr          "{0} {1} was unavailable; using vanilla speed."
+  IL_07e4: ldc.i4.2       
+  IL_07e5: newarr         typeref:System.Object
+  IL_07ea: dup            
+  IL_07eb: ldc.i4.0       
+  IL_07ec: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_07f1: stelem.ref     
+  IL_07f2: dup            
+  IL_07f3: ldc.i4.1       
+  IL_07f4: ldarg.1        
+  IL_07f5: stelem.ref     
+  IL_07f6: call           UnityEngine.Debug::LogWarningFormat
+  IL_07fb: ldc.r4         1.0
+  IL_0800: ret            
+  IL_0801: nop            
+  IL_0802: ldarg.0        
+  IL_0803: ldstr          "MovementSpeed"
+  IL_0808: ldarg.1        
+  IL_0809: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.ModSettings.ModSettings::GetInt
+  IL_080e: stloc.0        
+  IL_080f: ldloc.0        
+  IL_0810: ldc.i4.1       
+  IL_0811: bge.s          2131
+  IL_0813: ldstr          "{0} {1} value {2} was outside {3}-{4}; using vanilla speed."
+  IL_0818: ldc.i4.5       
+  IL_0819: newarr         typeref:System.Object
+  IL_081e: dup            
+  IL_081f: ldc.i4.0       
+  IL_0820: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_0825: stelem.ref     
+  IL_0826: dup            
+  IL_0827: ldc.i4.1       
+  IL_0828: ldarg.1        
+  IL_0829: stelem.ref     
+  IL_082a: dup            
+  IL_082b: ldc.i4.2       
+  IL_082c: ldloc.0        
+  IL_082d: box            typeref:System.Int32
+  IL_0832: stelem.ref     
+  IL_0833: dup            
+  IL_0834: ldc.i4.3       
+  IL_0835: ldc.i4.1       
+  IL_0836: box            typeref:System.Int32
+  IL_083b: stelem.ref     
+  IL_083c: dup            
+  IL_083d: ldc.i4.4       
+  IL_083e: ldc.i4.s       50
+  IL_0840: box            typeref:System.Int32
+  IL_0845: stelem.ref     
+  IL_0846: call           UnityEngine.Debug::LogWarningFormat
+  IL_084b: ldc.r4         1.0
+  IL_0850: stloc.1        
+  IL_0851: leave.s        2243
+  IL_0853: ldloc.0        
+  IL_0854: ldc.i4.s       50
+  IL_0856: ble.s          2186
+  IL_0858: ldstr          "{0} {1} value {2} exceeded {3}; clamping to {3}."
+  IL_085d: ldc.i4.4       
+  IL_085e: newarr         typeref:System.Object
+  IL_0863: dup            
+  IL_0864: ldc.i4.0       
+  IL_0865: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_086a: stelem.ref     
+  IL_086b: dup            
+  IL_086c: ldc.i4.1       
+  IL_086d: ldarg.1        
+  IL_086e: stelem.ref     
+  IL_086f: dup            
+  IL_0870: ldc.i4.2       
+  IL_0871: ldloc.0        
+  IL_0872: box            typeref:System.Int32
+  IL_0877: stelem.ref     
+  IL_0878: dup            
+  IL_0879: ldc.i4.3       
+  IL_087a: ldc.i4.s       50
+  IL_087c: box            typeref:System.Int32
+  IL_0881: stelem.ref     
+  IL_0882: call           UnityEngine.Debug::LogWarningFormat
+  IL_0887: ldc.i4.s       50
+  IL_0889: stloc.0        
+  IL_088a: ldloc.0        
+  IL_088b: conv.r4        
+  IL_088c: ldc.r4         10.0
+  IL_0891: div            
+  IL_0892: stloc.1        
+  IL_0893: leave.s        2243
+  IL_0895: stloc.2        
+  IL_0896: ldstr          "{0} could not read {1}; using vanilla speed. {2}"
+  IL_089b: ldc.i4.3       
+  IL_089c: newarr         typeref:System.Object
+  IL_08a1: dup            
+  IL_08a2: ldc.i4.0       
+  IL_08a3: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_08a8: stelem.ref     
+  IL_08a9: dup            
+  IL_08aa: ldc.i4.1       
+  IL_08ab: ldarg.1        
+  IL_08ac: stelem.ref     
+  IL_08ad: dup            
+  IL_08ae: ldc.i4.2       
+  IL_08af: ldloc.2        
+  IL_08b0: callvirt       System.Exception::get_Message
+  IL_08b5: stelem.ref     
+  IL_08b6: call           UnityEngine.Debug::LogWarningFormat
+  IL_08bb: ldc.r4         1.0
+  IL_08c0: stloc.1        
+  IL_08c1: leave.s        2243
+  IL_08c3: ldloc.1        
+  IL_08c4: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::EnsurePatchInstalled rva=26d8
+  maxstack=2 locals_sig=None size=113
+  IL_08e4: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_08e9: brtrue.s       2298
+  IL_08eb: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_08f0: newobj         HarmonyLib.Harmony::.ctor
+  IL_08f5: stsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_08fa: call           ConfigurableHorseWagonSpeedRuntime::OwnsTargetPatch
+  IL_08ff: brtrue.s       2345
+  IL_0901: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_0906: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_090b: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_0910: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_0915: ldtoken        typedef:ConfigurableHorseWagonSpeed.ConfigurableHorseWagonSpeedRuntime
+  IL_091a: call           System.Type::GetTypeFromHandle
+  IL_091f: callvirt       System.Type::get_Assembly
+  IL_0924: callvirt       HarmonyLib.Harmony::PatchAll
+  IL_0929: call           ConfigurableHorseWagonSpeedRuntime::OwnsTargetPatch
+  IL_092e: stsfld         ConfigurableHorseWagonSpeedRuntime::patchesInstalled
+  IL_0933: ldsfld         ConfigurableHorseWagonSpeedRuntime::patchesInstalled
+  IL_0938: brtrue.s       2388
+  IL_093a: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_093f: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_0944: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_0949: ldstr          "Harmony did not retain the PlayerSpeedChanger.GetBaseSpeed postfix."
+  IL_094e: newobj         System.InvalidOperationException::.ctor
+  IL_0953: throw          
+  IL_0954: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::OwnsTargetPatch rva=2758
+  maxstack=4 locals_sig=token(0x11000007) size=68
+  IL_0964: ldtoken        typeref:DaggerfallWorkshop.Game.PlayerSpeedChanger
+  IL_0969: call           System.Type::GetTypeFromHandle
+  IL_096e: ldstr          "GetBaseSpeed"
+  IL_0973: ldsfld         System.Type::EmptyTypes
+  IL_0978: ldnull         
+  IL_0979: call           HarmonyLib.AccessTools::DeclaredMethod
+  IL_097e: stloc.0        
+  IL_097f: ldloc.0        
+  IL_0980: ldnull         
+  IL_0981: call           System.Reflection.MethodInfo::op_Inequality
+  IL_0986: brtrue.s       2443
+  IL_0988: ldnull         
+  IL_0989: br.s           2449
+  IL_098b: ldloc.0        
+  IL_098c: call           HarmonyLib.Harmony::GetPatchInfo
+  IL_0991: stloc.1        
+  IL_0992: ldloc.1        
+  IL_0993: brfalse.s      2470
+  IL_0995: ldloc.1        
+  IL_0996: callvirt       HarmonyLib.Patches::get_Owners
+  IL_099b: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_09a0: callvirt       ::Contains
+  IL_09a5: ret            
+  IL_09a6: ldc.i4.0       
+  IL_09a7: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::ReceiveTravelOptionsActive rva=27a8
+  maxstack=8 locals_sig=None size=33
+  IL_09a9: ldarg.0        
+  IL_09aa: ldstr          "isTravelActive"
+  IL_09af: call           System.String::op_Equality
+  IL_09b4: brfalse.s      2505
+  IL_09b6: ldarg.1        
+  IL_09b7: isinst         typeref:System.Boolean
+  IL_09bc: brfalse.s      2505
+  IL_09be: ldarg.1        
+  IL_09bf: unbox.any      typeref:System.Boolean
+  IL_09c4: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsTraversalActive
+  IL_09c9: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::HasBoostedTransportSpeed rva=27ca
+  maxstack=8 locals_sig=None size=38
+  IL_09cb: ldarg.0        
+  IL_09cc: ldc.i4.1       
+  IL_09cd: beq.s          2517
+  IL_09cf: ldarg.0        
+  IL_09d0: ldc.i4.2       
+  IL_09d1: beq.s          2530
+  IL_09d3: br.s           2543
+  IL_09d5: ldsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_09da: ldc.r4         1.0
+  IL_09df: cgt            
+  IL_09e1: ret            
+  IL_09e2: ldsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_09e7: ldc.r4         1.0
+  IL_09ec: cgt            
+  IL_09ee: ret            
+  IL_09ef: ldc.i4.0       
+  IL_09f0: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::SetEnemySpeedSuppressed rva=27f4
+  maxstack=2 locals_sig=token(0x11000008) size=84
+  IL_0a00: ldsfld         ConfigurableHorseWagonSpeedRuntime::enemySpeedSuppressed
+  IL_0a05: ldarg.0        
+  IL_0a06: bne.un.s       2569
+  IL_0a08: ret            
+  IL_0a09: ldarg.0        
+  IL_0a0a: stsfld         ConfigurableHorseWagonSpeedRuntime::enemySpeedSuppressed
+  IL_0a0f: ldarg.2        
+  IL_0a10: brfalse.s      2585
+  IL_0a12: ldsfld         ConfigurableHorseWagonSpeedRuntime::showEnemySpeedMessages
+  IL_0a17: brtrue.s       2586
+  IL_0a19: ret            
+  IL_0a1a: ldarg.0        
+  IL_0a1b: brtrue.s       2605
+  IL_0a1d: ldstr          "Speed resumed."
+  IL_0a22: ldc.r4         2.0
+  IL_0a27: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0a2c: ret            
+  IL_0a2d: ldarg.1        
+  IL_0a2e: ldc.i4.2       
+  IL_0a2f: beq.s          2616
+  IL_0a31: ldstr          "Horse"
+  IL_0a36: br.s           2621
+  IL_0a38: ldstr          "Wagon"
+  IL_0a3d: stloc.0        
+  IL_0a3e: ldstr          "Enemies nearby. {0} speed returned to normal."
+  IL_0a43: ldloc.0        
+  IL_0a44: call           System.String::Format
+  IL_0a49: ldc.r4         3.0
+  IL_0a4e: call           DaggerfallWorkshop.Game.DaggerfallUI::AddHUDText
+  IL_0a53: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::.ctor rva=2854
+  maxstack=8 locals_sig=None size=7
+  IL_0a55: ldarg.0        
+  IL_0a56: call           UnityEngine.MonoBehaviour::.ctor
+  IL_0a5b: ret            
+
+---- ConfigurableHorseWagonSpeedRuntime::.cctor rva=285c
+  maxstack=8 locals_sig=None size=56
+  IL_0a5d: ldc.i4.1       
+  IL_0a5e: stsfld         ConfigurableHorseWagonSpeedRuntime::normalizeSpeedNearEnemies
+  IL_0a63: ldc.i4.1       
+  IL_0a64: stsfld         ConfigurableHorseWagonSpeedRuntime::showEnemySpeedMessages
+  IL_0a69: ldc.i4.m1      
+  IL_0a6a: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsQueryFrame
+  IL_0a6f: ldc.r4         1.0
+  IL_0a74: stsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_0a79: ldc.r4         1.0
+  IL_0a7e: stsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_0a83: ldnull         
+  IL_0a84: ldftn          ConfigurableHorseWagonSpeedRuntime::ReceiveTravelOptionsActive
+  IL_0a8a: newobj         DaggerfallWorkshop.Game.Utility.ModSupport.DFModMessageCallback::.ctor
+  IL_0a8f: stsfld         ConfigurableHorseWagonSpeedRuntime::travelOptionsActiveCallback
+  IL_0a94: ret            
+==== TYPE ConfigurableHorseWagonSpeed.PlayerSpeedChangerGetBaseSpeedPatch (fields: [])
+
+---- PlayerSpeedChangerGetBaseSpeedPatch::Postfix rva=2898
+  maxstack=3 locals_sig=token(0x11000009) size=116
+  IL_0aa4: call           ConfigurableHorseWagonSpeedRuntime::get_RuntimeReady
+  IL_0aa9: brtrue.s       2732
+  IL_0aab: ret            
+  IL_0aac: call           DaggerfallWorkshop.Game.GameManager::get_Instance
+  IL_0ab1: stloc.0        
+  IL_0ab2: ldloc.0        
+  IL_0ab3: call           UnityEngine.Object::op_Implicit
+  IL_0ab8: brtrue.s       2747
+  IL_0aba: ret            
+  IL_0abb: ldloc.0        
+  IL_0abc: callvirt       DaggerfallWorkshop.Game.GameManager::get_PlayerMotor
+  IL_0ac1: stloc.1        
+  IL_0ac2: ldloc.0        
+  IL_0ac3: callvirt       DaggerfallWorkshop.Game.GameManager::get_TransportManager
+  IL_0ac8: stloc.2        
+  IL_0ac9: ldloc.1        
+  IL_0aca: call           UnityEngine.Object::op_Implicit
+  IL_0acf: brfalse.s      2785
+  IL_0ad1: ldloc.2        
+  IL_0ad2: call           UnityEngine.Object::op_Implicit
+  IL_0ad7: brfalse.s      2785
+  IL_0ad9: ldloc.1        
+  IL_0ada: callvirt       DaggerfallWorkshop.Game.PlayerMotor::get_IsRiding
+  IL_0adf: brtrue.s       2786
+  IL_0ae1: ret            
+  IL_0ae2: call           ConfigurableHorseWagonSpeedRuntime::get_TravelOptionsTraversalActive
+  IL_0ae7: brfalse.s      2794
+  IL_0ae9: ret            
+  IL_0aea: call           ConfigurableHorseWagonSpeedRuntime::get_EnemySpeedSuppressed
+  IL_0aef: brfalse.s      2802
+  IL_0af1: ret            
+  IL_0af2: ldloc.2        
+  IL_0af3: callvirt       DaggerfallWorkshop.Game.TransportManager::get_TransportMode
+  IL_0af8: stloc.3        
+  IL_0af9: ldloc.3        
+  IL_0afa: ldc.i4.1       
+  IL_0afb: beq.s          2818
+  IL_0afd: ldloc.3        
+  IL_0afe: ldc.i4.2       
+  IL_0aff: beq.s          2829
+  IL_0b01: ret            
+  IL_0b02: ldarg.0        
+  IL_0b03: ldarg.0        
+  IL_0b04: ldind.r4       
+  IL_0b05: call           ConfigurableHorseWagonSpeedRuntime::get_HorseSpeedMultiplier
+  IL_0b0a: mul            
+  IL_0b0b: stind.r4       
+  IL_0b0c: ret            
+  IL_0b0d: ldarg.0        
+  IL_0b0e: ldarg.0        
+  IL_0b0f: ldind.r4       
+  IL_0b10: call           ConfigurableHorseWagonSpeedRuntime::get_WagonSpeedMultiplier
+  IL_0b15: mul            
+  IL_0b16: stind.r4       
+  IL_0b17: ret            
+==== TYPE .<Start>d__44 (fields: ['<>1__state', '<>2__current', '<>4__this'])
+
+---- <Start>d__44::.ctor rva=2918
+  maxstack=8 locals_sig=None size=14
+  IL_0b19: ldarg.0        
+  IL_0b1a: call           System.Object::.ctor
+  IL_0b1f: ldarg.0        
+  IL_0b20: ldarg.1        
+  IL_0b21: stfld          <Start>d__44::<>1__state
+  IL_0b26: ret            
+
+---- <Start>d__44::System.IDisposable.Dispose rva=2927
+  maxstack=8 locals_sig=None size=1
+  IL_0b28: ret            
+
+---- <Start>d__44::MoveNext rva=292c
+  maxstack=5 locals_sig=token(0x1100000A) size=219
+  IL_0b38: ldarg.0        
+  IL_0b39: ldfld          <Start>d__44::<>1__state
+  IL_0b3e: stloc.0        
+  IL_0b3f: ldarg.0        
+  IL_0b40: ldfld          <Start>d__44::<>4__this
+  IL_0b45: stloc.1        
+  IL_0b46: ldloc.0        
+  IL_0b47: brfalse.s      2895
+  IL_0b49: ldloc.0        
+  IL_0b4a: ldc.i4.1       
+  IL_0b4b: beq.s          2918
+  IL_0b4d: ldc.i4.0       
+  IL_0b4e: ret            
+  IL_0b4f: ldarg.0        
+  IL_0b50: ldc.i4.m1      
+  IL_0b51: stfld          <Start>d__44::<>1__state
+  IL_0b56: ldarg.0        
+  IL_0b57: ldnull         
+  IL_0b58: stfld          <Start>d__44::<>2__current
+  IL_0b5d: ldarg.0        
+  IL_0b5e: ldc.i4.1       
+  IL_0b5f: stfld          <Start>d__44::<>1__state
+  IL_0b64: ldc.i4.1       
+  IL_0b65: ret            
+  IL_0b66: ldarg.0        
+  IL_0b67: ldc.i4.m1      
+  IL_0b68: stfld          <Start>d__44::<>1__state
+  IL_0b6d: ldloc.1        
+  IL_0b6e: ldfld          ConfigurableHorseWagonSpeedRuntime::initialized
+  IL_0b73: brtrue.s       2935
+  IL_0b75: ldc.i4.0       
+  IL_0b76: ret            
+  IL_0b77: nop            
+  IL_0b78: call           ConfigurableHorseWagonSpeedRuntime::EnsurePatchInstalled
+  IL_0b7d: ldloc.1        
+  IL_0b7e: ldloc.1        
+  IL_0b7f: call           UnityEngine.Behaviour::get_enabled
+  IL_0b84: stfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_0b89: ldstr          "{0} initialized (horse {1:0.0}x, wagon {2:0.0}x)."
+  IL_0b8e: ldc.i4.3       
+  IL_0b8f: newarr         typeref:System.Object
+  IL_0b94: dup            
+  IL_0b95: ldc.i4.0       
+  IL_0b96: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_0b9b: stelem.ref     
+  IL_0b9c: dup            
+  IL_0b9d: ldc.i4.1       
+  IL_0b9e: ldsfld         ConfigurableHorseWagonSpeedRuntime::horseSpeedMultiplier
+  IL_0ba3: box            typeref:System.Single
+  IL_0ba8: stelem.ref     
+  IL_0ba9: dup            
+  IL_0baa: ldc.i4.2       
+  IL_0bab: ldsfld         ConfigurableHorseWagonSpeedRuntime::wagonSpeedMultiplier
+  IL_0bb0: box            typeref:System.Single
+  IL_0bb5: stelem.ref     
+  IL_0bb6: call           UnityEngine.Debug::LogFormat
+  IL_0bbb: leave.s        3089
+  IL_0bbd: stloc.2        
+  IL_0bbe: ldloc.1        
+  IL_0bbf: ldc.i4.0       
+  IL_0bc0: stfld          ConfigurableHorseWagonSpeedRuntime::runtimeReady
+  IL_0bc5: ldc.i4.0       
+  IL_0bc6: stsfld         ConfigurableHorseWagonSpeedRuntime::patchesInstalled
+  IL_0bcb: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_0bd0: brfalse.s      3041
+  IL_0bd2: ldsfld         ConfigurableHorseWagonSpeedRuntime::harmony
+  IL_0bd7: ldstr          "dfu.configurable-horse-wagon-speed"
+  IL_0bdc: callvirt       HarmonyLib.Harmony::UnpatchAll
+  IL_0be1: ldsfld         ConfigurableHorseWagonSpeedRuntime::owningMod
+  IL_0be6: brfalse.s      3059
+  IL_0be8: ldsfld         ConfigurableHorseWagonSpeedRuntime::owningMod
+  IL_0bed: ldc.i4.0       
+  IL_0bee: callvirt       DaggerfallWorkshop.Game.Utility.ModSupport.Mod::set_IsReady
+  IL_0bf3: ldstr          "{0} Harmony installation failed: {1}"
+  IL_0bf8: ldc.i4.2       
+  IL_0bf9: newarr         typeref:System.Object
+  IL_0bfe: dup            
+  IL_0bff: ldc.i4.0       
+  IL_0c00: ldstr          "[ConfigurableHorseWagonSpeed]"
+  IL_0c05: stelem.ref     
+  IL_0c06: dup            
+  IL_0c07: ldc.i4.1       
+  IL_0c08: ldloc.2        
+  IL_0c09: stelem.ref     
+  IL_0c0a: call           UnityEngine.Debug::LogErrorFormat
+  IL_0c0f: leave.s        3089
+  IL_0c11: ldc.i4.0       
+  IL_0c12: ret            
+
+---- <Start>d__44::System.Collections.Generic.IEnumerator<System.Object>.get_Current rva=2a24
+  maxstack=8 locals_sig=None size=7
+  IL_0c25: ldarg.0        
+  IL_0c26: ldfld          <Start>d__44::<>2__current
+  IL_0c2b: ret            
+
+---- <Start>d__44::System.Collections.IEnumerator.Reset rva=2a2c
+  maxstack=8 locals_sig=None size=6
+  IL_0c2d: newobj         System.NotSupportedException::.ctor
+  IL_0c32: throw          
+
+---- <Start>d__44::System.Collections.IEnumerator.get_Current rva=2a33
+  maxstack=8 locals_sig=None size=7
+  IL_0c34: ldarg.0        
+  IL_0c35: ldfld          <Start>d__44::<>2__current
+  IL_0c3a: ret            

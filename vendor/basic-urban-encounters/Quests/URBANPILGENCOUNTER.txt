@@ -1,0 +1,259 @@
+Quest: URBANPILGENCOUNTER
+DisplayName: Basic Urban Encounters - Pilgrims
+
+QRC:
+
+Message:  1017
+<ce> A group of pilgrims traveling through
+<ce> %reg are spending some time in
+<ce> %cn.
+<--->
+<ce> A band of adventurous pilgrims are spending
+<ce> some quiet time in %cn 
+<ce> between their more dangerous endeavors.
+<--->
+<ce> After their exhausting travels some pilgrims
+<ce> are taking advantage of the amenities in
+<ce> %cn.
+<--->
+<ce> Some pilgrim adventurers have stopped off in
+<ce> %cn during their epic journey across %reg.
+
+Message:  1018
+%qdt
+Met a group of pilgrims in %cn, they sold me
+a _relic_ for only 200 gold.
+
+Message:  1019
+<ce> Greetings, stranger! We're just harmless pilgrims
+<ce> traveling %reg to give alms to the poor and help to those
+<ce> in need. We won't cause you any trouble.
+<ce> ---
+<ce> I don't suppose you would like to contribute some funds to
+<ce> our cause? It would be a great help.
+<--->
+<ce> What ho, friend! We mean you no harm ... and hopefully
+<ce> you will cause us none. We won't delay your business long.
+<ce> ---
+<ce> We're pilgrims giving alms to the poor and helping those
+<ce> in need. I don't suppose you'd be interested in throwing a few
+<ce> gold coins in our direction to help with our charitable efforts?
+
+Message:  1020
+<ce> May %god bless you, %pcn?
+<ce> If you could see your way to donating 300 gold pieces,
+<ce> it will help make sure we can do more good works?
+<--->
+<ce> You will! That's great! All we require is 300 gold so
+<ce> we can continue the good fight and help the needy?
+
+Message:  1021
+<ce> You won't! Oh my %god, what am we to do.
+<ce> Wait, perhaps we can do a trade of some sort!
+<ce> Let's say 200 gold coins for this magnificent
+<ce> _relic_?
+<--->
+<ce> %oth!
+<ce> Then how about 200 gold coins for this marvellous
+<ce> _relic_?
+<ce> Please! We will use the money wisely.
+
+Message:  1022
+<ce> You are a life saver, %pcf.
+<ce> Thank you for the 200 gold, and here's the
+<ce> _relic_.
+<ce> ---
+<ce> Oh well. Best be off soon.
+<ce> Good luck on your travels, %pcf.
+<--->
+<ce> Pleasure doing business with you, %pcf.
+<ce> We'll take the 200 gold and you take your
+<ce> _relic_.
+<ce> ---
+<ce> Gotta be going soon. Maybe we'll meet again.
+<ce> May your adventures be filled with good works.
+
+Message:  1023
+<ce> What, you can't spare 300 gold!
+<ce> %oth!
+<ce> Then how about 200 gold coins for this marvellous
+<ce> _relic_?
+<ce> Please! The people of %reg are desperate for help?
+
+Message:  1024
+<ce> What! You can't even spare 200 gold!
+<ce> Well ain't that a shame!
+<ce> Hopefully we'll meet someone more charitable
+<ce> in the next town.
+<ce> Oh well, we'll be moving on soon.
+<ce> May your travels be luckier than ours.
+
+Message:  1025
+<ce> What, you don't have 300 gold!
+<ce> %oth!
+<ce> How about 200 gold coins for this marvellous
+<ce> _relic_? It's a bargain!
+<ce> Please! It will go to helping the needy!
+
+Message:  1026
+<ce> What! You don't even have 200 gold!
+<ce> Well ain't that just typical!
+<ce> Hopefully we'll meet someone more charitable
+<ce> in the next town.
+<ce> Oh well, we'll be moving on soon.
+<ce> May your travels be luckier than mine.
+
+Message:  1027
+<ce> Thank you, %pcf. You have a heart of gold.
+<ce> It's good to know that there are still some
+<ce> charitable people around in %reg.
+<ce> ---
+<ce> We'll be leaving soon to continue our journey. 
+<ce> Happy travels, my friend.
+
+QBN:
+
+Foe _3healer_ is 3 Healer
+Foe _3monk_ is 3 Monk
+
+Item _relic_ religious
+
+Clock _leave1_ 00:03
+Clock _timeout_ 02:03
+Clock _reset_ 00:01
+Clock _delay_ 00:03
+
+Place _castle1_ permanent DaggerfallCastle
+Place _castle2_ permanent SentinelCastle
+Place _castle3_ permanent WayrestCastle
+
+--	Quest start-up:
+    pc at _castle1_ set _inside1_
+    pc at _castle2_ set _inside2_
+    pc at _castle3_ set _inside3_
+    pc at any fighters set _inside4_
+    pc at any guildhall set _inside5_
+    pc at any house set _inside6_
+    pc at any palace set _inside7_
+    pc at any shop set _inside8_
+    pc at any tavern set _inside9_
+    pc at any temple set _inside10_
+	cast Recall spell do _teleportcheck_
+    start timer _delay_
+
+variable _inside1_
+variable _inside2_
+variable _inside3_
+variable _inside4_
+variable _inside5_
+variable _inside6_
+variable _inside7_
+variable _inside8_
+variable _inside9_
+variable _inside10_
+
+_inside_ task:
+    when _inside1_ or _inside2_ or _inside3_ or _inside4_ or _inside5_ or _inside6_ or _inside7_ or _inside8_ or _inside9_ or _inside10_ 
+
+_resting_ task:
+	player current-state is resting
+
+_prevented_ task:
+    when _inside_ or _resting_
+    end quest
+
+_exitsettlement_ task:
+	when pc exits city
+	when pc exits village
+	when pc exits hamlet
+	when pc exits templehome
+	when pc exits wealthyhome
+	when pc exits tavernhome
+    end quest 
+
+_delay_ task:
+    say 1017
+    restrain foe _3healer_
+    restrain foe _3monk_
+    start timer _timeout_
+	pick one of _3healers_ _3monks_
+
+_teleportcheck_ task:
+	start timer _reset_
+
+_reset_ task:
+	end quest
+
+variable _timeout_
+
+_3healers_ task:
+	create foe _3healer_ every 0 minutes 1 times with 100% success
+
+_3monks_ task:
+	create foe _3monk_ every 0 minutes 1 times with 100% success
+
+_injure3healer_ task:
+    injured _3healer_
+
+_injure3monk_ task:
+    injured _3monk_
+
+_click3healer_ task:
+    clicked foe _3healer_
+
+_click3monk_ task:
+    clicked foe _3monk_
+
+_talk3healer_ task:
+    when _click3healer_ and not _injure3healer_
+    prompt 1019 yes _give_ no _donotgive_
+
+_talk3monk_ task:
+    when _click3monk_ and not _injure3monk_
+    prompt 1019 yes _give_ no _donotgive_
+
+_give_ task:
+    prompt 1020 yes _pay_ no _donotpay_
+
+_donotgive_ task:
+    prompt 1021 yes _buy_ no _donotbuy_
+
+_pay_ task:
+	pay 300 money do _given_ otherwise do _pcpoor1_
+
+_donotpay_ task:
+	prompt 1023 yes _buy_ no _donotbuy_
+
+_buy_ task:
+	pay 200 money do _bought_ otherwise do _pcpoor2_
+
+_donotbuy_ task:
+	say 1024
+	start timer _leave1_
+
+_given_ task:
+    say 1027
+    start timer _leave1_
+
+_bought_ task:
+    say 1022
+    get item _relic_
+    make _relic_ permanent
+    log 1018 step 0
+    start timer _leave1_
+
+_leave1_ task:
+	remove foe _3healer_
+	remove foe _3monk_
+    end quest
+
+_pcpoor1_ task:
+    prompt 1025 yes _buy_ no _donotbuy_
+
+_pcpoor2_ task:
+	say 1026
+    start timer _leave1_
+
+_failsafe_ task:
+    when _timeout_
+    end quest

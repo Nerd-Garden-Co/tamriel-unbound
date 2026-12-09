@@ -1,0 +1,54 @@
+Quest: AZCULTEXITDEXTERIORS_DESOL3
+    DisplayName: SIGIL Desolation Event 3 (Near Ruins) 
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> After a piece of metal cracked under your foot, 
+<ce> you found the _item1_ that was left by an unknown
+<ce> and possibly a dead worker.
+
+Message:  1021
+<ce> After a piece of metal cracked under your foot, 
+<ce> you found the _item2_ that was left by an unknown
+<ce> and possibly a dead worker.
+
+QBN:
+
+Item _item1_ element
+Item _item2_ mineral
+
+Clock _cooldown_ 00:02
+
+---- Quest startup
+play sound rattle_metallic every 0 minutes 1 times
+pick one of _luckyfind1_ _luckyfind2_
+start timer _cooldown_
+
+_luckyfind1_ task:
+    say 1020
+    get item _item1_
+    make _item1_ permanent
+
+_luckyfind2_ task:
+    say 1021
+    get item _item2_
+    make _item2_ permanent
+
+_cooldown_ task:
+    end quest

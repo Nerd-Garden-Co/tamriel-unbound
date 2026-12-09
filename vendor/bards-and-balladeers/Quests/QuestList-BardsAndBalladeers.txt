@@ -1,0 +1,23 @@
+-- Bards And Balladeers quest list
+
+-- name:        filename of QRC txt file
+-- group:       guild group from FactionFile.GuildGroups enum, or social group from FactionFile.SocialGroups enum
+-- membership:  N=non-member, M=member, P=prospect, T=Akatosh, A=Arkay, D=Dibella, J=Julianos, K=Kynareth, R=Mara, S=Stendarr, Z=Zenithar (social: N=any, M=male, F=female)
+-- minReq:      minimum requirement to be offered the quest: (val < 10) = guild rank / player level, or (val >= 10) = min reputation
+-- flag:        0 = nothing, X = adult/nudity, 1 = one time quest
+-- notes:
+
+schema: *name, group, membership, minReq, flag, notes
+
+BARDS000, Commoners, N, 0, 0, a local tavern is looking for a bard to perform ballads one two or three
+BARDS001, Commoners, N, 0, 0, a local tavern is looking for a bard to perform ballads four five or six
+BARDS002, GGroup12, N, 0, 0, help a local bard find a rare original ballad stolen by a rival
+BARDS003, GGroup12, M, 0, 0, a local tavern is looking for a bard to perform ballads seven eight or nine
+BARDS004, GGroup12, M, 0, 0, a regional tavern is looking for a bard to perform ballads ten eleven or twelve
+BARDS005, GGroup12, M, 1, 0, a regional palace noble is looking for a bard to perform ballads thirteen fourteen or fifteen
+BARDS006, GGroup12, M, 1, 0, a tavern is hosting a party of adventurers/orcs and needs a bard to perform ballads sixteen or seventeen
+BARDS007, GGroup12, M, 2, 0, fill in for a regionally famous bard by performing ballad eighteen or find rare original stolen by a rival
+BARDS008, GGroup12, M, 2, 0, a regional Stronghold warlord is looking for a bard to perform ballads nineteen or twenty
+BARDS009, GGroup12, M, 3, 0, help a regionally famous bard by finding one of two possible legendary original ballads lost in a dungeon
+BARDS010, GGroup12, M, 4, 0, try out for a famous balladeer with ballads twenty one or twenty two or find a bard who can
+BARDS011, GGroup12, M, 5, 0, try out for an imperial talent scout with ballads twenty three or twenty four or find a missing bard who can

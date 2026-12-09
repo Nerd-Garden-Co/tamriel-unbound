@@ -1,0 +1,127 @@
+Quest: AZCULTEXITGRAVE_COVENAGENT
+    DisplayName: SIGIL Druid Host (Near Graveyards)
+ -- Message panels
+QRC:
+
+    QuestorOffer: [1000]
+    <ce> AZI 1000
+
+    RefuseQuest: [1001]
+    <ce> AZI 1001
+
+    AcceptQuest: [1002]
+    <ce> AZI 1002
+
+    QuestFail: [1003]
+    <ce> AZI 1003
+
+    QuestComplete: [1004]
+    <ce> AZI 1004
+
+Message:  1020
+<ce> You see a small group of creatures led by druid making 
+<ce> stand after a long journey. Druidic flock don't look hostile or
+<ce> even interested in your presence.
+
+Message:  1021
+<ce> The druid looks at you calmly, but you get no response
+<ce> at all.
+
+Message:  1022
+<ce> Before dying of mortal wounds, the druid managed to send the 
+<ce> you to potential death in a remote dungeon.
+
+QBN:
+
+Place _dung_ remote dungeon
+
+Foe _dr1_ is 1 Druid
+Foe _dr2_ is 2 Spriggan
+Foe _dr3_ is 1 Sabretooth_tiger
+Foe _dr4_ is 1 Grizzley_bear
+
+Clock _cooldown_ 00:15
+Clock _talking_ 00:00
+
+---- Quest startup
+start timer _talking_
+start timer _cooldown_
+create foe _dr1_ every 0 minutes 1 times with 100% success
+restrain foe _dr1_
+create foe _dr2_ every 0 minutes 1 times with 100% success
+restrain foe _dr2_
+create foe _dr3_ every 0 minutes 1 times with 100% success
+restrain foe _dr3_
+create foe _dr4_ every 0 minutes 1 times with 100% success
+restrain foe _dr4_
+
+variable _nothing_
+
+_talking_ task:
+    say 1020
+
+_cooldown_ task:
+    end quest
+
+_clickdr_ task:
+    clicked foe _dr1_
+    say 1021
+    clear _clickdr_
+
+_injury1_ task:
+    injured _dr1_
+    change foe _dr1_ infighting true
+    change foe _dr1_ team 0
+    change foe _dr2_ infighting true
+    change foe _dr2_ team 0
+    change foe _dr3_ infighting true
+    change foe _dr3_ team 0
+    change foe _dr4_ infighting true
+    change foe _dr4_ team 0
+    cast Heal spell on _dr1_
+    cast Shield spell on _dr1_
+    cast Orc_Strength spell on _dr2_
+    cast Orc_Strength spell on _dr3_
+    cast Orc_Strength spell on _dr4_
+
+_injury2_ task:
+    injured _dr2_
+    change foe _dr1_ infighting true
+    change foe _dr1_ team 0
+    change foe _dr2_ infighting true
+    change foe _dr2_ team 0
+    change foe _dr3_ infighting true
+    change foe _dr3_ team 0
+    change foe _dr4_ infighting true
+    change foe _dr4_ team 0
+
+_injury3_ task:
+    injured _dr3_
+    change foe _dr1_ infighting true
+    change foe _dr1_ team 0
+    change foe _dr2_ infighting true
+    change foe _dr2_ team 0
+    change foe _dr3_ infighting true
+    change foe _dr3_ team 0
+    change foe _dr4_ infighting true
+    change foe _dr4_ team 0
+
+_injury4_ task:
+    injured _dr4_
+    change foe _dr1_ infighting true
+    change foe _dr1_ team 0
+    change foe _dr2_ infighting true
+    change foe _dr2_ team 0
+    change foe _dr3_ infighting true
+    change foe _dr3_ team 0
+    change foe _dr4_ infighting true
+    change foe _dr4_ team 0
+
+_killdr_ task:
+    killed _dr1_
+    pick one of _nothing_ _nothing_ _teleport_
+
+_teleport_ task:
+    teleport pc to _dung_
+    say 1022
+    end quest

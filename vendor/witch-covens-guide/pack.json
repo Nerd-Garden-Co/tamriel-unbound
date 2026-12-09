@@ -1,0 +1,25 @@
+{
+  "format": "tuo-pack",
+  "name": "witch-covens-guide",
+  "title": "An Adventurer's Guide to Witch Covens",
+  "version": "1.3",
+  "author": "Harbinger451",
+  "licence": "permission granted (owner's record 2026-11-29, DIRECTIVE 40); RECORDED (owner holds the author's written permission, DIRECTIVE 132, 2026-12-02)",
+  "kind": "data",
+  "switch": { "default": true, "description": "One bookseller book, Witch Covens of the Iliac Bay: An Adventurer's Guide (100 gold), that tells where each of the fourteen covens gathers, in miles (Nexus 697)." },
+  "online": "player",
+  "credits": {
+    "what": "The book Witch Covens of the Iliac Bay: An Adventurer's Guide (Books/WitchCovens.txt, its mapping and its localised text) verbatim out of the shipped zip",
+    "terms": "Permission granted to Tamriel Unbound by the author (owner's record 2026-11-29)",
+    "contact": "Harbinger451 (Nexus)",
+    "link": "https://www.nexusmods.com/daggerfallunity/mods/697"
+  },
+  "registry": {
+    "takes": "the one book (`Books/WitchCovens.txt`, a BOK file), its mapping (`Books/Mapping/WitchCovensPack.json`, id 798760925) and the author's localised text (`Text/Books/WITCHCOVENS-LOC.txt`, carried as the translators' source, not read - English reads the BOK file)",
+    "upstream": "Harbinger451",
+    "readFrom": "shipped `.zip` `An Adventurer's Guide to Witch Covens-697-1-3-1747406905` (Nexus 697), the three files copied byte for byte",
+    "permission": "granted (owner 2026-11-29, DIRECTIVE 40: \"permissions have been give on all mods\"); the author's own words are not in the archive",
+    "slice": "MB-B (DIRECTIVE 40)",
+    "sourceRecord": "-"
+  }
+}
