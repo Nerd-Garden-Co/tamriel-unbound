@@ -530,7 +530,7 @@ jobs:
       # 3bb12739 is what v2 and v2.6.2 both named (git ls-remote, 2026-09-29).
       - name: Stage the release as a draft, every file attached
         id: release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ needs.version.outputs.tag }}
           # REL8: the release is the player's update by name (the launcher's news reads it); the tag keeps the
