@@ -116,7 +116,7 @@ jobs:
       gateway_var: ${{ steps.reltag.outputs.gateway_var }}
       account_var: ${{ steps.reltag.outputs.account_var }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # REL3: the version is the commit count, which needs the whole history
           persist-credentials: false   # AUDIT INSTALL L1-1: nothing here pushes; no token is left in .git/config
@@ -225,7 +225,7 @@ jobs:
       VITE_TUO_GATEWAY_URL: ${{ vars[needs.version.outputs.gateway_var] }}
       VITE_TUO_ACCOUNT_URL: ${{ vars[needs.version.outputs.account_var] }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -390,7 +390,7 @@ jobs:
       contents: write
       pull-requests: read   # REL6: the notes are the merged pull requests' own
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # the notes read the merges since the previous release's tag
           # AUDIT INSTALL L1-1: this job holds contents: write, and checkout writes its token into .git/config.
