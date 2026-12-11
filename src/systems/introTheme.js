@@ -21,6 +21,12 @@ export function audibleContextTime(context, presentationMs) {
   return context.currentTime - Math.max(0, context.outputLatency ?? context.baseLatency ?? 0);
 }
 
+// ONE VOICE ON THE DOOR: the cinematic's theme keeps playing when the menu opens, so the menu adopts it instead of
+// building a second player that its first click would start on top of it (the song twice).
+let doorTheme = null;
+export const claimDoorTheme = (theme) => { doorTheme = theme; };
+export const takeDoorTheme = () => (doorTheme && !doorTheme.disposed ? doorTheme : null);
+
 /** Session ownership belongs to the front door, NOT the cinematic DOM. */
 export class IntroTheme {
   constructor({ makeContext, makePlayer = (context, destination) => new SongPlayer(context, destination), song = introThemeSong, subscribe = onSettingChange, now = () => performance.now(), readVolume = () => 1 } = {}) {

@@ -156,7 +156,7 @@ import { dateFromClassicMinutes, dateString } from '../../systems/gameDate.js';
 import { worldMinutes, skyMinutes, trustedWorldMinutes, worldSpanRealWords, ownMinutes } from '../../systems/worldTick.js';
 import { injectEnhancedStyle, injectEnhancedFonts, isRedesign } from './enhancedStyle.js';
 import { setMenuTrack, menuTrackOf } from '../../systems/nowPlaying.js';   // NOWPLAYING: the menu theme's name, for the corner label
-import { IntroTheme, Mp3Theme, MENU_THEME_GAIN } from '../../systems/introTheme.js';   // B-027: owner-selected redesign background music; V2-SONG: the mp3 fallback
+import { IntroTheme, Mp3Theme, MENU_THEME_GAIN, takeDoorTheme } from '../../systems/introTheme.js';   // B-027: owner-selected redesign background music; V2-SONG: the mp3 fallback
 import { repaintKeepingScroll } from '../domRepaint.js';
 import { drawPixelGround } from '../pixelGround.js';
 // PX3: the pause window's Stats tab reads the shared player entity
@@ -4462,7 +4462,8 @@ function ensureMusic() {
     introTheme.dispose(); introTheme = null; musicMuted = false; setMenuTrack(null);
   }
   if (!introTheme) {
-    introTheme = wantV2 ? new IntroTheme({ level: MENU_THEME_GAIN }) : new Mp3Theme({ level: MENU_THEME_GAIN });
+    // The front door's own player, when the cinematic is the way in: one voice, not the song twice.
+    introTheme = (wantV2 ? takeDoorTheme() : null) ?? (wantV2 ? new IntroTheme({ level: MENU_THEME_GAIN }) : new Mp3Theme({ level: MENU_THEME_GAIN }));
     introTheme._v2 = wantV2;   // tag so the next call can detect a pref change
     introTheme.prepare().catch(() => {});
   }

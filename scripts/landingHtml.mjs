@@ -159,7 +159,7 @@ export function groundCss(w, h) {
  *  on the element the page styles as the build line, and the page hides
  *  it when empty, so a dev serve shows no stamp rather than a lie. */
 export function transformLanding(html, {
-  sha = '', tokens = ENHANCED_TOKENS, fonts = LANDING_FONTS_URL, stats = null,
+  sha = '', tokens = ENHANCED_TOKENS, fonts = LANDING_FONTS_URL, stats = null, version = '',
 } = {}) {
   // Every empty stamp on the page, not the first: the rail's foot hides
   // on a phone and the page's end carries the same line for that case.
@@ -178,6 +178,12 @@ export function transformLanding(html, {
     if (value == null) continue;
     stamped = stamped.replace(new RegExp(`<(\\w+)([^>]*)\\sdata-stat="${key}"([^>]*)>\\s*<\\/\\1>`, 'g'),
       (_m, tag, pre, post) => `<${tag}${pre} data-stat="${key}"${post}>${figure(value)}</${tag}>`);
+  }
+  // THE PLAYER'S VERSION, not a build name: the foot shows the same v0.8.0 the game's own foot shows,
+  // read from VERSION by the caller. An empty one hides, as the empty stamp did.
+  if (version) {
+    stamped = stamped.replace(/<(\w+)([^>]*?)\sdata-version=""([^>]*)><\/\1>/g,
+      (_m, tag, pre, post) => `<${tag}${pre} data-version="${version}"${post}>${version}</${tag}>`);
   }
   return {
     html: stamped,
@@ -286,6 +292,7 @@ export function landingHtml() {
           sha: ctx.server ? '' : readBuildSha(),
           // Counted fresh on every serve and build: they are true whenever
           // they are counted, unlike the sha, which is true only of a build.
+          version: readFileSync('VERSION', 'utf8').trim(),
           stats: { tests: countTests(), lines: countSrcLines() },
         });
       },

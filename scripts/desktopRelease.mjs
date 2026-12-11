@@ -226,7 +226,7 @@ const NOTHING_RE = /^[*_]*(?:none|n\/a|nothing)[*_.]*(?:[ \t]*[-–—:,;(].*)?$
  * `# Patch Notes: <title>` and its own sub-headings follow one level
  * below it - the shape the launcher's news reads (app/launcher). A
  * section runs to the next heading of its level or above, a thematic
- * break, or the line a description's "🤖 Generated with" footer opens.
+ * break, or a release footer.
  * HTML comments are not notes (the template's guidance is one), a
  * section with nothing in it but headings or a "None" is none, and a
  * heading inside a code fence is text. '' when there are no notes.
@@ -264,7 +264,7 @@ export function patchNotesOf(description) {
       if (notes) section = { level, title: notes[1].trim(), lines: [] };
       continue;
     }
-    if (section && (BREAK_RE.test(line) || /^\s*🤖/u.test(line))) { close(); continue; }
+    if (section && (BREAK_RE.test(line) || /^\s*\u{1F916}/u.test(line))) { close(); continue; }
     section?.lines.push(line);
   }
   close();

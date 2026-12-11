@@ -1,7 +1,7 @@
 // INTRO2: gesture -> score-led cinematic -> held title -> tap -> menu.
 // The front door owns the audio session. The overlay owns only its canvas,
 // listeners and animation frame, and the menu is inert for the whole fade.
-import { IntroTheme, MENU_THEME_GAIN } from '../../systems/introTheme.js';
+import { IntroTheme, MENU_THEME_GAIN, claimDoorTheme } from '../../systems/introTheme.js';
 import { createIntroLandscape } from './introLandscape.js';
 import { introFrameAt, introEase, INTRO_CREDITS, TITLE_READY_TIME, MENU_FADE_SECONDS } from './introCue.js';
 import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from '../pixelifyFive.js';   // FONT3: the film's words in the enhanced face
@@ -320,6 +320,7 @@ export async function runIntro({ theme, onReveal, doc = document, freezeAt = nul
  * `theme` is the tests' seam; main.js never passes one. */
 export async function runCinematicFrontDoor(openMenu, { skip = false, menuMusic = false, doc = document, debug = false, freezeAt = null, theme = new IntroTheme() } = {}) {
   let menu = null;
+  claimDoorTheme(theme);   // the menu adopts this one player rather than building a second
   const reveal = () => { menu ??= openMenu(); };
   const onVisibility = () => {
     if (doc.hidden) void theme.pause().catch(() => {});
@@ -351,6 +352,7 @@ export async function runCinematicFrontDoor(openMenu, { skip = false, menuMusic 
     doc.removeEventListener('visibilitychange', onVisibility);
     doc.removeEventListener('pointerdown', onGesture);
     doc.removeEventListener('keydown', onGesture);
+    claimDoorTheme(null);
     await theme.dispose();
     if (debug && doc.defaultView.__intro) doc.defaultView.__intro.state.phase = 'disposed';
   }
