@@ -785,10 +785,8 @@ export const SITE_ROLES = Object.freeze({
   window: ['main > section'],
   header: ['main > section > h2'],
   panel: ['.cols > div', '.grid > div', '.step', '.qa > div'],
-  // The door's three entries (.plaque) are NOT here: they float on the night as brass text with a caption, the menu's own
-  // ONLINE / OFFLINE, so the page's first screen reads as the game's (2026-12-11, owner). The asks and the section links keep the slab.
-  button: ['.ask', '.doorlinks a'],
-  primary: [],
+  button: ['.plaque', '.ask', '.doorlinks a'],
+  primary: ['.doorplaques .plaque:first-child'],
   well: ['.step::before'],
 });
 /** The fitting's side: frameSvg's own F (11) and its outline, at the site's scale - large enough to read at a corner. */
@@ -835,10 +833,10 @@ ${list(pressable)} {
   border-color: ${RAISED};
   background-color: ${t.groundButton}; background-image: ${LIT_BAND};
   box-shadow: ${RING}, 2px 2px 0 1px rgba(0,0,0,0.45); }
-${r.primary.length ? `${list(r.primary)} { border-color: ${BRASS}; background-color: #2a2217; }` : ''}
+${list(r.primary)} { border-color: ${BRASS}; background-color: #2a2217; }
 ${list(pressable, ':hover')},
 ${list(pressable, ':focus-visible')} { border-color: ${BRASS}; background-color: ${t.groundButtonHi}; background-image: ${LIT_BAND}; }
-${r.primary.length ? `${list(r.primary, ':hover')}, ${list(r.primary, ':focus-visible')} { background-color: #3a2e1c; }` : ''}
+${list(r.primary, ':hover')}, ${list(r.primary, ':focus-visible')} { background-color: #3a2e1c; }
 ${list(pressable, ':active')} { border-color: ${SUNK}; translate: 1px 1px; box-shadow: ${RING}, inset 2px 2px 0 rgba(0,0,0,0.5); }
 /* WELL - sunk into the surface */
 ${list(r.well)} { border-color: ${SUNK}; background-color: rgba(4,5,7,0.7); box-shadow: ${RING}, inset 2px 2px 0 rgba(0,0,0,0.5); }
