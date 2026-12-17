@@ -413,7 +413,7 @@ export function quickLootTake(key, hooks, playerEntity, say = () => {}, { getQue
  * `wholeStack` (the press's): the whole stack or nothing - the mod's CanCarryWholeStack, where quick loot takes the part
  * that fits.
  */
-export function takeOneItem(playerEntity, items, item, say = () => {}, { getQuest = null, took = null, wholeStack = false } = {}) {
+export function takeOneItem(playerEntity, items, item, say = (_line) => {}, { getQuest = null, took = null, wholeStack = false } = {}) {
   if (!playerEntity || !Array.isArray(items) || !items.includes(item)) return null;
   _tookSound = null;
   const moved = [];

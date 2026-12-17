@@ -96,7 +96,7 @@ export function shaftMeets(o, u, reach, feet, h, bodyR = BODY_CAPSULE_RADIUS) {
 export const SERVER_HOSTILE_RANGE_M = 20;
 
 export function createServerFoes({ session, renderer, getTexture, uploadRecordFrame, toScene, collider = null, audio = null, hitEffects = null,
-  getGpuMesh = null, playerEntity = null, groundAt = null, say = () => {}, tunables = null, now = () => performance.now(), rolls = Math.random, rscText = null, drainFatigue = null, exterior = () => true }) {
+  getGpuMesh = null, playerEntity = null, groundAt = null, say = (_line) => {}, tunables = null, now = () => performance.now(), rolls = Math.random, rscText = null, drainFatigue = null, exterior = () => true }) {
   /** @type {Map<string, any>} */
   const foes = new Map();
   /** @type {Map<string, any>} */

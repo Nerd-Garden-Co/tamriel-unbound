@@ -30,7 +30,7 @@ function effectName(kind, effects) {
   return t('hurt.effect.other', 'An effect you carry');
 }
 
-export function createHurtWatch({ session, foes, say = () => {}, now = () => performance.now(), stats = {}, ownRowGap = () => null, playerEntity = null }) {
+export function createHurtWatch({ session, foes, say = (_line) => {}, now = () => performance.now(), stats = /** @type {Record<string, any>} */ ({}), ownRowGap = () => null, playerEntity = null }) {
   let last = null;        // the last landing on me: { at, kind: 'blow' | 'effects', from, name, kept, damage }
   let lastPct = null;
   let fall = null;

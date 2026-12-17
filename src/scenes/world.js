@@ -9963,6 +9963,23 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     },
     sweep: (ids, now) => { csaPeers.sweepOwners(ids, now, FOES_STALE_MS); csaAboard.sweepRiders(ids, now, FOES_STALE_MS); },
   });
+  // WEATHER-COORD: THE SERVER'S SKY. The coordinator (backend internal/weather) rolls the same day and hour law this
+  // client rolls alone and says it on the welcome and at each change; the word is read for the player's climate zone
+  // and region each frame (a border crossed, a next-word minute reached, an override's end), the sim takes it over
+  // every local roll (weatherSim serveWeather) and the season the region wears goes through the one reader
+  // (gameDate setServedSeason), so the ground, the trees, the snow and the sky all follow it. The first word is a
+  // jump (the player arrives under it); each later one is a front. A ?weather pin stands over all of it.
+  let _wxWord = null, _wxRead = null, _wxHeard = false;
+  const followWeather = () => {
+    if (!_wxWord || weatherOverride) return;
+    const px = playerTravelPixel();
+    const climate = maps.getClimateIndex(px.x, px.y), region = maps.getRegionIndexAt(px.x, px.y);
+    const read = resolveWeather(_wxWord, zoneOfClimate(climate), region, Date.now() + _sharedOffsetMs, worldMinutes());
+    _wxRead = { ...read, region, climate };
+    if (read.season !== servedSeason()) { setServedSeason(read.season); _seasonDay = -1; if (refreshSeason(skyMinutes())) _reskin.markAll(); }   // the region's season, re-read now (refreshSeason latches the day)
+    serveWeather(read.weather, climate, Math.floor(worldMinutes()), { jump: !_wxHeard });
+    _wxHeard = true;
+  };
   const onlineStart = () => {
     // GoSession is the only online lane: a trusted link's, the player's or the build's gateway, else the box's own
     // (net/online.js goLaneUrl). The relay below is the Cloudflare backup's, dialed only while `cloudflare-backup` is
@@ -10256,23 +10273,6 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     onlineArrival(); empireJoin({ entity: playerEntity, nowMinutes: ownMinutes(), say: (l, d) => townTalk.say(l, d) });   // REALM P0.3: the Empire calls in the debt it would not have lent - the loans run on the character's own clock (LIVED1)
     alignSurvival(playerEntity, Math.floor(ownMinutes()), Math.floor(ownMinutes()));   // SURV7: a record ahead of the character's own clock starts fresh; the absence itself is save.js's load arm
     online.onClock = (offsetMs) => { const was = _sharedOffsetMs; _sharedOffsetMs = offsetMs; _sharedClockHeard = true; if (Math.abs(offsetMs - was) > 1000) onlineArrival(); hearSharedClock(); };   // WORLD5: the relay's clock corrects this machine's; AUDIT LIVED1b P4: and the load's absence is paid on it
-    // WEATHER-COORD: THE SERVER'S SKY. The coordinator (backend internal/weather) rolls the same day and hour law this
-    // client rolls alone and says it on the welcome and at each change; the word is read for the player's climate zone
-    // and region each frame (a border crossed, a next-word minute reached, an override's end), the sim takes it over
-    // every local roll (weatherSim serveWeather) and the season the region wears goes through the one reader
-    // (gameDate setServedSeason), so the ground, the trees, the snow and the sky all follow it. The first word is a
-    // jump (the player arrives under it); each later one is a front. A ?weather pin stands over all of it.
-    let _wxWord = null, _wxRead = null, _wxHeard = false;
-    const followWeather = () => {
-      if (!_wxWord || weatherOverride) return;
-      const px = playerTravelPixel();
-      const climate = maps.getClimateIndex(px.x, px.y), region = maps.getRegionIndexAt(px.x, px.y);
-      const read = resolveWeather(_wxWord, zoneOfClimate(climate), region, Date.now() + _sharedOffsetMs, worldMinutes());
-      _wxRead = { ...read, region, climate };
-      if (read.season !== servedSeason()) { setServedSeason(read.season); _seasonDay = -1; if (refreshSeason(skyMinutes())) _reskin.markAll(); }   // the region's season, re-read now (refreshSeason latches the day)
-      serveWeather(read.weather, climate, Math.floor(worldMinutes()), { jump: !_wxHeard });
-      _wxHeard = true;
-    };
     online.onWeather = (wx) => { _wxWord = wx; followWeather(); };
     if (!releaseBuild()) window.__weather = () => ({
       source: _wxWord && !weatherOverride ? 'server' : 'local', pinned: weatherOverride ?? null, type: currentWeather(), raw: currentWeatherRaw(),

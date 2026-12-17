@@ -224,7 +224,6 @@ export const encodeCureIntent = (c) => {
 /** @param {{kind: number, pixelX: number, pixelY: number, x: number, y: number, z: number, yaw?: number}} tr */
 export const encodeTravelIntent = (tr) => new Writer().uint(1, wordU32(tr.kind, 'kind', 1)).uint(2, wordU32(tr.pixelX, 'pixel_x')).uint(3, wordU32(tr.pixelY, 'pixel_y'))
   .float(4, wordM(tr.x, 'x')).float(5, wordM(tr.y, 'y')).float(6, wordM(tr.z, 'z')).float(7, Number.isFinite(tr.yaw) ? tr.yaw : 0);   // a place that is no number never leaves
-/** @param {Uint8Array} requestId  @param {{loot?: string, use?: {targetEntityId: string, useType?: number}, attack?: {targetEntityId: string, weaponType?: number, swingDir?: number, aimYaw?: number, aimPitch?: number, kick?: boolean}, questFoes?: Parameters<typeof encodeQuestFoesIntent>[0], questDone?: Parameters<typeof encodeQuestDoneIntent>[0], cast?: Parameters<typeof encodeCastIntent>[0], cure?: Parameters<typeof encodeCureIntent>[0], travel?: Parameters<typeof encodeTravelIntent>[0], rest?: {kind?: number}, revenantAct?: {foeId: string, kind?: number, word: string}, foeHit?: {foeId: string, swingSeq?: number, damage: number}, clientTick?: number}} [intent] */
 /** @param {{itemId?: string, recipeKey: number}} p */
 export const encodePotionIntent = (p) => new Writer().string(1, wordText(p.itemId, CAST_ITEM_MAX, 'item_id', true)).uint(2, wordU32(p.recipeKey, 'recipe_key', 1));   // the bottle's save uid (none for a bottle with none) and its recipe: the server finds the stack
 /** A heal names what was used: the consumable's save uid (item_id), the law's key (a template, a menu row, a drink row, a guild service) and a
@@ -243,6 +242,7 @@ export const SCENE_MOVE = Object.freeze({ ENTER: 1, LEAVE: 2 });
  *  building or an instance keeps the hidden park, and its foes the client's. */
 export const STANDABLE_SCENE = /^dungeon:m[1-9]\d{0,9}$/;
 export const standableScene = (key) => STANDABLE_SCENE.test(String(key ?? ''));
+/** @param {Uint8Array} requestId  @param {{loot?: string, use?: {targetEntityId: string, useType?: number}, attack?: {targetEntityId: string, weaponType?: number, swingDir?: number, aimYaw?: number, aimPitch?: number, kick?: boolean}, questFoes?: Parameters<typeof encodeQuestFoesIntent>[0], questDone?: Parameters<typeof encodeQuestDoneIntent>[0], cast?: Parameters<typeof encodeCastIntent>[0], cure?: Parameters<typeof encodeCureIntent>[0], travel?: Parameters<typeof encodeTravelIntent>[0], rest?: {kind?: number, hours?: number}, potion?: Parameters<typeof encodePotionIntent>[0], heal?: Parameters<typeof encodeHealIntent>[0], sceneMove?: Parameters<typeof encodeSceneMoveIntent>[0], revenantAct?: {foeId: string, kind?: number, word: string}, foeHit?: {foeId: string, swingSeq?: number, damage: number}, looseStand?: {mobileType: number, allied?: boolean, lineOfSight?: boolean}, crime?: {crime: number}, clientTick?: number}} [intent] */
 export const encodeClientAction = (requestId, { loot, use, attack, questFoes, questDone, cast, cure, travel, rest, potion, heal, sceneMove, revenantAct, foeHit, looseStand, crime, clientTick = 0 } = {}) => {
   if (!(requestId instanceof Uint8Array) || requestId.length !== 16) throw new Error('request_id must be 16 bytes');
   const w = new Writer().bytes(1, requestId);
@@ -368,6 +368,9 @@ export class GoSession extends OnlineSession {
     this._goWorld = new WorldRows(); this.onWorldEntity = null; this.kicked = false; this.fallen = false;
     this.onFoeDied = null;    // ({foeId, killer, assists, pileId, scene, questUid, questSymbol, questName, questOwner, serverTick}) => void - the host plays the kill and the pile from it
     this.onRestored = null;   // ({partition, epoch, tick}) => void - the partition stood again; the host drops the playout it kept for the epoch that died
+    /** @type {((m: any) => void) | null} */ this.onInputHeld = null;   // (word) => void - the server held my input (an input word it refused to apply)
+    // The partition carries an action line natively, so a /me needs no relay version word here: reads true, a write is ignored.
+    Object.defineProperty(this, 'emoteOk', { get: () => true, set: (_v) => { /* the wire's own */ }, configurable: true });
     this.door = null; this.onDoor = null;   // ({word, room, ...}) => void - a world door's refusal the account must answer (ui/doorScreens.js)
     this.onQuestFoes = null;   // ({questUid, questName, symbol, owner, foeIds, done, scene, clientUid, requestId, serverTick}) => void - a quest wave stood, was replayed or ended
     this.questsEnabled = null;   // false once the quest service said 1001: the quest service alone may be off while the world's actions are on
@@ -1056,9 +1059,6 @@ export class GoSession extends OnlineSession {
     this.stats.chats++; this.stats.sent++;
     return true;
   }
-  /** The partition carries an action line natively, so a /me needs no relay version word here. */
-  get emoteOk() { return true; }
-  set emoteOk(_v) { /* the wire's own */ }
   get welcomed() { return this.goReady; }
   statusLine(label = 'online') {
     if (this.status === 'open' && !this._seatGaveUp && this._now() - (this._refusedAt ?? -Infinity) < GO_REFUSAL_SAY_MS) return t('net.go.refused', '{label}: the realm turned that away - hold on a moment', { label });

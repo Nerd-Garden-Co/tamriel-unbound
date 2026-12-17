@@ -71,7 +71,7 @@ export function bookWatch(spells) {
 
 /**
  * @param {{ session: any, playerEntity?: any, foes: Map<string, any>, say?: (line: string) => void,
- *   struck?: (F: any, r: any) => void, collider?: any, held?: any, ask?: () => void }} deps
+ *   struck?: (F: any, r: any) => void, collider?: any, held?: any, ask?: () => void, exterior?: () => boolean }} deps
  */
 export function createServerCasts({ session, playerEntity = null, foes, say = () => {}, struck = () => {}, collider = null, held = null, ask = () => {}, exterior = () => true }) {
   /** @type {any[]} */

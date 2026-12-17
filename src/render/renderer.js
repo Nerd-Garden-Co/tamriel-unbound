@@ -2688,6 +2688,10 @@ export class Renderer extends RendererBase {
 
   /** the one-row list drawWaterSurface hands drawWaterSurfaces, emptied after each call */
   /** @type {Array<Array<any>>} */ _waterOne = [[null, null, null, null]];
+  /** TEMPORARY whatIsThis probe: each uploaded texture's [width, height] by key (renderer.uploadTexture; render/whatIsThis.js reads it back) */
+  /** @type {Map<string, number[]> | undefined} */ _texDims;
+  /** TEMPORARY black-tree diagnostic: the low-poly trees' draw mode (render/lptDebug.js sets it; 'off' draws as shipped) */
+  _lptDebugMode = 'off';
 
   /** WATER-NEXT 2: whether the ground under the enhanced water is drawn as a bed (render/waterBedGlsl.js) - the hosts
    *  that draw the enhanced water set it; the classic skin never does */

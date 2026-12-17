@@ -64,11 +64,11 @@ export const ROSTER_ROWS_MAX = 200;
  * members are everyone online). A channel tab that is not a room of its own hands a source composed for it (the
  * Party tab its party, the Local tab those in earshot) and names it.
  * `title` and `glyphs` are my own badge (ACC3c: the relay never sends me my own row), read by the wire's readBadge.
- * @typedef {{ id?: string|null, name?: string|null, title?: any, glyphs?: any, gt?: string|null,
- *             peers?: Map<string, { id?: string|null, name?: string|null, gt?: string|null }>|null,
+ * @typedef {{ id?: string|null, name?: string|null, sub?: string|null, title?: any, glyphs?: any, gt?: string|null,
+ *             peers?: Map<string, { id?: string|null, name?: string|null, sub?: string|null, gt?: string|null }>|null,
  *             roomCount?: number|null, label?: string|null,
  *             guildOnline?: Map<string, { id?: string|null, name?: string|null, gt?: string|null }>|null,
- *             hubOnline?: Map<string, { id?: string|null, name?: string|null, gt?: string|null }>|null,
+ *             hubOnline?: Map<string, { id?: string|null, name?: string|null, sub?: string|null, gt?: string|null }>|null,
  *             hubFound?: { q?: string, l?: any[] }|null }} RosterSource   // CHAT-FIND-HUB: the hub's answer to the search box
  */
 
