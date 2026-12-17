@@ -131,7 +131,7 @@ import { DFPalette } from '../../formats/dfPalette.js';
 import { TextRsc } from '../../formats/textRsc.js';
 import { REGION_NAMES, LOCATION_TYPES, longitudeLatitudeToMapPixel, getPixelFromPixelID, patchRegionIndex } from '../../formats/mapsFile.js';
 import { locationSummaryAt } from '../../systems/map/mapDirectory.js';
-import { FOG_TONE, FOG_ALPHA, cityUnderFog } from '../map/fogOfWar.js';   // FOG OF WAR: the unseen pixels of a region page under fog
+import { FOG_TONE, fogAlphaPage, cityUnderFog } from '../map/fogOfWar.js';   // FOG OF WAR: the unseen pixels of a region page under fog
 import { getDaggerfallDistance, MatchesCutOff } from '../../systems/editDistance.js';
 import { hasDiscoveredLocationId, discoveredBuildings, discoveryGeneration } from '../../systems/discovery.js';
 import { getBool } from '../../systems/settings/settings.js';
@@ -973,15 +973,17 @@ export class TravelMapWindow {
     const seen = this.deps.explored?.()?.seen ?? null;
     const maps = this.deps.maps;
     if (typeof seen !== 'function' || !maps) return;
-    const fog = packRGBA(FOG_TONE[0], FOG_TONE[1], FOG_TONE[2], Math.round(255 * FOG_ALPHA));
+    const alpha = fogAlphaPage(seen, originX, originY, width, height);   // eased out toward seen ground, as the held map's is
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
+        const a = alpha[y * width + x];
+        if (!a) continue;
         const px = originX + x, py = originY + y;
-        if (maps.getPoliticIndex(px, py) - 128 !== this.selectedRegion || seen(px, py)) continue;
+        if (maps.getPoliticIndex(px, py) - 128 !== this.selectedRegion) continue;
         if (cityUnderFog(locationSummaryAt(this.deps.mapDict, px, py))) continue;
         const offset = Math.trunc((((height - y - 1) * width) + x) * this.scale);
         if (offset < 0 || offset >= this._fogBuf.length) continue;
-        this._fogBuf[offset] = fog;
+        this._fogBuf[offset] = packRGBA(FOG_TONE[0], FOG_TONE[1], FOG_TONE[2], a);
         this._fogAny = true;
       }
     }

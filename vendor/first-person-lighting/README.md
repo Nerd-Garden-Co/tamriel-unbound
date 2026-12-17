@@ -53,4 +53,4 @@ archive sha256 `3b2694a7a6125fcdabaf3eeb1bf974189dd8232fc55086497baf8bdc31bd0843
 The measurement and the tint (`src/combat/fplTint.js`; Rust `crates/tuo-render/src/fpl_tint.rs`)
 and the flare item and its burn (`src/combat/fplFlare.js`; Rust `crates/tuo-render/src/fpl_flare.rs`),
 pinned in `test/combat/fplTint.test.js` and `crates/tuo-render/tests/fpl_tint_pins.rs`. The grope
-light, the magic light and the torch arms are the lamps lane's the design notes).
+light, the magic light and the torch arms are the lamps lane's (the design notes).

@@ -8,7 +8,6 @@ import { armFlatAnim } from '../../render/flatAnimation.js';
 import { WOD_LOOT_ALIGN, WOD_LOOT_LOCATION_INDEX } from '../../world/worldOfDaggerfall/wodSpawner.js';
 import { yieldsTo } from '../../world/worldOfDaggerfall/wodShared.js';
 import { alignBillboardToGround } from '../../world/groundAlign.js';
-import { rollHoldFoes } from '../../world/worldOfDaggerfall/wodPrivateersHold.js';
 import { dungeonRarityTier, pileSource, rollLootRarity, stampWonWeapons } from '../../systems/loot/lootRarity.js';
 import { MAP_HEIGHT, MAP_WIDTH } from '../../formats/woodsFile.js';
 import { surfaceHeightAt } from '../../world/terrain/terrainSurface.js';
@@ -139,10 +138,10 @@ export function makeLivingDeepWod(cx) {
     }
   }
   /** L1-3: the pixel's site, as the pooled terrain keeps it. */
-  function carryWodSite(p, key, { hold = null, piles = [] } = {}) {
+  function carryWodSite(p, key, { piles = [] } = {}) {
     const spawners = new Map();
     for (const w of p.wodSpawners ?? []) { const k = w.centre.join(','); if (!spawners.has(k)) spawners.set(k, []); spawners.get(k).push({ spawner: w.spawner, flat: w.flat ?? null }); }
-    cx.wodCarry.set(key, { spawners, hold, piles, life: p.wodLife });
+    cx.wodCarry.set(key, { spawners, piles, life: p.wodLife });
   }
   /** m1/L1-3: a WoD pile, pixel-local, stood on its pixel's live build - or kept by its carry while the terrain is
    *  pooled or rebuilding; a terrain that is gone takes it with it. */
@@ -156,8 +155,8 @@ export function makeLivingDeepWod(cx) {
     const c = cx.wodCarry.get(key);
     if (c?.life === life) c.piles.push(pile);
   }
-  /** m4: the carry, adopted into a build about to publish - markers by where they stand, the Hold, the piles. */
-  function adoptWodCarry(key, wodSpawners, privateersHold) {
+  /** m4: the carry, adopted into a build about to publish - markers by where they stand, the piles. */
+  function adoptWodCarry(key, wodSpawners) {
     const carried = cx.wodCarry.get(key) ?? null;
     cx.wodCarry.delete(key);
     if (!carried) return {};
@@ -168,7 +167,6 @@ export function makeLivingDeepWod(cx) {
       w.flat = kept.flat;
       w.restand = !!kept.flat;
     }
-    if (privateersHold && carried.hold) privateersHold.state = carried.hold;
     return { life: carried.life, piles: carried.piles };
   }
 
@@ -228,24 +226,6 @@ export function makeLivingDeepWod(cx) {
     }).catch(() => {});
   }
 
-  // WOD4: PrivateersHold.Start's seven rolls (rollHoldFoes). Each foe is
-  // made at its local transform - the re-parent overwrites the ground
-  // align CreateFoeGameObjects ran at the block's origin, so the spawn
-  // takes it as a miss - and is the BLOCK's child: placed (no cap, no
-  // distance cull), it dies with the pixel, as CollectLooseObjects
-  // destroys the location and all it holds.
-  function standHold(p, site = null) {
-    const st = p.privateersHold.state;
-    st.rolled = true;
-    const t = cx.state.pixelTranslation(p.px, p.py, cx._wodT);
-    for (const o of p.privateersHold.origins) {
-      for (const r of rollHoldFoes()) {
-        cx.exteriorFoes.spawnFoe(r.mobileType, [o[0] + r.pos[0] + t[0], o[1] + r.pos[1] + t[1], o[2] + r.pos[2] + t[2]], { yaw: r.yawDeg * Math.PI / 180, gender: r.gender, placed: true, groundAlign: { hitDist: null }, site })
-          .then((f) => { if (!f) return; if (st.gone) cx.exteriorFoes.removeFoe(f); else st.foes.push(f); })
-          .catch(() => {});
-      }
-    }
-  }
   const tickCityGates = (minute) => {
     const night = isNight(minute);
     for (const p of cx.built.values()) {
@@ -320,5 +300,5 @@ export function makeLivingDeepWod(cx) {
     return surfaceHeightAt(p.samples, lx, lz, p._stride ?? 1) + t[1];
   };
 
-  return { dfMeshSize, archAabb, seaPixel, openSea, wodSprang, wodSprungList, wodForgetPeerSites, wodPeerHeldAgo, wodForgetPeer, wodUnsprang, wodPeerSites, wodOnLoad, carryWodSite, standWodPile, adoptWodCarry, standWodAction, standHold, tickCityGates, heightAt, surfaceAt };
+  return { dfMeshSize, archAabb, seaPixel, openSea, wodSprang, wodSprungList, wodForgetPeerSites, wodPeerHeldAgo, wodForgetPeer, wodUnsprang, wodPeerSites, wodOnLoad, carryWodSite, standWodPile, adoptWodCarry, standWodAction, tickCityGates, heightAt, surfaceAt };
 }

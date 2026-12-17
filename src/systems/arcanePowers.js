@@ -43,7 +43,7 @@ import { registerPlayerKillListener } from './playerKills.js';
 import { registerMagicRoundHook } from './worldTick.js';
 import { registerAbsorptionChance } from './absorption.js';
 import { pendingPlayerBlow } from './sigil/sigilSetPowers.js';   // the door's one law of what a foe's blow is
-import { healMine, manaMine, refuseLocalHeal } from './playerHeal.js';
+import { healMine, manaMine, refuseLocalHeal, healsServed, localHealsRefused } from './playerHeal.js';
 import { playerDoor } from './playerDoor.js';
 import { isMagicallyConcealed } from './effects.js';
 import { near, foeGroup, elementShare } from './loot/lootPowers.js';   // AUDIT SCHOOLS (L1 H1-H2, L3 F1): the one reach law, the one foe group, the one element share
@@ -192,7 +192,7 @@ export function pathHurt(entity, { before = 0, after = 0, saved = false } = {}) 
     castOnMe(selfBundle(PATH_BY_ID.trickster.passive.name, 13, 0, N.slipAway.rounds));
     say(t('schools.say.slipAway', 'Slip Away: you fade from sight.'));
   } else if (id === 'hierophant' && crossed(N.absolution.below) && now >= _s.absolutionReady) {
-    if (refuseLocalHeal()) return;   // online the heal is the server's: the recovery is kept and no wound closes
+    if (!healsServed()) { refuseLocalHeal(); return; }   // online with no server heal door: the recovery is kept and no wound closes
     _s.absolutionReady = now + N.absolution.recover;
     healMine(entity, (entity.maxHealth * N.absolution.heal) / 100);
     say(t('schools.say.absolution', 'Absolution: your wounds close.'));
@@ -200,6 +200,7 @@ export function pathHurt(entity, { before = 0, after = 0, saved = false } = {}) 
 }
 /** The magic round: Steadfast. */
 export function pathRound(entity) {
+  if (localHealsRefused()) return;   // online the server pays the round on its own sheet (partd regen.rs)
   if (awakePathId(entity) !== 'warden' || !shieldHolds(entity)) return;
   if (entity.health > 0 && entity.health < entity.maxHealth) healMine(entity, (entity.maxHealth * N.steadfast.pct) / 100);
 }

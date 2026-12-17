@@ -217,6 +217,9 @@ export function createPlayerMagic({
   // the Go lane's open-world foes are the server's and stand in no pool here, so a release there is also handed to it
   // ((sp, eye, dir, cast, opts) => a handle or false); a host that hands none casts as before
   serverCast = null,
+  // the door a priced cast's cost leaves through when the cast itself never reached the server (indoors, a local
+  // body): the server's pool is spent to match this one (serverFoes.spend)
+  serverSpend = null,
 }) {
   const mwFx = mwMagicFx ?? createMwMagicFx({ renderer });
   // `cast` is one cast's token, minted at the release (`newCast`) and carried by every landing of it (a missile's,
@@ -229,6 +232,10 @@ export function createPlayerMagic({
   const newCast = (cost) => ({ cost: Number.isFinite(cost) && cost > 0 ? cost : 0 });
   // online outdoors only, and never a trap's free ready: its payload is no spell the server's book or my save holds. An
   // item's is, by the item it names, so its cast carries that item to the server
+  // whether this release's cast reached the server: a release that did not sends its price alone (serverSpend)
+  let serverTook = false;
+  const serverCastDoor = serverCast;
+  if (serverCastDoor) serverCast = (sp, eye, dir, cast, o) => { const r = serverCastDoor(sp, eye, dir, cast, o); if (r && !o?.probe) serverTook = true; return r; };
   const askServer = (sp, harmOnly = false) => !!serverCast && (!readiedFree || !!readiedItem) && !absorbCtx()?.inside && (!harmOnly || !allyCastable(sp));
   const byItem = (o) => (readiedFree && readiedItem ? { ...o, item: readiedItem } : o);
   // a gift the relay gave a party mate lands on their server row too; a stranger's stays the relay's alone
@@ -1027,12 +1034,14 @@ export function createPlayerMagic({
     const sp = readiedSpell;
     if (!sp) return false;    // :2102-2104 "Must have a ready spell"
     const cost = p.cost;
+    serverTook = false;
     // The live aim (see lastAim); the cast-time aim is the fallback for
     // an engine no host frame has fed yet.
     const eye = lastAim ? lastAim.eye : p.eye;
     const dir = lastAim ? lastAim.dir : p.dir;
-    // :2141 - readySpellDoesNotCostSpellPoints clears with the ready.
-    const done = (v) => { lastSpell = sp; onCastReadySpell?.(sp); readiedSpell = null; readiedFree = false; readiedCost = 0; readiedItem = null; return v; };   // :2136-2141 (lastSpell = readySpell, the raise, then the clear)
+    // :2141 - readySpellDoesNotCostSpellPoints clears with the ready; a priced cast the server never saw spends its
+    // price on the server's pool too, so the next row word does not hand it back
+    const done = (v) => { lastSpell = sp; onCastReadySpell?.(sp); readiedSpell = null; readiedFree = false; readiedCost = 0; readiedItem = null; if (v && cost > 0 && !serverTook) serverSpend?.(cost); return v; };   // :2136-2141 (lastSpell = readySpell, the raise, then the clear)
     // The party mate under the crosshair takes a beneficial CasterOnly, ByTouch or SingleTargetAtRange cast: the
     // port's own targeting (systems/allyCast.js, a recorded departure): a CasterOnly Heal read off a friend is a
     // touch on them, not on me. The spell is spent as any cast is (the magicka went at the cast, the tally is the

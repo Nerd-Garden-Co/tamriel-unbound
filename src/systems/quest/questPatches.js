@@ -22,6 +22,7 @@
 // (task.js restoreSaveData restores them whole) - the entry reaches a quest begun after the deploy.
 
 import { t } from '../textManager.js';   // the entry is the port's own words
+import { withoutRlqLetters } from './rlqNoLetters.js';
 
 /** @typedef {{ old: string, new: string, count: number, optional?: boolean }} TextPatch */
 
@@ -183,6 +184,7 @@ export function headerKeyed(questName, text) {
 
 /** A vendored DFU quest's text with its patches applied (unchanged when it has none). Throws on a mismatch. */
 export function applyQuestPatches(questName, text) {
+  if (questName === 'RLQinit') return withoutRlqLetters(text);
   const patches = QUEST_PATCHES[questName];
   return patches ? applyTextPatches('QUEST-PATCH', questName, patches(), text) : text;
 }

@@ -54,7 +54,7 @@
 // MapsFile's); a pixel off the map is the sea.
 
 import { CLIMATES, MAX_MAP_PIXEL_X, MAX_MAP_PIXEL_Y } from '../../formats/mapsFile.js';
-import { SEASONS, seasonValue, dateFromClassicMinutes } from '../gameDate.js';
+import { SEASONS, seasonAt } from '../gameDate.js';   // WEATHER-COORD: the one season reader
 import { skyMinuteOfEvent, skyCalendarOn } from '../skyCalendar.js';   // TIME1: a system lives on the event clock; it is born to the sky's season and hour
 import { WEATHER_TABLE, weatherTableFor } from './weatherTable.js';
 import { pixelOfField } from './weatherField.js';
@@ -579,7 +579,7 @@ function drawBirths(type, gx, gz, gt, climateAt) {
     const bornX = (gx + r()) * nodeM, bornZ = (gz + r()) * nodeM, bornAt = (gt + r()) * nodeMinutes;
     const keep = r(), rc = r(), rl = r(), u1 = r(), u2 = r(), u3 = r(), u4 = r(), u5 = r(), u6 = r();
     const skyBorn = skyMinuteOfEvent(bornAt);   // TIME1: the sky's season and hour at the birth
-    const season = seasonValue(dateFromClassicMinutes(skyBorn));
+    const season = seasonAt(skyBorn);
     const law = birthLaw(climateOfField(climateAt, bornX, bornZ), season);
     const hour = (((skyBorn % 1440) + 1440) % 1440) / 60;
     if (!law || keep * ceiling >= law.weight[type] * diurnal(type, hour, season)) continue;
@@ -625,7 +625,7 @@ function drawCells(front, climateAt) {
     const [px, pz] = pathWith(fh, front.bornAt, bornAt);   // FLOW2: the front's own headings, read once for all its cells
     const bornX = front.bornX + px * fspec.speed + ox, bornZ = front.bornZ + pz * fspec.speed + oz;
     const skyBorn = skyMinuteOfEvent(bornAt);   // TIME1: the sky's season and hour at the birth
-    const season = seasonValue(dateFromClassicMinutes(skyBorn));
+    const season = seasonAt(skyBorn);
     const law = birthLaw(climateOfField(climateAt, bornX, bornZ), season);
     const hour = (((skyBorn % 1440) + 1440) % 1440) / 60;
     if (!law || keep * ceiling >= law.weight[type] * diurnal(type, hour, season)) continue;

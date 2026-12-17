@@ -14,7 +14,10 @@ import { t } from '../textManager.js';
 
 export const LOCKPICK_FEATURE = 'thieving-lockpick';
 /** Whether the pick is in the game. */
-export const lockpickOn = () => !isFeatureHeld(LOCKPICK_FEATURE);
+let _heldForTests = /** @type {boolean | null} */ (null);
+/** A test's own seam: held or lifted whatever HELD_FEATURES says; null reads the list again. */
+export function _setLockpickHeldForTests(held) { _heldForTests = held; }
+export const lockpickOn = () => !(_heldForTests ?? isFeatureHeld(LOCKPICK_FEATURE));
 /** The lock's words outside a window. */
 export const LOCKPICK_WORDS = Object.freeze({
   need: () => t('lockpick.need', 'You need a lockpick to pick this lock.'),

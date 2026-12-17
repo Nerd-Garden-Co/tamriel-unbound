@@ -46,7 +46,7 @@ import { audio } from '../../systems/audio.js';
 import { enhancedSoundsOn } from '../../systems/enhancedSounds.js';
 import { SOUND } from '../../systems/soundClips.js';
 import {
-  tradeCost, getTradePrice, tradeDecision, sellProceeds,
+  tradeCost, lotQuote, saleQuoteLines, tradeDecision, sellProceeds,
   localListAccepts, localClickDecision, sellGuardOf, doesntNeedIdentifyText, letterOfCreditText,
   MAGIC_ITEMS_CANNOT_BE_REPAIRED_TEXT_ID, DOES_NOT_NEED_TO_BE_REPAIRED_TEXT_ID,
 } from '../../systems/tradeModes.js';
@@ -188,13 +188,17 @@ function remoteList() {
   return staged;
 }
 
+/** The host's price context with this window's own flags, as tradeCost reads them. */
+const priceCtx = () => ({
+  ...(deps.priceCtx?.() ?? {}),
+  usingIdentifySpell: deps.usingIdentifySpell ?? false,
+  isBeingRepaired: deps.isBeingRepaired ?? (() => false),
+});
 function cost() {
-  return tradeCost(mode, stagedForCost(), {
-    ...(deps.priceCtx?.() ?? {}),
-    usingIdentifySpell: deps.usingIdentifySpell ?? false,
-    isBeingRepaired: deps.isBeingRepaired ?? (() => false),
-  });
+  return tradeCost(mode, stagedForCost(), priceCtx());
 }
+/** SELL-QUOTE: the staged lot's one number (tradeModes.js lotQuote) - the footer's figure, the box's ask, the commit's gold. */
+const quote = () => lotQuote(mode, stagedForCost(), priceCtx(), { tunables: rulesetRows() });
 
 /** A QUOTED PRICE for one item, staged or not - what the aggregate
  *  Cost readout in the footer cannot show while nothing has been
@@ -205,8 +209,7 @@ function cost() {
  *  rather than the aggregate's 0. Same law, single-item pass. */
 function quotePriceFor(item, side) {
   const ctx = deps.priceCtx?.() ?? {};
-  const quality = ctx.quality ?? 0; const skills = ctx.skills ?? {};
-  const priced = (m) => { const lot = tradeCost(m, [item], ctx); return getTradePrice(m, lot.cost, quality, skills, lot.pieces, ctx.fence ?? false, { essentialCost: lot.essentialCost, essentialPieces: lot.essentialPieces, tunables: rulesetRows() }); };   // FB0929: the quote is the lot's own price, floor and all; TH2: a fence pays the flat cut
+  const priced = (m) => lotQuote(m, [item], ctx, { tunables: rulesetRows() }).price;   // FB0929: the quote is the lot's own price, floor and all; TH2: a fence pays the flat cut
   if (side === 'remote') {
     // Buying: the shelf. Every other mode's remote pane is the STAGED
     // lot already, not something new to quote.
@@ -629,9 +632,7 @@ function quickSellSelected() {
   if (!selected || !isQuickSellCandidate()) return;
   const item = selected.item;
   if (isBound(item) || lockRefuses(item, 'sell')) return;   // AUDIT SS: the counter's own refusals hold here too, should this path ever open (isQuickSellCandidate answers false)
-  const ctx = deps.priceCtx?.() ?? {};
-  const { cost: c, pieces } = tradeCost('Sell', [item], ctx);
-  const price = getTradePrice('Sell', c, ctx.quality ?? 0, ctx.skills ?? {}, pieces, ctx.fence ?? false, { tunables: rulesetRows() });
+  const { cost: c, price } = lotQuote('Sell', [item], deps.priceCtx?.() ?? {}, { tunables: rulesetRows() });
   const d = tradeDecision('Sell', { cost: c, tradePrice: price, gold: deps.gold?.() ?? 0 });
   box = {
     rows: rowsFor(d.textId, price),
@@ -702,11 +703,9 @@ function primaryAction() {
 }
 
 function modeAction() {
-  const { cost: c, modeActionEnabled, pieces, essentialCost, essentialPieces } = cost();
+  const { cost: c, modeActionEnabled, price } = quote();   // SELL-QUOTE: the footer's own number - FB0929: a purchase asks a gold a piece at least; TH2: a fence pays the flat cut, never haggles
   if (!modeActionEnabled) return;
   if (deps.usingIdentifySpell) { castIdentifySpell(); return; }
-  const ctx = deps.priceCtx?.() ?? {};
-  const price = getTradePrice(mode, c, ctx.quality ?? 0, ctx.skills ?? {}, pieces, ctx.fence ?? false, { essentialCost, essentialPieces, tunables: rulesetRows() });   // FB0929: a purchase asks a gold a piece at least; TH2: a fence pays the flat cut, never haggles
   const d = tradeDecision(mode, { cost: c, tradePrice: price, gold: deps.gold?.() ?? 0 });
   if (d.kind === 'notEnoughGold') {
     box = { rows: d.textIds.flatMap((id) => rowsFor(id, price)), buttons: null };
@@ -945,11 +944,16 @@ function detailStrip() {
 
 function footer() {
   const bar = el('div', 'remoteacts trade-footer');
-  const { cost: c, modeActionEnabled } = cost();
+  const q = quote();
+  const { modeActionEnabled } = q;
   // MENU-ORDER: two figures, each under its name, where one span ran them together
   const figs = el('span', 'meta trade-cost');
   const fig = (word, value) => { const f = el('span', 'trade-fig'); f.append(el('small', null, word), el('b', null, value)); return f; };
-  figs.append(fig(TRADE_COST_WORD[mode] ?? TRADE_COST_WORD.Buy, tradeGoldText(c)), fig(t('trade.counter.gold', TRADE_GOLD_WORD), tradeGoldText(deps.gold?.() ?? 0)));
+  // SELL-QUOTE: the figure is the gold the Yes moves (q.price), never the lot's value - and a sale says why on hover
+  const got = fig(TRADE_COST_WORD[mode] ?? TRADE_COST_WORD.Buy, tradeGoldText(q.price));
+  const why = saleQuoteLines(mode, q, deps.priceCtx?.() ?? {}, { tunables: rulesetRows() });
+  if (why.length) got.title = why.map(([word, n]) => `${word}: ${tradeGoldText(n)}`).join('\n');
+  figs.append(got, fig(t('trade.counter.gold', TRADE_GOLD_WORD), tradeGoldText(deps.gold?.() ?? 0)));
   bar.append(figs);
   if (inBuy() && !deps.stealRefusal?.()) {   // AUDIT MERCHANT-YARDS Y1: no Steal at a counter whose keeper never looks away
     const steal = el('button', 'act trade-steal', 'Steal');   // MENU-ORDER: a crime, edged in blood and set apart from the sale

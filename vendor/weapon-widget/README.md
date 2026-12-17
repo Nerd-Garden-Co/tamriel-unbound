@@ -32,7 +32,7 @@ player cannot attack; `CheckForEnvDamage` takes Tome of Battle's reach; a
 `registerCustomWeapon` message lets another mod (the Addendum) name a weapon's
 sheet and overrides; the FPS Models animator seams are new and not carried.
 The 1.6 zip is not in the archive any more - the diff was read against the
-port's own 1.6 record (the design notes's method table and `weaponWidget.js`'s IL
+port's own 1.6 record (the design-notes method table and `weaponWidget.js`'s IL
 citations) and the 1.6.5 IL in `il/`.
 
 ## What is here
@@ -80,7 +80,7 @@ weapon sprites -
 set, record 0 frame 0 (the idle pose), one per metal - repainted at
 double size for the DoubleScaleTextures and Inertia modules
 (`w_WEAPON04.CIF_0-0_Elven.png` and the rest). The port's doctrine
-the design notes) is that A RENDER OF GAME DATA IS
+(the design notes) is that A RENDER OF GAME DATA IS
 GAME DATA, and a re-shaded, re-scaled sprite that keeps the original
 silhouette answers yes to "did these pixels come from ARENA2?" - the
 same ruling `vendor/seasons-iliac-bay/README.md` records for that mod's

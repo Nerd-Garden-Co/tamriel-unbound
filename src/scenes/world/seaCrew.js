@@ -365,7 +365,7 @@ export function makeSeaCrew(cx) {
   /** SOC4: THE party HUD, made in this one place - over `social` in socialStart, or (COMPANION-KIT) over none for my
    *  companions alone offline - with my companions under its seats either way. */
   function makePartyPanel(social) {
-    cx.partyPanel = createPartyPanel({ social, art: { fetchBytes, palette: cx.palette }, here: () => cx._partyPose });
+    cx.partyPanel = createPartyPanel({ social, art: { fetchBytes, palette: cx.palette }, here: () => cx._partyPose, rowVitals: (m) => cx.online?.rowVitals?.(m.acct) ?? null });   // on the Go lane a member's health and magicka are their server row's
     cx.partyPanel.setCompanions(partyCompanions);   // COMPANION-KIT
     return cx.partyPanel;
   }

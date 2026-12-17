@@ -43,7 +43,7 @@ import { hoodCapable, hoodUp } from './survival/temperature.js';   // HOOD-SAID:
 import { sandPotionRefusal } from './arena/arenaKit.js';   // AUDIT ARENA-LADDER: no potion on the sand
 import { potionBundle } from './potions.js';
 import { isHealHealth, isHealFatigue, isHealSpellPoints, isRegenerate, isRegenerateSpellPoints } from './effects.js';
-import { localHealsRefused, localHealRefusal } from './playerHeal.js';
+import { localHealsRefused, localHealRefusal, serverPotionStands, askServerPotion } from './playerHeal.js';
 
 /** THE ARMS WHOSE DESTINATION WINDOW THE PORT HAS NOT BUILT, named so a use
  *  SAYS something rather than eating itself. Keyed by this module's own result
@@ -79,8 +79,8 @@ export const DRUG_POISON_OFFSET = 66;   // verbatim; see the header
 export { isLightSource, isPotion } from './item/itemKinds.js';
 /** IsPotionRecipe (:344-347). */
 export const isPotionRecipe = (it) => it?.group === 'MiscItems' && it.templateIndex === TEMPLATES.Potion_recipe;
-// online the server raises my health and magicka only for a heal it serves, and no potion is served yet: a bottle that
-// restores either (or the fatigue a Stamina potion gives) stays in the pack
+// online the server raises my health, magicka and fatigue only for a heal it serves: a bottle that restores any of them is
+// asked of the server (askServerPotion) and spent only when it answers served; with no server to ask it stays in the pack
 const restoresMe = (e) => isHealHealth(e) || isHealFatigue(e) || isHealSpellPoints(e) || isRegenerate(e) || isRegenerateSpellPoints(e);
 const potionRestoresOnline = (item) => localHealsRefused() && !!potionBundle(item.potionRecipeKey ?? 0)?.effects.some(restoresMe);
 /** IsParchment (:360-363). */
@@ -267,6 +267,8 @@ export function useItem(item, collection, {
   // a handler that wants an aim answers `chooseTarget` with the choices, and the host uses the item again with the
   // one chosen. The quick keys cannot ask, and take the handler's own first choice.
   target = null, chooseTarget = false,
+  // A restorative potion drunk online is answered later: (served, text) is said when the server has spoken.
+  onDrank = null,
 } = {}) {
   if (!item) return { kind: 'none' };
   const named = (t) => expandItemMacro(USE_TEXT[t], item, nameOf?.(item));   // L10N3e: the light lines' %it, as the item MCP names it (DaggerfallInventoryWindow.cs:1777-1800)
@@ -328,7 +330,7 @@ export function useItem(item, collection, {
   // RETURNS - past the ladder and past the Used-payload tail alike.
   const handler = itemUseHandler(item.templateIndex);
   if (handler) {
-    const handled = handler(item, collection, { entity, rolls, nowMinute, localItems: bag, target, chooseTarget });   // MEND-AIM: the pack, the aim, and whether it may be asked
+    const handled = handler(item, collection, { entity, rolls, nowMinute, localItems: bag, target, chooseTarget, onDrank });   // MEND-AIM: the pack, the aim, and whether it may be asked; a heal served online answers through onDrank as a potion does
     if (handled) return questItem ? { ...handled, questItem: true } : handled;
   }
 
@@ -350,7 +352,7 @@ export function useItem(item, collection, {
 
   // AUDIT ARENA-LADDER: the sand's kit law - no potion in a bout of one's own, and the bottle is kept (systems/arena/arenaKit.js)
   else if (isPotion(item) && sandPotionRefusal()) out = { kind: 'refused', refused: true, text: sandPotionRefusal() };
-  else if (isPotion(item) && potionRestoresOnline(item)) out = { kind: 'refused', refused: true, text: localHealRefusal() };
+  else if (isPotion(item) && potionRestoresOnline(item)) out = serverPotion(item, collection, onDrank);
 
   else if (isPotion(item)) {
     // DrinkPotion + RemoveOne. AUDIT 22 F5: RemoveOne takes THIS
@@ -469,6 +471,22 @@ export function useItem(item, collection, {
     return { ...out, enchanted: true, closesWindow: true };
   }
   return out;
+}
+
+const _drinking = new Set();   // the bottles whose drink the server has not answered yet: a second press does not ask again
+
+/** A restorative bottle drunk online: ask the server, and take one bottle out of THIS record only when it says served.
+ *  With no server to ask, the bottle stays and the line is said. The answer comes later: `onDrank(served, text)`. */
+function serverPotion(item, collection, onDrank) {
+  if (!serverPotionStands()) return { kind: 'refused', refused: true, text: localHealRefusal() };
+  if (_drinking.has(item)) return { kind: 'drinking', text: USE_PENDING.potion };
+  _drinking.add(item);
+  askServerPotion(item).then((served) => {
+    _drinking.delete(item);
+    if (served && collection) removeOneRecord(collection, item);
+    onDrank?.(!!served, served ? USE_PENDING.potion : null);   // a refusal's line is the host's, said as the receipt came
+  }, () => { _drinking.delete(item); onDrank?.(false, localHealRefusal()); });
+  return { kind: 'drinking', text: null };
 }
 
 /** ItemCollection.RemoveOne over the port's list: decrement THIS

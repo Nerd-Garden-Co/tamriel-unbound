@@ -37,7 +37,7 @@ import { wildDeathLines } from '../../systems/wild/wildZone.js';   // WILD1: a d
 import { t } from '../../systems/textManager.js';   // L10N4: the death screen's words in the player's language
 
 export const ENHANCED_DEATH_ID = 'enhanced-death';
-const STALE_MS = 350;
+const STALE_MS = 1000;   // STEAM-DECK: was 350; a heavy animation frame on low-end devices can exceed that, tearing down and rebuilding the face every frame, which reads as lag.
 
 let node = null;
 let owner = null;

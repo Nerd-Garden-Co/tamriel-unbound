@@ -30,6 +30,9 @@
 // that, and the caller hands it in as { at: heightAt, min: <lowest> }.
 /* global Buffer, btoa, atob */
 // project-final/src/game/terrain.js:17-22, verbatim: a box's top, or a ramp's plane at (x, z).
+import { doorAllowed, doorCostM, corridorDoor } from './navDoors.js';
+import { linkCostM, linksFrom } from './navLinks.js';
+
 function surfaceY(c, x, z) {
   if (!c.ramp) return c.top;
   const span = c.axis === 'x' ? (x - c.x0) / (c.x1 - c.x0) : (z - c.z0) / (c.z1 - c.z0);
@@ -726,12 +729,12 @@ export function buildPolyMesh(chf, opts = {}) {
       if (bv < 0) break;
       const m = mergePolys(rp[bi], rp[bj]); rp.splice(bj, 1); rp.splice(bi, 1); rp.push(m);
     }
-    for (const p of rp) polys.push({ verts: p, reg: c.reg, neis: new Array(p.length).fill(-1) });
+    for (const p of rp) polys.push({ verts: p, reg: c.reg, neis: new Array(p.length).fill(-1), door: 0 });   // door: navDoors.js's flag
   }
 
   linkPolyNeighbours(polys);
 
-  chf.mesh = { verts, polys, nvp };
+  chf.mesh = { verts, polys, nvp, links: [], linkFrom: null };   // links: navLinks.js's off-mesh jumps
   buildLocateIndex(chf.mesh); // Slice 1 (AI-Engine-Arc): the uniform-grid locate index, built from whatever mesh just baked - zero authoring, every applyArena/buildArenaFromMap room gets it automatically
   return chf.mesh;
 }
@@ -764,7 +767,8 @@ export function bakeNavData(chf) {
   for (const vert of mesh.verts) v.push(vert.x, vert.z, Math.round(vert.y * 1000) / 1000); // grid x,z + the vertex's y (AUDIT 62 F1: the level a vertex belongs to must survive the bake, or a hydrated stacked mesh cannot tell its floors apart)
   const walk = new Uint8Array(Math.ceil((chf.nx * chf.nz) / 8)); // 1 bit per cell: a walkable, regioned span exists
   for (let i = 0; i < chf.nx * chf.nz; i++) { for (const s of chf.spans[i]) if (s.walkable && s.reg) { walk[i >> 3] |= 1 << (i & 7); break; } }
-  return { v, stride: 3, p: mesh.polys.map((p) => p.verts), reg: mesh.polys.map((p) => p.reg ?? 0), walk: _u8ToB64(walk), cs: chf.cs, xmin: chf.xmin, zmin: chf.zmin, nx: chf.nx, nz: chf.nz, nvp: mesh.nvp };
+  // door and links ride the shipped form (navDoors.js, navLinks.js): the flags per poly, each link as [from, to, a, b, kind]
+  return { v, stride: 3, p: mesh.polys.map((p) => p.verts), reg: mesh.polys.map((p) => p.reg ?? 0), door: mesh.polys.map((p) => p.door ?? 0), links: (mesh.links ?? []).map((l) => [l.from, l.to, l.a[0], l.a[1], l.b[0], l.b[1], l.kind]), walk: _u8ToB64(walk), cs: chf.cs, xmin: chf.xmin, zmin: chf.zmin, nx: chf.nx, nz: chf.nz, nvp: mesh.nvp };
 }
 
 // rebuild a queryable chf from shipped nav data + the (cheaply rebuilt) collider set. Runs at load.
@@ -772,9 +776,10 @@ export function hydrateBakedNav(baked, colliders) {
   const st = baked.stride ?? 2; // a stride-2 bake (pre AUDIT 62) carries no heights: every level reads 0
   const verts = new Array(baked.v.length / st);
   for (let i = 0; i < verts.length; i++) verts[i] = { x: baked.v[i * st], z: baked.v[i * st + 1], y: st >= 3 ? baked.v[i * st + 2] : 0 };
-  const polys = baked.p.map((vs, pi) => ({ verts: vs, reg: (baked.reg && baked.reg[pi]) || 0, neis: new Array(vs.length).fill(-1) }));
+  const polys = baked.p.map((vs, pi) => ({ verts: vs, reg: (baked.reg && baked.reg[pi]) || 0, neis: new Array(vs.length).fill(-1), door: (baked.door && baked.door[pi]) || 0 }));
   linkPolyNeighbours(polys); // adjacency rebuilt from the winding (identical to the fresh bake's edge-match)
-  const mesh = { verts, polys, nvp: baked.nvp };
+  const links = (baked.links ?? []).filter((l) => l[0] < polys.length && l[1] < polys.length).map((l) => ({ from: l[0], to: l[1], a: [l[2], l[3]], b: [l[4], l[5]], kind: l[6], costM: linkCostM(l[6]) }));
+  const mesh = { verts, polys, nvp: baked.nvp, links, linkFrom: null };
   buildLocateIndex(mesh); // the uniform-grid locate index (a query accelerator; a linear scan is the fallback)
   // NB: vertex heights (v.y) are left at 0 - findPath samples surfH(colliders) at the final path points, so
   // it never reads v.y. Only the nav DEBUG overlay uses v.y, so it snaps them lazily (navMeshNeedsHeights).
@@ -1120,25 +1125,38 @@ function navOverlay(chf) {
 // distance; heuristic = straight line from a poly's centroid to the goal poly's centroid (admissible AND
 // consistent: the straight line can only be shorter than the remaining centroid hops, which terminate at that
 // same centroid - measuring to the goal point instead could overestimate). Returns the corridor [polys], or null.
-function polyAStar(mesh, cen, startPi, goalPi, ov, ignore) { // ov (Slice 9): the { polyBlocked, polyCostMul, polyBlockId } overlay, or null (no obstacles - the original arithmetic byte-identical); ignore = an obstacle's numeric tag whose blocks this query walks through (the boss pathing over its own footprint)
+// A* over the poly graph: the shared edges, and the off-mesh links leaving each poly (navLinks.js); a door's
+// threshold is entered at its cost (navDoors.js) or refused by the rule; the step into each poly is remembered as the
+// edge (-1) or the link that took it. ov (Slice 9): the { polyBlocked, polyCostMul, polyBlockId } overlay, or null;
+// ignore = an obstacle's numeric tag whose blocks this query walks through. Returns { path, steps } or null.
+function polyAStar(mesh, cen, startPi, goalPi, ov, ignore, doors, links, cs) {
   const N = mesh.polys.length, g = new Float64Array(N).fill(Infinity), f = new Float64Array(N).fill(Infinity);
-  const came = new Int32Array(N).fill(-1), closed = new Uint8Array(N), h = (pi) => Math.hypot(cen[pi].x - cen[goalPi].x, cen[pi].z - cen[goalPi].z);
+  const came = new Int32Array(N).fill(-1), via = new Int32Array(N).fill(-1), closed = new Uint8Array(N), h = (pi) => Math.hypot(cen[pi].x - cen[goalPi].x, cen[pi].z - cen[goalPi].z);
+  const linkFrom = links ? linksFrom(mesh) : null;
   g[startPi] = 0; f[startPi] = h(startPi); const open = [startPi];
   while (open.length) {
     let bi = 0; for (let i = 1; i < open.length; i++) if (f[open[i]] < f[open[bi]]) bi = i;
     const cur = open.splice(bi, 1)[0];
     if (cur === goalPi) break;
     if (closed[cur]) continue; closed[cur] = 1;
+    const curDoor = mesh.polys[cur].door ?? 0;
     const nb = mesh.polys[cur].neis;
     for (let e = 0; e < nb.length; e++) { const q = nb[e]; if (q < 0 || closed[q]) continue;
-      if (ov && ov.polyBlocked[q] && q !== goalPi && !(ignore && (ignore === -1 || ov.polyBlockId[q] === ignore))) continue; // Slice 9: blocked polys can't be ENTERED (leaving the start's blocked poly stays legal - we gate q, never cur; a blocked GOAL is reachable so an enemy can still close on a target standing inside a disc, and the funnel's endpoint is the caller's clamp problem). ignore -1 = the steer-never-sever retry: every block waived, costMul still prices it.
+      if (ov && ov.polyBlocked[q] && q !== goalPi && !(ignore && (ignore === -1 || ov.polyBlockId[q] === ignore))) continue; // Slice 9: blocked polys can't be ENTERED (leaving the start's blocked poly stays legal - we gate q, never cur; a blocked GOAL is reachable so an enemy can still close on a target standing inside a disc, and the funnel's endpoint is the caller's clamp problem). ignore -1 = every block waived
+      const qDoor = mesh.polys[q].door ?? 0;
+      if (!doorAllowed(doors, qDoor)) continue;
       let ng = g[cur] + Math.hypot(cen[cur].x - cen[q].x, cen[cur].z - cen[q].z);
       if (ov) { const m = ov.polyCostMul[cur] > ov.polyCostMul[q] ? ov.polyCostMul[cur] : ov.polyCostMul[q]; if (m !== 1) ng = g[cur] + (ng - g[cur]) * m; } // cost-scaled transit (soft obstacles)
-      if (ng < g[q]) { g[q] = ng; came[q] = cur; f[q] = ng + h(q); open.push(q); } }
+      if (qDoor > 0 && curDoor === 0) ng += doorCostM(qDoor) / cs;   // the door is paid once, stepping onto its threshold
+      if (ng < g[q]) { g[q] = ng; came[q] = cur; via[q] = -1; f[q] = ng + h(q); open.push(q); } }
+    if (!linkFrom) continue;
+    for (const li of linkFrom[cur]) { const l = mesh.links[li], q = l.to; if (q >= N || closed[q]) continue;
+      const ng = g[cur] + l.costM / cs;
+      if (ng < g[q]) { g[q] = ng; came[q] = cur; via[q] = li; f[q] = ng + h(q); open.push(q); } }
   }
   if (startPi !== goalPi && came[goalPi] < 0) return null;
-  const path = [goalPi]; let c = goalPi; while (c !== startPi) { c = came[c]; if (c < 0) return null; path.push(c); }
-  return path.reverse();
+  const path = [goalPi], steps = [via[goalPi]]; let c = goalPi; while (c !== startPi) { c = came[c]; if (c < 0) return null; path.push(c); steps.push(via[c]); }
+  return { path: path.reverse(), steps: steps.reverse() };
 }
 
 // Simple Stupid Funnel: pull the start->goal line taut through the corridor portals. portals are (left,
@@ -1163,37 +1181,69 @@ function funnel(portals) {
   return pts;
 }
 
-// locate -> A* -> portals -> funnel -> world waypoints with true heights. { polys, points } | null.
+// locate -> A* -> portals -> funnel -> world waypoints with true heights; a link splits the funnel at its ends.
+// { polys, points, door, jumps } | null: door is the highest door flag on the corridor (what the motor must open on
+// the way), jumps whether the corridor takes an off-mesh link (its two ends stand as consecutive points).
 function solvePath(chf, start, goal, opts) {
   const mesh = chf.mesh; if (!mesh || !mesh.polys.length) return null;
   const ov = chf.obstacles && chf.obstacles.size ? navOverlay(chf) : null; // Slice 9: overlay only when obstacles exist - the empty path is byte-identical to pre-slice
   const ignore = opts && opts.ignore ? hashObstId(opts.ignore) : 0;
+  const doors = (opts && opts.doors) || 'through', links = !(opts && opts.links === false);
   const { cs, xmin, zmin } = chf;
   const sPi = locatePoly(chf, start[0], start[2], start[1]), gPi = locatePoly(chf, goal[0], goal[2], goal[1]);   // AUDIT 62 F1: the endpoints' heights pick their level
   if (sPi < 0 || gPi < 0) return null;
   const autoIgn = !ignore && ov && ov.polyBlocked[sPi] ? ov.polyBlockId[sPi] : 0; // starting INSIDE an obstacle's block: that one obstacle is waived for this query (the same principle as the free exit below - a soft entity like a boss disc must never nav-TRAP a mover; a spawn in the disc's shadow walks out through it). A caller ignore wins; other obstacles still block.
   const sG = { x: (start[0] - xmin) / cs, z: (start[2] - zmin) / cs }, gG = { x: (goal[0] - xmin) / cs, z: (goal[2] - zmin) / cs };
   const cen = mesh.cen || (mesh.cen = mesh.polys.map((p) => { let x = 0, z = 0; for (const gi of p.verts) { x += mesh.verts[gi].x; z += mesh.verts[gi].z; } return { x: x / p.verts.length, z: z / p.verts.length }; })); // centroids are static once the mesh is baked - compute once + memoise on the mesh (a fresh bake = a fresh mesh object = recomputed); every findPath reused them
-  let corridor = polyAStar(mesh, cen, sPi, gPi, ov, ignore || autoIgn);
-  if (!corridor && ov && !ignore) corridor = polyAStar(mesh, cen, sPi, gPi, ov, -1); // obstacles STEER, never SEVER: a route that only exists through a blocked disc is taken rather than reported impossible (the frozen-add class - a spawn pocket sealed by a boss disc). -1 waives every block; costMul still prices the transit. A caller ignore already had its answer.
-  if (!corridor) return null;
-  // portals: the shared edge in the current poly's CCW winding -> left = edge head, right = edge tail
-  const portals = [{ left: sG, right: sG }];
+  let found = polyAStar(mesh, cen, sPi, gPi, ov, ignore || autoIgn, doors, links, cs);
+  if (!found && ov && !ignore) found = polyAStar(mesh, cen, sPi, gPi, ov, -1, doors, links, cs); // obstacles STEER, never SEVER: a route that only exists through a blocked disc is taken rather than reported impossible (the frozen-add class - a spawn pocket sealed by a boss disc). -1 waives every block; costMul still prices the transit. A caller ignore already had its answer.
+  if (!found) return null;
+  const { path: corridor, steps } = found;
+  // each funnel runs between two link ends (or the start and the goal); the ends stand as the route's own points
+  const legs = [];   // a leg's ends: its portals, the link end it starts from and the poly under it, the link end it runs to
+  let portals = [{ left: sG, right: sG }], jumped = null, jumps = false;
+  const cellPt = (c) => ({ x: c[0] + 0.5, z: c[1] + 0.5 });
   for (let k = 0; k + 1 < corridor.length; k++) {
-    const a = mesh.polys[corridor[k]], b = corridor[k + 1]; let e = -1;
+    const a = mesh.polys[corridor[k]], b = corridor[k + 1], li = steps[k + 1];
+    if (li >= 0) {
+      const l = mesh.links[li];
+      const aG = cellPt(l.a);
+      portals.push({ left: aG, right: aG });
+      legs.push({ portals, from: jumped, to: { pt: aG, pi: l.from } });
+      const bG = cellPt(l.b);
+      portals = [{ left: bG, right: bG }]; jumped = { pt: bG, pi: l.to }; jumps = true;
+      continue;
+    }
+    let e = -1;
     for (let i = 0; i < a.neis.length; i++) if (a.neis[i] === b) { e = i; break; }
     if (e < 0) return null;
     const head = mesh.verts[a.verts[(e + 1) % a.verts.length]], tail = mesh.verts[a.verts[e]];
     portals.push({ left: { x: head.x, z: head.z }, right: { x: tail.x, z: tail.z } });
   }
   portals.push({ left: gG, right: gG });
-  // AUDIT 62 F1: a waypoint's height is the surface on ITS corridor poly's level, not the tallest top over it
-  const points = funnel(portals).map((c) => { const wx = xmin + c.x * cs, wz = zmin + c.z * cs; const pi = locateScan(mesh, c.x, c.z, corridor, null); return [wx, chf.colliders ? surfHNear(chf.colliders, wx, wz, chf.ground, pi >= 0 ? polyRefY(mesh, pi) : null) : 0, wz]; });
-  return { polys: corridor, points };
+  legs.push({ portals, from: jumped, to: null });
+  const points = [];
+  for (const leg of legs) {
+    const pts = funnel(leg.portals);
+    pts.forEach((c0, i) => {
+      // a link's end stands at its cell's centre, on its own poly's level
+      const end = (i === 0 && leg.from) || (i === pts.length - 1 && leg.to) || null;
+      const c = end ? end.pt : c0, pi = end ? end.pi : locateScan(mesh, c0.x, c0.z, corridor, null);
+      // AUDIT 62 F1: a waypoint's height is the surface on ITS corridor poly's level, not the tallest top over it
+      const wx = xmin + c.x * cs, wz = zmin + c.z * cs;
+      points.push([wx, chf.colliders ? surfHNear(chf.colliders, wx, wz, chf.ground, pi >= 0 ? polyRefY(mesh, pi) : null) : 0, wz]);
+    });
+  }
+  return { polys: corridor, points, door: corridorDoor(mesh, corridor), jumps };
 }
 
-export function findPath(chf, start, goal, opts) { // opts.ignore (Slice 9): an obstacle id this query may cross (the boss over its own footprint)
+export function findPath(chf, start, goal, opts) { // opts.ignore (Slice 9): an obstacle id this query may cross (the boss over its own footprint); opts.doors 'through' (default: every door at its cost) | 'unlocked' | 'never'; opts.links false refuses the off-mesh jumps
   return solvePath(chf, start, goal, opts)?.points ?? null;
+}
+
+/** The whole answer: { polys, points, door, jumps } | null - the motor reads door (what to open) and jumps. */
+export function solveRoute(chf, start, goal, opts) {
+  return solvePath(chf, start, goal, opts);
 }
 
 // debug-draw a path query: the corridor polys tinted blue + the pulled path as a raised yellow ribbon

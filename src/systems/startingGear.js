@@ -37,6 +37,8 @@ import { getBool } from './settings/settings.js';   // SETT: PlayerTorchFromItem
 import { survivalOn } from './survival/switch.js';   // AUDIT SURV E: the survival kit reaches the character chargen makes
 import { startingProvisions, startingCampfire } from './survival/items.js';
 import { sharedClockOn } from './worldTick.js';   // online the Campfire is the rest's
+import { giveStartingLockpicks } from './lockpick/lockpickItem.js';   // LOCKPICK: a thief's kit
+import { lockpickOn } from './lockpick/lockpickAttempt.js';
 
 // ItemEnums template indices
 const SHORT_SHIRT_M = 165, CASUAL_PANTS_M = 151;
@@ -160,6 +162,7 @@ export function addSurvivalProvisions(entity, added = []) {
   // one, as a character from before the wallet is given one ONCE as its save is restored (save.js restorePlayer, the
   // save's `walletGift` mark - PORTAL-GIFT's shape; AUDIT 625 W4: not every load, nor any character that has none)
   if (giveWallet(entity)) added.push(entity.items.find(isWalletItem));
+  if (lockpickOn()) { const picks = giveStartingLockpicks(entity); if (picks) added.push(picks); }   // LOCKPICK: a class that holds Lockpicking sets out with its kit
   return added;
 }
 

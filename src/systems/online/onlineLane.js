@@ -251,6 +251,7 @@ export const ONLINE_PLAYERS_OWN_PREFS = [
   'shotDownload',     // LOAD1: whether THIS player's screenshot key also saves a file - their disk, nobody else's
   'skipStartVideo',   // UXB1-A: whether THIS player sits through the opening film - read at the front door, before any room
   'chatHidden',       // CHAT-R2: whether THIS player wants the chat on screen - the room does not get a say in what someone looks at
+  'morrowindAssets',  // whether THIS machine reads and draws Morrowind assets - a local choice, nothing the room agrees on
   'peerClassSprites', //: how OTHER players are drawn on THIS machine (animated class sprite vs paperdoll) -
                        // purely a local rendering choice, same shape as chatHidden above; it changes nothing the room agrees on
   'peerAttackSounds', 'peerFootsteps',   // PEER-FS1: and how OTHER players are HEARD on this machine - the same local-only shape

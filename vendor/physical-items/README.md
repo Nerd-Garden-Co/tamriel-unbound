@@ -20,7 +20,7 @@ bytes, sha256
 own UnityFS reader, nothing run. The IL was dumped by `tools/ilDump.py`
 beside the old (`il/PhysicalItems.0.1.29.il.txt`); the two were diffed
 method by method with the branch targets made relative, and every rule
-that changed is on the page the design notes, MB-R).
+that changed is on the page (the design notes, MB-R).
 The earlier record follows.
 
 Nerd-Garden-Co handed the first shipped zip

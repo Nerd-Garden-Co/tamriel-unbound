@@ -155,8 +155,9 @@ services:
       TUO_PARTD_STATE_DIR: /var/lib/tuo/partd/1
       TUO_CONTENT_ROOT: /etc/tuo/content
       TUO_BAKE_CACHE: /var/lib/tuo/partd/bake
-      # partd/tunables.json is `{}` (every default) until the server ruleset's foes.partd.* rows are written there;
-      # the daemon refuses to start without the file
+      # partd/tunables.json carries the rows a self-host must have on (the three emit gates, which the daemon also
+      # defaults on now) and any other foes.partd.* row the server ruleset writes there; the daemon refuses to start
+      # without the file
       TUO_TUNABLES: /etc/tuo/partd/tunables.json
       RUST_LOG: info
     volumes:

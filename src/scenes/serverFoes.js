@@ -8,6 +8,7 @@
 // blow (serverFoesFeel.js): nothing here rolls damage, kills a foe or names what it carried. The offline pool
 // (exteriorFoes.js) is untouched; this host stands only while the session is the Go lane.
 import { MobileUnit } from '../characters/mobile/mobileUnit.js';
+import { setServerHostiles } from '../systems/encounters.js';
 import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
 import { idleSpriteHeight, spriteOriginY, enemyControllerHeight } from '../characters/enemy/enemyAnchor.js';
 import { EnemySoundSource } from '../characters/enemy/enemySounds.js';
@@ -28,22 +29,30 @@ import { glintStrength } from '../ai/tells.js';
 import { BLOW_COLOR } from '../ai/foeBlows.js';
 import { eliteSize } from '../systems/eliteFoes.js';
 import { wildGiantSize } from '../systems/wild/wildZone.js';
+import { regionBossSize } from './regionBoss/rbBody.js';
 import { missileArchive, MISSILE_SPEED, MISSILE_LIFESPAN_S, MISSILE_COLLIDER_RADIUS, BODY_CAPSULE_RADIUS, playerShotOrigin } from '../systems/spellcast.js';
 import { getItem, spendAmmoFor, ARROW_TEMPLATE } from '../systems/inventory.js';
+import { maxFatigue } from '../systems/statMods.js';
 import { MISSILE_FPS } from '../render/flatAnimation.js';
 import { markFoeStruck, markFoeThreat, FOE_TARGET_SECONDS } from '../ui/hud/hudFoeTarget.js';
 import { reportPlayerKill } from '../systems/playerKills.js';
-import { UNITS_PER_M, GO_DEFAULT_SIM_HZ } from '../net/goGateway.js';
+import { UNITS_PER_M, GO_DEFAULT_SIM_HZ, ACTION_STATUS } from '../net/goGateway.js';
 import { createPlayout, arrive, drawnAt, cushionFloorMs, foePose } from './serverFoesPlayout.js';
-import { foeWords, edgesOf, driveOf, foeEntity, isDead, PROJ_KIND } from './serverFoesState.js';
-import { feelOf, RECEIPT_REASON, pileLostWord } from './serverFoesFeel.js';
+import { foeWords, edgesOf, driveOf, foeEntity, isDead, PROJ_KIND, foeName, genderOf } from './serverFoesState.js';
+import { createHurtWatch } from './serverFoesHurt.js';
+import { feelOf, RECEIPT_REASON, pileLostWord, revenantActWord } from './serverFoesFeel.js';
 import { foeTun } from './serverFoesTunables.js';
 import { rulesetRows } from '../systems/rulesetRows.js';
 import { askCheckpoint } from '../systems/online/onlineCheckpoint.js';
 import { EQUIP_SLOTS } from '../characters/paperdoll/paperdoll.js';
 import { createServerCasts, castItemWatch, bookWatch } from './serverFoesCast.js';
 import { createServerRiders } from './serverRiders.js';
-import { refuseLocalHealsWhen } from '../systems/playerHeal.js';
+import { refuseLocalHealsWhen, serverRestWith, serverPotionWith, serverHealWith, flushQueuedHeals, applyHealReceipt, askServerSpend, localHealRefusal, HEAL } from '../systems/playerHeal.js';
+import { deductGold } from '../systems/court.js';   // a priced heal's gold, as the receipt says the server took it
+import { t } from '../systems/textManager.js';
+import { healRefusalWord } from '../net/goHealRefusal.js';
+import { REST_KIND } from '../net/goWireWords.js';
+import { ActionReason } from '../net/goGatewaySchema.js';
 
 /** The stream's entity kinds this host draws. */
 export const SERVER_FOE = 2;
@@ -83,18 +92,24 @@ export function shaftMeets(o, u, reach, feet, h, bodyR = BODY_CAPSULE_RADIUS) {
  *   playerEntity?: any, groundAt?: ((x: number, z: number) => number)|null, say?: (line: string) => void, tunables?: any, now?: () => number, rolls?: () => number,
  *   rscText?: ((id: number) => string|null)|null, drainFatigue?: ((n: number) => void)|null }} deps
  */
+/** A live server foe this near (metres) is an enemy nearby, hunting me or not - DFU's rest and travel refuse on any foe in earshot. */
+export const SERVER_HOSTILE_RANGE_M = 20;
+
 export function createServerFoes({ session, renderer, getTexture, uploadRecordFrame, toScene, collider = null, audio = null, hitEffects = null,
-  getGpuMesh = null, playerEntity = null, groundAt = null, say = () => {}, tunables = null, now = () => performance.now(), rolls = Math.random, rscText = null, drainFatigue = null }) {
+  getGpuMesh = null, playerEntity = null, groundAt = null, say = () => {}, tunables = null, now = () => performance.now(), rolls = Math.random, rscText = null, drainFatigue = null, exterior = () => true }) {
   /** @type {Map<string, any>} */
   const foes = new Map();
   /** @type {Map<string, any>} */
   const shots = new Map();
+  /** @type {Map<string, { foeId: string, feet: number[] | null, scene: string, mine: boolean }>} the piles the deaths this host was told of left, by pile id */
+  const piles = new Map();
   /** @type {any[]} */
   const corpses = [];
   let destroyed = false;
   let lastStruck = null, lastStruckAt = -Infinity;
   const lateBows = [];   // bows whose shafts were answered still in flight: the late word (via 7) names the dose it spent
-  const stats = { rows: 0, receipts: 0, unknownTypes: 0, unloaded: 0, failed: 0, lateShafts: 0, lateHits: 0 };   // what could not be drawn or settled, for the host's own readout
+  const REFUSALS_KEPT = 24;
+  const stats = { rows: 0, receipts: 0, unknownTypes: 0, unloaded: 0, failed: 0, lateShafts: 0, lateHits: 0, assists: 0, refused: {}, refusals: [], pilesLost: [], hitsReported: 0 };   // what could not be drawn or settled, for the host's own readout
   const colliderNow = () => (typeof collider === 'function' ? collider() : collider);
   const tun = () => tunables ?? rulesetRows();   // read at each use: the account read may land after the host stands
   const clientTick = () => session?._goClientTick?.() ?? 0;
@@ -112,9 +127,10 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
    * me part as I climb. A flyer, a shot and a body in the air keep the server's height.
    */
   function sceneOf(p, flyer = false) {
-    const a = session?._anchor;
+    const a = session?._frameAnchor?.() ?? session?._anchor;
     if (!a) return null;
-    const q = toScene({ x: a.x + p.x * UNITS_PER_M, y: a.y + p.y, z: a.z + p.z * UNITS_PER_M });
+    const um = session?._units?.() ?? UNITS_PER_M;   // inside a dungeon the server's metres are the scene's own: no anchor, no scale
+    const q = toScene({ x: a.x + p.x * um, y: a.y + p.y, z: a.z + p.z * um });
     if (!q) return null;
     if (!flyer && groundAt) { const g = groundAt(q[0], q[2]); if (Number.isFinite(g)) q[1] = g; }
     return q;
@@ -123,7 +139,19 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
   const floorFor = (p) => { const me = session?.serverPose; return cushionFloorMs(me && p ? dist3(me, p) : Infinity, tun()); };
   const bloodNDirt = createBloodNDirtHost();
   const riders = createServerRiders({ session, playerEntity, say, now, rscText, drainFatigue });
-  const casts = createServerCasts({ session, playerEntity, foes, say, collider: colliderNow, struck: spellStruck, held: riders, ask: () => askCheckpoint(now()) });
+  const hurt = createHurtWatch({ session, foes, say, now, stats, ownRowGap, playerEntity });
+  // the server's foes count as enemies nearby for every gate that asks (rest, a journey, the helm's time, a skill
+  // book): a row hunting me, or a live row within hearing, whether or not its picture stands
+  setServerHostiles(() => {
+    const own = session?._ownEntity, me = session?.serverPose;
+    for (const F of foes.values()) {
+      if (F.dead) continue;
+      if (own && F.words?.target === own) return true;
+      if (me && F.row && Number.isFinite(F.row.x) && dist3(me, F.row) <= SERVER_HOSTILE_RANGE_M) return true;
+    }
+    return false;
+  });
+  const casts = createServerCasts({ session, playerEntity, foes, say, collider: colliderNow, struck: spellStruck, held: riders, ask: () => askCheckpoint(now()), exterior });
 
   // ── the stream ──
   function take(ev) {
@@ -142,9 +170,9 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
       mobile: null, tex: null, archive: 0, idleH: 0, batch: null, sounds: null, feet: null, yaw: 0, drawn: false, dead: false,
       corpse: null, gone: false, stopUntil: 0, credited: false };
     if (!basics) { stats.unknownTypes++; return F; }
-    // the server's chosen gender is not on its row yet: a human stands in the male sheet, never a local roll
-    const gender = basics.affinity === 'Human' ? 'male' : 'unspecified';
-    F.archive = basics.maleTexture;
+    // the pool record's gender rides the row (foe_gender); a human whose row says none stands in the male sheet, never a local roll
+    const gender = genderOf(e, basics);
+    F.archive = gender === 'female' && basics.femaleTexture ? basics.femaleTexture : basics.maleTexture;
     Promise.resolve(getTexture(F.archive)).then((tex) => {
       if (F.gone || destroyed) return;
       if (!tex) { stats.unloaded++; return; }
@@ -171,7 +199,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     F.words = next; F.row = e;
     Object.assign(F.entity, foeEntity(next, e.id));
     if (!isDead(next)) arrive(F.playout, foePose(e), at, floorFor(e));
-    if (edges.striking && next.target && next.target === session?._ownEntity) markFoeThreat(F);
+    if (edges.striking && next.target && next.target === session?._ownEntity) { markFoeThreat(F); hurt.struck(F); }
     if (edges.died || (isDead(next) && !F.dead)) die(F);
   }
 
@@ -188,7 +216,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     F.minting = true;
     const corpseTexture = F.mobile?.basics?.corpseTexture ?? F.basics?.corpseTexture;
     mintCorpseMarker({ renderer, getTexture, uploadRecordFrame, collider: colliderNow(), corpseTexture, feet: at, fallbackSize: billboardSize(F.tex, 0),
-      stillDead: () => F.dead && !F.gone && !destroyed, sizeScale: eliteSize(F.entity) * wildGiantSize(F.entity) })
+      stillDead: () => F.dead && !F.gone && !destroyed, sizeScale: eliteSize(F.entity) * wildGiantSize(F.entity) * regionBossSize(F.entity) })
       .then((c) => {
         F.minting = false;
         if (!c) { F.corpseRefused = true; return; }
@@ -237,12 +265,21 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     arrive(P.playout, foePose(e), now(), floorFor(e));
   }
 
+  function dropCorpse(F) {
+    if (!F.corpse) return;
+    const i = corpses.indexOf(F.corpse);
+    if (i >= 0) corpses.splice(i, 1);
+    renderer.destroyBillboardBatch(F.corpse.batch);
+    F.corpse = null; F.corpseRefused = true;
+  }
+
   function gone(id, { quiet = false } = {}) {
+    piles.delete(id);
     const F = foes.get(id);
     if (F) {
       F.gone = true; foes.delete(id);
       if (F.batch) renderer.destroyBillboardBatch(F.batch);
-      if (F.corpse) { const i = corpses.indexOf(F.corpse); if (i >= 0) corpses.splice(i, 1); renderer.destroyBillboardBatch(F.corpse.batch); }
+      dropCorpse(F);
       if (lastStruck === id) lastStruck = null;
       return;
     }
@@ -285,6 +322,8 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     if (bookChanged()) askCheckpoint(now());   // and a book cast by that sheet's book: a spell bought or made casts at once, not after two minutes
     casts.sync();
     riders.frame();
+    hurt.frame();
+    flushHeals();
     const t = now(), ct = clientTick(), reduced = prefersReducedMotion(), nowS = t / 1000;
     sweep();
     bloodNDirt.frame(eye, { gameSeconds: 0 });
@@ -305,7 +344,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
       const rkey = `${o.record}#${o.frame}`;
       if (!renderer.textures?.has?.(`${F.archive}_${rkey}`)) uploadRecordFrame(F.archive, o.record, o.frame);
       const sz = mobileBillboardSize(F.tex, o.record);
-      const k = eliteSize(F.entity) * wildGiantSize(F.entity);
+      const k = eliteSize(F.entity) * wildGiantSize(F.entity) * regionBossSize(F.entity);   // the boss's row size rides its home word
       F.batch.record = rkey;
       F.batch.size = { w: (o.flip ? -sz.w : sz.w) * k, h: sz.h * k };
       F.batch.origin = isFlyer(F) ? [feet[0], spriteOriginY(feet[1], F.idleH, sz.h * k, F.basics.behaviour), feet[2]] : feet;
@@ -347,18 +386,73 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
   // ── my swing ──
   /** The foe my swing at its hit frame is offered to: the nearest living one whose body's centre is in view and within
    *  the server's base reach plus my weapon's - the server judges the blow; this only names what I swung at. */
-  function swingTarget(eye, inView = null, over = WEAPON_REACH) {
+  function swingTarget(eye, inView = null, over = WEAPON_REACH, lookFwd = null) {
     const reach = foeTun(tun(), 'foes.partd.attack_range') + over;
+    // the server judges a blow by the same cone (foes.partd.attack_cone_deg) off the same look: a foe the screen shows but the
+    // cone excludes is a swing it must refuse, so one inside the cone is preferred and, with a look known, one outside is not offered
+    const cosCone = Math.cos((foeTun(tun(), 'foes.partd.attack_cone_deg') * Math.PI) / 180);
+    const ll = lookFwd ? Math.hypot(lookFwd[0], lookFwd[1], lookFwd[2]) : 0;
     let best = null, bestD = Infinity;
     for (const F of foes.values()) {
       if (F.dead || !F.feet || !F.drawn) continue;
       const h = enemyControllerHeight(F.idleH, F.basics?.behaviour);
       const c = [F.feet[0], F.feet[1] + h / 2, F.feet[2]];
-      const d = Math.hypot(c[0] - eye[0], c[1] - eye[1], c[2] - eye[2]);
+      const dx = c[0] - eye[0], dy = c[1] - eye[1], dz = c[2] - eye[2];
+      const d = Math.hypot(dx, dy, dz);
       if (d > reach || d >= bestD || (inView && !inView(c))) continue;
+      if (ll > 0 && d > 0 && (dx * lookFwd[0] + dy * lookFwd[1] + dz * lookFwd[2]) / (d * ll) < cosCone) continue;
       best = F; bestD = d;
     }
     return best;
+  }
+
+  /** The distance from my eye to the foe's centre and the angle between my look and it - the two numbers the server's reach
+   *  and cone judge a blow by (partd combat/resolve/attack.rs). Null when the look is unknown. */
+  function swingGeometry(F, eye, lookFwd) {
+    const h = enemyControllerHeight(F.idleH, F.basics?.behaviour);
+    const d = [F.feet[0] - eye[0], F.feet[1] + h / 2 - eye[1], F.feet[2] - eye[2]];
+    const dist = Math.hypot(d[0], d[1], d[2]);
+    if (!lookFwd || !(dist > 0)) return { dist: +dist.toFixed(2), angleDeg: null };
+    const ll = Math.hypot(lookFwd[0], lookFwd[1], lookFwd[2]) || 1;
+    const cos = (d[0] * lookFwd[0] + d[1] * lookFwd[1] + d[2] * lookFwd[2]) / (dist * ll);
+    return { dist: +dist.toFixed(2), angleDeg: +(Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI).toFixed(1) };
+  }
+  /** Every foe the server stands, as the screen holds it: its kind, distance from me in the server's metres, whether it is
+   *  drawn, whether its picture and unit loaded, who it targets and whether that is me. One row says why a foe that hurts
+   *  is not seen (no picture, no unit, no place) - the console's __serverFoes(). */
+  function describeFoes() {
+    const me = session?.serverPose ?? null, own = session?._ownEntity ?? null;
+    return [...foes.values()].map((F) => {
+      const r = F.row ?? {};
+      return {
+        id: F.id, pool: 'server', type: F.entity?.mobileType ?? r.foeType ?? null, dead: !!F.dead, health: F.entity?.health ?? null,
+        dist: me && Number.isFinite(r.x) ? +Math.hypot(r.x - me.x, (r.y ?? 0) - me.y, r.z - me.z).toFixed(1) : null,
+        drawn: !!F.drawn, hasBatch: !!F.batch, hasUnit: !!F.mobile, hasPicture: !!F.tex, known: !!F.basics,
+        target: F.words?.target ?? null, onMe: !!own && F.words?.target === own,
+      };
+    });
+  }
+  /** The server's row of me against my feet, in its metres: the drift the ghost the foes hunt stands at. */
+  function ownRowGap() {
+    const me = session?.serverPose, row = session?._goEntities?.get?.(session?._ownEntity);
+    return me && row && Number.isFinite(row.x) ? +Math.hypot(row.x - me.x, (row.y ?? 0) - me.y, row.z - me.z).toFixed(1) : null;
+  }
+  /** The console's whole readout (__serverFoes): every row, the rows hunting me whether drawn or not, the ghost's
+   *  gap, and the last landing on me - so a hurt with nothing on screen is read from evidence. */
+  function describe() {
+    const rows = describeFoes();
+    const attackers = rows.filter((f) => f.onMe).map(({ id, type, dist, drawn, hasPicture, health }) => ({ id, type, name: foeName(foes.get(id)?.entity), dist, drawn, hasPicture, health }));
+    return { foes: rows, attackers, ownRowGapM: ownRowGap(), lastHurt: hurt.last(), explained: hurt.explained() };
+  }
+  /** A refused blow kept with its geometry (the last REFUSALS_KEPT, by reason): one console paste of __serverFoes() then says
+   *  whether the reach or the cone refused it, and by how much. */
+  function noteRefusal(r, geo, extra) {
+    if (r?.status !== 'REJECTED') return;
+    const reason = r.reason | 0;
+    stats.refused[reason] = (stats.refused[reason] ?? 0) + 1;
+    const measured = Number.isFinite(r.serverDist) ? { serverDist: r.serverDist, serverLimit: r.serverLimit } : {};   // the server's own distance beside mine: which row the two disagreed on
+    stats.refusals.push({ reason, ...geo, ...measured, ...extra, at: Math.round(now()) });
+    if (stats.refusals.length > REFUSALS_KEPT) stats.refusals.shift();
   }
 
   /** The hit frame of my melee swing: a server foe under it takes the swing as an Attack intent, and the receipt plays
@@ -366,15 +460,16 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
    *  `onConnect` hears a blow that connected (the host's skill tally). */
   function swing(weapon, eye, lookFwd = null, inView = null, { onConnect = null } = {}) {
     if (!active() || !eye) return false;
-    const F = swingTarget(eye, inView, weapon?.kickInFlight ? kickReach(WEAPON_REACH) : WEAPON_REACH);
+    const F = swingTarget(eye, inView, weapon?.kickInFlight ? kickReach(WEAPON_REACH) : WEAPON_REACH, lookFwd);
     if (!F) return false;
+    const geo = swingGeometry(F, eye, lookFwd);   // what the server will judge, as the client saw it: kept with a refusal
     const item = weapon?.strikingWeapon ?? null;
     const state = weapon?.machine?.state ?? 'StrikeDown';
     const swingDir = Math.max(0, WEAPON_STATES.indexOf(state));
     F.blowKind = 'melee';
     playPlayerVoice(audio, playerEntity ? playerAttackGrunt(playerEntity, false, rolls) : null);
     Promise.resolve(session.sendAttack(F.id, weapon?.kickInFlight ? 0 : (item?.templateIndex ?? 0), swingDir, !!weapon?.kickInFlight))
-      .then((r) => receipt(F, r, { item, state, lookFwd, onConnect, kick: !!weapon?.kickInFlight }))
+      .then((r) => { noteRefusal(r, geo, { weapon: item?.templateIndex ?? 0, state, kick: !!weapon?.kickInFlight }); return receipt(F, r, { item, state, lookFwd, onConnect, kick: !!weapon?.kickInFlight }); })
       .catch(() => { stats.failed++; });
     return true;
   }
@@ -473,18 +568,24 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
    *  reached me, the miss sound at the foe on one that rolled nothing - nothing here rolls it; my health follows my row. */
   function blowLanded(l) {
     const wpn = l.spell > 0 ? { group: 'Weapons', templateIndex: l.spell - 1 } : null;
+    hurt.blow(l, foes.get(l.from));
     if (l.flags & 0x40) {
       const F = foes.get(l.from);
       if (F?.feet) audio?.play3d?.(enemyMissSound(wpn), [F.feet[0], F.feet[1] + 0.9, F.feet[2]], 1, { maxDistance: 16 });
       return;
     }
     riders.blow(l, foes.get(l.from));
+    // the referee's report: the server judges its own landing against the blow it rolled, so a client that reports
+    // nothing reads as silence and one that reports blows never dealt is kicked
+    if (l.damage > 0 && String(l.from ?? '').startsWith('foe:') && typeof session?.sendFoeHit === 'function') { session.sendFoeHit(l.from, l.damage); stats.hitsReported++; }
     audio?.playOneShot?.(hitSoundFor(wpn, rolls), PLAYER_HIT_VOLUME);
     if (l.damage > 0) { flashPlayerDamage(l.damage); playPlayerVoice(audio, playerEntity ? playerPainVoice(playerEntity, l.damage, rolls) : null); }
   }
 
   /** My own shaft that met its foe after its receipt left (ServerLanded via 7): `spell` is the poison the landing spent (0:
    *  none, the dose stays, as DFU keeps it on a miss), out[0] the shaft's damage on the foe; `damage` is 0, I took nothing. */
+  /** A magic round of my held rows (via 8): the daemon's word for a hurt no foe row explains. */
+  function effectsLanded(l) { hurt.effects(l); }
   function shaftLanded(l) {
     stats.lateShafts++;
     if ((l?.out?.[0] | 0) > 0) stats.lateHits++;
@@ -496,14 +597,24 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     lateBows.splice(i, 1);
   }
 
-  function foeDied({ foeId, killer } = /** @type {any} */ ({})) {
+  /** The server's word on a death: the kill is mine when the killer is my session, credited once; an assist (my blows
+   *  on it, the killing one another's) is said once; the pile the death left is remembered by its id, so the prompt on
+   *  it reads as the remains of this foe and not as a thing on the ground, until its row goes. */
+  function foeDied({ foeId, killer, assists, pileId, scene } = /** @type {any} */ ({})) {
+    const me = (id) => !!id && (id === session?._ownEntity || id === session?.id);
+    const mine = me(killer);
+    const assisted = !mine && Array.isArray(assists) && assists.some(me);
     const F = foes.get(String(foeId ?? ''));
+    if (pileId) piles.set(String(pileId), { foeId: String(foeId ?? ''), feet: F?.feet ? [...F.feet] : null, scene: scene ?? '', mine: mine || assisted });
     if (!F) return false;
     if (!F.dead) die(F);
-    const mine = !!killer && (killer === session?._ownEntity || killer === session?.id);
     if (mine && !F.credited) { F.credited = true; reportPlayerKill(F.entity, { kind: F.blowKind ?? 'melee' }); }
+    if (assisted && !F.assisted) { F.assisted = true; stats.assists++; say(t('net.go.foe.assist', 'You helped bring it down.')); }
     return mine;
   }
+
+  /** The foe whose death left the pile `id`, as the server said it, or null for a pile this host was not told of. */
+  function pileOf(id) { return piles.get(String(id ?? '')) ?? null; }
 
   /** The foe the target frame shows: the one my last blow struck while it lives and the bar's welcome lasts, else one
    *  winding up at me, else the nearest living one within my swing's reach of where the server has me. */
@@ -536,12 +647,29 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     for (const P of shots.values()) P.playout = createPlayout();
   }
 
-  function pileLost() {
-    if (!destroyed) say(pileLostWord());
+  /** My judgement on a beaten revenant the server holds kneeling: its fate ('kill' or 'spare') goes on the session's
+   *  door; a refusal is said in the server's words, an applied kill comes back as the foe's own death frame. */
+  function judge(foeId, word) {
+    if (!active() || typeof session?.sendRevenantAct !== 'function') return null;
+    const p = session.sendRevenantAct(String(foeId ?? ''), String(word ?? ''));
+    Promise.resolve(p).then((r) => { if (r?.status === ACTION_STATUS.REJECTED) say(revenantActWord(r.reason)); }).catch(() => {});
+    return p;
+  }
+
+  /** A restart took a pile I could have searched: the remains it lay under come down (nothing answers a search there
+   *  now) and the loss is said once, by the foe's name when its row is still mine to name. */
+  function pileLost(m) {
+    if (destroyed) return;
+    const F = m?.foeId ? foes.get(String(m.foeId)) : null;
+    if (F) dropCorpse(F);
+    stats.pilesLost.push({ pileId: String(m?.pileId ?? ''), foeId: String(m?.foeId ?? ''), scene: String(m?.scene ?? '') });
+    say(pileLostWord(F ? foeName(F.entity) : ''));
   }
 
   function destroy() {
+    setServerHostiles(null);
     if (destroyed) return;
+    serverHealWith(null);
     for (const F of foes.values()) { if (F.batch) renderer.destroyBillboardBatch(F.batch); F.gone = true; }
     for (const c of corpses) renderer.destroyBillboardBatch(c.batch);
     for (const P of shots.values()) { if (P.batch) renderer.destroyBillboardBatch(P.batch); P.gone = true; }
@@ -556,12 +684,72 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
   const listener = (ev) => { chained?.(ev); take(ev); };
   if (session) session.onWorldEntity = listener;
   const chainedLost = session?.onPileLost ?? null;
-  const lostListener = (m) => { chainedLost?.(m); pileLost(); };
+  const lostListener = (m) => { chainedLost?.(m); pileLost(m); };
   if (session) session.onPileLost = lostListener;
   for (const e of session?.worldEntities ?? []) take({ entity: e });
 
   const cast = (sp, eye, dir, token, o) => (active() ? casts.cast(sp, eye, dir, token, o) : false);
   refuseLocalHealsWhen(active, say);
+  // a finished rest: the server raises my health and magicka and says the result on the receipt - the one heal it serves, and
+  // the only road for a rest indoors, where my row is a parked ghost with no percent to follow
+  // THE RECEIPT LAYS THE POOLS the moment it arrives (playerHeal.js applyHealReceipt): the server's whole-point health,
+  // its magicka, the fatigue it hands my own pool, the gold it took mirrored off my purse, and its numbers said
+  const lay = (rc) => applyHealReceipt(playerEntity, rc, { spendGold: (n) => deductGold(playerEntity, n), say, maxFatigueOf: maxFatigue });
+  // a refused heal says why (the receipt's reason, or the general line for one with no words) - the one sayer, so the door that
+  // asked says nothing of the receipt it gets back - and is counted with the swings' refusals for the host's readout
+  const refusedHeal = (rc, what) => {
+    if (destroyed || rc?.status !== 'REJECTED') return;
+    stats.refused[rc.reason | 0] = (stats.refused[rc.reason | 0] ?? 0) + 1;
+    stats.refusals.push({ reason: rc.reason | 0, what, at: Math.round(now()) });
+    say(healRefusalWord(rc.reason) ?? localHealRefusal());
+  };
+  // the receipt comes back to the asker (a refused batch of hours is queued again there). A batch of hours the server refuses
+  // on its clock is no refusal to say or count: the asker flushes it again, and a rest that outpaces the clock would otherwise
+  // say the cooldown line at every flush for its whole length
+  const hoursWait = (kind, rc) => kind === REST_KIND.HOURS && rc?.status === 'REJECTED' && rc.reason === ActionReason.COOLDOWN;
+  if (typeof session?.sendRest === 'function') serverRestWith((kind, hours = 0) => {
+    if (!active()) return false;
+    return Promise.resolve(session?.sendRest?.(kind, hours)).then((rc) => {
+      if (destroyed) return false;
+      if (rc?.status === 'APPLIED') lay(rc);
+      else if (!hoursWait(kind, rc)) refusedHeal(rc, 'rest');
+      return rc ?? false;
+    }).catch(() => false);
+  });
 
-  return { active, frame, batches, drawMeshes, swing, swingTarget, shoot, shotTarget, receipt, cast, selfLanded: (l) => casts.selfLanded(l), foeDied, blowLanded, shaftLanded, restored, pileLost, target, destroy, take, foes, shots, corpses, stats, riders };
+  // a restorative potion drunk: the server finds the bottle on my stored sheet, spends one and answers my pools; the bottle
+  // leaves my pack only when it says APPLIED, so a refused drink costs nothing
+  if (typeof session?.sendPotion === 'function') serverPotionWith(async (bottle) => {
+    if (!active()) return false;
+    try {
+      const rc = await session.sendPotion({ itemId: typeof bottle?.uid === 'string' ? bottle.uid : '', recipeKey: bottle?.potionRecipeKey ?? 0 });
+      if (destroyed || rc?.status !== 'APPLIED') { refusedHeal(rc, 'potion'); return false; }
+      lay(rc);
+      return true;
+    } catch { return false; }
+  });
+
+  // every other heal (a meal, a bandage, a stone, a guild's service, a worn regeneration, a power, a foraged food, a drink, a
+  // travel's nights, the arena, a candle): the client names what it used, the server decides the amount from its own
+  // tables and the stored sheet, spends it, and answers my pools; the site hears the receipt and spends its own copy then,
+  // or hears the refusal's reason
+  if (typeof session?.sendHeal === 'function') serverHealWith(async (source, ask) => {
+    if (!active()) return false;
+    try {
+      const rc = await session.sendHeal(source, ask);
+      if (destroyed) return false;
+      if (rc?.status === 'REJECTED') { refusedHeal(rc, 'heal'); return rc; }
+      if (rc?.status !== 'APPLIED') return false;
+      // the receipt names the source the server served (0 for a rest or a potion): one that is not the source asked is
+      // another ask's answer or a server that served something else, and lays nothing here
+      if (rc.healSource > 0 && rc.healSource !== source) { stats.healMismatch = (stats.healMismatch ?? 0) + 1; console.warn('[go] a heal receipt names another source', { asked: source, served: rc.healSource }); return false; }
+      if (source !== HEAL.SPEND) lay(rc);   // a spend's answer is the pool after the price, already paid here
+      return rc;
+    } catch { return false; }
+  });
+  const flushHeals = () => flushQueuedHeals(now());
+  // a cast priced here that the server never saw: its price goes to the daemon's pool so the row word never refunds it
+  const spend = (cost) => (active() ? askServerSpend(cost) : false);
+
+  return { active, frame, flushHeals, spend, describeFoes, describe, noteOwnHealth: () => hurt.frame(), restood: () => hurt.restood(), effectsLanded, batches, drawMeshes, swing, swingTarget, shoot, shotTarget, receipt, cast, selfLanded: (l) => casts.selfLanded(l), foeDied, pileOf, blowLanded, shaftLanded, restored, pileLost, judge, target, destroy, take, foes, shots, corpses, piles, stats, riders };
 }

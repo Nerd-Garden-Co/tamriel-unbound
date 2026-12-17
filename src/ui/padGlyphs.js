@@ -55,9 +55,12 @@ export function padFamilyOfId(id) {
   return 'xbox';
 }
 
-/** The family to draw for a pad: the override when one is set, else the id's. */
-export function padFamilyOf(id, override = null) {
-  return PAD_FAMILIES.includes(override) ? override : padFamilyOfId(id);
+/** The family to draw for a pad: the override when one is set, else the id's - except on a Steam Deck (`host`
+ *  'deck', systems/deckHost.js), where an id that says nothing (Steam Input's Xbox pad) is the Deck's own controls. */
+export function padFamilyOf(id, override = null, host = null) {
+  if (PAD_FAMILIES.includes(override)) return override;
+  const fam = padFamilyOfId(id);
+  return host === 'deck' && fam === 'xbox' ? 'deck' : fam;
 }
 
 let _family = null;

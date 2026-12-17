@@ -18,7 +18,7 @@ import { createWindfall, windfallOn, windfallSettings, windfallStatusText, windf
 import { createWindfallEffects, windfallAudio } from '../systems/windfallEffects.js';
 import { WindfallParticles, WINDFALL_PICTURES } from '../render/windfallParticles.js';
 import { windfallUniforms, windfallAnchorAfterShift } from '../render/windfallSway.js';
-import { dateFromClassicMinutes, seasonValue, SEASONS } from '../systems/gameDate.js';
+import { dateFromClassicMinutes, seasonAt, SEASONS } from '../systems/gameDate.js';   // WEATHER-COORD: the one season reader
 import { getNatureArchive, SEASON as CLIMATE_SEASON } from '../world/climateSwaps.js';
 import { getWorldClimateSettings } from '../formats/mapsFile.js';
 
@@ -108,7 +108,7 @@ export function createWindfallHost({ gl = null, enhanced = false, engine = defau
     const dt = Math.max(0, Number(f.dt) || 0);
     const minutes = Math.floor(f.minutes ?? 0);
     const date = dateFromClassicMinutes(minutes);
-    const season = seasonValue(date);
+    const season = seasonAt(minutes);
     const climate = f.climate ?? 0;
     const wf = model.tick({
       dt, outside: !!f.outside, weather: f.weather, date, minuteOfDay: date.hour * 60 + date.minute, absoluteDay: Math.floor(minutes / 1440),

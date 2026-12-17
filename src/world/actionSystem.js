@@ -493,6 +493,7 @@ constructor(collider, { damagePlayer = null, drainMagicka = null, castSpell = nu
     // ActivateLockUnlock sound on success
     this.onLockpickTally = null;
     this.onLockpickResult = null;
+    this.onLockpickAttempt = null;   // LOCKPICK: onLockpickAttempt(o) - a host's pick stands in for the roll; null, the roll's
     // WAVE D: onFlatMoved(o) - a MOVE-flag FLAT reached a new pose.
     // The host owns the billboard, so it owns the draw; this system
     // owns the tween. Fires on every advance and on a restore settle,
@@ -1285,6 +1286,7 @@ constructor(collider, { damagePlayer = null, drainMagicka = null, castSpell = nu
    *  the skill level. No lockpick ITEM is required - DFU checks no
    *  inventory. */
   attemptLockpicking(o) {
+    if (this.onLockpickAttempt) { const r = this.onLockpickAttempt(o); if (r != null) return r; }   // LOCKPICK: the pick's attempt, where a host wires one
     if (o.state === 'forward' || o.state === 'reverse') return false;   // IsMoving
     const skill = this._lockpickSkill();
     if (o.failedSkillLevel === skill) return false;   // the retry gate (:157) - == exactly, so a skill moved EITHER way re-opens it

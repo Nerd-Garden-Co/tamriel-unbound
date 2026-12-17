@@ -1,7 +1,7 @@
 // @ts-check
 // M2-9 (MODS2-PLAN row M2-9): SKULDUGGERY - A THIEF OVERHAUL 1.1.1 (Ralzar, vendor/skulduggery) and
-// TRESPASSER 1.2.1 (RedRoryOTheGlen, vendor/trespasser) - THE DOOR. Both laws stand beside the held lockpick law
-// (held: thieving-lockpick) and read this one switch: the pack's own
+// TRESPASSER 1.2.1 (RedRoryOTheGlen, vendor/trespasser) - THE DOOR. Both laws stand beside the lockpick law
+// (its id thieving-lockpick, shipped 2026-12-13) and read this one switch: the pack's own
 // ruleset row (: skulduggery.enabled / trespasser.enabled, never a player row) AND the hold's
 // lockpickOn(). Held, neither runs - DFU's own formulas, doors and crimes stand.
 import { tune as tuneS } from './skulduggery/skulduggeryTunables.js';

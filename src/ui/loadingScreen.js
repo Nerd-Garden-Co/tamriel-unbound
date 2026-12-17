@@ -195,7 +195,7 @@ export function syncLoading(busy, { place: placeOf = () => '', line: lineOf = ()
     paintAside();
   }
   if (!busy) {
-    if (framed) { const h = framed; framed = null; h.end(); }   // the slot first (the documented loading-slot invariant)
+    if (framed) { const h = framed; framed = null; h.end(); }   // the slot first (the design notes: THE SLOT IS EMPTIED...)
     return;
   }
   // a hold its ceiling let go stays let go for the rest of this move - the flag is stuck, and the screen is not

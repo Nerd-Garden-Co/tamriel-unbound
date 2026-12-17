@@ -50,7 +50,7 @@ order." when nothing matches. "Sorry, I don't have the capacity to take new orde
 ## What the port takes (DIRECTIVE 42 ruling (b): the ORDER SERVICE)
 
 The law above is restated on the port's own recipes, materials and shops as `src/net/orders/` and its
-Rust twin `crates/tuo-net-law/src/orders/` the design notes): orders are
+Rust twin `crates/tuo-net-law/src/orders/` (the design notes): orders are
 server-authoritative and escrowed, human crafters claim and craft them, a shop's own smith makes an
 order unclaimed a week for a set fee by material tier (less when the buyer supplied the materials), and
 the smith buys the inputs it was not given through the trade routes (Wanderfall's road caravans, the

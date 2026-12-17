@@ -4,6 +4,7 @@
 // PVP_ROUTES (403 `withheld` while the ruleset holds `pvp`) and behind the sea family's `sea-trade` door; phase A's
 // door shape over the same `call`. The held `wanted` board (naval-extras) keeps its own paths - none here.
 import { call, storedSession, serviceBase, ACCOUNT_ACT_WAIT_MS } from '../accountClient.js';
+import { cutoverPost } from './seaCutover.js';   // a family the service answers sea-cutover is not asked again this session
 
 export const SEA_WAR_PATHS = Object.freeze({
   list: '/v1/sea/war/list',
@@ -38,5 +39,5 @@ export function accountSeaWar({ fetch, storage, waitMs = ACCOUNT_ACT_WAIT_MS }) 
     const s = storedSession(storage);
     return s ? call({ fetch: (url, init) => fetch(url, { ...init, signal: wait() }), base: serviceBase(storage), secret: s.secret }, path, body) : { ok: false, error: 'no-session' };
   };
-  return seaWarDoorOver(post, () => storedSession(storage)?.id ?? null);
+  return seaWarDoorOver(cutoverPost(post), () => storedSession(storage)?.id ?? null);
 }

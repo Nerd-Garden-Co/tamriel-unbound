@@ -5,19 +5,20 @@ format — 11025 Hz unsigned 8-bit mono, DAGGER.SND’s parameters (`src/formats
 The gun lab’s sounds were removed with the guns.
 
 The `naval-*.wav` files are ours outright too: the sea fight's guns, strikes,
-barrels, grapnels and gun carriages - the naval-combat design notes), built by `tools/navalSfx.mjs`
+barrels, grapnels and gun carriages (the design notes), built by `tools/navalSfx.mjs`
 from the same kit (`tools/sfxSynth.mjs`) and the same bake. DAGGER.SND has the
 splashes, the bell and the fire the naval host also plays; it has no cannon.
 
 The `climb-*.wav` files are ours outright as well: the climb's hands on stone,
 boots on the wall, the haul over a sill, the rush of a leap and the grit coming
-away - the parkour design notes, CLIMB4), built by `tools/climbSfx.mjs` from
+away (the design notes, CLIMB4), built by `tools/climbSfx.mjs` from
 the same kit and the same bake. DAGGER.SND has a body falling and the stride; it
 has no hand on stone.
 
 The `gather-*.wav` files are ours outright as well: the gathering professions' axe in a trunk, the tree's groan and its
 fall, a pick on stone and on ore, a vein's rubble, hands among leaves, a herb pulled, the knife through hide, the net
-thrown, landing, tugged and hauled, and the chimes of a clean finish and a rank - the professions design notes, section 44, GATHER-FEEL), built by `tools/gatherSfx.mjs` from the same kit and the same bake. DAGGER.SND has hits, a
+thrown, landing, tugged and hauled, and the chimes of a clean finish and a rank (the design notes
+section 44, GATHER-FEEL), built by `tools/gatherSfx.mjs` from the same kit and the same bake. DAGGER.SND has hits, a
 parry, a splash and a lock's click, which the acts borrowed; it has no axe in wood, no pick on stone, no leaves and no
 tree coming down.
 

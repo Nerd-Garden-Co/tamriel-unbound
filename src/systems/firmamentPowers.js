@@ -45,7 +45,7 @@ import { registerMagicRoundHook } from './worldTick.js';
 import { registerAbsorptionChance } from './absorption.js';
 import { pendingPlayerBlow } from './sigil/sigilSetPowers.js';   // the door's one law of what a foe's blow is
 import { foeGroup } from './loot/lootPowers.js';   // the loot's one foe group
-import { healMine, manaMine } from './playerHeal.js';
+import { healMine, manaMine, localHealsRefused } from './playerHeal.js';
 import { playerDoor } from './playerDoor.js';
 import { setOnlineLayerExtra, renownHpOf, renownMpOf } from './renownLayer.js';
 import { weaponSkillUsed } from '../characters/weapons.js';
@@ -195,6 +195,7 @@ export function firmamentKill(foe) {
 export function firmamentRound(entity) {
   if (!mine(entity)) return;
   firmamentLayer(entity);
+  if (localHealsRefused()) return;   // online the server pays the round on its own sheet (partd sky.rs pay_round)
   const c = fight(entity);
   if (c.hpRegen && entity.health > 0 && entity.health < entity.maxHealth) healMine(entity, (entity.maxHealth * c.hpRegen) / 1000);
   if (c.mpRegen && entity.magicka < entity.maxMagicka) manaMine(entity, (entity.maxMagicka * c.mpRegen) / 1000);

@@ -218,6 +218,7 @@ export function createGoQuestWire({ session, foes, machine, tunables = null, now
     const id = String(e.foeId ?? '');
     const b = bound.get(id);
     if (b) { b.host.dead = true; return; }   // its behaviour drains the quest's queues, counts the kill and hands the items on the next frame
+    if (e.questOwner && e.questOwner === session?._ownEntity) return;   // my own wave's body, not yet bound here (its replay binds it): never counted as a partner's kill
     const mw = e.questName ? memberWaves.get(e.questUid) : null;
     if (!mw || mw.credited.has(id)) return;   // no wave my party was told of: a stranger's foe
     mw.credited.add(id);

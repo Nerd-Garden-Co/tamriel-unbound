@@ -93,7 +93,7 @@ uniform vec4 uConceal;   // INVIS-LOOK: ECV1's record - the mode, the opacity, t
 uniform vec2 uSpan;      // INVIS-LOOK: the sub-rect of the RT the picture fills
 uniform vec2 uOrigin;    // MWNPC2: where that sub-rect starts - a batched body's tile (0,0 for the corner every lone pass draws in)
 uniform float uHitFlash;   // HITFLASH1: a Morrowind body struck
-// MWNPC5 (design notes): A FOE'S TELLS ON ITS BODY - the three the billboard shader
+// MWNPC5 (the design notes): A FOE'S TELLS ON ITS BODY - the three the billboard shader
 // draws on a foe that this quad did not: the wind-up's glint (TELL2), the elite's glow, outline and embers (ELITE FOES),
 // and the burn or the portal's gathering (DISSOLVE). The colour terms are the billboards' own (GLINT_GLSL,
 // ELITE_GLOW_GLSL); the texel reads - the outline, the embers, the grain - are their twins inside the picture's TILE, so

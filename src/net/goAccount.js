@@ -7,6 +7,7 @@ import { accountBase, storedSession, keepSession, forgetSession, SERVICE_KEY, GO
 import { PASSWORD_MIN_LEN } from './handleShape.js';
 import { BUILT_CHANNEL, serverOverrideAllowed } from './builtServices.js';
 import { viaShell } from './shellDoors.js';
+import { t } from '../systems/textManager.js';
 
 export const GO_ACCOUNT_URL_KEY = GO_LEGACY_ACCOUNT_URL_KEY;   // goReports.js still reads the base here
 export const GO_SESSION_KEY = GO_LEGACY_SESSION_KEY;
@@ -14,25 +15,25 @@ export const GO_CHARACTER_KEY = 'tuo.go.character';       // the character this 
 
 /** The refusal codes the service speaks, in the player's words. Unknown codes fall back to a neutral line. */
 export const GO_ACCOUNT_TEXT = Object.freeze({
-  'username-invalid': 'A username is 3 to 24 letters, digits, underscores, dots or hyphens.',
-  'password-weak': `A password is at least ${PASSWORD_MIN_LEN} characters and not a common one.`,   // the service's own floor (shape.go PasswordMinPoints)
+  get 'username-invalid'() { return t('go.account.usernameInvalid', 'A username is 3 to 24 letters, digits, underscores, dots or hyphens.'); },
+  get 'password-weak'() { return t('go.account.passwordWeak', 'A password is at least {min} characters and not a common one.', { min: PASSWORD_MIN_LEN }); },   // the service's own floor (shape.go PasswordMinPoints)
   get 'password-breached'() { return REFUSALS['password-breached']; },   // onboarding answers a breached word before a weak one: the account door's sentence, in the player's language
-  'username-taken': 'That username is already taken.',
-  'name-invalid': 'A character name is 2 to 24 letters; single spaces, apostrophes and hyphens may sit inside it.',
-  'name-reserved': 'That name is reserved.',
+  get 'username-taken'() { return t('go.account.usernameTaken', 'That username is already taken.'); },
+  get 'name-invalid'() { return t('go.account.nameInvalid', 'A character name is 2 to 24 letters; single spaces, apostrophes and hyphens may sit inside it.'); },
+  get 'name-reserved'() { return t('go.account.nameReserved', 'That name is reserved.'); },
   get 'name-refused'() { return REFUSALS['name-refused']; },
-  'name-taken': 'That name is already taken.',
-  'bad-choice': 'That race, gender or class is not available.',
-  'character-limit': 'This account has reached its character limit.',
-  'characters-over-cap': 'This character stands past the number of online characters an account may hold. Delete one, or wait for the cap to rise.',   // ACCOUNT-1
-  'rate-limited': 'Too many accounts were made from this address. Try again later.',
-  'no-such-character': 'That character does not exist.',
-  'account-banned': 'This account is banned.',
-  unauthorized: 'Your session has ended. Sign in again.',
-  'invalid credentials': 'The username or password is wrong.',
-  network: 'The account service could not be reached.',
+  get 'name-taken'() { return t('go.account.nameTaken', 'That name is already taken.'); },
+  get 'bad-choice'() { return t('go.account.badChoice', 'That race, gender or class is not available.'); },
+  get 'character-limit'() { return t('go.account.characterLimit', 'This account has reached its character limit.'); },
+  get 'characters-over-cap'() { return t('go.account.charactersOverCap', 'This character stands past the number of online characters an account may hold. Delete one, or wait for the cap to rise.'); },   // ACCOUNT-1
+  get 'rate-limited'() { return t('go.account.rateLimited', 'Too many accounts were made from this address. Try again later.'); },
+  get 'no-such-character'() { return t('go.account.noSuchCharacter', 'That character does not exist.'); },
+  get 'account-banned'() { return t('go.account.accountBanned', 'This account is banned.'); },
+  get unauthorized() { return t('go.account.unauthorized', 'Your session has ended. Sign in again.'); },
+  get 'invalid credentials'() { return t('go.account.invalidCredentials', 'The username or password is wrong.'); },
+  get network() { return t('go.account.network', 'The account service could not be reached.'); },
 });
-export const goAccountText = (code) => GO_ACCOUNT_TEXT[code] ?? 'The account service refused that.';
+export const goAccountText = (code) => GO_ACCOUNT_TEXT[code] ?? t('go.account.refused', 'The account service refused that.');
 
 /** The one base with nothing stored: the build's, else the box's. */
 export const BUILT_GO_ACCOUNT = accountBase(null);

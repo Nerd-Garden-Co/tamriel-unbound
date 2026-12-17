@@ -78,9 +78,10 @@ import { viaShell } from './shellDoors.js';   // the desktop's game window reach
  *  ACC0's whole argument is that they deploy apart - a player pointing
  *  at a test relay has not moved their account. */
 export const DEFAULT_ACCOUNT_SERVICE = 'https://tamriel-unbound-accounts.tamrielunbound.workers.dev';
-/** The Go box's account service for a build that bakes none; a placeholder domain, as net/online.js DEFAULT_GATEWAY.
- *  DEFAULT_ACCOUNT_SERVICE above is the Cloudflare backup's now, dialed only with `cloudflare-backup` lifted. */
-export const DEFAULT_ACCOUNT_URL = 'https://play.tamriel-unbound.example';
+/** The Go box's account service for a build that bakes none: the realm's own domain (tuo-infra env.prod.env
+ *  TUO_ENV_ACCOUNT_URL), as net/online.js DEFAULT_GATEWAY. DEFAULT_ACCOUNT_SERVICE above is the Cloudflare backup's
+ *  now, dialed only with `cloudflare-backup` lifted. */
+export const DEFAULT_ACCOUNT_URL = 'https://tamrielunbound.online';
 
 /** The bounds the SERVICE enforces, restated here for the field caps
  *  alone. `password.js` PASSWORD_MIN/MAX and `guestName.js` HANDLE_RE
@@ -643,6 +644,8 @@ const REFUSAL_WORDS = {
   'seats-cutover': () => t('account.refusal.seatsCutover', 'That part of the realm is not open yet.'),
   'orders-cutover': () => t('account.refusal.ordersCutover', 'That part of the realm is not open yet.'),
   'endurance-cutover': () => t('account.refusal.enduranceCutover', 'That part of the realm is not open yet.'),
+  'sea-cutover': () => t('account.refusal.seaCutover', 'The realm does not keep the sea guild books yet.'),
+  'ql-cutover': () => t('account.refusal.qlCutover', 'The realm does not pay that grant yet.'),
   'writ-rate': () => t('account.refusal.writRate', 'You have done as much with writs and commissions as an hour allows ({posts} posted, {acts} other acts). Try again later.', { posts: WRIT_POSTS_MAX, acts: WRIT_OPS_MAX }),
   'writ-busy': () => t('account.refusal.writBusy', 'The counting-house is still settling your last writ.'),
   'guild-writs-max': () => t('account.refusal.guildWritsMax', 'A guild may have {max} writs posted at once.', { max: GUILD_WRITS_MAX }),

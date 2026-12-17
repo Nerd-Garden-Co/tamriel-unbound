@@ -6,6 +6,7 @@ import { GUILD_RANK_MASTER, GUILD_RANK_OFFICER, guildRankOk } from '../guild/gui
 import { WILD_INSURE_DIVISOR, WILD_INSURE_SETTLE_S, WILD_INSURE_ASK_MAX } from '../../systems/wild/wildInsureLaw.js';
 import { SEA_CONTRACT_TUNABLES, seaHolderOk } from './seaContractLaw.js';
 import { seaGoodById, GOOD_CLASS } from '../../systems/sea/seaGoods.js';
+import { seaCutoverText } from './seaCutover.js';
 import { t } from '../../systems/textManager.js';
 
 export const SEA_BOOK_TUNABLES = Object.freeze({
@@ -143,6 +144,7 @@ export const SEA_BOOK_TEXT = Object.freeze({
   noGuild: () => t('sea.book.noGuild', 'You are in no guild.'),
   held: (n, good) => t('sea.book.held', '{n} {good}', { n, good }),
   refusal: (why) => ({
+    'sea-cutover': seaCutoverText(),
     'sea-off': t('sea.refuse.off', 'The sea trade is not open.'), 'sea-guild': t('sea.refuse.guild', 'You are in no guild.'), 'sea-good': t('sea.refuse.good', 'The house keeps no such goods.'),
     'sea-units': t('sea.refuse.units', 'Not that many.'), 'sea-warehouse-full': t('sea.refuse.warehouseFull', 'The house holds as much of that as it may.'), 'sea-warehouse-ports': t('sea.refuse.warehousePorts', 'Your guild keeps houses at as many ports as it may.'),
     'sea-warehouse-short': t('sea.refuse.warehouseShort', 'The house does not hold that much.'), 'sea-rank': t('sea.refuse.rank', 'Your rank may not.'), 'sea-dues': t('sea.refuse.dues', 'Dues are a whole share up to the cap.'),

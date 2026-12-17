@@ -9,6 +9,7 @@
 
 import { CLOUD_SHADOW_GLSL } from './cloudShadow.js';   // EE5 / VC4: the cloud shadow's reader - VC6c's one home, shared with the air pass's shafts
 import { BAYER_GLSL, DISSOLVE_GLSL } from './orderedDither.js';   // the mesh shader's dissolve over the port's one bayer4
+import { lptDebugTexture, LPT_BRIGHT_GAIN } from './lptDebug.js';   // TEMPORARY: the black-tree diagnostic
 import { LPT_FS_HEAD, LPT_FS_KEEP, LPT_FS_TEXEL } from './lowPolyTreesGlsl.js';   // a low-poly tree's fragment half, both lanes' billboard shaders
 import { FOG_GLSL } from './fogGlsl.js';
 import { WINDFALL_SWAY_GLSL, windfallLawOn, swayShare } from './windfallSway.js';   // Windfall's vertex wind - the flora's lean while the mod is on
@@ -227,6 +228,7 @@ export class Renderer extends RendererBase {
     if (!keys) this._texKeysByBase.set(base, keys = new Set());
     keys.add(key);
     (this._texBaseOf ??= new Map()).set(key, base);   // FIELD BUGS PLACE-LRU (a bare prototype's too, as _placeholders)
+    (this._texDims ??= new Map()).set(key, [color32.width, color32.height]);   // TEMPORARY whatIsThis probe: the size a read-back needs
     this._texGen++;   // cached sub-mesh lookups refresh
     return tex;
   }
@@ -2110,7 +2112,11 @@ export class Renderer extends RendererBase {
   _uploadOcean(L, o) {
     const gl = this.gl;
     gl.uniform1i(L.ocean, o ? 1 : 0);
-    if (!o) { if (this._trailOn) { gl.uniform1i(L.trailOn, 0); this._trailOn = false; } return; }
+    if (!o) {
+      if (this._trailOn) { gl.uniform1i(L.trailOn, 0); this._trailOn = false; }
+      gl.uniform1i(L.trail, WATER_TRAIL_UNIT);   // left at unit 0 it shares the terrain's array texture there, and every draw of the program is refused
+      return;
+    }
     const r = this._ripples;
     gl.uniform1i(L.oceanLod, this.waterSimple ? 0 : (o.lod ?? 1));
     gl.uniform1f(L.swellOpen, o.swellOpen);
@@ -2908,6 +2914,7 @@ export class Renderer extends RendererBase {
   _drawLowPolyTrees() {
     this._close2D();   // a draw closes the 2D run first (drawBillboards has; this says so of itself)
     const gl = this.gl, f = this._lpt, L = this.bbLpt ?? NO_LPT_LOCS;
+    this._lptLast = f;   // TEMPORARY lptDebug: drawBillboards clears _lpt at its end, so a console call between frames reads this
     gl.uniform1f(L.uMesh, 1);
     this._uploadLptCut(1);
     const ld = this._lightDir;   // the sun's direction, toward it (the mesh path's uLightDir); its share by its scale (AUDIT LPT A2)
@@ -2918,6 +2925,8 @@ export class Renderer extends RendererBase {
     this._bindVao(f.gpu.vao);
     this._bindEmission(this._blackTex);   // a tree glows nowhere
     let lastAlpha = -1, lastCull = 0, lr = -1, lg = -1, lb = -1;
+    const dbg = this._lptDebugMode !== 'off' && this._lptDebugMode !== 'bright' ? this._lptDebugMode : null;   // TEMPORARY black-tree diagnostic (render/lptDebug.js)
+    const gain = this._lptDebugMode === 'bright' ? LPT_BRIGHT_GAIN : 1;
     for (const run of f.runs) {
       if (!run.drawCount) continue;
       f.gpu.pointInstances(run.drawStart);
@@ -2925,11 +2934,12 @@ export class Renderer extends RendererBase {
       gl.uniform2f(this.bbUSize, run.size[0], run.size[1]);
       gl.uniform1f(this.bbUSway, swayShare(run, windfallLawOn(this._windfall)));   // the mod's mask under its law (the far picture's)
       for (const sub of run.subs) {
-        if (!sub.tex) continue;
-        this._bindTex0(sub.tex);   // PERF-TEX3: unit 0 through its helper, the shadow kept
-        if (sub.alpha !== lastAlpha) { gl.uniform1f(L.uMeshAlpha, sub.alpha); lastAlpha = sub.alpha; }
-        const [r, g, b] = sub.color;
-        if (r !== lr || g !== lg || b !== lb) { gl.uniform3f(L.uMeshColor, r, g, b); lr = r; lg = g; lb = b; }
+        if (!sub.tex && !dbg) continue;
+        this._bindTex0(dbg === 'atlas' ? (sub.tex ?? lptDebugTexture(this, 'missing', null)) : dbg ? lptDebugTexture(this, dbg, sub.atlas ?? null) : sub.tex);   // PERF-TEX3: unit 0 through its helper, the shadow kept
+        const alpha = dbg ? 0 : sub.alpha;   // debug: every card opaque, so the whole mesh shows
+        if (alpha !== lastAlpha) { gl.uniform1f(L.uMeshAlpha, alpha); lastAlpha = alpha; }
+        const [r, g, b] = dbg === 'color' || dbg === 'atlas' ? [1, 1, 1] : sub.color;
+        if (r !== lr || g !== lg || b !== lb) { gl.uniform3f(L.uMeshColor, r * gain, g * gain, b * gain); lr = r; lg = g; lb = b; }
         if (sub.cull !== lastCull) { if (sub.cull === 2) gl.enable(gl.CULL_FACE); else gl.disable(gl.CULL_FACE); lastCull = sub.cull; }
         gl.drawElementsInstanced(gl.TRIANGLES, sub.count, gl.UNSIGNED_INT, sub.offset, run.drawCount);
         this.stats.draws++;

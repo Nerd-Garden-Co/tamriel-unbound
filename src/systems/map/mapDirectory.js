@@ -24,7 +24,10 @@
 // the quest system's LocationId -> MapId link, which costs a
 // readLocationIdFast per location (~25ms in DFU's own note).
 
-import { getMapPixelID } from '../../formats/mapsFile.js';
+import { getMapPixelID, LOCATION_TYPES } from '../../formats/mapsFile.js';
+
+/** The places the map shows from the first minute: cities. Every other place waits to be found (walked into, a quest's, a map's). */
+export const KNOWN_AT_START = Object.freeze(new Set([LOCATION_TYPES.TownCity]));
 
 /** ContentReader.EnumerateMaps (:318-356). Returns Map<pixelId,
  *  MapSummary>. */
@@ -46,7 +49,7 @@ export function buildMapDict(maps) {
         dungeonType: mapTable.dungeonType,
         // C#'s own TODO kept: GraveyardForgotten locations that
         // start discovered in classic are not accounted for here.
-        discovered: !!mapTable.discovered,
+        discovered: !!mapTable.discovered && KNOWN_AT_START.has(mapTable.locationType),
       };
       // Dictionary.Add's ArgumentException arm (:351-354).
       if (mapDict.has(summary.id)) {

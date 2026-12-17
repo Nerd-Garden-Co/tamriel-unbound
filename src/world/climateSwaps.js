@@ -23,7 +23,7 @@
 // API ClimateBaseType values (Desert 0 / Mountain 100 / Temperate 300 /
 // Swamp 400) directly - the exact integers DFU's conversion produces.
 
-import { SEASONS, seasonValue, dateFromClassicMinutes } from '../systems/gameDate.js';
+import { SEASONS, seasonValue, seasonAt } from '../systems/gameDate.js';
 
 export const SEASON = { Summer: 0, Winter: 1, Rain: 2 };
 
@@ -47,7 +47,7 @@ export function climateSeasonFromDate(date) {
 /** The same law off the port's one clock (worldTick's classic minute
  *  count) - what DaggerfallUnity.WorldTime.Now.SeasonValue reads. */
 export function climateSeasonFromMinutes(classicMinutes) {
-  return climateSeasonFromDate(dateFromClassicMinutes(classicMinutes));
+  return seasonAt(classicMinutes) === SEASONS.Winter ? SEASON.Winter : SEASON.Summer;   // WEATHER-COORD: through the one season reader (the served season online)
 }
 
 /**

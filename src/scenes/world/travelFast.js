@@ -9,7 +9,7 @@ import { setSyntheticTimeIncrease } from '../../systems/effectBroker.js';
 import { hudFade } from '../../ui/fadeLayer.js';
 import { ActionTextBox } from '../../ui/actionText.js';
 import { maxFatigue } from '../../systems/statMods.js';
-import { refuseLocalHeal } from '../../systems/playerHeal.js';
+import { refuseLocalHeal, healsServed, applyHeal, HEAL } from '../../systems/playerHeal.js';
 import { racialSunAverse } from '../../systems/vampirism.js';
 import { clearTravelHint, hintTravel } from '../../net/travelHint.js';
 import { careerSunAverse } from '../../systems/passiveSpecials.js';
@@ -68,7 +68,8 @@ export function makeTravelFast(cx) {
     if (typeof pick.besideAt !== 'function' && cx.wagonRiders?.seated()) { cx.tvSay(TRAVEL_VIEW_TEXT.rider); hudFade.clearFade(); return false; }
     const wildTrip = cx.wildTravelGate(pick.pixel, computed?.piecesCost ?? 0);   // WILD3: never into or out of the open zone; inside it, the fee and the wait
     if (!wildTrip.ok) { hudFade.clearFade(); return false; }
-    if (!cx.travelGroupHost?.landingExempt(pick) && !cx.exploredTravelGate(pick.pixel).ok) { hudFade.clearFade(); return false; }   // FOG OF WAR: a fast journey, the party's too, lands only where I have been or read of; GT0 W2: a wagon's rider is carried
+    const taxi = !!cx.travelGroupHost?.landingExempt(pick) || !!opts?.immersive;   // a wagon's rider, or a driver's or a captain's trip: carried, not walked
+    if (!taxi && !cx.exploredTravelGate(pick.pixel).ok) { hudFade.clearFade(); return false; }   // FOG OF WAR: a fast journey, the party's too, lands only where I have been or read of; GT0 W2: a wagon's rider is carried
     // DaggerfallTravelPopUp.OnPreFastTravel [IL_a1d8], the mod's one subscription for a journey: the following team's
     // pose is cached to ride along, or it waits at the departure with FollowFastTravel off. Before `_traveling` rises
     // (the runtime's ready() reads it) and before the gold goes.
@@ -155,7 +156,7 @@ export function makeTravelFast(cx) {
       // is read here, ahead of the jump, and it is what tilts the side
       // pick towards the side the journey came from.
       const travelStart = state.worldCoords(walkMode ? player.pos : cam.pos);
-      if (cx.travelGroupHost?.landingExempt(pick)) hintTravel('TAXI', pick.pixel);   // a carriage or a seafarer may land where I never was: the Go lane takes a taxi's word for its town
+      if (taxi) hintTravel('TAXI', pick.pixel);   // a carriage or a seafarer may land where I never was: the Go lane takes a taxi's word for its town
       let beside = null;
       try {
         await _teleportToPixel(pick.pixel.x, pick.pixel.y, null,
@@ -217,12 +218,10 @@ export function makeTravelFast(cx) {
       // as a rest's is. [SUPERSEDES C14's online withholding, which answered a trip that took no time at all.]
       if (opts.speedCautious) {
         playerEntity.fatigue = maxFatigue(playerEntity);
-        if (!refuseLocalHeal()) {   // online the bars are the server's: the nights stay paid, the heal is said once and left to it
-          playerEntity.health = playerEntity.maxHealth;
-          if (!hasSpecialAbility(playerEntity.career, SPECIAL_ABILITY.NoRegenSpellPoints)) {
-            playerEntity.magicka = playerEntity.maxMagicka;
-          }
-        }
+        if (healsServed()) {   // online the bars are the server's: its heal door raises them (clamped); with no door the nights stay paid and the heal is said once
+          const noMana = hasSpecialAbility(playerEntity.career, SPECIAL_ABILITY.NoRegenSpellPoints);
+          applyHeal(playerEntity, HEAL.TRAVEL, { health: (playerEntity.maxHealth ?? 0) - (playerEntity.health ?? 0), magicka: noMana ? 0 : (playerEntity.maxMagicka ?? 0) - (playerEntity.magicka ?? 0) });
+        } else refuseLocalHeal();
       }
       // RaiseTime through the ONE clock: the U24 advance runs the same
       // tick, so magic rounds and disease days catch up inside the jump.

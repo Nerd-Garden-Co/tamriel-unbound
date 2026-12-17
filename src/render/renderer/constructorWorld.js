@@ -2,6 +2,8 @@
 // Renderer's bottom layer: its two lazily minted fields and the constructor's body, which renderer.js's constructor
 // still runs after every field; the body is a method because only a method can carry @this for TS.
 import { CLOUD_SHADOW_GLSL } from '../cloudShadow.js';
+import { installLptDebug } from '../lptDebug.js';   // TEMPORARY: the black-tree diagnostic's switch
+import { pageParam } from '../../systems/pageQuery.js';
 import { startPrograms } from '../glProgram.js';
 import { CLUSTER_NEAR, CLUSTER_Z_SCALE } from '../lightClusters.js';
 import { cullDisabled } from '../frustum.js';
@@ -112,6 +114,7 @@ export class RendererState {
     this._ambientTri = null;
 
     this.textures = new Map(); // "archive_record" -> WebGLTexture
+    installLptDebug(this, pageParam('lptdebug'));   // TEMPORARY: the black-tree diagnostic's switch (render/lptDebug.js)
     this.lptAtlases = new Set();   // the low-poly trees' atlases (createAtlasTexture) - their owner frees them; retro's mip switch reaches them
     this._alphaArt = new WeakSet();   // textures uploaded { alpha: true } - authored with real alpha, drawn blended
     // every key uploadTexture

@@ -1,7 +1,8 @@
 // @ts-check
 // Which door ended a rider row of mine, for the cure the Go lane is told (scenes/serverRiders.js). The values are the
-// wire's CureIntent sources (net/goGateway.js CURE_SOURCE, pinned equal); a cure no door names is 5, other.
-export const CURE_DOOR = Object.freeze({ POTION: 1, TEMPLE: 2, ITEM: 3, INDOOR: 4, OTHER: 5 });
+// wire's CureIntent sources (net/goGateway.js CURE_SOURCE); a cure no door names is OTHER.
+import { CURE_SOURCE } from '../net/goWireWords.js';
+export const CURE_DOOR = CURE_SOURCE;
 const DOORS = new Set(Object.values(CURE_DOOR));
 
 let door = CURE_DOOR.OTHER;

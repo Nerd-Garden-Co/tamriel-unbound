@@ -51,4 +51,4 @@ The curves, the chance override, the grip episode, the speed and entry arms and 
 `src/player/climbing.js` and `src/player/motor.js`; Rust `crates/tuo-characters/src/climb_overhaul/`
 (pins `crates/tuo-characters/tests/climb_overhaul_pins.rs`). The wall-jump arms ride DFU's
 AdvancedClimbing wall eject, which the port never runs (Ledger A): carried as law, pinned, never
-reached the design notes).
+reached (the design notes).

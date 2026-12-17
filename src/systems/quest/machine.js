@@ -730,7 +730,7 @@ export class QuestMachine {
     if (!this.owedChapters.size || ++this._owedTick < SPINE_CHECK_TICKS) return;
     this._owedTick = 0;
     for (const name of [...this.owedChapters]) {
-      const stands = this.questsToInvoke.some((q) => q.questName === name) || [...this.quests.values()].some((q) => q.questName === name);
+      const stands = this.questsToInvoke.some((q) => q.questName === name) || [...this.quests.values()].some((q) => q.questName === name) || this.holdsDeferredQuest(name);
       if (stands) { this.owedChapters.delete(name); continue; }
       this.scheduleQuestByName(name);
     }
@@ -1096,8 +1096,8 @@ export class QuestMachine {
    *  every consumer reads by .name. */
   getSaveData() {
     return {
-      siteLinks: this.siteLinks.map((l) => structuredClone(l)),
-      quests: [...this.quests.values()].map((q) => q.getSaveData()),
+      siteLinks: [...this.siteLinks.map((l) => structuredClone(l)), ...(this._pendingRestoreLinks ?? []).map((l) => structuredClone(l))],
+      quests: [...this.quests.values()].map((q) => q.getSaveData()).concat((this._pendingRestores ?? []).map((p) => structuredClone(p))),
       // AUDIT 24 (the seven-slice sweep): THE 64 GLOBALS WERE IN NO
       // ENVELOPE AT ALL. DFU keeps them on PlayerEntity.GlobalVars and
       // serialises them with the PLAYER
@@ -1146,7 +1146,9 @@ export class QuestMachine {
     // replaced wholesale by the player restore that follows.
     this.quests.clear();
     this.siteLinks = [];
-    // DISC22-F: the share memory is this session's game's - a load starts another, so it goes with the quests it
+    this._pendingRestores = [];
+    this._pendingRestoreLinks = [];
+    // DISC22-F: the share memory is this session's game - a load starts another, so it goes with the quests it
     // spoke of (carried over, a name finished in one game refused the next game's share). QV1: the loaded game's own
     // comes back with its save (getSaveData / restoreSaveData), so a relog keeps its shares
     this.sharedQuestNames.clear();
@@ -1159,15 +1161,10 @@ export class QuestMachine {
     this.lastNPCClickedHost = null;   // AUDIT 68 S29-behaviour-registry-leak: the click's scene half goes with it
   }
 
-  restoreSaveData(data) {
-    this.siteLinks = (data.siteLinks ?? []).map((l) => structuredClone(l));
-    // AUDIT 24: the globals ride the envelope now. A pre-AUDIT-24 save
-    // carries none, which leaves whatever the fresh machine holds -
-    // the all-false start, which is the additive-field shape DFU's own
-    // serializer gives a missing member.
-    if (data.globalVars) this.globalVars = new Map(data.globalVars);
+  /** Restores each saved quest; a Person whose FACTION.TXT record is unread waits in _pendingRestores and rides the next save. */
+  _restoreQuests(list) {
     const clocks = this._questClocks();   // TIME3
-    for (const questData of data.quests ?? []) {
+    for (const questData of list) {
       try {
         const quest = new Quest({ ...clocks, actionFactory: this._actionFactory, hooks: this._buildHooks(), questClockStepMax: () => this.deps.questClockStepMax?.() ?? Infinity });   // WORLD7: the clocks charge played time online
         quest.restoreSaveData(questData, this._saveResolvers());
@@ -1175,14 +1172,53 @@ export class QuestMachine {
         if (this.quests.has(quest.uid)) throw new Error('An item with the same key has already been added.');
         this.quests.set(quest.uid, quest);
       } catch (e) {
+        const dn = questData.displayName ?? '';
+        const restoreFactionDeferred = this.deps.world?.factionsReady?.() === false && /Faction(?:ID|Data)/i.test(String(e?.message ?? e));
+        if (restoreFactionDeferred) {
+          this._pendingRestores ??= [];
+          this._pendingRestoreLinks ??= [];
+          this._pendingRestores.push(structuredClone(questData));
+          this._pendingRestoreLinks.push(...this.siteLinks.filter((link) => link.questUID === questData.uid));
+          this.siteLinks = this.siteLinks.filter((link) => link.questUID !== questData.uid);
+          continue;
+        }
         // QuestMachine.cs:1935-1938 uses LogWarningFormat / string.Format,
         // which render a null argument as EMPTY; a bare `${null}` in JS
         // is the four-letter string "null" (wave 26).
-        const dn = questData.displayName ?? '';
-        console.warn(`[quest] Failed to load quest data for '${dn} [${questData.questName}]' with UID ${questData.uid}. This is expected after removing a mod with custom quest actions. Exception message is '${e?.message ?? e}'`);
-        this.deps.addHUDText?.(`Failed to load quest '${dn} [${questData.questName}]'. This is expected if quest mod removed.`);
+        if (this.deps.world?.factionsReady?.() !== false) {
+          console.warn(`[quest] Failed to load quest data for '${dn} [${questData.questName}]' with UID ${questData.uid}. This is expected after removing a mod with custom quest actions. Exception message is '${e?.message ?? e}'`);
+          this.deps.addHUDText?.(`Failed to load quest '${dn} [${questData.questName}]'. This is expected if quest mod removed.`);
+        }
       }
     }
+  }
+
+  /** Whether a quest of this name is held back for FACTION.TXT: it is the save's, so nothing starts a second copy over it. */
+  holdsDeferredQuest(name) { return (this._pendingRestores ?? []).some((p) => p.questName === name && !p.questComplete && !p.questTombstoned); }
+
+  /** Retries the quests held back for FACTION.TXT, once it is read; answers how many came back. */
+  _retryDeferredRestores() {
+    if (!this._pendingRestores?.length || this.deps.world?.factionsReady?.() === false) return 0;
+    const list = this._pendingRestores;
+    this.siteLinks.push(...this._pendingRestoreLinks);
+    this._pendingRestores = [];
+    this._pendingRestoreLinks = [];
+    this._restoreQuests(list);
+    this.removeStaleSiteLinks();
+    this.deps.onDeferredRestore?.();
+    return list.length;
+  }
+
+  restoreSaveData(data) {
+    this.siteLinks = (data.siteLinks ?? []).map((l) => structuredClone(l));
+    this._pendingRestores = [];   // a restore replaces what an earlier load held back
+    this._pendingRestoreLinks = [];
+    // AUDIT 24: the globals ride the envelope now. A pre-AUDIT-24 save
+    // carries none, which leaves whatever the fresh machine holds -
+    // the all-false start, which is the additive-field shape DFU's own
+    // serializer gives a missing member.
+    if (data.globalVars) this.globalVars = new Map(data.globalVars);
+    this._restoreQuests(data.quests ?? []);
     // QV1 reconnect: the names kept in step with the party, marked again for the copies that came back (a save from
     // before QV1 carries none: nothing marked, as before)
     const names = (list) => (Array.isArray(list) ? list.filter((n) => typeof n === 'string' && n) : []);
@@ -1667,6 +1703,7 @@ export class QuestMachine {
 
   /** One machine tick (QuestMachine.cs Tick). */
   tick() {
+    this._retryDeferredRestores();   // a quest held back for FACTION.TXT comes back the tick the record is read
     this._startOwedChapters();   // QV3: a lost chapter of the main quest, asked for again
     // Invoke scheduled quests (QuestMachine.cs StartQuest:719-725):
     // Start, then the talk-topic registration, then the live table.

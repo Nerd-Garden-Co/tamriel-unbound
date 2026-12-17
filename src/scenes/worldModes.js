@@ -30,6 +30,7 @@ import { iilActive, iilInteriorLights, iilDungeonLights, iilTorch, iilSyncLane }
 import { resurrectionSpell } from '../systems/resurrect.js';   // RESURRECT1
 import { sharedCartographySpell } from '../systems/party/partyMap.js';   // PARTY-MAP
 import { signatureOffers } from '../systems/signatureSpells.js';   // SCHOOLS3: a path's signature spell on the Buy Spells shelf
+import { spellpackShelf } from '../systems/mods/modLaw.js';   // the TUO Spellpack on the Mages Guild's shelf, through the packs' door
 import { isOnlinePage } from '../systems/online/onlineLane.js';   // RESURRECT1: the shelf's online arm
 import { horseCareRules } from '../systems/upkeep/upkeepSwitch.js';   // STEED1: a Stable prices its horses by what they are while horses are cared for (HORSE-TIERS: any tier but Off, through the one accessor)
 import { bloodDecalDeps } from '../combat/blood/bloodSwitch.js';   // BLOOD1a
@@ -92,6 +93,7 @@ import { INTERIOR_AMBIENT, INTERIOR_NIGHT_AMBIENT, INTERIOR_LIGHT_DIR } from '..
 import { isNight } from '../world/worldClock.js';   // AUDIT 23 (C12)
 import { worldMinutes, skyMinutes, setWorldMinutes, ownMinutes, ownTimeLeftText, ownTimeLeftShort, sharedClockOn, trustedWorldMinutes, worldSpanRealWords, tickInFlight } from '../systems/worldTick.js';   // AUDIT 23 (C12): the one clock; G4's probe moves it; LIVED1: the character's own clock, and its deadlines said in their time; AUDIT LIVED1b K1: the collapse box's guard is online's; AUDIT CARDS-6 B4: a round of damage over time stands nobody up from the cards
 import { exhaustionOutcome, exhaustedInWaterText } from '../systems/rest/rest.js';   // AUDIT 23 (C5)
+import { applyHeal, HEAL } from '../systems/playerHeal.js';   // a meal's heal: here offline, the server's clamp online
 import { ActionTextBox } from '../ui/actionText.js';   // AUDIT 23 (C5)
 import { registerPresenter, hudText } from '../systems/notify.js';   // ENH-NOTICE3: the modal modes' slot, offered to the one door every message goes through
 import { toggleStatusReadout } from '../ui/statusBox.js';   // STATUS-LIVE: the Status readout, one composer for all four hosts
@@ -264,6 +266,7 @@ import { getInteractionMode, setInteractionMode } from '../player/interactionMod
 import { buildingIsUnlocked, buildingLockValue, isBuildingOpen, lockedExteriorDoorText, buildingClosedText } from '../systems/buildingLocks.js';   // R1: opening hours + the unlocked ladder   // P1: the people gate reads the same hours   // WORLD-HOVER: the closed sentence, not the two tables it is built from
 import { peopleAreVisible, updateNpcPresence } from '../characters/interiorPeople.js';   // P1: AddPeople's visibility tail   // ROAD-B B5: OnPop's presence re-roll
 import { exteriorLockpickingChance, lookAtLockText, LOCKPICKING_SUCCESS_TEXT, LOCKPICKING_FAILURE_TEXT, isActionDoorObject } from '../world/actionSystem.js';   // AUDIT 63 F42: GetComponent<DaggerfallActionDoor>() with a name
+import { lockpickAttempt } from '../systems/lockpick/lockpickAttempt.js';   // LOCKPICK: a pick in the pack runs the Auto attempt at a front door
 import { tallyCrimeGuildRequirements } from '../systems/crimeGuilds.js';   // CG2: the break-in tally
 import { theftBasket, privatePropertyTheft, shopShelfTheft } from '../systems/theft.js';   // PT1: the two stealing laws
 import { landSold } from '../systems/stolenGoods.js';   // STOLEN-GOODS: a stolen piece sold is the merchant's to be rid of, never shelved
@@ -352,14 +355,14 @@ import { isEtherPlaceId } from '../world/etherPlaces.js';   // AUDIT CAPTAIN'S S
 // HOME1: the online homes - the door's one answer, the offer, the owner's menu, and an owned home's own scene
 import {
   homeCandidate, homePurchasable, homeSceneName, homeDoorAnswer, homeDoorTitle, homeLockedLine, homeBelongsLine,
-  homeForSaleLine, homeOfferLines, HOME_BOUGHT_LINE, homeShortLine, homeOwnerLines, homeEntryLine, homeSaleLines, HOME_CROSSED_LINES, HOME_SALE_OUT,
+  homeForSaleLine, homeOfferLines, homeBoughtLine, homeShortLine, homeOwnerLines, homeEntryLine, homeSaleLines, HOME_CROSSED_LINES, HOME_SALE_OUT,
   homeSoldLine, homeSaleOffer, deedBuyBack, HOME_ENTRY_WORDS, HOME_BANK_LINES, buyOnlineHome, sellOnlineHome, HOME_BUY_BUSY, homeDoorPrompt,
   HOME_BUY_ARM_MS, HOME_VERB, homeBuyRows, homeOwnerRows, homeNextEntry, HOME_OFFER_BUY, HOME_OFFER_PASS,   // HOME2
   homeVisitorRows,   // HOME-RENT: a tenant's rows, and a home's with a room to rent
   HALL_VERB, homeHallBuyRow, hallNextEntry, hallBoughtLine, hallShortLine, hallOldGoldLine, HALL_CHEST_SHUT, hallEntryTurnable,   // GUILD1d: a guild's hall; AUDIT PROF-541 R2-H1: its door's gate
   HALL_CHEST_TITLE, HALL_DROP_TEXT, HALL_VISITOR_MAGIC_TEXT, hallOfferLabel,   // AUDIT GUILD1d: the chest's name, a hall's floor and magic, the offer's hall
   HALL_BOARD_TITLE, hallBoardShutLine, HALL_BOARD_COLD,   // GUILD1e: the board in a hall
-  HALL_OF_RECORDS_TEXT, HALL_OF_RECORDS_SHUT,   // SEASON1 part three: a seat's Hall of Records
+  hallOfRecordsText, hallOfRecordsShutText,   // SEASON1 part three: a seat's Hall of Records
   homeDoorName,   // FIELD BUGS HOME-PLAQUE: a nameless house with verbs is a Residence
   homeClaimLayout,   // AUDIT PRE-MERGE 1003 WD1: a hall is bought in its town's layout, as a home is
   realmDeedAt,   // FIELD BUGS KNIGHT-HOUSE: the house the realm gave a knight is theirs, never for sale to them
@@ -378,11 +381,11 @@ import { HOME_ENTRIES, homePriceOk, homeOnlinePrice, rentCost, rentDaysLeft } fr
 // HOME-RENT: a home's rooms, rented at its door and offered, priced and collected in its owner's decorator
 import {
   homeRooms, rentable, rentHomeRoom, collectHomeRent, rentPickLines, rentDaysLines, rentConfirmLines, rentDoneLine, rentShortLine,
-  RENT_NONE_FREE, RENT_REALM_ONLY, rentWelcomeLine, homeBedIsMine, rentDayRows, rentNoneLine, RENT_FULL_LINE,   // FIELD BUGS: RENT-REST, RENT-RENEW
+  rentNoneFreeText, rentRealmOnlyText, rentWelcomeLine, homeBedIsMine, rentDayRows, rentNoneLine, RENT_FULL_LINE,   // FIELD BUGS: RENT-REST, RENT-RENEW
 } from '../systems/homeRent.js';
 // DECOR1c: the pieces a room's owner placed (their law, and the pool that stands them in the room)
 import { decorPieceOf, decorSaleBack, DECOR_STATION_SERVICES, DECOR_STATION_NAMES } from '../net/decorLaw.js';
-import { VENDOR_STATION, VENDOR_COLD_LINE } from '../net/vendorLaw.js';   // HOME-VENDOR: a trader, and its word where none can trade
+import { VENDOR_STATION, vendorColdLine } from '../net/vendorLaw.js';   // HOME-VENDOR: a trader, and its word where none can trade
 import { forgeOffered, PROF_STATIONS, stationColdLine, enchantGoldPct, STORES_ACT_STATIONS, focusStoresStation } from '../ui/professions/profPages.js';   // AUDIT 29 B2: a Forge worked only where the Stores page is; PROF4: a Workbench
 import { FORGE_FEE, WORKBENCH_FEE, LOOM_FEE, MASON_FEE, COOK_FIRE, JEWEL_FEE, ALCHEMY_FEE, ENCHANT_FEE } from '../net/professionLaw.js';   // PROF2: a smith's forge's use fee; PROF4: a furnisher's workbench's; PROF7: a tailor's loom's; PROF11: a General Store's mason's bench's; PROF10: a Pawn Shop's or a Gem Store's jeweller's bench's
 /** HOME-STATIONS: a station pressed whose maker's art has not landed yet. */
@@ -3517,7 +3520,7 @@ export function createWorldModes(host) {
       // already had the law that tells them apart (DaggerfallInterior
       // .cs:808-814). The plaque reads it rather than guessing.
       if (key.startsWith('shelf:')) {
-        if (hallOfRecordsHere(b)) return { title: HALL_OF_RECORDS_TEXT };   // SEASON1 part three: a seat's palace shelves are its Hall of Records
+        if (hallOfRecordsHere(b)) return { title: hallOfRecordsText() };   // SEASON1 part three: a seat's palace shelves are its Hall of Records
         if (isBookshelfBuilding(b?.buildingType)) return { title: BOOKSHELF_TEXT };
         return isShop(b?.buildingType) ? { title: SHOP_SHELF_TEXT } : null;
       }
@@ -5100,7 +5103,7 @@ export function createWorldModes(host) {
   function openHomeVendor(piece, id) {
     const map = interiorHome && interiorBuilding ? Number(homeTownOf(interiorBuilding)) >>> 0 : 0;
     const pid = typeof piece?.id === 'string' ? piece.id : id;
-    if (!map || typeof pid !== 'string' || !host.homeVendor?.open?.({ vendor: { map, id: pid }, own: !!interiorHome?.own, owner: interiorHome?.owner ?? '' })) say(VENDOR_COLD_LINE);
+    if (!map || typeof pid !== 'string' || !host.homeVendor?.open?.({ vendor: { map, id: pid }, own: !!interiorHome?.own, owner: interiorHome?.owner ?? '' })) say(vendorColdLine());
   }
   /** HOME-STATIONS (Discord: "CRAFTABLE / PURCHASABLE CRAFT / GUILD STATIONS [Spellmaking,
    *  Alchemy, Enchanting] FOR HOMES / SHIPS"): A STATION PRESSED - its craft's own maker, the guild service's window
@@ -5182,8 +5185,8 @@ export function createWorldModes(host) {
       recordsReading = false;
       if (interiorBuilding !== b || interiorOverlay) { dropRecords(w); return; }
       if (w) interiorOverlay = w;
-      else say(HALL_OF_RECORDS_SHUT);
-    }).catch(() => { recordsReading = false; say(HALL_OF_RECORDS_SHUT); });
+      else say(hallOfRecordsShutText());
+    }).catch(() => { recordsReading = false; say(hallOfRecordsShutText()); });
   }
   /** AUDIT-SEATS: whether this dungeon is a crown's castle while the seats are open - the dungeon under the crown city's own
    *  map id (DFU's PlayerGPS.CurrentLocation is the city's), its castle blocks' shelves the Hall of Records. */
@@ -5199,8 +5202,8 @@ export function createWorldModes(host) {
       recordsReading = false;
       if (mode !== 'dungeon' || dungeonLoc !== at || dungeonCtx?.overlayWindow?.()) { dropRecords(w); return; }
       if (w) mountServiceWindow(w);
-      else say(HALL_OF_RECORDS_SHUT);
-    }).catch(() => { recordsReading = false; say(HALL_OF_RECORDS_SHUT); });
+      else say(hallOfRecordsShutText());
+    }).catch(() => { recordsReading = false; say(hallOfRecordsShutText()); });
   }
   /** GUILD1e: THE HALL'S BOARD PRESSED - the guild's own notes for a member (the Notice Board's window, its Guilds tab
    *  alone); to anyone else it says whose it is. */
@@ -5834,7 +5837,7 @@ export function createWorldModes(host) {
         personality: playerEntity.stats?.personality == null ? 50 : liveStat(playerEntity, 'personality'),
       }),
       // SetHealth, through the entity's own ceiling.
-      heal: (n) => { playerEntity.health = Math.min(playerEntity.maxHealth, playerEntity.health + n); },
+      heal: (n, row = 0) => { applyHeal(playerEntity, HEAL.MEAL, { health: n, key: row }); },   // a meal's heal: here offline; online the server prices the menu row (heal_meal.go)
       // SURV5: the mod's menu - the region keys it and the climate where the region names none (AUDIT C&C I8: the mod's
       // regionMenuDay, PlayerGPS.CurrentRegionIndex then CurrentClimateIndex), the tavern's quality tiers it, a meal or a
       // drink takes its minutes off this host's clock (a blackout the night to the sky's six, AUDIT C&C I4; online the
@@ -6846,7 +6849,7 @@ export function createWorldModes(host) {
         spells: () => (playerEntity.spells ??= []),
         entity: playerEntity,
         castCost: (sp) => calculateCastCost(sp, playerEntity).sp,
-        offered: () => [...sbi.values(), ...(isOnlinePage() ? [resurrectionSpell(), sharedCartographySpell()] : []), ...signatureOffers(playerEntity)],   // RESURRECT1: online, the ready-made Resurrection is on the shelf; PARTY-MAP: and Shared Cartography beside it; SCHOOLS3: and my awake path's signature spell, to me alone
+        offered: () => [...sbi.values(), ...(isOnlinePage() ? [resurrectionSpell(), sharedCartographySpell()] : []), ...signatureOffers(playerEntity), ...(route?.guildGroup === GUILD_GROUPS.MagesGuild ? spellpackShelf(playerEntity) : [])],   // RESURRECT1: online, the ready-made Resurrection is on the shelf; PARTY-MAP: and Shared Cartography beside it; SCHOOLS3: and my awake path's signature spell, to me alone; the Mages Guild alone lays the spellpack beside them
         buildingQuality: () => b?.quality ?? 0,
         priceFactor: () => bookFactor,   // CHAP3c: the hall's chapter's band on a spell's price
         shopName: () => b?.name ?? '',
@@ -7387,7 +7390,7 @@ export function createWorldModes(host) {
     //): measured from the BODY to the stone's box (searchReachFor), as the dungeon's searchables are.
     const graves = host.graveTargets?.() ?? [];
     graves.forEach((aabb, i) => targets.push({ key: `grave:${i}`, aabb, distance: RAY_DISTANCE, reach: searchReachFor(aabb, player.pos, player.eye[1]) }));
-    // LEFAY1 (scenes/lefayMonumentHost.js): the monument to Julian LeFay outside Privateer's Hold - both exterior hosts stand it
+    // LEFAY1 (scenes/lefayMonumentHost.js): Gothway Garden's monument to Julian LeFay - both exterior hosts stand it
     // (their `monumentTargets`), its steps' box and its column's met at its stone, its reach a static NPC's beside the ray's
     for (const t of host.monumentTargets?.() ?? []) targets.push(t);
     // MERCHANT-YARDS (scenes/merchantYardsHost.js): every city's and town's Stable and Wagon Yard - the streaming host's
@@ -8111,10 +8114,12 @@ export function createWorldModes(host) {
             setMidScreenText(lookAtLockText(lockValue, playerEntity.level, lockpick));   // AUDIT 64 F34: LookAtInteriorLock, the same surface
             return true;
           }
+          const pick = lockpickAttempt({ player: playerEntity, lock: lockValue, chance: exteriorLockpickingChance(lockValue, lockpick), key: `${locId}:${bd.buildingKey}`, exterior: true, say: setMidScreenText });   // LOCKPICK: a pick in the pack runs the Auto attempt, a snap spends one; held, the roll below stands
+          if (pick.error === 'need') return true;
           tallySkill(playerEntity, SKILLS.Lockpicking, 1);
           const chance = exteriorLockpickingChance(lockValue, lockpick);
           const roll = 1 + Math.floor(Math.random() * 100);   // Random.Range(1, 101), success strictly chance > roll
-          if (chance > roll) {
+          if (pick.ok ? pick.opened : chance > roll) {
             // CG2: PlayerActivate.cs:552 - the tally lands BEFORE the
             // success text and the unlock sound, as it does in C#. A
             // picked exterior lock IS a break-in and counts one toward
@@ -8126,7 +8131,7 @@ export function createWorldModes(host) {
             isBrokenIn = true;   // :557 - the pick raises THIS and never buildingUnlocked
           } else {
             townTalk?.say?.(LOCKPICKING_FAILURE_TEXT);
-            if (locId) setLastLockpickAttempt(locId, bd.buildingKey, lockpick);
+            if (locId && !pick.ok) setLastLockpickAttempt(locId, bd.buildingKey, lockpick);   // LOCKPICK: a snapped pick is the retry's cost, never the record
             return true;
           }
         }
@@ -8298,7 +8303,7 @@ export function createWorldModes(host) {
       return;
     }
     addPermanentScene(sceneCache(), homeSceneName(mapId, bd.buildingKey));
-    townTalk?.say?.(HOME_BOUGHT_LINE);
+    townTalk?.say?.(homeBoughtLine());
   }
   // ═══ HOME-RENT — A ROOM RENTED AT THE DOOR (systems/homeRent.js) ═════════════════════════════════════════════════
   // Asked: "the owner can choose to rent out to other players and adjust the price as needed". A home with a room free
@@ -8321,7 +8326,7 @@ export function createWorldModes(host) {
     const api = host.homesApi;
     if (!api) return;
     const got = await homeRooms(api, homeTownOf(bd), bd.buildingKey, host.decorCharacter?.() ?? null);
-    if (!got.ok) { townTalk?.say?.(got.error === 'no-home' ? RENT_NONE_FREE : accountRefusalText(got.error)); return; }   // AUDIT: a home gone from under the door has no rooms - never "not yours any more"
+    if (!got.ok) { townTalk?.say?.(got.error === 'no-home' ? rentNoneFreeText() : accountRefusalText(got.error)); return; }   // AUDIT: a home gone from under the door has no rooms - never "not yours any more"
     const list = rentable(got.rooms).slice(0, 9), nowS = got.now || Math.floor(Date.now() / 1000);   // RENT-RENEW: and the service's clock, which a tenancy's end is on
     if (!list.length) { townTalk?.say?.(rentNoneLine(got.rooms, nowS)); return; }   // RENT-RENEW: my own room off the offer says so
     townTalk?.showOverlay?.(new ChoiceWindow({
@@ -8365,7 +8370,7 @@ export function createWorldModes(host) {
       mapId: homeTownOf(bd), buildingKey: bd.buildingKey, character: host.decorCharacter?.() ?? null, room: room.room, days, price: room.price,
     });
     if (!r.ok) {
-      townTalk?.say?.(r.error === 'gold' ? rentShortLine(rentCost(room.price, days)) : r.error === 'realm-only' ? RENT_REALM_ONLY : accountRefusalText(r.error));
+      townTalk?.say?.(r.error === 'gold' ? rentShortLine(rentCost(room.price, days)) : r.error === 'realm-only' ? rentRealmOnlyText() : accountRefusalText(r.error));
       return;
     }
     townTalk?.say?.(rentDoneLine(room.room, days));
@@ -9720,6 +9725,7 @@ export function createWorldModes(host) {
         dfLocation, hit.blocksFile ?? blocks, dfLocation.climate.climateType, {   // WB3b: the court's blocks file answers its one made block
           standingLook,   // MWNPC8b: the dungeon's people read for their bodies as the building's are (dungeonContext.js drawPeople)
           placeRecord: () => (place?.instance ? { ins: instanceWord(place.instance) } : {}),   // INSTANCES (the audit): the save's word for the instance this build is (a load re-enters it)
+          serverScene: () => host.dungeonServerScene?.({ mapId: dfLocation?.mapTableData?.mapId ?? null, size: builtDungeonSize(dfLocation), instance: place?.instance ?? null }) === true,   // the Go lane asks the server to stand this dungeon: its layout foes are the server's rows, none of this client's
           automapFromLoad: fromLoad,   // MAP-KEEP: a load enters the saved record on the LOAD arm - its colour tier kept, nothing stamped or pruned
           placePlayer: placeLoadedPlayer,   // DIAL-LOAD: the host's load law, for every load the context runs - not routeKey's alone
           onStartLoad: () => host.cameraRecoilReset?.(),   // AUDIT DISC28: OnStartLoad's reel reset, the world's own camera (its load resets it too)
@@ -10033,7 +10039,7 @@ export function createWorldModes(host) {
       // AUDIT-SEATS (Seats-Arc 9.2: "A Hall of Records book in every seat's palace and the three castles"): a crown's
       // castle shelves, while the seats are open - geometry in DFU's castle, as a palace's are
       ctx.addActivationTargets(() => (castleRecordsHere() ? ctx.castleShelves.map((s, i) => ({ key: `records:${i}`, aabb: s.aabb, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE })) : NO_TARGETS));
-      ctx.addActivationNamer((key) => (typeof key === 'string' && key.startsWith('records:') ? { title: HALL_OF_RECORDS_TEXT } : null));
+      ctx.addActivationNamer((key) => (typeof key === 'string' && key.startsWith('records:') ? { title: hallOfRecordsText() } : null));
       // CROWN-HALL (7.2): the throne room's roster board and Stores chest, while the crown is held
       ctx.addActivationTargets(() => crownHallLive()?.pieces.map((p) => ({ key: p.key, aabb: p.aabb, distance: RAY_DISTANCE, reach: DEFAULT_ACTIVATION_DISTANCE })) ?? NO_TARGETS);
       ctx.addActivationNamer((key) => (key === 'crown:board' ? { title: CROWN_HALL_TEXT.board } : key === 'crown:chest' ? { title: CROWN_HALL_TEXT.chest } : null));
@@ -13435,6 +13441,7 @@ export function createWorldModes(host) {
     /** WORLD2: who runs the layout's foes - me (the AI steps) or the room's host (my layout foes are puppets). Kept
      *  here so a dungeon built later starts under the seat as it stands. */
     setDungeonAuthority(on) { _dungeonAuthority = !!on; dungeonCtx?.setAuthority?.(_dungeonAuthority); },
+    dungeonServerRefused() { dungeonCtx?.standLayoutLate?.(); },   // the server did not follow me in: the layout stands as this client's own after all
     /** WORLD1: the room's memory over the standing dungeon; false outside one or for another dungeon's. */
     restoreDungeonSharedWorld(shared) { return mode === 'dungeon' && dungeonCtx ? dungeonCtx.restoreSharedWorld(shared) : false; },
     // WORLD6a: THE PLACE - a dungeon's or a building's - for the world host's ONE publish, restore and act path. The

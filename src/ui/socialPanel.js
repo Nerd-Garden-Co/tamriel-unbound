@@ -57,7 +57,7 @@ import {
 import { VAULT_RANK_DEFAULTS, VAULT_LIMIT_CHOICES, GUILD_VAULT_SLOTS, vaultStandingText, vaultMayTake, vaultMayPut } from '../net/guild/guildVaultLaw.js';   // GUILD2b: the vault
 import { tradeRefusal } from '../systems/tradePack.js';   // GUILD2b: what may leave a pack, for the vault as for a trade
 import { isLocked } from '../systems/item/itemLock.js';   // AUDIT2 GUILD2 U4: a locked piece stays in the pack
-import { GUILD_DEPOSIT_UNSURE, guildMemberOnline, guildSeenText } from '../net/guild/guildBook.js';   // GUILD-SEEN: a member's "last online"
+import { guildDepositUnsureText, guildMemberOnline, guildSeenText } from '../net/guild/guildBook.js';   // GUILD-SEEN: a member's "last online"
 import { LETTER_OF_CREDIT_TEXT } from '../systems/tradeModes.js';   // GUILD-LETTER: the trade window's own line for a letter of credit
 import { writMay, guildMoveOk, writBudgetOk, GUILD_STORES_MAX, WRIT_BUDGET_MAX } from '../net/writLaw.js';
 import { SEA_BOOK_TEXT } from '../net/sea/seaGuildBookLaw.js';   // GUILD-SEA-B3: the Guild tab's Trade book page, where the host hands a book (net/sea/seaGuildBook.js)   // PROF6: the guild Stores' and the writ budget's ranks and bounds
@@ -259,7 +259,7 @@ export const guildHallWhereText = (hall) => `Your hall stands in ${REGION_NAMES[
  *  come (`nowS` the clock it is counted from). */
 export function guildWordText(error, r = null, nowS = Math.floor(Date.now() / 1000)) {
   if (error === 'gold') return GUILD_GOLD_SHORT_TEXT;
-  if (error === 'guild-unsure') return GUILD_DEPOSIT_UNSURE;
+  if (error === 'guild-unsure') return guildDepositUnsureText();
   if (error === 'guild-name-word' && typeof r?.why === 'string' && r.why) return `A guild's name and tag may not carry "${r.why}" - a word the realm keeps out of names.`;
   if (error === 'guild-rank-word' && typeof r?.why === 'string' && r.why) return `A rank's name may not carry "${r.why}" - a word the realm keeps out of names.`;   // TEXT-F1
   if (error === 'guild-rename-soon' && Number.isSafeInteger(r?.at) && r.at > nowS) return guildRenameSoonText(r.at, nowS);
@@ -383,7 +383,7 @@ textarea.dfsocial-field { resize: vertical; min-height: 120px; line-height: 1.4;
 .dfsocial-count { font-size: 11px; color: var(--dim, #9a9486); text-align: right; }
 .dfsocial-count.over { color: #e0704a; }
 
-/* GUILD2 (design notes): THE GUILD PAGE - its header (the banner beside the name), its page
+/* GUILD2 (the design notes): THE GUILD PAGE - its header (the banner beside the name), its page
    strip (wrapping: seven pages are wider than the panel at a phone's width), a member's vault grant beneath its row, and
    the arms' choices drawn - colour swatches and shield tiles, the one picked ringed in brass. */
 .dfsocial-guildhead { flex-direction: row; align-items: center; gap: 10px; }

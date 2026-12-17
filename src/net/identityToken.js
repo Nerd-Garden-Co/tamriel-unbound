@@ -103,7 +103,7 @@
 // replayed into the SAME room is refused - that is where the victim is
 // and where impersonation is worth doing - and one replayed into a
 // different room, or after that room's object has been evicted, is not
-// caught. the design notes D4 says why the line sits there rather than
+// caught. the design notes says why the line sits there rather than
 // claiming the window is shut.
 //
 // THIS COMMENT IS EXPENSIVE NOW. The module is in RELAY_GRAPH, so

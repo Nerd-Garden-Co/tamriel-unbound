@@ -390,7 +390,7 @@ jobs:
       contents: write
       pull-requests: read   # REL6: the notes are the merged pull requests' own
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0   # the notes read the merges since the previous release's tag
           # AUDIT INSTALL L1-1: this job holds contents: write, and checkout writes its token into .git/config.
@@ -402,7 +402,7 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Collect every leg's files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: desktop-*
           path: release

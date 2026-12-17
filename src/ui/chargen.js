@@ -38,7 +38,7 @@ import { SOUND } from '../systems/soundClips.js';
 import { SKILL_NAMES } from '../systems/skills.js';
 import { drawText, measureText } from './text.js';
 import { nativeMetrics } from './native/nativePanel.js';
-import { chargenArtLoaded, drawChargenNative, loadFaceSet, chargenHit, raceDescriptionLines, classDescriptionLines, textRecordLines, DOUBLE_CLICK_DELAY_MS, CLASS_LIST_ROWS, ADV_PICKER_ITEM_COUNT, QUESTION_ROW_H, QSCROLL_H, QSCROLL_TEXT_OFFSET, QSCROLL_FRAMES, PICK_SCROLL_RECT, startConstellationAnim, tickConstellationAnim, stopConstellationAnim } from './chargenArt.js';   // U10 / U17 / U18 / U20a
+import { chargenArtLoaded, drawChargenNative, loadFaceSet, chargenHit, raceDescriptionLines, classDescriptionLines, proseLines, textRecordLines, DOUBLE_CLICK_DELAY_MS, CLASS_LIST_ROWS, ADV_PICKER_ITEM_COUNT, QUESTION_ROW_H, QSCROLL_H, QSCROLL_TEXT_OFFSET, QSCROLL_FRAMES, PICK_SCROLL_RECT, startConstellationAnim, tickConstellationAnim, stopConstellationAnim } from './chargenArt.js';   // U10 / U17 / U18 / U20a
 
 // AUDIT 24 (wave 24): FormulaHelper.MaxStatValue, one home.
 import { MAX_STAT_VALUE } from '../systems/statMods.js';
@@ -271,7 +271,7 @@ export class ChargenFlow {
     this.describeRace = (race) => raceDescriptionLines(race);
     // U17: the same shape for the CLASS description box, so the pins
     // can drive it without the art the way the race box's can.
-    this.describeClass = (i) => classDescriptionLines(i);
+    this.describeClass = (i) => (this.careers[i]?.bio ? proseLines(this.careers[i].bio()) : classDescriptionLines(i));   // a career with a biography of its own (the Overlord) is described by it
     // U20a: and a bare TEXT.RSC record source for the builder's
     // refusal boxes (301/300/302/306 + the rep window's 303).
     this.describeText = (id) => textRecordLines(id);

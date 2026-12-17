@@ -74,7 +74,7 @@ export const CLOUD_STATES = Object.freeze(['off', 'none', 'saved', 'busy', 'bad'
  * `sameSave`): the same slot at a different GAME MINUTE is a different
  * save. A LATER one is the one saved later in the world, by the clocks
  * that stamped each save (`realTime`, ms). This names the fact for the
- * player and decides nothing - the design notes D5 refused a sync that takes
+ * player and decides nothing - the design notes refused a sync that takes
  * the newer by itself, and it still does: the restore is the player's
  * press (ui/enhanced/enhancedMenu.js), and `pullSlot` never overwrites a slot.
  *

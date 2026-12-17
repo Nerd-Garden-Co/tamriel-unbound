@@ -1808,7 +1808,7 @@ const OPT_FILTERS = Object.freeze([['all', 'All'], ['changed', 'Changed'], ['enh
  *  total over it.) */
 export function portPool({ pause = false } = {}) {
   const pool = new Map();
-  for (const r of [...portRowsGame({ pause }), ...portRowsAudio(), ...portRowsControls({ pause }), ...portRowsInterface({ pause })]) {
+  for (const r of [...portRowsGame({ pause }), ...portRowsAudio(), ...volumeRowsAudio(), ...portRowsControls({ pause }), ...portRowsInterface({ pause })]) {
     if (r?.dataset?.opt) pool.set(r.dataset.opt, r);
   }
   return pool;
@@ -2907,6 +2907,22 @@ function outdoorsTestRow() {
 }
 
 
+/** The soundscape's four Audio rows after Sound Volume (uiPrefs 0..1, 1 unset): the monsters' calls, a companion's on top of them,
+ *  the horse's voice and hooves (every rider's), the animals' flats. */
+const volumeTiers = () => [[1, t('menu.volume.full', 'Full')], [0.75, '75%'], [0.5, t('menu.volume.half', 'Half')], [0.25, t('menu.volume.low', 'Low')], [0, t('menu.toggle.off', 'Off')]];
+function volumeRowsAudio() {
+  const rows = [
+    ['monsterVolume', t('menu.audio.monsterVolume', 'Monster voices'), t('menu.audio.monsterVolume.note', 'How loud a foe calls and roars, under Sound Volume.')],
+    ['companionVolume', t('menu.audio.companionVolume', 'Companion voices'), t('menu.audio.companionVolume.note', 'How loud a companion at your side calls, on top of the monster row.')],
+    ['horseVolume', t('menu.audio.horseVolume', 'Horses'), t('menu.audio.horseVolume.note', 'Your horse and every other: the hooves, the whinny, the breath.')],
+    ['animalVolume', t('menu.audio.animalVolume', 'Animals'), t('menu.audio.animalVolume.note', 'The cats, cows, dogs and pigs of a town.')],
+  ];
+  return rows.map(([key, name, note]) => {
+    const row = choiceRow(key, name, note, volumeTiers());
+    if (row?.dataset) { row.dataset.opt = key; row.dataset.pref = key; }   // ORG2: the map finds it by its key
+    return row;
+  });
+}
 /** MIDI-OUT1 (a player asking for MIDI out): THE AUDIO TAB'S PORT ROW - the music on a MIDI device
  *  (systems/midiOut.js). The button names the device; a click steps to the next one connected, then Off. The first
  *  click is the one that asks the browser for MIDI, so nothing is asked of a player who never touches the row. */
@@ -3212,6 +3228,7 @@ export function morrowindCard({ count = morrowindDataCount(), armState = fpArm.s
   const mw = el('div', 'card');
   mw.append(el('h3', null, t('menu.mw.title', 'Morrowind assets')));
   mw.append(el('p', 'meta', mwCardLine()));
+  mw.append(prefRow('morrowindAssets', t('menu.mw.use', 'Use Morrowind assets'), t('menu.mw.useNote', 'Off: nothing of Morrowind is read or drawn. Takes effect after a reload.')));
   mw.append(stats([
     [t('menu.mw.data', 'Data'), t('menu.mw.archives', '{n, plural, =0 {none attached} one {# archive attached} other {# archives attached}}', { n: count || 0 })],
     ...(count ? [[t('menu.mw.arms', 'Arms'), morrowindArmsLine(armState)]] : []),
@@ -3230,7 +3247,7 @@ export function morrowindCard({ count = morrowindDataCount(), armState = fpArm.s
   const actions = [{ label: t('menu.mw.attach', 'Attach data'), primary: !count, onClick: attach }];
   // MWA2 : the door that removes the data itself - the one off there is now. Routed through the same
   // confirm-before-destroy pattern as Delete Save.
-  if (count) {
+  {
     actions.push({ label: t('menu.mw.remove', 'Remove data'), onClick: () => ask(
       t('menu.mw.removeTitle', 'Remove Morrowind data'),
       t('menu.mw.removeBody', 'This clears the Morrowind files from this browser and unloads the arms. You can attach them again later.'),

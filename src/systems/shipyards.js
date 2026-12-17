@@ -147,15 +147,15 @@ export function saleRefusal({ where, hold = 0, ashore = 0, fighting = false, abo
 export const SHIPYARD_TEXT = Object.freeze({
   // AUDIT SHIPYARDS L7-4: a deed's ship is laid up at the yard until she is brought round - said, and the window turns
   // to Your fleet with her chosen; AUDIT SHIPYARDS L7-10: her parts are plural
-  bought: (name, port) => `${name} is yours, laid up at ${port || 'this port'}. Press Bring her here to have her brought round to the quay.`,
-  boughtParts: (name) => `${name} are in your pack. Use them by the water to launch her.`,
-  heavy: (name) => `${name} weigh more than you can carry - lighten your pack first.`,
-  crossed: 'She came into the realm through customs - the shipmaster does not buy her. She stays yours.',
-  sold: (name, gold) => `The shipmaster buys ${name} for ${Math.round(gold).toLocaleString('en-US')} gold.`,
-  short: (gold) => `The shipmaster asks ${Math.round(gold).toLocaleString('en-US')} gold - your purse falls short.`,
-  notPort: 'The shipmaster deals in ships at his own yard.',
-  get noSail() { return isModHeld('come-sail-away') ? t('shipyards.noSailHeld', 'The shipmaster has no ships to sell just now.') : 'The shipyard builds for Come Sail Away\'s ships - turn it on in the mods\' settings and reload to buy one.'; },   // AUDIT SHIPYARDS L7-11: the switch is read at a load; held, there is no switch to send the player to
-  steal: 'The shipmaster never takes an eye off his yard.',
+  bought: (name, port) => t('shipyards.bought', '{name} is yours, laid up at {port}. Press Bring her here to have her brought round to the quay.', { name, port: port || t('shipyards.thisPort', 'this port') }),
+  boughtParts: (name) => t('shipyards.boughtParts', '{name} are in your pack. Use them by the water to launch her.', { name }),
+  heavy: (name) => t('shipyards.heavy', '{name} weigh more than you can carry - lighten your pack first.', { name }),
+  get crossed() { return t('shipyards.crossed', 'She came into the realm through customs - the shipmaster does not buy her. She stays yours.'); },
+  sold: (name, gold) => t('shipyards.sold', 'The shipmaster buys {name} for {gold} gold.', { name, gold: Math.round(gold).toLocaleString('en-US') }),
+  short: (gold) => t('shipyards.short', 'The shipmaster asks {gold} gold - your purse falls short.', { gold: Math.round(gold).toLocaleString('en-US') }),
+  get notPort() { return t('shipyards.notPort', 'The shipmaster deals in ships at his own yard.'); },
+  get noSail() { return isModHeld('come-sail-away') ? t('shipyards.noSailHeld', 'The shipmaster has no ships to sell just now.') : t('shipyards.noSail', 'The shipyard builds for Come Sail Away\'s ships - turn it on in the mods\' settings and reload to buy one.'); },   // AUDIT SHIPYARDS L7-11: the switch is read at a load; held, there is no switch to send the player to
+  get steal() { return t('shipyards.steal', 'The shipmaster never takes an eye off his yard.'); },
 });
 
 export { BOAT_PARTS_TEMPLATE, BOAT_DEED_TEMPLATE };

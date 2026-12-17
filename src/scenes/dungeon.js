@@ -65,7 +65,7 @@ import { FOUND_NOTHING_VALUABLE_TEXT_ID } from '../systems/talk/talk.js';   // G
 import { hideWorldPlaque, destroyWorldPlaque } from '../ui/worldPlaque.js';   // H4: the plaque's hide door, for the overlay branch that returns above drawFoes
 import { quickLootWheel, quickLootArm } from '../systems/quickLoot.js';   // B4: the plaque owns the wheel while it lists, and the two keys arm what the next activate means
 import { createMusicDirector, fetchBytes, motorStats, climbingDeps, parkourDeps, ridePlatform, doorSpellFor, wireDoorSpells, claimFrame, frameAlive, frameHeld } from './shared.js';
-import { isTextEntryTarget, keyEdges, noteKeyDown, noteKeyUp, beginInputFrame, pressed, released, routeKey, routeKeyUp, held, moveHeld, anyMove, actionsOf, swallowBrowserKey, mouseCode, isSwingButton, swingHeld, keyboardLook, installContextMenuGuard, swingKeyHeld } from '../ui/input.js';
+import { isTextEntryTarget, keyEdges, noteKeyDown, noteKeyUp, beginInputFrame, pressed, released, routeKey, routeKeyUp, held, moveHeld, anyMove, actionsOf, swallowBrowserKey, mouseCode, isSwingButton, swingHeld, keyboardLook, installContextMenuGuard, swingKeyHeld, installFocusRelease } from '../ui/input.js';
 import { armUnloadGuard } from '../systems/unloadGuard.js';   // one door in front of every way out of a running game   // the mouse half of the held set
 import { createActivateGate, activateFrame, setClickDelay } from '../systems/activateGate.js';   // A8: PlayerActivate's ActivateCenterObject frame
 import { capturePendingScreenshot } from '../systems/save/saveSlots.js';   // SS1: the context arms the shot, THIS loop delivers it
@@ -257,6 +257,10 @@ export async function bootDungeon(canvas, renderer, params, status) {
   // gives it - and a held frame is DFU's paused InputManager, which
   // DROPS the edge rather than banking it for whenever the video ends.
   const keyEdge = keyEdges();
+  const releaseFocus = installFocusRelease(globalThis, globalThis.document, () => ({
+    keys, edge: keyEdge, mouse: { right: rightHeld, swipe: swipeHeld },
+    releaseAttack: () => { rightHeld = false; swipeHeld = false; swingKeyLatch = false; ctx.playerAttackInput(0, 0, false); },
+  }));
   const activateGate = createActivateGate();   // A8: this host's ActivateCenterObject frame state
   console.log(`player: collider ${ctx.colliderTris} tris, ${ctx.actions.objects.size} activatables, walk=${walkMode}`);
   const tryActivate = () => {

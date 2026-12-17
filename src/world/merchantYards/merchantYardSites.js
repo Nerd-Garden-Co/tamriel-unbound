@@ -122,6 +122,18 @@ export function yardGround(nav, { buildings = [], props = [], flats = [], closed
   return { width: W, height: H, blocked, road };
 }
 
+/** The footprints [x0, z0, x1, z1] of placed yards (a site's YARD_FOOT, turned), location frame, metres. Pure. */
+export function yardRects(sites) {
+  const out = [];
+  for (const s of sites ?? []) {
+    const F = YARD_FOOT[s?.kind];
+    if (!F) continue;
+    const hx = s.turn % 2 ? F.hz : F.hx, hz = s.turn % 2 ? F.hx : F.hz;
+    out.push([s.x - hx, s.z - hz, s.x + hx, s.z + hz]);
+  }
+  return out;
+}
+
 /** The cells a yard's front looks onto, FRONT_ROAD_CELLS deep: [x0, y0, x1, y1). Pure. SHIPYARDS: and a port place's. */
 export function frontStrip(gx, gy, nx, nz, turn) {
   const d = FRONT_ROAD_CELLS;

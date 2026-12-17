@@ -447,6 +447,7 @@ export class DeepWatersRenderer {
 
   /** One pixel's GPU half: the floor's and the surface's buffers. */
   create(result) {
+    this.renderer.endUiRun?.();   // a pixel streams in between draws: the weapon quad's open 2D run ends before the floor's arrays bind
     const gl = this.gl;
     const out = { floor: null, surface: null };
     const vao = (attrs, indices) => {
@@ -479,6 +480,7 @@ export class DeepWatersRenderer {
   /** OH-B: CommitExternalMeshChanges' drawn half - the floor's vertices uploaded again after an outside edit (a pit cut). */
   updateFloor(h, floor) {
     if (!h?.floor || !floor?.positions) return;
+    this.renderer.endUiRun?.();   // the same: an upload between draws closes the run first
     const gl = this.gl;
     gl.bindBuffer(gl.ARRAY_BUFFER, h.floor.buffers[0]);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, floor.positions);
@@ -648,6 +650,7 @@ export class DeepWatersRenderer {
    * atlas is. `frames`: [{width, height, data: RGBA rows}].
    */
   createDecorationTexture(frames) {
+    this.renderer.endUiRun?.();   // built between draws: a 2D run the weapon's quad left open ends before this binds anything
     const gl = this.gl;
     const w = frames[0].width, h = frames[0].height;
     let n = 1;
@@ -677,6 +680,7 @@ export class DeepWatersRenderer {
    * width, height, start}]}.
    */
   createDecorations(groups) {
+    this.renderer.endUiRun?.();   // the same: no pass here draws, so the run is closed before the VAO binds, not warned about after
     const gl = this.gl;
     const out = { groups: [] };
     for (const g of groups) {

@@ -31,7 +31,7 @@ uniform vec3 uTip;        // PROF4: a felled tree's fall - x, z the way it falls
 uniform vec4 uFacePoint;  // DISC29-E: a lamp's position (w = 1) - each flat turns to face it; w = 0 in every other pass
 uniform vec4 uElitePad;   // ELITE FOES: the quad widened past the sprite (left, bottom, right, top, as fractions of it) - 0 in every other pass
 uniform sampler2D uTex;   // ELITE FOES: the sprite's own size, for the pad's floor in texels (the fragment shader's same sampler)
-// LPT1 (design notes): A LOW-POLY TREE IS DRAWN BY THIS PROGRAM TOO, so it is lit, fogged and
+// LPT1 (the design notes): A LOW-POLY TREE IS DRAWN BY THIS PROGRAM TOO, so it is lit, fogged and
 // shadowed as the flats are, under either lane. uMesh 1: aCenter is its mesh's vertex, aCorner its uv; the instance's
 // root and turn ride aInst, its scale aScale (render/lowPolyTreesRender.js). uLptCut: the eye (xyz) and the radius
 // (w, 0 off) inside which the 3D tree stands for its far picture, uLptBand the crossfade past it. A submesh's material:
@@ -107,7 +107,7 @@ void main() {
     float top = aCorner.y + 0.5;
     world.xz += wdir * push * top * top * uSize.y;
   }
-  // PROF4 the design notes 25): A FELLED TREE TIPS OVER. The quad turns about its root, the height
+  // PROF4 (the design notes 25): A FELLED TREE TIPS OVER. The quad turns about its root, the height
   // up it laid along the fall's way by the angle; 0 for every batch but a falling tree's.
   if (uTip.z != 0.0) {
     float up = (cn.y + 0.5) * uSize.y;

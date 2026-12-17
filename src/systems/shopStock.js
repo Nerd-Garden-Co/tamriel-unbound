@@ -62,6 +62,8 @@ import { isOnlinePage } from './online/onlineLane.js';   // REALM P0.4: online, 
 import { bumpedPrice, onlinePriceTun, ONLINE_PRICE_TUNABLES, PRICE_BUMP_KEY, SALE_SHARE_KEY } from './onlinePrices.js';   // the online ruleset's price rows: the ask's bump, the sale's share
 import { BAG_TEMPLATE, isBagItem } from '../net/bagLaw.js';   // BAG1: the Materials Bag, at every General Store online
 import { BOAT_PARTS_TEMPLATE, BOAT_DEED_TEMPLATE } from './comeSailAway/comeSailAwayItems.js';   // SHIPYARDS: a ship's parts and deed, which no shop buys - a port's shipyard does
+import { isLockpick, ensureEndlessLockpicks, restockLockpicks } from './lockpick/lockpickItem.js';   // LOCKPICK: the counter's endless stack of picks
+import { lockpickOn } from './lockpick/lockpickAttempt.js';
 
 // ItemGroups ids used by the shelf tables (DaggerfallUnityEnums).
 const GROUP_NAMES = Object.freeze({
@@ -269,7 +271,7 @@ export const stockSearched = (container, today) => Number.isFinite(container?.op
  *  same with campfires"): the rows a shop never sells out of - the Materials Bag and the Campfire. ENDLESS PROVISIONS
  *  (Nerd-Garden-Co: "rations should be available in stores where it makes sense and unlimited as well"): and Rations. */
 const isRations = (item) => isSurvivalItem(item) && item.templateIndex === SURVIVAL_TEMPLATE.Rations;
-export const isEndlessStock = (item) => isBagItem(item) || (isSurvivalItem(item) && isCampfireKit(item)) || isRations(item);
+export const isEndlessStock = (item) => isBagItem(item) || (isSurvivalItem(item) && isCampfireKit(item)) || isRations(item) || (lockpickOn() && isLockpick(item));   // LOCKPICK: and the picks
 /** ENDLESS-STOCK: a purchase's endless rows put back on the shelf they were bought from - a fresh one for each (neither
  *  stacks), minted as the shelf mints it (worldModes.js commitTrade's Buy). Only a purchase restocks: a row taken from a
  *  closed shop's shelf is stolen, and stays gone. Online alone; and online no shop buys one back (shopBuysItem), so the only
@@ -280,6 +282,7 @@ export function restockEndless(shelfItems, bought) {
   let n = 0;
   for (const it of bought ?? []) {
     if (!isEndlessStock(it)) continue;
+    if (isLockpick(it)) { n += restockLockpicks(shelfItems, it.stackCount ?? 1); continue; }   // LOCKPICK: the picks stood back by what the purchase took (ENDLESS-ARROWS' law)
     if (isRations(it)) {
       // ENDLESS PROVISIONS: Rations stack - the shelf's stack is filled back to its whole, or stood again if the lot took it
       const stack = shelfItems.find(isRations);
@@ -496,7 +499,7 @@ export function stockShopShelf({ buildingType, quality }, playerEntity = {}, { r
   // ENDLESS PROVISIONS: a General Store's and a Pawn Shop's counter shelf has a Campfire Kit and a full stack of Rations in
   // every tier, Climates & Calories Off and offline too - after DFU's draws, from no roll. Online a purchase stands them
   // again (restockEndless); offline they sell out until the day's restock, as the rest of the shelf does (ENDLESS-STOCK F4)
-  if (shelfIndex === 0 && (buildingType === BUILDING_TYPES.GeneralStore || buildingType === BUILDING_TYPES.PawnShop)) ensureEndlessProvisions(items);
+  if (shelfIndex === 0 && (buildingType === BUILDING_TYPES.GeneralStore || buildingType === BUILDING_TYPES.PawnShop)) { ensureEndlessProvisions(items); if (lockpickOn()) ensureEndlessLockpicks(items); }   // LOCKPICK: and a full stack of picks on the same counter
   // SHOP-ARROWS (above): a quiver on the counter of every shop that sells weapons - after DFU's draws, from no roll; minted
   // as the shelf mints its own (CreateWeapon's arrow arm, its stack roll answered by a constant), so the two are one stack
   if (shelfIndex === 0) { const n = shopArrowStack(buildingType, quality); if (n > 0) add({ ...createWeapon(ARROW_TEMPLATE, 0, () => 0), stackCount: n }); }
@@ -878,6 +881,15 @@ export const ONLINE_HAGGLE_MAX = 100;
  *  money is short already. */
 export const ONLINE_SALE_SKILL_WEIGHT = 0.5;
 
+/** MERC-CAP: the haggle's own range - online a skill past 100 or under 0 reads as the edge; offline as it stands. One
+ *  site, so the mutants over it (tools/mutants/fb0929f_mercantile.json) aim at one copy. */
+function haggleRange(mercantile, personality, online) {
+  if (!online) return [mercantile, personality];   // MERC-CAP: the range is online's
+  mercantile = Math.min(Math.max(mercantile, 0), ONLINE_HAGGLE_MAX);
+  personality = Math.min(Math.max(personality, 0), ONLINE_HAGGLE_MAX);
+  return [mercantile, personality];
+}
+
 /** FormulaHelper.CalculateTradePrice, verbatim offline - the classic
  *  fixed-point haggle over the merchant's quality-derived levels vs
  *  the player's Mercantile + Personality. selling=false is the BUY
@@ -885,33 +897,43 @@ export const ONLINE_SALE_SKILL_WEIGHT = 0.5;
  *  ruleset's rows (`tunables`) are handed only where a counter sells goods,
  *  so a room, a cure, a fare and a repair priced by this formula keep theirs. */
 export function calculateTradePrice(cost, shopQuality, { mercantile = 0, personality = 50 } = {}, selling = false, { online = isOnlinePage(), tunables = null } = {}) {
-  if (online) {   // MERC-CAP: the haggle's own range
-    mercantile = Math.min(Math.max(mercantile, 0), ONLINE_HAGGLE_MAX);
-    personality = Math.min(Math.max(personality, 0), ONLINE_HAGGLE_MAX);
-  }
+  if (selling) return saleHaggle(cost, shopQuality, { mercantile, personality }, { online, tunables }).price;   // SELL-QUOTE: the sale's one arithmetic, its figures kept for the counter
+  [mercantile, personality] = haggleRange(mercantile, personality, online);   // MERC-CAP: a purchase reads the range
   const merchantLevel = 5 * (shopQuality - 10) + 50;   // mercantile and personality alike
-  let dm, dp;
-  if (selling) {
-    dm = ((Math.trunc(((100 - merchantLevel) << 8) / 200) + 128) * (Math.trunc((mercantile << 8) / 200) + 128)) >> 8;
-    dp = ((Math.trunc(((100 - merchantLevel) << 8) / 200) + 128) * (Math.trunc((personality << 8) / 200) + 128)) >> 8;
-    const sale = ((((179 * dm) >> 8) + ((51 * dp) >> 8)) * cost) >> 8;
-    if (!online) return sale;
-    const best = { mercantile: ONLINE_HAGGLE_MAX, personality: ONLINE_HAGGLE_MAX };   // MERC-RISE: the best haggler this counter can meet
-    const half = Math.floor(calculateTradePrice(cost, shopQuality, best, false) * onlinePriceTun(tunables, SALE_SHARE_KEY));   // REALM P0.4; MERC-RISE: the row's share of the least it asks, unbumped - so a bumped ask never raises a sale
-    // MERC-SLOPE: under the half, where this seller's own offer stands against the best haggler's - at its weight
-    const top = calculateTradePrice(cost, shopQuality, best, true, { online: false });
-    if (!(top > 0)) return Math.min(sale, half);
-    const slope = Math.floor(half * (1 - ONLINE_SALE_SKILL_WEIGHT + (ONLINE_SALE_SKILL_WEIGHT * Math.min(sale, top)) / top));
-    // MERC-SLOPE's audit: the floor took a half of 1 to nothing for every seller but the best - a lot Daggerfall pays for,
-    // and MERC-RISE paid a gold for, handed over for none. A gold at least, where the half and the offer both reach one.
-    return Math.max(slope, Math.min(sale, half, 1));
-  }
-  dm = ((Math.trunc((merchantLevel << 8) / 200) + 128) * (Math.trunc(((100 - mercantile) << 8) / 200) + 128)) >> 8;
-  dp = (((Math.trunc((merchantLevel << 8) / 200) + 128) * (Math.trunc(((100 - personality) << 8) / 200) + 128)) >> 8) << 6;
+  const dm = ((Math.trunc((merchantLevel << 8) / 200) + 128) * (Math.trunc(((100 - mercantile) << 8) / 200) + 128)) >> 8;
+  const dp = (((Math.trunc((merchantLevel << 8) / 200) + 128) * (Math.trunc(((100 - personality) << 8) / 200) + 128)) >> 8) << 6;
   const ask = ((((192 * dm) >> 8) + (dp >> 8)) * cost) >> 8;
   return online ? bumpedPrice(ask, tunables, PRICE_BUMP_KEY) : ask;
 }
 
+
+/** SELL-QUOTE: THE SALE WHOLE, each figure named so a counter can say why it pays what it pays - the footer printed the
+ *  lot's VALUE under "You get" and the box then asked a fifth of it. CalculateTradePrice's selling arm, verbatim offline
+ *  (`offer`, Daggerfall's own haggle at the seller's Mercantile and Personality, the counter's quality against them);
+ *  online MERC-CAP's range on the skills, `least` the counter's ask of its best haggler, `cap` the ruleset's share of it
+ *  (REALM P0.4, MERC-RISE), `top` the best seller's own offer and `slope` where this seller stands under the cap
+ *  (MERC-SLOPE) - and `price`, what the counter pays. The arithmetic calculateTradePrice answered, unmoved. */
+export function saleHaggle(cost, shopQuality, { mercantile = 0, personality = 50 } = {}, { online = isOnlinePage(), tunables = null } = {}) {
+  [mercantile, personality] = haggleRange(mercantile, personality, online);   // MERC-CAP: a sale reads the range
+  const merchantLevel = 5 * (shopQuality - 10) + 50;
+  const dm = ((Math.trunc(((100 - merchantLevel) << 8) / 200) + 128) * (Math.trunc((mercantile << 8) / 200) + 128)) >> 8;
+  const dp = ((Math.trunc(((100 - merchantLevel) << 8) / 200) + 128) * (Math.trunc((personality << 8) / 200) + 128)) >> 8;
+  const offer = ((((179 * dm) >> 8) + ((51 * dp) >> 8)) * cost) >> 8;
+  const out = { cost, shopQuality, mercantile, personality, online, offer, price: offer };
+  if (!online) return out;
+  const best = { mercantile: ONLINE_HAGGLE_MAX, personality: ONLINE_HAGGLE_MAX };   // MERC-RISE: the best haggler this counter can meet
+  const least = calculateTradePrice(cost, shopQuality, best, false, { online: false });   // the ask, unbumped - so a bumped ask never raises a sale
+  const share = onlinePriceTun(tunables, SALE_SHARE_KEY);
+  const cap = Math.floor(least * share);   // REALM P0.4; MERC-RISE: the row's share of the least it asks
+  Object.assign(out, { least, share, cap });
+  // MERC-SLOPE: under the cap, where this seller's own offer stands against the best haggler's - at its weight
+  const top = calculateTradePrice(cost, shopQuality, best, true, { online: false });
+  if (!(top > 0)) return Object.assign(out, { price: Math.min(offer, cap) });
+  const slope = Math.floor(cap * (1 - ONLINE_SALE_SKILL_WEIGHT + (ONLINE_SALE_SKILL_WEIGHT * Math.min(offer, top)) / top));
+  // MERC-SLOPE's audit: the floor took a half of 1 to nothing for every seller but the best - a lot Daggerfall pays for,
+  // and MERC-RISE paid a gold for, handed over for none. A gold at least, where the cap and the offer both reach one.
+  return Object.assign(out, { top, slope, price: Math.max(slope, Math.min(offer, cap, 1)) });
+}
 
 // ── X6: THE SOUL GEM STOCK (the Mages Guild's Buy Soulgems service) ──
 //

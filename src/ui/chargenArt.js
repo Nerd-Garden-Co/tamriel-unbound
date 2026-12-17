@@ -262,6 +262,23 @@ export function classDescriptionLines(classIndex) {
   return rows.length ? rows : null;
 }
 
+/** A classic record's row is a hand-broken line of about this many characters; prose a record never carried is broken the same way. */
+export const PROSE_ROW_CHARS = 44;
+
+/** Prose as a description box's rows: wrapped by words at PROSE_ROW_CHARS, left-set, or null when there is none. */
+export function proseLines(text, width = PROSE_ROW_CHARS) {
+  const words = String(text ?? '').split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
+  const rows = [];
+  let line = '';
+  for (const w of words) {
+    if (line && line.length + 1 + w.length > width) { rows.push({ text: line, center: false }); line = w; }
+    else line = line ? `${line} ${w}` : w;
+  }
+  rows.push({ text: line, center: false });
+  return rows;
+}
+
 /** U20a: a bare TEXT.RSC record as box rows, or null - the builder's
  *  refusal boxes (301/300/302/306), the rep gate (303) and the help
  *  topics (2400-2407). */

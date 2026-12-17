@@ -14,7 +14,8 @@
 
 import { rand } from '../formats/dfRandom.js';
 import { CLASSIC_UPDATE_INTERVAL } from '../characters/weaponStates.js';
-import { ANIMAL_MAX_DISTANCE, AMBIENT_RANDOM_PLAY_MAX } from './soundClips.js';
+import { ANIMAL_MAX_DISTANCE, AMBIENT_RANDOM_PLAY_MAX, SOUND } from './soundClips.js';
+import { horseVolume, animalVolume } from './animalVolume.js';   // the Audio tab's rows: a horse flat at the horse's, every other at the animals'
 
 export function createAnimalAmbience(audioApi, sourcesFn, randFn = rand) {
   let timer = 0;
@@ -27,7 +28,7 @@ export function createAnimalAmbience(audioApi, sourcesFn, randFn = rand) {
           const dx = eye[0] - a.pos[0], dy = eye[1] - a.pos[1], dz = eye[2] - a.pos[2];
           if (dx * dx + dy * dy + dz * dz > ANIMAL_MAX_DISTANCE * ANIMAL_MAX_DISTANCE) continue;
           if (randFn() <= AMBIENT_RANDOM_PLAY_MAX) {
-            audioApi.play3d(a.sound, a.pos, 1, { maxDistance: ANIMAL_MAX_DISTANCE });
+            audioApi.play3d(a.sound, a.pos, a.sound === SOUND.AnimalHorse ? horseVolume() : animalVolume(), { maxDistance: ANIMAL_MAX_DISTANCE });
           }
         }
       }

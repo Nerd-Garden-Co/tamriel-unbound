@@ -335,9 +335,11 @@ export function foundText({ q, l, busy } = {}) {
 }
 /** SCALE5c: `/find` with no hub to ask. */
 export const FIND_OFFLINE_TEXT = 'Searching needs the World channel online.';
+export const findOfflineText = () => t('net.chat.findOffline', FIND_OFFLINE_TEXT);
 /** AUDIT SCALE II C-1: `/find` on a hub whose relay answers no search (one before the shards, world192) - said here and
  *  never sent, since that relay closes the hub link on it. */
 export const FIND_RELAY_TEXT = 'Searching needs a newer relay than the one online now.';
+export const findRelayText = () => t('net.chat.findRelay', FIND_RELAY_TEXT);
 
 /** CHAT-LANG: what `/lang` says - the channels, code and name, and how to choose one. */
 export const LANG_LINES = Object.freeze(['Language channels - /lang <code> joins one, /lang off leaves it:',

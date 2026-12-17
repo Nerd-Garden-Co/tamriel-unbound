@@ -334,7 +334,12 @@ export const RESTING_DISTANCE = 12;
  * CreateFoeGameObjects + TryPlacement itself (no CreateFoeSpawner in
  * CreateFoe.cs), which is systems/quest/actions.js:"this.pendingFoes = world.createFoeGameObjects" here.
  */
+/** The server's foes are not in any local pool, so on the Go lane the host that draws them hangs its own answer here
+ *  (scenes/serverFoes.js): a row hunting me or a live row within hearing is an enemy nearby for every gate that asks. */
+let _serverHostiles = null;
+export function setServerHostiles(fn) { _serverHostiles = typeof fn === 'function' ? fn : null; }
 export function areEnemiesNearby(foes, { resting = false, includingPacified = false } = {}) {
+  if (_serverHostiles?.()) return true;
   for (const f of foes ?? []) {
     if (!f || f.dead || !f.ai) continue;
     // a foe in the water while the player is aboard a boat cannot reach them - the

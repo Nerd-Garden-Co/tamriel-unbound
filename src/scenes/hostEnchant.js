@@ -28,7 +28,7 @@
 import { playerInSunlight, playerInHolyPlace } from '../systems/passiveSpecials.js';   // V2c: the two E1 conditional flags
 import { skyMinutes } from '../systems/worldTick.js';   // TIME1: a season's or a moon's enchantment reads the sky
 import { getBool } from '../systems/settings/settings.js';
-import { seasonValue, SEASONS, dateFromClassicMinutes, lunarPhasesFromMinutes, LUNAR_PHASES } from '../systems/gameDate.js';
+import { seasonAt, SEASONS, lunarPhasesFromMinutes, LUNAR_PHASES } from '../systems/gameDate.js';   // WEATHER-COORD: the one season reader
 import { placeFoeFreely } from '../systems/quest/sceneMount.js';   // B1: CreateFoe's raycast ring
 import { placeFoeEnv, entityOccupancy, heldSpots, holdSpotWhile } from './quest/questFoeHost.js';   // the held spots' one home
 import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
@@ -247,7 +247,7 @@ export function createEnchantCtx({
     // ExtraSpellPts' seasonal conditions compare against their own param order (DuringWinter=0..DuringFall=3), not
     // the calendar enum (Fall=0..Winter=3): the map is the two ends swapped.
     season: () => {
-      const s = seasonValue(dateFromClassicMinutes(skyMinutes()));
+      const s = seasonAt(skyMinutes());
       return s === SEASONS.Winter ? 0 : s === SEASONS.Fall ? 3 : s;
     },
     // The moon arms: ExtraSpellPts' IsFullMoon/IsHalfMoon/IsNewMoon each answer true when either moon shows the

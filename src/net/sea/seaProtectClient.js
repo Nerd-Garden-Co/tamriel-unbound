@@ -3,6 +3,7 @@
 // DOOR to the account service - the `/v1/sea/protect/*` route family, every act a POST under the device's session with
 // its own request id (asked again, answered again, never paid twice), phase A's door shape over the same `call`.
 import { call, storedSession, serviceBase, ACCOUNT_ACT_WAIT_MS } from '../accountClient.js';
+import { cutoverPost } from './seaCutover.js';   // a family the service answers sea-cutover is not asked again this session
 
 export const SEA_PROTECT_PATHS = Object.freeze({
   list: '/v1/sea/protect/list',
@@ -43,5 +44,5 @@ export function accountSeaProtect({ fetch, storage, waitMs = ACCOUNT_ACT_WAIT_MS
     const s = storedSession(storage);
     return s ? call({ fetch: (url, init) => fetch(url, { ...init, signal: wait() }), base: serviceBase(storage), secret: s.secret }, path, body) : { ok: false, error: 'no-session' };
   };
-  return seaProtectDoorOver(post, () => storedSession(storage)?.id ?? null);
+  return seaProtectDoorOver(cutoverPost(post), () => storedSession(storage)?.id ?? null);
 }

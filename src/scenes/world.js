@@ -26,7 +26,6 @@ import { openWodWorld, wodOn, wodLightColors } from '../world/worldOfDaggerfall/
 import { WOD_LOOT_LOCATION_INDEX, WOD_LOOT_ALIGN } from '../world/worldOfDaggerfall/wodSpawner.js';   // WOD3: LocationEnemySpawner
 import { wodSiteId, yieldsTo } from '../world/worldOfDaggerfall/wodShared.js';   // WOD7: a camp's marker, shared online
 import { alignBillboardToGround, alignControllerToGround } from '../world/groundAlign.js';   // WOD3: SpawnLoot's drop; CSA-D: BoardBoat's AlignControllerToGround
-import { rollHoldFoes } from '../world/worldOfDaggerfall/wodPrivateersHold.js';   // WOD4: the camp at Privateer's Hold
 import { rollLootRarity, pileSource, dungeonRarityTier, stampWonWeapons } from '../systems/loot/lootRarity.js';   // WOD3: LR1 over the camps' piles; SIGIL1: their weapons' sigils
 import { revenantSpawnOptions, revenantPresence, takeRevenantNotice, revenantSay, releaseRevenantStand, revenantRecord, revenantMomentEvent, revenantRumor, revenantMapMarks, revenantHuntEntries, revenantTakes, revenantFelled, revenantFelledEvent, revenantRoutSweep, revenantRoutedEvent, revenantWarnEvent, revenantBetrayEvent, forgetLastSlew, killerOf as revenantKillerOf, inheritRevenant, REVENANT_MIN_RENOWN } from '../systems/revenant/revenant.js';   // REVENANT: who comes back, and what the player is told
 import { revenantReturnAsk, sessionNoteWindow } from '../systems/revenant/revenantSession.js';   // REV-1: the return paced on the session; the window edge noted once a frame
@@ -87,6 +86,7 @@ import { applyClimate, groundIsSnowy, SEASON, climateSeasonFromMinutes, INTERIOR
 import { RMB_SIDE, layoutLocation } from '../world/locationLayout.js';
 import { lookAt, multiply, perspective, mirrorProjectionX, identity, UP_Y, wrapAngle } from '../world/mat4.js';   // HANDEDNESS: the one mirror (mat4's law)
 import { aabbOutside, localAabb, transformedAabb, flatBatchAabb, cullDisabled } from '../render/frustum.js';   // GHOST1: the plane extraction comes through bounds.js's `spherePlanes` now - `_planes` serves the sphere test too
+import { installWhatIsThis } from '../render/whatIsThis.js';   // TEMPORARY probe: __whatIsThis() names the flat in front of the crosshair and what its texture holds
 import { spherePlanes, batchVisible, setFlatLean, batchSphere } from '../render/bounds.js';   // PERF-CROWD: the batch's own bounding sphere, the test the shadow replay already uses   // GHOST1: through its ONE home, on the NORMALISED planes it needs   // EV3: the frustum
 import { withMoonAmbient } from '../render/enhancedSky.js';   // EV5: secunda rides the ambient
 import { FarRingRenderer, ringDisabled, ringHeight, RING_HAZE_HOLD } from '../render/farRing.js';   // EV8: the province's mountains on the horizon; FAR-SEA1: its haze, the sea's too
@@ -255,7 +255,7 @@ import { chooseRandomEnemy } from '../systems/encounters.js';   // LW6: a dungeo
 import { skillValue } from '../systems/skills.js';   // TO1: the avoid-encounter roll's live Stealth; WILD-ALERT: the notice's
 import { refreshMentor, mentorStatusText, effectiveLevel } from '../systems/mentorMode.js';
 import { setMasterSkillsGate, MASTER_SKILLS_DUNGEON_TEXT } from '../systems/masterSkills.js';   // SOFTCAP3
-import { isOnlinePage, ONLINE_LAND_TRAVEL_REFUSAL } from '../systems/online/onlineLane.js';   // SOFTCAP3: Master Skills is online only; AUDIT TRAVEL-ONLINE T7: the map's floor
+import { isOnlinePage, ONLINE_LAND_TRAVEL_REFUSAL, releaseBuild } from '../systems/online/onlineLane.js';   // SOFTCAP3: Master Skills is online only; AUDIT TRAVEL-ONLINE T7: the map's floor
 import { readImmersiveTravelSettings, immersiveTravelLoaded, IT_POPUP } from '../systems/immersiveTravel.js';   // IT1: Immersive Travel - a driver's map and its fast travel; AUDIT IT1 W4: the mod loaded for the game
 // SOFTCAP1: mentor mode, the party's overlay
 import { createForagingWait } from './foragingWait.js';
@@ -294,7 +294,7 @@ import { setHoldingsProvider, stableProviderFor } from '../ui/holdingsPages.js';
 import { fleetBook, fleetShip, titleDeed, knowShip, retitle, setShipPort, forgetShip, fleetSaveSlot, FLEET_SAVE_VENDOR } from '../systems/fleet.js';   // HOLDINGS: the Fleet's ledger and its book of titles
 import { createFleetHost } from './fleetHost.js';   // HOLDINGS: the Fleet page's host half
 import { createQuayPool } from './quayPool.js';   // QUAYS: a harbour's quays, stood off its berths, and the gangways
-import { createLefayMonument } from './lefayMonumentHost.js';   // LEFAY1: the monument to Julian LeFay outside Privateer's Hold (HOLD-MONUMENT), and the flowers laid at it
+import { createLefayMonument } from './lefayMonumentHost.js';   // LEFAY1: the monument to Julian LeFay in Gothway Garden, and the flowers laid at it
 import { createMerchantYards } from './merchantYardsHost.js';   // MERCHANT-YARDS: every city's and town's Stable and Wagon Yard, and their trade
 import { createPortHost, PORT_TEXT, stairRefusal, stairFeetY } from './portHost.js';   // SHIPYARDS: every port town's shipyard and lighthouse, their people, their press and the lamp - and the stair's refusals
 import { createShipyardHost } from './shipyardHost.js';   // SHIPYARDS: the shipmaster's window's host half
@@ -436,9 +436,9 @@ import { arrivalClampMinutes, playerTravelPosition, travelDays, setSeaTide } fro
 import { TIDE_EFFECTS } from '../net/tideLaw.js';   // SEASON1 part two: a Storm Season's sea (Seats-Arc 9.3)
 import { hallOfRecordsWindow } from '../ui/hallOfRecords.js';   // SEASON1 part three: a seat's Chronicle as a book (Seats-Arc 9.2)
 import { hasSpecialAbility, SPECIAL_ABILITY } from '../systems/rest/rest.js';   // F-slice: the NoRegen restore gate
-import { localHealsRefused } from '../systems/playerHeal.js';
+import { localHealsRefused, healsServed, applyHeal, HEAL } from '../systems/playerHeal.js';
 import { locationCompassDirection, buildingCompassDirection, findFactionByTypeAndRegion, directionHintString } from '../systems/talk/talk.js';   // wave 26: %di's remote arm + the region-faction search; the LOCAL arm beside it; SPAWNED-DUNGEONS2b: the same eight-word compass
-import { seasonValue, MINUTES_PER_DAY, dateFromClassicMinutes, dateTimeString, midDateTimeString } from '../systems/gameDate.js';   // AUDIT 23 (wts-1); Q4-v: the notebook's header shapes
+import { seasonAt, setServedSeason, servedSeason, MINUTES_PER_DAY, dateFromClassicMinutes, dateTimeString, midDateTimeString } from '../systems/gameDate.js';   // AUDIT 23 (wts-1); Q4-v: the notebook's header shapes; WEATHER-COORD: the one season reader and its served switch
 import { regionPriceAdjustment, worldPriceTiltOf, TRANSPORT_HORSE, TRANSPORT_SMALL_CART } from '../systems/shopStock.js';   // Q4-v: CreateGold's regional term (the shops' own producer); U41: Items.Contains(Transportation, ...)
 import { getNameBankOfRegion, getRandomFullName } from '../characters/nameHelper.js';   // AUDIT 23 (characters-5); AUDIT 58: MacroHelper.GetRandomFullName, one home
 import { createHitEffects, setSplashObserver } from './hitEffects.js';
@@ -775,19 +775,25 @@ import { createWorldModes } from './worldModes.js';
 import { setAmbientTextHost, tickAmbientText } from '../systems/ambientText.js';   // AT2: Ambient Text's one component - this host claims it and feeds it the frame
 import { trustedServerParam } from '../net/trustedServer.js';   // SEC-SERVER: a ?server= link names only a trusted relay
 import { OnlineSession, roomKeyFor, DEFAULT_SERVER, WORLD_PUBLISH_MS, WORLD_REPUBLISH_MS, FOES_MS, FOES_FULL_MS, FOES_STALE_MS, SHOWN_MOVE_HOLD_MS } from '../net/online.js';
-import { GoSession, goGatewayEnabled, accountTicketSource } from '../net/goGateway.js';   // SELFHOST: the Go backend as the lane
+import { GoSession, goGatewayEnabled, accountTicketSource, standableScene, NUDGE } from '../net/goGateway.js';   // SELFHOST: the Go backend as the lane; standableScene: the dungeons it stands as scenes of its own
 import { goTicketInputs, goCharacterId } from '../net/goAccount.js';   // BIO1: and my Go character id, said in the hello
 import { goReportIo } from '../net/goReports.js';   // GO-REPORTS: the report form and staff messages over the Go account service
 import { ReportDesk } from '../net/privateReport.js';   // PRIVATE-REPORT: the report form's desk
 import { createStaffMessages } from '../net/staffMessages.js';   // GO-REPORTS: a staff message in the middle of the screen
 import { BUILT_RELAY } from '../net/builtServices.js';
-import { mountGoWorldHud } from '../ui/goWorldHud.js';   // ONLINE1: the session; WORLD1: the room's memory; AUDIT 637 D7: the move hold, one law both ends
+import { mountGoWorldHud } from '../ui/goWorldHud.js';
+import { liveEvents } from '../net/liveEvents.js';   // the live events the server says: the chat's red line, the hold's timer, the feast the tavern reads
+import { mountEventHud } from '../ui/eventHud.js';
+import { takeServerLoot } from '../systems/loot/serverLoot.js';   // a server pile's rows into the pack, off the claim's receipt
+import { laySheetFacts } from '../net/goSheet.js';   // the hello's pools onto my own bars at the join
+import { landedPools } from '../net/goLanded.js';   // a landing's pools onto my own bars, ahead of the row's percent   // ONLINE1: the session; WORLD1: the room's memory; AUDIT 637 D7: the move hold, one law both ends
 import { createServerFoes } from './serverFoes.js';   // the Go lane's foes are the server's, drawn from its stream
 import { createGoQuestWire } from '../net/goQuestWire.js';   // the Go lane's quest waves: asked of the server once a wave, its bodies bound to the quest's behaviours
 import { goSheetOf } from '../net/goPace.js';   // the sheet the server moves me by
 import { pageWave } from '../net/reconnectWave.js';   // SCALE2c: a relay deploy's reconnect, spread by the hub's count
+import { createWakeGuard, wakeSessions } from '../net/wakeGuard.js';   // RESUME: a sleep read off the frame stamps
 import { quietFoesGate } from '../net/foesQuiet.js';   // SCALE2c: a full foes frame that says nothing, said once
-import { createSeatLock, SEAT_NOTICE, SEAT_MID_TEXT, PLAY_HERE_LABEL } from '../net/oneSeat.js';   // ONE-SEAT: one tab of a player online - the browser's arm, beside the hub's
+import { createSeatLock, seatNoticeText, seatMidText, playHereLabel } from '../net/oneSeat.js';   // ONE-SEAT: one tab of a player online - the browser's arm, beside the hub's
 import { readAccount, buyInsignia, equipTitle, adoptIdentity as adoptSessionIdentity } from '../net/accountClient.js';   // WB9g: the Broker's insignia - the account's wardrobe, its sale and its wearing, and my own screen's word of it
 import { ownNameAsAt } from '../systems/ownGlyphs.js';   // NAME-AS: when this device last chose the name its player wears
 import { INSIGNIA, insigniaRefusal } from '../net/insignia.js';   // WB9g
@@ -864,13 +870,14 @@ import { enhancedHudScale, setHudSetChips, enhancedHudBottom, enhancedHudQuick }
 import { makeHitPend } from '../net/hitPend.js';   // AUDIT FOES FOE2: a blow the wire refused waits and goes
 import { PeerBodies, peerIsWolf, BODY_BUILD_GATE, playerBuildOpts } from '../net/peer/peerBodies.js';   // MWBODY1: the others in the Morrowind body; WEREWOLF1: and in Bloodmoon's wolf; MW-HEADS2: a player's build
 import { ChatLog, CHAT_REJOIN_MS } from '../net/chat.js';   // CHAT1: the tabs and their lines
-import { LANG_OLD_RELAY_TEXT, NO_LANG_TEXT, langJoinedText } from '../net/chat.js';   // CHAT-LANG: the Language tab's words
+import { langOldText, noLangText, langJoinedText } from '../net/chat.js';   // CHAT-LANG: the Language tab's words
+import { EVENTS_TAB, eventsReadOnlyText } from '../net/chat.js';   // EVENTS: the world's own tab
 import { CHAT_LANGS, chatLangRoom } from '../net/wire.js';   // CHAT-LANG: the language channels
 import { LANG_LINES, unknownLangText } from '../net/chatCommands.js';   // CHAT-LANG: /lang's list and refusal
 import { OPT_CHANNELS, tradeChanOldText, notJoinedText, optJoinedText, optJoinedSayText, optLeftText, optWaitText, alreadyJoinedText } from '../net/chat.js';   // CHAT-TRADE: the Trade and LFG tabs' words
 import { badJoinText } from '../net/chatCommands.js';   // CHAT-TRADE: /join's and /leave's refusal
-import { oocText, localLineHeard, nextRegionRoom, regionJoinedText, CHAN_OLD_RELAY_TEXT, ROLL_OLD_RELAY_TEXT, EMOTE_OLD_RELAY_TEXT, GUILD_OLD_RELAY_TEXT, NO_GUILD_TEXT, partyNoteTab } from '../net/chat.js';   // CHAT-CHAN: the channels' own laws (a second chat import: CHAT1's pin holds the first as it stands)
-import { parseChatLine, HELP_LINES, CHAT_GREETING_TEXT, unknownCommandText, emptyCommandText, hostMisuseText, badRollText, expandShortcodes, EMOTE_LINES, foundText, FIND_OFFLINE_TEXT, FIND_RELAY_TEXT } from '../net/chatCommands.js';   // CHAT-CHAN: what a typed line IS; DICE1: and a roll; EMOTE1: an action, a gesture, a shortcode
+import { oocText, localLineHeard, nextRegionRoom, regionJoinedText, chanOldText, rollOldText, emoteOldText, guildOldText, noGuildText, partyNoteTab } from '../net/chat.js';   // CHAT-CHAN: the channels' own laws (a second chat import: CHAT1's pin holds the first as it stands)
+import { parseChatLine, HELP_LINES, CHAT_GREETING_TEXT, unknownCommandText, emptyCommandText, hostMisuseText, badRollText, expandShortcodes, EMOTE_LINES, foundText, findOfflineText, findRelayText } from '../net/chatCommands.js';   // CHAT-CHAN: what a typed line IS; DICE1: and a roll; EMOTE1: an action, a gesture, a shortcode
 import { partyRosterSource, localRosterSource, guildRosterSource } from '../net/roster.js';   // CHAT-CHAN: the Party and Local tabs' composed lists
 import { partyCompassPoints } from '../ui/partyMapMarks.js';   // COMPASS-PARTY: the party's points on the compass
 import { SocialState, accountId, accountSecret } from '../net/social.js';   // SOC2: the friends and the party, as the hub says them; the account the hub's hello carries; SOC3: and the two colours a name wears in the DOM - my party's green, a friend's blue
@@ -914,7 +921,7 @@ import { allyCastSpell, allyCastable, strangerCastable, allyReachFor, allyCastTa
 import { composePartyFx } from '../net/partyBuffs.js';   // PARTY-BUFFS: my effects on the party pose   // ALLY-CAST: a beneficial spell at a party mate; SPELL-GIFT: and the stranger's list
 import { stampItemIds, tradeHeldNotice } from '../systems/item/itemIds.js';   // INT4: a valuable piece's id, minted at a realm checkpoint; INT3: the hold, said
 import { wireRealmHolds } from './realmHoldHost.js';   // INT3 + AUTO-HOLD: the hold and the locked pieces, said to the player
-import { checkpointAllowed, checkpointDue, checkpointedTradePack, createSaveSoon } from '../systems/online/onlineCheckpoint.js';   // REALM P0.5: the character saved as it plays online; PROF-SAVE: and at once after a professions act
+import { checkpointAllowed, checkpointDue, checkpointedTradePack, createSaveSoon, askCheckpoint } from '../systems/online/onlineCheckpoint.js';   // REALM P0.5: the character saved as it plays online; PROF-SAVE: and at once after a professions act
 import { createTradeManager, TRADE_RANGE_M, inTradeRange, tradeDistance } from '../net/tradeSession.js';   // TRADE1: the player-to-player trade's state machine (pure)
 import { createTradePack, tradeRefusal, packTradeRefusal, createMarketGoods } from '../systems/tradePack.js';   // TRADE1: the trade's door into the real pack; PROF5: what may not be sold; MARKET-ANY: the pack's side of a piece from the pack
 import { isLocked } from '../systems/item/itemLock.js';   // PROF5: a locked piece is not listed
@@ -959,7 +966,7 @@ import { drawBanner } from '../ui/heraldryArt.js';   // GUILD1d: ...its heraldry
 import { heraldryLookup } from '../ui/heraldrySwatch.js';   // HERALDRY-SHOWN: a guild's heraldry by its tag, off what this client holds
 import { duelAttackerOf, duelWeaponOf, duelSwingOf, resolveDuelStrike, duelWearDamage, duelStandIn, duelSpellOf } from '../combat/duelCombat.js';   // DUEL1: the blow between two duellists - INT8/INT9: the striker's half alone, the relay referees (AUDIT C&C H5: against the neutral stand-in)
 import { createPageWindow, pageView } from '../ui/pageWindow.js';   // JOURNAL1: a page another player holds out, read and kept
-import { PageOffers, pageOfferText, pageShownText, pageTooFarText, keptPageTokens, keptLetterTokens, letterOfPage, PAGE_UNSUPPORTED_TEXT, PAGE_NO_READERS_TEXT, PAGE_GONE_TEXT } from '../net/journalPage.js';   // JOURNAL1: a page of the journal shown, and one shown to me kept
+import { PageOffers, pageOfferText, pageShownText, pageTooFarText, keptPageTokens, keptLetterTokens, letterOfPage, pageUnsupportedText, pageNoReadersText, pageGoneText } from '../net/journalPage.js';   // JOURNAL1: a page of the journal shown, and one shown to me kept
 import { quickslotTag, quickslotHand, tagText, actionKeyWord } from '../ui/quickslotTags.js';   // JOURNAL1: the F-menu's own key, named off the live bindings
 import { isTouchDevice } from '../ui/touch/touchDevice.js';   // JOURNAL1: ...or a tap, where a finger points
 import { composeCard, createCardAnswerGate, CARD_WAIT_MS } from '../net/profileCard.js';   // INSPECT1: my card when asked, and how often one asker is answered
@@ -1036,7 +1043,8 @@ import { loadIcon } from '../ui/textureCanvas.js';   // HOME-YARD: the decorator
 import { decorScanDeps } from '../systems/decor/decorScan.js';   // HOME-YARD: the catalogue's scan (DECOR-DUNGEON: one constructor for both hosts)
 import { DOOR_TYPE } from '../world/meshReader.js';   // ARENA1: the undercroft's stair is a dungeon entrance (DECOR-DUNGEON: GLOBAL_SCALE went with the yards' scan deps, systems/decor/decorScan.js)
 import { homeLookSig } from '../net/homeLaw.js';
-import { setWeather, setHeardWeather, heardWeather, fallingWeather, currentWeather, currentWeatherRaw, tickWeather, weatherRespawn, applyClimateWeather, importClimateWeathers, weatherJumpStamp, setSharedWeather, rollClimateWeathersForDay, sampleWeatherField, weatherCrossingStamp, currentFieldCells, currentWeatherIntensity, currentCloudBase, currentWindApproach, currentMapSystems, sampleWeatherIndoors, weatherArrivalStamp, mapGround } from '../systems/weather/weatherSim.js';
+import { resolveWeather, zoneOfClimate } from '../net/weatherWord.js';   // WEATHER-COORD: the server's sky word, read for the player's zone and region
+import { serveWeather, servedWeather, setWeather, setHeardWeather, heardWeather, fallingWeather, currentWeather, currentWeatherRaw, tickWeather, weatherRespawn, applyClimateWeather, importClimateWeathers, weatherJumpStamp, setSharedWeather, rollClimateWeathersForDay, sampleWeatherField, weatherCrossingStamp, currentFieldCells, currentWeatherIntensity, currentCloudBase, currentWindApproach, currentMapSystems, sampleWeatherIndoors, weatherArrivalStamp, mapGround } from '../systems/weather/weatherSim.js';
 import { createDistantStorms, thunderSourceAt, THUNDER_SOURCE_M } from '../systems/distantStorms.js';   // WEATHER3d: the storms at a distance
 import { createStormLights } from '../systems/lightning.js';   // BOLT: the strikes themselves - their channels and their light
 import { LightningBoltsRenderer } from '../render/lightningBolts.js';   // BOLT: the channels, drawn
@@ -1184,6 +1192,8 @@ import { makeCharacterPage } from './world/characterPage.js';   // WORLD-CARVE: 
 import { releaseGateHooks } from './world/releaseGate.js';   // update required + the login queue over the presence session
 import { duelHeldWhy, challengeRowHidden, wildPvpOpen, battlesOpen } from './world/pvpHold.js';   // the PvP hold's one-line guards at each surface's door
 import { profListUp, playerFloating } from './world/padHooks.js';   // CTRL-B: the pad's float and node answers
+import { installSoundscape } from './world/soundscape.js';   // the sea's air, the open world's air and the sea's songs over the host's doors - or the silent host while held
+import { horseVolume } from '../systems/animalVolume.js';   // the Audio tab's horse row, over the warden's heave
 import { mountRoadMerchants, roadMerchantsFrame } from './world/roadMerchants.js';   // S37 (WIRE-5): Wanderfall Merchants' four host calls, over the game clock
 import { installBanksOverhaul, banksOverhaulWorldHost, banksOverhaulFrame } from '../systems/banksOverhaulHost.js';
 import { holdRideSpeedWhen } from '../systems/horseWagonSpeed.js';
@@ -1801,7 +1811,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // the seam collects the qualifying KEYS and the driver rebuilds them
   // alone (ROAD-H H3). Inert until `seasonsReady` says the mod is here.
   const _reskin = createSeasonReskin();   // ROAD-H H3: the frame's pending re-skin, declared ABOVE the seam that marks into it - the boot's forced apply can land during any await between here and the frame loop, and a collector still in its temporal dead zone would throw inside seasonsReady's catch and leave the mod silently inert
-  let _fourSeason = seasonValue(dateFromClassicMinutes(skyMinutes()));   // TIME1: the sky's
+  let _fourSeason = seasonAt(skyMinutes());   // TIME1: the sky's; WEATHER-COORD: through the one reader
   let seasonsActive = false;
   let seasonsReady = Promise.resolve(false);
   const seasons = modSetting('seasons-iliac-bay', 'Enabled') ? new SeasonHelper({
@@ -1809,7 +1819,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     // refreshSeason latched (`_seasonDay`), and the one clock still
     // reads the departure minute - the same rule the climate season
     // takes, read through the same latch.
-    currentSeason: () => seasonValue(dateFromClassicMinutes(_seasonStraightening ? _seasonDay * MINUTES_PER_DAY : skyMinutes())),   // TIME1: the sky's
+    currentSeason: () => seasonAt(_seasonStraightening ? _seasonDay * MINUTES_PER_DAY : skyMinutes()),   // TIME1: the sky's; WEATHER-COORD: the served season for the region
     recordCount: async (archive) => (await getTexture(archive)).recordCount,
     load: (prefix) => loadSeasonsTextures(prefix),
     refresh: () => _reskin.markStale(seasons, built),
@@ -2935,7 +2945,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const livingDeepStreet = makeLivingDeepStreet(livingDeepCx);
   const { standingHorsesFrame, offerStreetPerson, offerCrews, streetLook, makeFamilyBodies, livingTownOfMap, livingIndoorsStep, livingArmOf, livingFlatOf, livingTravelEnemies, caravanStep, caravanHostOf, livingPatronsRegion, livingPatronsStep, livingPatronName, livingRoadCaught, livingHideoutsHostOf, livingRoadsOf, _talkPersons } = livingDeepStreet;
   const livingDeepWod = makeLivingDeepWod(livingDeepCx);
-  const { dfMeshSize, archAabb, seaPixel, openSea, wodSprang, wodSprungList, wodForgetPeerSites, wodPeerHeldAgo, wodForgetPeer, wodUnsprang, wodPeerSites, wodOnLoad, carryWodSite, standWodPile, adoptWodCarry, standWodAction, standHold, tickCityGates, heightAt, surfaceAt } = livingDeepWod;
+  const { dfMeshSize, archAabb, seaPixel, openSea, wodSprang, wodSprungList, wodForgetPeerSites, wodPeerHeldAgo, wodForgetPeer, wodUnsprang, wodPeerSites, wodOnLoad, carryWodSite, standWodPile, adoptWodCarry, standWodAction, tickCityGates, heightAt, surfaceAt } = livingDeepWod;
   const livingDeepAbyss = makeLivingDeepAbyss(livingDeepCx);
   const { ohGpsWorld, ohTeleportToWorld, ohDungeonOf, ohLayingOutOf, ohCreatePit, ohDestroyPit, drawOceanHolesOpaque, drawOceanHolesTransparent, _standsTheDeep, dwStandFoe, _dwFishT, dwPlayerObjectPosition, dwFishFrame, DW_LOOT_OWNER, dwSpawnView, dwLootTrackVelocity, dwLootLetGoVelocity, dwSpawnLootContainer, dwLootPictureWarm, dwSpawnRubble, dwStandRubble, dwFreeRubble, dwStandGuard } = livingDeepAbyss;
   const livingDeepWaters = makeLivingDeepWaters(livingDeepCx);
@@ -3539,11 +3549,6 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     const feet = standing ? player.pos : cam.pos;
     const cx = arriving ? o[0] : feet[0], cy = arriving ? o[1] : feet[1] + (standing ? player.height / 2 : 0), cz = arriving ? o[2] : feet[2];
     for (const p of built.values()) {
-      if (p.privateersHold && !p.privateersHold.state.rolled && !goLane()) {   // WOD4: DungeonExterior.Update finds the block; PrivateersHold.Start runs - not on the Go lane, where the hold's crew is the server's to stand
-        const hs = wodSiteId(p.px, p.py, 'hold');
-        if (_wodPeerSprung.has(hs)) p.privateersHold.state.rolled = true;   // WOD7: a peer's roll stands here
-        else { standHold(p, hs); wodSprang(hs); }
-      }
       // WOD6 (audit): a pixel belongs to the arrival until its first frame - the frame its promotion's markers meet
       // Start. A marker made on it later (a rebuild on a late region's list) is a later promotion's, and measures from
       // the player; left in the set, it met Start from an origin the player had long left and sprang at their feet.
@@ -3745,7 +3750,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // DW-E3: THE FISH - the pulse that stands and clears them, their laws, their loot; their pictures the mod's own
   // (vendored), their items' icons on the texture door
   const dwFishPictures = deepWaters ? createFishPictures({
-    fetchBytes: async (name) => { const res = await fetch(fishPictureUrl(name)); if (!res.ok) throw new Error(`${name}: ${res.status}`); return new Uint8Array(await res.arrayBuffer()); },
+    fetchBytes: async (name) => { const url = fishPictureUrl(name); if (!url) throw new Error(`${name}: not shipped`); const res = await fetch(url); if (!res.ok) throw new Error(`${name}: ${res.status}`); return new Uint8Array(await res.arrayBuffer()); },
     decode: decodePng, clean: clearEdgeBlackPixels, createTexture: (frames) => dwRender.createDecorationTexture(frames),
   }) : null;
   let _dwFishInventoryAt = 0;   // PassiveFishResources' FishItemGroupMigrationInterval clock
@@ -4144,6 +4149,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     get droppedLoot() { return droppedLoot; },
     get duelEnemyNear() { return duelEnemyNear; },
     get dungeonAuthority() { return dungeonAuthority; },
+    get dungeonServerScene() { return dungeonServerScene; },
     get dungeonTierSay() { return dungeonTierSay; },
     get dwDecor() { return dwDecor; },
     get dwEnemies() { return dwEnemies; },
@@ -4587,6 +4593,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     lookPitch: () => cam.pitch, lookYaw: () => cam.yaw, groundHeightAt: (x, z) => heightAt(x, z),
     enhancedRiding: () => (rrRidingOn() ? { terrainFollowing: rrRidingSetting('followTerrainEnabled') === true, softenFollow: rrRidingSetting('followTerrainSoftenFactor') ?? 8 } : null),
     horseCart: () => hccRuntimeOn(),   // HCC: TrailingWagonTransportWindow's gate and route (declared below; read at open)
+    footstepKind: () => _lastFootstepKind,   // the ground under the hooves, for the port's loops (declared below; read each riding frame)
+    foesNear: () => areEnemiesNearby(exteriorFoePool(), { resting: true }),   // a foe in sight: the horse's spook
   });
   // RR2: the seams EnhancedRiding's component reads off the scene - in a town (PlayerGPS.IsPlayerInTown(true)), the transport mode
   setRrHostSeams({ inTown: () => _isPlayerInTownStrict(), transportMode: () => player.transportMode, riding: () => player.riding });
@@ -5909,6 +5917,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     }),
     onPlayerHurt: (dmg, wpn, hit) => {   // WERE-FRIGHT: `hit` carries the striker's level, for a beast's roar
       if (dmg <= 0) return;
+      if (goLane()) return;   // a local watchman's blow on the Go lane is refused: the health is the server's number, and no such body stands there
       const held = heldPlayerBlow();   // AUDIT SETS L3: the guard's blow as its struck tail marked it - the arrest flow may land it seconds from now
       const apply = () => {
         remarkPlayerBlow(held);   // AUDIT SETS L3: marked again as it lands, so the set powers that answer a blow hear it
@@ -5947,6 +5956,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     say: (l) => townTalk.say(l),
     onPlayerHurt: (dmg, wpn) => {
       if (dmg <= 0) return;
+      if (goLane()) return;   // a local foe's blow on the Go lane is refused: the server's foes land theirs through ServerLanded, on the number it owns
       hurtPlayer(playerEntity, dmg);
       audio.playOneShot(hitSoundFor(wpn), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
       // EnemyAttack.SendDamageToPlayer (:404-406) SendMessages
@@ -5996,8 +6006,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const arenaHeal = () => {
     if (!(playerEntity.health > 0) || modes?.deathUp?.()) return;
     playerEntity.fatigue = maxFatigue(playerEntity);
-    const stood = !localHealsRefused();   // online my health and magicka are the server's: only the fatigue is raised, and the bout says so
-    if (stood) { playerEntity.health = playerEntity.maxHealth; playerEntity.magicka = playerEntity.maxMagicka ?? playerEntity.magicka; }
+    const stood = healsServed();   // online my health and magicka are the server's: its heal door serves the healers, else only the fatigue is raised and the bout says so
+    if (stood) applyHeal(playerEntity, HEAL.ARENA, { health: (playerEntity.maxHealth ?? 0) - (playerEntity.health ?? 0), magicka: (playerEntity.maxMagicka ?? 0) - (playerEntity.magicka ?? 0) });
     surfacePlayer();
     return stood;
   };
@@ -6204,7 +6214,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       // it once per modal frame (host.encounterTick) and from its
       // interior rest; the host's own call below is the exterior arm.
       const _m = modes?.mode ?? 'exterior';
-      const hit = (!spawns || (walkMode && playerSpawned && player.isPlayerSwimming)) ? null : intermittentEnemySpawn({   // XL-1: :489 reads PlayerEnterExit.IsPlayerSwimming, the host flag
+      const hit = (!spawns || goLane() || (walkMode && playerSpawned && player.isPlayerSwimming)) ? null : intermittentEnemySpawn({   // on the Go lane the wild's wanderers are the server's: the minutes pass, nobody local stands   // XL-1: :489 reads PlayerEnterExit.IsPlayerSwimming, the host flag
         gameMinutes: _lastEncMinutes + l + 1, inside: _m !== 'exterior', inDungeon: _m === 'dungeon', isResting: false,   // the dungeon's rest roll is dungeonContext's own
         skyMinutes: sharedClockOn() ? Math.floor(skyMinutes()) : null,   // LIVED1: online the minute is the character's own and night is the sky's; TIME1: the sky's own clock
         restAsks: playerEntity.isResting ? playerEntity.restAsks : 1,   // SURV4 + SURV-TIERS: the rest's asks, its kind priced by the tier at the open (scenes/shared.js) - a rough rest asks twice in Hard, once in Casual
@@ -6459,7 +6469,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     playClip: (clip, volume) => audio.playOneShot(clip, volume),
     ridingVolumeScale: () => (_travelSoundsOff ? 0 : RIDING_VOLUME_SCALE),   // TransportManager.RidingVolumeScale - 0 for the journey (AUDIT-TO1 J1)
     spawnGuards: () => _spawnGuards(true),
-    spawnCityGuard: (pos, yaw, feet) => cityGuards.spawnCityGuard(pos, yaw, feet),
+    spawnCityGuard: (pos, yaw, feet) => (goLane() ? null : cityGuards.spawnCityGuard(pos, yaw, feet)),   // the ride's contacts draw no local watch on the Go lane
     setCrime: (crime) => setCrimeCommitted(playerEntity, crime),
     retire: (person) => { livingDeedOf(person); for (const p of built.values()) if (p.population?.retire(person)) break; },   // LW7: a resident trampled is the living world's deed first
     hurtGuard: (f, damage, feet) => cityGuards.hurtGuard?.(f, damage, feet, null),
@@ -6469,6 +6479,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   });
   function rrRidingContacts() { rrRiding.contacts(); }
   function _spawnGuards(immediate) {
+    if (goLane()) { online?.sendCrime?.(playerEntity.crimeCommitted | 0); return; }   // on the Go lane the watch is the server's: the crime word goes to the partition, which stands the watch beside my row; a watchman stood here would be a body no other player shares, striking the health the server owns
     if (modes?.spawnCityGuardsInside?.(immediate)) return;
     const feet = walkMode && playerSpawned ? player.pos : cam.pos;
     const fwd = [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)];
@@ -7051,6 +7062,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     castRefusal: () => modes?.castRefusal?.() ?? null,   // HOME-MAGIC: a visitor casts nothing in another's online home (worldModes.js visitorMagicRefusal)
     spellRefusal: (sp) => battleSpellRefusal(sp),   // AUDIT-SEATS G5: Teleport, Recall and Levitate do nothing in a siege's room
     serverCast: (sp, eye, dir, cast, o) => serverFoes?.cast?.(sp, eye, dir, cast, o) ?? false,   // the Go lane's foes take a cast as an intent; the server judges it
+    serverSpend: (cost) => serverFoes?.spend?.(cost) ?? false,   // a cast the server never saw still spends its price on the server's pool
     collider: { raycast: (o, d, m) => ((modes?.mode === 'interior' && modes?.interiorCollider) ? modes?.interiorCollider : collider).raycast(o, d, m) },
     playerEntity,
     playerSinks: playerSpellSinks,
@@ -7746,6 +7758,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     // `enchantFoeHost` states for the sinks and the Wabbajack.
     if (mode === 'interior') return modes?.insideStandLooseFoe?.(mobileType, opts) ?? null;
     if (mode !== 'exterior' && mode !== 'dungeon') return null;
+    if (mode === 'exterior' && goLane()) { online?.sendLooseStand?.(mobileType, { allied: !!opts.allied, lineOfSight: opts.lineOfSightCheck !== false }); return null; }   // the street's loose stand on the Go lane is the server's: the ask goes to the partition, nothing local stands
     const d = _dungeonPool();
     return standLooseFoe({
       collider: d ? d.collider : collider,
@@ -9027,6 +9040,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   let online = null, goHud = null, serverFoes = null, remotePlayers = null, peerBodies = null, nameLayer = null, nameSight = null, _onlineLast = null, _onlineLastOn = null, _onlineKey = null, _onlineKeySince = 0, _onlineMovingUntil = 0, _onlineLookAt = -Infinity;
   const goLane = () => online?.lane === 'go';   // asked at each use, never kept: the session is made on the frame the player first stands, after every spawner is wired
   let goQuest = null;   // the Go lane's quest waves (net/goQuestWire.js), made and torn down with serverFoes
+  let eventHud = null;   // the live events' timer line (ui/eventHud.js), mounted with the Go session
   let _hsLatch = false;   // AUDIT DISC7 B2: the motor's half-speed flag off the last frame that MOVED - a stop reads it true (standing), and the move hold must not send that as a slow trot
   // D-ONLINE1 (a player: "still see you have died then main menu"): `onlineFrame` LEAVES the room the
   // instant the death screen goes up (AUDIT ONLINE D12: the dead broadcast nothing and see no one), every frame,
@@ -9035,6 +9049,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // (the presenter above, and the frame below as a backstop) and the reset reads IT, not the cleared live state.
   let _deathWasOnline = null;
   let chatLog = null, chatPanel = null, chatLinks = null;
+  const wakeGuard = createWakeGuard();   // RESUME: the frame gap that says the Deck slept or the tab was hidden
   const bardStage = createBardStage({ send: (tune) => online?.sendBard?.(tune) ?? false, say: (l) => chatLog?.push(chatLog.active, { text: l, system: true }) });   // BARDS' COLLEGE   // CHAT1: the log, the panel, one channel session per tab (Map tabId -> OnlineSession)
   // ONE-SEAT (Nerd-Garden-Co: "the player can only have one character only at a time. Like they shouldnt be able to open multiple
   // tabs and join as different characters"): THIS TAB'S HOLD ON THE PLAYER'S ONE SEAT. Two arms say it is lost: the
@@ -9157,6 +9172,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       conductReports.rowAction(peerId),
     ];
   };
+  // ═══ SECTION: INSPECT1 - foesStream ═══
   // SOC5 (Nerd-Garden-Co: "Players should be able to interact with others in the world upon encountering them by pressing F on
   // their body, which should show options to add as a friend or invite to a party"): the card over that body. Made in
   // socialStart beside the picture it reads, so it exists exactly when `social` does - the menu has nothing to say
@@ -9177,7 +9193,6 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const conductReports = createConductReports({ hub: () => chatLinks?.get('world'), say: (text, tab) => chatLog?.push(tab ?? chatLog.active, { text, system: true }), active: () => chatLog?.active });
   const conductGate = createConductGate({ getPref, setPref, touch: isTouchDevice() });
   let _worldPublishedAt = -Infinity;   // WORLD1: when this host last published the room's memory (the frame clock)
-  // ═══ SECTION: SURV3 - foesStream ═══
   // WORLD1 (Nerd-Garden-Co: "The world is the server ... True persistence"): the room's memory out - this player's, when the
   // relay says they are the room's host and a dungeon stands: every WORLD_PUBLISH_MS, and at once on the way out
   // (the dungeon's exit, a load's teardown, the death screen, the page's hide) so the room keeps the last state
@@ -9387,7 +9402,11 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
    *  seat is ALIVE - its stream, or its word in the welcome, heard within FOES_STALE_MS (AUDIT WORLD2 C2/C5: a dead
    *  socket, a terminal close or a silent host left a joiner's dungeon frozen with every blow dropped). Read every
    *  frame, not on a host change alone. */
-  const dungeonAuthority = (now = performance.now()) => !(online?.room && isWorldRoom(online.room) && online.status === 'open' && online.host && !online.isHost() && now - _foesInAt < FOES_STALE_MS);
+  const dungeonAuthority = (now = performance.now()) => goLane() || !(online?.room && isWorldRoom(online.room) && online.status === 'open' && online.host && !online.isHost() && now - _foesInAt < FOES_STALE_MS);   // the Go lane has no host seat and no puppets: a dungeon's foes are the server's (serverScene) or this client's own
+  /** The scene the server stands my row in is the one I am in: its foes, its blows and its piles are the server's, as the open world's are. */
+  const serverScene = () => goLane() && modes?.mode === 'dungeon' && !!online?.sceneKey && online.sceneKey === online.room;
+  /** Whether the dungeon about to be built will be asked of the server: the Go lane, a room key the server stands as a scene (goGateway standableScene), no instance. */
+  const dungeonServerScene = (ident) => goLane() && !ident?.instance && standableScene(roomKeyFor({ host: 'world', mode: 'dungeon', mapId: ident?.mapId ?? null, size: ident?.size ?? null }));
   let onlineToScene = (p) => [p.x, p.y, p.z];
   // AUDIT MERGE-PLUS B1: ...and its inverse, for a POINT I send (PEERFX1's struck point) - the pose's own per-mode law,
   // written beside the pose each frame. The blow's point went through the overworld's mapping in every mode, so in a
@@ -9983,18 +10002,20 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       // net/accountClient.js's own header states.
       mintToken: identityMinter,
       wave: pageWave,   // SCALE2c: the page's one view of a relay deploy's wave, shared with every chat link
-      wire2: true,   // SCALE5b: the second wire - this build reads a relay's batched poses and its channel's roster deltas
+      ...(goUrl ? {} : { wire2: true }),   // SCALE5b: the relay's second wire (batched poses, roster deltas); the Go session has its own wire and reads no such flag
       ...(goUrl ? { ticketSource: accountTicketSource({ ...goTicketInputs(appStorage(), params), mode: globalThis.daggerShell?.gatewayTicket?.(goUrl) ?? 'cookie' }) } : {}),   // SELFHOST: the Go session's ticket, from the Go account service
     });
-    if (goUrl) goHud = mountGoWorldHud(online, { say: (l) => townTalk.say(l) });   // SELFHOST: the Go world's one Interact line, its receipts said as the town says them
-    if (goUrl) { serverFoes?.destroy(); serverFoes = createServerFoes({ session: online, renderer, getTexture, uploadRecordFrame, getGpuMesh, collider, audio, hitEffects, playerEntity, toScene: (p) => onlineToScene(p), groundAt: (x, z) => heightAt(x, z), say: (l) => townTalk.say(l), rscText: (id) => townTalk.lines(id).map((r) => r.text ?? r).join(' '), drainFatigue: (n) => drainExteriorFatigue(n) }); goHud?.attach(serverFoes);   // the Go lane's foes: the server's, struck through its receipts
+    if (goUrl) goHud = mountGoWorldHud(online, { say: (l) => townTalk.say(l), taken: (rc) => takeServerLoot(playerEntity, rc, { say: (l) => townTalk.say(l), checkpoint: () => askCheckpoint(performance.now()), took: showPickups, getQuest: (uid) => questBridge?.machine.getQuest(uid) ?? null }) });   // SELFHOST: the Go world's one Interact line, its receipts said as the town says them; a claim's rows go into the pack and the save follows
+    if (goUrl) { serverFoes?.destroy(); serverFoes = createServerFoes({ session: online, renderer, getTexture, uploadRecordFrame, getGpuMesh, collider, audio, hitEffects, playerEntity, toScene: (p) => onlineToScene(p), groundAt: (x, z) => heightAt(x, z), say: (l) => townTalk.say(l), rscText: (id) => townTalk.lines(id).map((r) => r.text ?? r).join(' '), drainFatigue: (n) => drainExteriorFatigue(n), exterior: () => modes?.mode === 'exterior' || serverScene() }); goHud?.attach(serverFoes);   // the Go lane's foes: the server's, struck through its receipts
       online.onFoeDied = (e) => serverFoes?.foeDied(e);   // the server's word on a kill: the corpse and the credit, whichever of it and my receipt arrives first
-      online.onRestored = () => { ownSheetLaid = false; serverFoes?.restored(); };   // the partition stood again: the host's play-outs start over
+      online.onRestored = () => { ownSheetLaid = false; serverFoes?.restored(); serverFoes?.restood(); };   // the partition stood again: the host's play-outs start over, and the row's first percent is the stand's
+      // the hello's sheet: my bars stand from the pools the server holds of me at the join, so the first own row (born at 100 before the sheet is laid) is not read by a guess
+      online.onSheet = (f) => { if (laySheetFacts(playerEntity, f)) { ownSheetLaid = true; surfacePlayer(); serverFoes?.restood(); } };   // the hello is a stand: the born-100 row's fall to the sheet's percent is the stand's own word, not a hurt
       // the Go lane's player health is the SERVER's: my own row's percent moves the one HP door; a landing on me plays the
       // hit feel once; indoors the server's row is a parked ghost (its percent and landings mean nothing here)
       online.onOwnHealth = (pct, prev) => {
         if (ownSheetLaid !== true) { if (pct >= 100 && ownSheetLaid === false) { ownSheetLaid = null; online.ownHealthPct = prev; return; } ownSheetLaid = true; }   // the daemon re-births my row at 100 and lays the sheet after: that one full word is not a heal, and the session gets its kept percent back so the sheet's own word, full too when I am, is not dropped as a repeat
-        if (modes?.mode !== 'exterior' || !(playerEntity.maxHealth > 0)) return;
+        if (!(modes?.mode === 'exterior' || serverScene()) || !(playerEntity.maxHealth > 0)) return;
         const target = Math.round(playerEntity.maxHealth * Math.max(0, Math.min(100, pct)) / 100);
         if (target < playerEntity.health) hurtPlayer(playerEntity, playerEntity.health - target, { bypassShield: true });   // the server already judged the blow: no shield twice
         else if (target > playerEntity.health && prev !== null) { playerEntity.health = target; surfacePlayer(); }   // the daemon births my row at 100: its first word is not a heal
@@ -10002,15 +10023,22 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       online.onLanded = (l) => {
         if (l.via === 1) { serverFoes?.selfLanded?.(l); return; }   // my own cast, as the server landed it: its rows are the server's word
         if (l.via === 7) { serverFoes?.shaftLanded?.(l); return; }   // my own shaft met its foe after its receipt: the dose it spent rides spell, its damage on the foe out[0]; never a hurt on me
-        if (modes?.mode !== 'exterior') return;
+        if (!(modes?.mode === 'exterior' || serverScene())) return;
+        if (landedPools(playerEntity, l, online)) surfacePlayer();   // the landing's own sheet in whole points, ahead of the row's percent (which then reads as a repeat)
         if (l.via === 6) { serverFoes?.blowLanded?.(l); return; }   // a foe's blow the server rolled: drawn by the foes' host, the HP follows my row
+        if (l.via === 8) { serverFoes?.effectsLanded?.(l); return; }   // a magic round of my held rows (poison, disease): named by the host, never read as a blow from nowhere
         if (!(l.damage > 0)) return;
         flashPlayerDrip(l.damage); betterAmbience.weaponKick(0.5); surfacePlayer();   // the feel of a blow landing (as a local foe's blow plays it), the HP itself follows the row
       };
       goQuest?.destroy(); goQuest = createGoQuestWire({ session: online, foes: serverFoes, machine: () => questBridge?.machine ?? null });   // after the two words above: it chains its own behind them
     }
-    // GO-REPORTS: staff messages over the Go account service - the gateway carries no nudge, so the frame asks every GO_STAFF_POLL_MS
+    // GO-REPORTS: staff messages over the Go account service - the gateway's nudge has the game ask at once; the frame
+    // still asks every GO_STAFF_POLL_MS for a message filed while this socket was down
     goStaffMsgs = goUrl && chatLog ? createStaffMessages(chatLog, { ioOf: () => goReportIo(appStorage()) }) : null;
+    online.onNudge = (n) => { if (n.nudge === NUDGE.STAFF_MESSAGE && goStaffMsgs) { _goStaffAskAt = performance.now(); goStaffMsgs.poll(); } };
+    // the live events: each word the server says is its own red line on every tab, the hold's timer rides the HUD, the feast frees the tavern's rows
+    online.onEvent = (m) => { const line = liveEvents.note(m); if (line && chatLog) chatLog.pushAll({ text: line, at: Date.now(), red: true }); eventHud?.update(); };
+    eventHud?.unmount(); eventHud = goUrl ? mountEventHud(liveEvents) : null;
     online.onArena = (w, room) => arenaOnline?.word(w, room);   // ARENA4: a relay's bout's words, to the bout on this screen
     // ONE-SEAT: the browser's arm - this tab goes online, so any other tab of this browser that is online gives its seat
     // up (net/oneSeat.js); the hub's arm is the World link's claim (chatStart)
@@ -10228,6 +10256,30 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     onlineArrival(); empireJoin({ entity: playerEntity, nowMinutes: ownMinutes(), say: (l, d) => townTalk.say(l, d) });   // REALM P0.3: the Empire calls in the debt it would not have lent - the loans run on the character's own clock (LIVED1)
     alignSurvival(playerEntity, Math.floor(ownMinutes()), Math.floor(ownMinutes()));   // SURV7: a record ahead of the character's own clock starts fresh; the absence itself is save.js's load arm
     online.onClock = (offsetMs) => { const was = _sharedOffsetMs; _sharedOffsetMs = offsetMs; _sharedClockHeard = true; if (Math.abs(offsetMs - was) > 1000) onlineArrival(); hearSharedClock(); };   // WORLD5: the relay's clock corrects this machine's; AUDIT LIVED1b P4: and the load's absence is paid on it
+    // WEATHER-COORD: THE SERVER'S SKY. The coordinator (backend internal/weather) rolls the same day and hour law this
+    // client rolls alone and says it on the welcome and at each change; the word is read for the player's climate zone
+    // and region each frame (a border crossed, a next-word minute reached, an override's end), the sim takes it over
+    // every local roll (weatherSim serveWeather) and the season the region wears goes through the one reader
+    // (gameDate setServedSeason), so the ground, the trees, the snow and the sky all follow it. The first word is a
+    // jump (the player arrives under it); each later one is a front. A ?weather pin stands over all of it.
+    let _wxWord = null, _wxRead = null, _wxHeard = false;
+    const followWeather = () => {
+      if (!_wxWord || weatherOverride) return;
+      const px = playerTravelPixel();
+      const climate = maps.getClimateIndex(px.x, px.y), region = maps.getRegionIndexAt(px.x, px.y);
+      const read = resolveWeather(_wxWord, zoneOfClimate(climate), region, Date.now() + _sharedOffsetMs, worldMinutes());
+      _wxRead = { ...read, region, climate };
+      if (read.season !== servedSeason()) { setServedSeason(read.season); _seasonDay = -1; if (refreshSeason(skyMinutes())) _reskin.markAll(); }   // the region's season, re-read now (refreshSeason latches the day)
+      serveWeather(read.weather, climate, Math.floor(worldMinutes()), { jump: !_wxHeard });
+      _wxHeard = true;
+    };
+    online.onWeather = (wx) => { _wxWord = wx; followWeather(); };
+    if (!releaseBuild()) window.__weather = () => ({
+      source: _wxWord && !weatherOverride ? 'server' : 'local', pinned: weatherOverride ?? null, type: currentWeather(), raw: currentWeatherRaw(),
+      region: _wxRead ? REGION_NAMES[_wxRead.region] : null, regionIndex: _wxRead?.region ?? null, zone: _wxRead ? zoneOfClimate(_wxRead.climate) : null,
+      next: _wxRead ? WEATHER_TYPES[_wxRead.next] : null, nextAt: _wxRead?.nextAt ?? null, season: ['fall', 'spring', 'summer', 'winter'][servedSeason() ?? seasonAt(skyMinutes())],
+      override: _wxRead?.overridden ?? false, day: _wxWord?.d ?? null, served: servedWeather() == null ? null : WEATHER_TYPES[servedWeather()],
+    });
     online.onOverworld = (msg) => (msg?.k === 'gr' ? searchPartyHeard(msg) : overworldLedgerHeard(msg));   // OW6L: my cell's (and a halo's) overworld ledger - its welcome, and each change; GRAVE-PARTY: its graves searched, to the search party's own door (scenes/searchPartyHost.js)
     remotePlayers = new RemotePlayers({ renderer, deps: { fetchBytes, palette, getTexture, uploadRecordFrame, audio } });   //: uploadRecordFrame added for the class-enemy billboard path (net/remotePlayers.js _buildMobile/_syncMobilePeer) - the doll path never touches it
     // MWBODY1: the enhanced skin with Morrowind data attached puts every peer in a body of its own; otherwise the doll
@@ -10305,7 +10357,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     // Local is not a private channel: the relay's reach is the room's, and the earshot is each hearer's own.
     online.onChat = (line) => { if (localLineHeard(line, peersNear(), player.feetAt())) chatLog.push('local', line); };
     online.onStaff = adoptStaffHello;   // MOD PAGE M4
-    online.onTravel = (v) => { if (v.line) chatLog.push(chatLog.active, { text: v.line, system: true }); };   // a refused relocation is said where the player reads, and the player keeps playing
+    online.onTravel = (v) => { if (v.status === 'APPLIED') serverFoes?.restood(); if (v.line) chatLog.pushEvent({ text: v.line }); if (v.restand) { const q = onlineToScene(v.restand); player.spawn(q[0], q[1], q[2]); cam.pos = player.eyeAt(); } };   // a served relocation stands my row again (its first percent is the stand's, no hurt); a refused one is said where the player reads, and the body is stood back at the row the realm kept
+    online.onSceneMove = (v) => { if (v.line) chatLog.pushEvent({ text: v.line }); if (v.status !== 'APPLIED' && v.kind === 1) modes?.dungeonServerRefused?.(); };   // the server did not follow me in: the dungeon's layout stands as this client's own, late
     online.onBard = (m) => bardStage.heard(m);   // BARDS' COLLEGE: a tune from the building I stand in
     online.onRoll = (line) => { if (localLineHeard(line, peersNear(), player.feetAt())) chatLog.push('local', line); };   // DICE1: a roll at the table is heard as a line is
     online.onIliac = (f) => modes?.iliacOnlineFrame?.(f);   // CARDS10: the relay's Iliac table, to the room's host
@@ -10608,7 +10661,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
           setPref('chatLang', cmd.code);
           chatLangFrame();
           chatLog.select('lang');
-          if (!chatLog.tab('lang').room) chatLog.push('lang', { text: langOld() ? LANG_OLD_RELAY_TEXT : langJoinedText(CHAT_LANGS[cmd.code]), system: true });
+          if (!chatLog.tab('lang').room) chatLog.push('lang', { text: langOld() ? langOldText() : langJoinedText(CHAT_LANGS[cmd.code]), system: true });
           return 'read';
         }
         // CHAT-TRADE: /join trade, /leave lfg - the choice is kept (`chatTrade`, `chatLfg`) and the frame moves the tab; a
@@ -10627,7 +10680,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
           return false;
         }
         if (cmd.kind === 'rp') return chatSend(tabId, cmd.text, tabId);   // CHAT-RP: a line of roleplay, on this tab - its *mark* is the drawing's
-        if (cmd.kind === 'find') { findTab = tabId; const hub = chatLinks?.get('world'); if (!hub?.sendFind(cmd.q)) note(hub?.welcomed && !hub.findOk ? FIND_RELAY_TEXT : FIND_OFFLINE_TEXT); return 'read'; }   // SCALE5c: everyone online, by name - the hub's answer comes back to this tab. AUDIT SCALE II C-1: a hub online on a relay before the shards answers no search, and is never asked one (it closes the link on it) - said as that, not as offline
+        if (cmd.kind === 'find') { findTab = tabId; const hub = chatLinks?.get('world'); if (!hub?.sendFind(cmd.q)) note(hub?.welcomed && !hub.findOk ? findRelayText() : findOfflineText()); return 'read'; }   // SCALE5c: everyone online, by name - the hub's answer comes back to this tab. AUDIT SCALE II C-1: a hub online on a relay before the shards answers no search, and is never asked one (it closes the link on it) - said as that, not as offline
         if (cmd.kind === 'report' || cmd.kind === 'badreport') return conductReports.command(cmd, tabId);
         if (cmd.kind === 'me') return chatSend(tabId, cmd.text, tabId, { me: true });   // EMOTE1: an action, on this tab
         if (cmd.kind === 'emote') return chatSend('local', cmd.text, tabId, { me: true });   // EMOTE1: a gesture - the body's, so those near see it
@@ -11796,7 +11849,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // its fight the relay's (server/src/index.js - the cell of its site keeps its brain on the cell's alarm) and this
   // client's half of it the serpent host's (scenes/serpentHost.js): the `in` as my ship comes within sight of its
   // waters, my guns' balls on it, its blows on my ship judged here, the coil's hold and the whirl's pull through Come Sail
-  // Away's warp and drift seams, the venom on the decks. the design notes.
+  // Away's warp and drift seams, the venom on the decks. the design notes: 11-.
   // THE FOUR HOSTS RULE: THIS host (scenes/world.js) wires it whole. scenes/exterior.js (the ?exterior bench - no relay,
   // no packet lanes, no naval host), scenes/worldModes.js (a building's interior - no sea) and scenes/dungeonContext.js (a
   // dungeon's water is no ocean, and no ship sails it) are named and left without it: no serpent in any of them, by
@@ -12036,7 +12089,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     foes: { spawn: (type, feet, o) => (goLane() ? null : exteriorFoes.spawnFoe(type, feet, o)), kill: (f) => exteriorFoes.damageFoe(f, f.entity?.health ?? 0, null, null, { fromPlayer: false, bypassShield: true }) },   // gated at the body's door, not the mount: the mount runs before the session exists; on the Go lane a boss's body is the server's to stand
     pixelTranslation: (px, py) => state.pixelTranslation(px, py), heightAt: (x, z) => heightAt(x, z), collider: () => collider,
     playerPixel: () => playerTravelPixel(), feet: () => (walkMode && playerSpawned ? player.feetAt() : null), player: () => playerEntity, level: () => playerEntity.level ?? 1, motor: player,
-    strike: (dmg, how) => { if (!(playerEntity.health > 0) || !(dmg > 0)) return; hurtPlayer(playerEntity, dmg); betterAmbience.weaponKick(0.5); playPlayerVoice(audio, playerPainVoice(playerEntity, dmg)); surfacePlayer(); void how; },
+    strike: (dmg, how) => { if (goLane() || !(playerEntity.health > 0) || !(dmg > 0)) return; hurtPlayer(playerEntity, dmg); betterAmbience.weaponKick(0.5); playPlayerVoice(audio, playerPainVoice(playerEntity, dmg)); surfacePlayer(); void how; },
     save: (e, el) => { const w = GATE_SAVES[el] ?? GATE_SAVES.fire; return savingThrow(w[0], w[1], e); },
     say: (text) => chatNotice(text), mid: (text) => setMidScreenText(text), hudHidden: () => gamePaused() || !!townTalk.hudHidden,
     spoils: { ray: () => null, take: takeGateSpoil, store: _spoilsStore, who: () => characterIdOf(playerEntity) },
@@ -12093,7 +12146,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     gone: () => closeBrokerDoor(),   // midnight took her from under her open window: it is shut, and she says so
   }) : null;
   // ═══ SECTION: LEFAY1 - composePartyPose ═══
-  // LEFAY1: THE MONUMENT TO JULIAN LEFAY (scenes/lefayMonumentHost.js) - outside Privateer's Hold (HOLD-MONUMENT), where its
+  // LEFAY1: THE MONUMENT TO JULIAN LEFAY (scenes/lefayMonumentHost.js) - in Gothway Garden, where its
   // pixel's build found open ground (`p.lefay`, the location frame), carried by the live floating-origin translation;
   // the flowers a press throws there laid in the character's own pile (systems/save/save.js carries it)
   const _lefayT = [0, 0, 0], _lefaySite = [0, 0, 0];
@@ -12215,7 +12268,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     wagonBox: (kind) => hcc.partsOf(kind)?.box ?? null,
     horseArt: (look = 0) => !!hcc.presentation.horseArt.ensureLook(look),   // COATS1: a thrown team's look's pictures too (the bay's: the art's)
     hold: (owner, on, lone) => hcc.holdTeam(owner, on, lone),
-    sound: (what, at) => { const d = Math.hypot(cam.pos[0] - at[0], cam.pos[2] - at[2]); if (d < 120) audio.playOneShot(WARDEN_CLIPS[what], 0.7 * (1 - d / 120)); },
+    sound: (what, at) => { const d = Math.hypot(cam.pos[0] - at[0], cam.pos[2] - at[2]); if (d < 120) audio.playOneShot(WARDEN_CLIPS[what], 0.7 * (1 - d / 120) * (what === 'heave' ? horseVolume() : 1)); },
     now: () => performance.now() / 1000,
   });
   wagonWarden = createWagonWarden({
@@ -12228,6 +12281,12 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     thrown: () => upkeep.thrown(),   // WAGONS4: THROWN_WEAR off it
   });
   hcc.setWardenWord((a) => wagonWarden?.word(a) ?? null);   // WARDEN1: my park word carries the stamp - the cell throws on it
+  // the soundscape's host over the world's own doors: three calls - frame on the exterior frame, stop on the modal one, scoreFrame in the music's chain
+  const soundscape = installSoundscape({
+    audio, music, boat: () => csaBoatUnderMe(), aboard: () => naval?.aboard?.(), bow: boatForward, csa: csaRuntime, fight: () => naval?.battle?.(),
+    pixel: () => playerTravelPixel(), seaPixel: openSea, dw: dwPlayer, inTown: () => _isPlayerInTownStrict(),
+    townAt: (x, y) => livingTownsIndex().get(y * 1000 + x) ?? null, doors: buildingDoors, doorAt: (entry) => shiftedDoor(entry),
+  });
   registerModSaveData(WARDEN_VENDOR, {
     newSaveData: () => null,
     getSaveData: () => wagonWarden?.getSaveData() ?? null,
@@ -12406,6 +12465,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       px: px.x, py: px.y,
       in: mode === 'dungeon' ? 1 : mode === 'interior' ? 2 : 0,
       ...(online?.layer ? { ly: online.layer } : {}),   // SCALE5d: the layer of the place I stand in, so a mate who comes asks for it
+      ...(online?.copy >= 2 ? { cn: online.copy } : {}),   // the copy of a capped place I sit in, so a mate's card says we are apart
       loc: ident?.kind === 'dungeon' ? (ident.name ?? '') : (loc?.name ?? ''),
       // AUDIT SOC B5: fatigue in the DIGITS a sheet shows (ui/charsheet.js: the stored pool is x FATIGUE_MULTIPLIER) - a
       // member's card said 3200/6400 where their own sheet said 50/100
@@ -14039,7 +14099,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   /** A row's waypoint SET on its trader's house. */
   const vendorWaypointOn = (row) => {
     const ok = setVendorWaypoint({ map: row.map, buildingKey: row.buildingKey, owner: row.owner ?? '', town: vendorTownOf(row.map) });
-    if (ok) townTalk.say(`Waypoint set: ${row.owner ?? 'a trader'}'s house in ${vendorTownOf(row.map)}. A gold coin marks it on your world map.`);
+    if (ok) townTalk.say(t('vendor.waypointSet', "Waypoint set: {owner}'s house in {town}. A gold coin marks it on your world map.", { owner: row.owner ?? t('vendor.aTrader', 'a trader'), town: vendorTownOf(row.map) }));
     return ok;
   };
   /** THE TRADERS THIS PLAYER MAY REACH (Nerd-Garden-Co: "Show only traders whose house a given player can actually enter"): the
@@ -14201,7 +14261,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const partyMarkers = () => (social?.others() ?? [])
     .filter((m) => !!m.p)
     .map((m) => ({
-      acct: m.acct, name: m.name, px: m.p.px, py: m.p.py, in: m.p.in ?? 0, loc: m.p.loc ?? '',
+      acct: m.acct, name: m.name, px: m.p.px, py: m.p.py, in: m.p.in ?? 0, loc: m.p.loc ?? '', cn: m.p.cn ?? 1,
       online: !!m.online, leader: social?.party?.leader === m.acct,
     }));
   /** SOC2: once a frame, while online - my party pose out while I sit in a party, composed at most twice a second
@@ -14462,6 +14522,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     if (tabId === 'party') return partyRosterSource(social?.party, s, social?.acct ?? null);
     if (tabId === 'guild') { s?.sendGuildWho?.(); return guildRosterSource(s, myGuildTag()); }   // GUILD1c: the hub's peers wearing my guild's tag; SCALE5c: and the guild on every other shard, asked while the tab is drawn (the session's own clock bounds it)
     if (tabId === 'local') return localRosterSource(s, openPeers(peersNear(), isPartyMate), player.feetAt());   // AUDIT (pre-merge) I-F: a concealed player is not listed near - the F key's law (INVIS-NET; CONCEAL-MATE: a mate is)
+    if (tabId === EVENTS_TAB) return null;   // EVENTS: the world's lines have no roster
     if (tabId === 'world' || tabId === 'region') s?.sendHubWho?.();   // SCALE5c: on a shard, everyone online asked of the bus while the channel is small (the session's own clock bounds it); part two: a region's too
     const place = chatLog?.tab(tabId)?.place ?? null;
     return place && s ? { id: s.id, name: s.name, title: s.title, glyphs: s.glyphs, gt: s.gt, peers: s.peers, roomCount: s.roomCount, hubOnline: s.hubOnline, label: place } : s;   // GUILD1c: my own row wears my tag
@@ -14480,11 +14541,12 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
    *  whose welcome is what it waits on. */
   const chatStatus = (tabId) => {
     const tab = chatLog?.tab(tabId);
-    if ((tabId === 'party' || tabId === 'region') && chanOld()) return CHAN_OLD_RELAY_TEXT;
+    if (tabId === EVENTS_TAB) return null;   // EVENTS: no socket to report on
+    if ((tabId === 'party' || tabId === 'region') && chanOld()) return chanOldText();
     if (tabId === 'party' && !social?.party) return NO_PARTY_TEXT;
-    if (tabId === 'guild' && guildOld()) return GUILD_OLD_RELAY_TEXT;   // GUILD1c
-    if (tabId === 'guild' && !myGuildTag()) return NO_GUILD_TEXT;
-    if (tabId === 'lang' && !tab?.room) return langOld() ? LANG_OLD_RELAY_TEXT : chatLangCode() ? null : NO_LANG_TEXT;   // CHAT-LANG: before its channel
+    if (tabId === 'guild' && guildOld()) return guildOldText();   // GUILD1c
+    if (tabId === 'guild' && !myGuildTag()) return noGuildText();
+    if (tabId === 'lang' && !tab?.room) return langOld() ? langOldText() : chatLangCode() ? null : noLangText();   // CHAT-LANG: before its channel
     if ((tabId === 'trade' || tabId === 'lfg') && !tab?.room) return optWhy(tabId);   // CHAT-TRADE: before its channel
     const s = tabId === 'region' && !tab?.room ? chatLinks?.get('world') : chatSessionOf(tabId);
     return s?.statusLine(tab?.label ?? 'chat') ?? null;
@@ -14500,13 +14562,14 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const chatSend = (tabId, text, from = tabId, { me = false } = {}) => {
     const why = (line) => { chatLog.push(from, { text: line, system: true }); return false; };
     if (conductGate.asks()) return false;
-    if ((tabId === 'party' || tabId === 'region') && chanOld()) return why(CHAN_OLD_RELAY_TEXT);
-    if (tabId === 'guild' && guildOld()) return why(GUILD_OLD_RELAY_TEXT);   // GUILD1c
-    if (tabId === 'lang' && !chatLog.tab('lang')?.room) return why(langOld() ? LANG_OLD_RELAY_TEXT : NO_LANG_TEXT);   // CHAT-LANG: no channel yet
+    if (tabId === EVENTS_TAB) return why(eventsReadOnlyText());   // EVENTS: the world's tab, nobody types on it
+    if ((tabId === 'party' || tabId === 'region') && chanOld()) return why(chanOldText());
+    if (tabId === 'guild' && guildOld()) return why(guildOldText());   // GUILD1c
+    if (tabId === 'lang' && !chatLog.tab('lang')?.room) return why(langOld() ? langOldText() : noLangText());   // CHAT-LANG: no channel yet
     if ((tabId === 'trade' || tabId === 'lfg') && !chatLog.tab(tabId)?.room) return why(optWhy(tabId) ?? optWaitText(tabId));   // CHAT-TRADE: not joined, an older relay, or the channel not open yet
     // EMOTE1: an action only down a session whose relay carries one - an older one would say the words bare
     const s = tabId === 'local' ? online : tabId === 'party' || tabId === 'guild' ? socialLink() : chatLinks.get(tabId);
-    if (me && s?.status === 'open' && !s.emoteOk) return why(EMOTE_OLD_RELAY_TEXT);
+    if (me && s?.status === 'open' && !s.emoteOk) return why(emoteOldText());
     if (tabId === 'local') return online?.sendChat(text, { me }) ?? false;
     if (tabId === 'party') {
       if (!social?.party) return why(NO_PARTY_TEXT);
@@ -14514,7 +14577,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     }
     if (tabId === 'guild') {
       // GUILD1c: the relay fans it to the sockets wearing my guild alone - my own tabs too: the echo is the receipt
-      if (!myGuildTag()) return why(NO_GUILD_TEXT);
+      if (!myGuildTag()) return why(noGuildText());
       return socialLink()?.sendChat(text, { ch: 'guild', me }) ?? false;
     }
     return chatLinks.get(tabId)?.sendChat(text, { me }) ?? false;
@@ -14524,14 +14587,15 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
    *  reasons it cannot (an older relay, no party). False keeps the line in the field. */
   const chatRoll = (tabId, spec) => {
     const why = (line) => { chatLog.push(tabId, { text: line, system: true }); return false; };
-    if ((tabId === 'party' || tabId === 'region') && chanOld()) return why(CHAN_OLD_RELAY_TEXT);
-    if (tabId === 'guild' && guildOld()) return why(GUILD_OLD_RELAY_TEXT);   // GUILD1c
-    if (tabId === 'lang' && !chatLog.tab('lang')?.room) return why(langOld() ? LANG_OLD_RELAY_TEXT : NO_LANG_TEXT);   // CHAT-LANG
+    if (tabId === EVENTS_TAB) return why(eventsReadOnlyText());   // EVENTS
+    if ((tabId === 'party' || tabId === 'region') && chanOld()) return why(chanOldText());
+    if (tabId === 'guild' && guildOld()) return why(guildOldText());   // GUILD1c
+    if (tabId === 'lang' && !chatLog.tab('lang')?.room) return why(langOld() ? langOldText() : noLangText());   // CHAT-LANG
     if ((tabId === 'trade' || tabId === 'lfg') && !chatLog.tab(tabId)?.room) return why(optWhy(tabId) ?? optWaitText(tabId));   // CHAT-TRADE
     const s = tabId === 'local' ? online : tabId === 'party' || tabId === 'guild' ? socialLink() : chatLinks.get(tabId);
-    if (s?.status === 'open' && !s.rollOk) return why(ROLL_OLD_RELAY_TEXT);
+    if (s?.status === 'open' && !s.rollOk) return why(rollOldText());
     if (tabId === 'party' && !social?.party) return why(NO_PARTY_TEXT);
-    if (tabId === 'guild' && !myGuildTag()) return why(NO_GUILD_TEXT);
+    if (tabId === 'guild' && !myGuildTag()) return why(noGuildText());
     return s?.sendRoll(spec, tabId === 'party' || tabId === 'guild' ? { ch: tabId } : {}) ?? false;
   };
   /** CHAT-CHAN (a player: "players in Wayrest see messages from other players in Wayrest and so on"): THE REGION TAB
@@ -14660,7 +14724,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       // player's slot and undid the button on the next tick.
       covered: townTalk.hudCovered || (modes?.hudCovered ?? false) || gamePaused(),   // a window over the HUD covers the chat too, and closes it
       status: chatStatus(chatLog.active),   // connecting, reconnecting, refused - the session's own line (D12; AUDIT CHAT B5); CHAT-CHAN: or the tab's own reason
-      here: seatOut() ? { label: PLAY_HERE_LABEL, run: takeSeat } : null,   // ONE-SEAT: the way back, while another tab or window has the seat
+      here: seatOut() ? { label: playHereLabel(), run: takeSeat } : null,   // ONE-SEAT: the way back, while another tab or window has the seat
     });
     // JOURNAL1: A PAGE SENT AS A LETTER opens the letters on it the first frame the panel may stand - the chronicle it was
     // sent from is a window over the HUD, and it is down only once its host has seen it close. The same draft is handed
@@ -14911,7 +14975,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const showPage = (id, page) => {
     const name = peerName(id);
     if (!online || online.status !== 'open') return `${NOT_CONNECTED_TEXT}.`;
-    if (!online.pageOk) return PAGE_UNSUPPORTED_TEXT;
+    if (!online.pageOk) return pageUnsupportedText();
     if (!pageReaders().some((p) => p.id === id)) return pageTooFarText(name);
     return online.sendPage({ to: id, page }) ? pageShownText(name) : `${TRY_AGAIN_TEXT}.`;
   };
@@ -14931,13 +14995,13 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     const readers = pageReaders();
     const why = readers.length ? null
       : (!online || online.status !== 'open') ? `${NOT_CONNECTED_TEXT}.`
-        : (!online.pageOk ? PAGE_UNSUPPORTED_TEXT : PAGE_NO_READERS_TEXT);
+        : (!online.pageOk ? pageUnsupportedText() : pageNoReadersText());
     return { readers, why, show: showPage, letter: mail ? letterPage : null };
   };
   /** The F-menu's 'Read their page': the page they hold out, in the window - if it still waits. */
   const readPage = (peerId) => {
     const o = pageOffers.get(peerId);
-    if (!o || !pageWin) { tradeSay(PAGE_GONE_TEXT); return false; }
+    if (!o || !pageWin) { tradeSay(pageGoneText()); return false; }
     return pageWin.show(peerId, pageView({ name: o.name ?? peerName(peerId), page: o.page, kept: o.kept, canKeep: !!questBridge?.notebook }));
   };
   /** A page KEPT: the page the window shows, into my journal - the notebook's own AddNote(tokens), dated where and when I
@@ -15225,8 +15289,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       if (!_seatSaid) {   // the frame's half: a court's fighter cast out (the court is online's alone), and the player told
         _seatSaid = true;
         if (modes?.gateArenaDay?.() != null) ejectFromCourt(COURT_TEXT.lost);
-        chatNotice(SEAT_NOTICE);
-        setMidScreenText(SEAT_MID_TEXT);
+        chatNotice(seatNoticeText());
+        setMidScreenText(seatMidText());
       }
       peerBodies.destroy(); remotePlayers.sync([], onlineToScene); peerRiders?.destroy(); peerWalkers?.destroy(); peerCandlesFrame([], dt); return;
     }
@@ -15984,6 +16048,11 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     window.__hudLines = () => JSON.stringify(townTalk._debug().hud ?? null);
   }
   if (shotMode) window.__magic = () => JSON.stringify({ mp: playerEntity.magicka, readied: magic.readied()?.name ?? null, armed: magic.spellArmed(), missiles: magic.missileCount(), mode: modes?.mode ?? 'exterior', book: (playerEntity.spells ?? []).map((sp) => ({ name: sp.name, range: sp.rangeType })) });   // M5 cast probe
+  // TEMPORARY live probes (read-only): a dev or probe build's console gets them; a release build installs none (releaseBuild)
+  if (!releaseBuild()) window.__exteriorFoes = () => JSON.stringify(exteriorFoes.foes.map((f, i) => ({ i, pool: 'local', type: f.mobileType, dead: f.dead, health: f.entity?.health, elite: f.elite, pos: f.ai?.feet, concealment: f.mobile?.concealment ? f.mobile.concealment() : null, visible: f.mobile ? !f.mobile.billboardHidden : null, batch: !!f.batch })));
+  let _lastFlatBatches = null;
+  installWhatIsThis(renderer, () => _lastFlatBatches);
+  if (!releaseBuild()) window.__serverFoes = () => JSON.stringify({ active: serverFoes?.active?.() ?? false, stats: serverFoes?.stats ?? null, foes: [], ...(serverFoes?.describe?.() ?? {}) });   // foes, attackers (the rows hunting me, drawn or not), ownRowGapM (the ghost's drift), lastHurt
   if (shotMode) {
     // F-slice probe surface: the travel state + the nearest real
     // destination at least two pixels out (the live probe types its
@@ -16371,6 +16440,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     roadMerchantsFrame(playerTicker.classicMinutes);   // S37: the roads advance on the game clock; a new day rolls the meets
     banksOverhaulFrame();
     beginInputFrame(latch.edge); csaInputFrame();   // MWCROUCH; CSA-I: the position reading's window keys, rotated with the host's
+    if (wakeGuard.frame(now) && online) wakeSessions([online, ...(chatLinks?.values() ?? [])]);   // RESUME: a sleep's hole in the stamps - the sockets the server has given up on are dropped and redialled now (net/wakeGuard.js)
     // AUDIT 39 (#160): a full-screen video owns the canvas for its
     // lifetime (DFU pauses the game for it). The loop WAITS - it
     // neither simulates nor draws - and the clock does not accrue.
@@ -16510,7 +16580,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // sunny outdoor track, and when that song ended nothing fed `songEnded`
     // so it fell silent for the rest of the visit. The whole interior and
     // dungeon music path was dead code in this host.
-    if (!hourScoreFrame() && !gateScoreFrame() && !arenaScoreFrame()) musicDirector.update({   // WB7: the court holds the music while it stands; ARENA2: and a bout while it is heard; SD13: and a Hollow or its Hour while I stand in it
+    if (!hourScoreFrame() && !gateScoreFrame() && !arenaScoreFrame() && !soundscape.scoreFrame()) musicDirector.update({   // and the sea's songs hold it while I sail   // WB7: the court holds the music while it stands; ARENA2: and a bout while it is heard; SD13: and a Hollow or its Hour while I stand in it
       inside: false,
       inLocationRect: _musicInLocationRect(),
       locationType: _musicLocationType(),
@@ -16594,6 +16664,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // per-frame retry restarts them on the way out.
       for (const p of built.values()) for (const w of p.windmills) { w.hum?.stop(); w.hum = null; }
       windAudio.stop();   // WIND3: the port's own wind falls silent indoors, as the mills do
+      soundscape.stop();   // and the port's own air and surf with it
       // DISC6: the street's ambience keeps its clock indoors - the HOUR is live (a night that falls while you are
       // inside brings its crickets), the rain and the crickets are heard through the walls, and underground the
       // crickets stop (CRICKET-DUNGEON, which only ever ran here). AUDIT DISC7 B1: the WORD and the rain's GAIN stay
@@ -17852,7 +17923,9 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // lands on the first frame back out. The ROLL is the entity tick's
     // day block, and runs wherever the player is. A pinned ?weather
     // never ticks.
+    const frameWeather = () => {   // PERF-V8
     if (!weatherOverride) {
+      followWeather();   // WEATHER-COORD: the server's word for where the player stands now, before the sim's own drain
       const _pp = playerTravelPixel();
       const drained = tickWeather(Math.floor(playerTicker.classicMinutes), maps.getClimateIndex(_pp.x, _pp.y));
       // WEATHER2b: the field at the player, after the drain - a change on a live frame is a crossing
@@ -17861,6 +17934,8 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // this host's derived lets - re-derive whenever they disagree
       if (currentWeather() !== weather) applyWeather(currentWeather());
     }
+    };
+    frameWeather();
     // WX2: the front's word for this frame. Under the enhanced sky the
     // arrival is WIND1's front, read off the controller; under the
     // classic sky it is 1 and the terms are the weather's own.
@@ -17898,6 +17973,10 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // DW-D: the water arm reads the sea's forged blockWaterLevel and isPlayerSubmerged - WaterGentle at the line, the bubbles under it
     ambience.update(dt, { playerPos: cam.pos, inside: false, underground: modes?.mode === 'dungeon', waterSurfaceY: dwPlayer?.waterLevelY ?? null, submerged: !!dwPlayer?.submerged });   // CRICKET-DUNGEON: no crickets under the ground   // AUDIT 58: `!playerEnterExit.IsPlayerInside` (:154-162), stated rather than left undefined - this tick is the exterior's
     windAudio.update(wd, dt, windSoundOn());   // WIND3: the wind loop, beside DFU's ambience and never inside it
+    const frameSoundscape = () => {   // PERF-V8
+    { const _ssPx = playerTravelPixel(); soundscape.frame(dt, { wd, weather: ambientWord, minute, climate: maps.getClimateIndex(_ssPx.x, _ssPx.y), winter: season === SEASON.Winter, paused: gamePaused() }); }   // the soundscape's exterior frame: the shore, the land, the doors near, the sea's way
+    };
+    frameSoundscape();
     const _wfPx = playerTravelPixel();
     const windfallLaw = windfall.frame({ dt: gamePaused() ? 0 : dt * worldTimeScale(), outside: true, weather, minutes: skyMinutes(), climate: maps.getClimateIndex(_wfPx.x, _wfPx.y), mapPixel: _wfPx,
       heading: wd.on ? wd.dir : null, feet: walkMode && playerSpawned ? player.pos : cam.pos, height: player.height });   // WINDFALL1: the mod's frame - its sounds and leaves, and the law the flora lean by (one wind: WIND1's heading); AUDIT ENVIRONS W1: WindMod.Update's Time.deltaTime, held by a pause and scaled with the world
@@ -18039,7 +18118,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     // (DaggerfallSky.cs:354-357); rain/snow keep their boot variant.
     if (skyInside) { skyInside = false; sky.setInside(false); }   // DS1: ExteriorTransitionEvent
     sky.use((currentEntry ? currentEntry.skyBase : 16) + (weatherSkyOffset === 0
-      ? seasonValue(dateFromClassicMinutes(skyMinutes())) : weatherSkyOffset), minute, weatherSkyOffset === 0,   // TIME1: the sky's season
+      ? seasonAt(skyMinutes()) : weatherSkyOffset), minute, weatherSkyOffset === 0,   // TIME1: the sky's season; WEATHER-COORD: the served one for the region
     { weather, violence: weatherOverride ?? currentWeatherRaw(), classicMinutes: playerTicker.classicMinutes, skyMinutes: skyMinutes(), sun: wxNow.sun, flash: flash - 1, pos: walkMode ? player.pos : cam.pos, cells: fieldCellsHere(), cloudBase: weatherOverride ? null : currentCloudBase(), approach: weatherOverride ? 0 : currentWindApproach() });   // WEATHER2a: the wind blows by the table's word; WEATHER2b/c: the field's cells are the clouds' cells   // ES1: the sky's clock and weather; VC4: the camera's world position, the clouds' and their shadow's origin; the enhanced sky's clouds and moons; VC3: the strobe lights the clouds; DS1 (AUDIT 61): the ONE sunlight scale the ground takes (the front's blend of the host's SetSunlightScale - pin and latch included; the raw row under ?front=off)
     // Verbatim: fog is never disabled (SetFog keeps RenderSettings.fog on);
     // Sunny/Overcast ARE linear fog to 2400 - the classic distance haze.
@@ -18066,7 +18145,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     try { if (_mode() === 'exterior' && !_loading) harbourBook.step(now / 1000); } catch (e) { console.warn('[harbours] book', e?.message ?? e); }   // HARBOUR-BOOK: the port near the player sounded, before its quays stand
     if (_mode() === 'exterior') camps.ride(dt);   // DECK-CAMP: the camps on a boat's deck posed off her - after she moved, before the lights (a fire's) and the world pass
     try { quays?.frame(); } catch (e) { console.warn('[quays] pool', e?.message ?? e); }   // QUAYS: the harbours' quays stood or taken down, before the lights (their lanterns) and the world pass
-    try { lefay?.frame(); } catch (e) { console.warn('[lefay] monument', e?.message ?? e); }   // LEFAY1: the monument stood where Privateer's Hold is built, its flowers in flight and laid
+    try { lefay?.frame(); } catch (e) { console.warn('[lefay] monument', e?.message ?? e); }   // LEFAY1: the monument stood where Gothway Garden is built, its flowers in flight and laid
     try { poiEditor?.frame(); poiHost?.frame(); } catch (e) { console.warn('[poi] host', e?.message ?? e); }   // POI-3: the editor's drafts laid over the feed first   // POI-2: the approved POIs on the built pixels - stood, placed, collided; the feed asked each minute
     try { merchantYards?.frame(); } catch (e) { console.warn('[yards] the yards', e?.message ?? e); }   // MERCHANT-YARDS: each town's Stable and Wagon Yard stood where it is built
     portFrame();   // SHIPYARDS: each port town's shipyard and lighthouse stood where it is built, before the lights (its lamp)
@@ -18550,6 +18629,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
     renderer.drawFoeTelegraphs?.(techniqueMarksNow());   // TECH1: and the player's own marks, after the foes'
     bloodMarks.draw(camRight, UP_Y);   // BLOOD1a: the marks go down BEFORE the billboards, so a body standing in its own blood is over it and not under it. ABOVE setFlatWind for the reason its own neighbour gives: WIND3 pins the wind and the draw as ADJACENT.
     if (lowPolyTrees) lowPolyTreesFrame(cullOn ? _planes : null);   // LPT1: the near 3D trees, for the flats' call below (AFTER the gibs' call above, which would spend them)
+    _lastFlatBatches = allBatches;   // TEMPORARY whatIsThis probe: the list this frame drew, read between frames. ABOVE setFlatWind: WIND3 pins the wind and the draw as ADJACENT.
     renderer.setFlatWind(floraSwayOn() && wd.on ? [wd.windV[0], wd.windV[1], windClock, wd.gust] : null, floraSwayOn() && wd.on ? windfallLaw : null);   // WIND3: the flats lean with the one wind; the flora batches carry their share (sway); WINDFALL1: by the mod's law while it is on
     renderer.drawBillboards(allBatches, camRight, bbUp);
     if (magic.batches().length) renderer.drawBillboards(magic.batches(), camRight, bbUp);   // M2: spell missiles
@@ -18581,6 +18661,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
       // OnExitLocationRect clears it (:531-534). The layer then ticks
       // its own 1-80s counter beside the ordinary wilderness one.
       if (_inRect && !_wasInLocationRect) {
+        if (_musicLoc?.mapTableData?.mapId != null) discoverLocation(_musicLoc.mapTableData.mapId, { regionName: _musicLoc.regionName, locationName: _musicLoc.name });   // FOG OF WAR: walking into a place finds it
         // AUDIT-TO1 B3: PlayerGPS.OnEnterLocationRect (TravelOptionsMod.cs
         // :381, handler :431-436) - LocationPause "entered"
         travelOptions?.onEnterLocationRect(_musicLoc ? { name: _musicLoc.name, mapId: _musicLoc.mapTableData?.mapId, locationType: _musicLoc.mapTableData?.locationType } : null);
@@ -19166,7 +19247,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           onInflictPoison: (att, tgt, pt) => inflictPoison(playerEntity, pt, false, { currentMinute: Math.floor(playerTicker.ownMinutes) }),
           say: (l) => townTalk.say(l),
         }), shooter) : 0;   // PSCALE1: a shared archer's arrow, harder for the party beside me
-        if (dmg > 0) {
+        if (dmg > 0 && !goLane()) {   // a local archer's shaft on the Go lane is refused with the pool it came from
           hurtPlayer(playerEntity, dmg);
           audio.playOneShot(hitSoundFor(m.weapon), PLAYER_HIT_VOLUME);   // AUDIT 58: PlayerFootsteps.cs:330-344 - the blow that lands ON the player is volumeScale 1, not EnemySounds' 1.1
           // AUDIT 24 (wave 46): an arrow reaches the player through

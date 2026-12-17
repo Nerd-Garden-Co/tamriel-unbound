@@ -63,7 +63,8 @@ import { openPixelDial } from '../ui/pixelDial.js';   // PX15b: the Tab compass 
 import { ActionTextBox, ActionInputBox } from '../ui/actionText.js';
 import { searchableKind, searchName, SEARCH_KINDS, SEARCH_FOES_PER_PLAYER, SEARCH_FOE_SPACING, SEARCH_DOOR_REACH_M, searchKey, searchCooldownLeft, markSearched, isPicked, markPicked, searchedText, searchReachFor, searchLockValue, rollSearchOutcome, pickSearchUndead, pickRosterFoe, rollSearchElite, searchMessage, mintSearchFind, setSearchClock } from '../systems/searchables.js';   // SEARCH1: coffins, shelves, headstones, chests and crates
 import { silverFindAt } from '../systems/silverFinds.js';   // SILVER-FINDS: a body, a treasure pile or a search's find holds silver now and then
-import { interiorLockpickingChance } from '../world/actionSystem.js';   // SEARCH1: a locked chest picks as an interior door does
+import { interiorLockpickingChance, MAGIC_LOCK_THRESHOLD } from '../world/actionSystem.js';   // SEARCH1: a locked chest picks as an interior door does
+import { lockpickAttempt } from '../systems/lockpick/lockpickAttempt.js';   // LOCKPICK: a pick in the pack runs the Auto attempt at a door and a chest
 import { registerPresenter, messageBox } from '../systems/notify.js';   // ENH-NOTICE3: this context's window stack and its PopupText, offered to the one door every message goes through - and the door itself, for the seams that name a KIND
 import { makeWindowStack, pauseWhileOpen, hidesHud } from '../ui/windowStack.js';   // ROAD-B B1: UserInterfaceManager's stack, under this context's one slot; ROAD-tail: and its PAUSE
 import { toggleStatusReadout } from '../ui/statusBox.js';   // STATUS-LIVE: the Status readout, one composer for all four hosts
@@ -299,6 +300,7 @@ import { quickLootTake, plaqueActionFor } from '../systems/quickLoot.js'; import
 import { combatVisualsOn, foeDraw, markConcealedHit } from '../systems/combatVisuals.js';   // ECV1: what the enhanced skin draws for a concealed foe
 import { UnderwaterFog } from '../render/underwaterFog.js';   // ROAD-B (b3): UnderwaterFog.cs, called from PlayerEnterExit.Update's dungeon guard
 import { NavClient } from '../ai/nav/navClient.js';   // ENHANCED AI 3b
+import { SOUP_AGENT } from '../ai/nav/navBake.js';   // the lift link's least rise is the agent's own step
 import { getPref } from '../systems/uiPrefs.js';
 import { createHostNpcBodies, npcBodiesOn } from '../characters/npcBodies.js';   // MWNPC5b: the foes in their Morrowind bodies
 import { isBodyFoe, foeActor, foeFx, foeId, foeSeed, applyWireLook, drawBodiesUnderWindow } from '../characters/foeBodies.js';
@@ -1331,6 +1333,41 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     if (key == null) return false;
     return isActionDoorObject(actions?.objects.get(key));
   };
+  /** The bake's doors and links (ai/nav/navDoors.js, navLinks.js): every action door leaves the soup and stands
+   *  on the mesh as a flagged threshold (its lock the cost; a wall only while it is a special door), and the
+   *  layout's own section connections are laid as off-mesh jumps - each teleporter's pad to its landing, each
+   *  lift's rest to its stop. The same rows the server bakes from (tuo-partd geo/dungeon.rs nav_soup,
+   *  section_links), so offline and online foes walk one mesh. */
+  const navDoorsAndLinks = (navCollider, navActions) => {
+    const exclude = new Set(), doors = new Map(), links = [];
+    const bounds = (key) => {
+      const bucket = navCollider._buckets.get(key);
+      if (!bucket) return null;
+      const t = bucket.t ? bucket.t() : [0, 0, 0];
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (const tri of bucket.tris) for (const v of tri) { x0 = Math.min(x0, v[0] + t[0]); x1 = Math.max(x1, v[0] + t[0]); y0 = Math.min(y0, v[1] + t[1]); y1 = Math.max(y1, v[1] + t[1]); z0 = Math.min(z0, v[2] + t[2]); z1 = Math.max(z1, v[2] + t[2]); }
+      return x0 === Infinity ? null : { x0, x1, y0, y1, z0, z1 };
+    };
+    const land = (p) => floorLanding(navCollider, p, 10, 0);
+    for (const o of navActions.objects.values()) {
+      if (isActionDoorObject(o)) { exclude.add(o.key); doors.set(o.key, { lock: o.currentLockValue | 0, open: o.state !== 'start' }); continue; }
+      if (o.actionFlag === ACTION_FLAGS.Teleport) {
+        const dest = navActions.resolvePosition?.(o.ns, o.nextKey);
+        if (!dest) continue;
+        const from = o.aabb ? [(o.aabb.min[0] + o.aabb.max[0]) / 2, o.aabb.min[1], (o.aabb.min[2] + o.aabb.max[2]) / 2] : o.origin;
+        if (!from) continue;
+        links.push({ a: land(from), b: land([dest.pos[0], dest.pos[1], dest.pos[2]]), kind: 1 });
+        continue;
+      }
+      if (o.kind === 'action' && MOVE_ACTION_FLAGS.has(o.actionFlag) && Math.abs(o.translation?.y ?? 0) >= SOUP_AGENT.maxStep) {
+        const b = bounds(o.key);
+        if (!b) continue;
+        const top = [(b.x0 + b.x1) / 2, b.y1, (b.z0 + b.z1) / 2], stop = [top[0] + o.translation.x, top[1] + o.translation.y, top[2] + o.translation.z];
+        links.push({ a: top, b: stop, kind: 2 }, { a: stop, b: top, kind: 2 });
+      }
+    }
+    return { exclude, doors, links };
+  };
   /** EnemyEntity.cs:350-386 + SetEnemySpells (:453-461), the tail of
    *  SetEnemyCareer: a monster takes its per-career list, a CastsMagic
    *  class enemy takes EnemyClassSpells[min(6, level/3)], and either
@@ -1691,7 +1728,16 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     if (!flatGroups.has(key)) flatGroups.set(key, []);
     flatGroups.get(key).push(Object.assign([e.x, e.y, e.z], { noCover: true }));   // AUDIT TACT B3: a foe's stand-in is no cover
   }
-  for (const e of enemies) await buildFoeAt(e);
+  // the Go lane's server scene: the layout's foes are the server's rows (scenes/serverFoes.js draws them, the server judges every blow),
+  // so none stands here; a refusal of the move stands them late, past the run, as this client's own (standLayoutLate)
+  const _serverScene = opts.serverScene?.() === true;
+  let _layoutLate = false;
+  if (!_serverScene) for (const e of enemies) await buildFoeAt(e);
+  async function standLayoutLate() {
+    if (!_serverScene || _layoutLate) return;
+    _layoutLate = true;
+    for (const e of enemies) await buildFoeAt(e);
+  }
   // ONLINE-DUNGEON-FOES (Nerd-Garden-Co: "Issues with non-reactive enemies in dungeons in the
   // online mode" and "The lysander ghost enemy isn't synced online between players"). BOTH
   // REPORTS ARE THIS ONE LINE, and it was flagged rather than fixed because the fix is a slice,
@@ -2666,6 +2712,19 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
   actions.onLockpickResult = (o, success) => {
     hudText.add(success ? LOCKPICKING_SUCCESS_TEXT : LOCKPICKING_FAILURE_TEXT);
     if (success) audio.play3d(SOUND.ActivateLockUnlock, [o.matrix[12], o.matrix[13], o.matrix[14]]);
+  };
+  // LOCKPICK: the pick's Auto attempt at an action door - the magic arm and the retry gate stay the roll's (null hands the
+  // press back to it); no pick, nothing rolled; the tally and the line are R1's above
+  actions.onLockpickAttempt = (o) => {
+    if (o.currentLockValue >= MAGIC_LOCK_THRESHOLD) return null;
+    const pick = lockpickAttempt({ player: playerEntity, lock: o.currentLockValue, chance: interiorLockpickingChance(playerEntity.level, o.currentLockValue, skillValue(playerEntity, SKILLS.Lockpicking)), key: `dungeon:${o.key}`, say: setMidScreenText });
+    if (!pick.ok) return pick.error === 'need' ? false : null;
+    actions.onLockpickTally?.();
+    actions.onLockpickResult?.(o, pick.opened);
+    if (!pick.opened) return false;
+    o.currentLockValue = 0;
+    actions.toggleDoor(o, true);
+    return true;
   };
   // X1: the Open/Lock SPELL outcome - the same door, one law up
   // (systems/mysticism.js). The armed effect is consumed here, so a
@@ -7436,7 +7495,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     if (playerFeet && !enhancedNav.requested && getPref('enhancedAI')) {
       enhancedNav.requested = true;
       enhancedNav.client = new NavClient();
-      enhancedNav.client.bake({ collider, anchor: [playerFeet[0], playerFeet[1], playerFeet[2]], anchors: enemies.map((e) => floorLanding(collider, [e.x, e.y + 0.2, e.z])), exclude: new Set([...actions.objects.values()].filter((o) => isActionDoorObject(o) && !(o.currentLockValue > 0)).map((o) => o.key)), key: _locationKey })   // (the degenerate bake of m1204685): the soup leaves out every door a foe opens - an unlocked action door, openDoorsStep's own test; a special or a locked one stays a wall - and the mesh keeps every place agents live: the player's feet and each layout foe's, floor-landed as buildFoeAt lands one (:1107). One line, so no cite into this file moves
+      enhancedNav.client.bake({ collider, anchor: [playerFeet[0], playerFeet[1], playerFeet[2]], anchors: enemies.map((e) => floorLanding(collider, [e.x, e.y + 0.2, e.z])), ...navDoorsAndLinks(collider, actions), key: _locationKey })   // (the degenerate bake of m1204685): the soup leaves out every door a foe opens - an unlocked action door, openDoorsStep's own test; a special or a locked one stays a wall - and the mesh keeps every place agents live: the player's feet and each layout foe's, floor-landed as buildFoeAt lands one (:1107). One line, so no cite into this file moves
         .then((bake) => { if (bake) { enhancedNav.chf = bake.chf; console.log(`[enhanced-ai] navmesh: ${bake.stats.polys} polys, cs ${bake.stats.cs}${bake.cached ? ', cached' : `, ${bake.stats.ms}ms`}`); } })
         .catch((e) => console.warn('[enhanced-ai] navmesh bake failed - classic motor stands:', e?.message ?? e));
     }
@@ -8430,8 +8489,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         audio.play3d(SOUND.ActivateLockUnlock, centre);
       } else {
         if (mode !== 'steal' && mode !== 'grab') { setMidScreenText(lookAtLockText(sb.lock, playerEntity.level, skill)); return 1; }
+        const pick = lockpickAttempt({ player: playerEntity, lock: sb.lock, chance: interiorLockpickingChance(playerEntity.level, sb.lock, skill), key: `search:${key}`, say: setMidScreenText });   // LOCKPICK: a pick in the pack runs the Auto attempt on the chest; held, the roll below stands
+        if (pick.error === 'need') return 1;
         tallySkill(playerEntity, SKILLS.Lockpicking, 1);
-        if (Math.random() * 100 >= interiorLockpickingChance(playerEntity.level, sb.lock, skill)) { hudText.add(LOCKPICKING_FAILURE_TEXT); return 1; }
+        if (pick.ok ? !pick.opened : Math.random() * 100 >= interiorLockpickingChance(playerEntity.level, sb.lock, skill)) { hudText.add(LOCKPICKING_FAILURE_TEXT); return 1; }
         markPicked(key);
         hudText.add(LOCKPICKING_SUCCESS_TEXT);
         audio.play3d(SOUND.ActivateLockUnlock, centre);
@@ -9822,6 +9883,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     applyFoes,
     applyHit,
     setAuthority,
+    standLayoutLate,
     // QUEST-PARTY phase 3c: the room's own lane - my shared quest's foes out, a party member's in, a blow on mine in,
     // the owners swept, the handover
     ownFrame, applyOwnFrame, applyOwnHit, pruneOwnOwners, clearOwnPuppets, ownHandOverFrame, dropOwnHanded,

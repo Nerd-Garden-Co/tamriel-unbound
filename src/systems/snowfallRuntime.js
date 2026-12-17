@@ -29,7 +29,7 @@ import {
   outsideWeight, rectWeight, pathEdgeDistance, interpolateQuad, snowfallSettings, contextInto,
 } from './snowfall.js';
 import { roundToInt } from './mathf.js';
-import { dateFromClassicMinutes, seasonValue, SEASONS } from './gameDate.js';
+import { seasonAt, SEASONS } from './gameDate.js';   // WEATHER-COORD: the one season reader
 import { getWorldClimateSettings, CLIMATE_BASE_TYPES } from '../formats/mapsFile.js';
 
 const f32 = Math.fround;
@@ -1297,7 +1297,7 @@ export class SnowfallRuntime {
     const p = f?.rawPlayer ?? null;   // the motor's, whatever the switch (the frame's own player is the switch's)
     let terrain = 'unavailable';
     if (x.climate != null && f) {   // PlayerGPS.ClimateSettings and the calendar's season (WorldTime.Now.SeasonValue)
-      const cs = getWorldClimateSettings(x.climate), season = seasonValue(dateFromClassicMinutes(Math.floor(f.gameSeconds / 60)));
+      const cs = getWorldClimateSettings(x.climate), season = seasonAt(Math.floor(f.gameSeconds / 60));
       const type = Object.keys(CLIMATE_BASE_TYPES).find((k) => CLIMATE_BASE_TYPES[k] === cs.climateType) ?? String(cs.climateType);
       const seasonName = Object.keys(SEASONS).find((k) => SEASONS[k] === season);
       terrain = `climateIndex=${x.climate} climateType=${type} season=${seasonName} expectedArchive=${cs.groundArchive + (cs.climateType !== CLIMATE_BASE_TYPES.Desert && season === SEASONS.Winter ? 1 : 0)} bundledWinterArchives=103,303,403`;

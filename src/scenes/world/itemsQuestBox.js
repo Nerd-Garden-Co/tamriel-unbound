@@ -154,7 +154,7 @@ export function makeItemsQuestBox(cx) {
     if (!line) return;
     // the chat is declared far below this: a box raised while the page is still building (the classic start's) finds it
     // not yet made - read inside the try, it is a convenience either way
-    try { if (cx.chatLog) cx.chatLog.push(cx.chatLog.active, { text: `Quest: ${line}`, system: true }); } catch { /* not yet, or none */ }
+    try { if (cx.chatLog) cx.chatLog.pushEvent({ text: `Quest: ${line}` }); } catch { /* not yet, or none */ }   // EVENTS: the world's tab
   };
   const showQuestBox = (box) => {
     // FORAGE4 (FORAGE0 13.1): a quest's box waits behind Foraging's online wait - a bonus's line after the work
@@ -409,6 +409,7 @@ export function makeItemsQuestBox(cx) {
     showClocksAsCountdown: () => getBool('GUI', 'ShowQuestJournalClocksAsCountdown'),
     locationRevealedByMapItem: () => cx._locationRevealedByMapItem,   // %map (questMacros.js) - PlayerGPS's field, set by the map reveal above
     getFactionData: (id) => _questStore()?.dict.get(id) ?? null,
+    factionsReady: () => !!townTalk.factionDict?.size,
     findFactionsOfType: (type) => { const s = _questStore(); return s ? [...s.dict.values()].filter((f) => f.type === type) : []; },
     /** FindFactionByTypeAndRegion (PersistentFactionData.cs:236-265):
      *  an EXACT type+region match returns immediately (the first one

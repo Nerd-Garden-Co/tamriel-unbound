@@ -58,7 +58,7 @@ That is a departure from `vendor/weapon-widget/README.md`, and the
 reason is worth stating because the first cut of this port got it wrong
 by copying the sibling's ruling without checking whether its reason
 applied. The doctrine
-the design notes) is that **a render of game data
+(the design notes) is that **a render of game data
 is game data**: Weapon Widget's 173 textures are repaints of the classic
 `WEAPON*.CIF` frames, and Seasons of the Iliac Bay's are repaints of
 classic flats, so both answer yes to "did these pixels come from

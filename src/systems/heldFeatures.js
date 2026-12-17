@@ -9,7 +9,6 @@ export const HELD_FEATURES = Object.freeze([
   'patreon-wardrobe',   // held cosmetic marks
   'farming',   // held whole; the id stays so the ruleset's held list reads the same
   'mounted-combat',   // held; the laws and their tests stay, import-free
-  'thieving-lockpick',   // held; the laws and their tests stay, import-free
   'start-choice',   // held whole; the id stays so the ruleset's held list reads the same
   'revenant-expansions',   // held whole; the id stays so the ruleset's held list reads the same
   'tamriel-lands',   // held whole; its files stay in the tree unwired, kept unreachable by test/held/u01_unreachable.test.js
@@ -26,11 +25,9 @@ export const HELD_FEATURES = Object.freeze([
   'naval-extras',   // held whole; the id stays so the ruleset's held list reads the same
   'hunters-mark',   // held whole; the id stays so the ruleset's held list reads the same
   'master-art',   // held whole; the id stays so the ruleset's held list reads the same
-  'soundscape',   // held whole; the id stays so the ruleset's held list reads the same
   'voice-extras',   // held; the service's own files stay for its end
   'yard-extras',   // held; see the operator's held list
   'appearances',   // held; see the operator's held list
-  'summon-repair',   // held; see the operator's held list
   'craft-discovery',   // held; see the operator's held list
   'level-45',   // held; see the operator's held list
   'domains',   // held; see the operator's held list
@@ -38,11 +35,9 @@ export const HELD_FEATURES = Object.freeze([
   'legacy-law',   // held; see the operator's held list
   'legacy-choice',   // held; see the operator's held list
   'growth-tab',   // held; see the operator's held list
-  'overlord',   // held; see the operator's held list
   'live-events',   // held; see the operator's held list
   'hand-combat',   // held; see the operator's held list
   'dex',   // held; see the operator's held list
-  'mod-law',   // held; see the operator's held list
   'party-marks',   // held; see the operator's held list
   'item-leaves',   // held; see the operator's held list
   'nirn-isles',   // held; its nirn-<name> children are sections of it

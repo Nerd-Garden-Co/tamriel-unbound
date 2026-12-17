@@ -161,6 +161,8 @@ export const PREF_DEFAULTS = Object.freeze({
   // is, puppeted by their pose instead of AI. Off returns to the flat paperdoll every peer used to be drawn as.
   // Defaults ON: this needs no attached data and no build step, so there is nothing to opt INTO the way Morrowind
   // assets are - only a look a player might prefer to opt OUT of.
+  // Morrowind assets are the player's opt-in: off until switched on, and off reads and draws nothing of Morrowind.
+  morrowindAssets: false,
   peerClassSprites: true,
   peerAttackSounds: true,   // other players' swing sounds - on by default
   peerFootsteps: true,   // other players' footstep sounds - on by default

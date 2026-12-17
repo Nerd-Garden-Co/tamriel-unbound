@@ -13,8 +13,6 @@ import { markPuddleWater, carryPuddleMask } from '../world/puddleMask.js';   // 
 import { dilateCoastalClimate } from '../world/terrain/terrainHelper.js';   // AUDIT C&C (lens T): ReadyCheck's coastal repair, as the streaming host runs it
 import { WORLD_FRAME } from '../render/renderer.js';   // AUDIT-EL F5
 import { windmillsOn } from '../world/windmills.js';   // WM3: the Windmills pack's switch
-import { wodOn, wodLightColors } from '../world/worldOfDaggerfall/worldOfDaggerfall.js';   // WOD4: the mod's switch and its per-light colours
-import { PRIVATEERS_HOLD_BLOCK, HOLD_MODELS, HOLD_FLATS, holdModelMatrix, holdFireLights, rollHoldFoes } from '../world/worldOfDaggerfall/wodPrivateersHold.js';   // WOD4: the camp at Privateer's Hold
 import { frameBegin, frameEnd, frameAbort } from '../systems/frameClock.js';   // PERF1: the frame's script time; AUDIT-WH2 L1-F4: and the door an early return takes
 import { frameCapSkip } from '../systems/frameCap.js';   // FPS-CAP1: DFU's TargetFrameRate - a held frame re-arms before the clock and the input frame
 import { frameDt } from '../systems/directorClock.js';   // DIRECTOR (VS1): the frame's dt through the one clock seam
@@ -155,19 +153,19 @@ import { ActionTextBox } from '../ui/actionText.js';   // AUDIT 23 (C5): the col
 import { toggleStatusReadout } from '../ui/statusBox.js';   // STATUS-LIVE: the Status readout, one composer for all four hosts
 import { statusReadoutTakesAction } from '../systems/statusReadout.js';   // STATUS-LIVE: ...and the yield this host's own key ladder owes, which never reaches routeAction
 import { liveStat } from '../systems/statMods.js';
-import { localHealsRefused } from '../systems/playerHeal.js';
+import { localHealsRefused, healsServed, applyHeal, HEAL } from '../systems/playerHeal.js';
 import { maxFatigue, clampFatigue } from '../systems/statMods.js';   // AUDIT 23 (C5); AUDIT C&C N5: SetFatigue's clamp
 import { FootstepMachine, pickFootstepSet } from '../systems/footsteps.js';   // FS-slice
 import { immersiveFootsteps } from '../systems/immersiveFootsteps.js';
 import { betterAmbience, classicFootstepAllowed } from '../systems/betterAmbience.js';   // BA1: Better Ambience - the shake, the dungeon's fog and light, the reverb, the indoor rain, its own stride   // IF1: Immersive Footsteps owns the stride and the three landing sounds once its clips are in (DisableVanillaFootsteps)
 import { calculateCastCost } from '../systems/spellcost.js';   // M2
 import { rangedDamageSpells } from '../systems/spellcast.js';   // U42: the flight probe's picker
-import { seasonValue, dateFromClassicMinutes, dateTimeString, midDateTimeString } from '../systems/gameDate.js';   // AUDIT 23 (wts-1); QX1: the notebook's header shapes
+import { seasonAt, dateFromClassicMinutes, dateTimeString, midDateTimeString } from '../systems/gameDate.js';   // AUDIT 23 (wts-1); QX1: the notebook's header shapes; WEATHER-COORD: the one season reader
 import { getNameBankOfRegion } from '../characters/nameHelper.js';   // AUDIT 23 (characters-5)
 import { createHitEffects } from './hitEffects.js';
 import { createTownScratch, createPersonTextureKeys } from './townScratch.js';   // PERF-TOWN1: the town loop's per-frame seats, and the memoised texture key
 import { createDroppedTorches } from './droppedTorches.js';
-import { createLefayMonument } from './lefayMonumentHost.js'; import { isLefayTown, lefaySpotOf, lefayExitOf, carveLefay } from '../world/lefayMonument.js'; import { dungeonEntranceLanding } from '../player/enterExit.js';   // LEFAY1: the monument to Julian LeFay, when the place on the bench is Privateer's Hold (HOLD-MONUMENT)
+import { createLefayMonument } from './lefayMonumentHost.js'; import { isLefayTown, lefaySpotOf, carveLefay } from '../world/lefayMonument.js';   // LEFAY1: the monument to Julian LeFay, when the city on the bench is Gothway Garden
 import { createCamps } from './camps.js'; import { PORTAL_TEXT } from '../systems/portalStone.js';   // SURV3: the camps this host stands; PORTAL1: the street's own refusal
 import { drinkAtSource, isWaterSourceFlat, isDrySourceFlat, WATER_SOURCE_MODELS, DRY_SOURCE_TEXT } from '../systems/survival/items.js';   // SURV3: the mod's water sources
 import { survivalOn } from '../systems/survival/switch.js';   // HT1: Handheld Torches' dropped lights, thrown torches and burning foes   // AUDIT 24 (wave 39): EnemyBlood.ShowBloodSplash
@@ -292,7 +290,7 @@ import { HeadBobber } from '../player/headBobber.js';   // AUDIT 28 W10: HeadBob
 import { createClimbFeelHost } from '../player/climb/climbFeel.js';   // CLIMB4: the climb's camera
 import { lastHealthLost, lastHealthLostPercent } from '../ui/hud/hudVitals.js';   // AUDIT 28 W9: the detector's loss
 import { fieldOfView } from '../ui/viewSettings.js';   // MENU: Video/FieldOfView, one home for five hosts
-import { keyEdges, noteKeyDown, noteKeyUp, beginInputFrame, pressed, released, actionsOf, held, moveHeld, anyMove, swallowBrowserKey, isTextEntryTarget, mouseCode, isSwingButton, keyboardLook, routeAction, installContextMenuGuard, POLLED_ACTIONS, QUICKSLOT_ACTIONS, swingKeyHeld, bindings } from '../ui/input.js';
+import { keyEdges, noteKeyDown, noteKeyUp, beginInputFrame, pressed, released, actionsOf, held, moveHeld, anyMove, swallowBrowserKey, isTextEntryTarget, mouseCode, isSwingButton, keyboardLook, routeAction, installContextMenuGuard, POLLED_ACTIONS, QUICKSLOT_ACTIONS, swingKeyHeld, bindings, installFocusRelease } from '../ui/input.js';
 import { useQuickslot, swapQuickslot, offHandQuickslot, spellQuickslotPress, offHandOffersSwap, tickQuickslotHold } from '../systems/quickslots.js';   // QS2/QS4: the diamond's performers   // QS6: the spell slot, the off hand's swap question, and the hold machine
 import { armUnloadGuard, releaseUnloadGuard } from '../systems/unloadGuard.js';   // NGC-L3: one door in front of every way out of a running game; AUDIT-MACL F3: ...and down for a door the game opened itself   // I2: the rebindable registry; AUDIT 39r: the mouse half of the held set
 import { hudShortcutKey, retroToggleKey, hudRenderEnabled } from '../ui/hud/hudShortcuts.js';   // AUDIT 64 F36/F37: DaggerfallHUD.Update's LargeHUDToggle / HUDToggle arms; AUDIT PRE-MERGE 1003 U8: the arena's HUD hides with the toggle
@@ -464,13 +462,7 @@ export async function bootExterior(canvas, renderer, params, status) {
   // Collect the location's model ids + referenced texture archives.
   const modelIds = new Set();
   const archives = new Set([groundArchive, LIGHTS_ARCHIVE]);
-  const holdOn = wodOn();   // WOD4: World of Daggerfall's DungeonExterior rides the mod's one switch
   for (const b of loc.blocks) {
-    // WOD4: the camp PrivateersHold.Start builds on this block loads with it.
-    if (holdOn && b.blockName === PRIVATEERS_HOLD_BLOCK) {
-      for (const hm of HOLD_MODELS) modelIds.add(hm.modelId);
-      for (const hf of HOLD_FLATS) archives.add(hf.archive);
-    }
     for (const placed of b.layout.models) {
       modelIds.add(placed.modelIdNum);
       // A city gate swaps between both variants at dawn and dusk, so both meshes must be resident, climate-remapped
@@ -603,7 +595,6 @@ export async function bootExterior(canvas, renderer, params, status) {
   };
   const drawList = [];
   const windmills = [];   // WM2b: placed mills whose rotor turns each frame
-  const holdBlocks = [];   // WOD4: the origin matrix of each block DungeonExterior would find by name
   // The frustum. This host builds in plain world space, so every drawList row carries a world-space box (one local
   // scan per model archetype, eight corner transforms per placement, all at build). ?cull=off is the escape hatch,
   // read once here like the world host's.
@@ -687,11 +678,10 @@ export async function bootExterior(canvas, renderer, params, status) {
   const staticBuildings = [];
   const animalAmbience = createAnimalAmbience(audio, () => ambientAnimals);
   const cityNav = new CityNavigation(loc.width, loc.height);   // T1 towns
-  let lefaySpot = null;   // LEFAY1: world.js's spot - this host's frame is the location's own (HOLD-MONUMENT: outside Privateer's Hold, measured once its blocks stand)
+  let lefaySpot = null;   // LEFAY1: world.js's spot - this host's frame is the location's own (measured once its blocks stand)
   for (const b of loc.blocks) {
     const originMatrix = trs(b.originX, 0, b.originZ, 0, 0, 0);
     if (b.blockName === ARENA_BLOCK && isArenaCity(dfLocation)) arenaCityOrigin = [b.originX, 0, b.originZ];   // ARENA-FIX 12
-    if (holdOn && b.blockName === PRIVATEERS_HOLD_BLOCK) holdBlocks.push(originMatrix);   // WOD4
     // DFU's `firstModel` is a local, reset once per subrecord inside AddModels (RMBLayout.cs:824-832), and AddModels
     // runs once per placed block with a fresh `buildingsOut` (:819-820), so every grid cell gets its own full
     // StaticBuilding array. A location-wide latch keyed on the BLOCKS.BSA record index would collide across the many
@@ -853,48 +843,11 @@ export async function bootExterior(canvas, renderer, params, status) {
       if (isHearthFlat(LIGHTS_ARCHIVE, light.record)) cityHearths.push({ ...l, foot: light.foot, w: light.w, h: light.h });   // FIX-D: and its sprite, for the eye's box
     }
   }
-  // HOLD-MONUMENT (AUDIT FIVE-ASKS B1): world.js's spot, beside the Hold's way out - DFU's exit landing over the dungeon-entrance
-  // doors this host's blocks stood (its frame the location's own), clear of World of Daggerfall's camp on or off
+  // LEFAY1: world.js's spot - the open ground nearest the town's middle, off the navgrid this host's blocks stood
   if (isLefayTown(dfLocation)) {
-    lefaySpot = lefaySpotOf(loc, { camp: { block: PRIVATEERS_HOLD_BLOCK, models: HOLD_MODELS }, exit: lefayExitOf(dungeonEntranceLanding(buildingDoors.filter((e) => e.door.doorType === DOOR_TYPE.DUNGEON_ENTRANCE).map((e) => e.door))) });
-    if (!lefaySpot) console.warn('[lefay] no open ground for the monument outside Privateer\'s Hold');   // AUDIT FIVE-ASKS B8: never silent
+    lefaySpot = lefaySpotOf(loc);
+    if (!lefaySpot) console.warn('[lefay] no open ground for the monument in Gothway Garden');
   }
-  // The camp at Privateer's Hold (world/worldOfDaggerfall/wodPrivateersHold.js), world.js's stand in this host's
-  // location frame: the models with the location's climate (DaggerfallLocation re-skins every mesh under its blocks),
-  // drawn and collided; the flats centred where Start sets them; the FireLights for the frame's light pass; the rolls
-  // on the first frame (tickHold). This host never unloads its location, so the camp and its foes last as long as the
-  // scene.
-  const holdLights = [];
-  for (const origin of holdBlocks) {
-    for (const hm of HOLD_MODELS) {
-      const mesh = gpuMeshes.get(hm.modelId);
-      if (!mesh) continue;
-      const matrix = multiply(origin, holdModelMatrix(hm));
-      const cpu = cpuModels.get(hm.modelId);
-      drawList.push({ mesh, matrix, order: hm.modelId, box: transformedAabb(archAabb(hm.modelId, cpu.positions), matrix) });
-      collider.addMesh('world', cpu.positions, cpu.indices, matrix);   // CreateDaggerfallMeshGameObject's MeshCollider
-      colliderTris += cpu.indices.length / 3;
-    }
-    for (const hf of HOLD_FLATS) {
-      const t = await getTexture(hf.archive);
-      if (hf.record >= t.recordCount) continue;
-      const k = `${hf.archive}_${hf.record}`;
-      if (!flatGroups.has(k)) flatGroups.set(k, []);
-      flatGroups.get(k).push(centredBase([origin[12] + hf.pos[0], origin[13] + hf.pos[1], origin[14] + hf.pos[2]], billboardSize(t, hf.record)));   // FIELD-GUN20's conversion
-    }
-    for (const l of holdFireLights()) holdLights.push({ x: origin[12] + l.pos[0], y: origin[13] + l.pos[1], z: origin[14] + l.pos[2], range: l.range, color: l.color });
-  }
-  let holdRolled = false;
-  const tickHold = () => {
-    if (holdRolled || !holdBlocks.length) return;
-    holdRolled = true;
-    for (const o of holdBlocks) {
-      for (const r of rollHoldFoes()) {
-        // the re-parent overwrites CreateFoeGameObjects' drop at the block's origin: the transform is the local one, as a miss leaves it
-        exteriorFoes.spawnFoe(r.mobileType, [o[12] + r.pos[0], o[13] + r.pos[1], o[14] + r.pos[2]], { yaw: r.yawDeg * Math.PI / 180, gender: r.gender, placed: true, groundAlign: { hitDist: null } }).catch(() => {});
-      }
-    }
-  };
   /** AUDIT 64 F14: DaggerfallCityGate.Update, once per gate
    *  (DaggerfallCityGate.cs:44-51). SetOpen's model change
    *  (:26-37) is ChangeDaggerfallMeshGameObject
@@ -1075,7 +1028,7 @@ export async function bootExterior(canvas, renderer, params, status) {
   let seasons = null;
   if (modSetting('seasons-iliac-bay', 'Enabled')) {
     const helper = new SeasonHelper({
-      currentSeason: () => seasonValue(dateFromClassicMinutes(skyMinutes())),   // TIME1: the sky's
+      currentSeason: () => seasonAt(skyMinutes()),   // TIME1: the sky's; WEATHER-COORD: through the one reader
       recordCount: async (archive) => (await getTexture(archive)).recordCount,
       load: (prefix) => loadSeasonsTextures(prefix),
       refresh: () => {},
@@ -2033,8 +1986,8 @@ export async function bootExterior(canvas, renderer, params, status) {
   const arenaHeal = () => {
     if (!(playerEntity.health > 0)) return;
     playerEntity.fatigue = maxFatigue(playerEntity);
-    const stood = !localHealsRefused();   // online my health and magicka are the server's: only the fatigue is raised, and the bout says so
-    if (stood) { playerEntity.health = playerEntity.maxHealth; playerEntity.magicka = playerEntity.maxMagicka ?? playerEntity.magicka; }
+    const stood = healsServed();   // online my health and magicka are the server's: its heal door serves the healers, else only the fatigue is raised and the bout says so
+    if (stood) applyHeal(playerEntity, HEAL.ARENA, { health: (playerEntity.maxHealth ?? 0) - (playerEntity.health ?? 0), magicka: (playerEntity.maxMagicka ?? 0) - (playerEntity.magicka ?? 0) });
     surfacePlayer();
     return stood;
   };
@@ -3194,6 +3147,14 @@ export async function bootExterior(canvas, renderer, params, status) {
     currentLocationName: () => dfLocation.name ?? locationName,
   });
   const keys = new Set();
+  const releaseFocus = installFocusRelease(globalThis, globalThis.document, () => ({
+    keys, edge: latch.edge, mouse: { right: rightHeld, swipe: swipeHeld },
+    releaseAttack: () => {
+      rightHeld = false; swipeHeld = false; swingKeyLatch = false;
+      if (modeNow() === 'exterior') weaponRig.attackInput(0, 0, false);
+      else modes?.dungeonCtx?.playerAttackInput?.(0, 0, false);
+    },
+  }));
   // P15: AltLeft is Sneak (DFU default) - preventDefault on BOTH edges
   // or the browser menu steals focus (Firefox activates it on keyUP).
   // T3b: the town seam eats its keys FIRST (F1-F4 modes; overlay
@@ -3753,7 +3714,7 @@ export async function bootExterior(canvas, renderer, params, status) {
   // or Forward, which would leave the page (world.js has stopped them since VIEW-TOGGLE)
   for (const kind of ['mousedown', 'mouseup']) addEventListener(kind, (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); });
   addEventListener('mousedown', (e) => { if (isSwingButton(e.button)) rightHeld = true; const mc = mouseCode(e.button); if (mc) { keys.add(mc); noteKeyDown(latch.edge, mc); } if (isSwingButton(e.button) && !townTalk.overlayActive && walkMode && modeNow() === 'exterior') { if (magic.interceptAttack(true)) return; weaponRig.attackInput(0, 0, true); } });   // M2; FIX-F: the swing's button is the registry's
-  addEventListener('mouseup', (e) => { if (isSwingButton(e.button)) rightHeld = false; const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(latch.edge, mc); } if (isSwingButton(e.button) && walkMode && modeNow() === 'exterior') weaponRig.attackInput(0, 0, false); });   // the RELEASE is never gated - a window opened mid-swing must still let go
+  addEventListener('mouseup', (e) => { if (isSwingButton(e.button)) rightHeld = false; const mc = mouseCode(e.button); if (mc) { keys.delete(mc); noteKeyUp(latch.edge, mc); } if (isSwingButton(e.button) && walkMode && modeNow() === 'exterior') weaponRig.attackInput(0, 0, false); });   // the release is never gated
   const inputHooks = {   // GP1: one hooks object for the finger AND the pad   // mobile: stick synthesizes WASD; the right half is classified (TI1)
     look: (dx, dy) => {
       lookFilter.add(dx * lookScale(), -dy * lookScale() * lookInvert());   // AUDIT 28 W7: through the look filter (HANDEDNESS, mat4's law)
@@ -4826,19 +4787,6 @@ export async function bootExterior(canvas, renderer, params, status) {
   });
 
   const lightAnimator = new CityLightAnimator(cityLights.length, CITY_LIGHT_RANGE);
-  // The Hold's FireLights burn at every hour, each in its own colour: with the lanterns (while lit) through the one
-  // nearest-N selection and its colour arm (world.js's _wodSelect, fixed frame).
-  const _holdAll = [...cityLights, ...holdLights];
-  const _holdOnlyRanges = Float32Array.from(holdLights, (l) => l.range);
-  const _holdAllRanges = new Float32Array(_holdAll.length);
-  _holdAllRanges.set(_holdOnlyRanges, cityLights.length);
-  const selectHoldLights = (lanternsOn, eye) => {
-    if (!lanternsOn) return nearestLights(holdLights, eye, renderer.maxPointLights, _holdOnlyRanges, (l) => l.color);
-    const animated = Math.min(cityLights.length, lightAnimator.ranges.length);
-    _holdAllRanges.set(lightAnimator.ranges.subarray(0, animated), 0);
-    _holdAllRanges.fill(CITY_LIGHT_RANGE, animated, cityLights.length);
-    return nearestLights(_holdAll, eye, renderer.maxPointLights, _holdAllRanges, (l, i) => (i < cityLights.length ? CITY_LIGHT_COLOR_F32 : l.color));
-  };
   const nightAmbientFloor = new Float32Array([0.25, 0.25, 0.25]);
 
   status(`${locationName} - ${loc.blocks.length} blocks, ${drawList.length} draws`);
@@ -5620,7 +5568,6 @@ export async function bootExterior(canvas, renderer, params, status) {
     // weather term may sit between the ?window= dev override and the clock's answer.
     renderer.setWindowEmission(windowEmissionRGB(
       params.has('window') ? params.get('window') : windowStyleForTime(minute)));
-    tickHold();   // WOD4: DungeonExterior.Update finds the block; PrivateersHold.Start runs
     tickCityGates(minute);   // AUDIT 64 F14: DaggerfallCityGate.Update, every frame as DFU's is
     // A non-Normal WeatherStyle (every rain, thunder and snow) disables the clear night sky, so the day sky at frame
     // 0 is drawn; weatherSkyOffset is the WeatherStyle (Rain1 4, Rain2 5, Snow1 6, Snow2 7; Normal 0). The
@@ -5628,7 +5575,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     // variants keep their boot roll.
     if (skyInside) { skyInside = false; sky.setInside(false); }   // DS1: ExteriorTransitionEvent
     sky.use(dfLocation.climate.skyBase + (weatherSkyOffset === 0
-      ? seasonValue(dateFromClassicMinutes(skyMinutes())) : weatherSkyOffset), minute, weatherSkyOffset === 0,   // TIME1: the sky's season
+      ? seasonAt(skyMinutes()) : weatherSkyOffset), minute, weatherSkyOffset === 0,   // TIME1: the sky's season; WEATHER-COORD: through the one reader
     { weather, violence: weatherOverride ?? currentWeatherRaw(), classicMinutes: playerTicker.classicMinutes, skyMinutes: skyMinutes(), sun: wxNow.sun, flash: flash - 1, pos: eye, cells: fieldCellsHere(), cloudBase: weatherOverride ? null : currentCloudBase(), approach: weatherOverride ? 0 : currentWindApproach() });   // WEATHER2a: the wind blows by the table's word; WEATHER2b/c: the field's cells are the clouds' cells   // ES1: the sky's clock and weather; VC4: the camera's world position, the clouds' and their shadow's origin; the enhanced sky's clouds and moons; VC3: the strobe lights the clouds; DS1 (AUDIT 61): the ONE sunlight scale the ground takes (the front's blend of the host's SetSunlightScale - pin and latch included; the raw row under ?front=off)
     // Weather fog is coloured by the live sky horizon fill, and heavy fog also swallows the sky. Verbatim: fog is
     // never disabled (Sunny/Overcast are linear fog to 2400, the classic distance haze), and anything denser than
@@ -5644,14 +5591,11 @@ export async function bootExterior(canvas, renderer, params, status) {
     // verbatim DaggerfallLight (14 ticks/s toward random range targets).
     const lightsOn = lightsOnAt(minute);
     if (lightsOn) lightAnimator.tick(dt);
-    const holdSel = holdLights.length ? selectHoldLights(lightsOn, eye) : null;   // WOD4: the Hold's fires, at every hour
-    const lit = withPlayerLights(holdSel ? holdSel.data : lightsOn
+    const lit = withPlayerLights(lightsOn
       ? nearestLights(cityLights, eye, renderer.maxPointLights, lightAnimator.ranges)   // EL1: the installed set's cap
       : new Float32Array(0),
     magic?.candleLight(), playerTorchLight(playerEntity, player.feetAt(), cam.yaw), ...camps.lights(), ...droppedTorches.lights());   // X11: the candle burns by day too - the effect has no time gate; T1: so does the torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does
-    // WOD4: what withPlayerLights prepended wears the shared colour, the selection its own (world.js's _wodSetLights)
-    renderer.setPointLights(lit, CITY_LIGHT_COLOR_F32,
-      holdSel ? wodLightColors(lit.length / 4, lit.length / 4 - holdSel.data.length / 4, holdSel.colors, CITY_LIGHT_COLOR_F32) : null);
+    renderer.setPointLights(lit, CITY_LIGHT_COLOR_F32);
     renderer.setClearColor(SKY_CLEAR);   // INCIDENT / REVIEW: this frame is the EXTERIOR's (the mode frames returned above and clear black in worldModes) - CameraClearManager.cs:51-57
     renderer.setFlashLight(sky.lightningLight() ?? boltFrame.flash);   // DS1: Dynamic Skies' LightningFlash, composed first on the point-light channel just stored; BOLT: else a near ground strike's own light
     renderer.setWorldViewport(worldViewportRect(canvas.clientWidth, canvas.clientHeight));   // E5: ViewportChanger.Update, every frame

@@ -1,6 +1,7 @@
 // @ts-check
 // GUILD-SEA-C: the protection layer's words - every line a literal `t()` key with its English inline (the l10n extract
 // regenerates the catalog); the refusals one table beside phase A's and B3's.
+import { seaCutoverText } from './seaCutover.js';
 import { t } from '../../systems/textManager.js';
 
 export const SEA_PROTECT_TEXT = Object.freeze({
@@ -20,6 +21,7 @@ export const SEA_PROTECT_TEXT = Object.freeze({
   pressWithdraw: () => t('sea.protect.withdraw', 'Withdraw'),
   pressDone: () => t('sea.protect.done', 'Legs sailed'),
   refusal: (why) => ({
+    'sea-cutover': seaCutoverText(),
     'sea-off': t('sea.refuse.off', 'The sea trade is not open.'), 'sea-guild': t('sea.refuse.guild', 'You are in no guild.'), 'sea-rank': t('sea.refuse.rank', 'Your rank may not.'),
     'sea-budget': t('sea.refuse.budget', 'The week\'s budget is spent.'), 'sea-lane': t('sea.refuse.lane', 'No such lane.'), 'sea-legs': t('sea.refuse.legs', 'A protection sails one leg to ten.'),
     'sea-order': t('sea.refuse.order', 'No such order sails here.'), 'sea-pay': t('sea.refuse.pay', 'That pay is outside the articles.'), 'sea-pirate': t('sea.refuse.pirate', 'Name the pirate as the sea knows her.'),

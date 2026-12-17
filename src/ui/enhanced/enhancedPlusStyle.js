@@ -486,7 +486,7 @@ body .dfchat-form .dfchat-close { min-width: 32px; padding: 4px 8px; }
 @media (min-width: 1300px) {
   .pack-shell .equipped .wornpair { gap: 8px; }
 }
-/* UI1 (design notes): THE BODY'S PICTURES GROW TOO, where the map has the room - a desktop's
+/* UI1 (the design notes): THE BODY'S PICTURES GROW TOO, where the map has the room - a desktop's
    pack, whose five rows stand 64px and more. A worn panel's picture has a room up to 56px square (a 48px box: the
    grid's own, so the pack's slot and the body's are one picture), a half panel's up to 44 (a 36px box) over its name;
    a short window's row shrinks the room with it, and the picture inside shrinks whole (ui/textureCanvas.js
@@ -1249,7 +1249,7 @@ export const NOTICE_CSS = `/* ── NOTICE1: THE NOTICE BOARD ── */
 .seat-guide ol { margin: 0; padding: 0 0 0 20px; }
 .seat-guide li { margin: 0 0 6px; }
 .seat-guide b { color: #f3cf86; font-weight: normal; }
-/* PLAIN-UI (design notes): what the seat is and the reader's next step, first; the board's words under the
+/* PLAIN-UI (the design notes): what the seat is and the reader's next step, first; the board's words under the
    guide, each word in brass over its meaning. The chapters' guide and words on the Work tab wear the same (board-) */
 .seat-about { margin: 0 0 8px; }
 .seat-next { margin: 0; padding: 6px 10px; color: #f3ead8; background: rgba(243,207,134,0.1); border-left: 2px solid #f3cf86; }
@@ -1584,7 +1584,7 @@ export const PROF_CSS = `/* ── PROF1: THE PROFESSIONS ── */
 .notice-merit + .notice-chapter, .notice-worktoday + .notice-chapter { margin-top: -8px; }
 .notice-chapter { margin: 0 4px 12px; padding: 4px 10px; font-size: 14px; letter-spacing: 0.03em; color: #d8cfbb;
   background: rgba(12,10,8,0.5); border-left: 2px solid rgba(79,111,143,0.5); }
-/* GUILD3d (design notes): a chapter's card - one panel a chapter, its lines on the panel's
+/* GUILD3d (the design notes): a chapter's card - one panel a chapter, its lines on the panel's
    own dark ground (no strip of their own), its band's effects the brightest line, its duties the quietest */
 .notice-chapter-card { border-left: 2px solid rgba(79,111,143,0.6); }
 .notice-chapter-card .notice-chapter, .notice-chapter-card .notice-merit { margin: 0 0 6px; padding: 0; background: none; border-left: 0; }
@@ -1940,7 +1940,7 @@ ${rarityVarsCss()}
 .pack-shell .walletpieces .itemrow[data-rarity]::before, .pack-shell .pack-dock .itemrow[data-rarity]::before { content: var(--rar-pips); position: absolute; left: 3px; bottom: 1px;
   font-size: 8px; line-height: 1; letter-spacing: 1px; color: var(--rar); pointer-events: none;
   text-shadow: 1px 1px 0 #050608, 0 0 4px rgba(var(--rar-rgb),0.7); }
-/* UI1 (design notes): THE SLOT IS THE FRAME, AND ONLY IT (Nerd-Garden-Co: "rarity outlines ... the
+/* UI1 (the design notes): THE SLOT IS THE FRAME, AND ONLY IT (Nerd-Garden-Co: "rarity outlines ... the
    UI/Hotbar border itself instead of it being an icon within an icon") - the sprite, fitted to the slot's 52px room
    (ui/iconFit.js), stands straight on the slot's own ground under the tier's border, in no second box. The stack's
    count takes the slot's last corner. */

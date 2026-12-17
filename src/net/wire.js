@@ -824,7 +824,7 @@ export const SOCIAL_ACTS = Object.freeze({
   'party.lead': 'acct',   // PARTY-LEAD (world162): the leader hands the lead to a member
 });
 /** Every note the hub says, as a code the CLIENT puts words to (net/social.js noteText) - the relay writes no chat line. */
-export const NOTE_CODES = Object.freeze(['friend.requested', 'friend.accepted', 'party.invited', 'party.declined', 'party.joined', 'party.left', 'party.kicked', 'party.leader', 'party.lapsed']);
+export const NOTE_CODES = Object.freeze(['friend.requested', 'friend.accepted', 'party.invited', 'party.declined', 'party.joined', 'party.left', 'party.kicked', 'party.leader', 'party.lapsed', 'party.copies']);
 /** Every frame the hub sends under t:'social'. */
 export const SOCIAL_KINDS = Object.freeze(['state', 'presence', 'party', 'invite', 'note', 'error']);
 
@@ -1096,6 +1096,13 @@ export const LAYER_EMPTY_HEADER = 'x-df-empty';
 /** AUDIT SCALE II R1-5: the header the Worker's walk sets on its LAST try alone - the one refusal it cannot get past, which
  *  is the only `room full` a page hears, and the only one a room counts (double13). */
 export const LAYER_LAST_HEADER = 'x-df-last';
+/** A capped place's copies (the Go relay's room/capped.go): the client keeps naming the place, the welcome says which
+ *  copy it sits in past the first (`cn`, 2 and up), and a party pose carries it. */
+export const COPIES_MAX = 9999;
+/** The welcome's copy number: 1 for the place itself (no `cn`, or one outside its law), n for its copies. */
+export const copyOf = (v) => (Number.isInteger(v) && v >= 2 && v <= COPIES_MAX ? v : 1);
+/** A place's name with its copy, past the first: "Privateer's Hold (copy 2)". */
+export const copyLabel = (name, cn) => (cn >= 2 ? `${name} (copy ${cn})` : name);
 /** Does `key` overflow into layers? */
 export const isLayered = (key) => isCellRoom(key) || isWorldRoom(key);
 /** A layer named on the wire (`?ly=`, the header) - 1 to LAYERS_MAX - 1 - or 0, the place itself, for anything else. */
@@ -3032,6 +3039,8 @@ export function validPartyPose(p) {
   // SCALE5d: `ly` - the layer of the place I stand in (wire.js isLayered), so a mate who comes asks for mine; omitted for
   //   the place itself and refused alone when out of its law
   if (Number.isInteger(p.ly) && p.ly >= 1 && p.ly < LAYERS_MAX) out.ly = p.ly;
+  // the copy of a capped place I sit in, past the first (the welcome's `cn`; COPIES_MAX): a mate's card names it
+  if (Number.isInteger(p.cn) && p.cn >= 2 && p.cn <= COPIES_MAX) out.cn = p.cn;
   return out;
 }
 

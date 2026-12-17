@@ -488,6 +488,24 @@ function actionCodes(b, action) {
 export function keyEdges() { return { down: new Set(), up: new Set(), downFrame: new Set(), upFrame: new Set(), own: new Set() }; }
 export function noteKeyDown(edges, code, repeat = false) { if (edges && !repeat) { edges.down.add(code); edges.own?.add(code); } }
 export function noteKeyUp(edges, code) { if (!edges) return; if (edges.own && !edges.own.delete(code)) return; edges.up.add(code); }
+
+/** Drop every keyboard/button latch when its window blurs or its tab hides; never synthesize game key-up actions. */
+export function releaseHeldOnFocusLoss({ keys, edge, mouse = null, swing = null, releaseAttack = null } = {}) {
+  keys?.clear?.();
+  if (edge) for (const ring of ['down', 'up', 'downFrame', 'upFrame', 'own']) edge[ring]?.clear?.();
+  if (mouse) for (const key of Object.keys(mouse)) if (typeof mouse[key] === 'boolean') mouse[key] = false;
+  if (swing && typeof swing.held === 'boolean') swing.held = false;
+  releaseAttack?.();
+}
+
+/** Install one blur/visibility pair that asks each currently mounted host for its latches. */
+export function installFocusRelease(win = globalThis, doc = globalThis.document, readHost = () => null) {
+  const release = () => releaseHeldOnFocusLoss(readHost());
+  const hidden = () => { if (doc?.visibilityState === 'hidden') release(); };
+  win?.addEventListener?.('blur', release);
+  doc?.addEventListener?.('visibilitychange', hidden);
+  return () => { win?.removeEventListener?.('blur', release); doc?.removeEventListener?.('visibilitychange', hidden); };
+}
 /** The frame's ONE rotation. Idempotent only in the sense that a second
  *  call in the same frame would throw the frame's edges away - so it is
  *  called once, at the top of the host's frame, and never inside a gate. */

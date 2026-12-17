@@ -17,6 +17,11 @@
 //   node tools/realmReview.mjs trades <id>                   HACKED-GOLD: one character's realm trades - whom it traded with,
 //                                                            and the gold, letters and pieces each side gave
 //   node tools/realmReview.mjs characters <handle>           SUMMON-REPAIR: an account's realm characters, each its id
+//   node tools/realmReview.mjs repair <id> <ticket> <faction> <flag> <gold> [note]
+//                                                            SUMMON-REPAIR: one of FactionFile's flag bits (0x40, 64 or
+//                                                            Summoned) cleared on the faction of that character's record and
+//                                                            the gold given back as a letter of credit - once a ticket, so the
+//                                                            same command run again moves nothing (net/repairLaw.js)
 //
 // THE MEASURE FIRST (Nerd-Garden-Co, 2026-10-09: "Measure 7 days, then enforce"): read `budget 7` after a week, set each band's
 // `rate` past its 0.999 quantile with room, and `budget-set` with `enforce: true`.
@@ -31,6 +36,7 @@ import { accountRefusalText } from '../src/net/accountClient.js';
 import { accountBase } from './lib/accountBase.mjs';
 import { isHandleShaped } from '../src/net/handleShape.js';
 import { isMain } from './lib/isMain.mjs';
+import { createSummonRepair } from '../src/scenes/world/summonRepair.js';   // SUMMON-REPAIR: the repair act through the door
 
 export const USAGE = [
   'usage: node tools/realmReview.mjs holds',
@@ -41,6 +47,7 @@ export const USAGE = [
   '       node tools/realmReview.mjs gains [days]',
   '       node tools/realmReview.mjs trades <realm character id>',
   '       node tools/realmReview.mjs characters <handle>',
+  '       node tools/realmReview.mjs repair <realm character id> <ticket> <faction id> <flag: 0x40 | 64 | Summoned> <gold> [note]',
   '  Sign in with DAGGER_HANDLE and DAGGER_PASSWORD (or DAGGER_SECRET); DAGGER_ACCOUNT_SERVICE for the service.',
 ].join('\n');
 
@@ -64,6 +71,8 @@ export function reviewRequest(argv) {
   const [act, ...rest] = argv;
   if (act === 'holds' && rest.length === 0) return { path: '/v1/mod/realm-holds', body: {} };
   if (act === 'characters' && rest.length === 1 && isHandleShaped(rest[0])) return { path: '/v1/mod/realm-characters', body: { name: rest[0] } };
+  const repair = act === 'repair' ? createSummonRepair().request(rest) : null;   // SUMMON-REPAIR: the door's law (null where the arm answered usage)
+  if (act === 'repair') return repair ?? { usage: USAGE };
   if (BY_ID.includes(act) && rest.length >= 1 && /^r[0-9a-f]{20}$/.test(rest[0])) {
     const note = rest.slice(1).join(' ');
     return { path: `/v1/mod/realm-${act}`, body: { id: rest[0], ...(note ? { note } : {}) } };

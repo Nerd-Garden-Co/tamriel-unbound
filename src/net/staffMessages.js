@@ -19,7 +19,7 @@
 // an answer is at most the service's five oldest: when it said `more`, the game asks again once the player has pressed OK
 // on the boxes it holds - a nudge for a sixth answered the five still up, and nothing asked for it after.
 import { call, storedSession, serviceBase } from './accountClient.js';
-import { staffCopyShown } from './staffChat.js';
+import { staffCopyShown, STAFF_TAB_ROW } from './staffChat.js';
 import { appStorage } from '../systems/appStorage.js';
 import { showStaffMessageBox } from '../ui/staffMessageBox.js';
 import { t } from '../systems/textManager.js';
@@ -36,11 +36,12 @@ export const STAFF_MESSAGES_KEPT = 20;
 export const staffMessageLine = (m) => t('net.staffMsg.chat', 'Message from staff ({name}): {text}', { name: m.from, text: m.text });
 
 /**
- * @param {{ push: (tabId: string, fields: any) => unknown, setShown: (tabId: string, shown: boolean) => unknown }|null} log the host's chat log (net/chat.js ChatLog), or null
+ * @param {{ push: (tabId: string, fields: any) => unknown, setShown: (tabId: string, shown: boolean) => unknown, addTab?: (row: object) => unknown }|null} log the host's chat log (net/chat.js ChatLog), or null
  * @param {{ fetch?: (u: string, i: any) => Promise<any>, storage?: any, show?: typeof showStaffMessageBox, now?: () => number,
  *   wait?: (fn: () => void, ms: number) => unknown, ioOf?: () => ({ fetch: (u: string, i: any) => Promise<any>, base: string, secret: string }|null) }} [io]
  */
 export function createStaffMessages(log, { fetch = (u, i) => globalThis.fetch(u, i), storage = appStorage(), show = showStaffMessageBox, now = () => Date.now(), wait = (fn, ms) => setTimeout(fn, ms), ioOf = null } = {}) {
+  log?.addTab?.(STAFF_TAB_ROW);   // F5: the Staff tab the copies land on, added to the log once (ChatLog.addTab is idempotent)
   /** GO-REPORTS: `ioOf` names another service (the Go account service, net/goReports.js goReportIo); else the account session's. */
   const session = () => { if (ioOf) return ioOf(); const s = storedSession(storage); return s ? { fetch, base: serviceBase(storage), secret: s.secret } : null; };
   /** @type {Set<string>} */

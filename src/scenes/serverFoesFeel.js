@@ -4,12 +4,13 @@
 // plays the confirm stack on the struck foe - its hit sound, the blood, the flash, the stagger and the hitstop on its
 // frame clock - and a refusal plays the word that says why, never damage. A miss plays nothing more: the whoosh was it.
 import { t } from '../systems/textManager.js';
+import { ActionReason } from '../net/goGatewaySchema.js';   // the generated reason numbers
 import { weaponTypeForItem, WEAPON_TYPES } from '../combat/fpsWeapon.js';
 import { getItemHands, ITEM_HANDS } from '../characters/equipTable.js';
 import { foeTun } from './serverFoesTunables.js';
 
 /** The receipt's reason words (the partition's refusals, 1-6 the gateway's first, 7-11 the server sheet's). */
-export const RECEIPT_REASON = Object.freeze({ OUT_OF_REACH: 1, NO_LINE_OF_SIGHT: 2, COOLDOWN: 3, TARGET_DEAD: 4, WITHHELD: 5, NOT_YOURS: 6, NOT_DRAWN: 7, NO_SHEET: 8, RATE_LIMITED: 9, UNKNOWN_TARGET: 10, NO_BOW: 11 });
+export const RECEIPT_REASON = Object.freeze(Object.fromEntries(['OUT_OF_REACH', 'NO_LINE_OF_SIGHT', 'COOLDOWN', 'TARGET_DEAD', 'WITHHELD', 'NOT_YOURS', 'NOT_DRAWN', 'NO_SHEET', 'RATE_LIMITED', 'UNKNOWN_TARGET', 'NO_BOW'].map((k) => [k, ActionReason[k]])));
 
 /** How heavy a weapon's blow reads: a dagger's or a fist's light, a one-handed sword's medium, an axe's, a mace's or
  *  any two-handed weapon's (a staff is one) heavy. @param {any} weapon */
@@ -50,7 +51,18 @@ export function refusalWord(reason) {
 }
 
 /** The line a claimant reads when the partition restarted without the pile they could have searched. */
-export const pileLostWord = () => t('net.go.loot.lost', 'The remains you could have searched were lost when the world restarted.');
+/** The server's word on a refused judgement of a revenant: whose it is, whether it still stands. @param {number} reason */
+export function revenantActWord(reason) {
+  switch (reason) {
+    case RECEIPT_REASON.NOT_YOURS: return t('net.go.revenant.notYours', 'That revenant is not yours to judge.');
+    case RECEIPT_REASON.UNKNOWN_TARGET: case RECEIPT_REASON.TARGET_DEAD: return t('net.go.revenant.gone', 'It is already gone.');
+    default: return t('net.go.revenant.notBeaten', 'It is not beaten.');
+  }
+}
+
+export const pileLostWord = (foe = '') => foe
+  ? t('net.go.loot.lostNamed', 'The remains of the {foe} you could have searched were lost when the world restarted.', { foe })
+  : t('net.go.loot.lost', 'The remains you could have searched were lost when the world restarted.');
 
 /** One receipt's feel. `r` is the session's settled verdict ({status, damage, slain, reason} and, where the gateway says
  *  them, `hit` and `foeHp`); without `hit` a blow with damage is a hit and one without is read as a miss - the server's

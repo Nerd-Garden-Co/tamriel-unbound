@@ -106,9 +106,9 @@ permission is in hand.
 
 ## The pipeline
 
-`tools/translate.mjs` drafts a language's table on the translation API:
+`tools/translate.mjs` drafts a language's table on the Claude API:
 
-    TRANSLATION_API_KEY=... node tools/translate.mjs --lang fr --table Port_Strings
+    ANTHROPIC_API_KEY=... node tools/translate.mjs --lang fr --table Port_Strings
     node tools/translate.mjs --lang ja --table Internal_RSC --dry-run
 
 It drafts only the rows a language lacks, and the rows whose English changed. A row a person wrote or edited is theirs:

@@ -29,7 +29,7 @@ import { idbStore } from '../../world/roadsCache.js';
  *  main's 3 met it at the merge): the soup bake's own cell and agent, doors
  *  out, flat floors kept, the anchor union - every earlier bake is a coarse
  *  one that sealed its doorways, and a v3 of either change lacks the other. */
-export const NAV_BAKE_VERSION = 4;
+export const NAV_BAKE_VERSION = 5;   // 5: every action door out of the soup and flagged on its threshold (navDoors.js), the layout's section links (navLinks.js), the agent's step and slope - a v4 bake walls the locked doors
 
 /** AUDIT 62 F3: the key carries the ANCHOR's cell too - buildRegions keeps
  *  the anchor's foot-connected component and culls the rest, so a bake taken
@@ -47,8 +47,8 @@ export function navCacheKey({ key, tris, minY, maxY, agent = SOUP_AGENT, anchor 
 /** Bake on this thread - the fallback, and node. The worker's core
  *  (navBake's bakeSoup), and the same answer: the compact form, its cell
  *  size, its stats and the boxes it was cut into. */
-export function bakeHere(input, anchor, agent = SOUP_AGENT, anchors = null) {
-  const r = bakeSoup(input.positions, input.indices, { floor: input.minY - 10, anchor, anchors, agent });
+export function bakeHere(input, anchor, agent = SOUP_AGENT, anchors = null, links = null) {
+  const r = bakeSoup(input.positions, input.indices, { floor: input.minY - 10, anchor, anchors, agent, doors: input.doors, links });
   return { baked: bakeNavData(r.chf), cs: r.agent.cs, stats: r.stats, cols: r.cols };
 }
 
@@ -134,8 +134,8 @@ export class NavClient {
   /** One bake: cache, else worker, else here. Resolves { chf, stats, cached }.
    *  `anchors`: every other place agents live (the layout's foes); `exclude`:
    *  the buckets the soup leaves out (the doors a foe opens). */
-  async bake({ collider, anchor, anchors = null, exclude = null, key, agent = SOUP_AGENT }) {
-    const input = navInputFromCollider(collider, { exclude });
+  async bake({ collider, anchor, anchors = null, exclude = null, doors = null, links = null, key, agent = SOUP_AGENT }) {
+    const input = navInputFromCollider(collider, { exclude, doors });
     if (!input.tris) return null;
     const ck = navCacheKey({ key, tris: input.tris, minY: input.minY, maxY: input.maxY, agent, anchor, anchors });
     if (this._store) {
@@ -144,7 +144,7 @@ export class NavClient {
     }
     let result = null, failed = null;
     if (this._worker) {
-      const m = await this._ask({ t: 'bake', floor: input.minY - 10, anchor, anchors, agent }, input).catch((e) => { failed = e; return null; });   // AUDIT PRE-MERGE 0928 N4: the worker's own word is kept for the console
+      const m = await this._ask({ t: 'bake', floor: input.minY - 10, anchor, anchors, agent, doors: input.doors, links }, input).catch((e) => { failed = e; return null; });   // AUDIT PRE-MERGE 0928 N4: the worker's own word is kept for the console
       if (m) result = m;   // its boxes packed, as they landed (INDOOR-WATCH AUDIT W2: unpacking them was the landing's hitch)
     }
     // A WORKER THAT DIED IS NOT A REASON TO FREEZE THE PAGE . The soup bake keeps its own cell now, so a
@@ -156,7 +156,7 @@ export class NavClient {
       return null;
     }
     if (!result && this._hadWorker) console.warn(`[enhanced-ai] the nav worker failed - baking ${input.tris} triangles on the main thread (the worker: ${workerWord(failed)})`);   // AUDIT PRE-MERGE 0928 N4: a small soup's fallback says so
-    if (!result) result = bakeHere(input, anchor, agent, anchors);
+    if (!result) result = bakeHere(input, anchor, agent, anchors, links);
     // DEGENERATE-BAKE GUARD (Nerd-Garden-Co's patch - a report of foes
     // standing idle across most of a dungeon, with the console showing a
     // CACHED bake of 11 polys against 17,450 collision triangles).

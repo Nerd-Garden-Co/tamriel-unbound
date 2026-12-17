@@ -21,16 +21,21 @@
 // THE FRAME. The server stands its rows in the level frame (backend levelframe, partd geo::frame), which the wire's
 // native units map onto by a fixed law: a row is drawn at `anchor + its server position * UNITS_PER_M` for x and z,
 // `anchor` being that frame's origin (goTravel.js LEVEL_ORIGIN); the pose's y is already scene metres (world.js sends
-// native x/z and a metre y), so y crosses unscaled. The player's pose stays authoritative locally (the client is not
-// reconciled to the server), so my own row drifts from my feet and a relocation re-stands it by a travel word
-// (goTravel.js); neither moves the frame, so neither moves a peer, a foe or a struck point drawn in it.
-// Known limits (said, not hidden): title and guild do not travel on this wire yet (display names and looks do since
-// v1.1: Entity.display_name, Entity.look; a peer from an older server is a nameless default body until it chats).
+// native x/z and a metre y), so y crosses unscaled. The player's pose stays authoritative locally: every input carries
+// my feet in the server's metres (ClientInput pos_x/pos_y/pos_z, has_pos), and the partition stands my row on them
+// under its speed law (partd cell/players.rs follow), so reach, the cone and sight are judged where I stand; a jump
+// past the law's step is walked toward, then re-stood after foes.partd.follow_resync_s, and a relocation re-stands it
+// by a travel word (goTravel.js). Neither moves the frame, so neither moves a peer, a foe or a struck point drawn in it.
+// Display names and looks ride the rows (v1.1: Entity.display_name, Entity.look; a peer from an older server is a
+// nameless default body until it chats). My own badge (title, guild tag, renown) is the hello's CharacterFacts; a peer's
+// is its seat's (the room's roster word off the token), copied onto its row once the two are paired (_goOnePeer).
 import { OnlineSession, POSE_HZ, BACKOFF_MIN_MS, BACKOFF_MAX_MS, REHELLO_GAP_MS } from './online.js';
 import { GoSeat, GoSeats, relayKeyOf } from './goSeat.js';
 import { staffBadges } from './staffGlyph.js';   // MOD PAGE M4: the shield a peer's row wears
 import { trustedServerParam } from './trustedServer.js';
-import { PIXEL_UNITS, validPose, charIdOf, MAINTENANCE, protocolMismatchField, buildIdOf, channelOf, DEV_BUILD_ID, whoIdOf, CLOSE_BUSY, BUSY_TOKEN_UNREAD } from './wire.js';
+import { ActionReason } from './goGatewaySchema.js';   // the generated reason numbers: every hand table below is a view of them
+import { REST_KIND, CURE_KIND, CURE_SOURCE, HEAL_SOURCE } from './goWireWords.js';
+import { PIXEL_UNITS, validPose, charIdOf, MAINTENANCE, protocolMismatchField, buildIdOf, channelOf, DEV_BUILD_ID, whoIdOf, CLOSE_BUSY, BUSY_TOKEN_UNREAD, readBadge, readGuildTag, readRenown, sanitizeChat, sanitizeName, chatGate } from './wire.js';
 import { BUILT_CHANNEL, BUILT_BUILD_ID, BUILT_GATEWAY_URL, dialable } from './builtServices.js';   // the channel, build id and gateway a build was made for
 import { loginQueueOf, queueHoldMs, realmHeldOf, doorRefusalOf } from './loginQueue.js';   // a mint held back by the login queue
 import { PIXEL_M } from './gate/gateLaw.js';
@@ -56,6 +61,10 @@ export const GO_REQUEST_REFUSED = 1003;
  *  partition will not take) keeps it standing, a single refused line lets it go. */
 export const GO_REFUSAL_SAY_MS = 10_000;
 export const UNITS_PER_M = PIXEL_UNITS / PIXEL_M;   // 40 world units a metre
+/** The open world's scene key on the wire (partdrouter SceneExterior): the frame every row stands in unless a scene move said another. */
+export const OPEN_SCENE = 'exterior';
+/** A scene's own origin: inside a dungeon the server's metres are the scene's, so a row's x/y/z is drawn as it comes. */
+const SCENE_ORIGIN = Object.freeze({ x: 0, y: 0, z: 0 });
 export const ACTION_RETRY_BASE_MS = 250;                // RETRY backoff: 250, 500, 1000, 2000 ms, capped
 export const ACTION_RETRY_MAX_MS = 4000;
 export const ACTION_MAX_ATTEMPTS = 6;                   // sends of one request_id before the client reports UNKNOWN
@@ -137,8 +146,15 @@ export const GO_RELAY_FRAME_MAX = 16384;   // limits.go MaxInboundBytes: one rel
 export const GO_ROOM_QUEUE_MAX = 32;   // JSON frames the tunnel holds while a seat's hello is on its way (the token mint's round trip); older ones drop first
 export const GO_SEAT_ASKS_MAX = 5;   // a refusal that outlasts this many asks is not passing: the seat waits for a crossing or a new socket, and says why
 export const GO_HELLO_RETRIES_MAX = 3;   // the gateway's hello deadline closes with a malformed hello's reason (hello.go AwaitClientHello): a busy thread's miss, re-dialled this many times in a row
-export const GO_OPEN_RETRIES_MAX = 3;   // a refused ticket or an unmakeable socket: the next ask would only repeat it, so a few in a row and then the session says why
+export const GO_OPEN_RETRIES_MAX = 3;   // a refused ticket (4xx) or an unmakeable socket: the next ask would only repeat it, so a few in a row and then the session says why
+export const GO_OPEN_BACKOFF_MAX_MS = 30_000;   // a ticket the network or the service could not answer (a TypeError, a 5xx, a 429): asked again for as long as the page lives, this far apart at most; never the end
 export const GO_RETRY_SPREAD = 0.5;   // a gateway restart drops every client at once: each retry lands in the last half of its rung, so the crowd's ticket mints spread out and no retry comes later than the rung did
+/** The server's accepted stand (InputResult) corrects my pose only past this gap, metres: inside it the partition's
+ *  follow law already walks my row to my feet (partd cell/players.rs), so a correction would only fight the stride. */
+export const GO_RECONCILE_M = 3;
+/** The share of a gap one correction closes: soft, so lag eases my pose toward the row instead of snapping it; a held
+ *  resync (`resyncHold`, the position law's ack flag) closes the whole gap once. */
+export const GO_RECONCILE_SHARE = 0.25;
 export const GO_HEALTHY_MS = GO_IDLE_INPUT_MS;   // a hello alone proves nothing (a gateway can answer and drop at once): the session must outlive one keepalive period too, or its drop keeps climbing the ladder
 export const goRetryMs = (/** @type {number} */ rung, rand = Math.random) => Math.round(rung * (1 - GO_RETRY_SPREAD * rand()));
 export const goHelloStamp = (channel = BUILT_CHANNEL, buildId = BUILT_BUILD_ID) => ({ protocol_major: GO_PROTOCOL_MAJOR, protocol_minor: GO_PROTOCOL_MINOR, build_id: buildIdOf(buildId) ?? DEV_BUILD_ID, channel: channelOf(channel) ?? 'dev' });
@@ -150,23 +166,30 @@ export const encodeClientHello = (build = 'tuo-js', platform = 'web', stamp = nu
   if (stamp) w.uint(3, stamp.protocol_major).uint(4, stamp.protocol_minor).string(5, stamp.build_id).string(6, stamp.channel);
   return encodeEnvelope(10, w);
 };
-export const encodeClientInput = ({ seq, forward = 0, right = 0, yaw = 0, sprint = false, weaponDrawn = false, clientTick = 0, gait = 0, words = null }) => {
-  const w = new Writer().uint(1, seq).float(2, forward).float(3, right).float(4, yaw).bool(7, sprint).bool(10, weaponDrawn).uint(14, clientTick).uint(15, gait);   // v1.2: the view time the server rewinds to; the gait it paces the input by (on foot says nothing)
+export const encodeClientInput = ({ seq, forward = 0, right = 0, yaw = 0, pitch = 0, jump = false, sprint = false, swingCount = 0, swingState = 0, weaponDrawn = false, spellReadied = false, castCount = 0, castRange = 0, clientTick = 0, gait = 0, words = null, pose = null }) => {
+  const w = new Writer().uint(1, seq).float(2, forward).float(3, right).float(4, yaw).float(5, Number.isFinite(pitch) ? pitch : 0).bool(6, jump).bool(7, sprint)
+    .uint(8, swingCount | 0).uint(9, swingState | 0).bool(10, weaponDrawn).bool(11, spellReadied).uint(12, castCount | 0).uint(13, castRange | 0)   // the cosmetic counters the server lays on my row for my peers (never trusted for authority)
+    .uint(14, clientTick).uint(15, gait);   // v1.2: the view time the server rewinds to; the gait it paces the input by (on foot says nothing)
   if (words && words.length) w.bytes(16, words);   // v1.2: the pose's words, replicated as-is
+  if (pose && [pose.x, pose.y, pose.z].every(Number.isFinite)) w.float(17, pose.x).float(18, pose.y).float(19, pose.z).bool(20, true);   // my feet in the server's metres: the row follows them (has_pos says a foot at 0 is a foot)
   return encodeEnvelope(11, w);
 };
+/** StateAck (13): the snapshot this client has applied whole, and the last server tick it applied. */
+export const encodeStateAck = (snapshotId, lastAppliedServerTick = 0) => encodeEnvelope(13, new Writer().uint(1, snapshotId).uint(2, lastAppliedServerTick));
+/** ProbePong (15): the gateway's probe answered with its own id. */
+export const encodeProbePong = (probeId) => encodeEnvelope(15, new Writer().uint(1, probeId));
 export const CHAT_SCOPES = { SAY: 1, YELL: 2, WHISPER: 3, PARTY: 4, GUILD: 5 };
-export const encodeChatSend = (text, scope = 'SAY', whisperTarget = '') =>
-  encodeEnvelope(12, new Writer().uint(1, CHAT_SCOPES[scope] ?? 1).string(2, text).string(3, whisperTarget));
+export const encodeChatSend = (text, scope = 'SAY', whisperTarget = '', me = false) =>
+  encodeEnvelope(12, new Writer().uint(1, CHAT_SCOPES[scope] ?? 1).string(2, text).string(3, whisperTarget).bool(4, me));
 
 // ClientAction (field 16): request_id is EXACTLY 16 bytes (D21) and is the server's idempotency key; a RETRY resends the SAME bytes.
 export const ACTION_STATUS = { APPLIED: 1, REJECTED: 2, RETRY: 3 };
 export const ACTION_NOT_ENABLED = 1001;
 // The proto's caps on the quest words: a longer word is refused here, so a wave the router could never stand costs no round trip.
 export const QUEST_WORD_MAX = Object.freeze({ name: 64, symbol: 32, scene: 96 });
-export const QUEST_REASON = Object.freeze({ QUEST_UNKNOWN: 12, QUEST_CAPPED: 13, NOT_HERE: 14, PARTNER_STANDS: 15 });
+export const QUEST_REASON = Object.freeze({ QUEST_UNKNOWN: ActionReason.QUEST_UNKNOWN, QUEST_CAPPED: ActionReason.QUEST_CAPPED, NOT_HERE: ActionReason.NOT_HERE, PARTNER_STANDS: ActionReason.PARTNER_STANDS });
 export const QUEST_DONE_WHY = Object.freeze({ ENDED: 1, HIDDEN: 2, DEATH_TRIGGER: 3 });
-export const CAST_REASON = Object.freeze({ NO_SPELL: 18, NO_MAGICKA: 19, PARALYZED: 20 });
+export const CAST_REASON = Object.freeze({ NO_SPELL: ActionReason.NO_SPELL, NO_MAGICKA: ActionReason.NO_MAGICKA, PARALYZED: ActionReason.PARALYZED });
 export const CAST_TARGET_MAX = 36;   // the partition's bound on a named target (partipc CastTargetMax): a longer one never leaves
 export const CAST_ITEM_MAX = 36;   // the router's bound on an item's uid (persist ItemCastUIDMax): it refuses a longer one before any frame
 const ZERO_ID = new Uint8Array(16);
@@ -184,8 +207,12 @@ export const encodeQuestDoneIntent = (d) => new Writer().uint(1, wordU32(d.quest
 export const encodeCastIntent = (c) => new Writer().uint(1, wordU32(c.bookSlot, 'book_slot')).uint(2, wordU32(c.stdIndex, 'std_index'))
   .float(3, Number.isFinite(c.aimYaw) ? c.aimYaw : 0).float(4, Number.isFinite(c.aimPitch) ? c.aimPitch : 0).string(5, wordText(c.targetEntityId, CAST_TARGET_MAX, 'target_entity_id', true))   // the partition refuses an aim that is no number: none is said instead
   .string(6, wordText(c.itemId, CAST_ITEM_MAX, 'item_id', true));   // an item's spell names the item, and the router checks my stored save for it
-export const CURE_KIND = Object.freeze({ DISEASE: 1, POISON: 2, PARALYZE: 4, DRAIN: 8, CONTINUOUS: 16 });
-export const CURE_SOURCE = Object.freeze({ POTION: 1, TEMPLE: 2, ITEM: 3, INDOOR: 4, OTHER: 5 });
+export { REST_KIND, CURE_KIND, CURE_SOURCE, HEAL_SOURCE } from './goWireWords.js';   // the intents' words, on a leaf the systems may import without this module's graph
+/** ServerNudge.kind: what waits on the account service. */
+export const NUDGE = Object.freeze({ STAFF_MESSAGE: 1 });
+/** RevenantActIntent.kind: a beaten revenant's fate, or the answer to its question. */
+export const REVENANT_ACT = Object.freeze({ FATE: 1, ANSWER: 2 });
+export const HEAL_ITEM_MAX = 36;
 const CURE_KINDS_MASK = 31;
 /** @param {{kinds: number, source: number}} c */
 export const encodeCureIntent = (c) => {
@@ -197,18 +224,44 @@ export const encodeCureIntent = (c) => {
 /** @param {{kind: number, pixelX: number, pixelY: number, x: number, y: number, z: number, yaw?: number}} tr */
 export const encodeTravelIntent = (tr) => new Writer().uint(1, wordU32(tr.kind, 'kind', 1)).uint(2, wordU32(tr.pixelX, 'pixel_x')).uint(3, wordU32(tr.pixelY, 'pixel_y'))
   .float(4, wordM(tr.x, 'x')).float(5, wordM(tr.y, 'y')).float(6, wordM(tr.z, 'z')).float(7, Number.isFinite(tr.yaw) ? tr.yaw : 0);   // a place that is no number never leaves
-/** @param {Uint8Array} requestId  @param {{loot?: string, use?: {targetEntityId: string, useType?: number}, attack?: {targetEntityId: string, weaponType?: number, swingDir?: number, aimYaw?: number, aimPitch?: number, kick?: boolean}, questFoes?: Parameters<typeof encodeQuestFoesIntent>[0], questDone?: Parameters<typeof encodeQuestDoneIntent>[0], cast?: Parameters<typeof encodeCastIntent>[0], cure?: Parameters<typeof encodeCureIntent>[0], travel?: Parameters<typeof encodeTravelIntent>[0], clientTick?: number}} [intent] */
-export const encodeClientAction = (requestId, { loot, use, attack, questFoes, questDone, cast, cure, travel, clientTick = 0 } = {}) => {
+/** @param {Uint8Array} requestId  @param {{loot?: string, use?: {targetEntityId: string, useType?: number}, attack?: {targetEntityId: string, weaponType?: number, swingDir?: number, aimYaw?: number, aimPitch?: number, kick?: boolean}, questFoes?: Parameters<typeof encodeQuestFoesIntent>[0], questDone?: Parameters<typeof encodeQuestDoneIntent>[0], cast?: Parameters<typeof encodeCastIntent>[0], cure?: Parameters<typeof encodeCureIntent>[0], travel?: Parameters<typeof encodeTravelIntent>[0], rest?: {kind?: number}, revenantAct?: {foeId: string, kind?: number, word: string}, foeHit?: {foeId: string, swingSeq?: number, damage: number}, clientTick?: number}} [intent] */
+/** @param {{itemId?: string, recipeKey: number}} p */
+export const encodePotionIntent = (p) => new Writer().string(1, wordText(p.itemId, CAST_ITEM_MAX, 'item_id', true)).uint(2, wordU32(p.recipeKey, 'recipe_key', 1));   // the bottle's save uid (none for a bottle with none) and its recipe: the server finds the stack
+/** A heal names what was used: the consumable's save uid (item_id), the law's key (a template, a menu row, a drink row, a guild service) and a
+ *  stack count; health / magicka ride only for the worn and power sources, whose amount is still the client's until the partition tick owns them.
+ *  @param {{source: number, health?: number, magicka?: number, itemId?: string, key?: number, count?: number}} h */
+export const encodeHealIntent = (h) => new Writer().uint(1, wordU32(h.source, 'source', 1)).uint(2, Math.max(0, Math.round(h.health ?? 0))).uint(3, Math.max(0, Math.round(h.magicka ?? 0)))
+  .string(4, wordText(h.itemId, HEAL_ITEM_MAX, 'item_id', true)).uint(5, Math.max(0, h.key | 0)).uint(6, Math.max(0, h.count | 0));
+/** The session scene move (ClientAction 11): a door into a dungeon the server lays (ENTER: the feet landed on inside, in the scene's metres, and the
+ *  wire x/z stood at outside the door) or back out of it (LEAVE: the place outside as a travel names it, with its pixel).
+ *  @param {{kind: number, sceneKey: string, copy?: number, x: number, y: number, z: number, yaw?: number, pixelX?: number, pixelY?: number, doorX?: number, doorZ?: number}} sm */
+export const encodeSceneMoveIntent = (sm) => new Writer().uint(1, wordU32(sm.kind, 'kind', 1)).string(2, wordText(sm.sceneKey, 64, 'scene_key')).uint(3, Math.max(0, sm.copy | 0))
+  .float(4, wordM(sm.x, 'x')).float(5, wordM(sm.y, 'y')).float(6, wordM(sm.z, 'z')).float(7, Number.isFinite(sm.yaw) ? sm.yaw : 0)
+  .uint(8, Math.max(0, sm.pixelX | 0)).uint(9, Math.max(0, sm.pixelY | 0)).float(10, Number.isFinite(sm.doorX) ? sm.doorX : 0).float(11, Number.isFinite(sm.doorZ) ? sm.doorZ : 0);
+export const SCENE_MOVE = Object.freeze({ ENTER: 1, LEAVE: 2 });
+/** The scenes the server stands as worlds of their own (partdrouter StandableScene): a whole dungeon by its room key. A re-laid size (`.m`, `.s`), a
+ *  building or an instance keeps the hidden park, and its foes the client's. */
+export const STANDABLE_SCENE = /^dungeon:m[1-9]\d{0,9}$/;
+export const standableScene = (key) => STANDABLE_SCENE.test(String(key ?? ''));
+export const encodeClientAction = (requestId, { loot, use, attack, questFoes, questDone, cast, cure, travel, rest, potion, heal, sceneMove, revenantAct, foeHit, looseStand, crime, clientTick = 0 } = {}) => {
   if (!(requestId instanceof Uint8Array) || requestId.length !== 16) throw new Error('request_id must be 16 bytes');
   const w = new Writer().bytes(1, requestId);
   if (typeof loot === 'string' && loot) w.msg(2, new Writer().string(1, loot));
-  else if (use?.targetEntityId) w.msg(3, new Writer().string(1, String(use.targetEntityId)).uint(2, Math.min(Math.max(1, use.useType | 0), 2)));
+  else if (use?.targetEntityId) w.msg(3, new Writer().string(1, String(use.targetEntityId)).uint(2, Math.min(Math.max(1, use.useType | 0), 3)));   // 1 open, 2 close, 3 pick the lock
   else if (attack?.targetEntityId) w.msg(4, new Writer().string(1, String(attack.targetEntityId)).uint(2, Math.max(0, attack.weaponType | 0)).uint(3, Math.min(Math.max(0, attack.swingDir | 0), 6)).float(4, Number.isFinite(attack.aimYaw) ? attack.aimYaw : 0).float(5, Number.isFinite(attack.aimPitch) ? attack.aimPitch : 0).bool(6, !!attack.kick));   // v1.2: the striker's view at the swing
   else if (questFoes) w.msg(7, encodeQuestFoesIntent(questFoes));
   else if (questDone) w.msg(8, encodeQuestDoneIntent(questDone));
   else if (cast) w.msg(12, encodeCastIntent(cast));
   else if (cure) w.msg(13, encodeCureIntent(cure));
+  else if (rest) w.msg(9, new Writer().uint(1, rest.kind === REST_KIND.WHOLE || rest.kind === REST_KIND.HOURS ? rest.kind : REST_KIND.SHORT).uint(2, rest.kind === REST_KIND.HOURS ? Math.max(1, Math.min(24, rest.hours | 0)) : 0));
   else if (travel) w.msg(14, encodeTravelIntent(travel));
+  else if (sceneMove) w.msg(11, encodeSceneMoveIntent(sceneMove));
+  else if (potion) w.msg(15, encodePotionIntent(potion));
+  else if (heal) w.msg(16, encodeHealIntent(heal));
+  else if (foeHit?.foeId && (foeHit.damage | 0) > 0) w.msg(10, new Writer().string(1, String(foeHit.foeId)).uint(2, Math.max(0, foeHit.swingSeq | 0)).uint(3, foeHit.damage | 0));
+  else if (revenantAct?.foeId && revenantAct.word) w.msg(17, new Writer().string(1, String(revenantAct.foeId)).uint(2, revenantAct.kind === REVENANT_ACT.ANSWER ? REVENANT_ACT.ANSWER : REVENANT_ACT.FATE).string(3, String(revenantAct.word)));
+  else if (looseStand) w.msg(18, new Writer().uint(1, Math.max(0, looseStand.mobileType | 0)).bool(2, !!looseStand.allied).bool(3, !!looseStand.lineOfSight));   // an artifact's release: the partition stands a Daedra's kind beside me
+  else if (crime) w.msg(19, new Writer().uint(1, Math.max(0, crime.crime | 0)));   // my crime law's word: the partition stands the town's watch beside me
   else throw new Error('no supported intent');
   w.uint(5, clientTick);   // v1.2: the client's view time, for the server's rewind
   return encodeEnvelope(16, w);
@@ -229,6 +282,9 @@ export function goGatewayEnabled(params, getPref = (_k) => null, built = BUILT_G
 
 /** The ticket step. cookie: the account service sets `__Host-tuo_ws_ticket` (browser; the page never sees it).
  *  subprotocol: the ticket is fetched in the body and sent as `tuo.ticket.<t>` (desktop/tests). */
+/** Whether a ticket miss is the network's or the service's to mend (asked again for ever) rather than a refusal of this
+ *  ask (counted toward GO_OPEN_RETRIES_MAX): a thrown fetch, a 5xx, a 429, a body with no ticket in it. */
+export const ticketTransient = (e) => { const m = /^ticket (\d{3})$/.exec(String(e?.message ?? '')); return !m || Number(m[1]) >= 500 || m[1] === '429'; };
 export function accountTicketSource({ accountUrl, bearer, characterId = '', mode = 'cookie', fetchImpl = globalThis.fetch }) {
   const base = String(accountUrl).replace(/\/+$/, '');
   return async () => {
@@ -250,6 +306,16 @@ export function accountTicketSource({ accountUrl, bearer, characterId = '', mode
   };
 }
 
+/** A relay frame's type for the console: its JSON `t`, or 'binary' for bytes. */
+export const relayFrameType = (d) => (typeof d === 'string' ? (/^\{"t":"([^"]{1,32})"/.exec(d)?.[1] ?? 'json') : 'binary');
+/** F6: an over-cap relay frame refused by put() says so once per frame type per tunnel, never silently. */
+function warnOverCap(warned, d, bytes) {
+  const type = relayFrameType(d);
+  if (warned.has(type)) return;
+  warned.add(type);
+  console.warn(`[go] relay frame '${type}' dropped: ${bytes} bytes over the gateway's ${GO_RELAY_FRAME_MAX}`);
+}
+
 /** v1.2: THE TUNNEL the session holds in place of the socket. The base class and every world.js reader say their JSON
  *  through `this._ws.send(text)`; on this wire a text frame closes the socket, so a string becomes the relay_json
  *  envelope and bytes pass through. `raw` is the socket itself (the handlers compare on it). A frame past the
@@ -260,7 +326,8 @@ export function relayTunnel(ws, seat = null) {
   const held = [];
   // The room's key as the frame's last member: one socket carries every seat, so the room reads which one a frame is for.
   const tagged = (d, rk) => (rk && d.endsWith('}') ? `${d.slice(0, -1)}${d === '{}' ? '' : ','}"rk":${JSON.stringify(rk)}}` : d);
-  const put = (d) => { const u8 = typeof d === 'string' ? encodeRelayJson(d) : d; if (u8.length > GO_RELAY_FRAME_MAX) throw new RangeError('relay frame over the gateway limit'); ws.send(u8); };
+  const warned = new Set();   // the over-cap frame types already warned of on this tunnel: one console line per type
+  const put = (d) => { const u8 = typeof d === 'string' ? encodeRelayJson(d) : d; if (u8.length > GO_RELAY_FRAME_MAX) { warnOverCap(warned, d, u8.length); throw new RangeError('relay frame over the gateway limit'); } ws.send(u8); };
   return {
     raw: ws,
     send(d) {
@@ -280,6 +347,16 @@ export function relayTunnel(ws, seat = null) {
   };
 }
 
+/** F7: the server's world rows by id, with the array `worldEntities` hands out built once per change, not per read. */
+export class WorldRows extends Map {
+  /** @type {readonly any[]|null} */ _list = null;
+  set(k, v) { this._list = null; return super.set(k, v); }
+  delete(k) { const had = super.delete(k); if (had) this._list = null; return had; }
+  clear() { this._list = null; super.clear(); }
+  /** The rows as a frozen array, the same object until a row is set, deleted or cleared. */
+  list() { return (this._list ??= Object.freeze([...this.values()])); }
+}
+
 export class GoSession extends OnlineSession {
   /** @param {{ticketSource?: () => Promise<{mode: string, ticket?: string}>, randomBytes?: (n: number) => Uint8Array, every?: (fn: () => void, ms: number) => () => void, [k: string]: any}} [o]  OnlineSession's options plus `ticketSource`. */
   constructor({ ticketSource, randomBytes = (n) => globalThis.crypto.getRandomValues(new Uint8Array(n)), every = keepEvery, ...rest } = {}) {
@@ -288,7 +365,7 @@ export class GoSession extends OnlineSession {
     this._randomBytes = randomBytes;
     this._acts = new Map();      // request_id hex -> {id, loot, attempts, dueAt, resolve}
     this.actionsEnabled = null;  // null until the server answers; false after error 1001 (the D21 default)
-    this._goWorld = new Map(); this.onWorldEntity = null; this.kicked = false; this.fallen = false;
+    this._goWorld = new WorldRows(); this.onWorldEntity = null; this.kicked = false; this.fallen = false;
     this.onFoeDied = null;    // ({foeId, killer, assists, pileId, scene, questUid, questSymbol, questName, questOwner, serverTick}) => void - the host plays the kill and the pile from it
     this.onRestored = null;   // ({partition, epoch, tick}) => void - the partition stood again; the host drops the playout it kept for the epoch that died
     this.door = null; this.onDoor = null;   // ({word, room, ...}) => void - a world door's refusal the account must answer (ui/doorScreens.js)
@@ -297,26 +374,42 @@ export class GoSession extends OnlineSession {
     this.onLanded = null;     // ({from, fromKind, via, spell, damage, health, maxHealth, out, flags, kept, serverTick}) => void - a landing on me, the server's word
     this.onHeld = null;       // ({seq, rows, serverTick}) => void - the riders the server holds on me, every row, the server's word
     this.onPileLost = null;   // ({pileId, foeId, scene, serverTick}) => void - a pile I could have searched was lost when the partition restarted
+    this.onNudge = null;      // ({nudge, serverTick}) => void - something waits on the account service (NUDGE.STAFF_MESSAGE): fetch it now instead of at the next poll
+    this.onEvent = null;      // ({eventId, eventKind, name, phase, stage, text, secondsLeft, tier, regions, players, serverTick}) => void - a live event's start (1), stage (2) or end (3), the server's words and its timer
     this.onOwnHealth = null;  // (pct, prev) => void - my own row's health_pct changed: on the Go lane my health is the server's
     this.ownHealthPct = null; // the server's percent of my sheet from my own row, null before the first own row
+    this.onOwnMagicka = null; // (points, max, prev) => void - my own row's magicka changed: the daemon's pool, its regeneration and spend
+    this.ownMagicka = null;   // the server's spell points from my own row, null before a row carries them (an older daemon never does)
     this.onStaff = null;         // MOD PAGE M4: ({staffGlyph, frozen, tradeFrozen}) => void - the hello's word on my own rights and freezes
+    this.onSheet = null;         // ({maxHealth, curHealth, maxMagicka, curMagicka, level, renownLevel, guildTag, title, look}) => void - the hello's sheet: the pools the server holds of me
+    this.sheet = null;           // the hello's sheet, kept; null before the hello or from a server that carries none
+    this.replicationHz = 0; this.worldSpace = ''; this.instanceId = '';   // the hello's rate and place words
     this._goIndex = new Map();   // v1.1: wire index -> entity id, assigned by the full row that introduced the entity, retired with it
     this._goSeq = 0; this._goHello = null; this._anchor = null; this._ownEntity = null; this._goEntities = new Map();
     this._seatOf = new Map(); this._lent = new Set();
     this._seatId = null; this._formerSeats = [];
     this._goPrev = null;   // my last sent pose, for the input I derive from motion
-    this._goLastInputAt = -Infinity;
+    this._goLastInputAt = -Infinity; this._goNextInputAt = -Infinity;
     this._goKeep = new GoKeepalive(this, every); this._goHelloAt = -Infinity;   // the still input, and when this socket's hello came
     this.goPaces = goPaces();   // the server's paces for my sheet: the fresh character's until the host hands one in (setGoSheet)
     this._goConnecting = false;
     this._roomSaid = null;   // the room key this socket's relay hello went to (the tunnel holds the lane's frames until it has)
-    this._goTick = 0; this._goTickAt = -Infinity; this._goSimHz = GO_DEFAULT_SIM_HZ;   // v1.2: the last server tick heard and when, for client_tick
+    this._goTick = 0; this._goTickAt = -Infinity; this._goSimHz = GO_DEFAULT_SIM_HZ; this._goTickRate = 1;   // v1.2: the last server tick heard and when, for client_tick; the clock rate the partition runs at (InputResult.tick_rate), real time until said
     this.stats.relayOut = 0; this.stats.relayIn = 0;   // v1.2: the JSON lane's frames each way
     this.stats.relayBad = 0;   // a room welcome that did not parse: the base drops it unparsed and counts nothing
     this.stats.heldDropped = 0;   // a rider word past its bounds or not the contract's shape: never laid on me
+    this.stats.acks = 0; this.stats.pongs = 0; this.stats.chunksHeld = 0; this.stats.corrections = 0;   // StateAck per whole snapshot, ProbePong per probe, snapshot chunks held for their siblings, InputResult corrections
+    this._goChunks = null;   // the chunks of one snapshot held until its last lands: {id, count, got}
+    this._goAccepted = 0;    // the last input sequence the server said it took (InputResult)
+    this.correction = null;  // the latest soft correction toward the server's stand: {x, y, z} in my pose's units (x/z wire units, y metres), gapM, seq, at, held
+    this.onCorrection = null;   // (correction) => void - the host eases my pose by it (takeCorrection() hands it over once)
+    this.resyncHold = false;    // set by the position law's resync hold: the next InputResult closes the whole gap and clears it
     this._seats = new GoSeats(this, relayTunnel);
     this.onTravel = null;   // ({status, kind, reason, line}) => void - the server's word on a travel; a refusal's `line` is the player's to read
+    this.sceneKey = OPEN_SCENE;   // the scene the server stands my row in: the open world, or the dungeon a scene move stood it in (its receipt's word; a reconnect's hello says it too)
+    this.onSceneMove = null;   // ({status, kind, sceneKey, reason, line}) => void - the server's word on a scene move; a refusal leaves the scene the client's own
     this.travelEnabled = null;   // false once the gateway showed it has no travel word: a jump re-dials then, as before it
+    this.sceneEnabled = null;    // false once the gateway showed it has no scene move: a dungeon is then the client's own, as before it
     this._goTravel = createGoTravel(this, { ackMs: ACTION_ACK_MS, fallback: () => this._goRejoin() }); this._roomWords = createGoRoomWords(this);
     this._seatRetryAt = null; this._seatBackoff = BACKOFF_MIN_MS;   // my presence seat closed by its room: asked again alone
     this._seatAsks = 0; this._seatGaveUp = false; this._seatTok = null; this._helloMisses = 0; this._openMisses = 0; this._helloAt = null;
@@ -327,7 +420,7 @@ export class GoSession extends OnlineSession {
 
   // ── lifecycle ──
   join(room = GO_ROOM, pose = null) {
-    if (this.superseded) return;
+    if (this.superseded || this.permanent) return;   // a close the server would only repeat (a kick, a fallen IronMan, a replaced seat, an old build) is not redialled by a cell crossing
     this._pose = pose ?? this._pose;
     if (this._ws || this._goConnecting) { this._goRelabel(room); return; }   // one socket for the session: a room key is a seat on it, never a reconnect
     this.leave();
@@ -335,10 +428,10 @@ export class GoSession extends OnlineSession {
     this._open();
   }
   async _open() {
-    if (this._goConnecting || !this.room || !this._WS) { if (!this._WS) { this.status = 'error'; this.error = 'no WebSocket'; } return; }
+    if (this._goConnecting || !this.room || !this._WS) { if (!this._WS) { this.status = 'error'; this.error = t('net.go.noWebSocket', 'no WebSocket'); } return; }
     this._goConnecting = true; this.status = 'connecting';
     let ticket;
-    try { ticket = await this._ticketSource(); } catch (e) { this._goConnecting = false; if (e?.queue) { this._goQueued(e.queue); return; } if (e?.held) { this._goHeld(e.held); return; } if (e?.door) { this._goDoor(e.door); return; } this._goOpenMiss(`ticket: ${e?.message ?? e}`); return; }   // queued, not failed; a held realm, said and left
+    try { ticket = await this._ticketSource(); } catch (e) { this._goConnecting = false; if (e?.queue) { this._goQueued(e.queue); return; } if (e?.held) { this._goHeld(e.held); return; } if (e?.door) { this._goDoor(e.door); return; } this._goOpenMiss(`ticket: ${e?.message ?? e}`, ticketTransient(e)); return; }   // queued, not failed; a held realm, said and left
     this._goConnecting = false;
     if (this._closedByUs || !this.room) return;
     const protocols = ticket.mode === 'cookie' ? [GO_SUBPROTOCOL] : [GO_SUBPROTOCOL, GO_TICKET_PREFIX + ticket.ticket];
@@ -346,11 +439,11 @@ export class GoSession extends OnlineSession {
     try { ws = new this._WS(this.url, protocols); } catch (e) { this._goOpenMiss(String(e?.message ?? e)); return; }
     ws.binaryType = 'arraybuffer';
     const tunnel = relayTunnel(ws, () => ({ rk: this.room, open: this._roomSaid === this.room }));   // v1.2: the JSON lane rides the same socket, seated per room
-    this._ws = tunnel; this._goHello = null; this._anchor = null; this._ownEntity = null; this._goEntities.clear(); this._goWorld.clear(); this._goPrev = null; this.ownHealthPct = null;
+    this._ws = tunnel; this._goHello = null; this._anchor = null; this._ownEntity = null; this._goEntities.clear(); this._goWorld.clear(); this._goPrev = null; this.ownHealthPct = null; this.ownMagicka = null;
     this._roomSaid = null; this._helloAt = null;
     ws.onopen = () => { this.status = 'open'; this.error = null; try { ws.send(encodeClientHello('tuo-js', goHelloPlatform(), goHelloStamp(this.channel, this.buildId))); } catch { /* the close says */ } };   // the stamped hello
     ws.onmessage = (ev) => { if (tunnel === this._ws) this._goReceive(ev.data); };
-    ws.onerror = () => { if (tunnel === this._ws && this.status !== 'open') this.error = 'the Go gateway refused the connection'; };
+    ws.onerror = () => { if (tunnel === this._ws && this.status !== 'open') this.error = t('net.go.refusedConnection', 'the Go gateway refused the connection'); };
     ws.onclose = (ev) => { if (tunnel !== this._ws) return; this._ws = null; this._goHello = null; this._goClosed(ev?.code, ev?.reason); this._seats.drop(ev?.code); };
   }
   _goClosed(code, reason) {
@@ -362,12 +455,12 @@ export class GoSession extends OnlineSession {
     // the handshake's two closes share the gateway's codes - the reason tells them apart (hello.go)
     const mismatch = code === 4001 ? protocolMismatchField(reason) : null;
     const deadline = mismatch === 'hello' && ++this._helloMisses <= GO_HELLO_RETRIES_MAX;
-    if (mismatch && !deadline) { this.terminal = true; this.terminalAt = this._now(); this.updateRequired = { field: mismatch, client: goHelloStamp(this.channel, this.buildId), server: this._serverStamp }; this.error = 'update required'; this._deliver('update', () => this.onUpdateRequired?.(this.updateRequired)); return; }   // never retried: the same build would be refused again
+    if (mismatch && !deadline) { this.terminal = true; this.permanent = true; this.terminalAt = this._now(); this.updateRequired = { field: mismatch, client: goHelloStamp(this.channel, this.buildId), server: this._serverStamp }; this.error = t('net.go.updateRequired', 'update required'); this._deliver('update', () => this.onUpdateRequired?.(this.updateRequired)); return; }   // never retried: the same build would be refused again
     if (code === 4002 && reason === MAINTENANCE) { this._goQueued({ position: null, etaS: null, message: MAINTENANCE }); return; }
-    if (code === 4002) { this.terminal = true; this.terminalAt = this._now(); this.error = 'signed in somewhere else'; return; }   // replaced
-    if (code === 4003) { this.terminal = true; this.terminalAt = this._now(); this.kicked = true; this.error = 'removed from the world by staff'; return; }   // an admin kick or ban: reconnecting would only be refused again, never loop on it
-    if (code === 4004) { this.terminal = true; this.terminalAt = this._now(); this.fallen = true; this.error = 'this IronMan character has fallen'; return; }   // IRONMAN: the server will never admit this character again - show the stone, never retry
-    this.error = `gateway closed (${code ?? '?'}${reason ? ` ${String(reason).slice(0, 60)}` : ''})`;
+    if (code === 4002) { this.terminal = true; this.permanent = true; this.terminalAt = this._now(); this.error = t('net.go.replaced', 'signed in somewhere else'); return; }   // replaced
+    if (code === 4003) { this.terminal = true; this.permanent = true; this.terminalAt = this._now(); this.kicked = true; this.error = t('net.go.kicked', 'removed from the world by staff'); return; }   // an admin kick or ban: reconnecting would only be refused again, never loop on it
+    if (code === 4004) { this.terminal = true; this.permanent = true; this.terminalAt = this._now(); this.fallen = true; this.error = t('net.go.fallen', 'this IronMan character has fallen'); return; }   // IRONMAN: the server will never admit this character again - show the stone, never retry
+    this.error = t('net.go.closed', 'gateway closed ({code}{reason})', { code: code ?? '?', reason: reason ? ` ${String(reason).slice(0, 60)}` : '' });
     if (helloAt != null && this._now() - helloAt >= GO_HEALTHY_MS) this._backoff = 1000;   // a healthy session's drop starts the ladder over; one that dropped inside the window keeps climbing
     this._goRetry(dropped);   // 4001 resync, a crash, a drop: ask again
   }
@@ -417,6 +510,9 @@ export class GoSession extends OnlineSession {
       if (!this._lent.has(seat.id)) { super._arrive(seat, { ...row.pose }, now, GO_ROOM, true); this._lent.add(seat.id); }
       if (row.look) seat.look = row.look;
       seat.glyphs = row.glyphs; seat.staffGlyph = row.staffGlyph;
+      // the seat's badge (the token's title, guild tag, renown level, house - the room's roster word) is the player's: the
+      // row, drawn when no seat stands or named by a word, wears it too, so a card or a chat line reads it off either id
+      row.title = seat.title ?? null; row.ts = seat.ts ?? null; row.gt = seat.gt ?? null; row.lv = seat.lv ?? null; row.rb = seat.rb ?? null; row.house = seat.house ?? null;
       seat.seenAt = now;
     }
   }
@@ -450,9 +546,29 @@ export class GoSession extends OnlineSession {
   _goHeld(h) { this.terminal = true; this.terminalAt = this._now(); this.status = 'error'; this.realmHeld = h; this.error = h?.message || t('net.go.realmHeld', 'this realm is not open yet'); }
   // said once to the screen with the room to come back to; nothing asked again on its own, the same ticket would be refused
   _goDoor(d) { this.terminal = true; this.terminalAt = this._now(); this.status = 'error'; this.door = { ...d, room: this.room }; this.error = t('net.go.door', 'the account has something to answer before it plays online'); const door = this.door; this._deliver('door', () => this.onDoor?.(door)); }
-  _goOpenMiss(msg) {
+  /** A ticket not had. A refusal (4xx) is counted: the same ask would only be refused again, so after the cap the
+   *  session says why and stops. A miss the network or the service made (`transient`) counts for nothing and never
+   *  ends the session: it is asked again on its own ladder, capped at GO_OPEN_BACKOFF_MAX_MS, and wake() starts the
+   *  ladder over - a Deck back from sleep with its Wi-Fi ten seconds behind once ended the session here. */
+  _goOpenMiss(msg, transient = false) {
+    if (transient) {
+      this.status = 'error'; this.error = t('net.go.openWaiting', 'the game server could not be reached ({why}) - trying again', { why: msg });
+      if (this._closedByUs) return;
+      this._retryAt = this._now() + goRetryMs(this._openBackoff ?? 1000, this._rand); this._openBackoff = Math.min(GO_OPEN_BACKOFF_MAX_MS, (this._openBackoff ?? 1000) * 2);
+      return;
+    }
     if (++this._openMisses <= GO_OPEN_RETRIES_MAX) { this._goFail(msg, true); return; }
     this.terminal = true; this.terminalAt = this._now(); this.status = 'error'; this.error = t('net.go.openGaveUp', 'gave up connecting to the game server ({why})', { why: msg });
+  }
+  /** The player's "Play online here" (online.js resume) lifts a permanent close too: the next join is theirs to ask. */
+  resume(o) {
+    if (this.permanent) { this.permanent = false; this.terminal = false; this.terminalAt = null; this.status = 'closed'; this.error = null; }
+    super.resume(o);
+  }
+  /** Back from sleep: a wait on the network's ladder is over now, the ask is made on the next tick. */
+  wake() {
+    if (!this._closedByUs && !this.permanent && !this._ws && this._retryAt != null) { this._retryAt = this._now(); this._openBackoff = 1000; this._backoff = 1000; }
+    return super.wake();
   }
   _goFail(msg, retry) { this.status = 'error'; this.error = msg; if (retry && !this._closedByUs) this._goRetry(false); }
   _goRetry(/** @type {boolean} */ dropped) {
@@ -560,11 +676,13 @@ export class GoSession extends OnlineSession {
     if (m.kind === 'hello') {
       this._goHello = m; this._ownEntity = m.sessionId; this._welcomed.add(this._ws);
       this._goHelloAt = now; this._goKeep.arm();
+      this.sceneKey = m.scene && m.scene !== OPEN_SCENE ? m.scene : OPEN_SCENE;   // the saved scene the server stood my row in: a reconnect inside a dungeon lands in it, with no door word owed
       if (m.simHz > 0) this._goSimHz = m.simHz;
       if (m.displayName) this.name = m.displayName;
       this.id = m.sessionId;
       this.staffGlyph = m.staffGlyph; this.frozen = m.frozen; this.tradeFrozen = m.tradeFrozen;   // MOD PAGE M4: my own rights and freezes, the hello's word alone
       this._deliver('staff', () => this.onStaff?.({ staffGlyph: m.staffGlyph, frozen: m.frozen, tradeFrozen: m.tradeFrozen }));
+      this._goSheet(m);
       serverSaidHeld(m.heldFeatures, 'go');   // the ruleset's held list, the hello's word (none said = none held on this gateway)
       this._actsResendAll();   // a reconnect: the SAME request_ids, so the server's idempotency log makes the replay safe
       this._seatRetryAt = null; this._seatAsks = 0; this._seatGaveUp = false;
@@ -575,22 +693,26 @@ export class GoSession extends OnlineSession {
       this._seats.openAll();
       this._goTravel.rejoined();
     } else if (m.kind === 'snapshot') {
+      const whole = this._goChunk(m);
+      if (!whole) return;   // one chunk of a larger world: held until its siblings land, so no chunk clears the rows the others carry
       const seen = new Set();
       this._goIndex.clear();
-      m.entities.forEach((e, i) => { if (i < m.index.length) this._goIndex.set(m.index[i], e.id); });
-      for (const e of m.entities) { this._goEntity(e, now); seen.add(e.id); }
+      whole.entities.forEach((e, i) => { if (i < whole.index.length) this._goIndex.set(whole.index[i], e.id); });
+      for (const e of whole.entities) { this._goEntity(e, now); seen.add(e.id); }
       for (const id of [...this._goEntities.keys()]) if (!seen.has(id) && id !== this._ownEntity) this._goGone(id);
       for (const id of [...this._goWorld.keys()]) if (!seen.has(id)) this._goGone(id);   // a resync: what vanished while away
+      this._goAck(whole.snapshotId);
+    } else if (m.kind === 'inputResult') {
+      this._goInputResult(m, now);
+    } else if (m.kind === 'probePing') {
+      try { this._ws.send(encodeProbePong(m.probeId)); this.stats.pongs++; this.stats.sent++; } catch { /* the close says */ }   // the still input stays the keepalive: a pong is no input to the partition
     } else if (m.kind === 'delta') {
       m.changed.forEach((e, i) => { if (i < m.index.length) this._goIndex.set(m.index[i], e.id); });
       for (const e of m.changed) this._goEntity(e, now);
       for (const p of m.poses) this._goPose(p, now);
       for (const id of m.removed) this._goGone(id);
     } else if (m.kind === 'chat') {
-      const mine = !!this.name && m.sender === this.name;
-      const text = m.text;
-      if (text) this._deliver('chat', () => this.onChat?.({ id: `go:${m.sender}`, name: m.sender, text, at: now, mine, sub: null, ch: m.scope === 4 ? 'party' : m.scope === 5 ? 'guild' : null }));
-      for (const p of this.peers.values()) if (p.name === 'Traveller' && p._goSeenFrom === m.sender) p.name = m.sender;
+      this._goChat(m, now);
     } else if (m.kind === 'receipt') {
       this._actReceipt(m, now);
     } else if (m.kind === 'foeDied') {
@@ -605,6 +727,10 @@ export class GoSession extends OnlineSession {
       this._deliver('held', () => this.onHeld?.(m));
     } else if (m.kind === 'pileLost') {
       this._deliver('pileLost', () => this.onPileLost?.(m));
+    } else if (m.kind === 'nudge') {
+      this._deliver('nudge', () => this.onNudge?.(m));
+    } else if (m.kind === 'event') {
+      this._deliver('event', () => this.onEvent?.(m));
     } else if (m.kind === 'questFoes') {
       this._deliver('questFoes', () => this.onQuestFoes?.(m));
     } else if (m.kind === 'error') {
@@ -623,19 +749,61 @@ export class GoSession extends OnlineSession {
       if (!m.reconnect) { this.terminal = true; this.terminalAt = now; }
     }
   }
+  /** A snapshot whole, or null while its chunks are still landing. An unchunked snapshot (chunk_count 0 or 1) stands at
+   *  once; a chunked one is held by its id until every index has come, then merged in index order. A new id drops a
+   *  half-held older one: the server moved on, and the next whole world is the truth. */
+  _goChunk(m) {
+    if (!(m.chunkCount > 1)) { this._goChunks = null; return m; }
+    let h = this._goChunks;
+    if (!h || h.id !== m.snapshotId || h.count !== m.chunkCount) { h = this._goChunks = { id: m.snapshotId, count: m.chunkCount, got: new Map() }; }
+    h.got.set(m.chunkIndex, m);
+    if (h.got.size < h.count) { this.stats.chunksHeld++; return null; }
+    this._goChunks = null;
+    const parts = [...h.got.keys()].sort((a, b) => a - b).map((k) => h.got.get(k));
+    return { kind: 'snapshot', snapshotId: h.id, chunkIndex: 0, chunkCount: h.count, entities: parts.flatMap((p) => p.entities), index: parts.flatMap((p) => p.index), serverTick: Math.max(...parts.map((p) => p.serverTick || 0)) };
+  }
+  /** The snapshot I applied whole, acknowledged with the last server tick I applied (StateAck, 13). */
+  _goAck(snapshotId) {
+    if (!(snapshotId > 0)) return;   // an older gateway numbers no snapshot: nothing to acknowledge
+    try { this._ws.send(encodeStateAck(snapshotId, this._goTick)); this.stats.acks++; this.stats.sent++; } catch { /* the close says */ }
+  }
+  /** The server's accepted stand after an input: past GO_RECONCILE_M from my own feet, a soft correction toward it for
+   *  the host to ease my pose by (lag's backstop: the partition already follows my feet inside the law); under a
+   *  resync hold the whole gap, once. Nothing moves the frame, the peers or the foes. */
+  _goInputResult(m, now) {
+    // the partition's word on my row after an input: its clock rate (the inputs keep the sim's own clock), and a hold -
+    // my feet lay past the resync bound, the row stands where it was, and the next stride starts from there
+    if (Number.isFinite(m.tickRate) && m.tickRate > 0) this._goTickRate = m.tickRate;
+    if (m.held) { this._goPrev = null; this.stats.held = (this.stats.held ?? 0) + 1; this._deliver('inputHeld', () => this.onInputHeld?.(m)); }
+    this._goAccepted = m.seq;
+    const mine = this.serverPose;
+    if (!mine) return;
+    const held = !!this.resyncHold;
+    const dx = m.x - mine.x, dy = m.y - mine.y, dz = m.z - mine.z, gapM = Math.hypot(dx, dz);
+    if (!held && !(gapM > GO_RECONCILE_M)) { this.correction = null; return; }
+    const k = held ? 1 : GO_RECONCILE_SHARE;
+    this.resyncHold = false;
+    this.correction = { x: dx * k * UNITS_PER_M, y: dy * k, z: dz * k * UNITS_PER_M, gapM, seq: m.seq, at: now, held };
+    this.stats.corrections++;
+    this._deliver('correction', () => this.onCorrection?.(this.correction));
+  }
+  /** The pending correction, handed over once (null when none stands). */
+  takeCorrection() { const c = this.correction; this.correction = null; return c; }
   _goEntity(e, now) {
     if (e.type === 2 || e.type === 3 || e.type === 4 || e.type === 5) { this._goWorldEntity(e); return; }   // FOE / DOOR / LOOT_PILE / PROJECTILE (v1.2): the world's, not a peer
     if (e.type !== 1) return;
     const prev = this._goEntities.get(e.id);
     this._goEntities.set(e.id, e);
-    if (e.id === this._ownEntity) { this._goOwnHealth(e); this._goAnchor(); return; }
+    if (e.id === this._ownEntity) { this._goOwnHealth(e); this._goOwnMagicka(e); this._goAnchor(); return; }
     if (!this._anchor) return;   // peers wait for the anchor: drawn once the server has stood me
     const moved = prev ? Math.hypot(e.x - prev.x, e.z - prev.z) > 0.01 : false;
     const words = e.words ?? {};   // v1.2: the peer's words ride the row; the struck point comes into my frame as the pose does
+    const fa = this._frameAnchor(), um = this._units();   // a mate inside the dungeon with me is the scene's metres, as I am
     const pose = validPose({
-      ...words, ...(words.hp ? { hp: [this._anchor.x + words.hp[0] * UNITS_PER_M, this._anchor.y + words.hp[1], this._anchor.z + words.hp[2] * UNITS_PER_M] } : {}),
-      x: this._anchor.x + e.x * UNITS_PER_M, y: this._anchor.y + e.y, z: this._anchor.z + e.z * UNITS_PER_M,
+      ...words, ...(words.hp ? { hp: [fa.x + words.hp[0] * um, fa.y + words.hp[1], fa.z + words.hp[2] * um] } : {}),
+      x: fa.x + e.x * um, y: fa.y + e.y, z: fa.z + e.z * um,
       yaw: e.yaw, pitch: e.pitch, mv: moved ? (e.mv === 2 ? 2 : 1) : 0, wd: e.wd, ...(e.words ? null : this._roomWords.of(e.id)),
+      ...(e.swingCount ? { an: e.swingCount } : null), ...(e.swingState ? { as: e.swingState } : null), ...(e.spellReadied ? { sr: 1 } : null),   // the row's own counters (the daemon lays them from the peer's input) over the room's
     });
     if (!pose) return;
     const now2 = this._now();
@@ -646,6 +814,24 @@ export class GoSession extends OnlineSession {
     const seat = this.peers.get(this._seatOf.get(e.id));
     if (seat && this._lent.has(seat.id)) super._arrive(seat, { ...pose }, now2, GO_ROOM, false);
   }
+  /** A say, a yell or a whisper the partition fanned to me: the same law as a relay line's (sanitizeChat, sanitizeName,
+   *  the room's inbound gate), and the line stands under the SPEAKER'S ROW ID, the id the local tab's earshot test
+   *  (net/chat.js localLineHeard) looks for among the peers I draw - a made-up id matched nobody and every other
+   *  player's line was dropped. An older daemon that names no row is read by the display name over the rows I hold;
+   *  a speaker I cannot place is still not heard, as the relay's law has it. Party and guild lines never come this way. */
+  _goChat(m, now) {
+    const text = sanitizeChat(m.text);
+    if (!text) return;
+    if (!this._lineIn(this.room ?? GO_ROOM, null, now)) return;
+    const id = m.senderId || this._goRowNamed(m.sender) || `go:${m.sender}`;
+    const mine = m.senderId ? m.senderId === this._ownEntity : (!!this.name && m.sender === this.name);
+    this._deliver('chat', () => this.onChat?.({ id, name: sanitizeName(m.sender), text, at: now, mine, sub: null, ch: null, ...(m.me ? { me: true } : {}) }));
+  }
+  _goRowNamed(name) {
+    if (!name) return null;
+    for (const e of this._goEntities.values()) if (e.type === 1 && e.name === name) return e.id;
+    return null;
+  }
   /** v1.1: a pose-only change of an entity this client already holds a full row for; unknown indices are ignored (a row lost to a resync). */
   _goPose(p, now) {
     const id = this._goIndex.get(p.index);
@@ -653,6 +839,22 @@ export class GoSession extends OnlineSession {
     const prev = this._goEntities.get(id) ?? this._goWorld.get(id);
     if (!prev) return;
     this._goEntity({ ...prev, x: p.x, y: p.y, z: p.z, yaw: p.yaw, mv: p.mv, wd: p.wd }, now);
+  }
+  /** The hello's sheet: the pools the server holds of me (my bars stand from them at the join, before any row), the
+   *  rates and the place, and the badge my own card wears - the title the account has on, the guild's tag, the renown
+   *  level - said off the wire's own facts, as the relay said them off the token. A hello from an older server carries
+   *  no sheet (maxHealth 0) and says nothing. */
+  _goSheet(m) {
+    this.replicationHz = m.replicationHz > 0 ? m.replicationHz : this.replicationHz ?? 0;
+    this.worldSpace = m.worldSpace || ''; this.instanceId = m.instanceId || '';
+    const f = m.sheet;
+    if (!f) return;
+    this.title = readBadge({ title: f.title || null }).title;
+    this.gt = readGuildTag({ gt: f.guildTag || null });
+    this.lv = f.renownLevel > 0 ? readRenown({ lv: f.renownLevel }) : null;
+    if (!(f.maxHealth > 0)) { this.sheet = null; return; }
+    this.sheet = { ...f };
+    this._deliver('sheet', () => this.onSheet?.(this.sheet));
   }
   /** My own row's health_pct, said once per change: the daemon writes it from my server sheet (100 until a landing
    *  lowers it), so the first word after a join is the sheet's, not a blow. */
@@ -662,6 +864,14 @@ export class GoSession extends OnlineSession {
     const prev = this.ownHealthPct;
     this.ownHealthPct = pct;
     this._deliver('ownHealth', () => this.onOwnHealth?.(pct, prev));
+  }
+  /** My own row's spell points (fields 17/18, added under minor 2), said once per change: a row with no maximum carries no pool (an
+   *  older daemon, no sheet yet) and says nothing. */
+  _goOwnMagicka(own) {
+    if (!(own.mpMax > 0) || !Number.isFinite(own.mp) || own.mp === this.ownMagicka) return;
+    const prev = this.ownMagicka;
+    this.ownMagicka = own.mp;
+    this._deliver('ownMagicka', () => this.onOwnMagicka?.(own.mp, own.mpMax, prev));
   }
   _goAnchor() {
     if (this._anchor || !this._pose) return;
@@ -676,11 +886,12 @@ export class GoSession extends OnlineSession {
   /** My last pose in the SERVER's metres (the frame worldEntities are in), or null before the first own snapshot anchors it. */
   get serverPose() {
     if (!this._anchor || !this._pose) return null;
-    return { x: (this._pose.x - this._anchor.x) / UNITS_PER_M, y: this._pose.y - this._anchor.y, z: (this._pose.z - this._anchor.z) / UNITS_PER_M };
+    const a = this._frameAnchor(), um = this._units();
+    return { x: (this._pose.x - a.x) / um, y: this._pose.y - a.y, z: (this._pose.z - a.z) / um };
   }
   /** The server's foes, doors, loot piles and projectiles (v1.2), in the SERVER's metres (not converted: the host owns how they are drawn).
    *  `onWorldEntity({entity})` fires for each new or changed one, `onWorldEntity({gone: id})` when one leaves. */
-  get worldEntities() { return [...this._goWorld.values()]; }
+  get worldEntities() { return this._goWorld.list?.() ?? [...this._goWorld.values()]; }   // a plain Map put in its place (a test harness) is still read
   _goWorldEntity(e) {
     const prev = this._goWorld.get(e.id);
     if (prev && JSON.stringify(prev) === JSON.stringify(e)) return;
@@ -700,22 +911,28 @@ export class GoSession extends OnlineSession {
     if (!this.goReady) return false;
     if (!this._anchor && this._goEntities.has(this._ownEntity)) this._goAnchor();
     const now = this._now();
-    if (now - this._goLastInputAt < 1000 / this._goSimHz) return false;   // the server integrates one tick an input: an input every other tick moved half the way
+    const period = 1000 / (this._goSimHz * this._goTickRate);   // the sim's own clock: under dilation it takes a tick less often, and so do the inputs
+    if (now < this._goNextInputAt) return false;   // the server integrates one tick an input: the inputs keep the tick's own clock, so a frame that lands late is paid back and the rate stays the sim's
     const standing = this._goTravel.held(pose, now); if (standing) { pose = this._goTravel.spectatorRow(); if (!pose) return false; }   // a held pose goes nowhere, but a spectator's free camera still owes the daemon its own row, standing: no stride from the gap to the camera's pose, none after it, no room frame
-    const prev = standing ? null : this._goPrev, gait = gaitOfPose(pose);
+    const parked = !standing && this._goTravel.parked();   // indoors my row is the server's hidden park: it owes no feet (the interior's frame is not the open world's) and no stride
+    const prev = standing || parked ? null : this._goPrev, gait = gaitOfPose(pose);
     let forward = 0, yaw = Number.isFinite(pose.yaw) ? pose.yaw : 0, sprint = false;
     if (prev) {
       const dt = Math.max(0.001, (now - prev.at) / 1000);
-      const dx = (pose.x - prev.x) / UNITS_PER_M, dz = (pose.z - prev.z) / UNITS_PER_M, d = Math.hypot(dx, dz);
+      const u = this._units();
+      const dx = (pose.x - prev.x) / u, dz = (pose.z - prev.z) / u, d = Math.hypot(dx, dz);
       if (d / dt > 0 && d > this._goTravel.resyncM()) { this._goPrev = null; if (this.travelEnabled === false) this._goRejoin(); return false; }   // a jump is no stride: the travel word re-places me, a gateway without one is re-dialled
       const v = d / dt;
       if (v > 0.05) { yaw = Math.atan2(dx, dz); sprint = pose.mv === 2 || v > goPace(this.goPaces, gait, false); forward = Math.min(1, v / goPace(this.goPaces, gait, sprint)); }
     }
-    this._goPrev = standing ? null : { x: pose.x, z: pose.z, at: now };
-    const a = this._anchor;   // v1.2: my words ride the input; the struck point goes out in the server's metres
-    const words = encodePeerWords(pose, a ? (v, i) => (i === 1 ? v - a.y : (v - (i === 0 ? a.x : a.z)) / UNITS_PER_M) : (v, i) => (i === 1 ? v : v / UNITS_PER_M));
-    const frame = encodeClientInput({ seq: ++this._goSeq, forward, yaw, sprint, weaponDrawn: !!pose.wd, clientTick: this._goClientTick(), gait, words }); if (!standing) this._roomWords.send(pose, now);
+    this._goPrev = standing || parked ? null : { x: pose.x, z: pose.z, at: now };
+    const a = this._frameAnchor(), um = this._units();   // v1.2: my words ride the input; the struck point goes out in the server's metres (a scene's own inside)
+    const words = encodePeerWords(pose, a ? (v, i) => (i === 1 ? v - a.y : (v - (i === 0 ? a.x : a.z)) / um) : (v, i) => (i === 1 ? v : v / um));
+    const feet = a && !standing && !parked ? { x: (pose.x - a.x) / um, y: pose.y - a.y, z: (pose.z - a.z) / um } : null;   // a held or parked row owes no feet: it stands
+    const frame = encodeClientInput({ seq: ++this._goSeq, forward, yaw, pitch: pose.pitch, jump: !!pose.jump, sprint, swingCount: pose.an, swingState: pose.as, weaponDrawn: !!pose.wd, spellReadied: !!pose.sr, castCount: pose.cn, castRange: pose.cr, clientTick: this._goClientTick(), gait, words, pose: feet }); if (!standing) this._roomWords.send(pose, now);
     try { this._ws.send(frame); } catch { return false; }
+    const base = Number.isFinite(this._goNextInputAt) ? this._goNextInputAt : now;
+    this._goNextInputAt = now - (base + period) > period ? now + period : base + period;   // a stall past one tick is not paid back in a burst
     this._goLastInputAt = now; this._lastSent = { ...pose }; this._lastSentAt = now; this.stats.sent++; this.stats.poses++;
     return true;
   }
@@ -740,11 +957,45 @@ export class GoSession extends OnlineSession {
   sendQuestDone(end) { return this._sendAction({ questDone: { ...end } }); }
   /** Re-stand my row at a place (ClientAction 14): the detector's word, same receipt contract as sendLoot; a refusal's reason is TRAVEL_REASON's or a reused one. */
   sendTravel(travel) { return this._sendAction({ travel: { ...travel } }); }
+  /** The session scene move (ClientAction 11): the detector's word at a dungeon's door; the receipt answers `sceneKey`, `copy` and `stood`. */
+  sendSceneMove(sceneMove) { return this._sendAction({ sceneMove: { ...sceneMove } }); }
+  /** Whether my row stands in a scene of its own: every pose, row and point is then the scene's metres, no anchor and no unit scale. */
+  get sceneFrame() { return this.sceneKey !== OPEN_SCENE; }
+  /** The wire's units per server metre in the frame my row stands in. */
+  _units() { return this.sceneFrame ? 1 : UNITS_PER_M; }
+  /** The server's origin in my frame: the level's in the open world, the scene's own inside. */
+  _frameAnchor() { return this.sceneFrame ? SCENE_ORIGIN : this._anchor; }
   /** Release my readied book spell (ClientAction 12): same receipt contract as sendAttack; the verdict adds the server's magicka
    *  after the spend. Its own name: OnlineSession's sendCast is the party mate's directed cast frame, which a Go session keeps.
    *  An item's spell names the item's save uid in itemId: the server judges it by that item, not by a book slot or a price. */
   sendCastIntent(bookSlot, stdIndex = 0, aimYaw = 0, aimPitch = 0, targetEntityId = '', itemId = '') { return this._sendAction({ cast: { bookSlot, stdIndex, aimYaw, aimPitch, targetEntityId: String(targetEntityId ?? ''), ...(itemId ? { itemId: String(itemId) } : {}) } }); }
+  /** A restorative potion drunk: the server finds the bottle on my stored sheet, spends one, and raises my pools; the receipt answers `health`, `healed`, `magicka` and `fatigue`. */
+  sendPotion({ itemId = '', recipeKey }) { return this._sendAction({ potion: { itemId: String(itemId ?? ''), recipeKey } }); }
+  /** A rest ended (or `hours` rested, kind HOURS): the server raises my health and magicka itself and answers the numbers on the receipt. */
+  sendRest(kind = REST_KIND.SHORT, hours = 0) { return this._sendAction({ rest: { kind, hours } }); }
+  /** Any other heal (ClientAction 16): names what was used; the server decides the amount, spends it and answers `health`, `healed`, `healedMagicka`, `magicka`, `fatigue`, `gold`. */
+  sendHeal(source, { itemId = '', key = 0, count = 0, health = 0, magicka = 0 } = {}) { return this._sendAction({ heal: { source, itemId: String(itemId ?? ''), key, count, health, magicka } }); }
   sendCure(kinds, source = CURE_SOURCE.OTHER) { return this._sendAction({ cure: { kinds, source } }); }
+  /** The server's own word on a party member's vitals: the health percent and the spell points the row of the account's
+   *  character carries (Entity health_pct, magicka, max_magicka), or null while no row of that account stands in my
+   *  interest list. A row's id is `<account>:<character>` (goEntityCharId), so the account names it. */
+  rowVitals(acct) {
+    const head = `${acct ?? ''}:`;
+    if (head.length < 2) return null;
+    for (const [id, e] of this._goEntities) {
+      if (id === this._ownEntity || !id.startsWith(head)) continue;
+      return { hpPct: Number.isFinite(e.hp) ? e.hp : null, mp: e.mpMax > 0 && Number.isFinite(e.mp) ? e.mp : null, mpMax: e.mpMax > 0 ? e.mpMax : null };
+    }
+    return null;
+  }
+  /** The referee's report: what a foe's connected blow took off me (the server's own landing, as my hurt door let it through). The partition matches it to the blow it rolled and answers the verdict on the receipt; a session whose reports name blows it never dealt is kicked. */
+  sendFoeHit(foeId, damage, swingSeq = 0) { return this._sendAction({ foeHit: { foeId: String(foeId ?? ''), damage: damage | 0, swingSeq } }); }
+  /** My judgement on one of my beaten revenants the server holds kneeling: its fate ('kill' or 'spare'), or the answer to its question (the option's id). The partition applies it and answers the receipt. */
+  sendRevenantAct(foeId, word, kind = REVENANT_ACT.FATE) { return this._sendAction({ revenantAct: { foeId: String(foeId ?? ''), word: String(word ?? ''), kind } }); }
+  /** An artifact's release beside me (ClientAction 18): SoulBound's break (no line-of-sight check) or the Sanguine Rose's allied Daedroth; the partition stands it and judges the kind (NOT_SUMMONABLE refuses). */
+  sendLooseStand(mobileType, { allied = false, lineOfSight = true } = {}) { return this._sendAction({ looseStand: { mobileType, allied, lineOfSight } }); }
+  /** My crime law's word (ClientAction 19): the partition stands the town's watch beside me where a town's rect holds my row (NOT_A_TOWN, WATCH_STANDS refuse). */
+  sendCrime(crime) { return this._sendAction({ crime: { crime } }); }
   // a drawn row's character, or the row the Go room matched a seat to (_goOnePeer); a seat no row was matched to names none
   peerCharId(id) {
     if (this._goEntities.has(id)) return goEntityCharId(id);
@@ -789,22 +1040,25 @@ export class GoSession extends OnlineSession {
     }
   }
   _actsResendAll() { for (const a of this._acts.values()) this._actSend(a); }
-  _actDone(a, status, m = null) { this._acts.delete(requestIdHex(a.id)); a.resolve({ status, requestId: requestIdHex(a.id), attempts: a.attempts, ...(m ? { damage: m.damage, slain: m.slain, reason: m.reason, hit: m.hit, foeHp: m.foeHp, ...(Number.isFinite(m.magicka) ? { magicka: m.magicka } : {}) } : {}) }); }   // v1.2: the server's verdict words ride a real receipt; hit / foeHp when the relay says them
+  _actDone(a, status, m = null) { this._acts.delete(requestIdHex(a.id)); a.resolve({ status, requestId: requestIdHex(a.id), attempts: a.attempts, ...(m ? { damage: m.damage, slain: m.slain, reason: m.reason, hit: m.hit, foeHp: m.foeHp, ...(Number.isFinite(m.magicka) ? { magicka: m.magicka } : {}), ...(Number.isFinite(m.healthPct) && m.healthPct > 0 ? { healthPct: m.healthPct } : {}), ...(Number.isFinite(m.fatigue) ? { fatigue: m.fatigue } : {}), ...(Number.isFinite(m.serverDistCm) ? { serverDist: m.serverDistCm / 100, serverLimit: (m.serverLimitCm ?? 0) / 100 } : {}), ...(Number.isFinite(m.health) ? { health: m.health } : {}), ...(Number.isFinite(m.healed) ? { healed: m.healed } : {}), ...(Number.isFinite(m.healedMagicka) ? { healedMagicka: m.healedMagicka } : {}), ...(Number.isFinite(m.healSource) ? { healSource: m.healSource } : {}), ...(Number.isFinite(m.gold) ? { gold: m.gold } : {}), ...(Array.isArray(m.lootItems) ? { lootItems: m.lootItems } : {}), ...(Number.isFinite(m.silver) ? { silver: m.silver } : {}), ...(Number.isFinite(m.lootDropped) ? { lootDropped: m.lootDropped } : {}), ...(Number.isFinite(m.accepted) ? { accepted: m.accepted } : {}), ...(m.sceneKey != null ? { sceneKey: m.sceneKey, copy: m.copy ?? 1, stood: m.stood } : {}) } : {}) }); }   // v1.2: the server's verdict words ride a real receipt; hit / foeHp when the relay says them; serverDist / serverLimit (metres) what it measured when reach or sight refused
   _actsSettle(status) { for (const a of [...this._acts.values()]) this._actDone(a, status); }
   _goRejoin() { const room = this.room, pose = this._pose; this.leave(); this.join(room, pose); }
-  sendChat(text, { ch = null } = {}) {
-    // the relay's law for a channel: a party's line is the room's (room/chat.go -> hub.PartyLine), a guild's the social
-    // room's guild fan; the proto PARTY/GUILD scopes read a membership nothing on this lane sets (world.go SetMembership)
-    if (ch === 'party' || ch === 'guild') return super.sendChat(text, { ch });
-    const line = String(text ?? '').trim();
+  /** A local line out, under the relay path's own law (online.js sendChat): sanitized here as the partition sanitizes
+   *  it, spent against the same chat bucket, the action flag carried. A party's or a guild's line is the room's. */
+  sendChat(text, { ch = null, me = false } = {}) {
+    if (ch === 'party' || ch === 'guild') return super.sendChat(text, { ch, me });
+    const line = sanitizeChat(text);
     if (!line || !this.goReady) return false;
-    const gate = /** @type {any} */ (this)._goChatGate?.(this._now()) ?? true;   // a host may hang a rate gate here; absent = open
-    if (!gate) return false;
-    const scope = ch === 'party' ? 'PARTY' : ch === 'guild' ? 'GUILD' : 'SAY';
-    try { this._ws.send(encodeChatSend(line.slice(0, 256), scope)); } catch { return false; }
+    const gate = chatGate(this._cbucket, this._now());
+    if (!gate.pass) return false;
+    try { this._ws.send(encodeChatSend(line, 'SAY', '', me)); } catch { return false; }
+    this._cbucket = gate.bucket;
     this.stats.chats++; this.stats.sent++;
     return true;
   }
+  /** The partition carries an action line natively, so a /me needs no relay version word here. */
+  get emoteOk() { return true; }
+  set emoteOk(_v) { /* the wire's own */ }
   get welcomed() { return this.goReady; }
   statusLine(label = 'online') {
     if (this.status === 'open' && !this._seatGaveUp && this._now() - (this._refusedAt ?? -Infinity) < GO_REFUSAL_SAY_MS) return t('net.go.refused', '{label}: the realm turned that away - hold on a moment', { label });

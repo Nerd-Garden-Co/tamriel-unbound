@@ -5,6 +5,7 @@ import { WRIT_S, WRIT_OPS_MAX, WRIT_ID_RE, WRIT_RID_RE } from '../writLaw.js';
 import { MARKET_TAX_PCT } from '../marketLaw.js';
 import { CONTRACTS_MAX } from '../../systems/naval/harbourBoard.js';
 import { WAGE_PER_DAY } from '../../systems/naval/v2/crewPay.js';
+import { seaCutoverText } from './seaCutover.js';
 import { t } from '../../systems/textManager.js';
 
 const DAY_S = 86_400;
@@ -260,7 +261,7 @@ export const SEA_CONTRACT_TEXT = Object.freeze({
   commissionWords: (crown, days) => t('sea.office.commissionWords', '{crown}\'s commission against its rivals\' shipping for {days}.', { crown, days }),
   commissionBought: (crown, days) => t('sea.office.commissionBought', '{crown}\'s commission is yours for {days}: its rivals\' ships are your prizes in {crown}\'s eyes - their own crowns still call it piracy.', { crown, days }),
   refusal: (why) => ({
-    'sea-kind': t('sea.refuse.kind', 'No such post is offered.'), 'sea-pay': t('sea.refuse.pay', 'That pay is outside the articles.'), 'sea-trap': t('sea.refuse.trap', 'The collateral asked is more than the post is worth.'),
+    'sea-cutover': seaCutoverText(), 'sea-kind': t('sea.refuse.kind', 'No such post is offered.'), 'sea-pay': t('sea.refuse.pay', 'That pay is outside the articles.'), 'sea-trap': t('sea.refuse.trap', 'The collateral asked is more than the post is worth.'),
     'sea-collateral': t('sea.refuse.collateral', 'The collateral asked is more than the cargo.'), 'sea-posts-full': t('sea.refuse.postsFull', 'You have as many posts open as the office allows.'),
     'sea-holds-full': t('sea.refuse.holdsFull', 'You hold as many contracts as the office allows.'), 'sea-own-convoy': t('sea.refuse.ownConvoy', 'Nobody signs on to their own convoy.'),
     'sea-barred': t('sea.refuse.barred', 'That master will not take you on again yet.'), 'sea-expired': t('sea.refuse.expired', 'The post lapsed.'), 'sea-state': t('sea.refuse.state', 'The contract is not open to that.'),

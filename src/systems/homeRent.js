@@ -27,6 +27,7 @@ import {
 import { ARENA_TEXT } from './arena/arenaText.js';   // a room the arena's move carried, named
 import { goldSum, EMPIRE_ACCOUNT_WORDS } from './homeWords.js';   // AUDIT HOME-PRICE E4: the door's sums and account, as the home's own lines say them
 import { walletReserve } from '../net/realm/realmGoldLaw.js';   // a refusal gives back exactly what the payment took
+import { t } from './textManager.js';
 
 /** The door's verb for a home with a room free to rent (onlineHomes.js HOME_VERB's own row). */
 export const RENT_VERB = 'home-rent';
@@ -53,8 +54,10 @@ export const rentDoneLine = (room, days) => `Room ${room} is yours for ${days} d
 export const rentShortLine = (cost) => `You need ${goldSum(cost)} gold, in your purse and ${EMPIRE_ACCOUNT_WORDS} together.`;
 /** No room free to rent, said at the door. */
 export const RENT_NONE_FREE = 'No room here is free to rent right now.';
+export const rentNoneFreeText = () => t('home.rent.noneFree', RENT_NONE_FREE);
 /** Renting asks an online character of the realm - said where there is none. */
 export const RENT_REALM_ONLY = 'Only an online character of the realm can rent a room.';
+export const rentRealmOnlyText = () => t('home.rent.realmOnly', RENT_REALM_ONLY);
 
 /**
  * WHETHER AN ONLINE HOME'S BED IS THE PLAYER'S - its owner's,
@@ -80,7 +83,7 @@ export const RENT_FULL_LINE = `Your room is paid for ${RENT_DAYS_MAX} days ahead
  */
 export function rentNoneLine(rooms, nowS) {
   const mine = (rooms ?? []).find((r) => r.yours && !r.listed);   // `yours` the service says only while the tenancy runs (rent.js roomsOf)
-  if (!mine) return RENT_NONE_FREE;
+  if (!mine) return rentNoneFreeText();
   const left = rentDaysLeft(mine.until, nowS);
   return `Room ${mine.room} is no longer offered to rent. It is yours for ${left} more day${left === 1 ? '' : 's'}, and cannot be renewed.`;
 }

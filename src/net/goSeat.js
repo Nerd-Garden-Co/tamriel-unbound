@@ -121,6 +121,8 @@ export class GoSeat extends OnlineSession {
     if (typeof data === 'string' && data.startsWith('{"t":"welcome",')) { const id = whoIdOf(parsed(data)); if (id) this.id = id; }
     return super._receive(data, room);
   }
+  /** RESUME: a seat has no line of its own - the host's wake drops the tunnel, and the seats fall with it. */
+  wake() { return false; }
   /** A badge said again is a `bye` and a fresh hello on the same key: a second seat on one key is refused as `hello twice`. */
   _flushRehello() {
     const now = this._now();

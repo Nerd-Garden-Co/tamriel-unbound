@@ -29,7 +29,7 @@ import { registerCustomTemplates, mintCondition, setItemFields, registerItemUseH
 import { registerUniqueFind } from './loot/lootRarity.js';
 import { isEnchanted } from './inventory.js';
 import { equipTableOf } from './equip.js';
-import { localHealsRefused, localHealRefusal } from './playerHeal.js';   // online the magicka is the server's: a stone spent for a refill it takes back is refused whole
+import { healsServed, applyHeal, HEAL, localHealRefusal, serverHealStands } from './playerHeal.js';   // online the magicka is the server's: a stone spent for a refill it takes back is refused whole
 import { creditOwnMend } from './item/foundMark.js';   // the stone is its user's own mend: a third of it past a found piece's mark sells
 
 export const WELKYND_STONE_TEMPLATE = 573;
@@ -68,12 +68,19 @@ function spend(item, list) {
   if (i >= 0) list.splice(i, 1);
 }
 /** THE WELKYND STONE, USED: the user's magicka full, the stone spent - or, full already, nothing spent. */
-export function useWelkyndStone(item, list, entity) {
+export function useWelkyndStone(item, list, entity, onDrank = null) {
   if (!entity) return { kind: 'text', text: STONE_TEXT.nobody };
   const max = Number(entity.maxMagicka) || 0;
   if (!(max > 0) || (Number(entity.magicka) || 0) >= max) return { kind: 'text', text: STONE_TEXT.welkyndFull };
-  if (localHealsRefused()) return { kind: 'refused', refused: true, text: localHealRefusal() };
-  entity.magicka = max;
+  if (!healsServed()) return { kind: 'refused', refused: true, text: localHealRefusal() };
+  if (serverHealStands()) {
+    // online the server fills the magicka and spends the stone off the stored sheet (heal_stone.go): this record goes
+    // only when it says served
+    applyHeal(entity, HEAL.STONE, { itemId: typeof item.uid === 'string' ? item.uid : '', key: WELKYND_STONE_TEMPLATE, count: 1,
+      onServed: () => { spend(item, list); onDrank?.(true, STONE_TEXT.welkynd); }, onRefused: () => onDrank?.(false, null) });   // the refusal's line is the host's
+    return { kind: 'drinking', text: null };
+  }
+  applyHeal(entity, HEAL.STONE, { magicka: max - (Number(entity.magicka) || 0) });
   spend(item, list);
   return { kind: 'text', text: STONE_TEXT.welkynd };
 }
@@ -90,5 +97,5 @@ export function useVarlaStone(item, list, entity) {
   spend(item, list);
   return { kind: 'text', text: STONE_TEXT.varla(pieces.length) };
 }
-registerItemUseHandler(WELKYND_STONE_TEMPLATE, (item, list, ctx) => useWelkyndStone(item, list, ctx?.entity ?? null));
+registerItemUseHandler(WELKYND_STONE_TEMPLATE, (item, list, ctx) => useWelkyndStone(item, list, ctx?.entity ?? null, ctx?.onDrank ?? null));
 registerItemUseHandler(VARLA_STONE_TEMPLATE, (item, list, ctx) => useVarlaStone(item, list, ctx?.entity ?? null));

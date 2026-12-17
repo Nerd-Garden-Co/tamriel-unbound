@@ -31,6 +31,9 @@ export const LPT_FS_TEXEL = `
   // LPT1: a low-poly tree's own texel, its light and colour, its cut, and the crossfade with its far picture
   // (render/lowPolyTreesGlsl.js)
   if (vFade > 1.5) tex = lptTexel;
+  // A tree's opaque card (vAlpha 0) draws every texel whole, so an unpainted one would show black: make it magenta instead.
+  // vFade > 1.5 is tree mode and vAlpha 0 an opaque card; uMesh is vertex-only, and a cut card's clear texels are real gaps.
+  if (vFade > 1.5 && vAlpha <= 0.0 && tex.a < 0.01) { tex.rgb = vec3(0.8, 0.0, 0.8); tex.a = 1.0; }
   tex.rgb *= vShade;
   tex.a = vAlpha > 0.0 ? tex.a * vAlpha : 1.0;
   if (vFade < 1.0 ? bayer4(gl_FragCoord.xy) + 0.03125 >= vFade : (vFade > 1.5 && vFade < 3.0 && bayer4(gl_FragCoord.xy) + 0.03125 < 3.0 - vFade)) discard;

@@ -8,12 +8,14 @@ import { LOOK_GROUPS } from './wire.js';
 
 const RACE_NAME = Object.fromEntries(Object.entries(RACES).map(([name, idx]) => [idx, name]));
 
-/** @param {{race?: number, gender?: number, face?: number, equip?: Array<{slot: number, templateIndex: number, material?: number, dye?: number, variant?: number}>}|null} look */
+/** @param {{race?: number, gender?: number, face?: number, equip?: Array<{slot: number, templateIndex: number, group?: number, material?: number, dye?: number, variant?: number}>}|null} look */
 export function goLookToLook(look) {
   if (!look) return null;
   const items = [];
   for (const e of look.equip ?? []) {
-    const group = templateGroups(e.templateIndex).find((g) => LOOK_GROUPS.includes(g));
+    // the wire's group (EquipSlotLook.group, LOOK_GROUPS' index + 1) when it names one the template really has; else the template's own
+    const said = e.group > 0 ? LOOK_GROUPS[e.group - 1] : undefined;
+    const group = said && templateGroups(e.templateIndex).includes(said) ? said : templateGroups(e.templateIndex).find((g) => LOOK_GROUPS.includes(g));
     if (!group) continue;
     const it = { templateIndex: e.templateIndex, group, equipSlot: e.slot };
     if (e.material) it.material = e.material;

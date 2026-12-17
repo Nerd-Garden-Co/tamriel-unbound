@@ -73,7 +73,7 @@ stand-in, shared by this mod and the town mods. This mod's own pictures
 carries Cliffworms' set as "Cliffworms' Items", and the towns stand his
 bottles and the classic pieces he moved to `1210` on their shelves - the
 pictures here answer for them while a town mod or this one is loaded
-the design notes).
+(the design notes).
 
 ## What is here, and what deliberately is NOT
 

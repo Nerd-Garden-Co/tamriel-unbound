@@ -23,6 +23,7 @@ import { TextRsc } from '../formats/textRsc.js';   // U18: the class questions r
 import { parseQuestionLibrary } from './classQuestions.js';   // U18
 import { ChargenFlow, handHeroGenderToGrammar } from '../ui/chargen.js';   // L10N3g: the live hero's gender, handed to the grammar at the start
 import { applyCharacter, createCharacter, assignStartingSpells, CLASS_CAREERS } from './chargen.js';   // RRI2: AssignStartingSpells, the delegate
+import { createOverlord } from '../scenes/world/overlord.js';   // the nineteenth career's record, past the packs' appended classes
 import { levelUpSkillSum } from './advancement.js';   // AUDIT 18: SetCurrentLevelUpSkillSum, one home
 import { overlayAction } from '../ui/input.js';
 import { isEnhanced } from './uiSkin.js';   // THE SKIN: which wizard
@@ -122,11 +123,18 @@ export async function loadCareers(fetchBytes) {
     cf.load(bytes);
     careers.push({ name: cf.career.name, career: cf.career });
   }
+  // the Overlord stands last, past the packs' classes, at overlordClassIndex - its description is its own biography
+  const overlord = createOverlord();
+  if (overlord.on) careers.push({ name: 'Overlord', career: overlord.career(), bio: overlord.bio });
   return careers;
 }
 
-/** MB-C: CLASS<index>.CFG as DFU finds it - a pack's loose GameFiles copy before the player's ARENA2. */
-export async function classBytes(fetchBytes, index) {
+/** The Overlord's class index while its door is open (after the classic eighteen and the packs' appended classes), else -1. */
+export const overlordClassIndex = () => (createOverlord().on ? CLASS_CAREERS.length + appendedClassIndices().length : -1);
+
+/** MB-C: CLASS<index>.CFG as DFU finds it - a pack's loose GameFiles copy before the player's ARENA2; the Overlord's own record only for chargen (`overlord`), never a foe's career. */
+export async function classBytes(fetchBytes, index, { overlord = false } = {}) {
+  if (overlord && index === overlordClassIndex()) return createOverlord().bytes();
   return (await loadPackClassBytes(index)) ?? fetchBytes(`CLASS${String(index).padStart(2, '0')}.CFG`);
 }
 
@@ -139,7 +147,7 @@ export async function classBytes(fetchBytes, index) {
  *  three hosts. */
 export async function applyHeadlessChargen(playerEntity, classIndex, { fetchBytes, spellsByIndex = null } = {}) {
   const cf = new ClassFile();
-  cf.load(await classBytes(fetchBytes, classIndex));
+  cf.load(await classBytes(fetchBytes, classIndex, { overlord: true }));
   createCharacter(playerEntity, cf.career, classIndex);
   applyRulesetReflexes(playerEntity);
   playerEntity.spells = assignStartingSpells(classIndex, spellsByIndex, cf.career);

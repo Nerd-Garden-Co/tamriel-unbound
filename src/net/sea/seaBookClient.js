@@ -3,6 +3,7 @@
 // families, `/v1/sea/guild/*` and `/v1/sea/offers/*`, every act a POST under the device's session with its own request
 // id (asked again, answered again, never paid twice), phase A's door shape (net/sea/seaClient.js) over the same `call`.
 import { call, storedSession, serviceBase, ACCOUNT_ACT_WAIT_MS } from '../accountClient.js';
+import { cutoverPost } from './seaCutover.js';   // a family the service answers sea-cutover is not asked again this session
 import { SEA_OFFER_PATHS } from '../../systems/sea/seaOffers.js';
 
 export const SEA_BOOK_PATHS = Object.freeze({
@@ -54,5 +55,5 @@ export function accountSeaBook({ fetch, storage, waitMs = ACCOUNT_ACT_WAIT_MS })
     const s = storedSession(storage);
     return s ? call({ fetch: (url, init) => fetch(url, { ...init, signal: wait() }), base: serviceBase(storage), secret: s.secret }, path, body) : { ok: false, error: 'no-session' };
   };
-  return seaBookDoorOver(post, () => storedSession(storage)?.id ?? null);
+  return seaBookDoorOver(cutoverPost(post), () => storedSession(storage)?.id ?? null);
 }

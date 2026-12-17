@@ -16,7 +16,7 @@ import { markOutCold } from '../../systems/survival/needs.js';
 import { sunlit } from '../../systems/survival/temperature.js';
 import { liveLycanthropy } from '../../systems/lycanthropy.js';
 import { elementalResistanceChance, ELEMENTS } from '../../systems/spellcast.js';
-import { dateFromClassicMinutes, MINUTES_PER_DAY, seasonValue } from '../../systems/gameDate.js';
+import { dateFromClassicMinutes, MINUTES_PER_DAY, seasonAt } from '../../systems/gameDate.js';   // WEATHER-COORD: the one season reader
 import { announceLevelUp } from '../../ui/levelUp/levelNotice.js';
 import { DeathScreen } from '../../ui/deathScreen.js';
 import { isIronman } from '../../systems/deathModes.js';
@@ -70,7 +70,7 @@ export function createCore(cx) {
    *  Spring, and a latched day is what SeasonHelper reads through the
    *  fast-travel latch. */
   function seasonsMonthTurn(atMinutes) {
-    const four = seasonValue(dateFromClassicMinutes(atMinutes));
+    const four = seasonAt(atMinutes);
     if (four === cx._fourSeason) return;
     cx._fourSeason = four;
     if (cx.seasonsActive) seasons.onNewMonth().catch((e) => console.warn('[seasons] month turn:', e?.message ?? e));

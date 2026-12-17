@@ -40,7 +40,7 @@ over on 2026-09-14: "Next mod to integrate 1:1 is this."
 
 ## Why the textures ARE here
 
-The port's doctrine the design notes) keeps
+The port's doctrine (the design notes) keeps
 ARENA2 and every render of it out of the repository - Seasons of the
 Iliac Bay's and Weapon Widget's repaints are re-shaded classic sprites
 and stay with the player's copy of those mods. These are not that: no

@@ -14,6 +14,14 @@ export const PAD_KEY_ROWS = Object.freeze([
   Object.freeze(['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/']),
   Object.freeze(['-', '@', '!', '?', ':', '_', '(', ')', ';', '"']),
 ]);
+/** A number field's grid: the digits alone. A `type=number` input blanks itself on any other character (the browser's
+ *  own sanitising), and a how-many or a price wants nothing else. */
+export const PAD_KEY_ROWS_NUMERIC = Object.freeze([PAD_KEY_ROWS[0]]);
+/** The rows a field takes: digits for a number field (`type=number`, or `inputmode` numeric/decimal), else the grid. */
+export function padKeyRowsFor(field) {
+  const type = String(field?.type ?? '').toLowerCase(), mode = String(field?.inputMode ?? '').toLowerCase();
+  return type === 'number' || mode === 'numeric' || mode === 'decimal' ? PAD_KEY_ROWS_NUMERIC : PAD_KEY_ROWS;
+}
 /** The pad codes the keyboard reads. */
 export const PAD_KEYBOARD_BUTTONS = Object.freeze({
   JoystickButton0: 'type', JoystickButton1: 'backspace', JoystickButton2: 'space', JoystickButton3: 'shift',
@@ -31,7 +39,7 @@ export const STICK_REPEAT_S = 0.22;
 
 /** The pure keyboard: a caret over the rows, a shift latch, and the edits it answers for each press. */
 export function createPadKeyboard({ rows = PAD_KEY_ROWS } = {}) {
-  const st = { row: 1, col: 0, shift: false, stickT: 0, stickHeld: false };
+  const st = { row: Math.min(1, rows.length - 1), col: 0, shift: false, stickT: 0, stickHeld: false };   // the letters' first row; a digits-only grid has none
   const at = () => rows[st.row][st.col];
   return {
     rows,
@@ -80,6 +88,14 @@ export function applyEdit(el, edit) {
   return false;
 }
 
+export function finishPadKeyboardField(field, done = false) {
+  if (!field) return false;
+  if (done) field.dispatchEvent?.(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+  field.blur?.();
+  return true;
+}
+
+
 let _api = null;
 /** The poller reads the live keyboard through this. */
 export const padKeyboardApi = () => _api;
@@ -100,7 +116,9 @@ const CSS = `#${ID} { position: fixed; left: 50%; bottom: 64px; transform: trans
  */
 export function attachPadKeyboard({ doc = globalThis.document } = {}) {
   if (!doc?.body) return null;
-  const kb = createPadKeyboard();
+  // Steam Deck desktop mode: Steam+X (the OS virtual keyboard) does not open there,
+  // so our custom keyboard is the fallback. The null-field freeze was fixed at frame().
+  let kb = createPadKeyboard();
   let field = null, el = null;
   const node = () => {
     if (el?.isConnected) return el;
@@ -131,7 +149,7 @@ export function attachPadKeyboard({ doc = globalThis.document } = {}) {
   const close = () => { field = null; el?.classList.remove('on'); };
   const onFocusIn = (e) => {
     if (!padFamily() || !isTextEntryTarget(e.target)) return;
-    field = e.target; paint();
+    field = e.target; kb = createPadKeyboard({ rows: padKeyRowsFor(field) }); paint();
   };
   const onFocusOut = (e) => { if (e.target === field) close(); };
   doc.addEventListener('focusin', onFocusIn);
@@ -145,9 +163,9 @@ export function attachPadKeyboard({ doc = globalThis.document } = {}) {
       const lean = axes ? kb.stick(axes[1] ?? 0, axes[2] ?? 0, dt) : null;
       if (lean) edits.push(lean);
       for (const ed of edits) {
-        if (ed.kind === 'done') { field.dispatchEvent?.(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true })); field.blur?.(); close(); return; }
-        if (ed.kind === 'cancel') { field.blur?.(); close(); return; }
-        applyEdit(field, ed);
+        const f = field;   // capture: a dispatchEvent below may synchronously fire focusout and close() before blur
+        if (ed.kind === 'done' || ed.kind === 'cancel') { finishPadKeyboardField(f, ed.kind === 'done'); close(); return; }
+        if (f) applyEdit(f, ed);
       }
       if (edits.length) paint();
     },

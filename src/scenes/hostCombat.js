@@ -73,6 +73,7 @@ import { comprehendLanguagesChance } from '../systems/effects.js';   // X11: the
 // the callers that speak this file's name keep working.
 export { weaponSkillUsed } from '../characters/weapons.js';
 import { weaponSkillUsed } from '../characters/weapons.js';
+import { monsterVolume, companionVolume } from '../systems/monsterVolume.js';   // the Audio tab's rows over every foe's call, a companion's on top
 
 
 /** CalculateAttackDamage's skillID pick (FormulaHelper.cs:573-590):
@@ -573,7 +574,7 @@ export function tickEnemySound(source, feet, playerFeet, dt, { audio = null, col
   // does with playerInAttractRadius false.
   const dist = playerFeet ? Math.hypot(dx, dy, dz) : Infinity;
   const out = source.tick(dt, dist, () => enemySoundOccluded(collider, feet, playerFeet), { companion });   // QUIET-COMPANIONS
-  if (out) playEnemyClip(audio, out, feet, hearing);
+  if (out) playEnemyClip(audio, companion ? { ...out, volume: out.volume * companionVolume() } : out, feet, hearing);
   return out;
 }
 
@@ -585,7 +586,7 @@ export function tickEnemySound(source, feet, playerFeet, dt, { audio = null, col
  *  clip rides. */
 export function playEnemyClip(audio, out, feet, hearing = 1) {
   if (!out || out.clip == null) return null;
-  audio?.play3d?.(out.clip, [feet[0], feet[1] + 1, feet[2]], out.volume,
+  audio?.play3d?.(out.clip, [feet[0], feet[1] + 1, feet[2]], out.volume * monsterVolume(),
     { maxDistance: ATTRACT_RADIUS * hearing, distanceModel: 'linear' });
   return out.clip;
 }

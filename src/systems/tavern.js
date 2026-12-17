@@ -16,7 +16,7 @@ import { stampLayout, layoutStampOfMapId, recordStands } from './layoutPins.js';
 import { ROOM_COST_PER_DAY } from './roomRate.js';
 import { innBedWeekCost } from './housing/innBeds.js';
 import { rulesetRows } from './rulesetRows.js';   // a bed's week is bought online: the ruleset's price row by default
-import { localHealsRefused, localHealRefusal } from './playerHeal.js';
+import { healsServed, localHealRefusal } from './playerHeal.js';
 
 /** The TEXT.RSC records the window speaks (:37-41). */
 export const TOO_MANY_DAYS_ID = 16;
@@ -252,7 +252,7 @@ export const canEat = (lastAteMinutes, nowMinutes) =>
 export function eatOrDrink(index, { gold = 0, gameMinutes = 0, online = undefined } = {}) {
   let price = TAVERN_PRICES[index];
   if (price === undefined) return { kind: 'ignore' };
-  if (localHealsRefused()) return { kind: 'refused', text: localHealRefusal() };   // the meal is its heal, the server's online: no coin taken
+  if (!healsServed()) return { kind: 'refused', text: localHealRefusal() };   // the meal is its heal, the server's online: no coin taken when no server door stands
   // VERBATIM, and a quirk (Ledger B): DFU passes region 0 as a
   // LITERAL - `GetHolidayId(gameMinutes, 0)` - not the player's own
   // region. So the meal's holiday is judged as if the player were

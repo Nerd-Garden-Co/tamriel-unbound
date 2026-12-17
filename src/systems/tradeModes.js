@@ -53,7 +53,7 @@
 //    one home here. The only difference is the +3 that moves the SELL
 //    modes onto their own three records.
 
-import { calculateCost, calculateTradePrice, essentialPrice } from './shopStock.js';   // online, a potion costs half
+import { calculateCost, calculateTradePrice, essentialPrice, saleHaggle } from './shopStock.js';   // online, a potion costs half; SELL-QUOTE: the sale's figures
 import { GOLD_PIECE_WEIGHT_KG, isEnchanted } from './inventory.js';
 import { calculateItemRepairCost, repairRefusal } from './repairService.js';
 import { shopRepairPrice } from '../net/craft/repair.js';   // the NPC shop's price ladder by tier
@@ -77,7 +77,7 @@ import { fencePrice } from './mods/thieving/index.js';   // the fence's cut - a 
 import {
   cureOfferMessageOffset, TRADE_MESSAGE_BASE_ID, NOT_ENOUGH_GOLD_ID,
 } from './guild/guildServiceActions.js';
-import { localizedText, formatText } from './textManager.js';   // L10N3d: the window's own lines
+import { localizedText, formatText, t } from './textManager.js';   // L10N3d: the window's own lines
 
 /** The shared TEXT.RSC ids. DaggerfallTradeWindow declares both
  *  (:33-34) and so do the guild services; ONE DFU MEMBER, ONE EXPORT,
@@ -416,6 +416,39 @@ export function getTradePrice(mode, cost, quality, skills, pieces = cost > 0 ? 1
     default:
       throw new Error(`Unexpected windowMode: ${mode}`);
   }
+}
+
+/** SELL-QUOTE (the owner: "you're shown the exact number you'll get before approving; you're being given a number
+ *  from the merchant after and it's often much lower"): THE COUNTER'S ONE NUMBER FOR A LOT. Both skins printed the
+ *  lot's VALUE (tradeCost's cost - CalculateCost's sum, the merchant's own figure) under "You get" / the strip, and the
+ *  Yes/No box then asked the SALE (getTradePrice - the haggle, and online the share of the least ask under it): a
+ *  3800 ring read 8360 and paid 1591. The walk and the haggle as every caller passed them, from one place, so the
+ *  figure shown, the figure asked and the figure paid cannot differ. Every mode: a purchase's "To pay" is its ask. */
+export function lotQuote(mode, staged, ctx = {}, { tunables = null } = {}) {
+  const lot = tradeCost(mode, staged, ctx);
+  const price = getTradePrice(mode, lot.cost, ctx.quality ?? 0, ctx.skills ?? {}, lot.pieces, ctx.fence ?? false,
+    { essentialCost: lot.essentialCost ?? 0, essentialPieces: lot.essentialPieces ?? 0, tunables });
+  return { ...lot, price };
+}
+
+/** SELL-QUOTE: WHY A SALE PAYS WHAT IT PAYS - the figures between the lot's value and the gold, each under its name,
+ *  for the footer's hover. The lot's value is CalculateCost's sum (the piece's value, its condition where the mod
+ *  prices it, the region's index, the counter's quality, the stack); the offer Daggerfall's haggle; online the cap
+ *  (the share of the counter's least ask) and where the skills stand under it (shopStock.js saleHaggle). A fence's
+ *  flat cut is the lot. None outside a sale. @returns {[string, number][]} */
+export function saleQuoteLines(mode, lot, ctx = {}, { tunables = null, online = isOnlinePage() } = {}) {
+  if (mode !== 'Sell' && mode !== 'SellMagic') return [];
+  const quality = ctx.quality ?? 0;
+  if (ctx.fence) return [[t('trade.quote.fence', "The lot, at the fence's flat cut"), lot.cost], [t('trade.quote.get', 'You get'), lot.cost]];
+  const h = saleHaggle(lot.cost, quality, ctx.skills ?? {}, { online, tunables });
+  const lines = [[t('trade.quote.valued', 'The lot, valued at a quality {quality} counter', { quality }), lot.cost],
+    [t('trade.quote.haggled', 'Haggled (Mercantile {mercantile}, Personality {personality})', { mercantile: h.mercantile, personality: h.personality }), h.offer]];
+  if (h.online) {
+    lines.push([t('trade.quote.cap', 'The most it pays online: {pct}% of its least ask ({least})', { pct: Math.round(h.share * 100), least: h.least }), h.cap]);
+    if (h.slope != null) lines.push([t('trade.quote.slope', 'Your skills, under that'), h.slope]);
+  }
+  lines.push([t('trade.quote.get', 'You get'), h.price]);
+  return lines;
 }
 
 /** Where the ruleset raises the counter's ask online, a lot's essentials keep their half and only the rest is raised:

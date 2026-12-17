@@ -13,9 +13,11 @@ export const menuTrack = () => _menu;
 /** The menu theme's own line: the V2 live synth or the original recording (Mp3Theme) - the two engines the V2 switch picks between. */
 export const menuTrackOf = (theme) => ({ title: 'Tamriel Unbound theme', tag: theme && theme._v2 === false ? 'recording' : 'V2' });
 
-/** `GDAY___D.HMI` -> `Gday D`; `02.HMI` -> `Track 02`. Only the archive's own letters, tidied. */
+/** `GDAY___D.HMI` -> `Gday D`; `02.HMI` -> `Track 02`; a pack track (`pack:<vendor>:<folder>/<Title>.ogg`) -> its file's bare title. */
 export function songTitle(name) {
-  const base = String(name ?? '').trim().replace(/\.HMI$/i, '').replace(/[_\s]+/g, ' ').trim();
+  const raw = String(name ?? '').trim();
+  if (raw.startsWith('pack:')) return fileTitle(raw);
+  const base = raw.replace(/\.HMI$/i, '').replace(/[_\s]+/g, ' ').trim();
   if (!base) return '';
   if (/^\d+(fm)?$/i.test(base)) return `Track ${base.toUpperCase()}`;
   return base.toLowerCase().replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase());

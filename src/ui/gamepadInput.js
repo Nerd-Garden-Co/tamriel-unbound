@@ -76,9 +76,10 @@ import { setControllerLook } from '../player/lookFilter.js';
 import { FULL_TILT, LookAccel } from '../player/feelMove.js';   // FEEL-GUIDE 3.6: the full-tilt look climbs while it is held
 import { cursorActive } from '../player/pointerLock.js';   // PADMOUSE: the freed mouse (FreeMouse) is the pad's pointer mode too
 import { padFamilyOf, setPadFamily } from './padGlyphs.js';   // QS3: which family of button glyph the HUD's quickslot tags draw
+import { deckHost } from '../systems/deckHost.js';   // the Deck's Xbox-emulated pad draws Deck glyphs without the pref
 
-/** CTRL-B: the pad's drawn family - the `padFamily` pref when it names one, else the id's. */
-const familyOf = (id) => { let o = null; try { o = getPref('padFamily'); } catch { o = null; } return padFamilyOf(id, o); };
+/** CTRL-B: the pad's drawn family - the `padFamily` pref when it names one, else the id's (the Deck's own on a Deck). */
+const familyOf = (id) => { let o = null; try { o = getPref('padFamily'); } catch { o = null; } return padFamilyOf(id, o, deckHost() ? 'deck' : null); };
 /** CTRL-B: a trusted KEY within this of a pad press (counted in the poller's own frames, so the Rust twin reads the
  *  same clock), or while a pad button is down, is the pad's own emission (a Steam Input layout that types a key off a
  *  button) - never a hand on the keyboard. A mouse move is never gated: a real mouse hands back at once, as it always

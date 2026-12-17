@@ -148,10 +148,27 @@ export function rosterRows(session) {
   /** @type {RosterRow[]} */
   const rows = _scratchIn;
   rows.length = 0;
+
+  // Fix: infer self sub from peers/hub entries with same name so local + remote
+  // copies of the same player dedupe correctly (sub-based key on one, id-based on the other).
+  let selfSub = session?.sub;
+  if (!selfSub && session?.name) {
+    for (const p of session?.peers?.values?.() ?? []) {
+      if (p?.name === session.name && p?.sub) { selfSub = p.sub; break; }
+    }
+  }
+  if (!selfSub && session?.name) {
+    for (const p of session?.hubOnline?.values?.() ?? []) {
+      if (p?.name === session.name && p?.sub) { selfSub = p.sub; break; }
+    }
+  }
+
   /** @param {string|null|undefined} id @param {string|null|undefined} name @param {boolean} me */
   const push = (id, name, me, from = null) => {
     if (id == null) return;
-    let m = _rowMemo.get(id);
+    const sub = from?.sub;
+    const key = sub ?? id;
+    let m = _rowMemo.get(key);
     if (m && m.call === call) return;   // listed already this call: the first of an id is the one kept, as the Set kept it
     const f = /** @type {any} */ (from);
     if (!m || m.name !== name || m.me !== me || m.title !== f?.title || !sameInput(m.glyphs, f?.glyphs) || !sameInput(m.ts, f?.ts) || m.gt !== f?.gt) {
@@ -163,7 +180,7 @@ export function rosterRows(session) {
       const row = { id, name: sanitizeName(name), tag: tagOf(id), me, ...readBadge(from), gt: readGuildTag(from) };   // GUILD1c: and the guild's tag, through the wire's own reader
       freezeRow(row);   // AUDIT 637 A9
       m = { name, me, title: f?.title, glyphs: keepInput(f?.glyphs), ts: keepInput(f?.ts), gt: f?.gt, row, call };
-      _rowMemo.set(id, m);
+      _rowMemo.set(key, m);
     }
     m.call = call;
     rows.push(m.row);
@@ -177,7 +194,7 @@ export function rosterRows(session) {
   // one name a player looks at most is the one name with no title on
   // it (ACC1d-MARK's shape, again - a signal true for everybody but
   // you reads as a fault in your own account).
-  push(session?.id ?? null, session?.name ?? '', true, session);
+  push(session?.id ?? null, session?.name ?? '', true, selfSub ? { ...session, sub: selfSub } : session);
   for (const p of session?.peers?.values?.() ?? []) push(p?.id ?? null, p?.name ?? '', false, p);
   for (const p of session?.hubOnline?.values?.() ?? []) push(p?.id ?? null, p?.name ?? '', false, p);   // SCALE5c: and everyone on the hub's other shards, while it is small (a peer of my own shard is listed once, live)
 

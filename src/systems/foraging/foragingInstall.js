@@ -35,7 +35,7 @@ import { hudText, popupMessage } from '../notify.js';
 import { addItem } from '../inventory.js';
 import { lowerCondition } from '../equip.js';
 import { isOnlinePage } from '../online/onlineLane.js';
-import { localHealsRefused, localHealRefusal } from '../playerHeal.js';
+import { healsServed, applyHeal, HEAL, localHealRefusal, serverHealStands } from '../playerHeal.js';
 import { liveStat, maxFatigue, FATIGUE_MULTIPLIER } from '../statMods.js';
 import { survivalOn } from '../survival/switch.js';
 import { createSurvivalItem } from '../survival/items.js';
@@ -236,15 +236,22 @@ export function useForagingTool(item, collection, { entity } = {}) {
 // ---- the five foods ----------------------------------------------------
 
 /** One food's UseItem: the HUD line, fatigue in points, health or magicka, one eaten. */
-export function eatForagingFood(item, collection, { entity } = {}) {
+export function eatForagingFood(item, collection, { entity, onDrank = null } = {}) {
   if (!foragingOn() || !entity) return null;
   const f = FOODS[item.templateIndex];
   if (!f) return null;
-  if (localHealsRefused()) return { kind: 'refused', refused: true, text: localHealRefusal() };   // uneaten: online the server alone heals me
+  if (!healsServed()) return { kind: 'refused', refused: true, text: localHealRefusal() };   // uneaten: online with no server heal door standing
+  if (serverHealStands()) {
+    // online the server's own recipe table (heal_forage.go) gives the food's health, magicka and fatigue and eats it
+    // off the stored sheet: this record goes, and the line is said, when it says served
+    const remove = () => { if (collection) { const i = collection.indexOf(item); if (i >= 0) collection.splice(i, 1); } };
+    applyHeal(entity, HEAL.FORAGE, { itemId: typeof item.uid === 'string' ? item.uid : '', key: item.templateIndex, count: 1,
+      onServed: () => { remove(); hudText(f.text); onDrank?.(true, null); }, onRefused: () => onDrank?.(false, null) });   // the refusal's line is the host's
+    return { kind: 'drinking', text: null };
+  }
   hudText(f.text);
   entity.fatigue = Math.min(maxFatigue(entity), (entity.fatigue ?? 0) + f.fatigue * FATIGUE_MULTIPLIER);   // IncreaseFatigue(n, true)
-  if (f.health) entity.health = Math.min(entity.maxHealth ?? Infinity, (entity.health ?? 0) + f.health);   // IncreaseHealth
-  if (f.magicka) entity.magicka = Math.min(entity.maxMagicka ?? Infinity, (entity.magicka ?? 0) + f.magicka);   // IncreaseMagicka
+  if (f.health || f.magicka) applyHeal(entity, HEAL.FORAGE, { health: f.health ?? 0, magicka: f.magicka ?? 0 });   // IncreaseHealth / IncreaseMagicka: here offline, the server's clamp online
   if (collection) { const i = collection.indexOf(item); if (i >= 0) collection.splice(i, 1); }   // RemoveItem(this): the item whole (they never stack)
   return { kind: 'foraging' };
 }

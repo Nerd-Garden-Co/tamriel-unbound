@@ -17,8 +17,8 @@ import { buildingSummaries } from '../world/buildingSummaries.js';
 import { tuoHallsOf } from './tuoHallBanners.js';   // the halls' banners
 import { buildWaterIndices, waterSwitchOn } from '../render/waterSurface.js';
 import { BULLETIN_BOARD_MODEL_ID, CITY_GATE_CLOSED_MODEL_ID, CITY_GATE_OPEN_MODEL_ID, isBulletinBoard, isCityGate } from '../world/rmbLayout.js';
-import { carveLefay, isLefayTown, lefayExitOf, lefaySpotOf } from '../world/lefayMonument.js';
-import { carveYards } from '../world/merchantYards/merchantYardSites.js';
+import { carveLefay, isLefayTown, lefaySpotOf } from '../world/lefayMonument.js';
+import { carveYards, yardRects } from '../world/merchantYards/merchantYardSites.js';
 import { CityNavigation, NAV_CELL } from '../world/city/cityNavigation.js';
 import { collectCityLights, LIGHTS_ARCHIVE } from '../world/city/cityLights.js';
 import { isLampPoleFlat, lampPoleKey } from '../systems/lampPoles.js';   // the street lamp-posts among the lanterns, keyed for the lamp walk
@@ -28,7 +28,6 @@ import { coverProxies, coverProxy, isCoverFlat } from '../ai/cover.js';
 import { DOOR_TYPE } from '../world/meshReader.js';
 import { doorCornersOf, doorNormalOf } from './hallBanners.js';
 import { drawnFlat } from '../characters/nudeFlats.js';
-import { dungeonEntranceLanding } from '../player/enterExit.js';
 import { ecoOrigin } from '../world/ecotone.js';
 import { festivalBannerAnchors, festivalLanternsOf } from './seatFestival.js';
 import { flatBatchAabb, localAabb, transformedAabb } from '../render/frustum.js';
@@ -43,7 +42,6 @@ import { gothwayNorthSpots, isGothwayGarden } from '../systems/gothwayBoards.js'
 import { groundOffPlane, lowestGroundUnder, surfaceHeightAt, TERRAIN_SKIRT_DEPTH, TERRAIN_TILE_DIM } from '../world/terrain/terrainSurface.js';
 import { hasPort, maskMapId } from '../systems/travel/travelPorts.js';
 import { HEIGHTMAP_DIMENSION, TERRAIN_SIZE } from '../world/terrain/terrainSampler.js';
-import { HOLD_FLATS, HOLD_MODELS, holdFireLights, holdModelMatrix, PRIVATEERS_HOLD_BLOCK } from '../world/worldOfDaggerfall/wodPrivateersHold.js';
 import { HOME_LOOK_BUILD_WAIT_MS, homeLookRemap } from '../world/homeLook.js';
 import { homeLookSig } from '../net/homeLaw.js';
 import { insideRocks, rockFootprint } from '../world/terrain/terrainNature.js';
@@ -293,11 +291,10 @@ export function createPixelBuild(host) {
     const pixelBuildings = [];
     const windmills = []; // WM2b: { local, state } - mills whose rotor turns each frame
     made.windmills = windmills;   // BUILD-FAIL1
-    const holdBlocks = [];   // WOD4: the origin matrix of each block DungeonExterior would find by name
     let arenaOrigin = null;   // ARENA2: the colosseum's block's origin (pixel-local) - the city floor's frame
     let population = null;   // T2 towns: this pixel's wandering pool
     let locOrigin = null;    // the location origin, pixel-local
-    let lefaySpot = null;    // the monument - its spot in the location frame (world/lefayMonument.js lefaySpot), null anywhere but outside Privateer's Hold
+    let lefaySpot = null;    // the monument - its spot in the location frame (world/lefayMonument.js lefaySpot), null in any other town
     let yardSites = null;    // a city's or a town's Stable and Wagon Yard - their sites in the location frame, null in any other place
     let portSites = null;    // SHIPYARDS: a port town's shipyard and lighthouse - their sites in the location frame, null in any other place
     let personBatches = null;
@@ -318,7 +315,6 @@ export function createPixelBuild(host) {
       setLastLocationKeyTo(dfLocation.regionIndex, dfLocation.locationIndex ?? 0);   // AUDIT-RR F32: WorldDataVariants' last key is THIS location's before its blocks are read - DFU reads the DFLocation right before RMBLayout (MapsFile.cs:999 sets it); the boot index here read every location and left the key on the last
       const loc = layoutLocation(dfLocation, maps, blocks, { enhanced: true, windmills: windmillsOn() });   // the pack's own switch
       locBlocks = loc.blocks;
-      const lefayExitDoors = [];   // HOLD-MONUMENT (AUDIT FIVE-ASKS B1): the Hold's dungeon-entrance doors as its blocks stand them - its way out
       // the town's open ground, clear of its buildings, roads and lots; SHIPYARDS: and a port town's seaward
       // ground, on what the yards left - one pass (AUDIT SHIPYARDS L3-3: the yards' and the port's each asked it whole)
       const yardTown = isYardTown(dfLocation), portTown = isPortTown(dfLocation, portOnSea(dfLocation));
@@ -345,7 +341,6 @@ export function createPixelBuild(host) {
       for (const b of loc.blocks) {
         const originMatrix = trs(
           locLocal[0] + b.originX, locLocal[1], locLocal[2] + b.originZ, 0, 0, 0);
-        if (wod && b.blockName === PRIVATEERS_HOLD_BLOCK) holdBlocks.push(originMatrix);   // WOD4
         if (b.blockName === ARENA_BLOCK) arenaOrigin = [originMatrix[12], originMatrix[13], originMatrix[14]];   // ARENA2
         // DFU's `firstModel` is a local, reset once per subrecord inside AddModels, which runs once per placed block
         // with a fresh `buildingsOut`, so every grid cell gets its own full StaticBuilding array. A pixel-wide latch
@@ -473,7 +468,6 @@ export function createPixelBuild(host) {
             // StaticDoor.blockIndex must be truthful: DaggerfallInterior.IsBadInteriorModel keys the 31000-overlap
             // repair on EntryDoor.blockIndex, and a hardcoded 0 made it unreachable from this host.
             const staticDoors = getStaticDoors(cpu, b.dfBlock.index, placed.recordIndex, local);
-            if (isLefayTown(dfLocation)) for (const sd of staticDoors) if (sd.doorType === DOOR_TYPE.DUNGEON_ENTRANCE) lefayExitDoors.push(sd);   // the way out of the Hold
             // GUILD1d: the building's first door, measured where it stands - its hall's banners hang beside it
             const hf = homeKey != null ? pixelHomeFrames.get(homeKey) : null;
             if (hf && !hf.door) hf.door = doorCornersOf(cpu.doors[0], local);
@@ -571,10 +565,9 @@ export function createPixelBuild(host) {
           if (isHearthFlat(LIGHTS_ARCHIVE, light.record)) pixelHearths.push([lp[0], lp[1], lp[2], locLocal[1] + light.foot, light.w, light.h]);
         }
       }
-      // HOLD-MONUMENT (AUDIT FIVE-ASKS B1): the monument's spot, its blocks stood - beside the Hold's way out (DFU's exit landing over
-      // its dungeon-entrance door, the location frame), clear of World of Daggerfall's camp on or off
-      if (isLefayTown(dfLocation)) lefaySpot = lefaySpotOf(loc, { camp: { block: PRIVATEERS_HOLD_BLOCK, models: HOLD_MODELS }, exit: lefayExitOf(dungeonEntranceLanding(lefayExitDoors), locLocal) });
-      if (isLefayTown(dfLocation) && !lefaySpot) console.warn('[lefay] no open ground for the monument outside Privateer\'s Hold');   // AUDIT FIVE-ASKS B8: never silent
+      // LEFAY1: the monument's spot, its blocks stood - the open ground nearest the town's middle, off its own navgrid
+      if (isLefayTown(dfLocation)) lefaySpot = lefaySpotOf(loc, yardRects(yardSites));   // the yards stand first, the monument off their footprints
+      if (isLefayTown(dfLocation) && !lefaySpot) console.warn('[lefay] no open ground for the monument in Gothway Garden');   // AUDIT FIVE-ASKS B8: never silent
       // (systems/gothwayBoards.js): Gothway Garden - the first town out of Privateer's Hold - stands two
       // bounty boards at its north entrance, for a new character to find its first work as they walk in. Stood
       // as the blocks stand theirs (the same model, drawn, merged and solid), kept with the town's own boards and counted a
@@ -860,44 +853,6 @@ export function createPixelBuild(host) {
       if (isTreeRecord(base, f.record)) pixelTrees.push({ id: pixelTrees.length, group: `${archive}_${f.record}`, i, x: f.x, y: f.y, z: f.z, wood: f.wood ?? 0, base, archive });   // FOREST1: how wooded its tile is - Logging's trees stand in the woods; ECOTONE1: and whose climate it is (its stump)
     }
     if (natureCache) vergeOff = natureCache.laid({ ownBase: climate.natureArchive, natureArchive, season: host.season, getNatureArchive, addFlat, lowPolyTrees, wildFlats, pixelTrees, borderNature, vergeOff });
-    // WOD4: THE CAMP AT PRIVATEER'S HOLD (world/worldOfDaggerfall/wodPrivateersHold.js).
-    // DungeonExterior finds the block by name and PrivateersHold.Start
-    // builds the camp in the block's frame: the models with their
-    // colliders, the flats CENTRED where Start sets them, a FireLight over
-    // each fire on the per-light channel with the mod's other lights. The
-    // meshes take the location's climate: they hang off the block, and
-    // DaggerfallLocation.ApplyClimateSettings re-skins every mesh under
-    // it (at its next season or city-lights change; the port stands them
-    // re-skinned). The foes roll on the first exterior frame the block
-    // stands in, as Start runs (standHold).
-    let privateersHold = null;
-    if (holdBlocks.length) {
-      const holdBucket = onFloatingFrame(host.state, ((o) => () => host.state.pixelTranslation(px, py, o))([0, 0, 0]));   // BLOOD1 AUDIT 3: one array a bucket; PERF-COL2: riding the floating origin
-      for (const origin of holdBlocks) {
-        for (const hm of HOLD_MODELS) {
-          const gpu = await getGpuMesh(hm.modelId);
-          if (!gpu) continue;
-          await remapSubMeshes(gpu.subMeshes, texRemap, townClimateArchive, pipeline);
-          const local = multiply(origin, holdModelMatrix(hm));
-          const cpu = cpuModels.get(hm.modelId);
-          const box = transformedAabb(archAabb(hm.modelId, cpu.positions), local);
-          unionBox(box);
-          const entry = { gpu, local, _box: box, _order: hm.modelId };
-          models.push(entry);
-          if (cpu.normals && cpu.uvs) { staticBuilder.add(cpu, local, resolveTexKey); entry._batched = true; }
-          collider.addMesh(key, cpu.positions, cpu.indices, local, holdBucket);   // CreateDaggerfallMeshGameObject's MeshCollider
-          await breather.breathe();
-        }
-        for (const hf of HOLD_FLATS) {
-          const t = await getTexture(hf.archive);
-          if (hf.record >= t.recordCount) continue;
-          addFlat(hf.archive, hf.record, ...centredBase([origin[12] + hf.pos[0], origin[13] + hf.pos[1], origin[14] + hf.pos[2]], billboardSize(t, hf.record)));   // FIELD-GUN20's conversion: the batch is base-anchored
-        }
-        for (const l of holdFireLights()) pixelWodLights.push({ x: origin[12] + l.pos[0], y: origin[13] + l.pos[1], z: origin[14] + l.pos[2], range: l.range, color: l.color });
-      }
-      privateersHold = { origins: holdBlocks.map((o) => [o[12], o[13], o[14]]), state: { rolled: false, foes: [], gone: false } };   // a carried roll replaces it at publish (m4)
-    }
-
     // the pixel's wide faces (a World of Daggerfall massif's rocks) in their tree now, once every mesh of the
     // pixel's bucket is in - inside the build, never raised by the first query of a frame in play
     collider.settle(key);
@@ -1116,7 +1071,7 @@ export function createPixelBuild(host) {
     }) : null;
     if (siegeField) siegeFieldsByTown.set(dfLocation?.mapTableData?.mapId, { key, px, py, field: siegeField });
     const tuoHalls = tuoHallsOf(dfLocation, locBlocks);   // the town's guild halls, for their banners
-    const wodKept = adoptWodCarry(key, wodSpawners, privateersHold);
+    const wodKept = adoptWodCarry(key, wodSpawners);
     const wodLife = wodKept.life ?? {};   // L1-3: this terrain's identity - kept across a rebuild or a pool, new on a promote
     if (!wodKept.life) wodForgetPeerSites(key);   // AUDIT WOD7: a fresh promote's markers are its own again
     if (_building.get(key) === made) _building.delete(key);   // BUILD-FAIL1: the entry owns them from here
@@ -1145,7 +1100,7 @@ export function createPixelBuild(host) {
       _bed: bed,   // WATER-NEXT 2: the bed, for the cap's re-index (dwWaterSurface) and its re-carve (dwRecarve)
       groundNormals: labGrass && stride === 1 ? normals : null,   // GRASS-LIT2: the near grid's vertex normals - the grass reads its slope off them; AUDIT B1: only where there is grass (200 KB a pixel)
       population, locOrigin, personBatches,   // T2 towns
-      lefay: lefaySpot,   // the monument's spot, location frame (locOrigin + its x, z) - null off Privateer's Hold
+      lefay: lefaySpot,   // the monument's spot, location frame (locOrigin + its x, z) - null off Gothway Garden
       merchantYards: yardSites,   // the Stable's and the Wagon Yard's sites, location frame - null off a city or a town
       portSites,   // SHIPYARDS: the shipyard's and the lighthouse's sites, location frame - null off a port town
       wardenTown: dfLocation && isWardenTown(dfLocation.mapTableData?.locationType) ? (dfLocation.mapTableData?.mapId ?? 0) >>> 0 : null,   // WARDEN1: a city's, a hamlet's or a village's map id - its watch throws a wagon parked too long on its road, or past its fourth
@@ -1172,7 +1127,6 @@ export function createPixelBuild(host) {
       forest: { base: climate.natureArchive, archive: natureArchive, trees: pixelTrees.filter((t) => forestGroups.has(t.group)), groups: forestGroups },
       lowPolyTrees: lptGroups.length ? { px, py, ox: 0, oy: 0, oz: 0, handles: lptHandles, groups: lptGroups, trees: null, centers: null } : null,   // its 3D trees (gatherNear's set, made near the eye; the frame writes its translation)
       wodSpawners, // WOD2: LoadObject's spawn markers, for WOD3
-      privateersHold,   // WOD4: the camp's block origins and its Start's state, null off the Hold
       arena: arenaOrigin,   // ARENA2: the colosseum's block origin, pixel-local - null off Daggerfall's cell (4,3)
       wodLife,     // AUDIT BRANCH (WoD) L1-3/m1: the terrain's identity, which a late pile and the carry name
       gateClearKey: gateClear?.key ?? null,   // the gate's clearing this pixel was built against (null: none)

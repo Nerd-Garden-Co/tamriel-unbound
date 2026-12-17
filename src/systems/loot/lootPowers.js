@@ -69,7 +69,7 @@ import { setsDueling } from '../sigil/sigilSets.js';
 import { addGoldPieces, addItem } from '../inventory.js';
 import { isNight } from '../../world/worldClock.js';
 import { hudText } from '../notify.js';
-import { healMine, manaMine, _resetPlayerHealForTests } from '../playerHeal.js';   // SERPENT-SET: the one heal a power gives, below this file and the sets'
+import { healMine, manaMine, localHealsRefused, _resetPlayerHealForTests } from '../playerHeal.js';   // SERPENT-SET: the one heal a power gives, below this file and the sets'
 import { weaponSkillUsed } from '../../characters/weapons.js';
 import { SKILLS } from '../skills.js';
 import { friendlyProtected } from '../../combat/playerWeapon.js';
@@ -510,6 +510,7 @@ const READY = Object.freeze({
  *  recovery that ran out with its power still worn. */
 export function lootRound(entity) {
   if (!mine(entity)) return;
+  if (localHealsRefused()) { readyLines(entity); return; }   // online the server pays the round on its own sheet (partd regen.rs)
   const hist = powerKind(entity, 'regen');
   if (hist && entity.maxHealth > 0 && entity.health > 0 && entity.health < entity.maxHealth) {
     healMine(entity, (entity.maxHealth * (share(entity) < 0.5 ? hist.low : hist.pct)) / 100);
@@ -521,6 +522,10 @@ export function lootRound(entity) {
     && !(hasSpecialAbility(entity.career, SPECIAL_ABILITY.NoRegenSpellPoints) && !restIgnoresNoRegen())) {
     gainMana(entity, (entity.maxMagicka * (entity.magicka < entity.maxMagicka / 2 ? well.low : well.pct)) / 100);
   }
+  readyLines(entity);
+}
+/** The round's "ready again" lines, said once a recovery has run its time while its power is still worn. */
+function readyLines(entity) {
   if (!_s.recovering.size) return;
   const now = _now();
   for (const k of [..._s.recovering]) {

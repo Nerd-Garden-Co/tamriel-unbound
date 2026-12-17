@@ -50,7 +50,7 @@ import { t } from '../systems/textManager.js';   // CHAT-TRADE: the new tabs' an
  *  and is put on it by the host while it has something to say - the Party tab while the player sits in a party
  *  (ChatLog.setShown). `peekAll` (CHAT-W): a line on this tab stands over the world whatever tab the chat opens on -
  *  a party's line is said to the player, where every other tab's is said to a room they happen to be in. */
-/** @typedef {{ id: string, label: string, room: string|null, link: boolean, hint: string, hidden?: boolean, peekAll?: boolean }} ChatTabRow */
+/** @typedef {{ id: string, label: string, room: string|null, link: boolean, hint: string, hidden?: boolean, peekAll?: boolean, readOnly?: boolean }} ChatTabRow */
 /** @type {ReadonlyArray<ChatTabRow>} */
 export const CHAT_TABS = Object.freeze([
   Object.freeze({ id: 'world', label: 'World', room: CHAT_WORLD_ROOM, link: true, hint: 'Everyone online' }),
@@ -70,7 +70,14 @@ export const CHAT_TABS = Object.freeze([
   // `ch: 'guild'` and reach the guild's members online alone, and the tab is on the bar while the character is in one
   Object.freeze({ id: 'guild', label: 'Guild', room: null, link: false, hint: 'Your guild alone', hidden: true, peekAll: true }),
   Object.freeze({ id: 'local', label: 'Local', room: null, link: false, hint: 'Those near enough to hear you - speak in character here, and put an aside out of character in (( ))' }),
+  // EVENTS: what the world says to me - quest words, notices, the server's and the Dungeon Master's lines - on a tab of
+  // their own, so a channel carries only what players said; nothing is typed here and no socket rides it
+  Object.freeze({ id: 'events', label: 'Events', room: null, link: false, readOnly: true, get hint() { return t('net.chat.eventsHint', 'What happens in the world - quests, notices and the server\'s news'); } }),
 ]);
+/** EVENTS: the tab every line the world says goes to. */
+export const EVENTS_TAB = 'events';
+/** EVENTS: a line said on the Events tab is refused - nobody reads a typed line there. */
+export const eventsReadOnlyText = () => t('net.chat.eventsReadOnly', 'The Events tab is the world\'s - say your line on another tab.');
 /** CHAT-CHAN: how long the player must stand in another region before the Region tab moves to its channel, ms - a
  *  walk along a border is not a churn of sockets. The first region is joined at once. */
 export const CHAT_REGION_HOLD_MS = 5000;
@@ -88,14 +95,19 @@ export function nextRegionRoom(hold, want, current, now, holdMs = CHAT_REGION_HO
 export const regionJoinedText = (place) => `Region channel: ${place}.`;
 /** CHAT-CHAN: the Party and Region tabs on a relay from before the channels (CHAN_RELAY_MIN) - neither can be said. */
 export const CHAN_OLD_RELAY_TEXT = 'This channel needs the server\'s next update.';
+export const chanOldText = () => t('net.chat.chanOld', CHAN_OLD_RELAY_TEXT);
 /** DICE1: a roll asked of a relay from before the dice (ROLL_RELAY_MIN) - it would close the socket on the frame. */
 export const ROLL_OLD_RELAY_TEXT = 'Dice need the server\'s next update.';
+export const rollOldText = () => t('net.chat.rollOld', ROLL_OLD_RELAY_TEXT);
 /** EMOTE1: an action said to a relay from before them (EMOTE_RELAY_MIN) - it would say the words bare. */
 export const EMOTE_OLD_RELAY_TEXT = 'Actions need the server\'s next update.';
+export const emoteOldText = () => t('net.chat.emoteOld', EMOTE_OLD_RELAY_TEXT);
 /** CHAT-LANG: the Language tab on a relay from before the language channels (LANG_RELAY_MIN). */
 export const LANG_OLD_RELAY_TEXT = 'Language channels need the server\'s next update.';
+export const langOldText = () => t('net.chat.langOld', LANG_OLD_RELAY_TEXT);
 /** CHAT-LANG: the Language tab's word while no language is chosen. */
 export const NO_LANG_TEXT = 'Choose a language channel: /lang de, /lang en ... (/lang lists them).';
+export const noLangText = () => t('net.chat.noLang', NO_LANG_TEXT);
 /** CHAT-LANG: the Language tab's line when it moves - which channel it is now. */
 export const langJoinedText = (name) => `Language channel: ${name}.`;
 /** CHAT-TRADE: the channels a player joins and leaves by choice - each its tab id, its name, the pref that keeps the
@@ -130,8 +142,10 @@ export function mentions(text, name) {
 }
 /** GUILD1c: the Guild tab on a relay from before the guild's channel - the World link's welcome said so. */
 export const GUILD_OLD_RELAY_TEXT = 'The guild channel needs the server\'s next update.';
+export const guildOldText = () => t('net.chat.guildOld', GUILD_OLD_RELAY_TEXT);
 /** GUILD1c: the Guild tab's word while the character is in no guild. */
 export const NO_GUILD_TEXT = 'You are not in a guild.';
+export const noGuildText = () => t('net.chat.noGuild', NO_GUILD_TEXT);
 /** CHAT-CHAN: how far a Local line carries, scene units - the distance a peer's NAME is drawn at (net/remotePlayers.js
  *  NAME_RANGE; a pin holds them equal): whoever you can read over a head can hear you, and nobody further. */
 export const CHAT_SAY_RANGE = 60;
@@ -226,14 +240,17 @@ export function findLines(tabs, query) {
   return [...out.values()].sort((a, b) => a.seq - b.seq);
 }
 
+/** A CHAT_TABS row made into the log's live tab: its lines, its counts, on the bar unless hidden. @param {ChatTabRow} t */
+const tabOf = (t) => ({ id: t.id, label: t.label, room: t.room, link: t.link !== false, hint: t.hint ?? '', place: null, messages: [], unread: 0, pings: 0, shown: t.hidden !== true, peekAll: t.peekAll === true || t.id === EVENTS_TAB, readOnly: t.readOnly === true });
+
 export class ChatLog {
   constructor({ tabs = CHAT_TABS, keep = CHAT_KEEP, now = () => Date.now() } = {}) {
-    this.tabs = tabs.map((t) => ({ id: t.id, label: t.label, room: t.room, link: t.link !== false, hint: t.hint ?? '', place: null, messages: [], unread: 0, pings: 0, shown: t.hidden !== true, peekAll: t.peekAll === true }));
+    this.tabs = tabs.map(tabOf);
     /** PING1: the player's own name, set by the host (a line naming it with an @ is a ping); '' pings nobody. */
     this.self = '';
     /** PING1: the newest pinging line's seq - the host's alert sounds when it moves (0: none yet). */
     this.pingSeq = 0;
-    this.active = this.tabs.find((t) => t.shown)?.id ?? null;
+    this.active = this.tabs.find((t) => t.shown && !t.readOnly)?.id ?? this.tabs.find((t) => t.shown)?.id ?? null;
     this.open = false;        // the panel's state, as the log counts unread by it
     this.version = 0;         // bumps on every change the panel would show; the panel repaints on a new number, never per frame
     this._keep = Math.max(1, keep | 0);
@@ -242,6 +259,17 @@ export class ChatLog {
   }
 
   tab(id) { return this.tabs.find((t) => t.id === id) ?? null; }
+
+  /** F5: a later builder's tab (STAFF_TAB_ROW) appended in CHAT_TABS's shape, idempotent by id; answers the tab. @param {ChatTabRow} row */
+  addTab(row) {
+    const had = row?.id ? this.tab(row.id) : null;
+    if (had || !row?.id) return had;
+    const tab = tabOf(row);
+    this.tabs.push(tab);
+    if (!this.active && tab.shown && !tab.readOnly) this.active = tab.id;
+    this.version++;
+    return tab;
+  }
 
   /** CHAT-CHAN: a tab's channel moved (the Region tab, as the player crosses into another region) - its room, and the
    *  PLACE the channel is (the region's name, which the bar's hover, the roster's head and the host's line say; the
@@ -290,11 +318,26 @@ export class ChatLog {
    *  event), and it is one line in every count: the same object on each tab, so the peek draws it once, and unread on
    *  the ACTIVE tab alone, so the Chat button's number is the lines that arrived, not the lines times the tabs. */
   pushAll(fields = {}) {
+    const events = this.tab(EVENTS_TAB);
+    if (events) return this.pushEvent(fields);
     const line = this._line({ ...fields, system: true }, null);
     if (!line) return null;
     for (const tab of this.tabs) this._keepOn(tab, line);
     const active = this.tab(this.active);
     if (active && !this.open) active.unread++;
+    this.version++;
+    return line;
+  }
+
+  /** EVENTS: a line the world says (a quest's words, a notice, the server's or the Dungeon Master's) kept on the Events
+   *  tab alone, counted unread there, and peeked whatever tab the chat opens on - it is said to me, not to a room. */
+  pushEvent(fields = {}) {
+    const tab = this.tab(EVENTS_TAB);
+    if (!tab) return this.push(this.active, { ...fields, system: true });
+    const line = this._line({ ...fields, system: true }, null);
+    if (!line) return null;
+    this._keepOn(tab, line);
+    if (!(this.open && this.active === EVENTS_TAB)) tab.unread++;
     this.version++;
     return line;
   }
@@ -350,7 +393,7 @@ export class ChatLog {
     if (!shown) {
       tab.unread = 0; tab.pings = 0;
       if (this.active === id) {
-        this.active = this.tabs.find((t) => t.shown)?.id ?? null;
+        this.active = this.tabs.find((t) => t.shown && !t.readOnly)?.id ?? this.tabs.find((t) => t.shown)?.id ?? null;
         if (this.open && this.active) this.markRead(this.active);
       }
     }
@@ -405,8 +448,7 @@ export class ChatLog {
    *  together. A room's line is that room's: the others say they have
    *  news with their badge. A party member's "help" still cannot wait on
    *  one - it is said to this player, not to a room they are in - and
-   *  the panel marks it with its tab's name (`line.tab`). A line kept on
-   *  every tab (pushAll) is one line here. */
+   *  the panel marks it with its tab's name (`line.tab`). A pushAll line goes to the Events tab alone (EVENTS) and is peeked from there. */
   peek({ count = CHAT_PEEK, fade = CHAT_FADE_MS } = {}) {
     const now = this._now();
     const out = [];

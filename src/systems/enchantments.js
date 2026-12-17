@@ -63,11 +63,20 @@ import { applyDressStanding } from './clothingStanding.js';   // the clothing re
 import { ENCHANTMENT_TYPES } from '../formats/magicDef.js';
 import { SOCIAL_GROUP_COUNT } from '../formats/factionFile.js';   // AUDIT 63 F6: PlayerEntity.cs:128-129 sizes reactionMods at socialGroupCount = 11
 import { regenBarred } from './courtRules.js';   // the Burning Court keeps no regeneration
-import { refuseLocalHeal } from './playerHeal.js';
+import { applyHeal, healsServed, HEAL, refuseLocalHeal } from './playerHeal.js';
 import { ITEM_TEMPLATES, templateByIndex, mendOrder, mintCondition, TRANSPORT_HORSE, TRANSPORT_SMALL_CART } from './item/itemTemplates.js';   // the mend order's one home, and the smith's refusal
 import { WEAPONS } from '../characters/weapons.js';   // MEND-WORN / MEND-ARMOUR: a tick is the classic Dagger's share
 import { repoolWeapon } from './conditionRepair.js';   // a weapon on its row's pool moves before a mend on the pool, as before a wear
 import { creditOwnMend } from './item/foundMark.js';   // the ring is its wearer's own mend: a third of it past a found piece's mark sells
+
+/** A worn enchantment's heal of `n` points: a foe or ally takes it here; the player's goes through the one heal door
+ *  (offline here, online queued to the server, clamped by its `worn` rows), or is refused with no server door. */
+function wornHeal(entity, n) {
+  if (!(n > 0)) return;
+  if (!entity.isPlayer) { entity.health = Math.min(entity.maxHealth, entity.health + n); return; }
+  if (!healsServed()) { refuseLocalHeal('worn'); return; }
+  applyHeal(entity, HEAL.WORN, { health: n, queued: true });
+}
 export { ENCHANTMENT_TYPES };
 
 /** EnchantmentSettings.ClassicType (DaggerfallUnityItem.cs:1316-1320).
@@ -539,7 +548,7 @@ const REGISTRY = new Map([
       const regen = param === 0
         || (param === 2 && (ctx?.inDarkness?.() ?? false))
         || (param === 1 && (ctx?.inSunlight?.() ?? false));
-      if (regen && entity.health < entity.maxHealth && !(entity.isPlayer && refuseLocalHeal('worn'))) entity.health = Math.min(entity.maxHealth, entity.health + 1);
+      if (regen && entity.health < entity.maxHealth) wornHeal(entity, 1);
     },
   }],
   /** VampiricEffect.cs - two params. AtRange (0): every 4 rounds drain
@@ -554,12 +563,12 @@ const REGISTRY = new Map([
       const nearby = ctx?.nearbyFoes?.(VAMPIRIC_DRAIN_RANGE) ?? [];
       for (const foe of nearby.filter((n) => !n.spared)) {   // AUDIT NAV2 F55: the player's own harm passes a shipmate and a town's defender by (the host's rows say which) - the drain too, and the wearer takes nothing of theirs
         foe.hurt?.(1, { fromPlayer: false });   // AUDIT NAV2 F55: DFU writes CurrentHealth and raises no attack (no HandleAttackFromSource) - as the player's blow the drain woke the area (a prize's yielded men) and turned a drained ally on the wearer
-        if (!(entity.isPlayer && refuseLocalHeal('worn'))) entity.health = Math.min(entity.maxHealth, entity.health + 1);
+        wornHeal(entity, 1);
       }
     },
     strikes({ param, entity, damage }) {
       if (param !== 1) return null;
-      if (!(entity.isPlayer && refuseLocalHeal('worn'))) entity.health = Math.min(entity.maxHealth, entity.health + damage);
+      wornHeal(entity, damage);
       return null;
     },
   }],

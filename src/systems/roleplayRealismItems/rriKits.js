@@ -23,7 +23,7 @@ import { classicCastingCost } from '../spellcost.js';
 import { BUILDING_TYPES } from '../../world/buildingNames.js';
 import { LOOT_CONTAINER_TYPES } from '../sceneCache.js';
 import { rriModule } from './rriItems.js';
-import { localHealsRefused, localHealRefusal } from '../playerHeal.js';
+import { healsServed, applyHeal, HEAL, localHealRefusal, serverHealStands } from '../playerHeal.js';
 import { liveStat } from '../statMods.js';
 import { equipTableOf, equipItem } from '../equip.js';
 import { getItemHands, ITEM_HANDS } from '../../characters/equipTable.js';   // a two-hander's handling
@@ -322,17 +322,28 @@ export function onShopShelfStocked(items, { buildingType, quality = 0, container
  *  collection, as the C# does (`if (collection != null)`), and answers
  *  true either way - the click is consumed. The port's shape is the
  *  result useItem hands its window. */
-export function useBandage(item, collection, { entity = null } = {}) {
+export function useBandage(item, collection, { entity = null, onDrank = null } = {}) {
   if (!rriModule('bandaging')) return null;   // the handler is registered only under bandaging (InitMod :93) - off, the ladder's turn
   if (!collection || !entity) return { kind: 'bandaged', healed: 0 };
-  if (localHealsRefused()) return { kind: 'refused', refused: true, text: localHealRefusal() };   // the bandage kept: online the server alone heals me
+  if (!healsServed()) return { kind: 'refused', refused: true, text: localHealRefusal() };   // the bandage kept: online with no server heal door standing
+  const spendOne = () => { const i = collection.indexOf(item); if (i >= 0) { if ((item.stackCount ?? 1) > 1) item.stackCount--; else collection.splice(i, 1); } };
+  if (serverHealStands()) {
+    // online the server reads the stored Medical skill and the stored stack (heal_bandage.go): the bandage leaves this
+    // record and Medical tallies only when it says served; a refusal is said when the answer comes
+    if (_bandaging.has(item)) return { kind: 'drinking', text: null };
+    _bandaging.add(item);
+    applyHeal(entity, HEAL.BANDAGE, { itemId: typeof item.uid === 'string' ? item.uid : '', key: BANDAGE_TEMPLATE, count: 1,
+      onServed: () => { _bandaging.delete(item); spendOne(); tallySkill(entity, SKILLS.Medical, 1); onDrank?.(true, null); },
+      onRefused: () => { _bandaging.delete(item); onDrank?.(false, null); } });   // the refusal's line is the host's
+    return { kind: 'drinking', text: null };
+  }
   const medical = skillValue(entity, SKILLS.Medical);
   const heal = bandageHeal(medical, entity.maxHealth ?? 0);
-  const i = collection.indexOf(item);
-  if (i >= 0) { if ((item.stackCount ?? 1) > 1) item.stackCount--; else collection.splice(i, 1); }
-  entity.health = Math.min(entity.maxHealth ?? entity.health ?? 0, (entity.health ?? 0) + heal);   // PlayerEntity.IncreaseHealth
+  spendOne();
+  applyHeal(entity, HEAL.BANDAGE, { health: heal });   // PlayerEntity.IncreaseHealth
   tallySkill(entity, SKILLS.Medical, 1);
   return { kind: 'bandaged', healed: heal };
 }
+const _bandaging = new Set();   // the bandages whose heal the server has not answered yet: a second press does not ask again
 /** DISC13-B: what the pack's Use button asks (useItem.js usableItem) - off, the handler hands the click back. */
 useBandage.usable = () => rriModule('bandaging');

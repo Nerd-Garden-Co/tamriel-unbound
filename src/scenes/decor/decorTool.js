@@ -97,7 +97,7 @@ import { decorMatrix, decorKeyOf, loadMountPicture, decorMountQuad, decorMountFl
 import { decorIsMount, decorFlatMirrored, decorIsFigure, decorDrawnScale } from '../../net/decorLaw.js';   // AUDIT DECOR-FIGURE C1, C2: a figure's change and its ground
 import { SEAT_HALL_TEXT } from '../../net/townSeatLaw.js';   // SEAT-HALL: the Charter Room's rule, in its words
 import { forgeOffered, PROF_STATIONS, stationColdLine } from '../../ui/professions/profPages.js';   // AUDIT 29 B2; the workbench too
-import { VENDOR_STATION, VENDOR_COLD_LINE } from '../../net/vendorLaw.js';   // a trader, sold only where it trades
+import { VENDOR_STATION, vendorColdLine } from '../../net/vendorLaw.js';   // a trader, sold only where it trades
 /** an online home whose service does not keep a station yet (one from before this) - said, and nothing paid. */
 export const DECOR_STATION_UNKEPT = 'Your home could not keep a station yet - nothing was paid.';
 /** AUDIT HOME-STATIONS S2: the gold went while the station was being made (spent elsewhere mid-write) - nothing paid. */
@@ -1343,7 +1343,7 @@ export function createDecorTool(deps) {
     const want = kind === 'none' ? null : kind;
     if (want !== null && !DECOR_STATIONS.includes(want)) return false;
     if (PROF_STATIONS.includes(want) && !forgeOffered()) { deps.say?.(stationColdLine(want)); return false; }   // AUDIT 29 B2: never sold where it cannot work (nor a workbench)
-    if (want === VENDOR_STATION && (r?.kind !== 'home' || !forgeOffered())) { deps.say?.(VENDOR_COLD_LINE); return false; }   // HOME-VENDOR: nor a trader - WAGONS2 (FINAL AUDIT): and a trader trades in a home alone (worldModes.js openHomeVendor: a caravan or a ship had it paid for, never working)
+    if (want === VENDOR_STATION && (r?.kind !== 'home' || !forgeOffered())) { deps.say?.(vendorColdLine()); return false; }   // HOME-VENDOR: nor a trader - WAGONS2 (FINAL AUDIT): and a trader trades in a home alone (worldModes.js openHomeVendor: a caravan or a ship had it paid for, never working)
     // One change at a time, on the piece as it stands. A second press while the account service was still answering
     // the first paid the licence twice, or, short of twice the gold, wrote the pre-station piece back over the one
     // just paid for; and the panel's piece is a snapshot of an earlier frame. The piece's one queue of writes

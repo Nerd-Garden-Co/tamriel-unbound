@@ -6,6 +6,8 @@
 import { enemyDisplayName } from '../characters/enemy/enemyBasics.js';
 import { CHAMPION_TRAITS } from '../systems/champions.js';
 import { foeTitle } from '../systems/foeTitle.js';
+import { rbRowOfSite } from '../net/regionBoss/rbRoster.js';
+import { t } from '../systems/textManager.js';
 
 /** The row's foe_state words the partition sends (its rows: 2 is the tick a swing landed, 4 the dead). */
 export const FOE_STATE = Object.freeze({ IDLE: 0, ALERT: 1, ATTACK: 2, DEAD: 4 });
@@ -14,7 +16,10 @@ export const FOE_FLAG = Object.freeze({ ELITE: 1, QUEST: 2, COMPANION: 4, CORPSE
 /** A projectile row's proj_kind. */
 export const PROJ_KIND = Object.freeze({ ARROW: 1, SPELL: 2 });
 
-/** @typedef {{ type: number, health: number, maxHealth: number, state: number, level: number, seed: number, champion: number, revenant: string, flags: number, home: string, target: string, windupTick: number, castCount: number, castSpell: number, castElement: number }} FoeWords */
+/** The row's foe_gender words: the pool record's pick. */
+export const FOE_GENDER = Object.freeze({ UNSAID: 0, MALE: 1, FEMALE: 2 });
+
+/** @typedef {{ type: number, health: number, maxHealth: number, state: number, level: number, seed: number, champion: number, revenant: string, flags: number, home: string, target: string, windupTick: number, castCount: number, castSpell: number, castElement: number, gender: number }} FoeWords */
 
 /** The words of a row, over the words before it: the words a server says once, as the foe enters my interest (its
  *  level, look seed, champion and revenant words, home and full health), are kept when a later row leaves them out.
@@ -37,8 +42,12 @@ export function foeWords(prev, row) {
     castCount: row.castCount ?? 0,
     castSpell: row.castSpell ?? 0,
     castElement: row.castElement ?? 0,
+    gender: keep(row.foeGender, prev?.gender),
   };
 }
+
+/** The sheet a human foe is drawn from: the row's gender, the male sheet while the server says none. */
+export const genderOf = (row, basics) => (basics?.affinity !== 'Human' ? 'unspecified' : row?.foeGender === FOE_GENDER.FEMALE ? 'female' : 'male');
 
 export const isDead = (w) => !!w && (w.state === FOE_STATE.DEAD || (w.flags & FOE_FLAG.CORPSE) !== 0);
 
@@ -79,10 +88,13 @@ export function driveOf(words, latched, { moving = false, clientTick = 0 } = {})
  *  built from the stream alone: its name its kind's, its health the server's. @param {FoeWords} w @param {string} id */
 export function foeEntity(w, id) {
   const trait = w.champion > 0 ? CHAMPION_TRAITS[w.champion - 1] : null;
+  // a region boss's body: its home names the roster row, and the row is the size, the title and the ring (rbBody.js)
+  const boss = rbRowOfSite(w.home);
   return {
     serverFoe: id,
     mobileType: w.type,
-    name: enemyDisplayName(w.type) ?? 'Foe',
+    name: boss ? boss.title : enemyDisplayName(w.type) ?? t('foe.unnamed', 'Foe'),
+    ...(boss ? { regionBoss: { region: boss.region, slot: boss.slot, tier: boss.tier, size: boss.size, title: boss.title, level: boss.level, el: boss.el ?? null } } : {}),
     level: w.level,
     health: Math.max(0, w.health),
     maxHealth: Math.max(1, w.maxHealth || w.health),
@@ -95,4 +107,4 @@ export function foeEntity(w, id) {
 }
 
 /** What the foe is called on every surface: its champion's trait, an elite's word, a revenant's own name. */
-export const foeName = (entity) => String(foeTitle(entity, entity?.name ?? 'Foe'));
+export const foeName = (entity) => String(foeTitle(entity, entity?.name ?? t('foe.unnamed', 'Foe')));

@@ -16,7 +16,7 @@
 // Meshes are fetched on first ask (3.4 MB for the 104 ids the overhauls lay, of the pack's 34), the index once.
 
 import { registerCustomModel, hasCustomModel, customAliasFor } from './customModels.js';
-import { addVendorTextures } from '../systems/textureReplacement.js';
+import { addVendorTextures, preloadTextureRecord } from '../systems/textureReplacement.js';
 import { decodeMeshGeometry } from '../systems/comeSailAway/comeSailAwayModels.js';
 
 export const RMBRP_VENDOR = 'rmb-resource-pack';
@@ -206,7 +206,12 @@ export async function installVendoredPrefabs({ vendor = RMBRP_VENDOR, isOn = () 
         const entry = meshes[prefab.mesh];
         if (!entry) throw new Error(`mesh ${prefab.mesh} is not in meshes.json`);
         const g = decodeMeshGeometry(entry, await binOf(entry.bin));
-        const model = prefabModel(g, prefab, resolveSlots(prefab, runtime, pictures, pictureArchive));
+        const slots = resolveSlots(prefab, runtime, pictures, pictureArchive);
+        // the pictures are registered lazy (an archive's preload never decodes them), and the pipeline uploads a
+        // model's materials synchronously as it lands: a slot's picture not decoded by then went up as the WD3
+        // clear placeholder, drawn opaque - a black rock. Decoded here, per record, before the model is handed over.
+        await Promise.all(slots.filter((s) => s.resolves === 'picture' && s.archive === pictureArchive).map((s) => preloadTextureRecord(s.archive, s.record, s.frame)));
+        const model = prefabModel(g, prefab, slots);
         if (!model) throw new Error('nothing of it is drawable');
         return model;
       } catch (e) {

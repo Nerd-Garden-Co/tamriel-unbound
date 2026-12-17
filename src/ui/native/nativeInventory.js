@@ -925,6 +925,8 @@ export class NativeInventoryWindow {
       // U44: DrinkPotion. The host's cast engine owns it - assigning a
       // bundle needs the player's effect sinks.
       drinkPotion: this.hooks.drinkPotion ?? null,
+      // a restorative bottle drunk online is the server's: a refusal is said in the window when the answer comes
+      onDrank: (served, text) => { if (!served && !this.done && text) this.boxes = [{ rows: [{ text, center: true }] }]; },
       // QuestMachine.GetQuest (:1673) - the use-click block's reach.
       // The same seam the info panel's long name reads.
       getQuest: this.hooks.getQuest ?? null,

@@ -3,6 +3,7 @@
 // every act a POST under the device's session with its own request id (asked again, answered again, never paid twice),
 // every answer `call`'s shape. The service judges by net/sea/seaContractLaw.js; this door carries the asks.
 import { call, storedSession, serviceBase, ACCOUNT_ACT_WAIT_MS } from '../accountClient.js';
+import { cutoverPost } from './seaCutover.js';   // a family the service answers sea-cutover is not asked again this session
 
 export const SEA_PATHS = Object.freeze({
   list: '/v1/sea/contracts/list',
@@ -27,7 +28,7 @@ export function accountSea({ fetch, storage, waitMs = ACCOUNT_ACT_WAIT_MS }) {
     const s = storedSession(storage);
     return s ? call({ fetch: (url, init) => fetch(url, { ...init, signal: wait() }), base: serviceBase(storage), secret: s.secret }, path, body) : { ok: false, error: 'no-session' };
   };
-  return seaDoorOver(post, () => storedSession(storage)?.id ?? null);
+  return seaDoorOver(cutoverPost(post), () => storedSession(storage)?.id ?? null);
 }
 
 /** The same door over any `post` (the harness's stub stands here): every act names the character and a request id. */

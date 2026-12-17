@@ -170,7 +170,7 @@ const MOD_SETTINGS_SHIPPED = Object.freeze({
         default: true,
         get description() {
           return t('mods.worldOfDaggerfall.Enabled.description', 'More to find in the wilderness: bandit camps and forts, ruins, shrines, mountains and rock fields '
-            + 'across the Iliac Bay, with bandits, bears and treasure, and a camp outside Privateer’s Hold.');
+            + 'across the Iliac Bay, with bandits, bears and treasure.');
         },
       }),
       // WOD-PEAKS (the owner of the pyramid massifs in the Wrothgarian Mountains: "i actually would prefer

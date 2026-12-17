@@ -124,6 +124,7 @@ export const PATH_BUDGET_PER_FRAME = 3; // cap findPath (poly A* + funnel) calls
  *  classic stop check's `<=` cannot land on it. Adaptation 1's one
  *  number; the port's, not his. */
 export const PROJECT_MARGIN = 0.05;
+export const GOAL_MOVE_M = 0.5;    // m: a held route serves a goal that moved under this from the one it was solved for (with a corner still ahead); past it, or with no route, the cadence solves again. The server's foes keep the same gate - a corridor is a query (a poly A* and its funnel) and a target that stood still is the common case
 
 /** project-final main.js:236, verbatim: a cell is walkable iff it holds
  *  a walkable, regioned span (or its bit is set in a hydrated map's
@@ -161,8 +162,10 @@ export class EnhancedEnemyAI extends EnemyAI {
     this.navWorld = opts.navWorld ?? makeNavWorld();
     this.navSeed = (opts.navSeed ?? 0) >>> 0;
     this.navGoal = opts.navGoal ?? null;   // INDOOR-WATCH W1: (feet) => the mesh's point a route to an off-mesh goal ends at, or null (_routeOffMesh)
+    this.navDoors = opts.navDoors ?? 'through';   // navmesh.js findPath opts.doors: 'through' (this motor opens or bashes what it meets) | 'unlocked' (a foe that opens no lock - the server's) | 'never'
     // his movement scratch (enemy.js:64), re-homed
     this.path = null; this.pathI = 1; this.repathT = 0; this.pathEpoch = undefined;
+    this.pathGoal = null;   // the goal the held route was solved for (GOAL_MOVE_M)
     this.stuckT = 0; this.lastX = feet[0]; this.lastZ = feet[2];
     this.navBroken = false;
     this._wasFollowing = false;   // AUDIT CC-B5: the route's goal - the leader's or the foe's
@@ -177,14 +180,24 @@ export class EnhancedEnemyAI extends EnemyAI {
    *  feet-space [x, y, z], like this.feet. */
   _repathToward(chf, goal, dt) {
     const world = this.navWorld;
-    if (this.path && world.navEpoch !== undefined && this.pathEpoch !== world.navEpoch) { this.path = null; this.repathT = 0; }
+    if (this.path && world.navEpoch !== undefined && this.pathEpoch !== world.navEpoch) { this.path = null; this.pathGoal = null; this.repathT = 0; }
     if ((this.repathT -= dt) > 0) return false;
+    if (this._routeHoldsFor(goal)) return false;
     if (world.pathBudget-- <= 0) return false;
-    const np = findPath(chf, this.feet, goal) ?? this._routeOffMesh(chf, goal);   // AUDIT 68 S02-motor-flat-y-locate: the real heights pick each endpoint's level (AUDIT 62 F1's locate); y = 0 routed a stacked floor's foe on the level nearest 0
+    const opts = { doors: this.navDoors };
+    const np = findPath(chf, this.feet, goal, opts) ?? this._routeOffMesh(chf, goal, opts);   // AUDIT 68 S02-motor-flat-y-locate: the real heights pick each endpoint's level (AUDIT 62 F1's locate); y = 0 routed a stacked floor's foe on the level nearest 0
     this.navStats.repaths++;
-    if (np) { this.path = np; this.pathI = 1; this.repathT = REPATH_INT; this.pathEpoch = world.navEpoch; }
-    else { this.path = null; this.repathT = REPATH_FAIL; this.navStats.fails++; }
+    if (np) { this.path = np; this.pathI = 1; this.repathT = REPATH_INT; this.pathEpoch = world.navEpoch; this.pathGoal = [goal[0], goal[1], goal[2]]; }
+    else { this.path = null; this.pathGoal = null; this.repathT = REPATH_FAIL; this.navStats.fails++; }
     return true;
+  }
+
+  /** The held route still leads somewhere: solved for a goal under GOAL_MOVE_M (in the plane) from this one, with a
+   *  corner still ahead. A goal that moved further, or a route walked out, lets the cadence solve again. */
+  _routeHoldsFor(goal) {
+    const g = this.pathGoal;
+    if (!g || !this.path || this.pathI >= this.path.length) return false;
+    return Math.hypot(g[0] - goal[0], g[2] - goal[2]) < GOAL_MOVE_M;
   }
 
   /** FIELD BUGS INDOOR-WATCH, AUDIT W1: a goal findPath cannot place - off the mesh past its locate's
@@ -192,9 +205,9 @@ export class EnhancedEnemyAI extends EnemyAI {
    *  closet the erosion kept no floor of. The host's `navGoal` names the mesh's point a route there ends at (the room's
    *  meshPointNear, never through a wall); the route runs to it and its last leg is the straight walk in. No hook, or
    *  no point, or no route to it: null, the classic line. Departure from his repathToward, named: it answered null. */
-  _routeOffMesh(chf, goal) {
+  _routeOffMesh(chf, goal, opts) {
     const on = this.navGoal?.(goal);
-    const p = on ? findPath(chf, this.feet, on) : null;
+    const p = on ? findPath(chf, this.feet, on, opts) : null;
     if (!p) return null;
     this.navStats.offMesh++;
     p.push([goal[0], goal[1], goal[2]]);
@@ -234,7 +247,7 @@ export class EnhancedEnemyAI extends EnemyAI {
       this.collidedSides = !!moveResult.sides;   // DOOR-JAM: and its CollidedSides, for HeightAdjust
       break;
     }
-    this.path = null; this.repathT = 0;
+    this.path = null; this.pathGoal = null; this.repathT = 0;
     this.navStats.stuckFires++;
     return true;
   }
@@ -330,12 +343,12 @@ export class EnhancedEnemyAI extends EnemyAI {
   standAt(feet) {
     this.feet[0] = feet[0]; this.feet[1] = feet[1]; this.feet[2] = feet[2];
     this._standAfresh();
-    this.path = null; this.pathI = 1; this.repathT = 0; this.stuckT = 0; this.lastX = feet[0]; this.lastZ = feet[2];
+    this.path = null; this.pathGoal = null; this.pathI = 1; this.repathT = 0; this.stuckT = 0; this.lastX = feet[0]; this.lastZ = feet[2];
   }
 
   /** WORLD2: the base resume, and the cached path with it - the next pursuit paths from where the puppet stood. */
   resumeLive() {
     super.resumeLive();
-    this.path = null; this.pathI = 1; this.repathT = 0; this.pathEpoch = undefined;
+    this.path = null; this.pathGoal = null; this.pathI = 1; this.repathT = 0; this.pathEpoch = undefined;
   }
 }

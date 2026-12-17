@@ -5,7 +5,7 @@
 -- introduction to the Arena (the Tutorials' `challenges` group). Taken where the line is posted, never sent by a
 -- courier: the Herald's broadsheet is the offer and the word. The act: a bout won in the Arena (`ql act arena-won 1` -
 -- systems/questlines/qlActs.js, a ladder bout of the player's own); the Herald of the Arena stands at its gate in
--- Daggerfall the design notes) and pays the purse where the bout is won, so no Person is placed.
+-- Daggerfall (the design notes) and pays the purse where the bout is won, so no Person is placed.
 -- The giver is unnamed, as the registry's (qlLines.js "the Arena's Herald").
 -- AUDIT QUESTLINES LINES-26: the broadsheet ends on its crier's name - DFU's pack names a quest letter by its last line
 -- (ItemHelper.cs:335-348, itemInfo.js questLetterName); it was "Letter: Somebody always bleeds."

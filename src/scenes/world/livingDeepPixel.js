@@ -439,7 +439,7 @@ export function makeLivingDeepPixel(cx) {
         carryWodSite(p, key, { piles });
       }
     } else {
-      if (p.wodSpawners || p.privateersHold) carryWodSite(p, key, { hold: p.privateersHold?.state ?? null });
+      if (p.wodSpawners) carryWodSite(p, key);
     }
     // P2-slice (items-2): a loose pile dies WITH its pixel - the
     // reference's mid-session collection sweep (CollectLooseObjects);
@@ -454,7 +454,6 @@ export function makeLivingDeepPixel(cx) {
     // tears down every built pixel through this function, which is exactly ClearStreamingWorld's
     // CollectLooseObjects(true).
     if (collectLoose) { cx.cityGuards.collectPixel(key); cx.exteriorFoes.collectPixel(key); }
-    if (collectLoose && p.privateersHold) { p.privateersHold.state.gone = true; for (const f of p.privateersHold.state.foes) cx.exteriorFoes.removeFoe(f); }   // WOD4: the Hold's foes go with the block
     cx.built.delete(key); p.placeHold?.release();   // FIELD BUGS LAST, after its own batches went - what it shared is kept a view's worth of pixels and then freed if no other place holds it (scenes/placeHolds.js)
   }
 

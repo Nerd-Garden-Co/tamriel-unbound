@@ -11,9 +11,9 @@ Fish, and a Basket to Forage for Food."
 Nerd-Garden-Co handed the shipped zip over on 2026-09-28 - "Heres this
 for life skills" - and, asked whether the port has the author's
 permission, answered "Yes, permission" the same day. It is ported 1:1 as
-its own mod the design notes, FORAGE0-FORAGE2), and its
+its own mod (the design notes, FORAGE0-FORAGE2), and its
 tools are to be the online professions' tools
-the design notes, PROF0).
+(the design notes, PROF0).
 
 **Permission: granted. Nerd-Garden-Co holds the author's permission to use and implement this mod in Tamriel Unbound (owner's record 2026-11-27: "permission given for all those mods"). Earlier record: Nerd-Garden-Co confirmed on 2026-09-28 that Harbinger451 gave it ("Yes, permission"); the earlier mod records carry the author's own words or a link in this line..**
 

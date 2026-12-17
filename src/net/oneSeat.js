@@ -18,13 +18,17 @@
 // Pure of the DOM: the channel class is handed in.
 
 /** The channel every tab of this origin shares. */
+import { t } from '../systems/textManager.js';
 export const SEAT_CHANNEL = 'dagger.online.seat';
 /** The line said in the chat when this tab gives the seat up. */
 export const SEAT_NOTICE = 'You went online in another tab, window or device, so this one is offline now. Press "Play online here" to play in this one instead.';
+export const seatNoticeText = () => t('net.oneSeat.notice', SEAT_NOTICE);
 /** The same, short, over the screen (ui/midScreenText.js) - what a player coming back to the tab reads first. */
 export const SEAT_MID_TEXT = 'Online in another tab or device - this one is offline.';
+export const seatMidText = () => t('net.oneSeat.mid', SEAT_MID_TEXT);
 /** The button under the chat while this tab is out: it takes the seat back. */
 export const PLAY_HERE_LABEL = 'Play online here';
+export const playHereLabel = () => t('net.oneSeat.playHere', PLAY_HERE_LABEL);
 
 const mintNonce = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 

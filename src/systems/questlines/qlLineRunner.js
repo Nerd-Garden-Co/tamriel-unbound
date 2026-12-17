@@ -42,7 +42,7 @@ export function createLineRunner(machine, { probe, claims = [], claim = null, re
   let ticks = 0;
   const p = { ...probe, lineDone: (id) => (probe.lineDone ? probe.lineDone(id) : false) || !!state.taken[id]?.done };
 
-  const liveStep = (line) => { for (const q of machine.quests.values()) { if (q.questComplete || q.questTombstoned || isEnding(q)) continue; const at = lineStepOf(q.questName); if (at?.line.id === line.id) return { quest: q, index: at.index }; } return null; };
+  const liveStep = (line) => { for (const q of machine.quests.values()) { if (q.questComplete || q.questTombstoned || isEnding(q)) continue; const at = lineStepOf(q.questName); if (at?.line.id === line.id) return { quest: q, index: at.index }; } for (const s of line.steps) if (machine.holdsDeferredQuest?.(s.quest)) return { quest: null, index: line.steps.indexOf(s) }; return null; };
   const start = (line, index) => {
     const quest = machine.startQuestByName(line.steps[index].quest);
     if (!quest) return null;

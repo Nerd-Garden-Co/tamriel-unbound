@@ -127,7 +127,7 @@ body .rvncard.is-dismiss, body .rvncard.is-release { border-left-color: #6d6a63;
 body .rvncard.is-dismiss .rvncard-kicker, body .rvncard.is-release .rvncard-kicker { color: #b8b0a0; }
 body .rvncard.is-downed { border-left-color: #c9822e; }
 body .rvncard.is-downed .rvncard-kicker { color: #e0a54a; }
-/* RVN12b the design notes 24.2): FEUD's edges - its last stand blood with an ember rim, its signature
+/* RVN12b (the design notes 24.2): FEUD's edges - its last stand blood with an ember rim, its signature
    iron red, a theft amber, a betrayal black; the rest by their kin (decided here): a felling, a festering, its lair
    and a weakness blood; a rout, an unbroken escape and a desertion amber; a Devoted one's warning the companion's */
 body .rvncard.is-laststand { border-left-color: #8c3a32; box-shadow: inset 0 0 0 1px #e0602a; }

@@ -4,7 +4,7 @@ What changed in Tamriel Unbound, newest first, in plain words. A line marked *(s
 servers are updated; the rest arrive with the next game update.
 
 The format is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the numbers are
-[semantic versions](https://semver.org/spec/v2.0.0.html). Every release has an
+[semantic versions](https://semver.org/spec/v2.0.0.html) (the design notes). Every release has an
 entry here before it is tagged, and a feature is named only once it ships.
 
 ## [Unreleased]

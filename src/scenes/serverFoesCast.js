@@ -73,13 +73,24 @@ export function bookWatch(spells) {
  * @param {{ session: any, playerEntity?: any, foes: Map<string, any>, say?: (line: string) => void,
  *   struck?: (F: any, r: any) => void, collider?: any, held?: any, ask?: () => void }} deps
  */
-export function createServerCasts({ session, playerEntity = null, foes, say = () => {}, struck = () => {}, collider = null, held = null, ask = () => {} }) {
+export function createServerCasts({ session, playerEntity = null, foes, say = () => {}, struck = () => {}, collider = null, held = null, ask = () => {}, exterior = () => true }) {
   /** @type {any[]} */
   const sent = [];
   let hello = session?._goHello ?? null;
   /** @type {{n: number, spell: number, cut: boolean, kept: Set<string>}|null} */
   let heard = null;
   let heardN = 0;
+  // the casts the server has not answered yet: while one flies, a row's pool word is older than my spend and waits
+  let pending = 0;
+  const capMagicka = (m) => Math.max(0, Math.min(Number.isFinite(playerEntity?.maxMagicka) ? playerEntity.maxMagicka : m, m));
+  /** The server's word on my spell points (a receipt's, my own row's): the bar follows it both ways, the daemon
+   *  regenerates and spends the pool and nothing here may hold it higher or lower than the server does. */
+  function followMagicka(m) {
+    if (!Number.isFinite(m) || m < 0 || !playerEntity || !Number.isFinite(playerEntity.magicka)) return;
+    playerEntity.magicka = capMagicka(m);
+  }
+  // indoors the server's row is a parked ghost and my casts are local: its pool means nothing there
+  if (session && typeof session === 'object') session.onOwnMagicka = (m) => { if (pending === 0 && exterior()) followMagicka(m); };
 
   const mine = (id) => !!id && (id === session?._ownEntity || id === session?.id);
   function marks() {
@@ -142,6 +153,7 @@ export function createServerCasts({ session, playerEntity = null, foes, say = ()
     const view = range === 0 ? null : session._pose;
     const args = [slot, stdIndexOf(sp), Number.isFinite(view?.yaw) ? view.yaw : 0, Number.isFinite(view?.pitch) ? view.pitch : 0, F?.id ?? ''];
     if (itemId) args.push(itemId);
+    pending++;
     Promise.resolve(session.sendCastIntent(...args))
       .then((r) => settle(c, r), () => settle(c, null));
     const flies = range === 2 || range === 4;
@@ -153,11 +165,13 @@ export function createServerCasts({ session, playerEntity = null, foes, say = ()
     const id = session?.peerCharId?.(mate) ?? null;
     if (!id || !allyCastable(sp)) return false;
     const c = { range: sp.rangeType | 0, gift: true, mate: true, F: null, line: null, bundles: [], healed: 0, applied: false, refused: false, heardN, cured: 0, ...charged(token) };
+    pending++;
     Promise.resolve(session.sendCastIntent(slot, stdIndexOf(sp), 0, 0, id)).then((r) => settle(c, r), () => settle(c, null));
     return { meets: () => false, get refused() { return c.refused; } };
   }
 
   function settle(c, r) {
+    pending = Math.max(0, pending - 1);
     const status = r?.status, reason = (r?.reason ?? 0) | 0;
     c.applied = status === 'APPLIED';
     c.refused = !c.applied;
@@ -166,7 +180,10 @@ export function createServerCasts({ session, playerEntity = null, foes, say = ()
     if (status === 'REJECTED' && reason === CAST_REASON.NO_SPELL && !c.item) ask();   // the book the server judged by is older than mine (a change made off this host's frames, or a save refused since): the save that carries mine goes now
     const m = r?.magicka;
     if (status === 'REJECTED') refund(c, reason, m);
-    if (Number.isFinite(m) && m >= 0 && playerEntity && playerEntity.magicka > m) playerEntity.magicka = m;   // never above the server's pool; a pool the server holds higher waits for the next checkpoint
+    // the receipt's pool is the server's after this spend: down to it always; up to it once no later cast flies, unless
+    // the realm did not serve the cast (WITHHELD, an old daemon's reason 0): then the local cast stands as it was charged
+    const served = status !== 'REJECTED' || (reason !== 0 && reason !== RECEIPT_REASON.WITHHELD);
+    if (Number.isFinite(m) && m >= 0 && playerEntity && (playerEntity.magicka > m || (served && pending === 0))) followMagicka(m);
     const word = wordFor(c, status, reason, r);
     if (word) say(word);
     const at = sent.indexOf(c);

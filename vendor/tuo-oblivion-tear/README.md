@@ -5,7 +5,7 @@ content: existing DFU foes, places and items only.
 
 The storyline that leads to and opens Dagon's Breach (the owner, 2026-11-29: "His calamity event hasn't happened yet
 due to the dagons breach not happening yet, it will happen as a quest line"). One line in the drop-in format
-the design notes), `Questlines/oblivion-tear/`: `line.json` and eight step scripts QLOT01-08.
+(the design notes), `Questlines/oblivion-tear/`: `line.json` and eight step scripts QLOT01-08.
 The loader globs it like any pack's; the storyline harness runs it (`node tools/questOnlineValidate.mjs --storyline
 vendor/tuo-oblivion-tear/Questlines/oblivion-tear`); its hold is pinned by test/held/oblivion_tear_held.test.js and
 the Rust twin in crates/tuo-stages/src/quest_host/questlines.rs.
@@ -33,14 +33,14 @@ held.rs) starts the step of itself; no file here changes. The harness's `--lift`
 8. The Door Reopens - the Scions' remnant pays Dagon's price and the sealed door tears: the Oblivion Tear, the first of
    the burning doors. The Gates arc's omens begin; a Master Conjurer of Wayrest starts asking (the Burning Doors).
 
-## Lore boundaries kept (the design bundle's lore design notes, read as a proposal, not canon)
+## Lore boundaries kept (the design bundle's lore the design notes, read as a proposal, not canon)
 
 - Set in 3E 405 in the Iliac Bay; nothing of later games, no Mythic Dawn, no Oblivion Crisis made inevitable.
 - The Scions of the Razor are the local Dagon cult; Ysolde Marnhel's "faithful" (the Burning Doors) are what the
   Guild will call them. The Wardkeepers of the Liminal Seal are a containment order of priests, mages and scholars
   with no universal jurisdiction - their authority is a temple's hospitality and an old oath.
 - The Covenant of Red Ash is told by its own Order as its founding story and doubted in the same breath; no Prince is
-  shown keeping it. The Oblivion Tear is one local door reopened from within (the design notes's Rev 1.2 hook), never the
+  shown keeping it. The Oblivion Tear is one local door reopened from within (the design notes' Rev 1.2 hook), never the
   Dragonfires, never a canonical city, never a continent.
 - Rumour and fact are kept apart in the text ("they say", "the Scions call it").
 

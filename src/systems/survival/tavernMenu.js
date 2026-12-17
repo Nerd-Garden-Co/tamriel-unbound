@@ -50,8 +50,9 @@ import { drinkAtSource } from './items.js';   // INN-WATER: the fountain's own l
 import { CLIMATES, REGION_NAMES } from '../../formats/mapsFile.js';   // MENU-CLIMATE: the menus keyed by the enum's names; AUDIT C&C I8: and the regions by theirs
 import { essentialPrice } from '../shopStock.js';   // ESSENTIALS-HALF: online, the menu costs half
 import { getHolidayId, HOLIDAYS } from '../holidays.js';   // AUDIT C&C I8: Drinks_OnItemPicked's holidays, GetHolidayId's
+import { feastRuns } from '../../net/liveEvents.js';   // a feast the server runs (New Life, Harvest's End and the rest) frees the rows as the holiday does
 import { maxFatigue, FATIGUE_MULTIPLIER } from '../statMods.js';   // AUDIT C&C I6: the drink's fatigue, in the pool's own units
-import { refuseLocalHeal } from '../playerHeal.js';
+import { refuseLocalHeal, healsServed, applyHeal, HEAL } from '../playerHeal.js';
 
 /** AUDIT C&C I8: regionMenuDay's FIRST switch, over PlayerGPS.CurrentRegionIndex - the mod's own six keys by REGION
  *  ("0 = Balfiera, 1 = North, 2 = NorthEast, 3 = South, 4 = SouthEast, 5 = Orisium and Wrothgarian", its comment), read
@@ -231,10 +232,10 @@ export function tavernMenu({ climateIndex = 232, regionIndex = -1, quality = 5, 
   const drinks = TAVERN_DRINKS[DRINK_MENUS[tier][key]].map((k, i) => ({ ...k, strength: DRINK_ALCOHOL[tier][i] }));
   const water = innWaterPrice(drinks);   // INN-WATER: first under the header, the kitchen shut or open
   rows.push({ text: `${String(cost(water)).padStart(2)} gold   ${TAVERN_MENU_TEXT.water}`, kind: 'water', name: TAVERN_MENU_TEXT.water, price: cost(water) });   // ESSENTIALS-HALF: the water too
-  const holiday = Number.isFinite(minutes) && FREE_DRINK_HOLIDAYS.includes(getHolidayId(minutes, regionIndex));   // AUDIT C&C I8: the player's region, as the mod asks
+  const holiday = (Number.isFinite(minutes) && FREE_DRINK_HOLIDAYS.includes(getHolidayId(minutes, regionIndex))) || feastRuns();   // AUDIT C&C I8: the player's region, as the mod asks; or the server's feast
   for (const [i, k] of drinks.entries()) {
     const price = holiday && i >= FREE_DRINK_FROM && k.price > FREE_DRINK_OVER ? 0 : k.price;
-    rows.push({ text: `${String(cost(price)).padStart(2)} gold   ${k.name}`, kind: 'drink', name: k.name, price: cost(price), strength: k.strength });
+    rows.push({ text: `${String(cost(price)).padStart(2)} gold   ${k.name}`, kind: 'drink', name: k.name, price: cost(price), strength: k.strength, index: i });
   }
   return { rows, closed, closedText, key, tier, list };
 }
@@ -319,10 +320,16 @@ export function tavernDrink(s, strength, { endurance = 50, rules = HARD_RULES } 
 /** AUDIT C&C I6: what a drink gives the body - its fatigue in points (IncreaseFatigue(n, true): FATIGUE_MULTIPLIER of
  *  the pool's own units a point) and its magicka, each up to its pool (DaggerfallEntity's own clamp, the hosts' restore
  *  sinks'). Both windows call it after the quarter hour, as TavernDrink passes the time first. */
-export function tavernRefresh(entity, r) {
+/** The server's key for a drink row (heal_drink.go): tier<<8 | menu<<4 | the row's place in its tier's list. */
+export const DRINK_TIERS = Object.freeze({ low: 0, mid: 1, high: 2 });
+export const DRINK_MENU_KEYS = Object.freeze({ n: 0, ne: 1, s: 2, se: 3, b: 4, o: 5 });
+export const drinkHealKey = (tier, key, index) => ((DRINK_TIERS[tier] ?? 0) << 8) | ((DRINK_MENU_KEYS[key] ?? 0) << 4) | (Math.max(0, index | 0) & 0xF);
+export function tavernRefresh(entity, r, { key = 0, served = false, onRefused = null } = {}) {
+  // a drink the server serves gives its fatigue and magicka on the receipt alone (heal_drink.go): nothing here, once
+  if (served) { applyHeal(entity, HEAL.DRINK, { magicka: r?.magicka ?? 0, key, onRefused }); return; }
   if (r?.fatigue > 0) entity.fatigue = Math.min(maxFatigue(entity), (entity.fatigue ?? 0) + r.fatigue * FATIGUE_MULTIPLIER);
-  if (r?.magicka > 0 && refuseLocalHeal()) return;   // online the drink's magicka is the server's to give; its thirst and fatigue stand
-  if (r?.magicka > 0) entity.magicka = Math.min(entity.maxMagicka ?? Infinity, (entity.magicka ?? 0) + r.magicka);
+  if (r?.magicka > 0 && !healsServed()) { refuseLocalHeal(); return; }   // online with no server heal door: its thirst and fatigue stand, its magicka does not
+  if (r?.magicka > 0) applyHeal(entity, HEAL.DRINK, { magicka: r.magicka, key });   // here offline; online the server's table (heal_drink.go)
 }
 /** ShitFaced's morning: the counter down to a hangover's worth, and the night - the minutes to six.
  *  AUDIT C&C I4: SIX ON THE SKY. The night ran to six on the minute the windows handed, the CHARACTER's own clock

@@ -53,6 +53,7 @@ import { heraldryOf } from '../../net/heraldryLaw.js';   // GUILD1d: a hall's he
 import { layoutStampOfMapId, CLASSIC_LAYOUT } from '../layoutPins.js';   // WD3: a home is bought in its town's layout
 import { goldSum as gold, EMPIRE_ACCOUNT_WORDS } from '../homeWords.js';   // HOME-PRICE: every sum with its thousands; online, the Empire's account (EMPIRE-ACCOUNT)
 import { walletReserve, REALM_DEED_BUYBACK_MAX } from '../../net/realm/realmGoldLaw.js';   // MARKET-AUDIT: a refusal gives back exactly what the payment took
+import { t } from '../textManager.js';
 import {
   HOME_VOTE_UP, HOME_VOTE_DOWN, homeScoreOf, homeMyVoteOf, homeShunned, homeShunnedInsiderLine, homeVotesLine, HOME_SHUNNED_LINE,
 } from '../../net/homeVoteLaw.js';   // HOME-VOTE: a town's word on a player's house
@@ -210,9 +211,10 @@ export const homeBelongsLine = (home) => `This belongs to ${home.hall ? home.hal
 /** The hover's line under a house anyone may buy. */
 export const homeForSaleLine = (price) => `Can be your home: ${gold(price)} gold`;
 /** The offer at the door. */
-export const homeOfferLines = (price) => ['This house can be your home.', `It costs ${gold(price)} gold, from your purse and ${EMPIRE_ACCOUNT_WORDS}.`, 'Buy it?'];
+export const homeOfferLines = (price) => [t('home.offer.canBe', 'This house can be your home.'), t('home.offer.costs', 'It costs {gold} gold, from your purse and {account}.', { gold: gold(price), account: EMPIRE_ACCOUNT_WORDS }), t('home.offer.buy', 'Buy it?')];
 export const HOME_BOUGHT_LINE = 'This house is your home now. Only you can enter it until you say otherwise.';
-export const homeShortLine = (price) => `You need ${gold(price)} gold, in your purse and ${EMPIRE_ACCOUNT_WORDS} together.`;
+export const homeBoughtLine = () => t('home.bought', HOME_BOUGHT_LINE);
+export const homeShortLine = (price) => t('home.short', 'You need {gold} gold, in your purse and {account} together.', { gold: gold(price), account: EMPIRE_ACCOUNT_WORDS });
 /**
  * HOME2 (Nerd-Garden-Co: "We need to ensure any house can be bought"; offered the door's offer on any click but Steal, with "our
  * tooltip implementation"): THE DOOR'S VERBS ON THE PLAQUE. HOME1 offered a house only to a click in Info mode, a
@@ -357,7 +359,9 @@ export const HALL_BOARD_COLD = "The guild's board cannot be read now.";
 /** SEASON1 part three (Seats-Arc 9.2): a seat's palace shelves, over the cursor - and what they say where the Chronicle
  *  cannot be read (offline, the seats shut). */
 export const HALL_OF_RECORDS_TEXT = 'Hall of Records';
+export const hallOfRecordsText = () => t('seat.records.title', HALL_OF_RECORDS_TEXT);
 export const HALL_OF_RECORDS_SHUT = 'The Hall of Records cannot be read now.';
+export const hallOfRecordsShutText = () => t('seat.records.shut', HALL_OF_RECORDS_SHUT);
 /** GUILD1d: a hall's chest pressed where the Guild tab cannot open. GUILD2b: the chest is the guild's vault now. */
 export const HALL_CHEST_SHUT = "The guild's chest is the guild's vault - open the Guild tab of the Social panel to reach it.";
 

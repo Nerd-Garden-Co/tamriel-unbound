@@ -38,7 +38,7 @@
 
 import { CLIMATE_INDICES } from '../travel/travel.js';   // {0,0,0,1,2,3,4,5,5,5} by (climate - Ocean) - TravelTimeCalculator.cs:30, the same map WeatherManager.cs:432 spends
 import { CLIMATES, CLIMATE_BASE_TYPES, getWorldClimateSettings } from '../../formats/mapsFile.js';
-import { seasonValue, dateFromClassicMinutes } from '../gameDate.js';
+import { seasonAt } from '../gameDate.js';   // WEATHER-COORD: the season reader (the served season online, the calendar's offline)
 import { skyMinuteOfEvent } from '../skyCalendar.js';   // TIME1: the rolls walk the event clock; their season is the sky's
 import { WEATHER_TYPES } from '../../world/weather.js';
 import { seededRng } from '../wind/wind.js';   // CLK2: the evolution's own generator - never the classic lane's sequence
@@ -316,9 +316,29 @@ export function overGround(word, climateIndex, nowMinutes) {
   if (word === WEATHER_ENUM.snow) return snowy ? word : WEATHER_ENUM.rain;   // SNOWLESS1: no snow falls on a ground that wears none
   return snowy ? WEATHER_ENUM.snow : word;   // TIME1: the ground the sky's season dresses   // an unknown climate takes the default's ground, as the terrain does
 }
+// WEATHER-COORD: THE SERVER'S WORD. On the Go lane the coordinator says the sky for the player's zone and region
+// (net/weatherWord.js resolveWeather); while one stands, every write of the sim's word - the day roll's drain, the
+// field's and the map's samples, a respawn - lands it instead, so nothing local can wear another sky. Null offline
+// and before the first word: the sim is byte for byte its own.
+let _served = null;
+/** The coordinator's word as an enum, or null. */
+export const servedWeather = () => _served;
+/** Take the server's word (an enum or a name; null hands the sky back to the sim). The ground law applies as it does
+ *  to a roll. `jump` takes it whole (the first word after a boot - the player arrives under it); otherwise it is a
+ *  front. Answers true when the worn word changed. */
+export function serveWeather(type, climateIndex, nowMinutes, { jump = false } = {}) {
+  const w = type == null ? null : typeof type === 'string' ? WEATHER_ENUM[type] : type;
+  _served = w == null ? null : w;
+  if (_served == null) return false;
+  const changed = _set(_served, climateIndex, nowMinutes);
+  if (changed && jump) _jumps++;
+  return changed;
+}
+
 /** The ONE write of the sim's word from a roll or the array: the raw word
  *  kept, the ground law applied. Answers true when the worn word changed. */
 function _set(next, climateIndex, nowMinutes) {
+  if (_served != null) next = _served;   // WEATHER-COORD: the server's word stands over every local roll
   _raw = next;
   const word = overGround(next, climateIndex, nowMinutes);
   if (word === _current) return false;
@@ -441,7 +461,7 @@ export const weatherJumpStamp = () => _jumps;
  * the frames in between.
  */
 export function rollClimateWeathersForDay(nowMinutes, rolls = Math.random) {
-  setClimateWeathers(seasonValue(dateFromClassicMinutes(skyMinuteOfEvent(nowMinutes))), rollsFor(nowMinutes, rolls));   // WORLD5: the day's own roll online; TIME1: the sky's season
+  setClimateWeathers(seasonAt(skyMinuteOfEvent(nowMinutes)), rollsFor(nowMinutes, rolls));   // WORLD5: the day's own roll online; TIME1: the sky's season
   _climateWeathersRolled = true;
   _updateFromClimateArray = true;
   _rolledAtMinutes = stampRoll(nowMinutes);   // WX2a: the drain measures its lateness from here; AUDIT WORLD5 C5: the day's own minute online
@@ -463,7 +483,7 @@ export function rollClimateWeathersForDay(nowMinutes, rolls = Math.random) {
  *  WeatherManager.cs:524-543) so the loaded sky survives. */
 export function tickWeather(nowMinutes, climateIndex, rolls = Math.random) {
   if (!_climateWeathersRolled) {
-    setClimateWeathers(seasonValue(dateFromClassicMinutes(skyMinuteOfEvent(nowMinutes))), rollsFor(nowMinutes, rolls));   // WORLD5: the day's own roll online; TIME1: the sky's season
+    setClimateWeathers(seasonAt(skyMinuteOfEvent(nowMinutes)), rollsFor(nowMinutes, rolls));   // WORLD5: the day's own roll online; TIME1: the sky's season
     _climateWeathersRolled = true;
     _updateFromClimateArray = true;   // OnInitWorld raises it at every non-load start (:534)
     _rolledAtMinutes = stampRoll(nowMinutes);   // AUDIT WORLD5 C5: the day's own minute online
@@ -501,7 +521,7 @@ export function weatherRespawn(nowMinutes, climateIndex, rolls = Math.random, at
   // climate stands down on the lane (the field is the day's words as places; a roll beside it would be a
   // second sky), and the arrival is a jump either way
   if (at && climateAt && weatherFieldOn()) return sampleWeatherField(nowMinutes, climateIndex, at, climateAt, 'jump');
-  const next = rollWeather(climateIndex, seasonValue(dateFromClassicMinutes(skyMinuteOfEvent(nowMinutes))), rollsFor(nowMinutes, rolls, 1 + climateIndex));   // TIME1: the sky's season   // WORLD5: the day's and the climate's roll online
+  const next = rollWeather(climateIndex, seasonAt(skyMinuteOfEvent(nowMinutes)), rollsFor(nowMinutes, rolls, 1 + climateIndex));   // TIME1: the sky's season   // WORLD5: the day's and the climate's roll online
   if (!_set(next, climateIndex, nowMinutes)) return false;   // WEATHER2a: through the ground
   _jumps++;   // WX2a: the respawn's "different sky at the destination" is the player arriving under it
   return true;
@@ -593,7 +613,7 @@ export function evolveClimateWeathers(nowMinutes) {
   // stands until the next day roll, as the W1 restore law says
   if (!weatherEvolutionOn() || !_climateWeathersValid || _evolveHour === null || hour < _evolveHour) { _evolveHour = hour; return false; }
   if (hour === _evolveHour) return false;
-  const season = seasonValue(dateFromClassicMinutes(skyMinuteOfEvent(nowMinutes)));   // TIME1: the event clock's hours, the sky's season
+  const season = seasonAt(skyMinuteOfEvent(nowMinutes));   // TIME1: the event clock's hours, the sky's season
   let changedAny = false;
   for (let h = Math.max(_evolveHour + 1, hour - 23); h <= hour; h++) {
     for (let zone = 0; zone < 6; zone++) {
@@ -616,6 +636,7 @@ export function evolveClimateWeathers(nowMinutes) {
 /** Test seam: back to the fresh-boot state. */
 export function resetWeatherSim() {
   _sharedWeather = false;   // WORLD5
+  _served = null;   // WEATHER-COORD
   _climateWeathers = new Uint8Array(6);
   _current = WEATHER_ENUM.sunny;
   _raw = WEATHER_ENUM.sunny;   // WEATHER2a

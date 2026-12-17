@@ -28,6 +28,7 @@
 import { NOTE_CODES, INVITE_TTL_MS, PARTY_MAX, PENDING_MAX } from './wire.js';
 import { keptToken } from './online.js';
 import { appStorage } from '../systems/appStorage.js';   // the app's own storage - localStorage in a browser, the shell's file store on the desktop
+import { t } from '../systems/textManager.js';
 
 /** SOC2 (Nerd-Garden-Co: "friend other users"): THE ACCOUNT - the id a FRIEND is. A peer id is a tab's (TABS1, net/online.js
  *  peerId) and dies with it, which is exactly wrong for a friend list: a friend is a person, and here a person is a
@@ -352,6 +353,7 @@ export function noteText(note, me = null) {
     case 'party.kicked': return mine ? 'You were removed from the party' : `${who} was removed from the party`;
     case 'party.leader': return mine ? 'You lead the party now' : `${who} leads the party now`;
     case 'party.lapsed': return `${who} dropped from the party`;
+    case 'party.copies': return t('party.copies', '{who} is in another copy of this place - leave and come back in to join them', { who });
     default: return NOTE_CODES.includes(note?.code) ? String(note.code) : '';
   }
 }

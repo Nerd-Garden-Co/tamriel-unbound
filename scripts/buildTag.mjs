@@ -20,12 +20,11 @@ if (isMain(import.meta.url)) {
     sha = execSync('git rev-parse --short=12 HEAD').toString().trim();
   } catch (e) {
     try {
-      const { readFileSync, existsSync } = await import('fs');
+      const { readFileSync } = await import('fs');
       const head = readFileSync('.git/HEAD', 'utf8').trim();
       if (head.startsWith('ref: ')) {
         const ref = head.slice(5);
-        const path = `.git/${ref}`;
-        sha = existsSync(path) ? readFileSync(path, 'utf8').trim().slice(0, 12) : 'unknown';
+        sha = readFileSync(`.git/${ref}`, 'utf8').trim().slice(0, 12);
       } else {
         sha = head.slice(0, 12);
       }

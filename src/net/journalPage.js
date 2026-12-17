@@ -37,6 +37,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { pageLaw, PAGE_LINES_MAX } from './wire.js';
 import { breakableNote } from '../systems/notebook.js';
+import { t } from '../systems/textManager.js';
 
 /** @typedef {{ head: string, lines: string[] }} Page */
 /** @typedef {{ formatting: string, text: string }} NoteToken */
@@ -171,9 +172,12 @@ export function pageOfferText(name, how = null) {
 }
 
 /** The line the writer reads when a page went, and the ones for when it did not. */
-export const pageShownText = (name) => `You hold out the page to ${name || 'them'}.`;
-export const pageTooFarText = (name) => `${name || 'They'} ${name ? 'is' : 'are'} not near enough any more.`;
+export const pageShownText = (name) => (name ? t('net.page.shownTo', 'You hold out the page to {name}.', { name }) : t('net.page.shown', 'You hold out the page to them.'));
+export const pageTooFarText = (name) => (name ? t('net.page.tooFarNamed', '{name} is not near enough any more.', { name }) : t('net.page.tooFar', 'They are not near enough any more.'));
 export const PAGE_UNSUPPORTED_TEXT = 'The server cannot carry a page yet.';
+export const pageUnsupportedText = () => t('net.page.unsupported', PAGE_UNSUPPORTED_TEXT);
 export const PAGE_NO_READERS_TEXT = 'No one is near enough to show it to.';
+export const pageNoReadersText = () => t('net.page.noReaders', PAGE_NO_READERS_TEXT);
 /** The reader's line when the page they turned to read is no longer held out (it waited too long). */
 export const PAGE_GONE_TEXT = 'That page is no longer held out to you.';
+export const pageGoneText = () => t('net.page.gone', PAGE_GONE_TEXT);

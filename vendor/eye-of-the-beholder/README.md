@@ -117,5 +117,5 @@ Nerd-Garden-Co, 2026-09-15: *"instead of numpad being used to change views, I wa
 it scrollable like how we handle morrowind."* So the port takes the
 mod's own scrollable arm as the ONLY way in and out of third person,
 and its ladder is Morrowind's (`player/mwView.js`, MW-D25/MW-D30) -
-one wheel, whichever body answers. Recorded in the design notes
+one wheel, whichever body answers. Recorded in `the design notes
 Port-Ledger.md` and on the mod's design-notes page.

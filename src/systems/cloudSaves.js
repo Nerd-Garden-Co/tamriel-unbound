@@ -42,7 +42,7 @@
 //
 // ═══ NOTHING HERE HAPPENS BY ITSELF ════════════════════════════════
 //
-// ACC0's step 4 said "upload on save" and the design notes D6 narrows it,
+// ACC0's step 4 said "upload on save" and the design notes narrows it,
 // with the reason written down rather than dropped: an upload inside
 // the save path puts a NETWORK CALL in the one operation this game must
 // never fail, and a backup that happens invisibly is a backup whose
@@ -258,7 +258,7 @@ export async function pushSlot(io, storage, key) {
  * Masta_Fu's PC held an older QuickSave of the slot his Nerd-Garden-Co had backed
  * up later, and there was no way to bring the newer one back. The
  * restore is still SP1's arrival (the backup takes its own number, and
- * never writes over a slot - the design notes D5 unchanged); the local copy it
+ * never writes over a slot - the design notes unchanged); the local copy it
  * replaces goes only AFTER the backup is in the store, through the
  * store's own delete, and only when it is the same slot at a different
  * game minute - so a failed download removes nothing and the backup's

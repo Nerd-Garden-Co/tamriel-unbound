@@ -44,7 +44,7 @@ import { SOUND } from '../../systems/soundClips.js';
 import { layoutMessageBox, drawMessageBox, messageBoxHit, MB_BUTTONS, fitBoxRows } from '../messageBox.js';
 import {
   MODE_ACTION_ART, SELL_GOLD_ART, modeActionArt,
-  tradeCost, getTradePrice, tradeDecision, sellProceeds,
+  tradeCost, lotQuote, tradeDecision, sellProceeds,
   localListAccepts, localClickDecision, sellGuardOf, doesntNeedIdentifyText, letterOfCreditText,
   MAGIC_ITEMS_CANNOT_BE_REPAIRED_TEXT_ID, DOES_NOT_NEED_TO_BE_REPAIRED_TEXT_ID,
 } from '../../systems/tradeModes.js';
@@ -491,16 +491,27 @@ export class NativeTradeWindow {
   /** UpdateCostAndGold (:425-489) - the strip's number and whether the
    *  mode action is live, from one walk. */
   cost() {
-    return tradeCost(this.mode, this.stagedForCost, {
+    return tradeCost(this.mode, this.stagedForCost, this._priceCtx());
+  }
+  /** The host's price context with this window's flags. AUDIT 39 F144: the SPELL's window is the one that reaches
+   *  UpdateCostAndGold's "Identify spell remains free" line (:479-481), and priceCtx is the host's PRICE context - it
+   *  carries no window flags, so the guard read its own default and the spell was billed the paid service's price. */
+  _priceCtx() {
+    return {
       ...(this.hooks.priceCtx?.() ?? {}),
-      // AUDIT 39 F144: the SPELL's window is the one that reaches
-      // UpdateCostAndGold's "Identify spell remains free" line
-      // (:479-481), and priceCtx is the host's PRICE context - it
-      // carries no window flags, so the guard read its own default
-      // and the spell was billed the paid service's price.
       usingIdentifySpell: this.hooks.usingIdentifySpell ?? false,
       isBeingRepaired: this.hooks.isBeingRepaired ?? (() => false),
-    });
+    };
+  }
+  /** SELL-QUOTE: the staged lot's one number (tradeModes.js lotQuote) - the strip's figure, the box's ask, the Yes's gold. */
+  quote() {
+    return lotQuote(this.mode, this.stagedForCost, this._priceCtx(), { tunables: rulesetRows() });
+  }
+  /** SELL-QUOTE: what the cost strip prints - the gold the deal moves. DFU's strip printed the lot's cost
+   *  (UpdateCostAndGold :486) and its popup then asked the haggled price; the owner wants the number approved to be
+   *  the number paid, so the strip says the price in every mode. */
+  stripFigure() {
+    return this.quote().price;
   }
 
   /** ItemCollection.Transfer (:473-480): out of `from`, then AddItem into `to` - a lot rejoins its own stack there, as
@@ -800,7 +811,7 @@ export class NativeTradeWindow {
 
   /** DoModeAction -> ShowTradePopup (:954-998, :1100-1134). */
   _modeAction() {
-    const { cost, modeActionEnabled, pieces, essentialCost, essentialPieces } = this.cost();
+    const { cost, modeActionEnabled, price } = this.quote();   // SELL-QUOTE: the strip's own number - FB0929: a purchase asks a gold a piece at least; TH2: a fence pays the flat cut, never haggles
     if (!modeActionEnabled) return;          // DFU disables the button outright
     // AUDIT 39 F144: DoModeAction opens on the SPELL (:955-995) and
     // ShowTradePopup is its ELSE. The spell pays in magicka, rolls per
@@ -809,8 +820,6 @@ export class NativeTradeWindow {
     // commit carries that whole pass (its magicka refusal answers
     // false, which leaves the lot staged as DFU's early return does).
     if (this.hooks.usingIdentifySpell) { this._castIdentifySpell(); return; }
-    const ctx = this.hooks.priceCtx?.() ?? {};
-    const price = getTradePrice(this.mode, cost, ctx.quality ?? 0, ctx.skills ?? {}, pieces, ctx.fence ?? false, { essentialCost, essentialPieces, tunables: rulesetRows() });   // FB0929: a purchase asks a gold a piece at least; TH2: a fence pays the flat cut, never haggles
     const d = tradeDecision(this.mode, { cost, tradePrice: price, gold: this.hooks.gold() });
     if (d.kind === 'notEnoughGold') {
       // the two records CONCATENATED into one click-anywhere box
@@ -1050,7 +1059,7 @@ export class NativeTradeWindow {
     // every frame the way Refresh -> UpdateCostAndGold re-totals it -
     // not the last concluded price, which is what the pre-mode-flow
     // window had to show because it transacted at the click.
-    shadowText(renderer, font, String(this.cost().cost), m, R.costPanel[0] + 28, R.costPanel[1] + 2);
+    shadowText(renderer, font, String(this.stripFigure()), m, R.costPanel[0] + 28, R.costPanel[1] + 2);   // SELL-QUOTE
     shadowText(renderer, font, String(this.hooks.gold()), m, R.costPanel[0] + 68, R.costPanel[1] + 2);
     // AUDIT 58: the two inherited target-icon panels, updated in Setup
     // (:262-263) and on every Refresh. The local one is this screen's

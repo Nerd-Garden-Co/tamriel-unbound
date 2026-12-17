@@ -652,7 +652,7 @@ export function createChatPanel({ log, onSend, roster = null, canOpen = () => tr
   who.append(whoInner);
   const tabButtons = new Map();
   const tabList = el('div', 'dfchat-tablist');   // CHAT-CHAN: the tabs' own strip - the Social button stands beside it, in the bar
-  for (const tab of log.tabs) {
+  const tabButton = (tab) => {   // F5: also for a tab the log gained after the panel was built (ChatLog.addTab)
     const b = el('button', 'dfchat-tab', tab.label);
     b.type = 'button'; b.dataset.tab = tab.id;
     const badge = el('span', 'dfchat-badge');
@@ -660,8 +660,11 @@ export function createChatPanel({ log, onSend, roster = null, canOpen = () => tr
     b.append(badge);
     b.addEventListener('click', () => { if (query) setQuery(''); log.select(tab.id); paint(true); input.focus?.(); b.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }); });   // CHAT-FIND: a tab pressed under a search is that tab's conversation - the search gives way to it; TAB-WHEEL: a tab chosen is wholly in the strip
     tabList.append(b);
-    tabButtons.set(tab.id, { b, badge, name: null });
-  }
+    const made = { b, badge, name: null };
+    tabButtons.set(tab.id, made);
+    return made;
+  };
+  for (const tab of log.tabs) tabButton(tab);
   tabs.append(tabList);
   // CHAT-TRADE: THE CHANNEL PICKER, built only when the host hands `channels` ({ list, set } - see the header): the +
   // toggles the list, a row joins or leaves its channel through the host's one door, and the caret goes back to the
@@ -1196,7 +1199,7 @@ export function createChatPanel({ log, onSend, roster = null, canOpen = () => tr
     root.dataset.hidden = hidden ? '1' : '0';
     root.dataset.colours = getPref('chatChannelColours') === false ? 'off' : 'on';   // CHAT-COLOURS: the player's own switch
     for (const tab of log.tabs) {
-      const t = tabButtons.get(tab.id);
+      const t = tabButtons.get(tab.id) ?? tabButton(tab);
       const display = tab.shown ? '' : 'none';   // CHAT-P: a tab off the bar (the Party tab outside a party) is not drawn
       if (t.b.style.display !== display) t.b.style.display = display;
       t.b.className = `dfchat-tab${tab.id === log.active ? ' active' : ''}${tab.pings ? ' pinged' : ''}`;   // PING1: a tab holding a line that names me
@@ -1210,8 +1213,10 @@ export function createChatPanel({ log, onSend, roster = null, canOpen = () => tr
     }
     // CHAT-CHAN: the field says where a line typed into it goes
     const on = log.tab(log.active);
-    const ph = on ? t('net.chat.sayIn', 'Say something - {where}', { where: on.place ?? on.label }) : t('net.chat.say', 'Say something');
+    const ph = on?.readOnly ? t('net.chat.readOnly', 'The world speaks here - pick another tab to talk')   // EVENTS: nothing typed on the world's tab
+      : on ? t('net.chat.sayIn', 'Say something - {where}', { where: on.place ?? on.label }) : t('net.chat.say', 'Say something');
     if (input.placeholder !== ph) input.placeholder = ph;
+    if (input.disabled !== !!on?.readOnly) input.disabled = !!on?.readOnly;
     const unread = log.unreadTotal();
     badgeOut.textContent = unread ? String(unread) : '';
     const badgeCls = `dfchat-badge${log.pingTotal() > 0 ? ' ping' : ''}`;   // PING1: the Chat button's count in the mention's gold

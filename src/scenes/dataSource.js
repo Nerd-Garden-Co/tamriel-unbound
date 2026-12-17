@@ -18,6 +18,7 @@ import { isEnhanced } from '../systems/uiSkin.js';   // the asset picker's face 
 import { PIXEL_FONT_CSS } from '../ui/pixelifyFive.js';   // FONT3
 import { optionPath } from '../ui/settings/settingsMap.js';   // ORG2
 import { playerPacksRead } from '../systems/playerPacks.js';
+import { getPref } from '../systems/uiPrefs.js';
 
 /** The URL prefix of the server copy of the game files; the one place it is spelled, so a test can pin the real door. */
 export const ARENA2_DOOR = './arena2/';
@@ -620,7 +621,9 @@ export async function storeMorrowindFiles(files) {
     (n) => morrowindFileKept(n) && (/\.(bsa|esm|esp)$/i.test(n) || MW_LOOSE_EXT.test(n)),
     (f, base) => (MW_LOOSE_EXT.test(base) ? mwLoosePath(f.webkitRelativePath || f.name) : base));
 }
-export const storedMorrowindNames = () => assetNames(MW_STORE).then((names) => names.filter((n) => morrowindFileKept(n)));
+/** The opt-in: with the switch off nothing Morrowind is listed, counted, opened or drawn. */
+export const morrowindOn = () => getPref('morrowindAssets') === true;
+export const storedMorrowindNames = () => (morrowindOn() ? assetNames(MW_STORE).then((names) => names.filter((n) => morrowindFileKept(n))) : Promise.resolve([]));
 // IG2: THE SWAP-SPEED CACHES (Nerd-Garden-Co: "load times when swapping weapons,
 // clothing, armor is really slow"). The body follows the equip table,
 // so every equip change rebuilds the arms - and every rebuild used to
@@ -759,6 +762,7 @@ export async function loadMorrowindArchives() {
 }
 
 async function _openMorrowindArchives(gen) {
+  if (!morrowindOn()) return [];
   const { MwBsaFile } = await import('../formats/morrowind/mwBsaFile.js');
   const names = (await storedMorrowindNames()).filter((n) => /\.bsa$/i.test(n));
   const rank = (n) => {

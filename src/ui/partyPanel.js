@@ -72,11 +72,12 @@ import { raceArt, FACES_PER_RACE } from '../systems/races.js';
 import { bitmapToColor32 } from '../formats/color32Order.js';   // the same indexed-to-RGBA door every classic screen reads
 import { isTouchDevice } from './touch/touch.js';
 import { PARTY_GREEN_CSS, lastOnlineText } from '../net/social.js';   // one home for the green - "should turn green"
-import { PARTY_MAX } from '../net/wire.js';   // PARTY8: the seat count in the title
+import { PARTY_MAX, copyLabel } from '../net/wire.js';   // PARTY8: the seat count in the title
 import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS, PIXEL_TEXT_SHADOW } from './pixelifyFive.js';   // FONT1: the enhanced skin's own face, unsmoothed, with Silkscreen's five
 import { partyFxKey, partyFxAbbrev, partyHealOf } from '../net/partyBuffs.js';   // PARTY-BUFFS: a member's own effects, and the heal they gained
 import { portraitRenderer } from '../render/portraitRenderer.js';   // PORTRAIT3D: the renderer a Morrowind head is taken with (a leaf)
 import { spellIconUrl } from './enhanced/enhancedArt.js';   // PARTY-BUFFS: the spell's own icon, cut from ICON00I0 as the enhanced spellbook cuts it
+import { t } from '../systems/textManager.js';
 
 export const PARTY_STYLE_ID = 'dagger-party-style';
 
@@ -233,9 +234,9 @@ export function injectPartyStyle(doc = document) {
 /** The three bars, in the order the HUD draws them (ui/hud/hudVitals.js VITAL_KEYS): the pose's field pairs and the
  *  colour class the sheet paints. "health/stamins/magicia" - health red, stamina green, magicka blue. */
 export const PARTY_VITALS = Object.freeze([
-  Object.freeze({ key: 'health', now: 'h', max: 'hm', label: 'Health' }),
-  Object.freeze({ key: 'fatigue', now: 'f', max: 'fm', label: 'Stamina' }),
-  Object.freeze({ key: 'magicka', now: 'm', max: 'mm', label: 'Magicka' }),
+  Object.freeze({ key: 'health', now: 'h', max: 'hm', get label() { return t('party.vital.health', 'Health'); } }),
+  Object.freeze({ key: 'fatigue', now: 'f', max: 'fm', get label() { return t('party.vital.stamina', 'Stamina'); } }),
+  Object.freeze({ key: 'magicka', now: 'm', max: 'mm', get label() { return t('party.vital.magicka', 'Magicka'); } }),
 ]);
 
 /** The portrait cache's key - a face is a race, a gender and an index, and nothing else. */
@@ -247,9 +248,22 @@ export const faceKeyOf = (p) => `${p?.race ?? 'Breton'}|${p?.gender === 'female'
 export function placeText(p) {
   if (!p) return '';
   const loc = String(p.loc ?? '').trim();
-  const kind = p.in === 1 ? 'dungeon' : p.in === 2 ? 'inside' : '';
-  if (loc && kind) return `${loc} - ${kind}`;
-  return loc || kind || 'the wilderness';
+  const kind = p.in === 1 ? t('party.place.dungeon', 'dungeon') : p.in === 2 ? t('party.place.inside', 'inside') : '';
+  // a capped place's copy past the first (the pose's `cn`, wire.js copyLabel): two mates in the Hold may be apart
+  const where = (loc && kind) ? `${loc} - ${kind}` : (loc || kind || t('party.place.wilderness', 'the wilderness'));
+  return copyLabel(where, Number.isInteger(p.cn) ? p.cn : 1);
+}
+
+/** A member's vitals as the card paints them: the pose's own words, with the server's row over them where one stands
+ *  (net/goGateway.js rowVitals - on the Go lane a player's health and magicka are the server's, and the pose's `h` is
+ *  the client's say-so): the health as the server's percent of the pose's whole, the magicka the row's points. A pose
+ *  with no whole keeps its own words; no pose at all stays none (the card's dashes). */
+export function partyVitalsOf(p, sv) {
+  if (!p || !sv) return p;
+  const out = { ...p };
+  if (Number.isFinite(sv.hpPct) && Number(p.hm) > 0) out.h = Math.round(Number(p.hm) * Math.max(0, Math.min(100, sv.hpPct)) / 100);
+  if (Number.isFinite(sv.mp) && sv.mpMax > 0) { out.m = sv.mp; out.mm = sv.mpMax; }
+  return out;
 }
 
 /** A bar's fill, 0..100, rounded to whole percent - a bar is read, not measured, and a whole percent means a pose
@@ -360,7 +374,7 @@ export function createFaceLoader({ fetchBytes, palette } = {}) {
  */
 /** COMPANION-KIT: the one string a companion's card is repainted on - his name, role, health and effects. */
 export const companionKey = (c) => `${c?.key}|${c?.name}|${c?.role}|${Math.round(Number(c?.h) || 0)}/${Math.round(Number(c?.hm) || 0)}|${partyFxKey(c?.fx)}`;
-export function createPartyPanel({ social, doc = document, art = null, faceLoader = null, touch = isTouchDevice(), here = null, fxIcon = null, companions: companionsIn = null } = {}) {
+export function createPartyPanel({ social, doc = document, art = null, faceLoader = null, touch = isTouchDevice(), here = null, fxIcon = null, companions: companionsIn = null, rowVitals = null } = {}) {
   let companions = companionsIn;
   injectPartyStyle(doc);
   // PARTY-BUFFS: an effect's icon - the enhanced spellbook's own cut of ICON00I0 (null until the sheet lands); a seam
@@ -541,7 +555,7 @@ export function createPartyPanel({ social, doc = document, art = null, faceLoade
 
   /** One member onto one card - written PART BY PART, and only where the part differs. */
   const paintCard = (card, m, isLeader) => {
-    const p = m.p ?? null;
+    const p = partyVitalsOf(m.p ?? null, m.online ? rowVitals?.(m) ?? null : null);   // the server's row over the pose's say-so, where one stands
     setCls(card.node, `dfparty-card${m.online ? '' : ' away'}`);
     const nm = m.name ?? '';
     // AUDIT SOC C22: the name ellipsizes at the card's width (a 24-character name is cut mid-word and there is no

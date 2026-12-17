@@ -19,7 +19,9 @@ const FULL_UV = Object.freeze({ u0: 0, v0: 0, u1: 1, v1: 1 });
  */
 export function createRodWidget({ renderer, fetchImage = null }) {
   const load = fetchImage ?? (async (picture) => {
-    const res = await fetch(fishingTextureUrl(picture));
+    const url = fishingTextureUrl(picture);
+    if (!url) return null;   // a picture the pack does not ship: no request at all, never `/assets/undefined`
+    const res = await fetch(url);
     if (!res.ok) return null;
     return toScreenOrder(await decodePng(new Uint8Array(await res.arrayBuffer())));
   });

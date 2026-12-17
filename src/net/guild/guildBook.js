@@ -60,6 +60,7 @@ import { mintMarksRid } from '../marksBook.js';   // GUILD1d: a heraldry changed
 import { walletReserve } from '../realm/realmGoldLaw.js';   // MARKET-AUDIT: a refusal gives back exactly what the payment took
 import { lastOnlineText } from '../social.js';   // GUILD-SEEN: a member's "last online" in the friends list's own words
 import { PLAY_GRACE_S } from '../playClock.js';   // GUILD-SEEN: and "Online" by the play beat's own sitting
+import { t } from '../../systems/textManager.js';
 
 /** A look older than this is taken again when the tab opens. */
 export const GUILD_FRESH_MS = 30_000;
@@ -104,6 +105,7 @@ export const guildRefused = (error) => REFUSED.has(error);
 
 /** What the tab says when a deposit's answer was lost. */
 export const GUILD_DEPOSIT_UNSURE = 'The answer was lost. Read the ledger before you deposit again - the gold may already be in the treasury.';
+export const guildDepositUnsureText = () => t('net.guild.depositUnsure', GUILD_DEPOSIT_UNSURE);
 
 /** GUILD1c: a membership as a key - the guild, its tag and the character's row in it; '' for none. */
 export function guildBadgeKey(guild) {

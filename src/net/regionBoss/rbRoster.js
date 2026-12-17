@@ -23,6 +23,17 @@ export const rbRows = () => /** @type {RbRow[]} */ (table.rows);
 export const rbRegions = () => /** @type {number[]} */ (table.regions.map((r) => r.region));
 /** The scan's word on a region: its majority climate and its pixel counts. */
 export const rbRegionScan = (region) => table.regions.find((r) => r.region === region) ?? null;
+/** The site word the server's body carries (tuo-contests region_boss/site.rs): `rboss:<region>:<slot>`. */
+export const RB_SITE_PREFIX = 'rboss:';
+export const rbSiteWord = (row) => `${RB_SITE_PREFIX}${row.region}:${row.slot}`;
+/** The row a site word names, or null for any other site (a camp's, a rite's) or an unknown row. */
+export function rbRowOfSite(site) {
+  if (typeof site !== 'string' || !site.startsWith(RB_SITE_PREFIX)) return null;
+  const m = /^(\d+):([ab])$/.exec(site.slice(RB_SITE_PREFIX.length));
+  if (!m) return null;
+  const region = Number(m[1]);
+  return rbRows().find((r) => r.region === region && r.slot === m[2]) ?? null;
+}
 /** A region's pair, or null where the scan proved no ground. */
 export function rbRosterOf(region) {
   const a = rbRows().find((r) => r.region === region && r.slot === 'a');

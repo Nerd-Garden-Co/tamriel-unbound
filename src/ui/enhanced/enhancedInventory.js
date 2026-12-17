@@ -1460,6 +1460,8 @@ function use(item, collection = deps.items?.() ?? [], target = null) {
     nowMinute: deps.nowMinute?.() ?? 0,
     revealMap: deps.revealMap ?? null,
     drinkPotion: deps.drinkPotion ?? null,
+    // a restorative bottle drunk online is the server's: its answer repaints the pack and says the line (a window closed since says nothing)
+    onDrank: (served, text) => { if (host && deps) { notice = served ? null : text; refresh(); render(); } },
     // AUDIT 26: QuestMachine.GetQuest (:1673) - the use-click block's
     // reach. The same seam the transfer ladder's quest arm reads.
     getQuest: deps.getQuest ?? null,

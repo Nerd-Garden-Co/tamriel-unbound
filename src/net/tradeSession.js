@@ -31,6 +31,7 @@
 // side can lose an offer. That is stated in the chat, not hidden, and it is the price of having no server-side inventory.
 import { canon } from './canon.js';   // REALM P2.1: the comparison's own leaf - the account Worker settles realm trades by it
 import { mintTradeSid, TRADE_FRAME_MAX, TRADE_DATA_MAX, TRADE_REV_MAX } from './wire.js';   // AUDIT 68 S14-minttradesid-dead-and-duplicated: the wire's own minter, TRADE_SID_RE's length
+import { t } from '../systems/textManager.js';
 
 /** How long a frame may wait for the socket (its gate, a reconnect) before the trade is called broken, ms. */
 export const OUTBOX_TTL_MS = 6000;
@@ -210,7 +211,7 @@ export class TradeSession {
     // both sides confirmed, the peer's commit left their pack, and mine was refused - their goods reached nobody.
     if (tradeFrameBytes({ k: 'offer', r: this.rev + 1, items: wired, g, to: this.peer, s: this.sid }) > TRADE_FRAME_MAX
       || tradeCommitBytes({ items: wired, g, to: this.peer, s: this.sid, r: this.rev + 1 }) > TRADE_DATA_MAX) {
-      return { ok: false, why: OFFER_TOO_BIG_TEXT };
+      return { ok: false, why: t('net.trade.offerTooBig', OFFER_TOO_BIG_TEXT) };
     }
     this.mine = { entries: clean, gold: g }; this._mineWire = wired;
     this.rev++;
@@ -287,7 +288,7 @@ export class TradeSession {
     // nothing may ever be confirmed - said now, before anyone offers anything more
     if (this._escrow && this.phase === 'open' && ['offer', 'lock', 'confirm'].includes(d.k) && !(d.r >= REALM_TRADE_REV_BASE)) {
       this._trySendOnce({ k: 'cancel', why: 'refused' });
-      this._finish('cancelled', OLDER_BUILD_TRADE_TEXT);
+      this._finish('cancelled', t('net.trade.olderBuild', OLDER_BUILD_TRADE_TEXT));
       return;
     }
     switch (d.k) {
@@ -379,7 +380,7 @@ export class TradeSession {
     const ticket = this._escrow.hold();
     // AUDIT REALM L1-F1: the half is made against the save composed as the goods are held - a host that could not
     // compose one (a duel, the seat another tab's) trades nothing
-    if (!ticket) { this._end('refused'); this._say('The realm cannot take a trade just now - nothing was traded.'); return; }
+    if (!ticket) { this._end('refused'); this._say(t('net.trade.noTicket', 'The realm cannot take a trade just now - nothing was traded.')); return; }
     this._ticket = ticket;
     const pick = this.pack.picks?.(this.mine.entries) ?? null;   // which of that save's records these are, before any leaves
     const handle = this.pack.take(this.mine.entries, this.mine.gold);
@@ -406,7 +407,7 @@ export class TradeSession {
         // record carrying what its offer never showed). Taking only the gold left the tab without them, and its next
         // checkpoint wrote over the record that holds them: the session ends as a lost answer does, and a join reads it.
         this._ticket?.abandon?.();
-        this._finish('done', `The realm holds ${this.peerName}'s goods, but this game could not take them - join again to see the trade as the realm holds it.`);
+        this._finish('done', t('net.trade.heldNotTaken', "The realm holds {name}'s goods, but this game could not take them - join again to see the trade as the realm holds it.", { name: this.peerName }));
         return;
       }
       this._applied = true;

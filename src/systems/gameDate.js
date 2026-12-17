@@ -259,6 +259,18 @@ export function seasonValue(date) {
 }
 export const seasonName = (date) => seasonNames()[seasonValue(date)];
 
+// WEATHER-COORD: THE SEASON THE WORLD WEARS NOW. seasonValue stays the calendar's pure law; this is the reader every
+// seasonal look goes through (climateSwaps' texture season, seasons-iliac-bay's currentSeason, the snow on the
+// ground, the sky's season arm, the weather roll's season), so the coordinator's word for the player's region - an
+// event's winter in one province while the next keeps summer - reaches every asset swap the mods already do, with no
+// asset of its own. Null (offline, or before the first word) reads the calendar: byte for byte the old path.
+let _servedSeason = null;
+/** The coordinator's season for the player's region, or null for the calendar's. @param {number|null} v */
+export function setServedSeason(v) { _servedSeason = v === 0 || v === 1 || v === 2 || v === 3 ? v : null; }
+export const servedSeason = () => _servedSeason;
+/** The season now at a classic minute: the served one, else the calendar's. @param {number} classicMinutes */
+export const seasonAt = (classicMinutes) => _servedSeason ?? seasonValue(dateFromClassicMinutes(classicMinutes));
+
 /** DateString (DaggerfallDateTime.cs:417-422) over the en table's
  *  dateFormatString '{0} the {1}{2} of {3:00}' - DayName, the day, its
  *  ordinal suffix, MonthName. The {3:00} spec lands on the STRING

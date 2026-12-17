@@ -90,6 +90,7 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
   let gpu = null;
   /** `${atlas}|${source}` -> { key, name, source, ready: Promise, tex, pic, picAt, lastLive, missing, painting } */
   const atlases = new Map();
+  renderer._lptDoor = { atlases, specs: () => lpt?.atlases ?? {} };   // TEMPORARY lptDebug: the atlases' GPU textures and CPU pictures, for its read-back
   /** `${proto.key}|${source}` -> { promise, handle } */
   const handles = new Map();
   let readyGen = 0, lastSweep = -Infinity;
@@ -109,7 +110,7 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
     return true;
   };
   /** THE FRAME'S HAND-OFF, one object for the session: the runs made for `from` (a gather) at `readyGen` */
-  const out = { from: null, readyGen: -1, runs: [], cut: new Set(), frame: { eye: [0, 0, 0], radius: LPT_NEAR_M, band: LPT_BAND_M, gpu: null, runs: [], cut: new Set() } };
+  const out = { from: null, readyGen: -1, runs: [], cut: new Set(), frame: { eye: [0, 0, 0], radius: LPT_NEAR_M, band: LPT_BAND_M, gpu: null, runs: [], cut: new Set(), data: null } };
   let bandScratch = new Uint8Array(0);
 
   const sourceOf = (proto) => seasonal?.key?.(proto.archive) ?? '';
@@ -145,6 +146,7 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
       for (const a of archives) textures.set(a, await getTexture(a));
       const pic = await stepped(paintAtlas(spec, recordRgba(textures, entry.source), lpt.atlasesBin));
       entry.missing = pic.missing;
+      entry.coverage = pic.coverage;
       entry.pic = pic; entry.picAt = now();
       entry.painting = null;
       return pic;
@@ -166,6 +168,7 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
         const mips = await stepped(atlasMipSteps(pic));
         if (atlases.get(key) !== e) return e;   // given back while it painted: nothing uploaded
         e.tex = await uploadAtlas(mips);
+        e.size = [mips[0].width, mips[0].height, mips.length];   // TEMPORARY lptDebug probe: the levels to read back
         if (atlases.get(key) !== e) { renderer.releaseAtlasTexture(e.tex); e.tex = null; return e; }
         readyGen++;
         return e;
@@ -223,7 +226,14 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
         if (entry.pic && !entry.painting && t - entry.picAt > LPT_PIC_IDLE_S * 1000) entry.pic = null;
         continue;
       }
-      if (t - entry.lastLive > LPT_IDLE_S * 1000 && !entry.painting) freeAtlas(entry);
+      if (t - entry.lastLive > LPT_IDLE_S * 1000 && !entry.painting) {
+        // Fix 2: invalidate any handle that references this atlas so it doesn't draw a freed texture
+        for (const [hkey, h] of [...handles]) {
+          if (h.handle && h.handle.atlasKeys.includes(entry.key)) { freeHandle(hkey, h); }
+          if (!h.handle && h.protoAtlases?.includes(entry.key)) handles.delete(hkey);
+        }
+        freeAtlas(entry);
+      }
     }
   }
 
@@ -331,7 +341,7 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
             const at = gpu.subs[p.mesh][i];
             const tex = s.atlas ? atlases.get(`${s.atlas}|${h.source}`)?.tex ?? null : null;
             if (s.atlas && !tex) ok = false;
-            subs.push({ offset: at[0], count: at[1], tex, alpha: lptAlphaOf(s), color: s.color, cull: s.cull });
+            subs.push({ offset: at[0], count: at[1], tex, alpha: lptAlphaOf(s), color: s.color, cull: s.cull, atlas: s.atlas });
           });
           if (!ok) continue;
           out.cut.add(h);
@@ -343,7 +353,7 @@ export function createLowPolyTrees({ renderer, getTexture, seasonal = null, fetc
       gpu.setInstances(vis, visible.count);
       for (const r of out.runs) { r.drawStart = r.run.drawStart; r.drawCount = r.run.drawCount; }
       out.frame.eye[0] = ex; out.frame.eye[1] = ey; out.frame.eye[2] = ez;
-      out.frame.gpu = gpu; out.frame.runs = out.runs; out.frame.cut = out.cut;
+      out.frame.gpu = gpu; out.frame.runs = out.runs; out.frame.cut = out.cut; out.frame.data = vis;   // the visible instances, for the temporary lptDebug report
       renderer.setLowPolyTrees(out.runs.length ? out.frame : null);
     },
     /** EVERY ALLOCATION HAS AN OWNER: the buffers, every atlas and every far picture. The world holds the door for the

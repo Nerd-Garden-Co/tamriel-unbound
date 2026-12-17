@@ -15,6 +15,8 @@
 import { readBankCabinLink } from '../../net/boatIdentity.js';
 import { clampLegalReputations } from '../court.js';   // AUDIT 23 (C4)
 import { defineLiveMaxMagicka, defineLiveMaxHealth } from '../chargen.js';
+import { giveLockpickGift } from '../lockpick/lockpickItem.js';   // LOCKPICK: and a thief from before the pick, its kit, once
+import { lockpickOn } from '../lockpick/lockpickAttempt.js';
 import { installRaceRules } from '../races/raceRules.js';   // M2-10: the race template's flags and the career's race abilities, re-derived from the saved record   // AUDIT 39: the live MaxMagicka accessor, on the LOAD arm too; DISC10-E L4: and MaxHealth's
 import { rebuildEquipState, isEquipped, unequipSlot } from '../equip.js';   // AUDIT 17e C1   // AUDIT 63 F28: RemoveItem takes an EQUIPPED item off the doll on its way out
 import { templateByIndex } from '../item/itemTemplates.js';   // AUDIT 63r F28: `shortName` is SetItem's template read, not an optional override
@@ -939,6 +941,7 @@ export function restorePlayer(entity, snap, spellsByIndex = null) {
   }
   givePortalGift(entity);   // PORTAL-GIFT: a character from before the gift is given its stones once - below the relinks and the fold, onto the pack's stack
   giveWalletGift(entity);   // WALLET1: and a character from before the wallet, one - at the pack's end, below the relinks (no index above it moves)
+  if (lockpickOn()) giveLockpickGift(entity);   // LOCKPICK: the Wallet's shape - the save's `lockpickGift` mark, once
   cleanBinders(entity.items);   // AUDIT CARDS-5 C1: a binder's decks from an old, foreign or edited save made sound (the load copies a record whole)
   giveBinderGift(entity);   // CARDS8: and the Card Binder and its starter deck, once - at the pack's end too
   entity.activeEffects = (snap.activeEffects ?? []).filter((a) => !a.heldItem && !a.bundleDuel).filter((a) => effectKindLoaded(a.kind)).map(copyEffectEntry);   // E2: a stale pin in an old snapshot cannot re-link - drop it (DFU :2312); AUDIT DUEL1 B4: nor a duel's spell a save from before the filter kept; AUDIT PRE-MERGE 0928 S3: nor an effect of a mod not loaded (Come Sail Away's water walk)

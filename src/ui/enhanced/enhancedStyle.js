@@ -2938,7 +2938,7 @@ html.plus-pad-prompts-visible .px-over > .px-stage:not(.px-acctstage):not(.px-ti
 .talk-who h2 { font: inherit; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 2px 2px 0 rgba(0,0,0,0.8); }
 .talk-named { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-/* PLAIN-UI (design notes): a living resident's regard under their name - the standing, a bar from -100 to
+/* PLAIN-UI (the design notes): a living resident's regard under their name - the standing, a bar from -100 to
    +100 with its middle marked, and the number; the standing's colour on the name and the mark */
 .talk-regard { display: flex; align-items: center; align-self: flex-start; gap: 8px; font: inherit; font-size: 14px; letter-spacing: 0.06em;
   cursor: pointer; background: none; border: 0; padding: 2px 0; min-height: 24px; text-align: left; }
@@ -3073,7 +3073,7 @@ html.plus-pad-prompts-visible .px-over > .px-stage:not(.px-acctstage):not(.px-ti
   border-radius: 2px; font-family: var(--data); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 .travelpanel-act:hover { background: rgba(78,127,114,0.35); border-color: var(--verdigris); }
 .travelpanel-exit:hover { background: rgba(140,58,50,0.45); border-color: var(--blood); }
-/* TV1 (design notes): THE TRAVEL VIEW'S READOUT - a HUD, never a window (ui/travel/travelViewHud.js).
+/* TV1 (the design notes): THE TRAVEL VIEW'S READOUT - a HUD, never a window (ui/travel/travelViewHud.js).
    Under the travel panel (z 4 < its 5): the panel's bar owns the top while a journey runs, this bar the foot. The
    traveller's mark is anchored at its centre on the projected feet; a mark's label hangs under its dot. */
 .tview { position: fixed; inset: 0; z-index: 4; pointer-events: none;
@@ -3326,7 +3326,7 @@ ${paceControlsCss('tview')}
 .hud-bladeempty, .hud-bladefull { position: absolute; inset: 0; display: block;
   background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
 .hud-bladeempty { opacity: 0.72; }   /* FOEBAR1b: the drained bar lets the world through, as the friend's picture does */
-/* TELL9 the design notes 11.1): THE POISE TRACK under the foe's health - its wind-up read. Empty
+/* TELL9 (the design notes 11.1): THE POISE TRACK under the foe's health - its wind-up read. Empty
    outside one; amber, filling toward its poise; red and HATCHED for iron (never by colour alone); a white flash at a
    break, "Staggered"; "Open" through an overreach. AUDIT TELL U3: the word stands centred UNDER the track (beside it, it
    ran past the bar's right under a narrow screen's quest card), and the card clears it (the --qt-clear rules below).
@@ -4551,7 +4551,7 @@ ${paceControlsCss('tview')}
 .hitnum-heal { top: 50%; color: #8fe27f; text-shadow: 2px 2px 0 rgba(0,40,0,0.9), 0 0 8px rgba(120,220,100,0.35); }
 .hitnum-tag { display: block; font-size: calc(12px * var(--hud-scale, 1)); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
   text-align: center; color: #f1c04f; margin-top: -2px; }
-/* TELL9 the design notes 11.2): a word alone - a door's word with no number to join ("Holds" on a spell's
+/* TELL9 (the design notes 11.2): a word alone - a door's word with no number to join ("Holds" on a spell's
    landing), and a perfect dodge's "Perfect", bright, a little under the reticle where no blow of mine rises */
 .hitnum-word { font-size: calc(16px * var(--hud-scale, 1)); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #f1c04f; }
 .hitnum-perfect { top: 50%; font-size: calc(24px * var(--hud-scale, 1)); font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
@@ -4664,7 +4664,7 @@ ${paceControlsCss('tview')}
   justify-content: center; width: 64px; height: 64px; padding: 0; cursor: pointer;
   background: rgba(10,12,17,0.6); border: 2px solid rgba(125,116,96,0.35);
   color: #a89f88; font-family: inherit; text-shadow: 2px 2px 0 rgba(0,0,0,0.85); }
-/* UI1 the design notes): THE SLOT IS THE FRAME. 64px (it was 56) round a 52px room the picture is
+/* UI1 (the design notes): THE SLOT IS THE FRAME. 64px (it was 56) round a 52px room the picture is
    fitted into (ui/iconFit.js SLOT_BOX.grid - the room less two pixels a side) - a room, not a box: the tier's border
    is the slot's own (the Plus sheet's ITEM_FRAME_CSS). A phone's slot is 56 round a 44px room, so a 390px screen keeps
    six a row. */

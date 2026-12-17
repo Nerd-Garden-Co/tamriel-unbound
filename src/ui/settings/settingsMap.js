@@ -162,7 +162,7 @@ export const CATEGORIES = Object.freeze([
   ]),
   tab("audio", "Audio", [
     sec("volume", "Volume", [
-      "Controls/SoundVolume", "Controls/MusicVolume", "feat:voiced-quests"]),
+      "Controls/SoundVolume", "port:monsterVolume", "port:companionVolume", "port:horseVolume", "port:animalVolume", "Controls/MusicVolume", "feat:voiced-quests"]),
     sec("music", "Music", [
       "Audio/AlternateMusic", "Audio/SoundFont", "port:midiOut", "feat:v2-menu-music"]),
     sec("sounds", "Sounds", [

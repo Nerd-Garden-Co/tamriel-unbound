@@ -352,7 +352,9 @@ function useQuickslotNow(slot, { entity = null, items = null, hooks = {}, say = 
     revealMap: hooks.revealMap ?? null,
     drinkPotion: hooks.drinkPotion ?? null,
     getQuest: hooks.getQuest ?? null,
+    onDrank: (served, text) => { if (!served && text) say?.(text); },   // a restorative bottle is the server's: its refusal is said when the answer comes
   });
+  if (res?.kind === 'drinking') return { kind: 'used', name: r.name, result: res };   // asked; the bottle is the slot's until the server serves it
   // UI2: THE THREE ARMS THAT OPEN SOMETHING - a book read, the spellbook opened, a tent or a fire placed - through the
   // host's OWN doors, the ones its pack is handed (the quick-use hooks carry them since UI2), so the hotbar's Use is
   // the pack's: before, a book on the bar said USE_PENDING's stand-in and nothing opened. Without a door, the stand-in

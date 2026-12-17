@@ -47,7 +47,7 @@ import { nextLadderBout } from '../../systems/arena/arenaLadder.js';
 import { accountRefusalText } from '../../net/accountClient.js';
 import { readArenaReceipt } from '../../net/arena/arenaReceipt.js';   // ARENA4b: whose bout a claim's answer was, for its held purse
 import { BOUT_PHASES } from '../../systems/arena/arenaBout.js';   // AUDIT PRE-MERGE 1003 O3: an exhibition heard fought
-import { SEAT_NOTICE } from '../../net/oneSeat.js';   // ARENA-WAIT (AUDIT A4): a seat given up shuts the doors in ONE-SEAT's own words
+import { seatNoticeText } from '../../net/oneSeat.js';   // ARENA-WAIT (AUDIT A4): a seat given up shuts the doors in ONE-SEAT's own words
 
 /** The board is asked again when the window is up and it is this old, ms. */
 export const BOARD_STALE_MS = 20_000;
@@ -162,7 +162,7 @@ export function createArenaOnline(deps) {
   const waiting = () => shut() != null;
   /** ARENA-WAIT (AUDIT): what a shut door says - the seat's ONE-SEAT words, the server's, or `line`, the wait's own (a
    *  climb's `climbWait`, a press's `hallWait`, a roll's `rollWait`). A door not shut says `line`. */
-  const shutText = (/** @type {string} */ line) => { const k = shut(); return k === 'seat' ? SEAT_NOTICE : k === 'gone' ? O.noServer : line; };
+  const shutText = (/** @type {string} */ line) => { const k = shut(); return k === 'seat' ? seatNoticeText() : k === 'gone' ? O.noServer : line; };
 
   // ── THE HALL ──
   function wantHall() {

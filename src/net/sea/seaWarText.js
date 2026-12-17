@@ -1,6 +1,7 @@
 // @ts-check
 // GUILD-SEA-D: the sea war's words - every line a literal `t()` key with its English inline (the l10n extract regenerates
 // the catalog); the refusals one table beside phase A's, B3's and C's (the red lines are the law's own - seaWarLaw.js seaWarRedLine).
+import { seaCutoverText } from './seaCutover.js';
 import { t } from '../../systems/textManager.js';
 
 export const SEA_WAR_TEXT = Object.freeze({
@@ -21,7 +22,7 @@ export const SEA_WAR_TEXT = Object.freeze({
   pressRetract: () => t('sea.war.retract', 'Retract'),
   pressRansom: () => t('sea.war.ransom', 'Pay the ransom'),
   refusal: (why) => ({
-    withheld: t('held.withheld', 'This is not open on this realm yet.'), 'sea-off': t('sea.refuse.off', 'The sea trade is not open.'), 'sea-guild': t('sea.refuse.guild', 'You are in no guild.'), 'sea-rank': t('sea.refuse.rank', 'Your rank may not.'),
+    'sea-cutover': seaCutoverText(), withheld: t('held.withheld', 'This is not open on this realm yet.'), 'sea-off': t('sea.refuse.off', 'The sea trade is not open.'), 'sea-guild': t('sea.refuse.guild', 'You are in no guild.'), 'sea-rank': t('sea.refuse.rank', 'Your rank may not.'),
     'sea-budget': t('sea.refuse.budget', 'The week\'s budget is spent.'), 'sea-gold': t('sea.refuse.gold', 'Name a whole sum.'), 'sea-not-yours': t('sea.refuse.warNotYours', 'That is not your guild\'s to answer.'),
     'sea-war-self': t('sea.refuse.warSelf', 'A guild wars not on itself.'), 'sea-banner': t('sea.refuse.banner', 'Both banners must be raised.'), 'sea-war-zones': t('sea.refuse.warZones', 'Name one to four sea lanes.'),
     'sea-war-pact': t('sea.refuse.warPact', 'A Pact partner, liege or vassal is no enemy.'), 'sea-war-exists': t('sea.refuse.warExists', 'A war already stands between you.'), 'sea-war-cooldown': t('sea.refuse.warCooldown', 'Too soon after the last war.'),

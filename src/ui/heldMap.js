@@ -195,7 +195,7 @@ import {
 } from '../systems/map/mapWaypoints.js';   // WAYPOINTS: the flags on the sheet, and their key row
 import { openWaypointMenu, closeWaypointMenu } from './waypointMenu.js';   // WAYPOINTS: the right-click menu
 import { wildInk, paintWildZone, paintWildRemains, paintWildKeyChip, paintWildCrows, paintWildFlames, paintWildLocks, paintWildGiants } from './wild/wildMapInk.js';
-import { fogInk, paintFog, cityUnderFog } from './map/fogOfWar.js';
+import { fogInk, paintFog, cityUnderFog, seenOnMask } from './map/fogOfWar.js';
 import { EXPLORED_TEXT, EXPLORED_TUNABLES } from '../systems/explored.js';   // FOG OF WAR: the unseen map under fog, the cities' dots through it   // WILD1: the open zone's fog, red line and my remains
 import { WILD_TEXT, wildInside, wildRingAt, wildChipTip, wildMapKeyText } from '../systems/wild/wildZone.js';   // the zone's words on the map; the PvE-only arm's while pvp is held
 import { zoneMapInk, paintWildRings, paintZoneMapStatic, zoneMapView, zoneMapLimits, buildZoneLegend } from './wild/wildZoneMap.js';   // WILD2: the rings, and the zone's own map
@@ -2117,7 +2117,8 @@ export class HeldMapWindow {
     if (vendorKey !== this._vendorKey) { this._vendorKey = vendorKey; this._vendor = vendor; gateMoved = true; this._dirty = true; }
     // TV3: the region's travellers ride the same poll, on their own key
     const hid = this.deps.travellerHidden;   // WILD1: the open zone's hiding - my party and my guild alone are seen there
-    const trav = readTravellerMarks(this.deps.travellers, this._size).filter((t) => !hid?.(t));
+    const ex = this.deps.explored?.() ?? null;   // FOG OF WAR: a stranger stands under the fog like the ground does - not drawn through it
+    const trav = readTravellerMarks(this.deps.travellers, this._size).filter((t) => !hid?.(t) && seenOnMask(ex, t.x, t.y, this._size.width));
     const travKey = travellerMarksKey(trav);
     if (travKey !== this._travKey) { this._travKey = travKey; this._trav = trav; gateMoved = true; this._dirty = true; }
     if (gateMoved) this._refreshTip();

@@ -33,7 +33,7 @@
 import { registerCustomTemplates, registerItemUseHandler, templateByIndex, mintCondition, setItemFields } from '../item/itemTemplates.js';
 import { REST_ITEM, REST_ITEM_GROUP, BEDROLL_NIGHTS, CANDLE_USES, SALTS_USES, REST_ITEM_ROWS, isRestItem } from './restItemRows.js';   // the rows' leaf - the item law reads them headless
 import { isOnlinePage } from '../online/onlineLane.js';
-import { localHealsRefused, localHealRefusal } from '../playerHeal.js';
+import { healsServed, applyHeal, HEAL, localHealRefusal, serverHealStands } from '../playerHeal.js';
 import { survivalOn } from '../survival/switch.js';
 import { survivalOf, sleepStage, wakingHeld, WAKING_DEBT_HOURS } from '../survival/needs.js';
 import { ownMinutes } from '../worldTick.js';
@@ -188,7 +188,7 @@ export function useCandle(item, list, entity = null) {
   // AUDIT REST II H10: the kneel asks the pack (litCandle - AUDIT REST F4), so a candle lit from the wagon said "lit"
   // and never knelt: one off the pack is refused with words
   if (entity && !(entity.items ?? []).includes(item)) return { kind: 'text', text: REST_ITEM_TEXT.candleNotCarried };
-  if (localHealsRefused()) return { kind: 'refused', refused: true, text: localHealRefusal() };   // the kneel is magicka alone, the server's online: unlit, its use kept
+  if (!healsServed()) return { kind: 'refused', refused: true, text: localHealRefusal() };   // the kneel is magicka alone: unlit, its use kept, when no server heal door stands
   _candle = { item, list };
   return { kind: 'text', text: REST_ITEM_TEXT.candleLit, closesWindow: true };
 }
@@ -198,7 +198,13 @@ export function meditate(entity) {
   _candle = null;
   if (!c || !entity) return null;
   const max = entity.maxMagicka ?? 0;
-  entity.magicka = Math.min(max, (entity.magicka ?? 0) + Math.round(max * CANDLE_MAGICKA));
+  if (serverHealStands()) {
+    // online the server gives the kneel's magicka and takes the charge off the stored candle (heal_candle.go): this
+    // candle's charge goes when it says served, and the receipt says the number
+    applyHeal(entity, HEAL.CANDLE, { itemId: typeof c.item.uid === 'string' ? c.item.uid : '', key: REST_ITEM.Candle, count: 1, onServed: () => spendCharge(c.item, c.list) });
+    return REST_ITEM_TEXT.meditated;
+  }
+  applyHeal(entity, HEAL.CANDLE, { magicka: Math.round(max * CANDLE_MAGICKA) });
   const gone = spendCharge(c.item, c.list);
   return gone ? `${REST_ITEM_TEXT.meditated} ${REST_ITEM_TEXT.candleOut}` : REST_ITEM_TEXT.meditated;
 }

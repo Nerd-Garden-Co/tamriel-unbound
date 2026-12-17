@@ -205,6 +205,8 @@ export function effectCost(e, casterSkillOf, { online = isOnlinePage() } = {}) {
 // never takes a cost under 1.
 const _costMods = new Map();
 export function registerSpellCostMod(name, fn) { if (typeof fn === 'function') _costMods.set(name, fn); else _costMods.delete(name); }
+/** The modifiers' names in the order a cast pays them - the registrars' module load order; the server prices in this order (partd spells/price.rs). */
+export const spellCostModOrder = () => [..._costMods.keys()];
 
 /** The full casting cost of a classic spell record for a caster:
  *  per-effect sums, target multiplier, the floor. SET2: and the port's cost modifiers, for a player's own cast. */
@@ -230,7 +232,7 @@ export function calculateCastCost(spell, casterEntity, { portMods = true, online
   if (spell.minimumCastingCost) sp = CAST_COST_FLOOR;
   if (sp < CAST_COST_FLOOR) sp = CAST_COST_FLOOR;
   if (portMods && casterEntity?.isPlayer && _costMods.size) {
-    for (const fn of _costMods.values()) {
+    for (const [name, fn] of _costMods) {
       try { const n = fn(casterEntity, sp, spell); if (Number.isFinite(n)) sp = Math.max(1, Math.round(n)); } catch { /* a set is not the cast's problem */ }   // and the spell, for a power that reads its school
     }
   }

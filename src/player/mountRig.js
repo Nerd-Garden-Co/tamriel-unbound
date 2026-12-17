@@ -31,6 +31,10 @@
 // that does nothing.
 
 import { TRANSPORT_MODES, isRiding, hasHorse, hasCart, setRideRunGate } from '../systems/transport.js';
+import { installHorseVoice, ridingClipFor } from '../scenes/world/soundscape.js';   // the horse heard, and the hooves' loop for the ground - DFU's own while held
+import { horseSoundReady } from '../systems/horse/horseVoice.js';
+import { horseVolume } from '../systems/animalVolume.js';   // the Audio tab's horse row
+import { enhancedSoundsOn } from '../systems/enhancedSounds.js';
 import { RidingAnimator, loadRidingArt, ridingRect, ridingLook, RIDING_VOLUME_SCALE } from '../systems/riding.js';
 import { betterRidingViewOn, readRidingViewSettings, ridingViewState, ridingViewStep, ridingViewRect } from '../systems/ridingView.js';   // MB-U: Better Riding View's rect
 import { riddenHorseLook } from '../systems/horse/horseCoats.js';   // the ridden horse's look, which the sprite wears
@@ -77,9 +81,12 @@ export function createMountRig({
   // rides at DFU's own 1.
   ridingVolumeScale = () => 1,
   horseCart = null,   // HCC: () => the Horse Cart and Cargo runtime, or null - TrailingWagonTransportWindow's gate and route
+  footstepKind = () => null,   // the ground under the hooves, as the footstep hosts name it (null: DFU's clip)
+  foesNear = null,   // () => a foe in sight, for the horse's spook; null asks nothing
   travelling = () => null,
 }) {
   const animator = new RidingAnimator();   // the mount's frames, loop and neigh
+  const horseVoice = installHorseVoice({ audio });   // the voices over the animator's clock, or none while the soundscape is held
   // RR2: the terrain ring (EnhancedRiding.cs:26-31) and the pitch floor the
   // component sets (`PitchMaxLimit = terrainAngle + 18`, :288) - registered
   // for as long as this rig stands; off the mount, the owner's floor
@@ -157,6 +164,7 @@ export function createMountRig({
     // gives: the interior is up before another outdoor frame runs, and the indoor frame returns before it is drawn.
     audio.setLoop('riding', null);
     animator.mount(mode);
+    horseVoice.mount(isRiding(mode));
     art = null;
     loadArt(mode);
   }
@@ -240,8 +248,15 @@ export function createMountRig({
         soundVolume: ridingVolumeScale(),   // AUDIT-TO1 J1: 0 for the length of an accelerated journey
       });
       const ownRide = freeRein.rides();
-      if (r.neigh && !ownRide) audio.playOneShot(SOUND.AnimalHorse, RIDING_VOLUME_SCALE);
-      if (!ownRide) audio.setLoop('riding', r.playing ? SOUND[r.clip] : null, { volume: r.volume, pitch: r.pitch });
+      if (!ownRide && !horseVoice.held && enhancedSoundsOn()) {
+        // the horse heard: the voices in the mood of the moment on DFU's neigh clock, the hooves' loop for the ground under them
+        for (const s of horseVoice.update(dt, { neigh: r.neigh, clip: r.clip, moving: !player.standing, running: !!player.isRunning, pitch: r.pitch, paused: ridePaused, foesNear, ready: horseSoundReady })) audio.playOneShot(s.clip, s.volume * horseVolume() * ridingVolumeScale(), s.pitch);
+        audio.setLoop('riding', r.playing ? ridingClipFor(r.clip, footstepKind?.(), horseSoundReady) : null, { volume: r.volume * horseVolume(), pitch: r.pitch });
+      } else {
+        horseVoice.hush();   // DFU's own two sounds this frame; what the voice owed is let go
+        if (r.neigh && !ownRide) audio.playOneShot(SOUND.AnimalHorse, RIDING_VOLUME_SCALE * horseVolume());
+        if (!ownRide) audio.setLoop('riding', r.playing ? SOUND[r.clip] : null, { volume: r.volume * horseVolume(), pitch: r.pitch });
+      }
       // TR-AUDIT F-E1: OnGUI (:293) refuses to draw AT ALL while the
       // game is paused - `!GameManager.IsGamePaused` sits in the same
       // condition as the Repaint test. Under an open window DFU shows

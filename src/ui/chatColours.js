@@ -24,6 +24,7 @@ export const CHANNEL_COLOURS = Object.freeze({
   local: Object.freeze({ light: '#c4beb2', dark: '#443e39' }),    // grey
   trade: Object.freeze({ light: '#f0dc5a', dark: '#3f3300' }),    // CHAT-TRADE: gold - the coin's
   lfg: Object.freeze({ light: '#98c4ff', dark: '#173478' }),      // CHAT-TRADE: blue
+  events: Object.freeze({ light: '#ffc58a', dark: '#5a2a00' }),   // EVENTS: amber - the world's voice
 });
 
 /** CHAT-RP (Nerd-Garden-Co: "/rp Italicizes and makes text color green. For roleplay purposes"): a line of roleplay's

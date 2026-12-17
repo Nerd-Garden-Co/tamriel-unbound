@@ -53,7 +53,7 @@ const HOLD_DEFAULT_ARG = '--dagger-default-backend';
 /** Each backend's Chromium switches, as [name, value]. */
 // disable-gpu-sandbox, on Vulkan only: with Chromium's GPU sandbox on, ANGLE's Vulkan path has no GPU compositor on Windows
 // (gpu_compositing disabled_software, webgl enabled_readback), so every frame's WebGL canvas is read back and composited
-// on the CPU - 64 fps against D3D11's 120 (its cap) at 2560x1440 (2026-10-28, the design notes-BACKEND). Without the sandbox the GPU
+// on the CPU - 64 fps against D3D11's 120 (its cap) at 2560x1440 (2026-10-28, the design notes). Without the sandbox the GPU
 // composites (120 at the cap, 230 uncapped). The game window's renderer already runs with sandbox: false (main.cjs
 // webPreferences, for the preload's file IO), fenced to dagger:// by its navigation handlers, so lifting the GPU sandbox
 // adds only what reaches the driver through WebGL: the game's own shaders and its own or installed textures. D3D11 keeps it.
@@ -106,7 +106,7 @@ function backendLaunch(userDataRoot, { platform = process.platform, env = proces
 /** Whether this launch keeps VSync on whatever the VSync setting says: it took Vulkan's switches. With VSync off the shell
  *  adds `disable-gpu-vsync` and `disable-frame-rate-limit` (frameRate.cjs), and on Vulkan with the GPU sandbox off either
  *  one froze the page for good on a stream of resizes (3 to 6 steps) or on leaving fullscreen; with VSync on there was no
- *  freeze in 400 resize steps or 20 toggles, and D3D11 and the sandboxed Vulkan never froze (2026-10-28, the design notes-BACKEND,
+ *  freeze in 400 resize steps or 20 toggles, and D3D11 and the sandboxed Vulkan never froze (2026-10-28, the design notes,
  *  tuo-verify/tools/perf/vulkan-half-2026-10-28/notes.md). A launch held on the default, or one that fell back to D3D11
  *  after a failed Vulkan, took no switches, so it gets the VSync setting as before. */
 function holdsVSync(launch) {

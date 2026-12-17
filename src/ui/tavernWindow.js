@@ -59,13 +59,14 @@ import { loadImg, nativeMetrics, drawImg } from './native/nativePanel.js';
 import { drawMenuBackdrop } from './chargenArt.js';
 import { ServiceFlowWindow, macroRows } from './guildServiceWindows.js';
 import { goldAmount, totalGoldAmount, deductGold } from '../systems/court.js';
+import { serverHealStands } from '../systems/playerHeal.js';   // online a priced heal is the server's: the window deducts nothing itself
 import { dayOfYearFromMinutes } from '../systems/gameDate.js';
 import { raceDisplayName, honorificOf } from '../systems/talk/talkSession.js';
 import { audio } from '../systems/audio.js';   // F145: the ButtonClick roster
 import { SOUND } from '../systems/soundClips.js';
 import { firstHotkey } from '../systems/dialogShortcuts.js';   // A8: the DaggerfallShortcut table
 import { survivalOn, survivalRules } from '../systems/survival/switch.js';   // SURV5: the mod's menu stands in for DFU's while the arc is on; SURV-TIERS: the tier prices the drink
-import { tavernMenu, tavernEat, tavernDrink, tavernOrder, tavernWater, tavernRefresh, blackout, blackoutWaking, TAVERN_MENU_TEXT } from '../systems/survival/tavernMenu.js';   // INN-WATER: tavernWater, the fountain's law at the bar; AUDIT C&C I6: tavernRefresh, the drink's fatigue and magicka; I4: blackoutWaking, the line under the sky
+import { tavernMenu, tavernEat, tavernDrink, tavernOrder, tavernWater, tavernRefresh, blackout, blackoutWaking, TAVERN_MENU_TEXT, drinkHealKey } from '../systems/survival/tavernMenu.js';   // INN-WATER: tavernWater, the fountain's law at the bar; AUDIT C&C I6: tavernRefresh, the drink's fatigue and magicka; I4: blackoutWaking, the line under the sky
 import { survivalOf } from '../systems/survival/needs.js';
 import { t, getLocalizedLocationName } from '../systems/textManager.js';
 import { HOUSING_TEXT } from '../systems/housing/housingText.js';
@@ -461,12 +462,18 @@ export class TavernWindow {
         // SURV-TIERS: the tier refuses before the coin changes hands - the drink that would take the night, the meal that would go to waste
         const order = tavernOrder(s, now, row, { endurance, rules, items: h.entity.items });   // INN-WATER: the pack, for the skins the water asks after
         if (!order.ok) return [{ rows: line(order.text) }];
-        deductGold(h.entity, row.price);
+        // a fortifying drink online is the server's: it prices the row off the stored purse and gives its alcohol in
+        // magicka and fatigue (heal_drink.go), the receipt's gold mirrored; every other row is paid here as before
+        const served = row.kind === 'drink' && row.strength > 0 && serverHealStands();
+        if (!served) deductGold(h.entity, row.price);
+        // a served drink's thirst and drunkenness are taken back when the server refuses it: the cup was never poured
+        const before = { thirst: s.thirst, drunk: s.drunk, ate: h.entity.lastTimePlayerAteOrDrankAtTavern };
         // INN-WATER: the water row is the fountain's law (a skin filled at the bar), paid as every row is paid
         const r = row.kind === 'food' ? tavernEat(s, now, row.worth) : row.kind === 'water' ? tavernWater(h.entity, now) : tavernDrink(s, row.strength, { endurance, rules });
         h.advanceMinutes?.(r.minutes);
         h.entity.lastTimePlayerAteOrDrankAtTavern = now;
-        tavernRefresh(h.entity, r);   // AUDIT C&C I6: the drink's fatigue and magicka, after its quarter hour
+        const onRefused = (reason) => { s.thirst = before.thirst; s.drunk = before.drunk; h.entity.lastTimePlayerAteOrDrankAtTavern = before.ate; };   // the refusal's line is the host's, said as the receipt came
+        tavernRefresh(h.entity, r, served ? { key: drinkHealKey(menu.tier, menu.key, row.index), served, onRefused } : {});   // AUDIT C&C I6: the drink's fatigue and magicka, after its quarter hour
         let b = null;
         if (r.blackout) {
           // AUDIT C&C I4: the night runs to the SKY's six from where it stands after the drink - offline the one clock,
@@ -500,8 +507,8 @@ export class TavernWindow {
         if (r.kind === 'ignore') return null;
         if (r.kind === 'poor') return [{ rows: this._rows(NOT_ENOUGH_GOLD_ID) }];
         if (r.kind === 'refused') return [{ rows: line(r.text) }];
-        if (r.spend) deductGold(h.entity, r.spend);
-        h.heal?.(r.heal);
+        if (r.spend && !serverHealStands()) deductGold(h.entity, r.spend);   // online the server prices the row off the stored purse (heal_meal.go) and the receipt's gold is mirrored
+        h.heal?.(r.heal, i);
         h.entity.lastTimePlayerAteOrDrankAtTavern = now;
         return null;             // DFU shows nothing at all on a meal
       },

@@ -22,7 +22,7 @@ The site is `index.html` (what it is, how to play, credits); the game is
 Pages. The landing page takes its palette and fonts from the enhanced skin
 at build (`scripts/landingHtml.mjs`) and carries no game data or imagery.
 
-Project documentation is kept in the private workspace and is not part of this public export.
+Docs live in `the design notes - start at the design notes.
 
 Original game data (ARENA2) is required and never committed. Point tests at it
 with `ARENA2_PATH`.
@@ -97,7 +97,7 @@ in CI (`<file>.sigstore.json` beside it) and verified before the release
 is published; the builds carry no OS code signature, so Windows SmartScreen
 and macOS Gatekeeper warn on first open - `docs/DESKTOP-SIGNING.md` has the
 verify line, what the launcher checks and what a certificate changes. Details
-in the desktop-app build notes; headless proof:
+in the design notes; headless proof:
 `xvfb-run -a node tools/appShellProbe.mjs` (point `DAGGER_SHELL_EXE`
 at a packaged binary to prove an installer's payload). The packaged
 app bundles NO game data - same doctrine as the site.

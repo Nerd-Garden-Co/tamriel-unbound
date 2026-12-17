@@ -30,7 +30,7 @@ import { MAX_DELTA_SECONDS } from '../systems/dynamicSkies/dynamicSkies.js';   /
 import { dynamicSkiesAssets, loadDynamicSkiesTexture, dynamicSkiesTextureUrl, DYNAMIC_SKIES_TEXTURES } from '../systems/dynamicSkies/dynamicSkiesAssets.js';   // the vendored files
 import { modSetting, modSettingsOf } from '../systems/modSettings.js';   // the mod's own switches
 import { weatherSunlightScale } from '../world/weather.js';   // WeatherManager's ScaleFactor, for the skybox's _LightColor0
-import { seasonValue, SEASONS, dateFromClassicMinutes } from '../systems/gameDate.js';   // the winter arm of that scale
+import { seasonAt, SEASONS } from '../systems/gameDate.js';   // the winter arm of that scale; WEATHER-COORD: through the one season reader
 import { hasActiveEffect, isEntityWaterWalking, isBlending, isInvisible, isAShade } from '../systems/effects.js';
 import { skillValue, displaySkillValue, tallySkill, tallyMovementSkill, SKILLS, SKILL_NAMES } from '../systems/skills.js';   // MOVE-REAL: the climb's check is a motion tally
 import { expandRowValues } from '../systems/quest/questMacros.js';   // the mastery box's %pcn and %ski
@@ -54,7 +54,7 @@ import { killIfAnyLiveStatZero } from '../systems/statMods.js';   // (wave 32): 
 import { hasSpecialAbility, SPECIAL_ABILITY, healthRecoveryRate, fatigueRecoveryRate, spellPointRecoveryRate, restIgnoresNoRegen } from '../systems/rest/rest.js';
 import { entityImprovedAthleticism } from '../systems/enchantments.js';   // AUDIT 26 F044: the ImprovesTalents fatigue arm   // the rested hour's three rates, one home for every host (V5 + S40, same line from two lanes)
 import { getPreventedRestMessage } from '../systems/rest/restSession.js';
-import { nightDue, nightRealMinutesLeft, stampNight, runRestNight, topUpRest, sleepShortRest, spendRoomNight, roomNightsLeft, heardNight, REST_CHANNEL_SECONDS, REST_ACT_TEXT, NIGHT_HOURS, openChannelHeal, stepChannelHeal } from '../systems/rest/restAct.js';   // REST1: the rest act online
+import { nightDue, nightRealMinutesLeft, stampNight, runRestNight, topUpRest, restPricedWhole, sleepShortRest, spendRoomNight, roomNightsLeft, heardNight, REST_CHANNEL_SECONDS, REST_ACT_TEXT, NIGHT_HOURS, openChannelHeal, stepChannelHeal } from '../systems/rest/restAct.js';   // REST1: the rest act online
 import { registerPreventRestCondition } from '../systems/rest/restSession.js';   // the survival rest gate's seam
 import { quietNights } from '../systems/encounters.js';   // CAMP-ROLL: a camp mate's night rolls nothing of mine
 import { carriedRestKind } from '../systems/party/partyRestLaw.js';   // CAMP-ROLL: and is slept at the better of their spot and mine
@@ -80,7 +80,7 @@ import { installRoleplayRealismItems } from '../systems/roleplayRealismItems/rri
 import { installDetailedShipsArt } from '../systems/detailedShips.js';   // Detailed Ships' pictures and xml scales
 import { installWarmAshesShips } from '../systems/warmAshesShips.js';   // WA1: Warm Ashes - Ships' quest list and save slot
 import { installRestItemLoot, litCandle, meditate, snuffCandle, draughtTaken, spendDraught, DRAUGHT_SPENT_MINUTES } from '../systems/rest/restItems.js';   // the seven that fill the gaps
-import { localHealsRefused, refuseLocalHeal } from '../systems/playerHeal.js';
+import { localHealsRefused, refuseLocalHeal, serverRestStands, askServerRest, queueRestHour, flushRestHours } from '../systems/playerHeal.js';
 import { installForaging } from '../systems/foraging/foragingInstall.js';   // Foraging's quest list, tools, foods, pictures and console command
 import { installFieldAlchemicalKit } from '../systems/fieldAlchemicalKit.js';   // MB-I1
 import { installPotionsIliacBay } from '../systems/potionsIliacBay.js';   // MB-I2
@@ -626,7 +626,7 @@ export function createSkyController(gl, params) {
           // the host's own season (the ?season pin and the fast-travel latch included), and the skybox's _LightColor0
           // takes the same number the key light takes, as in DFU. The calendar recompute stays for a caller that
           // passes no `sun`.
-          const winter = seasonValue(dateFromClassicMinutes(skyNow)) === SEASONS.Winter;   // TIME1: the sky's season
+          const winter = seasonAt(skyNow) === SEASONS.Winter;   // TIME1: the sky's season; WEATHER-COORD: the served one for the region
           const st = dynamic.tick({
             minuteOfDay, classicMinutes: skyNow, weather: skyWord, seconds, dt: dtReal,   // EVENT1: the sky's word; TIME1: its date (the moons) the sky's
             weatherScale: extra?.sun ?? weatherSunlightScale(weatherName, winter),   // SunlightManager.ScaleFactor, as WeatherManager sets it
@@ -2265,7 +2265,8 @@ export function routeMouseDrag({ walkMode, buttons, keys = null, mode = 'exterio
  *  everywhere else - which is the ONE place the two flags change the
  *  answer (rest.js' healthRecoveryRate). */
 export function restVitals(entity, { day = false, inside = true } = {}) {
-  const held = localHealsRefused();   // online a rested hour pays the fatigue alone: health and magicka are the server's
+  const held = localHealsRefused() && serverRestStands();   // Fix: only skip local heals when the server can actually serve them; otherwise fall back to local
+  if (held) queueRestHour();   // online the hour is the server's, at the stored sheet's Medical rate (rest_heal.go restHourly), asked in batches
   if (!held) entity.health = Math.min(entity.maxHealth, entity.health + healthRecoveryRate(entity, { day, inside }));
   entity.fatigue = Math.min(maxFatigue(entity), (entity.fatigue ?? 0) + fatigueRecoveryRate(maxFatigue(entity)));
   if (!held) entity.magicka = Math.min(entity.maxMagicka ?? Infinity, (entity.magicka ?? 0) + spellPointRecoveryRate(entity));
@@ -2351,7 +2352,7 @@ export function createRestDeps(entity, opts = {}) {
   let _channel = null;   // REST-CHANNEL-HEAL: the channel's heal plan (restAct.js openChannelHeal), read at its open - one a rest
   let _spot = REST_KIND.Rough;   // AUDIT REST-PARTY: the rest's own spot at its open, before a Draught makes it a bed's - the party sleeps the spot   // REST6: the own minute a Sleeping Draught's night began (spent by a night slept through)
   let _heldSaid = false;
-  const sayHeld = () => { if (!_heldSaid && refuseLocalHeal()) _heldSaid = true; };   // online a rest heals nothing: said once a rest
+  const sayHeld = () => { if (!_heldSaid && !serverRestStands() && refuseLocalHeal()) _heldSaid = true; };   // online with no server rest a rest heals nothing: said once a rest
   const out = {
     // PlayerEntity.IsResting / IsLoitering (:268, :284, :789, :285).
     // Every host owes these identically - they are entity flags, not
@@ -2425,7 +2426,7 @@ export function createRestDeps(entity, opts = {}) {
     // so it is COMPOSED here beside setResting rather than asked of
     // four hosts, and the same read feeds each host's open gate.
     preventedRestMessage: getPreventedRestMessage,
-    onRestFinished: () => raisePlayerSkills(entity, { say, onLevelUp, lines: rest.endLines, box, ask }),
+    onRestFinished: () => { flushRestHours(performance.now(), { force: true }); raisePlayerSkills(entity, { say, onLevelUp, lines: rest.endLines, box, ask }); },   // the hours still queued go with the rest's end
     // the hour by its kind - DFU's whole hour in a bed or by a fire, half of it rough (survival/rest.js restHour)
     tickVitals: () => {
       sayHeld();
@@ -2482,6 +2483,7 @@ export function createRestDeps(entity, opts = {}) {
     const cut = !!result?.rentExpired && hours < NIGHT_HOURS;
     if (!result?.died && !result?.enemyBroke && !result?.prevented && !cut) {
       topUpRest(entity, _kind, _rules, { night: true, maxFatigueOf: maxFatigue });
+      askServerRest(2);   // online the night's heal is the server's: a whole rest, once the night is slept
       if (!result?.rentExpired) spendRoomNight(room, ownMinutes());   // AUDIT REST II P6: a night of the room's, its expiry left to the days lived
       out.onNightSlept?.();   // your own camp's charge (scenes/camps.js spendNightNear)
       if (!carried) heardNight(spot);   // REST5: the party's pose says a night was slept (world.js) - AUDIT REST-PARTY: and where
@@ -2507,6 +2509,7 @@ export function createRestDeps(entity, opts = {}) {
   out.restShort = () => {
     sayHeld();
     topUpRest(entity, _kind, _rules, { night: false, maxFatigueOf: maxFatigue });
+    askServerRest(restPricedWhole(_kind, _rules) ? 2 : 1);   // online the short rest's heal is the server's: half of what is missing, or all at a priced bed
     sleepShortRest(entity, _kind, _rules, Math.floor(ownMinutes()));   // and it sleeps - a Tired or Drowsy sleeper is not kept waiting out the interval
     surfacePlayer();
     const left = nightRealMinutesLeft(entity, ownMinutes());

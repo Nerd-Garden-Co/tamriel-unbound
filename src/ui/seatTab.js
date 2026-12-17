@@ -22,7 +22,7 @@
 // levers, its Fealty and Pacts - AUDIT 657 B10); the holder's orders; the Works; and the Chronicle.
 //
 // Every act goes through the window's one-at-a-time door (`ui.run`), and the standings are read again after each.
-import { HALL_OF_RECORDS_SHUT } from '../systems/online/onlineHomes.js';   // AUDIT-SEATS: the Hall of Records' words where it cannot be read
+import { hallOfRecordsShutText } from '../systems/online/onlineHomes.js';   // AUDIT-SEATS: the Hall of Records' words where it cannot be read
 import { accountRefusalText } from '../net/accountClient.js';
 import { pvpOpen as battlesOpen } from '../net/pvpHold.js';   // the battle's and the tourney's doors hide while the ruleset holds pvp
 import {
@@ -665,7 +665,7 @@ export function createSeatTab(host, ui) {
         // AUDIT-SEATS (9.2: "the board's Chronicle pinboard ... read it as prose"): the whole Chronicle, the Hall of Records
         // book, from the board - every seat's, a crown's and a palace with no shelf to hold it included
         if (host.readRecords) {
-          const b = button('notice-seat-records', 'Read the Hall of Records', () => ui.run(async () => ((await host.readRecords(seat)) ? { ok: true, text: '' } : { ok: false, text: HALL_OF_RECORDS_SHUT })));
+          const b = button('notice-seat-records', 'Read the Hall of Records', () => ui.run(async () => ((await host.readRecords(seat)) ? { ok: true, text: '' } : { ok: false, text: hallOfRecordsShutText() })));
           b.disabled = ui.busy();
           chron.append(b);
         }

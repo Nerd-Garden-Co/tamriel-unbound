@@ -39,10 +39,17 @@ registerCustomTemplates(DEEP_WATERS_FISH_TEMPLATES);
 for (const t of DEEP_WATERS_FISH_TEMPLATES) registerCustomItemGroup(t.index, FISH_GROUP, () => modLatchedOn('iliac-puddle-no-more') ?? modSetting('iliac-puddle-no-more', 'Enabled') === true);
 
 /** A fish's own drawn picture's URL (the vendored Flats/<name>.png). */
-export const fishPictureUrl = (name) => new URL(`../../../vendor/iliac-puddle-no-more/Flats/${name}.png`, import.meta.url).href;
+const IN_BROWSER = typeof window !== 'undefined' && !!import.meta.env;   // the glob is the bundler's alone
+const FISH_URLS = IN_BROWSER ? import.meta.glob('../../../vendor/iliac-puddle-no-more/Flats/*.png', { eager: true, query: '?url', import: 'default' }) : null;
+/** The served address of a fish's picture, or null when the pack ships none by that name. */
+export const fishPictureUrl = (name) => (FISH_URLS
+  ? FISH_URLS[`../../../vendor/iliac-puddle-no-more/Flats/${name}.png`] ?? null
+  : new URL(`../../../vendor/iliac-puddle-no-more/Flats/${name}.png`, import.meta.url).href);   // node: the file on disk
 
 async function fetchPicture(name) {
-  const r = await fetch(fishPictureUrl(name));
+  const url = fishPictureUrl(name);
+  if (!url) throw new Error(`${name}: not shipped`);
+  const r = await fetch(url);
   if (!r.ok) throw new Error(`${name}: ${r.status}`);
   return new Uint8Array(await r.arrayBuffer());
 }

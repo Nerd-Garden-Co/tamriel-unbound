@@ -31,7 +31,7 @@ import { standingOwedOf } from '../standingOwed.js';   // what the Roll still ow
 import { SKILL_NAMES } from '../skills.js';   // the hall's line names the guild's skills
 import { isDivine } from './guildVariants.js';
 import { withCureDoor, stampCure, CURE_DOOR } from '../cureSource.js';
-import { localHealsRefused, refuseLocalHeal } from '../playerHeal.js';   // online my health and magicka are the server's: the free heal and recharge are refused, not shown
+import { healsServed, applyHeal, HEAL, GUILD_SERVICE, refuseLocalHeal } from '../playerHeal.js';   // online my health and magicka are the server's: the free heal and recharge are refused, not shown
 import { localizedText, localizedTable, t } from '../textManager.js';   // L10N3d: the labels and the refusal; PROMO-NOW: the hall's line
 import { SEAT_RANK, SEAT_MERIT_WEEKS, SEAT_TENURE_S, SEAT_ACCOUNT_AGE_S } from '../../net/npcChapterLaw.js';   // what a seat asks, the law's own numbers
 
@@ -254,10 +254,10 @@ export function onPushEffects(entity, guild, memberships, store, now, {
     steps.push({ textId: moved.textId, ...(rows ? { rows } : {}), clickAnywhere: true, rankChange: moved });
   }
   let told = false;   // the realm's line once a push, whichever of the two is refused
-  const refused = () => { if (!localHealsRefused()) return false; if (!told) { told = true; refuseLocalHeal(); } return true; };
+  const refused = () => { if (healsServed()) return false; if (!told) { told = true; refuseLocalHeal(); } return true; };   // refused only when no server heal door stands
   if (freeHealing) {
     if ((entity.health ?? 0) < (entity.maxHealth ?? 0) && !refused()) {
-      entity.health = entity.maxHealth;
+      applyHeal(entity, HEAL.GUILD, { health: (entity.maxHealth ?? 0) - (entity.health ?? 0), key: GUILD_SERVICE.HEALING });   // here offline; online the server reads the stored book's standing (heal_guild.go)
       steps.push({ textId: YOU_ARE_HEALED_ID, clickAnywhere: true });
     }
     // The stat restoration is a QUESTION, not a gift, and it is asked
@@ -268,7 +268,7 @@ export function onPushEffects(entity, guild, memberships, store, now, {
   }
   if (freeMagickaRecharge && (entity.magicka ?? 0) < (entity.maxMagicka ?? 0) && !refused()) {
     steps.push({ textId: SORCEROR_MAGICKA_RECHARGE, clickAnywhere: true });
-    entity.magicka = entity.maxMagicka;   // DFU refills AFTER showing the box
+    applyHeal(entity, HEAL.GUILD, { magicka: (entity.maxMagicka ?? 0) - (entity.magicka ?? 0), key: GUILD_SERVICE.MAGICKA });   // DFU refills AFTER showing the box; online the server reads the stored book and career
   }
   return steps;
 }

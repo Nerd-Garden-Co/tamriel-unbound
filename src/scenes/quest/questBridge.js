@@ -328,6 +328,11 @@ export function createQuestBridge(ctx, { label = 'host' } = {}) {
     ownMinutes: () => ctx.ownMinutes?.() ?? null,
     questClockStepMax: () => ctx.questClockStepMax?.() ?? Infinity,   // WORLD7: online, a quest clock bounds the LIVED part of a gap to the host's step, a raise charged nothing (QCLOCK-WORLD; TIME3 charged it whole); a host that says nothing charges every clock, DFU's own
     sharedClock: () => !!ctx.sharedClock?.(),   // GUARD-ONLINE: online, a guarded quest's window is the player's arrival's (quest/onlineGuard.js)
+    onDeferredRestore: () => {   // a quest held back for FACTION.TXT came back: the repairs a load runs, for it too
+      if (isOnlinePage()) relayOnlineDungeons(machine, { carriesQuestItem: (item) => ctx.carriesQuestItem?.(item) ?? false });
+      relayMovedLayouts(machine, { carriesQuestItem: (item) => ctx.carriesQuestItem?.(item) ?? false });
+      retireDfuTutorial(machine);
+    },
     handOver: (q, hand) => ctx.handOver?.(q, hand),   // online the realm grants a quest's hand-over item; a host without the door leaves it owed
     getQuestSourceLines: (name) => ctx.data.getQuestSourceLines(name),
     playerLevel: () => ctx.playerEntity?.level ?? 0,
@@ -616,7 +621,7 @@ export function createQuestBridge(ctx, { label = 'host' } = {}) {
       // the tracker and the marks read this walk and a hidden quest still runs - and the journal's rail
       // (ui/quest/questRail.js) is what leaves them out.
       // AUDIT JOURNAL-CLEAN F3: an id hidden for a quest no longer running is dropped - whatever ended it
-      notebook?.pruneHiddenQuests?.([...machine.quests.values()].filter((q) => !q.questComplete).map((q) => q.uid));
+      notebook?.pruneHiddenQuests?.([...machine.quests.values()].filter((q) => !q.questComplete).map((q) => q.uid).concat((machine._pendingRestores ?? []).map((p) => p.uid)));
       return { active, finished: notebook?.getFinishedQuests() ?? [], ended, hidden: notebook?.getHiddenQuests?.() ?? [], shelved };
     },
 
@@ -866,7 +871,7 @@ export function createQuestBridge(ctx, { label = 'host' } = {}) {
       // old-version envelope.
       if (data.notebook) notebook.restoreSaveData(data.notebook);
       // AUDIT JOURNAL-CLEAN F3: ...and at the load, before any new quest can take a uid a stale id names
-      notebook?.pruneHiddenQuests?.([...machine.quests.values()].filter((q) => !q.questComplete).map((q) => q.uid));
+      notebook?.pruneHiddenQuests?.([...machine.quests.values()].filter((q) => !q.questComplete).map((q) => q.uid).concat((machine._pendingRestores ?? []).map((p) => p.uid)));
       questLists.oneTimeQuestsAccepted = data.oneTimeQuestsAccepted ? [...data.oneTimeQuestsAccepted] : null;
       questlines.runner.restoreSaveData(data.questlines ?? null);   // QV4: an older save has none - every line untaken but the ones whose steps run
       lens.reset();   // GUIDE1: a loaded game is not news

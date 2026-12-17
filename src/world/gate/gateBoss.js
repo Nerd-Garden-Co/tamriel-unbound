@@ -465,7 +465,7 @@ export const THUD_AT_MS = 1500;
 
 // ═══ HIS HOST, SEEN AND HEARD ═══════════════════════════════════════════════════════════════════════════
 //
-// (Nerd-Garden-Co: "1. All three ... 4. Trial rotation" - the Legion-Lord's host; the design notes World-Bosses.md section 17.)
+// (Nerd-Garden-Co: "1. All three ... 4. Trial rotation" - the Legion-Lord's host; the design notes section 17.)
 // The relay knows bodies (net/gate/gateBrain.js HOST_KINDS); WHO each one is, by his aspect, is the screen's: Daggerfall's
 // own sprites at their own size, on their own tables - an Imp for every Harrier; the Atronach of his element for a
 // Sapper; for a Ward-Bearer the Daedra nearest it (the Seducer in her winged form for the storm - her change is not

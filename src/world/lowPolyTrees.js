@@ -278,7 +278,9 @@ export function* paintAtlas(spec, recordRgba, eraseBytes = null) {
     }
     yield;
   }
-  return { width: W, height: H, data, missing };
+  let painted = 0;
+  for (let i = 3; i < data.length; i += 4) if (data[i]) painted++;
+  return { width: W, height: H, data, missing, coverage: painted / (W * H) };
 }
 
 /** A step generator run to its end - its answer. */
