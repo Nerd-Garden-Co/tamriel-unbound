@@ -365,7 +365,7 @@ jobs:
       # failed publish); an artifacts-only run keeps its installers two
       # weeks for whoever asked for them.
       - name: Hand the installers on
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ needs.version.outputs.channel }}-${{ needs.version.outputs.build }}-${{ matrix.os }}
           path: |
