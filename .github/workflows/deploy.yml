@@ -86,7 +86,7 @@ jobs:
           <p><a href="$GAME_ORIGIN/play/">Play Tamriel Unbound</a></p>
           EOF
           if [ -n "$(find site -name '*.js' -o -name assets -o -name art)" ]; then echo "::error::a part of the game reached the website"; exit 1; fi
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
