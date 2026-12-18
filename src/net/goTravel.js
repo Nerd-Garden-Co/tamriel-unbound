@@ -13,7 +13,7 @@ import { tunableOf } from './rulesetTunables.js';
 import { rulesetRows } from '../systems/rulesetRows.js';
 import { t } from '../systems/textManager.js';
 import { flushExplored } from './exploredBook.js';
-import { TRAVEL_KIND, takeTravelHint, journeyRunning } from './travelHint.js';
+import { TRAVEL_KIND, takeTravelHint, riseHinted, journeyRunning } from './travelHint.js';
 import { freeFlight } from '../characters/playerEntity.js';
 
 export const GO_TRAVEL_TUNABLES = Object.freeze({ 'net.travel_resync_m': 300 });
@@ -107,8 +107,9 @@ export function createGoTravel(s, { ackMs, fallback }) {
         if (pending !== p || ws !== s._ws || s._closedByUs) return null;   // the socket moved while the pixels went up: the new row is judged afresh
         // the place I stand on now, not the one that tripped the word: a jump that failed and landed back never leaves
         const pose = s._pose, gap = nativePoseRoom(s.room) ? gapOf(pose) : null;
-        if (!gap || (!forced && Math.hypot(gap.dx, gap.dz) <= resyncM())) { if (forced) parked = true; return null; }
-        const pixel = pixelOfWire(pose.x, pose.z);
+        const pixel = pose ? pixelOfWire(pose.x, pose.z) : null;
+        const rise = !!gap && riseHinted(pixel);   // a rise within the bound still owes the server its word: only a served RESPAWN revives a dead row
+        if (!gap || (!forced && !rise && Math.hypot(gap.dx, gap.dz) <= resyncM())) { if (forced) parked = true; return null; }
         p.kind = takeTravelHint(pixel) ?? (ended ? TRAVEL_KIND.JOURNEY : TRAVEL_KIND.RESYNC);
         p.gap = gap;
         p.holdUntil = s._now() + ackMs;
@@ -180,7 +181,8 @@ export function createGoTravel(s, { ackMs, fallback }) {
       const m = resyncM(), d = Math.hypot(gap.dx, gap.dz);
       if (refused && d <= m) refused = null;
       const jumped = d > m && !(refused && Math.hypot(gap.dx - refused.dx, gap.dz - refused.dz) <= m);
-      if (!parked && !jumped) return false;
+      const rising = riseHinted(pixelOfWire(pose.x, pose.z));   // the player's own rise, hinted for the pixel they stand on now
+      if (!parked && !jumped && !rising) return false;
       const forced = parked;
       parked = false;
       send(forced, ended, now);

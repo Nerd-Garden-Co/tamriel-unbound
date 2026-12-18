@@ -7,8 +7,10 @@ export const TRAVEL_KIND = Object.freeze({ RESYNC: 1, LOAD: 2, JOURNEY: 3, TAXI:
 // a start marker near its pixel's edge, or the settle after a landing, may stand the traveller one pixel over
 export const TRAVEL_HINT_PX = 1;
 
-/** @type {{ kind: number, x: number, y: number } | null} */
+/** @type {{ kind: number, x: number, y: number, at: number } | null} */
 let said = null;
+// a rise hinted and never landed (a failed teleport) must not force a word onto a later pose that happens to stand there
+const RISE_HINT_MS = 120000;
 /** @type {(() => boolean) | null} */
 let journey = null;
 
@@ -16,7 +18,7 @@ let journey = null;
 export function hintTravel(kind, pixel) {
   const k = TRAVEL_KIND[kind];
   if (!k || !Number.isInteger(pixel?.x) || !Number.isInteger(pixel?.y)) return false;   // never a throw: the arms call this mid-respawn, and a word lost only makes the travel a plain resync
-  said = { kind: k, x: pixel.x, y: pixel.y };
+  said = { kind: k, x: pixel.x, y: pixel.y, at: Date.now() };
   return true;
 }
 
@@ -26,6 +28,12 @@ export function takeTravelHint(pixel) {
   said = null;   // spent whatever it names: a hint whose jump never needed a travel must not name a later one
   if (!h || Math.abs(h.x - pixel.x) > TRAVEL_HINT_PX || Math.abs(h.y - pixel.y) > TRAVEL_HINT_PX) return null;
   return h.kind;
+}
+
+/** Whether a rise (RESPAWN) is hinted for this pixel and still fresh: it needs its word whatever the gap to the row. @param {{x: number, y: number}} pixel */
+export function riseHinted(pixel) {
+  const h = said;
+  return !!h && h.kind === TRAVEL_KIND.RESPAWN && Date.now() - h.at <= RISE_HINT_MS && Math.abs(h.x - pixel.x) <= TRAVEL_HINT_PX && Math.abs(h.y - pixel.y) <= TRAVEL_HINT_PX;
 }
 
 // a jump that failed and left the body to a set-down moves no pose the server would call a relocation, so nothing spends
