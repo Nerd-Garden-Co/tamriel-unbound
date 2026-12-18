@@ -134,6 +134,7 @@ import { createTownTalk, rayPersonDistance, nearestPerson } from './townTalk.js'
 import { createPlayerMagic } from './hostMagic.js';   // M2: spellcasting above ground
 import { preloadSpellbookArt, spellbookArtLoaded } from '../ui/spellbookWindow.js';   // U42: the classic art window (retires M2's keyed stand-in)
 import { createSpellbookWindow } from '../ui/spellbookDoor.js';   // PX23: the book's one door
+import { spellbookProbeState } from '../ui/spellbookProbe.js';   // the probe's read of either skin's book
 import { worldMinutes, skyMinutes, setWorldMinutes, ownMinutes, sharedClockOn, trustedWorldMinutes, raisedMinutes } from '../systems/worldTick.js';   // AUDIT 23 (C2): the ONE clock; AUDIT WORLD5 C10 / WORLD7: the quest clocks' played step, this host's word too
 import { tallySwingSkills, SWING_FATIGUE_COST, playerPainVoice, playPlayerVoice, makeEnemiesHostile, isBowWeapon, playerClimbStrain } from './hostCombat.js';   // AUDIT 23 (C14); QX1: GameManager.MakeEnemiesHostile, the quest action's door
 import { exhaustionOutcome } from '../systems/rest/rest.js';   // AUDIT 23 (C5); SWIM-SPENT: the water's line is the outcome's
@@ -4686,13 +4687,7 @@ export async function bootExterior(canvas, renderer, params, status) {
     // world host carries, because tools/spellbookProbe.mjs drives
     // BOTH exterior pages and the window's buttons are hit rects
     // painted into SPBK00I0 that a probe cannot see.
-    window.__spellbook = () => JSON.stringify(_spellbook && !_spellbook.done ? {
-      buyMode: _spellbook.buyMode, selected: _spellbook.selectedIndex,
-      scroll: _spellbook.scrollIndex, top: _spellbook.top,
-      name: _spellbook.selected?.name ?? null,
-      effects: [0, 1, 2].map((i) => _spellbook.effectLabels(i)),
-      rows: _spellbook._rows.map((r) => ({ text: r.text, dim: r.dim })),
-    } : null);
+    window.__spellbook = () => JSON.stringify(spellbookProbeState(_spellbook));
     window.__readyRanged = () => { const sp = rangedDamageSpells(spellsByIndex).map((x) => [calculateCastCost(x, playerEntity).sp, x]).sort((a, b) => a[0] - b[0])[0]?.[1]; magic.setReadied(sp); return sp ? `${sp.name}:${calculateCastCost(sp, playerEntity).sp}` : null; };   // M5: no classic starting set carries a missile spell - ready the cheapest flier for the flight leg
     // T1: the townsfolk probe surface
     window.__people = () => JSON.stringify((population?.pool ?? []).map((it, i) => ({

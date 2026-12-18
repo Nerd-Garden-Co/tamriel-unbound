@@ -157,6 +157,7 @@ import { createEnchantCtx, standLooseFoe, LOOSE_FOE_PLACE_ATTEMPTS } from './hos
 import { ChoiceWindow } from '../ui/talkWindow.js';   // TP-slice: the anchor/teleport prompt
 import { preloadSpellbookArt } from '../ui/spellbookWindow.js';   // U42: the classic art window (retires M2's keyed stand-in)
 import { createSpellbookWindow } from '../ui/spellbookDoor.js';   // PX23: the book's one door
+import { spellbookProbeState } from '../ui/spellbookProbe.js';   // the probe's read of either skin's book
 import { calculateCastCost } from '../systems/spellcost.js';   // M2   // T3b
 import { rangedDamageSpells } from '../systems/spellcast.js';   // U42: the flight probe's picker
 import { worldMinutes, skyMinutes, setWorldMinutes, setSharedClock, sharedClockOn, sharedWallMs, alignEntityClocks, CLASSIC_MINUTES_PER_SECOND, setWorldPriceTilt, empireJoin, ownMinutes, advanceOwnMinutes, worldNightfallText, hearSharedClock, ownWalkWaiting, trustedWorldMinutes, raisedMinutes, playerWeaponHitEntity } from '../systems/worldTick.js';   // ECON1 / AUDIT ALL E1: the world's tilt off the file's base powers   // AUDIT 23 (C2): the ONE clock
@@ -16062,13 +16063,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     // rects painted into SPBK00I0, so a probe cannot see what it is
     // clicking - it reads the selection, the pushed box and the rows
     // back through here instead of sleeping and hoping.
-    window.__spellbook = () => JSON.stringify(_spellbook && !_spellbook.done ? {
-      buyMode: _spellbook.buyMode, selected: _spellbook.selectedIndex,
-      scroll: _spellbook.scrollIndex, top: _spellbook.top,
-      name: _spellbook.selected?.name ?? null,
-      effects: [0, 1, 2].map((i) => _spellbook.effectLabels(i)),
-      rows: _spellbook._rows.map((r) => ({ text: r.text, dim: r.dim })),
-    } : null);
+    window.__spellbook = () => JSON.stringify(spellbookProbeState(_spellbook));
     // U41: the art window's live state - which page is open, what the
     // label reads, which box or sub-window is up, and the popup's
     // numbers. The keyed stand-in could be driven blind; a click
