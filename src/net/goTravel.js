@@ -17,6 +17,7 @@ import { TRAVEL_KIND, takeTravelHint, riseHinted, journeyRunning } from './trave
 import { freeFlight } from '../characters/playerEntity.js';
 
 export const GO_TRAVEL_TUNABLES = Object.freeze({ 'net.travel_resync_m': 300 });
+export const GO_HELD_RESYNC_M = 30;   // a held input with my feet this far from my row is a relocation the row will never follow: the travel word re-stands it
 export const TRAVEL_REASON = Object.freeze({ UNEXPLORED: 21, TOO_FAR: 22, OUT_OF_BOUNDS: 23, NO_SCENE: 17, NOT_HERE: 14, WITHHELD: 5, ENEMIES_NEAR: ActionReason.ENEMIES_NEAR });
 
 const UNITS_PER_M = PIXEL_UNITS / PIXEL_M;
@@ -64,6 +65,8 @@ export function createGoTravel(s, { ackMs, fallback }) {
   const refusedScenes = new Set();
   /** @type {{ dx: number, dz: number } | null} */
   let refused = null;   // the gap a refusal left: a pose that keeps it is the same refused place, asked again only after a new jump
+  /** @type {{ dx: number, dz: number } | null} */
+  let heldRefused = null;   // the same latch for a word a held input asked: the realm kept the row, so the body is stood back on it
   const resyncM = () => tunableOf(rulesetRows(), 'net.travel_resync_m', GO_TRAVEL_TUNABLES['net.travel_resync_m']);
   const gapOf = (pose) => {
     const own = s._goEntities.get(s._ownEntity);
@@ -80,10 +83,11 @@ export function createGoTravel(s, { ackMs, fallback }) {
     return { x: a.x + own.x * UNITS_PER_M, y: a.y + own.y, z: a.z + own.z * UNITS_PER_M, yaw: Number.isFinite(own.yaw) ? own.yaw : 0, pitch: 0, mv: 0, wd: own.wd ?? 0 };
   }
 
-  function verdict(v, kind, gap) {
+  function verdict(v, kind, gap, stuck = false) {
     if (s._closedByUs || s.terminal) return;
     if (v.status === 'APPLIED' || (v.status === 'REJECTED' && v.reason)) {
-      refused = v.status === 'APPLIED' ? null : gapOf(s._pose) ?? gap;
+      const kept = v.status === 'APPLIED' ? null : gapOf(s._pose) ?? gap;
+      if (stuck) heldRefused = kept; else refused = kept;
       s._goPrev = null;   // no stride across the jump: the next input starts where I stand
       const line = v.status === 'REJECTED' ? refusalLine(v.reason) : null;
       // the realm did not follow: the row stands where it was, so the player is re-stood there (the world's hook moves
@@ -98,7 +102,8 @@ export function createGoTravel(s, { ackMs, fallback }) {
     fallback();
   }
 
-  function send(forced, ended, now) {
+  function send(forced, ended, now, stuck = false) {
+    s._goRowHeld = false;   // one held input asks once: the next one that still holds asks again
     pending = { holdUntil: now + ackMs, kind: TRAVEL_KIND.RESYNC, gap: null };
     const p = pending;
     const ws = s._ws;
@@ -109,13 +114,13 @@ export function createGoTravel(s, { ackMs, fallback }) {
         const pose = s._pose, gap = nativePoseRoom(s.room) ? gapOf(pose) : null;
         const pixel = pose ? pixelOfWire(pose.x, pose.z) : null;
         const rise = !!gap && riseHinted(pixel);   // a rise within the bound still owes the server its word: only a served RESPAWN revives a dead row
-        if (!gap || (!forced && !rise && Math.hypot(gap.dx, gap.dz) <= resyncM())) { if (forced) parked = true; return null; }
+        if (!gap || (!forced && !rise && !stuck && Math.hypot(gap.dx, gap.dz) <= resyncM())) { if (forced) parked = true; return null; }
         p.kind = takeTravelHint(pixel) ?? (ended ? TRAVEL_KIND.JOURNEY : TRAVEL_KIND.RESYNC);
         p.gap = gap;
         p.holdUntil = s._now() + ackMs;
         return s.sendTravel({ kind: p.kind, pixelX: pixel.x, pixelY: pixel.y, x: pose.x, y: pose.y, z: pose.z, yaw: Number.isFinite(pose.yaw) ? pose.yaw : 0 });
       })
-      .then((v) => { if (pending === p) pending = null; if (v) verdict(v, p.kind, p.gap); })
+      .then((v) => { if (pending === p) pending = null; if (v) verdict(v, p.kind, p.gap, stuck); })
       .catch((e) => { if (pending === p) pending = null; console.warn('[go] the travel word failed', e); });
   }
 
@@ -182,14 +187,16 @@ export function createGoTravel(s, { ackMs, fallback }) {
       if (refused && d <= m) refused = null;
       const jumped = d > m && !(refused && Math.hypot(gap.dx - refused.dx, gap.dz - refused.dz) <= m);
       const rising = riseHinted(pixelOfWire(pose.x, pose.z));   // the player's own rise, hinted for the pixel they stand on now
-      if (!parked && !jumped && !rising) return false;
+      if (heldRefused && d <= GO_HELD_RESYNC_M) heldRefused = null;
+      const stuck = !jumped && s._goRowHeld === true && d > GO_HELD_RESYNC_M && !(heldRefused && Math.hypot(gap.dx - heldRefused.dx, gap.dz - heldRefused.dz) <= GO_HELD_RESYNC_M);
+      if (!parked && !jumped && !rising && !stuck) return false;
       const forced = parked;
       parked = false;
-      send(forced, ended, now);
+      send(forced, ended, now, stuck);
       return true;
     },
     /** A new socket: the gateway joined my row visible at the saved feet, whatever this one knew; the hello says the scene. */
-    rejoined() { parked = false; journey = false; refused = null; moving = null; refusedScenes.clear(); },
+    rejoined() { parked = false; journey = false; refused = null; heldRefused = null; s._goRowHeld = false; moving = null; refusedScenes.clear(); },
     /** My row is the server's hidden park (I sit indoors): an input owes it no feet and no stride, it stands where it was parked. */
     parked() { return parked; },
     /** My own row's place as a pose, standing, while a spectator's camera is free; null otherwise. The daemon drops a socket that hears no input for 30 s, and the camera's own pose is no place to stand. */

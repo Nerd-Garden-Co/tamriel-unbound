@@ -406,6 +406,7 @@ export class GoSession extends OnlineSession {
     this._goAccepted = 0;    // the last input sequence the server said it took (InputResult)
     this.correction = null;  // the latest soft correction toward the server's stand: {x, y, z} in my pose's units (x/z wire units, y metres), gapM, seq, at, held
     this.onCorrection = null;   // (correction) => void - the host eases my pose by it (takeCorrection() hands it over once)
+    this._goRowHeld = false;   // the last InputResult held my row where it was
     this.resyncHold = false;    // set by the position law's resync hold: the next InputResult closes the whole gap and clears it
     this._seats = new GoSeats(this, relayTunnel);
     this.onTravel = null;   // ({status, kind, reason, line}) => void - the server's word on a travel; a refusal's `line` is the player's to read
@@ -777,6 +778,7 @@ export class GoSession extends OnlineSession {
     // the partition's word on my row after an input: its clock rate (the inputs keep the sim's own clock), and a hold -
     // my feet lay past the resync bound, the row stands where it was, and the next stride starts from there
     if (Number.isFinite(m.tickRate) && m.tickRate > 0) this._goTickRate = m.tickRate;
+    this._goRowHeld = !!m.held;   // the travel word's cue: a row that holds is never walked to my feet, only re-stood
     if (m.held) { this._goPrev = null; this.stats.held = (this.stats.held ?? 0) + 1; this._deliver('inputHeld', () => this.onInputHeld?.(m)); }
     this._goAccepted = m.seq;
     const mine = this.serverPose;
