@@ -827,7 +827,8 @@ export class HeldMapWindow {
     const _acts = actionsForCode(bindings(), code);
     if (code === 'Escape' || _acts.includes('TravelMap') || _acts.includes('AutoMap')) {
       e?.preventDefault?.();
-      if (this._phase !== 'map') return;      // the sheet is moving: let it land
+      if (this._phase === 'opening' && !e?.repeat) { this._beginClose(null); return; }   // one Escape lowers a sheet still rising - never two presses (a held key's repeat is no press)
+      if (this._phase !== 'map') return;      // the sheet is lowering: let it land
       // the diseased box steps back to the PANEL, not out of it - the
       // classic popup's No arm
       if (this._panelState?.confirm) { this._confirmDiseased(false); return; }
