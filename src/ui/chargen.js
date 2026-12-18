@@ -460,9 +460,9 @@ export class ChargenFlow {
    *  DamageModifier `floor((STR-50)/5)` (:66-73), zero for strength
    *  50-54. The other three labels take plain `ToString()` and are
    *  unsigned already. */
-  derived() {
-    if (!this.stats) return null;
-    const st = this.stats;
+  derived(stats = this.stats) {   // a caller may hand the born figures (race rules on them)
+    if (!stats) return null;
+    const st = stats;
     const sign = (n) => (n > 0 ? `+${n}` : String(n));   // "+0;-0;0"
     const mult = spellPointMultiplier(this.career.abilityFlagsAndSpellPointsBitfield ?? 0x1000);
     return {

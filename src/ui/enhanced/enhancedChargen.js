@@ -1294,6 +1294,7 @@ function statsStage() {
     label: 'attribute total',
     value: flow.statPool > 0 ? `${flow.statTotalNow} \u2192 ${flow.statTotalFinal}` : flow.statTotalNow,
   }));
+  const born = bornFigures(flow);
   STAT_KEYS_ORDER.forEach((key, i) => {
     const row = el('div', `row${i === flow.statCursor ? ' on' : ''}`);
     const main = el('button', 'row-main');
@@ -1301,11 +1302,12 @@ function statsStage() {
     main.title = ATTRIBUTE_BLURB[key];   // UXB1-G: on hover
     main.onclick = () => { flow.applyHit({ setStatCursor: i }); paint(); };
     row.append(main);
-    row.append(stepper(flow.stats?.[key] ?? 0, (dir) => {
+    const [shown, note] = statFigure(born, key);   // the stored number, race rules on it, as the Review shows
+    row.append(stepper(shown, (dir) => {
       flow.applyHit({ setStatCursor: i });
       flow.applyHit({ statStep: dir });
       paint();
-    }));
+    }, note));
     list.append(row);
   });
   pane.append(list);
@@ -1315,7 +1317,7 @@ function statsStage() {
   d.append(attrHelp(STAT_KEYS_ORDER[flow.statCursor]));   // UXB1-G: and for the one selected - the pointer-less way in
   d.append(el('h3', null, 'What these buy you'));
   const dl = el('dl', 'stats');
-  const derived = flow.derived() ?? {};
+  const derived = flow.derived(born?.stats) ?? {};   // what the born attributes buy
   for (const [k, label] of [['damage', 'Damage'], ['encumbrance', 'Carry weight'],
     ['spellPoints', 'Spell points'], ['magicResist', 'Magic resistance'],
     ['toHit', 'To hit'], ['hitPoints', 'Hit points'], ['healingRate', 'Healing rate']]) {
@@ -1559,11 +1561,12 @@ function reviewRow(label, [value, note], step) {
 // alone; they run the same two laws on a throwaway copy instead.
 export function bornFigures(chargenFlow) {
   const r = chargenFlow.result();
-  if (!r.stats || !Array.isArray(r.skills)) return null;
+  if (!r.stats) return null;
+  const rolled = Array.isArray(r.skills);   // the Attributes page comes before any skill is rolled: stats only there
   const history = chargenFlow.skillBonuses() ?? [];
   // no career on the copy: installRaceRules writes the race's ability bits into the career it finds, and this one is
   // the career the character will be born with
-  const copy = { race: r.race, raceId: r.raceId, gender: r.gender, stats: { ...r.stats }, skills: r.skills.map((v, i) => v + (history[i] ?? 0)) };
+  const copy = { race: r.race, raceId: r.raceId, gender: r.gender, stats: { ...r.stats }, skills: rolled ? r.skills.map((v, i) => v + (history[i] ?? 0)) : [] };
   applyRaceRules(copy, r.raceRuleset ?? raceRuleset());
   return { stats: copy.stats, skills: copy.skills, history };
 }
