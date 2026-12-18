@@ -106,6 +106,14 @@ const EMPTY_SIZE = Object.freeze({ width: 1, height: 1 });
 /** DISC23-A: how near a pointer must come to a party member's caret, in paper pixels (the automap's MARK_REACH). */
 const PARTY_REACH = 12;
 
+/** A location with no quarter bytes at all (the Privateer's Hold courtyard is only ground flats and show-all furniture)
+ *  has no built-up footprint, and an empty plan made the window ink nothing - not even the player; its marked bytes
+ *  are the outline then. */
+function builtOrMarked(field) {
+  const built = townChains(field, { segments: boundarySegments, link: linkSegments, pick: isBuilt });
+  return built.length ? built : townChains(field, { segments: boundarySegments, link: linkSegments, pick: (b) => b !== 0 });
+}
+
 export function createTownSheet(deps = {}) {
   let field = null;      // the town's bytes, built once
   let plan = null;       // { chains, wash }, traced once
@@ -119,7 +127,7 @@ export function createTownSheet(deps = {}) {
     field = townBytes(deps.gridW ?? 0, deps.gridH ?? 0, deps.blocks ?? []);
     plan = {
       // the whole town's footprint, one outline...
-      chains: townChains(field, { segments: boundarySegments, link: linkSegments, pick: isBuilt }),
+      chains: builtOrMarked(field),
       // ...and EM7's four islands under it, one per quarter
       quarters: quarterChains(field, { segments: boundarySegments, link: linkSegments }),
     };
