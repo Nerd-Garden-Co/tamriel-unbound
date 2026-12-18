@@ -716,9 +716,12 @@ export function createQuestBridge(ctx, { label = 'host' } = {}) {
     },
     offerSocialQuest(npcData, socialGroup, menu = false) {
       // QV6: a tavern's floor is a giver's post (ctx.giverPlace, the host's building) - a line offered there first
-      return giverOfferStep(questlines.runner, giverPostOfPlace(ctx.giverPlace?.() ?? null), {
+      const step = giverOfferStep(questlines.runner, giverPostOfPlace(ctx.giverPlace?.() ?? null), {
         fallback: () => offerFlow.offerSocialQuest(npcData, socialGroup, menu),
       });
+      // the ctor half of DFU's offer window runs for a line's offer too: the factor leaves the work pool, or his second E draws "too late, a spellsword"
+      if (step?.kind === 'lineOffer' && !ctx.isPlayerInsideCastle?.()) ctx.removeNpcQuestor?.(npcData.nameSeed);
+      return step;
     },
 
     /** The guild popup's Quests service (guildServiceFlow's questOffer
