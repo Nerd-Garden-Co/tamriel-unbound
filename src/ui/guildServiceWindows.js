@@ -176,8 +176,15 @@ export class ServiceFlowWindow {
       else if (code === 'KeyN' && t.buttonsMulti.includes(MB_BUTTONS.No)) this._advance(t.onButton?.(MB_BUTTONS.No) ?? null);
       return;
     }
+    if (code === 'Escape') { this._escapePlain(); return; }   // a deliberate Escape is no stray swing: it ignores the grace and closes every plain box queued behind (one Escape, window gone)
     if (this._inGrace()) return;   // QUEST-NOTE
     this._advance(t.onClick?.() ?? null);
+  }
+
+  /** Escape on a plain text box: dismiss it and every plain box stacked behind it, stopping at the first box that asks something. */
+  _escapePlain() {
+    const plain = (b) => !!b && !b.picker && !b.field && !b.buttons && !b.buttonsMulti;
+    for (let i = 0; i < 32 && plain(this.top); i++) this._advance(this.top.onClick?.() ?? null);
   }
 
   /** QUEST-NOTE: whether the top plain box came up too recently to be closed by a press. */
