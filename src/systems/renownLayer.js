@@ -85,9 +85,12 @@ export function setOnlineLayerExtra(entity, extra) {
 /**
  * The vitals as they would stand WITHOUT the layer - what a save keeps: `{ health, magicka, maxMagicka }` (the save's
  * maximum health is already `rawMaxHealth`, which the layer never enters). With no layer on, the entity's own values.
+ * `points`: the pools are the server's, in its own points (the daemon's maximum never held the layer), so they are held
+ * under the offline maximum, never scaled by a fraction - a checkpoint scaled that way reads to the router as a loss.
  * @param {any} entity
+ * @param {{ points?: boolean }} [opts]
  */
-export function offlineVitals(entity) {
+export function offlineVitals(entity, { points = false } = {}) {
   const hp = renownHpOf(entity), mp = renownMpOf(entity);
   const out = { health: entity?.health, magicka: entity?.magicka, maxMagicka: entity?.maxMagicka };
   if (hp) {
@@ -95,11 +98,11 @@ export function offlineVitals(entity) {
     const raw = Number.isFinite(entity.rawMaxHealth) ? entity.rawMaxHealth : Math.max(0, entity.maxHealth - hp);
     const lim = entity.maxHealthLimiter;
     const off = lim >= 1 && lim < raw ? lim : raw;
-    out.health = keepFraction(entity.health, entity.maxHealth, off);
+    out.health = points ? Math.min(entity.health, off) : keepFraction(entity.health, entity.maxHealth, off);
   }
   if (mp) {
     const off = Math.max(0, (entity.maxMagicka ?? 0) - mp);
-    out.magicka = keepFraction(entity.magicka, entity.maxMagicka, off);
+    out.magicka = points ? Math.min(entity.magicka, off) : keepFraction(entity.magicka, entity.maxMagicka, off);
     out.maxMagicka = off;
   }
   return out;
