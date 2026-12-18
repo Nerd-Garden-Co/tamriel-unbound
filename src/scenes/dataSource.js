@@ -1372,6 +1372,20 @@ export async function getBytes(name) {
   return u8;
 }
 
+/** The player's own stored copy only (memory, then IndexedDB) - null when there is none. On the deployed site the server hosts no
+ *  Daggerfall data, so an optional read (the front door's click bank) must not ask it: that was a 404 on every title page.
+ *  A dev server serves /arena2 from ARENA2_PATH, so there the network door still answers. */
+export async function getStoredBytes(name, { dev = import.meta.env?.DEV === true } = {}) {
+  const key = normalizeName(name);
+  const hit = mem.get(key);
+  if (hit) return hit;
+  try {
+    const stored = await idbRead(key);
+    if (stored) { const u8 = new Uint8Array(stored); mem.set(key, u8); return u8; }
+  } catch { /* no IDB (private mode etc.) */ }
+  return dev ? getBytes(name) : null;
+}
+
 /**
  * `progress(done, n)` every few files: a folder pick reads a few hundred megabytes before a byte is stored, and a
  * screen that says "reading 3035 files..." for a minute reads as "doesn't work".

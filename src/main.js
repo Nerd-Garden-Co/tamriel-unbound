@@ -15,7 +15,7 @@ const bootInterior = (...a) => import('./scenes/interior.js').then((m) => m.boot
 const bootDungeon = (...a) => import('./scenes/dungeon.js').then((m) => m.bootDungeon(...a));
 const bootWorld = (...a) => import('./scenes/world.js').then(() => import('./systems/online/onlineChannel.js')).then((gate) => gate.refuseChannellessOnline(a[2]) ?? import('./scenes/world.js').then((m) => m.bootWorld(...a)));   // a build with no release channel never boots online: refused between the host's load and its boot, before the realm is asked
 
-import { ensureArena2, getBytes } from './scenes/dataSource.js';
+import { ensureArena2, getBytes, getStoredBytes } from './scenes/dataSource.js';
 import { installCursor } from './ui/cursor.js';
 import { mountFpsCounter } from './ui/fpsCounter.js';   // the counter, over every host
 import { installFramePacer } from './systems/frameCap.js';   // the desktop app's lifted wait, paced by the cap
@@ -130,9 +130,9 @@ async function boot() {
     const detachMenuPad = attachMenuPad({ cursor: { law: padDoorCursorLaw, art: GAUNTLET_POINT } });
     // The controller keyboard works over every text field from the door on.
     import('./ui/padKeyboard.js').then((m) => m.attachPadKeyboard?.()).catch(() => {});
-    // The door's presses sound as the game's do: the click bank is read through this file's data gate.
+    // The door's presses sound as the game's do: the click bank is read through this file's data gate (the player's stored copy only - the live server hosts none, so asking it was a 404).
     // The reader is handed in, so ui/uiClickSound.js names no data module. Not awaited; a missing bank boots nothing.
-    import('./ui/uiClickSound.js').then((m) => m.wakeUiClickSound(getBytes)).catch(() => {});
+    import('./ui/uiClickSound.js').then((m) => m.wakeUiClickSound(getStoredBytes)).catch(() => {});
   // The cinematic and menu share one music session: opening the menu ducks the track, and choosing a game closes it.
     status('introduction');
     const freeze = import.meta.env.DEV && params.has('introat') ? Number(params.get('introat')) : null;
