@@ -280,7 +280,34 @@ export function* paintAtlas(spec, recordRgba, eraseBytes = null) {
   }
   let painted = 0;
   for (let i = 3; i < data.length; i += 4) if (data[i]) painted++;
-  return { width: W, height: H, data, missing, coverage: painted / (W * H) };
+  const coverage = painted / (W * H);
+  if (spec.alpha === false && painted > 0) fillClear(data, W, H);
+  return { width: W, height: H, data, missing, coverage };
+}
+
+/** An opaque atlas draws every texel whole, so a texel no record paints (a record's own hole, a gap between copies) would show
+ *  black or, behind the shader's guard, magenta: each takes the colour of the nearest painted texel, two sweeps over the grid. */
+export function fillClear(data, W, H) {
+  const near = new Int32Array(W * H).fill(-1);
+  const d2 = (a, b) => ((a % W) - (b % W)) ** 2 + (Math.floor(a / W) - Math.floor(b / W)) ** 2;
+  const take = (i, j) => { if (j >= 0 && near[j] >= 0 && (near[i] < 0 || d2(near[j], i) < d2(near[i], i))) near[i] = near[j]; };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {   // down and right: the left and upper neighbours
+    const i = y * W + x;
+    if (data[i * 4 + 3]) { near[i] = i; continue; }
+    if (x > 0) take(i, i - 1);
+    if (y > 0) take(i, i - W);
+  }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {   // up and left: the right and lower neighbours
+    const i = y * W + x;
+    if (data[i * 4 + 3]) continue;
+    if (x < W - 1) take(i, i + 1);
+    if (y < H - 1) take(i, i + W);
+  }
+  for (let i = 0; i < W * H; i++) {
+    if (data[i * 4 + 3] || near[i] < 0) continue;
+    const s = near[i] * 4;
+    data[i * 4] = data[s]; data[i * 4 + 1] = data[s + 1]; data[i * 4 + 2] = data[s + 2]; data[i * 4 + 3] = 255;
+  }
 }
 
 /** A step generator run to its end - its answer. */
