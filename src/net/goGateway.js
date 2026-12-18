@@ -45,6 +45,7 @@ import { t } from '../systems/textManager.js';   // the hello's held_features (f
 import { goPaces, goPace, gaitOfPose } from './goPace.js';   // the server's speed law: the pace an input's forward is a share of
 import { PEER_WORDS, decodePeerWords, requestIdHex, decodeEnvelope } from './goGatewayDecode.js';   // the reading half of this wire
 import { createGoTravel, LEVEL_ORIGIN } from './goTravel.js';   // the travel word: a relocation re-stands my row, never a re-dial
+import { riseInFlight, riseSawLife } from './travelHint.js';   // a rise in flight: the server's old 0 is no new death
 import { createGoRoomWords } from './goRoomWords.js';   // the pose words ride the place room's pose frame: no partition row carries them
 export { PEER_WORDS, decodePeerWords, requestIdHex, decodeEnvelope };
 import { GoKeepalive, keepEvery, GO_IDLE_INPUT_MS } from './goKeepalive.js';   // the still input; its clock is a worker's, which a hidden page does not hold back
@@ -859,6 +860,9 @@ export class GoSession extends OnlineSession {
     this.lv = f.renownLevel > 0 ? readRenown({ lv: f.renownLevel }) : null;
     if (!(f.maxHealth > 0)) { this.sheet = null; return; }
     this.sheet = { ...f };
+    // a rise in flight: the server still holds the row dead until its RESPAWN word is served, so the hello's 0 is the old
+    // death; laid on the risen body it killed it again and the frame left the socket before the word's receipt
+    if (riseInFlight() && !(f.curHealth > 0)) { this.sheet = { ...f, curHealth: undefined, rising: true }; if (this.stats) this.stats.riseHeld = (this.stats.riseHeld ?? 0) + 1; }
     this._deliver('sheet', () => this.onSheet?.(this.sheet));
   }
   /** My own row's health_pct, said once per change: the daemon writes it from my server sheet (100 until a landing
@@ -866,6 +870,8 @@ export class GoSession extends OnlineSession {
   _goOwnHealth(own) {
     const pct = Number.isFinite(own.hp) ? own.hp : null;
     if (pct === null || pct === this.ownHealthPct) return;
+    if (pct > 0) riseSawLife();
+    else if (riseInFlight()) { if (this.stats) this.stats.riseHeld = (this.stats.riseHeld ?? 0) + 1; return; }   // the dead row the RESPAWN word is about to revive: no new death
     const prev = this.ownHealthPct;
     this.ownHealthPct = pct;
     this._deliver('ownHealth', () => this.onOwnHealth?.(pct, prev));

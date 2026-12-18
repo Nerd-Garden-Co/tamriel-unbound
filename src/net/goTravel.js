@@ -13,7 +13,7 @@ import { tunableOf } from './rulesetTunables.js';
 import { rulesetRows } from '../systems/rulesetRows.js';
 import { t } from '../systems/textManager.js';
 import { flushExplored } from './exploredBook.js';
-import { TRAVEL_KIND, takeTravelHint, riseHinted, journeyRunning } from './travelHint.js';
+import { TRAVEL_KIND, takeTravelHint, riseHinted, riseAnswered, journeyRunning } from './travelHint.js';
 import { freeFlight } from '../characters/playerEntity.js';
 
 export const GO_TRAVEL_TUNABLES = Object.freeze({ 'net.travel_resync_m': 300 });
@@ -85,6 +85,7 @@ export function createGoTravel(s, { ackMs, fallback }) {
 
   function verdict(v, kind, gap, stuck = false) {
     if (s._closedByUs || s.terminal) return;
+    if (kind === TRAVEL_KIND.RESPAWN && (v.status === 'APPLIED' || v.status === 'REJECTED')) riseAnswered();   // served or refused, the server revives the dead row (partdrouter travel.go reviveHeld)
     if (v.status === 'APPLIED' || (v.status === 'REJECTED' && v.reason)) {
       const kept = v.status === 'APPLIED' ? null : gapOf(s._pose) ?? gap;
       if (stuck) heldRefused = kept; else refused = kept;
