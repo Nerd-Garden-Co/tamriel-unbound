@@ -38,7 +38,7 @@ import { markFoeStruck, markFoeThreat, FOE_TARGET_SECONDS } from '../ui/hud/hudF
 import { reportPlayerKill } from '../systems/playerKills.js';
 import { UNITS_PER_M, GO_DEFAULT_SIM_HZ, ACTION_STATUS } from '../net/goGateway.js';
 import { createPlayout, arrive, drawnAt, cushionFloorMs, foePose } from './serverFoesPlayout.js';
-import { foeWords, edgesOf, driveOf, foeEntity, isDead, PROJ_KIND, foeName, genderOf } from './serverFoesState.js';
+import { foeWords, edgesOf, driveOf, foeEntity, isDead, PROJ_KIND, foeName, genderOf, FOE_STATE } from './serverFoesState.js';
 import { createHurtWatch } from './serverFoesHurt.js';
 import { feelOf, RECEIPT_REASON, pileLostWord, revenantActWord } from './serverFoesFeel.js';
 import { foeTun } from './serverFoesTunables.js';
@@ -147,7 +147,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     for (const F of foes.values()) {
       if (F.dead) continue;
       if (own && F.words?.target === own) return true;
-      if (me && F.row && Number.isFinite(F.row.x) && dist3(me, F.row) <= SERVER_HOSTILE_RANGE_M) return true;
+      if (me && F.row && Number.isFinite(F.row.x) && (F.words?.state ?? 0) !== FOE_STATE.IDLE && dist3(me, F.row) <= SERVER_HOSTILE_RANGE_M) return true;   // an idle row that senses nobody is no enemy (DFU counts aware foes only)
     }
     return false;
   });
