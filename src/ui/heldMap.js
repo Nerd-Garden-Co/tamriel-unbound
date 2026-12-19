@@ -528,6 +528,14 @@ const el = (t, cls, txt) => {
 // reference rides in the record so a network that lands later rebuilds.
 const _chainCache = new WeakMap();
 
+/** The card's dungeon badge text: 'none' reads as not entered, and a place a quest points at says so (a quest dungeon never read "none"). */
+export function dungeonStatusLabel(status, summary, quests = [], selected = null) {
+  if (status !== 'none') return `Dungeon: ${status}`;
+  const px = Math.floor(selected?.x ?? NaN), py = Math.floor(selected?.y ?? NaN);
+  const quested = (quests ?? []).some((q) => q.px === px && q.py === py && (q.quests?.length ?? 0) > 0);
+  return quested ? 'Dungeon: quest target' : 'Dungeon: not entered';
+}
+
 export class HeldMapWindow {
   /** deps: the classic map's own bag (ui/travel/travelMapDoor.js lists it)
    *  plus `woods` (only heightMapBuffer is read), `roads()` (the
@@ -4095,7 +4103,7 @@ export class HeldMapWindow {
     if (!this._selected.coords && summary) {
       const status = dungeonStatusOf(summary.id);
       const row = el('div', 'hmacts');
-      const badge = el('button', `act hmghost hmstatus${status === 'none' ? '' : ' on'}`, `Dungeon: ${status}`);
+      const badge = el('button', `act hmghost hmstatus${status === 'none' ? '' : ' on'}`, dungeonStatusLabel(status, summary, this._quests, this._selected));
       badge.type = 'button'; badge.tabIndex = -1;
       badge.onpointerdown = (ev) => ev.preventDefault?.();
       badge.title = 'Cycle this dungeon: none, started, cleared (T)';
