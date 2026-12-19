@@ -44,7 +44,7 @@ import { serverSaidHeld } from './pvpHold.js';
 import { t } from '../systems/textManager.js';   // the hello's held_features (field 14)
 import { goPaces, goPace, gaitOfPose } from './goPace.js';   // the server's speed law: the pace an input's forward is a share of
 import { PEER_WORDS, decodePeerWords, requestIdHex, decodeEnvelope } from './goGatewayDecode.js';   // the reading half of this wire
-import { createGoTravel, LEVEL_ORIGIN } from './goTravel.js';   // the travel word: a relocation re-stands my row, never a re-dial
+import { createGoTravel, LEVEL_ORIGIN, GO_HELD_RESYNC_M } from './goTravel.js';   // the travel word: a relocation re-stands my row, never a re-dial
 import { riseInFlight, riseSawLife } from './travelHint.js';   // a rise in flight: the server's old 0 is no new death
 import { createGoRoomWords } from './goRoomWords.js';   // the pose words ride the place room's pose frame: no partition row carries them
 export { PEER_WORDS, decodePeerWords, requestIdHex, decodeEnvelope };
@@ -784,12 +784,16 @@ export class GoSession extends OnlineSession {
     this._goAccepted = m.seq;
     const mine = this.serverPose;
     if (!mine) return;
-    const held = !!this.resyncHold;
     const dx = m.x - mine.x, dy = m.y - mine.y, dz = m.z - mine.z, gapM = Math.hypot(dx, dz);
+    // a held row never walks to my feet: inside the travel bound (or with no travel word, or in a scene) the body is stood back on it
+    const restandIt = !!m.held && gapM > GO_RECONCILE_M && (gapM <= GO_HELD_RESYNC_M || this.travelEnabled === false || this.sceneFrame);
+    const held = !!this.resyncHold || restandIt;
     if (!held && !(gapM > GO_RECONCILE_M)) { this.correction = null; return; }
-    const k = held ? 1 : GO_RECONCILE_SHARE;
+    const k = held ? 1 : GO_RECONCILE_SHARE, a = this._frameAnchor(), um = this._units();
     this.resyncHold = false;
-    this.correction = { x: dx * k * UNITS_PER_M, y: dy * k, z: dz * k * UNITS_PER_M, gapM, seq: m.seq, at: now, held };
+    const restand = restandIt && a ? { x: a.x + m.x * um, y: a.y + m.y, z: a.z + m.z * um, yaw: this._pose?.yaw ?? 0, pitch: 0, mv: 0 } : null;   // the row's place in my pose's units
+    if (restand) { this._goPrev = null; this._pose = { ...this._pose, x: restand.x, y: restand.y, z: restand.z }; }   // the next input starts from the row, never a stride back across the gap
+    this.correction = { x: dx * k * UNITS_PER_M, y: dy * k, z: dz * k * UNITS_PER_M, gapM, seq: m.seq, at: now, held, restand };
     this.stats.corrections++;
     this._deliver('correction', () => this.onCorrection?.(this.correction));
   }

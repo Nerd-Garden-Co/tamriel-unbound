@@ -10359,6 +10359,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     online.onChat = (line) => { if (localLineHeard(line, peersNear(), player.feetAt())) chatLog.push('local', line); };
     online.onStaff = adoptStaffHello;   // MOD PAGE M4
     online.onTravel = (v) => { if (v.status === 'APPLIED') serverFoes?.restood(); if (v.line) chatLog.pushEvent({ text: v.line }); if (v.restand) { const q = onlineToScene(v.restand); player.spawn(q[0], q[1], q[2]); cam.pos = player.eyeAt(); } };   // a served relocation stands my row again (its first percent is the stand's, no hurt); a refused one is said where the player reads, and the body is stood back at the row the realm kept
+    online.onCorrection = (c) => { if (!c?.restand) return; const q = onlineToScene(c.restand); player.spawn(q[0], q[1], q[2]); cam.pos = player.eyeAt(); };   // the row the server held: the body stands back on it, so client and server never stay apart
     online.onSceneMove = (v) => { if (v.line) chatLog.pushEvent({ text: v.line }); if (v.status !== 'APPLIED' && v.kind === 1) modes?.dungeonServerRefused?.(); };   // the server did not follow me in: the dungeon's layout stands as this client's own, late
     online.onBard = (m) => bardStage.heard(m);   // BARDS' COLLEGE: a tune from the building I stand in
     online.onRoll = (line) => { if (localLineHeard(line, peersNear(), player.feetAt())) chatLog.push('local', line); };   // DICE1: a roll at the table is heard as a line is
