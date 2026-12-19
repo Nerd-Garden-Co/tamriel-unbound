@@ -3,7 +3,7 @@ import { spellPointsFor } from '../combat/formulas.js';   // U10
 import { mintCharacterId } from './characterId.js';   // CHARID1
 import { CLASSIC_GAME_START_TIME } from './gameDate.js';   // AUDIT 23: the skill-check anchor
 import { liveStat, STAT_KEYS_ORDER, FATIGUE_MULTIPLIER, MAX_STAT_VALUE } from './statMods.js';   // wave 28: MaxMagicka reads LiveIntelligence
-import { renownHpOf, renownMpOf } from './renownLayer.js';
+import { renownHpOf, renownMpOf, onlineLayerOn } from './renownLayer.js';
 import { raceSpellPointBonus } from './races/raceRules.js';   // M2-10: Races Redone's SpellPointMultiplierValue addend (Breton +0.5, High Elf +1.0), a term of the multiplier the career object never carries   // RENOWN1: Renown's online health and magicka, on top of both live maximums
 import { createOverlord } from '../scenes/world/overlord.js';   // the nineteenth career, behind its door
 
@@ -375,7 +375,7 @@ export function defineLiveMaxMagicka(entity) {
     get() {
       const career = this.career;
       const raw = career
-        ? spellPoints(liveStat(this, 'intelligence'),
+        ? spellPoints(liveStat(this, 'intelligence', onlineLayerOn(this) ? 'survival' : null),   // online the server's maximum holds the permanent Intelligence: a Well rested boon never raises the bar past it
           spellPointMultiplier(career.abilityFlagsAndSpellPointsBitfield ?? 0x1000) + raceSpellPointBonus(this))
         : stored;
       // RENOWN1: and Renown's online magicka, a term of the sum the magic round never rewrites

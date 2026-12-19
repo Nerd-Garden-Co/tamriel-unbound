@@ -63,6 +63,9 @@ export function setRenownLayer(entity, level) {
   return b;
 }
 
+/** Whether the online layer is on for this entity (a Renown level was put on it, even level 1): it plays online, so the server's sheet is its truth. */
+export const onlineLayerOn = (entity) => _levels.get(entity) != null;
+
 /** the layer's other part - the Firmament's health and magicka (systems/firmamentPowers.js), by entity - and
  *  the Renown level each entity's layer was last put on for (null: off). */
 const _extras = new WeakMap();
