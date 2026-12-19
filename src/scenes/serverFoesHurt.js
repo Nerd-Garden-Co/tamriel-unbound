@@ -37,7 +37,10 @@ export function createHurtWatch({ session, foes, say = (_line) => {}, now = () =
   let explained = null;   // what the last judged fall was laid to: 'landing' | 'attacker' | 'unknown' | 'restand'
   let restoodAt = -Infinity;
   let unseenSaidAt = -Infinity;
+  let localSeen = null;   // my own bar's percent as the last frame left it, before any server word since
   stats.hiddenHurts ??= 0;
+  stats.localCatchups ??= 0;
+  const localPct = () => (playerEntity && playerEntity.maxHealth > 0 && Number.isFinite(playerEntity.health) ? Math.floor((Math.max(0, playerEntity.health) * 100) / playerEntity.maxHealth) : null);
 
   function blow(l, F) {
     last = { at: now(), kind: 'blow', from: l.from, name: F ? foeName(F.entity) : null, damage: l.damage };
@@ -68,14 +71,17 @@ export function createHurtWatch({ session, foes, say = (_line) => {}, now = () =
   function frame() {
     const pct = session?.ownHealthPct;
     if (!Number.isFinite(pct)) return;
-    const prev = lastPct, at = now();
+    const prev = lastPct, at = now(), localBefore = localSeen;
     lastPct = pct;
-    if (prev !== null && pct < prev) fall = { at, prev, pct };
+    localSeen = localPct();
+    if (prev !== null && pct < prev) fall = { at, prev, pct, local: localBefore };
     if (!fall || at - fall.at < HURT_GRACE_MS) return;
     const f = fall;
     fall = null;
     if (f.at - restoodAt < HURT_RESTAND_MS) { explained = 'restand'; return; }
     if (last && last.at >= f.at - HURT_RECENT_MS) { explained = 'landing'; return; }
+    // my bar already stood this low before the server's word: a fall, a climb or a need this client hurt and saved, now echoed - no foe
+    if (f.local !== null && f.local <= f.pct + 1) { explained = 'local'; stats.localCatchups++; return; }
     const h = hunters();
     const gap = ownRowGap();
     stats.hiddenHurts++;
