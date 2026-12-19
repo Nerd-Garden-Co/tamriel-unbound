@@ -3230,6 +3230,7 @@ export class PayMoney extends ActionTemplate {
       if (held >= this.amount) {
         if (this.goldOnly) hooks?.deductGoldPieces?.(this.amount);
         else hooks?.deductGold?.(this.amount);
+        hooks?.addHUDText?.(`You pay ${this.amount} gold.`);   // a quest's fee is never taken silently (a random event's lost purse was)
         this.parentQuest.startTask(this.paidTaskSymbol);
       } else {
         this.parentQuest.startTask(this.notTaskSymbol);
