@@ -45,7 +45,7 @@ import { isGoldPieces } from '../systems/inventory.js';
 import { inventoryItemImage } from '../systems/item/itemTemplates.js';
 import { requestFittedIcon, fittedImg } from './textureCanvas.js';   // UI1: the pack's own fitted, cached icon door - decoded once, never per frame
 import { screenDpr } from './iconFit.js';
-import { PIXEL_STACK, PIXEL_FONT_CSS, PIXELIFY_FIVE_FACE, PIXEL_TEXT_SHADOW } from './pixelifyFive.js';
+import { FONT_DATA_CSS, FONT_DATA_STACK, FONT_TEXT_SHADOW } from './serifFonts.js';
 import { rarityVarsCss } from './enhanced/enhancedPlusStyle.js';   // RARITY-UI: the tiers' colours, the one table
 import { FRAME_TONES, PLUS_THEMES, hudVeil, HUD_VEIL_LIGHT } from './enhanced/enhancedFrame.js';   // LOOT-BANNER: the veil's law, shared
 import { midScreenText } from './midScreenText.js';
@@ -214,12 +214,12 @@ export const PICKUP_VEIL_LIGHT = HUD_VEIL_LIGHT;
 const THEME_TINTS = Object.entries(PLUS_THEMES).filter(([, th]) => th.panel)
   .map(([id, th]) => `:root[data-plus-theme="${id}"] .pickfeed-card { background-color: rgba(${rgbOf(hudVeil(th))}, 0.9); }`).join('\n');
 
-export const PICKUP_FEED_CSS = `${PIXELIFY_FIVE_FACE}
+export const PICKUP_FEED_CSS = `
 /* PICKUP-FEED: what a press put in the pack, under the crosshair (ui/pickupFeed.js) */
 .pickfeed { position: fixed; left: 50%; top: var(--pf-top, 73%); z-index: 4; pointer-events: none;
   transform: translateX(-50%) scale(var(--hud-scale, 1)); transform-origin: top center;
   display: flex; flex-direction: column; align-items: stretch; gap: ${PICKUP_CARD_GAP}px; width: max-content; min-width: 168px; max-width: calc(92vw / var(--hud-scale, 1));
-  ${PIXEL_FONT_CSS} }
+  ${FONT_DATA_CSS} }
 .pickfeed:empty { display: none; }
 .pickfeed-card.pf-over { display: none; }
 .pickfeed-card { display: flex; align-items: center; gap: 6px; box-sizing: border-box; max-width: min(440px, calc(88vw / var(--hud-scale, 1)));
@@ -227,7 +227,7 @@ export const PICKUP_FEED_CSS = `${PIXELIFY_FIVE_FACE}
   background-color: rgba(10,12,17,0.9); border: 2px solid;
   border-color: ${T.stoneLit} ${T.stoneDim} ${T.stoneDark} ${T.stoneMid};
   box-shadow: 0 0 0 1px ${T.outline}, inset 2px 0 0 var(--pf-edge, transparent), 2px 2px 0 1px rgba(0,0,0,0.25);
-  text-shadow: ${PIXEL_TEXT_SHADOW};
+  text-shadow: ${FONT_TEXT_SHADOW};
   animation: pickfeed-in 150ms ease-out; transition: opacity ${PICKUP_FEED_FADE_MS}ms linear; }
 .pickfeed-card.fading { opacity: 0; }
 .pickfeed-card.no-icon { padding-left: 10px; }
@@ -305,7 +305,7 @@ ${rarityVarsCss('.pickfeed ')}
   .pickfeed-card, .pickfeed-count, .pickfeed-name, .pickfeed-plus, .haul-fill { animation: none !important; transition: none !important; } }
 @media (max-width: 720px) { .pickfeed-card { font-size: 13px; max-width: calc(88vw / var(--hud-scale, 1)); } }   /* AUDIT HAUL-CARDS C2: the width before the HUD's scale, so a scaled card keeps to the screen */
 ${THEME_TINTS}
-/* font: ${PIXEL_STACK} */`;
+/* font: ${FONT_DATA_STACK} */`;
 
 // ── THE FACE ────────────────────────────────────────────────────────────────────────────────────────────────────────
 

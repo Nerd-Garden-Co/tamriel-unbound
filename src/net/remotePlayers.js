@@ -115,9 +115,17 @@ const THIEF_MOBILE_TYPE = 138;
  *  failing - a missing texture, deps not wired), never for "we don't know their class". */
 export function classMobileType(name) {
   if (typeof name !== 'string' || !name) return THIEF_MOBILE_TYPE;
-  const i = ENEMY_NAMES.indexOf(name);
-  return i >= 43 ? 128 + (i - 43) : THIEF_MOBILE_TYPE;
+  let t = _classTypes.get(name);   // PERF-PEERS6: asked of every peer every frame - the table's answer kept by name
+  if (t === undefined) {
+    const i = ENEMY_NAMES.indexOf(name);
+    t = i >= 43 ? 128 + (i - 43) : THIEF_MOBILE_TYPE;
+    if (_classTypes.size < 512) _classTypes.set(name, t);   // bounded: a name is the wire's, however many a session meets
+  }
+  return t;
 }
+const _classTypes = new Map();
+/** PERF-PEERS6: how many class names the memo holds (the pin's window). */
+export const classTypeMemoSize = () => _classTypes.size;
 
 export { LOOK_ITEM_FIELDS, LOOK_GROUPS };
 
@@ -480,7 +488,7 @@ let _dollSeq = 0;   // the record keys, monotonic (AUDIT ONLINE C10: a size-and-
  *  silent past 30), now the panner's own, so a peer's steps, swings and hooves come from where they stand. */
 export const PEER_SOUND_PROFILE = Object.freeze({ refDistance: 6, maxDistance: 30, distanceModel: 'linear' });
 /** Past the far edge nothing is made at all (a panner and a source per step for a peer nobody can hear). */
-export const peerInEarshot = (f, eye) => !(eye && eye.length === 3) || Math.hypot(f[0] - eye[0], f[1] - eye[1], f[2] - eye[2]) < PEER_SOUND_PROFILE.maxDistance;
+export const peerInEarshot = (f, eye) => { if (!(eye && eye.length === 3)) return true; const dx = f[0] - eye[0], dy = f[1] - eye[1], dz = f[2] - eye[2], m = PEER_SOUND_PROFILE.maxDistance; return dx * dx + dy * dy + dz * dz < m * m; };   // PERF-PEERS7: squared, as every range test here (Math.hypot boxed its arguments each call)
 function peerSound(audio, clip, at, volume) {
   if (audio.play3d) audio.play3d(clip, at, volume, PEER_SOUND_PROFILE);
   else audio.playOneShot?.(clip, volume);
@@ -506,6 +514,9 @@ export const PEER_RIDE_STALE_MS = 1000;
 export const seatedSink = (shown) => (Number.isInteger(shown?.st) && shown.st > 0 ? SEAT_HIP_DROP : 0);
 
 /** The peers of a session, as billboards and names. */
+/** PERF-PEERS6: the class sprite's flags a frame - one object, refilled (MobileUnit.update reads them and keeps none). */
+const _unitFlags = { moving: false, striking: false };
+
 export class RemotePlayers {
   /**
    * @param {object} p
@@ -532,6 +543,7 @@ export class RemotePlayers {
     this._batches = new Map();   // peer id -> { batch, key, doll, peer } (doll kind) | { batch, kind: 'mobile', mobileType, gender, mobileUnit, archive, tex, height, lastAn, lastCn, peer } (mobile kind)
     this._shown = [];            // the last sync's drawable peers with their head heights - the name pass reads it
     this._wanted = new Set();    // SLAM7: the look keys the last sync ASKED FOR - composed or composing, drawn or not
+    this._liveSet = new Set(); this._seenSet = new Set(); this._inRoom = new Set();   // PERF-PEERS5: the sync's three id sets, cleared and refilled a frame, not made a frame
     this._queue = Promise.resolve();
     this._mobiles = new Map();   //: peer id -> a ready MobileUnit bundle | Promise building | { failedUntil } - see _mobileFor
     this._corpses = [];          // PCORPSE1: { pose, room, until, batch | null, building } - the fallen, in wire space
@@ -842,18 +854,18 @@ export class RemotePlayers {
    * @param {{bodyHeight?: (id: any) => number, dt?: number, eye?: number[]|null, poseAgeMs?: ((peer: any) => number)|null, conceal?: (id: any) => object|null, hidden?: (id: any) => boolean, grow?: ((feet: number[]) => number)|null, room?: Iterable<any>|null}} [opts]  PEER-FS1: `eye` is the listener, for the falloff; INVIS-LOOK: `conceal` a concealed peer's draw (ECV1's visual) or null; AUDIT PEER-RANGE A L1/L6: `room` every peer the room draws before a screen's cut (the draw distance's, the court's) - a resurrection is seen in it, and a peer in it keeps its class sprite's bundle while it is cut (`peers` when absent)
    */
   sync(peers, toScene = (p) => [p.x, p.y, p.z], { bodyHeight = () => 0, dt = 0, eye = null, poseAgeMs = null, conceal = () => null, hidden = () => false, grow = null, room = null } = {}) {
-    const live = new Set();
+    const live = this._liveSet; live.clear();   // PERF-PEERS5
     this._grow = grow;   // OW-PEERS (FIELD BUGS #11): under the Overworld, feet -> how many times its size a sprite is drawn
     // PCORPSE1: the fallen lie on whatever the living do - placed, aged out, drawn
     if (eye && eye.length === 3) this._lastEye = [eye[0], eye[1], eye[2]];
     this._lastToScene = toScene;
     this._syncCorpses(toScene);
-    this._shown = [];   // every drawable peer, doll, mobile or body, for the name pass
-    this._wanted = new Set();   // SLAM7: rebuilt every frame - a look nobody is standing in any more stops being needed at once
+    this._shown.length = 0;   // every drawable peer, doll, mobile or body, for the name pass (PERF-PEERS5: the one array, emptied)
+    this._wanted.clear();   // SLAM7: rebuilt every frame - a look nobody is standing in any more stops being needed at once (PERF-PEERS5: the one set, emptied)
     //: read once a sync, not once a peer - the pref does not change mid-frame, and a card's toggle takes
     // effect on the very next sync either way (this loop runs every frame; there is nothing to miss by not reading it fresher).
     const spritesOn = getPref('peerClassSprites');
-    const seen = new Set();   // AUDIT DROPS E4: EVERY peer this sync met, body peers included - the two sound maps are swept against it, not against `live` (which a body peer never joins)
+    const seen = this._seenSet; seen.clear();   // PERF-PEERS5; AUDIT DROPS E4: EVERY peer this sync met, body peers included - the two sound maps are swept against it, not against `live` (which a body peer never joins)
     for (const peer of peers) {
       if (!peer?.shown) continue;
       seen.add(peer.id);
@@ -928,18 +940,18 @@ export class RemotePlayers {
       }
     }
     for (const id of this._footsteps.keys()) if (!seen.has(id)) this._footsteps.delete(id);
-    for (const id of [...this._climbSounds.peers.keys()]) if (!seen.has(id)) this._climbSounds.forget(id);   // CLIMB5: a peer gone - their next climb seen is a first
-    for (const id of [...this._gatherSounds.peers.keys()]) if (!seen.has(id)) this._gatherSounds.forget(id);   // PEER-ACTS: and their next act - its blows in the air with them
+    for (const id of this._climbSounds.peers.keys()) if (!seen.has(id)) this._climbSounds.forget(id);   // CLIMB5: a peer gone - their next climb seen is a first
+    for (const id of this._gatherSounds.peers.keys()) if (!seen.has(id)) this._gatherSounds.forget(id);   // PEER-ACTS: and their next act - its blows in the air with them
     for (const id of this._attackAn.keys()) if (!seen.has(id)) this._attackAn.delete(id);
-    for (const id of [...this._riding.keys()]) if (!seen.has(id)) this._stopRidingSound(id);   // RIDE-SOUND: a peer gone (or every peer, on the dead's empty sync) takes their hooves with them
-    for (const id of [...this._onFoot]) if (!seen.has(id)) this._onFoot.delete(id);   // AUDIT DISC7 B4: and what they were last seen on
+    for (const id of this._riding.keys()) if (!seen.has(id)) this._stopRidingSound(id);   // RIDE-SOUND: a peer gone (or every peer, on the dead's empty sync) takes their hooves with them
+    for (const id of this._onFoot) if (!seen.has(id)) this._onFoot.delete(id);   // AUDIT DISC7 B4: and what they were last seen on
     //: a departed peer's mobile bundle (or its in-flight build) goes with it. AUDIT 68
     // S14-remoteplayers-mobiles-unswept: swept against `live`, not inside the batch sweep - a peer gone before its build
     // landed held no batch, and the build then stored a whole bundle for nobody (`_mobileFor`'s own race check drops it now)
     // AUDIT PEER-RANGE A L6: but a peer the screen's cut leaves undrawn who is still in the room keeps its bundle - one walking
     // back inside the draw distance stood on the doll path a frame, and composed a paperdoll for it, at every crossing
     let inRoom = null;
-    if (room) { inRoom = new Set(); for (const peer of room) if (peer?.id) inRoom.add(peer.id); }
+    if (room) { inRoom = this._inRoom; inRoom.clear(); for (const peer of room) if (peer?.id) inRoom.add(peer.id); }   // PERF-PEERS5: the one set
     for (const id of this._mobiles.keys()) if (!live.has(id) && !inRoom?.has(id)) this._mobiles.delete(id);
   }
 
@@ -1166,23 +1178,29 @@ export class RemotePlayers {
     // peer face a coincident (zero-distance) point forever - orientation frozen regardless of anyone's real yaw or
     // position. `eye.length === 3` accepts either array kind.
     const viewer = eye && eye.length === 3 ? eye : f;
-    const stepped = bundle.mobileUnit.update(dt, { moving, striking }, yaw, f, viewer);
+    _unitFlags.moving = moving; _unitFlags.striking = striking;   // PERF-PEERS6: the flags are read by update and kept by nobody - the one object
+    const stepped = bundle.mobileUnit.update(dt, _unitFlags, yaw, f, viewer);
     // PEER-ACTS: kneeling at an act - a herb, the Basket's search, the knife at a body - the sprite kneels as a yielding foe
     // kneels (REVENANT-FATE's held hurt frame, systems/revenant/revenantFate.js), its own clock untouched; a one-shot plays through
     const out = peerKneeling(shown) && !moving && !bundle.mobileUnit.isPlayingOneShot() ? bundle.mobileUnit.heldPose('hurt', -1, yaw, f, viewer) : stepped;
-    const rkey = `${out.record}#${out.frame}`;
-    if (!this.renderer.textures?.has?.(`${bundle.archive}_${rkey}`)) this.deps.uploadRecordFrame(bundle.archive, out.record, out.frame);
+    // PERF-PEERS6: the picture's two keys are strings made once a (record, frame) of a peer, not a frame
+    let rkey, tkey;
+    if (entry && entry.kRec === out.record && entry.kFrame === out.frame && entry.kArchive === bundle.archive) { rkey = entry.rkey; tkey = entry.tkey; }
+    else { rkey = `${out.record}#${out.frame}`; tkey = `${bundle.archive}_${rkey}`; }
+    if (!this.renderer.textures?.has?.(tkey)) this.deps.uploadRecordFrame(bundle.archive, out.record, out.frame);
     const sz = mobileBillboardSize(bundle.tex, out.record);
     const g = this._growAt(f);   // OW-PEERS: grown under the Overworld, as the traveller is
-    const size = { w: (out.flip ? -sz.w : sz.w) * g, h: sz.h * g };
+    const sw = (out.flip ? -sz.w : sz.w) * g, sh = sz.h * g;
+    let size = entry?.batch.size;   // PERF-PEERS6: the batch's own size object written in place (it is the one made at birth, and read at the draw)
+    if (size && size === entry.size) { size.w = sw; size.h = sh; } else size = { w: sw, h: sh };
     if (!entry) {
       const batch = this.renderer.createBillboardBatch(bundle.archive, rkey, size, [[0, 0, 0]]);
       batch.origin = [0, 0, 0];
-      entry = { kind: 'mobile', batch, mobileUnit: bundle.mobileUnit, archive: bundle.archive, tex: bundle.tex, height: sz.h * g, lastAn: an, gather, peer, g: 1, drawnFrames: 0 };   // PEER-ACTS: `gather` the act as last seen
+      entry = { kind: 'mobile', batch, mobileUnit: bundle.mobileUnit, archive: bundle.archive, tex: bundle.tex, height: sz.h * g, lastAn: an, gather, peer, g: 1, drawnFrames: 0, size, kRec: -1, kFrame: -1, kArchive: null, rkey, tkey };   // PEER-ACTS: `gather` the act as last seen
       this._batches.set(peer.id, entry);
     } else {
       entry.batch.record = rkey;
-      entry.batch.size = size;
+      entry.batch.size = size; entry.size = size;
       entry.height = sz.h * g;
       entry.lastAn = an;
       entry.peer = peer;
@@ -1195,6 +1213,7 @@ export class RemotePlayers {
     // most of them whole class archives decoded and sent up for figures drawn in the sets, and the garbage of every
     // decode in the collector's pauses. A sprite that has stood WARM_AFTER_FRAMES frames is the peer's picture, and its
     // archive goes up at idle as before; until then the draw path uploads the frame it shows, as it always could.
+    entry.kRec = out.record; entry.kFrame = out.frame; entry.kArchive = bundle.archive; entry.rkey = rkey; entry.tkey = tkey;
     if (++entry.drawnFrames === WARM_AFTER_FRAMES) this._warmArchive(bundle);
     if (entry.g !== g) { entry.g = g; this._sizeBatch(entry.batch, size, g); }
     const sink = seatedSink(shown);   // CARDS2c: seated, sunk by the seat's drop

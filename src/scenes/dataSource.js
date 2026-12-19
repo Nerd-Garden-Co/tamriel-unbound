@@ -15,7 +15,7 @@
 
 import { isTouchDevice } from '../ui/touch/touchDevice.js';   // TI3
 import { isEnhanced } from '../systems/uiSkin.js';   // the asset picker's face follows the skin
-import { PIXEL_FONT_CSS } from '../ui/pixelifyFive.js';   // FONT3
+import { FONT_DATA_CSS } from '../ui/serifFonts.js';
 import { optionPath } from '../ui/settings/settingsMap.js';   // ORG2
 import { playerPacksRead } from '../systems/playerPacks.js';
 import { getPref } from '../systems/uiPrefs.js';
@@ -1058,7 +1058,7 @@ async function pickAssetFolder({ title, blurb, store, register, zip = null, dire
     _pickerOpen = true;
     // under the enhanced skin the picker a Features tile opens (music, sounds, lighting, Morrowind) speaks the
     // skin's face; the classic skin and the first-run picker below keep the plain monospace they always had.
-    const face = `${PIXEL_FONT_CSS}font-size:14px;`;
+    const face = `${FONT_DATA_CSS}font-size:14px;`;
     ui.style.cssText = `position:fixed;inset:0;background:#111;color:#ddd;${face}display:flex;align-items:center;justify-content:center;z-index:${ASSET_PICKER_Z}`;
     ui.innerHTML = `
       <div style="max-width:460px;text-align:center;border:1px solid #444;padding:24px">

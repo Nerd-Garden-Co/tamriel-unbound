@@ -53,6 +53,7 @@ import '../systems/firmamentPowers.js';   // FIRM1: what the Firmament DOES, reg
 import { applySpell, spellReflectedText, hasActiveEffect, isSoulTrapEffect, spellSways } from '../systems/effects.js';   // a soul trap meets the court's boss too
 import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { potionBundle } from '../systems/potions.js';   // U44: DrinkPotion's bundle
+import { bundleForDrink } from '../systems/potionGate.js';
 import { potentEffect } from '../net/alchemyLaw.js';   // PROF12: a Potent potion's magnitudes
 import { SPELL_CAST_SOUND } from '../systems/enemySpells.js';
 import { tallySkill } from '../systems/skills.js';
@@ -71,7 +72,7 @@ import { createHitEffects } from './hitEffects.js';   // AUDIT 26 F033: Daggerfa
 import { duelSpellOf } from '../combat/duelCombat.js';   // DUEL1: the harmful half of a spell, which alone may reach a duel opponent
 import { markPlayerHarm } from '../systems/harmMark.js';   // REVENANT-HARM: a foe's spell on the player leaves its mark (a death no blow names is its)
 import { knockedDown } from '../systems/blowEffects.js';   // TELL6e: knocked down, no cast
-import { sparedByPlayer, isShipmate, boutTeammates } from '../combat/friendlyFire.js';   // SHIPMATES: who the player's spells pass by, and whose blasts pass the player by
+import { sparedFromHarm, isShipmate, boutTeammates } from '../combat/friendlyFire.js';   // SHIPMATES: who the player's spells pass by, and whose blasts pass the player by
 import { coverDistance, coverStep } from '../ai/cover.js';   // billboards are cover; AUDIT TACT B5: met by touch
 import { blowTaken } from '../systems/blowTaken.js';   // TELL1: what a spell's target takes (a staggered foe a quarter more)
 import { noteFeudHarm, elementFeudClass } from '../systems/feudLedger.js';   // my spell, in its fight's ledger (a leaf)
@@ -871,7 +872,7 @@ export function createPlayerMagic({
    *  defender is a watch record's own flag (cityGuards.js); a monster's
    *  spell still lands on one. SHIPMATES: the player's own crew too -
    *  one law with the shaft's and the swing's (combat/friendlyFire.js). */
-  const sparedFromPlayer = (t) => sparedByPlayer(t);
+  const sparedFromPlayer = (t) => sparedFromHarm(t);   // FRIENDLY-FIRE GUARD: and any quest ally
   const playerTargets = () => foes().filter((t) => !sparedFromPlayer(t));
   /** AREA-CASTER (FIELD BUGS; asked, Nerd-Garden-Co: "Include the caster"): AN AREA SPELL MADE ONLY OF GIFTS LANDS ON ITS
    *  CASTER TOO - an Area Around Caster's (DFU's ignoreCaster passed them by) and an Area at Range's wherever its missile
@@ -1609,7 +1610,8 @@ export function createPlayerMagic({
       // PROF12: a Potent potion (an alchemy station's brew) lays its share on every magnitude (alchemyLaw potentEffect) -
       // AUDIT PROF12 A3: on its duration (and chance) where its magnitude is DFU's default, at the drinker's level
       const bundle = potent ? { ...plain, effects: plain.effects.map((e) => potentEffect(e, potent, effectiveLevel(playerEntity))) } : plain;
-      applySpellToPlayer(bundle, effectiveLevel(playerEntity), null,
+      const laid = bundleForDrink(bundle);   // online a served bottle's restoring part is the server's: a filtered copy, never the shared bundle
+      applySpellToPlayer(laid, effectiveLevel(playerEntity), null,
         { bypassSavingThrows: true, bypassChance: true, cureDoor: CURE_DOOR.POTION });
       audio.playOneShotId(SPELL_CAST_SOUND[bundle.element] ?? SPELL_CAST_SOUND[4], 1);   // the same ID door
       return bundle.name;

@@ -1598,7 +1598,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
   // {spared: true} (a spared body stood first on the ray and the swing
   // stopped on him - no door behind him is struck; AUDIT 29g),
   // {crime:'murder'} or {crime:'assault', carriedHit}.
-  async function resolveCivilianHit(playerWeapon, eye, lookDir, playerFeet, pool, { onMurder = () => {}, onHitSound = null, inViewFn = null, swing = null } = {}) {
+  async function resolveCivilianHit(playerWeapon, eye, lookDir, playerFeet, pool, { onMurder = () => {}, onAssault = null, onHitSound = null, inViewFn = null, swing = null } = {}) {   // onAssault: a host whose watch is not local (the Go lane) answers the struck guard itself
     let best = null, bestD = Infinity;
     for (const p of pool) {
       const d = rayPersonDistance(eye, lookDir, p.pos);
@@ -1640,6 +1640,7 @@ export function createCityGuards({ renderer, collider, fetchBytes, getTexture, u
       return { crime: 'murder' };
     }
     setCrimeCommitted(playerEntity, CRIME_ASSAULT);   // V4: through the one setter (SuppressCrime)
+    if (onAssault) { best.disable?.(); onAssault(); return { crime: 'assault', carriedHit: false }; }   // the host's watch answers (the partition's on the Go lane); the walker goes as a conversion takes him
     await turnNpc(best, playerFeet ?? null);   // one law (turnNpc) - claimed across the await, the guard marked with whom it stands for
     const carriedHit = resolvePlayerHit(playerWeapon, eye, lookDir, playerFeet, inViewFn ?? _lastInView, onHitSound, { swing });   // the same swing, re-pointed - one grunt
     return { crime: 'assault', carriedHit };

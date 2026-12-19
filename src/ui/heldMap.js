@@ -82,6 +82,7 @@
 // answers Enter and E, the fee is asked with the pick.
 // ═══════════════════════════════════════════════════════════════════
 
+import { FONT_DATA_FAMILIES } from './serifFonts.js';   // the enhanced data face, repainted for when it lands
 import { MAP_WIDTH, MAP_HEIGHT } from '../formats/woodsFile.js';
 import { t } from '../systems/textManager.js';
 import { REGION_NAMES, longitudeLatitudeToMapPixel, getPixelFromPixelID, patchRegionIndex } from '../formats/mapsFile.js';
@@ -3553,7 +3554,7 @@ export class HeldMapWindow {
       const fonts = document.fonts;
       const landed = () => { if (!this.done) { this._staticKey = ''; this._dirty = true; } };
       (fonts?.load?.("14px 'Cormorant'") ?? fonts?.ready)?.then?.(landed);
-      fonts?.load?.("500 15px 'Pixelify Sans'")?.then?.(landed);
+      fonts?.load?.(`500 15px ${FONT_DATA_FAMILIES}`)?.then?.(landed);
       fonts?.ready?.then?.(landed);
     } catch { /* no font set */ }
 

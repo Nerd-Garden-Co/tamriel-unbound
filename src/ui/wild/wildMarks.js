@@ -14,7 +14,7 @@
 // host's first draw raises it again.
 //
 // Not a DFU member: Daggerfall Unity marks no foe. Ledger A row (WILD-ALERT).
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { injectEnhancedFonts } from '../enhanced/enhancedStyle.js';
 import { WILD_MARK } from '../../systems/wild/wildAlert.js';
 
@@ -41,7 +41,7 @@ export function wildMarkAlpha(distance) {
 export const WILD_MARKS_CSS = `
 .dfwild-marks { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }   /* AUDIT CAPTAIN'S SEA S17: a world label - under the glass (4) */
 .dfwild-mark { position: absolute; left: 0; top: 0; will-change: transform; }
-.dfwild-mark > span { display: block; font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-size: 26px; line-height: 1;
+.dfwild-mark > span { display: block; font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-size: 26px; line-height: 1;
   color: rgb(243,239,44); letter-spacing: 0;
   text-shadow: -2px 0 0 #050608, 2px 0 0 #050608, 0 -2px 0 #050608, 0 2px 0 #050608, 2px 2px 0 rgb(93,77,12), 3px 3px 0 rgba(0,0,0,0.45); }
 .dfwild-mark.pop > span { animation: dfwild-pop 0.42s steps(6) both; }

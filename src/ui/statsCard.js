@@ -4,7 +4,7 @@ import { computeCombatStats, signed } from '../combat/combatStats.js';
 import { dollArmour, overallArmour, tenth, PART_NAMES } from './armourCard.js';
 import { SKILL_NAMES, SKILLS } from '../systems/skills.js';
 import { itemLongName } from '../systems/item/itemInfo.js';
-import { PIXEL_STACK } from './pixelifyFive.js';   // the Enhanced Plus face: Pixelify Sans, its 5 from Silkscreen
+import { FONT_DATA_STACK } from './serifFonts.js';
 import { temperatureStatRows, boonStatRows } from './temperatureCard.js';   // TEMP-UI: the felt temperature's parts; AUDIT SURV-BOONS C13: and the boons
 import { savingChance, elementalResistanceChance, ELEMENTS, EFFECT_FLAGS } from '../systems/spellcast.js';   // STATS-RESIST: the saving throw's own law
 import { t, localizedText } from '../systems/textManager.js';   // L10N4: the card's words in the player's language; the attributes are DFU's own
@@ -353,13 +353,13 @@ export const STATS_CARD_CSS = `
    stays put and reads Paperdoll. A button role: raised stone, brass under the pointer, sunk when pressed. */
 .pack-shell .statflip-btn { position: absolute; bottom: 6px; left: 0; right: 0; margin: 0 auto; width: max-content; min-width: 92px;
   z-index: 6; height: 28px; padding: 0 14px; border-width: 2px; border-style: solid; cursor: pointer; text-align: center;
-  font-family: ${PIXEL_STACK}; font-size: 12px; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase;
-  -webkit-font-smoothing: none; font-variant-ligatures: none; color: var(--sf-ink); text-shadow: 1px 1px 0 #050608; }
+  font-family: ${FONT_DATA_STACK}; font-size: 12px; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase;
+  -webkit-font-smoothing: antialiased; font-variant-ligatures: none; color: var(--sf-ink); text-shadow: 1px 1px 0 #050608; }
 .pack-shell .statflip-btn:hover, .pack-shell .statflip-btn:focus-visible { color: var(--sf-hi); outline: 0; }
 .pack-shell .statflip-btn:focus-visible { outline: 2px solid rgba(243,207,134,0.6); outline-offset: 2px; }
 
-/* THE PAGE - the window's own pixel face (Pixelify Sans, never the plain skin's Barlow / Cormorant) */
-.statflip .sf-page { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none; color: var(--sf-ink);
+/* THE PAGE - the window's own pixel face (the retired pixel face, never the plain skin's Barlow / Cormorant) */
+.statflip .sf-page { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none; color: var(--sf-ink);
   font-size: 13px; line-height: 1.4; text-shadow: 1px 1px 0 rgba(5,6,8,0.8); max-width: 880px; margin: 0 auto; }
 .statflip .sf-head { margin: 0 0 8px; text-align: center; }
 .statflip .sf-head h3 { margin: 0; font-family: inherit; font-weight: 400; font-size: 20px; line-height: 1.15; letter-spacing: 0.12em;

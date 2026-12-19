@@ -33,7 +33,7 @@
 // So the sky is ours: the eight attributes are one asterism - a
 // figure whose stars are the things this character is made of, drawn
 // on the SAME dithered night the enhanced menu already stands on
-// (ui/pixelGround.js, procedural, no game data). Spending a point
+// (the retired pixel sky, procedural, no game data). Spending a point
 // LIGHTS a star. That is the whole vision, and it is Daggerfall's own
 // arithmetic underneath it.
 //
@@ -152,7 +152,7 @@ export const ATTRIBUTE_BLURB = Object.freeze({
 
 /**
  * THE ASTERISM. Eight stars in a 100 x 62 box, and the lines between
- * them - port-authored art, the way ui/pixelGround.js's sky is.
+ * them - port-authored art, the way the retired pixel sky's sky is.
  *
  * WHY AUTHORED AND NOT A RING: eight points on a circle is a dial, and
  * a dial says the eight are interchangeable stations of one wheel. An

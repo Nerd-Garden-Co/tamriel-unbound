@@ -72,6 +72,7 @@ import { capturePendingScreenshot } from '../systems/save/saveSlots.js';   // SS
 import { deliverOwedShots } from '../ui/screenshot.js';   // and the PrintScreen key's, the same way
 import { routeLargeHudClick, activeMouseOverLargeHUD, trackLargeHudPointer } from '../ui/hud/hudLarge.js';   // U45: the bar's eleven panels; ROAD-Ar: and the guard that stops them being world clicks too
 import { worldViewportRect, largeHudWorldAspect } from '../ui/hud/hudLarge.js';   // E5: ViewportChanger - the docked bar shrinks the world pass (and retro mode's aspect correction pillarboxes it)
+import { isProtectedAlly } from '../combat/friendlyFire.js';   // FRIENDLY-FIRE GUARD: no lock-on to a protected ally
 import { createLockOn, LOCK_PICK_DISTANCE } from '../player/lockOn.js';   // TI1: touch lock-on
 import { rayDirFromScreen, projectToScreen, ndcFromScreen } from '../player/tapRay.js';   // TI1: the finger's ray and the dot
 import { trackHudPointer } from '../ui/hud/hudActiveSpells.js';   // U46: the spell-icon rows' pointer
@@ -272,7 +273,7 @@ export async function bootDungeon(canvas, renderer, params, status) {
     // TI1: a tap on a live foe is the LOCK (player/lockOn.js), toggled,
     // and the activation ends there.
     if (_tapDir) {
-      const _lockFoe = pickFoe(eye, dir, ctx.foes, ctx.collider, LOCK_PICK_DISTANCE);
+      const _lockFoe = pickFoe(eye, dir, ctx.foes.filter((f) => !isProtectedAlly(f)), ctx.collider, LOCK_PICK_DISTANCE);
       if (_lockFoe) { lockOn.toggle(_lockFoe); return null; }
       if (_tapLockOnly) return null;   // TS1: the stick-half tap found no foe - it opens nothing
     }

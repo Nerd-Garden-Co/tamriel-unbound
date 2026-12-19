@@ -16,7 +16,6 @@ import { SUIT_CROWNS, rankLabel, cardTitle, paintFace, paintBack } from '../../r
 import { BUY_IN_MIN_BB, BUY_IN_START_BB } from '../../systems/card/cardTableSession.js';   // the buy-in's one home (AUDIT CARDS-2 L10)
 import { noteFirstUse } from '../../systems/tutorials.js';   // TUT1: the first touch of a system pops its tutorial page
 import { cardPanelChromeCss, dressCardPanel, foldWords } from './cardPanelKit.js';   // CARDS-PLUS: the kit and the face, both panels' one home
-import { PIXELIFY_FIVE_FACE } from '../pixelifyFive.js';   // FIX-D: the face's five, carried by every sheet that sets it
 import { playGambitWord } from '../gambitTableWords.js';   // KG3: the third game's press, in the player's language
 
 /** A card as the panel shows it (CARDS-BAY): its own painted face (`card`), the words a page without a canvas writes
@@ -210,7 +209,7 @@ const SLIDER_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 
  *  landscape phone's touch-sized presses, stood its title and its fold off the top - B2). A theme or the TUO Grimoire
  *  dress that repaints a seat's role re-says its states in its own colours (B1, B7). */
 export const CARD_TABLE_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 ${cardPanelChromeCss('.dfcards')}
 .dfcards{left:50%;bottom:18px;transform:translateX(-50%);box-sizing:border-box;min-width:min(520px,calc(100vw - 32px));max-width:min(760px,calc(100vw - 32px))}
 @media (min-width:1000px){.dfcards{left:auto;right:16px;transform:none;min-width:0;width:430px}}

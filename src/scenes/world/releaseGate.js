@@ -31,16 +31,20 @@ export const loginQueueRows = (q) => [
   q?.etaS != null ? t('net.release.eta', 'About {s} seconds', { s: Math.round(q.etaS) }) : t('net.release.etaUnknown', 'Asking again shortly'),
 ];
 
+/** A queue that is the maintenance window (a drain's close, or the mint's 503 with maintenance on), not the sign-in line's or the draining queue's. @param {any} q */
+export const isMaintenanceQueue = (q) => !!q && q.message !== 'queue' && !/draining/.test(String(q.message));
+
 const rowsOf = (/** @type {string[]} */ texts) => texts.map((text) => ({ text: String(text), center: true }));
 
-/** The hooks on a session (OnlineSession or GoSession): the panels over `townTalk.showOverlay`. @param {any} online @param {any} townTalk */
-export function releaseGateHooks(online, townTalk) {
+/** The hooks on a session (OnlineSession or GoSession): the panels over `townTalk.showOverlay`. @param {any} online @param {any} townTalk @param {any} [restartUi] the maintenance card (ui/restartBanner.js): a queue is said there, over every mode, instead of in a box */
+export function releaseGateHooks(online, townTalk, restartUi = null) {
   if (!online) return;
   doorScreenHooks(online);
   online.onUpdateRequired = (/** @type {any} */ u) => { townTalk?.showOverlay?.(new DecisionBoxWindow({ rows: updateRequiredRows(u), ok: true })); };
   /** @type {DecisionBoxWindow|null} */
   let win = null;
   online.onQueue = (/** @type {any} */ q) => {
+    if (restartUi && isMaintenanceQueue(q)) { restartUi.showDown(q); return; }   // MAINT-WARN: the realm is down - progress saved, reconnecting on its own
     if (win && !win.done) { win.rows = rowsOf(loginQueueRows(q)); return; }
     win = new DecisionBoxWindow({ rows: loginQueueRows(q), ok: true });
     townTalk?.showOverlay?.(win);

@@ -114,7 +114,7 @@ export class PeerClimbSounds {
       }
     }
     s.cl = cl;
-    s.at = at ? [at[0], at[1], at[2]] : null;
+    if (at && s.at) { s.at[0] = at[0]; s.at[1] = at[1]; s.at[2] = at[2]; } else s.at = at ? [at[0], at[1], at[2]] : null;   // PERF-PEERS7: the last place written in place - its own triple, never the caller's
   }
 
   /** A peer gone (left the room, out of the drawn set): the next sight of them is a first. */

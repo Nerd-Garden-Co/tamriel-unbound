@@ -7,7 +7,7 @@
 // A pointer surface like ui/profileWindow.js; prefix `dfcharpage`, a sheet of its own (AUDIT SOC C1).
 import { isTextEntryTarget } from './input.js';
 import { titleBadge, glyphBadges, glyphSvgNode, paintTitle } from './playerBadge.js';
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from './pixelifyFive.js';
+import { FONT_DATA_CSS } from './serifFonts.js';
 import { ATTR_SHORT, ATTR_LABELS, VITAL_LABELS, profileDuelLine, profileGateLine, profileRaidLine, profileSerpentLine, profileSdLine } from './profileWindow.js';
 import { profileSeaLine } from '../net/sea/seaRecord.js';   // GUILD-SEA-A: the Sea record, a line of the Record group (its visibility tier)
 import { profileSeaGuildLine } from '../net/sea/seaGuildBook.js';   // GUILD-SEA-B3: the guild's trade at sea, a line of the same group
@@ -178,9 +178,9 @@ export function setProfileVisibilityDoor(fn) { _visibilityPush = typeof fn === '
 export function profileVisibilityChanged(visibility) { if (_visibilityPush) _visibilityPush(normaliseVisibility(visibility)); }
 
 export const CHARACTER_PAGE_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 .dfcharpage { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: none;
-  width: min(600px, calc(100vw - 28px)); pointer-events: none; ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  width: min(600px, calc(100vw - 28px)); pointer-events: none; ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfcharpage[data-state="open"] { display: block; }
 .dfcharpage-card { pointer-events: auto; background: rgba(14, 16, 19, .94); border: 1px solid var(--iron, #2b323b); border-radius: 6px;
   backdrop-filter: blur(4px); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;

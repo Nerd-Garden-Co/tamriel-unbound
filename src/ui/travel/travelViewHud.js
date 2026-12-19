@@ -32,7 +32,7 @@
 // ═══════════════════════════════════════════════════════════════════
 import { injectEnhancedStyle, injectEnhancedFonts } from '../enhanced/enhancedStyle.js';
 import { titleBadge, glyphBadges, cssRgba, GLYPH_STROKE, GLYPH_EDGE_W } from '../playerBadge.js';   // OVERWORLD NAMES: a player's name as it reads over their head in play
-import { PIXEL_STACK } from '../pixelifyFive.js';   // AUDIT NAMES N1-4: the in-play name face
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { renownText } from '../../net/renown.js';
 import { guildTagText } from '../../net/guild/guildLaw.js';
 import { ribbonColours, heraldryOf, heraldryColourOf, heraldryKey } from '../../net/heraldryLaw.js';   // AUDIT-SEATS: a Season's banner ribbon, under the name here too; AUDIT HERALDRY H4: the tag's frame
@@ -1097,7 +1097,7 @@ export function themePlate(doc) {
 let plateFill = /** @type {string} */ (TRAVEL_VIEW_MARK_COLORS.plate);
 /** OW-PLUS-FACE (the player: "the fonts of the pois need to be enhanced plus fonts"): under Enhanced Plus
  *  (its sheet on the page, ui/enhanced/enhancedPlusStyle.js PLUS_STYLE_ID) the plates, labels and distances wear the kit's pixel
- *  face (PIXEL_STACK - the names beside them already did) with its hard one-pixel shadow, not the serif and the blur. */
+ *  face (FONT_DATA_STACK - the names beside them already did) with its hard one-pixel shadow, not the serif and the blur. */
 export const TV_PLUS_SHEET_ID = 'enhanced-plus-style';
 let plusFace = false;
 /** A label's image, made once (its shadow or its plate baked in) and kept by what it shows. */
@@ -1109,7 +1109,7 @@ function labelSprite(doc, text, look, size, journey, hover, dpr, hub = false) {
   const x = c.getContext?.('2d');
   if (!x) return null;
   const plate = look === 'place' || look === 'far';
-  const font = plusFace ? `${size}px ${PIXEL_STACK}`   // OW-PLUS-FACE
+  const font = plusFace ? `${size}px ${FONT_DATA_STACK}`   // OW-PLUS-FACE
     : plate ? `${size}px ${TRAVEL_VIEW_PLATE_FONT}` : `${size}px ${TRAVEL_VIEW_LABEL_FONT}`;   // `sub`: a plate's second line (TV5's distance)
   x.font = font;
   const tw = x.measureText(text).width;
@@ -1182,7 +1182,7 @@ function badgeSprite(doc, m, size, party, dpr, bk = badgeKey(m.badge)) {
   if (!x) return null;
   const P = badgeParts(b), N = TRAVEL_VIEW_NAME_COLORS;
   const small = Math.max(8, Math.round(size * 0.8));
-  const rowFont = `${size}px ${PIXEL_STACK}`, smallFont = `${small}px ${PIXEL_STACK}`;   // N1-4: the face names wear in play
+  const rowFont = `${size}px ${FONT_DATA_STACK}`, smallFont = `${small}px ${FONT_DATA_STACK}`;   // N1-4: the face names wear in play
   x.font = smallFont;
   const lvW = P.lv ? Math.max(small * 1.2, x.measureText(P.lv).width + 6) : 0;
   const shieldW = P.gt && P.arms ? Math.round(small * TRAVEL_VIEW_ARMS.shield) : 0;   // AUDIT HERALDRY H4

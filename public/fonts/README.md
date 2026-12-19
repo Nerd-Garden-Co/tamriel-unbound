@@ -20,8 +20,6 @@ Source: https://github.com/google/fonts at commit
 | `barlowsemicondensed/BarlowSemiCondensed-Medium.ttf` | same | Barlow Semi Condensed 500 | Jeremy Tribby | `4998b693a190b76f2b11315844345a8546c1e2e6a320905507a9eed04edf8b48` |
 | `barlowsemicondensed/BarlowSemiCondensed-SemiBold.ttf` | same | Barlow Semi Condensed 600 | Jeremy Tribby | `bd299f4bc5b44d30be8d42e9bad3a5df7d66af1cd55d0ed72a8b8916360a1424` |
 | `grenzegotisch/GrenzeGotisch-wght.ttf` | `GrenzeGotisch[wght].ttf` | Grenze Gotisch 100-900 | Omnibus-Type | `701b299d8dc002a2b4bea2ff0f1272c0e4081a2835914354804565c410d0c637` |
-| `jacquard12/Jacquard12-Regular.ttf` | same | Jacquard 12 400 | Sarah Cadigan-Fried | `b1560583565a37f3d3a25cf2572df3efd2d773ecdcbb459dcd7ea0398cb840d1` |
-| `pixelifysans/PixelifySans-wght.ttf` | `PixelifySans[wght].ttf` | Pixelify Sans 400-700 | Stefie Justprince | `9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5` |
 
 | licence and metadata file | sha256 |
 | --- | --- |
@@ -31,11 +29,7 @@ Source: https://github.com/google/fonts at commit
 | `barlowsemicondensed/METADATA.pb` | `1d2580ba6377cab430f691abcb4dff0a2c6c1751cb16a9fac9b4b57ad0f9ce99` |
 | `grenzegotisch/OFL.txt` | `bca29af2c3c9e142d11f523f414902ab8fb9ab8ffa3c34c63b6b72aa4e7d6acc` |
 | `grenzegotisch/METADATA.pb` | `a3e6e7ab3125f30b1436cb99fd54ebc2e2b6378ea72d1bdfe24e92cdf77f1dd9` |
-| `jacquard12/OFL.txt` | `dea0ea45c7835a51c20d24b9ef2ac03f5beec858995f5eda085540f1f7c713b7` |
-| `jacquard12/METADATA.pb` | `249b7cf1afa335609a2d18fb37e5e8fbf88314b627db9da4c6f7b6114f67f05e` |
-| `pixelifysans/OFL.txt` | `b66ba46f511a851ab09998b5a5a9fdbb102545a3864cb993095e1745996873a7` |
-| `pixelifysans/METADATA.pb` | `3c90c017ca57583741414d1d92f581b37ff10f0093b3aa5ebe37f04fa923b3a7` |
 
 `opendyslexic/` is the player-chosen reading face and has its own licence file.
-The launcher keeps its own copies of Jacquard 12 and Pixelify Sans under
+The launcher keeps its own copies of Barlow Semi Condensed and Grenze Gotisch under
 `app/launcher/fonts/`, because it runs on an origin of its own.

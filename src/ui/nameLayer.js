@@ -5,8 +5,8 @@
 // THE NAMES OVER THE OTHERS, AND WHAT THEY SAY - the enhanced skin's own DOM layer.
 //
 // WHY DOM AND NOT THE BITMAP PASS. Online forces the enhanced lane (OL1, systems/online/onlineLane.js), so a name over a
-// head is an ENHANCED-SKIN surface, and every other enhanced surface wears Pixelify Sans unsmoothed on bone
-// (ui/enhanced/enhancedStyle.js, ui/pixelifyFive.js PIXEL_STACK). A name drawn through the CLASSIC FNT atlas was the one
+// head is an ENHANCED-SKIN surface, and every other enhanced surface wears the retired pixel face unsmoothed on bone
+// (ui/enhanced/enhancedStyle.js, ui/serifFonts.js FONT_DATA_STACK). A name drawn through the CLASSIC FNT atlas was the one
 // thing on that screen still speaking the other skin's face - and the bubbles Nerd-Garden-Co asked for want a box that wraps
 // text, which is a paragraph, which is a thing the 2D pass has no idea how to do. One element per visible peer,
 // MOVED each frame and never rebuilt, is the party HUD's own discipline (ui/partyPanel.js: "write only what
@@ -43,7 +43,7 @@
 // file does to a line is CUT it: a bubble is a glance, not a letter.
 //
 // Not a DFU member: Daggerfall Unity has no other players and no chat. Ledger A row (ONLINE).
-import { PIXELIFY_FIVE_FACE, PIXEL_STACK } from './pixelifyFive.js';   // the enhanced face, with FIX-D's five ahead of it
+import { FONT_DATA_STACK } from './serifFonts.js';
 import { NAME_GAP_PX, namePixelSize, nameViewportScale } from '../net/remotePlayers.js';
 import { titleBadge, glyphBadges, glyphSvgNode, cssRgba, titlePaint, TITLE_PAINT_KEYS } from './playerBadge.js';   // ACC3: the same table the classic pass reads - one law, two faces   // the anchor's gap, and the size law's own two doors (AUDIT NAME1 F3)
 import { graphemesOf } from '../systems/graphemes.js';   // EMOTE1's characters, which JOURNAL1's notebook break reads too
@@ -142,7 +142,7 @@ export function nameLayerWanted(doc = globalThis.document) {
 
 /** The layer's sheet. The enhanced face, unsmoothed, on bone - ui/enhanced/enhancedStyle.js' own tokens where the skin's
  *  sheet is loaded and the same literals where it is not (ui/partyPanel.js' shape). */
-export const NAME_CSS = `${PIXELIFY_FIVE_FACE}
+export const NAME_CSS = `
 /* AUDIT NAME1 F4: z-index 3, which is UNDER THE HUD - not level with it. At 4 this layer TIED with .hud (and with
    every readout the enhanced skin adds beside it at that level, ui/enhanced/enhancedStyle.js), and a tie is decided by
    document order: this layer is appended after them, so it won. A bubble stood over the mid-screen line and a low
@@ -150,7 +150,7 @@ export const NAME_CSS = `${PIXELIFY_FIVE_FACE}
    friends panel at 6, its confirm bar at 7, the FPS read-out at 9), because a label over somebody's head must
    never cover a conversation. And no pointer: the world takes every click that lands on a name. */
 .dfnames { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; -moz-osx-font-smoothing: grayscale;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   -webkit-user-select: none; user-select: none; }
 /* The anchor is the head point; the stack grows UP from it, so translate(-50%, -100%) puts the label's BOTTOM edge
    on the anchor and the host has already lifted the anchor NAME_GAP_PX clear of the skull. Nothing here can ever

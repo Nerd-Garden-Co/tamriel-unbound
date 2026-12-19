@@ -92,7 +92,7 @@ export function goWorldFoeFrame(foe) {
 const CSS = `
 #goWorldHud { position: absolute; left: 50%; transform: translateX(-50%); top: 58%; pointer-events: none; z-index: 30;
   font-family: ${FONT_STACK}; font-size: 20px; letter-spacing: 0.06em; color: #efe8d6; text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,0.8);
-  text-align: center; white-space: nowrap; -webkit-font-smoothing: none; }
+  text-align: center; white-space: nowrap; -webkit-font-smoothing: antialiased; }
 #goWorldHud .key { display: inline-block; min-width: 1.2em; padding: 0 0.3em; margin-right: 0.4em; border: 1px solid #b7ab8a; border-radius: 3px;
   font-size: 14px; letter-spacing: 0.1em; color: #d8cfae; vertical-align: 0.1em; }
 #goWorldHud .dim { font-size: 14px; color: #b7ab8a; letter-spacing: 0.08em; }

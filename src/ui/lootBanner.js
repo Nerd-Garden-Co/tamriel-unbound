@@ -46,7 +46,7 @@ import { inventoryItemImage, templateByIndex } from '../systems/item/itemTemplat
 import { paintIliacCard, ILIAC_CARD_ASPECT } from '../render/iliacCardFaces.js';
 import { requestFittedIcon, fittedImg } from './textureCanvas.js';
 import { screenDpr } from './iconFit.js';
-import { PIXEL_STACK, PIXEL_FONT_CSS, PIXELIFY_FIVE_FACE, PIXEL_TEXT_SHADOW } from './pixelifyFive.js';
+import { FONT_DATA_CSS, FONT_DATA_STACK, FONT_TEXT_SHADOW } from './serifFonts.js';
 import { rarityVarsCss } from './enhanced/enhancedPlusStyle.js';
 import { FRAME_TONES, PLUS_THEMES, hudVeil } from './enhanced/enhancedFrame.js';
 import { armDrawWatchdog, disarmDraw } from './drawWatchdog.js';
@@ -247,12 +247,12 @@ const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(String(hex).slice(i, i + 2)
 const THEME_TINTS = Object.entries(PLUS_THEMES).filter(([, th]) => /** @type {any} */ (th).panel)
   .map(([id, th]) => `:root[data-plus-theme="${id}"] .lootbanner { background-color: rgba(${rgbOf(hudVeil(th))}, 0.92); }`).join('\n');
 
-export const LOOT_BANNER_CSS = `${PIXELIFY_FIVE_FACE}
+export const LOOT_BANNER_CSS = `
 /* LOOT-BANNER: a rare-or-better piece arrived (ui/lootBanner.js) */
 .lootbanner-stack { position: fixed; right: calc(12px + var(--ui-pillar, 0px) + env(safe-area-inset-right, 0px)); top: var(--lb-top, 60vh);
   z-index: 31; pointer-events: none; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
   width: min(360px, calc((100vw - 24px) / var(--hud-scale, 1))); transform: scale(var(--hud-scale, 1)); transform-origin: top right;
-  ${PIXEL_FONT_CSS} color: #d8cfae; text-shadow: ${PIXEL_TEXT_SHADOW}; }
+  ${FONT_DATA_CSS} color: #d8cfae; text-shadow: ${FONT_TEXT_SHADOW}; }
 .lootbanner-stack.lb-hidden { visibility: hidden; }
 ${rarityVarsCss('.lootbanner-stack ')}
 .lootbanner { position: relative; box-sizing: border-box; width: 100%; overflow: hidden;
@@ -313,7 +313,7 @@ ${rarityVarsCss('.lootbanner-stack ')}
   .lootbanner::after, .lootbanner.lb-big.lb-in, .lb-count { animation: none !important; } }
 @media (max-width: 520px) { .lootbanner-stack { width: min(300px, calc((100vw - 24px) / var(--hud-scale, 1))); } .lb-name { font-size: 14px; } .lootbanner.lb-big .lb-name { font-size: 17px; } }
 ${THEME_TINTS}
-/* font: ${PIXEL_STACK} */`;
+/* font: ${FONT_DATA_STACK} */`;
 
 // ── THE FACE ────────────────────────────────────────────────────────
 

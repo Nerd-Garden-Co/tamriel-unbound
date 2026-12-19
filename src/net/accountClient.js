@@ -98,8 +98,13 @@ export const HANDLE_MAX_LEN = 24;
  *  adopt the hub's pair - the hub is the only thing holding both
  *  credentials at once, so the merge belongs there - and two different
  *  credentials under one key is how a player gets signed out of both. */
-export const SESSION_KEY = 'dagger.account.session';
-export const SERVICE_KEY = 'dagger.account.service';
+// UPSTREAM-SPLIT: TUO's own slots - the upstream desktop app writes its session to the 'dagger.account.*' pair in the same Prefs folder
+export const SESSION_KEY = 'tuo.account.session';
+export const SERVICE_KEY = 'tuo.account.service';
+/** The pair TUO wrote before UPSTREAM-SPLIT, and the upstream app still writes: read once to carry a TUO sign-in over, never written. */
+export const LEGACY_SESSION_KEY = 'dagger.account.session';
+export const LEGACY_SERVICE_KEY = 'dagger.account.service';
+export const LEGACY_MIGRATED_KEY = 'tuo.account.migrated';
 /** The Go page's own pair from before its doors were these (net/goAccount.js): read so a device signed in there keeps
  *  its sign-in and its base; never written as the session's home. */
 export const GO_LEGACY_ACCOUNT_URL_KEY = 'tuo.go.account';
@@ -1400,13 +1405,51 @@ export const mintIdentity = (io, character = null) => call(io, '/v1/auth/token',
  */
 export function storedSession(storage) {
   try {
-    const raw = storage?.getItem?.(SESSION_KEY);
+    const raw = storage?.getItem?.(SESSION_KEY) ?? migrateLegacyIdentity(storage);
     if (!raw) return null;
     const v = JSON.parse(raw);
     // A SHAPE, NOT A TRUTH. This says the value is one we wrote, not
     // that the service still honours it - only a call can say that, and
     // `auth` is what it says when the answer is no.
     return typeof v?.secret === 'string' && v.secret ? v : null;
+  } catch { return null; }
+}
+
+// UPSTREAM-SPLIT: a service host that is TUO's own - the realm, its Cloudflare backup, the build's, or this machine
+const TUO_HOST_RE = /(^|\.)tamrielunbound\.(online|com)$|(^|\.)tamrielunbound\.workers\.dev$|^tamriel-unbound-[a-z0-9-]*\.[a-z0-9-]+\.workers\.dev$/;
+const hostOf = (/** @type {unknown} */ u) => { try { return new URL(String(u)).host.toLowerCase(); } catch { return null; } };
+/** @param {unknown} url */
+export function tuoServiceUrl(url) {
+  const h = hostOf(url);
+  if (!h) return false;
+  if (LOOPBACK_HOST_RE.test(h) || TUO_HOST_RE.test(h.replace(/:\d+$/, ''))) return true;
+  const built = hostOf(builtAccountBase()) ?? hostOf(DEFAULT_ACCOUNT_URL);
+  return h === built || h === hostOf(DEFAULT_ACCOUNT_SERVICE);
+}
+/**
+ * UPSTREAM-SPLIT: CARRY A TUO SIGN-IN OVER FROM THE SHARED SLOT, ONCE. The desktop shells of TUO and the upstream game
+ * share one Prefs folder (<appData>/Daggerfall JavaScript), so the old 'dagger.account.session' may be either app's.
+ * A stored service naming another host is upstream's: left untouched, never read. One naming TUO is MOVED. None
+ * stored (the usual case - both apps' default service) is COPIED and the old slot left for upstream: if it was
+ * upstream's, TUO's first call answers `auth` and forgetSession drops only TUO's copy. The raw session string or null.
+ * @param {any} storage
+ */
+export function migrateLegacyIdentity(storage) {
+  try {
+    if (!storage?.getItem || storage.getItem(LEGACY_MIGRATED_KEY)) return null;
+    const raw = storage.getItem(LEGACY_SESSION_KEY);
+    const svc = storage.getItem(LEGACY_SERVICE_KEY);
+    if (raw == null && svc == null) return null;   // nothing under the old pair: nothing written
+    const mark = () => { try { storage.setItem?.(LEGACY_MIGRATED_KEY, '1'); } catch { /* a storage that keeps nothing re-reads next time */ } };
+    if (typeof svc === 'string' && svc && !tuoServiceUrl(svc)) { mark(); return null; }   // upstream's sign-in: not ours to read
+    let v = null;
+    try { v = raw ? JSON.parse(raw) : null; } catch { v = null; }
+    const ours = typeof svc === 'string' && svc !== '';
+    if (ours && storage.getItem(SERVICE_KEY) == null) storage.setItem?.(SERVICE_KEY, svc);
+    if (typeof v?.secret === 'string' && v.secret && storage.getItem(SESSION_KEY) == null) storage.setItem?.(SESSION_KEY, raw);
+    if (ours) { storage.removeItem?.(LEGACY_SESSION_KEY); storage.removeItem?.(LEGACY_SERVICE_KEY); }   // provably TUO's: moved
+    mark();
+    return typeof v?.secret === 'string' && v.secret ? raw : null;
   } catch { return null; }
 }
 
@@ -2442,6 +2485,7 @@ const storedBaseOf = (/** @type {any} */ storage, /** @type {string} */ key) => 
 /** Every `/v1/*` call - these doors and the Go page's - goes to one service: the device's own, the build's, the box's.
  *  @param {any} [storage] */
 export function accountBase(storage = null) {
+  if (storage) migrateLegacyIdentity(storage);   // UPSTREAM-SPLIT: a TUO service stored under the old key is carried over first
   return viaShell(storedBaseOf(storage, SERVICE_KEY) ?? storedBaseOf(storage, GO_LEGACY_ACCOUNT_URL_KEY)
     ?? (builtAccountBase() || (backupOpen() ? DEFAULT_ACCOUNT_SERVICE : DEFAULT_ACCOUNT_URL)));
 }

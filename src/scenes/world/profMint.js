@@ -8,6 +8,7 @@ import { addItem } from '../../systems/inventory.js';
 import { materialCountLabel, withdrawIntoPack } from '../../systems/professions/profItems.js';
 import { craftedText, isCraftedFurniture, mintPieces } from '../../systems/smithItems.js';
 import { heldProvenances } from './heldItems.js';
+import { t } from '../../systems/textManager.js';
 
 export function makeProfMint({ carryHands, carryOpts, profBook, saveSoon, townTalk }) {
   /** PROF1: withdrawn from the Stores into the pack - the items the law names, minted as DFU mints them (law 3: they
@@ -55,5 +56,12 @@ export function makeProfMint({ carryHands, carryOpts, profBook, saveSoon, townTa
     }
     if (pieces.length) { townTalk.say(craftedText(pieces)); saveSoon.changed(); }
   };
-  return { profMint, profMintCraft };
+  /** A kept craft settled later (no press to say it): its station fee said with the gold it took. */
+  const profMintCraftSettled = (data, kept = null) => {
+    const before = totalGoldAmount(playerEntity);
+    profMintCraft(data, kept);
+    const paid = before - totalGoldAmount(playerEntity);
+    if (paid > 0) townTalk.say(t('prof.keptCraftFee', 'You pay the station {amount} gold for a kept craft.', { amount: paid }));   // the settle's fee was taken silently
+  };
+  return { profMint, profMintCraft, profMintCraftSettled };
 }

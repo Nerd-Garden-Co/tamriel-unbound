@@ -45,7 +45,7 @@ import { isTouchDevice } from './touch/touch.js';
 import { PARTY_MAX } from '../net/wire.js';
 import { lastOnlineText, PARTY_GREEN_CSS, FRIEND_CSS } from '../net/social.js';
 import { NAME_ORDER } from '../net/roster.js';   // AUDIT 637 A11: the roster's name order, one collator
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from './pixelifyFive.js';   // FONT1: the enhanced skin's own face, unsmoothed, with Silkscreen's five
+import { FONT_DATA_CSS } from './serifFonts.js';
 import { accountRefusalText, handleShapeOk, HANDLE_MAX_LEN } from '../net/accountClient.js';   // MAIL1: the service's sentences, and a handle's shape
 import { letterAgeText, replySubject } from '../net/mail.js';   // MAIL1: the box the Letters tab draws
 import { LETTER_SUBJECT_MAX, LETTER_BODY_MAX, LETTER_LINES_MAX, cleanBody } from '../net/letterLaw.js';
@@ -282,11 +282,11 @@ export const guildDoneText = (okWord, r) => (r?.letter === true ? `${okWord} ${L
  *  rather than overflowing into the scroll. So every row, section and empty line in here states `flex: none` from
  *  the first commit. */
 export const SOCIAL_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 .dfsocial { position: fixed; left: calc(14px + env(safe-area-inset-left, 0px)); top: calc(44px + env(safe-area-inset-top, 0px));
   width: min(360px, calc(100vw - 28px)); max-height: min(460px, 70vh); z-index: 6; display: none; flex-direction: column;
   background: rgba(14, 16, 19, .92); border: 1px solid var(--iron, #2b323b); border-radius: 6px; backdrop-filter: blur(4px);
-  ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfsocial[data-open="1"] { display: flex; }
 .dfsocial.touch { top: calc(72px + env(safe-area-inset-top, 0px)); }
 /* beside the chat where there is room for both (14 + 440 + 12) */
@@ -430,7 +430,7 @@ textarea.dfsocial-field { resize: vertical; min-height: 120px; line-height: 1.4;
   width: min(440px, calc(100vw - 28px)); z-index: 7; display: none; align-items: center; gap: 8px; box-sizing: border-box;
   pointer-events: none;
   background: rgba(14, 16, 19, .92); border: 1px solid var(--brass, #c08a3e); border-radius: 6px; padding: 6px 8px;
-  ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfsocial-toast[data-up="1"] { display: flex; }
 .dfsocial-toast .dfsocial-btn { pointer-events: auto; }
 `;

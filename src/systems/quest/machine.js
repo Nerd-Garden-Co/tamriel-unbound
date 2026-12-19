@@ -333,6 +333,11 @@ export { QUEST_MESSAGES } from './quest.js';   // QuestMachine.cs:260's enum, de
 /** QuestMachine.cs:45 - how often DFU ticks quest logic per second
  *  of real time. The host paces tick() by this. */
 export const TICKS_PER_SECOND = 10;
+/** A random event quest: RLQ* and locational*, not the two cycle drivers that restart themselves. */
+export const isRandomEventName = (n) => /^(RLQ|locational)/.test(n ?? '') && n !== 'RLQinit' && n !== 'locationalinit';
+/** The same random event at the same place waits one game day (two real hours online). */
+export const RANDOM_EVENT_COOLDOWN_SECONDS = 24 * 3600;
+
 /** DaggerfallDateTime: tombstoned quests expire after one week. One
  *  home in systems/gameDate.js since V1 - re-exported here because
  *  the quest lane reads it by this name. */
@@ -701,8 +706,24 @@ export class QuestMachine {
     return quest;
   }
 
+  /** A random event is refused when the same one is already running or began at this place within its cooldown (the cycle drivers are never refused). */
+  _randomEventRefused(questName) {
+    if (!isRandomEventName(questName)) return false;
+    if (this.questsToInvoke.some((q) => q.questName === questName) || [...this.quests.values()].some((q) => q.questName === questName && !q.questComplete)) return true;
+    const loc = this.deps.world?.currentLocation?.();
+    const place = `${this.deps.world?.currentRegionIndex?.() ?? -1}:${loc?.locationIndex ?? loc?.mapTableData?.mapId ?? loc?.name ?? -1}`;
+    const now = this.deps.nowSeconds?.() ?? 0;
+    const key = `${questName}@${place}`;
+    this._randomEventLast ??= new Map();
+    const last = this._randomEventLast.get(key);
+    if (last != null && now >= last && now - last < RANDOM_EVENT_COOLDOWN_SECONDS) return true;
+    this._randomEventLast.set(key, now);
+    return false;
+  }
+
   /** Schedule by quest name through the data seam. */
   scheduleQuestByName(questName, factionId = 0, opts = {}) {
+    if (this._randomEventRefused(questName)) return null;   // a random event never doubles while it runs or repeats at one place inside its cooldown
     const lines = this.deps.getQuestSourceLines?.(questName);
     if (!lines) { console.warn(`[quest] no source for quest ${questName}`); return null; }
     // CRUX1 : UNDER ParseQuest's CATCH, as the lists arm is

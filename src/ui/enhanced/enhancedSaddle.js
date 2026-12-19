@@ -42,7 +42,7 @@
 // menu it always was - every word of this panel is there too. The player's choice ('saddlePanel', the Horse care row's
 // part): When needed (this), Always (the panel as STEED-UI stood it), Off. And it stands at the BOTTOM, over the vitals
 // and the hotbar, where a rider's eye already goes - the compass and the sky above it are the world's.
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { injectEnhancedStyle } from './enhancedStyle.js';
 import { placeHudPieces } from '../hud/hudPlacer.js';   // HUD-SADDLE: a new panel stands where HUD-MOVE put it from its first frame
 import { isTouchDevice } from '../touch/touchDevice.js';   // HUD-SADDLE: the preview stands at a finger's place where the hosts' touch layer does (ui/touch/touch.js attachTouch)
@@ -255,7 +255,7 @@ export const SADDLE_CSS = `
 /* STEED-UI: THE SADDLE PANEL (ui/enhanced/enhancedSaddle.js) - above the HUD and below every window. UI-CALM: LOW, over the vitals
    and the hotbar (--sp-bottom, measured off them each few frames: placeBar), never across the compass and the sky; and
    only what is wanted stands (data-show, saddleShown) */
-.saddlepanel { position: fixed; inset: 0; z-index: 5; pointer-events: none; font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+.saddlepanel { position: fixed; inset: 0; z-index: 5; pointer-events: none; font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; color: #d8cfae; --sp-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 .saddlepanel[data-show="none"] { display: none; }
 .saddlepanel-bar { position: absolute; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: var(--sp-bottom); display: flex; flex-direction: column;

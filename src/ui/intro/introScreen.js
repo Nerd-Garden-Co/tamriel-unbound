@@ -4,7 +4,7 @@
 import { IntroTheme, MENU_THEME_GAIN, claimDoorTheme } from '../../systems/introTheme.js';
 import { createIntroLandscape } from './introLandscape.js';
 import { introFrameAt, introEase, INTRO_CREDITS, TITLE_READY_TIME, MENU_FADE_SECONDS } from './introCue.js';
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from '../pixelifyFive.js';   // FONT3: the film's words in the enhanced face
+import { FONT_DATA_CSS } from '../serifFonts.js';
 import { injectEnhancedFonts } from '../enhanced/enhancedStyle.js';   // FONT3: the one request, made when the film mounts
 import { t } from '../../systems/textManager.js';   // L10N4: the film's words in the player's language
 
@@ -15,11 +15,11 @@ export const INTRO_CREDIT_URLS = Object.freeze({
 
 // FONT3 (2026-10-02, Nerd-Garden-Co: "we need to ensure everything recieves our enhanced font"): the film's words - the credits,
 // Begin, Continue, the footer - were Georgia and the system face, the front door's last words outside the skin's. They
-// are the pixel face (the trio, ui/pixelifyFive.js), with the five's own face carried here because this sheet mounts
+// are the pixel face (the trio, ui/serifFonts.js), with the five's own face carried here because this sheet mounts
 // before the skin's; the one font request is made at mount (injectEnhancedFonts, which ?nofonts still skips).
-const STYLE = `${PIXELIFY_FIVE_FACE}
+const STYLE = `
 #intro{position:fixed;inset:0;z-index:30;overflow:hidden;background:#06090b;color:#e5d5ab;
- ${PIXEL_FONT_CSS}isolation:isolate;touch-action:manipulation;}
+ ${FONT_DATA_CSS}isolation:isolate;touch-action:manipulation;}
 #intro *{box-sizing:border-box} #intro [hidden]{display:none!important}
 .intro-film{position:absolute;inset:0;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 65% 42%,#6d6250 0,#233541 36%,#080e17 76%)}
 .intro-landscape{position:absolute;inset:0;display:block;width:100%;height:100%;will-change:transform}

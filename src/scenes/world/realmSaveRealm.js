@@ -168,7 +168,7 @@ export function makeRealmSaveRealm(cx) {
     if (unwritten) return { ok: false, error: unwritten };
     let made = null;
     for (let i = 0; i < 3; i++) {
-      made = await realmCreate(io, playerEntity.name || 'Traveller', realmSummaryOf(playerEntity), born);
+      made = await realmCreate(io, playerEntity.name || 'Traveller', realmSummaryOf(playerEntity), born, playerEntity.deathMode);
       if (made.ok || !['offline', 'server'].includes(made.error)) break;
       await new Promise((r) => { setTimeout(r, 2000 * (i + 1)); });
     }

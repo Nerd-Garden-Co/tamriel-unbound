@@ -158,7 +158,6 @@ import { injectEnhancedStyle, injectEnhancedFonts, isRedesign } from './enhanced
 import { setMenuTrack, menuTrackOf } from '../../systems/nowPlaying.js';   // NOWPLAYING: the menu theme's name, for the corner label
 import { IntroTheme, Mp3Theme, MENU_THEME_GAIN, takeDoorTheme } from '../../systems/introTheme.js';   // B-027: owner-selected redesign background music; V2-SONG: the mp3 fallback
 import { repaintKeepingScroll } from '../domRepaint.js';
-import { drawPixelGround } from '../pixelGround.js';
 // PX3: the pause window's Stats tab reads the shared player entity
 // through the char sheet's own model - one law, not a restatement.
 // Both are plain modules with no game data; the boot door never
@@ -408,7 +407,6 @@ let cloudArm = null;     // the slot whose Delete is armed - a destructive act a
 let lockHandler = null;
 let resizeHandler = null;   // PX1: the home ground's redraw-on-resize
 let textKeyCapture = null;   // DISC28-A: a mod TextKey row waiting for its key (HT1) - the back stack stands down; cleared by the capture and by unmount
-let groundTimer = null;     // PX1b: the home sky's 8fps clock - cleared by every rebuild and by unmount
 let introTheme = null;      // B-027: redesign background music session
 let musicMuted = false;     // B-027: small mute icon state, independent of MusicVolume
 let questTimer = null;      // QT-LIVE1: the journal's once-a-second timer redraw - the same two owners
@@ -1454,7 +1452,7 @@ function customsNow(save) {
     const copy = onlineCopyOf(snap, sharedClassicMinutes(Date.now()));   // AUDIT LIVED1 G: the world's stamps onto the shared clock, and the world's minute it joins at
     const leveling = crossLeveling(copy);   // LEVEL-ONLINE-2: a new online character levels the Daggerfall way (the offline one keeps its own)
     const report = applyCustoms(copy);
-    const made = await realmCustoms(io, snap.characterId, copy.name || save.name, realmSummaryOf(copy));
+    const made = await realmCustoms(io, snap.characterId, copy.name || save.name, realmSummaryOf(copy), copy.deathMode);
     if (!made.ok) return made;
     copy.characterId = made.data.id;
     const put = await realmPut(io, made.data.id, { lease: made.data.lease, seq: 1, summary: realmSummaryOf(copy) }, JSON.stringify(copy), { gzip: made.data.gzip === true });   // REALM-GZIP: a long offline life comes in packed
@@ -4506,7 +4504,7 @@ function muteButton() {
 }
 
 // ── PX1: THE PIXEL HOME (Nerd-Garden-Co) ────────────────────────
-// The boot door's FACE. The prototype of record is menu-pixel.html;
+// The boot door's FACE. The prototype of record was the retired pixel menu page;
 // what shipped is its structure over the REAL sections: every row
 // navigates to the pane that already carries that section's laws
 // (Continue's restorable card, the Mods waiting-room, the rail-hole
@@ -4528,22 +4526,8 @@ function renderHome() {
       ground.append(el('div', 'px-fog a'), el('div', 'px-fog b'), el('div', 'px-fog c'), el('div', 'px-vignette'));
       home.append(ground);
     } else {
-      const ground = document.createElement('canvas');
+      const ground = document.createElement('canvas');   // the pixel sky is gone: an empty slot the shell's ink fills
       ground.className = 'px-ground';
-      const vw = () => globalThis.innerWidth ?? 1280;
-      const vh = () => globalThis.innerHeight ?? 720;
-      drawPixelGround(ground, vw(), vh(), 0);
-      // PX1b: THE SKY LIVES - fog orbits and stars twinkle at 8fps, the
-      // cadence pixel art animates at; a 60fps dither shimmer reads as
-      // noise. The module draws, this mount owns the clock: one interval,
-      // cleared by every rebuild (renderInto) and by unmount, skipped
-      // entirely under prefers-reduced-motion - the same opt-out the CSS
-      // drift honours.
-      const still = typeof globalThis.matchMedia === 'function' && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!still) {
-        const t0 = Date.now();
-        groundTimer = setInterval(() => drawPixelGround(ground, vw(), vh(), (Date.now() - t0) / 1000), 125);
-      }
       home.append(ground);
     }
   }
@@ -5992,7 +5976,6 @@ function render() {
  *  scroll throws the player back to the top of 66 Video rows. */
 function renderInto() {
   if (notesUp && !(mode === 'boot' && section === 'home')) markNotesSeen();   // leaving the title screen by any door
-  if (groundTimer) { clearInterval(groundTimer); groundTimer = null; }
   if (questTimer) { clearInterval(questTimer); questTimer = null; }
   stopTimers();   // TIMERS1: a rebuild builds the window again, with its own tick
   stopPost();   // SERVER-POST: and the mailbox's, and the envelope's count
@@ -6010,7 +5993,7 @@ function renderInto() {
     if (redesign) {
       // TUO-BG-PAGES (Nerd-Garden-Co: "I don't want the start pixel background ... it needs to be
       // updated to match the new style"): the section pages STOOD on the animated pixel sky (the
-      // drawPixelGround canvas - stars and drifting blocks at 8fps), which is the old pixel face's
+      // old pixel-sky canvas - stars and drifting blocks at 8fps), which is the old pixel face's
       // ground and never wore the redesign's CSS. Under redesign the shell pages get the home's own
       // still diffusion ground: the same divs the door builds (px-ground > px-fog a/b/c > vignette),
       // static and centred, no canvas and no interval. The wrapper carries `redesign` so the door's
@@ -6021,22 +6004,8 @@ function renderInto() {
       sky.append(ground);
       app.append(sky);
     } else {
-      const ground = document.createElement('canvas');
+      const ground = document.createElement('canvas');   // the pixel sky is gone: an empty slot the shell's ink fills
       ground.className = 'px-ground';
-      const vw = () => globalThis.innerWidth ?? 1280;
-      const vh = () => globalThis.innerHeight ?? 720;
-      drawPixelGround(ground, vw(), vh(), 0);
-      // PX1b: THE SKY LIVES - fog orbits and stars twinkle at 8fps, the
-      // cadence pixel art animates at; a 60fps dither shimmer reads as
-      // noise. The module draws, this mount owns the clock: one interval,
-      // cleared by every rebuild (renderInto) and by unmount, skipped
-      // entirely under prefers-reduced-motion - the same opt-out the CSS
-      // drift honours.
-      const still = typeof globalThis.matchMedia === 'function' && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!still) {
-        const t0 = Date.now();
-        groundTimer = setInterval(() => drawPixelGround(ground, vw(), vh(), (Date.now() - t0) / 1000), 125);
-      }
       app.append(ground, el('div', 'px-vignette'));
     }
   }
@@ -6427,7 +6396,6 @@ export function mountEnhancedMenu(host, {
       if (keyHandler) globalThis.removeEventListener('keyup', keyHandler, { capture: true });   // AUDIT DISC28 UI-2
       if (lockHandler && typeof document !== 'undefined') document.removeEventListener('pointerlockchange', lockHandler);
       if (resizeHandler) globalThis.removeEventListener('resize', resizeHandler);
-      if (groundTimer) { clearInterval(groundTimer); groundTimer = null; }
       if (textKeyCapture) { globalThis.removeEventListener('keydown', textKeyCapture, true); textKeyCapture = null; }   // DISC28-A
       if (questTimer) { clearInterval(questTimer); questTimer = null; }
       stopTimers();   // TIMERS1

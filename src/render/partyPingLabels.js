@@ -1,7 +1,7 @@
 // @ts-check
 // the mark, who placed it, and what it names. A screen layer,
 // so the pin is the same size at any distance and shows through walls.
-// The words wear the vitals' face (ui/pixelifyFive.js). The pin is a map
+// The words wear the vitals' face (ui/serifFonts.js). The pin is a map
 // marker drawn here. Not a DFU member.
 import { FONT_TRIO_CSS, FONT_READ_CSS, FONT_TEXT_SHADOW } from '../ui/serifFonts.js';
 

@@ -36,7 +36,7 @@
 // forwarded here and every arm is pinned.
 // ═══════════════════════════════════════════════════════════════════
 
-import { PIXEL_FAMILIES } from './pixelifyFive.js';   // FONT3: the wait card names the enhanced face first
+import { FONT_DATA_FAMILIES } from './serifFonts.js';
 import { eventActions } from './input.js';   // NGC-C: the REGISTRY's answer for the two window keys
 import { firmamentOver } from './firmamentOver.js';   // FIRM1: the Firmament, swapped in over the Stats page
 import { mountEnhancedChunk, paintChunkNotice } from './enhanced/enhancedChunk.js';   // MENU1: the one lazy-chunk door, and the notice it paints when a chunk is gone
@@ -460,7 +460,7 @@ export function paintLevelUpWait(host, { oghma = false } = {}) {
   const el = doc.createElement('div');
   el.id = 'levelup-wait';
   el.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;'
-    + `background:#0a0c11;color:#d8cfae;font:500 20px/1.6 ${PIXEL_FAMILIES},system-ui,sans-serif;letter-spacing:0.18em;`
+    + `background:#0a0c11;color:#d8cfae;font:500 20px/1.6 ${FONT_DATA_FAMILIES},system-ui,sans-serif;letter-spacing:0.18em;`
     + 'text-transform:uppercase;text-align:center;padding:24px';
   el.textContent = oghma ? OGHMA_WAIT_TEXT : RISEN_WAIT_TEXT;
   host.append(el);

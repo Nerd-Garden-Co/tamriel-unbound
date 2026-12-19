@@ -644,7 +644,7 @@ import { revenantParty, setRetinuePlayer, setRetinueListener, setRetinueBodies, 
 import { registerCompanionCount, registerCompanionRoster, companionsWithYou, COMPANION_SLOTS } from '../systems/companionSlots.js';   // COMPANION-SLOTS: the crew's hands ashore counted with the sworn
 import { PERSONALITIES } from '../systems/revenant/revenantPersonality.js';   // REVENANT-COMPANION: the party card's word for one
 import { hullBuild } from '../systems/naval/navalShips.js';   // LIVING CREW: a room's boat's crew, her hull's own
-import { sparedByPlayer, isShipmate } from '../combat/friendlyFire.js';   // SHIPMATES: the player's own crew, spared his blows and wearing their bars
+import { sparedFromHarm, isShipmate, isProtectedAlly } from '../combat/friendlyFire.js';   // SHIPMATES: the player's own crew, spared his blows and wearing their bars
 import { padFamily } from '../ui/padGlyphs.js';   // AUDIT NAV1 (the presentation): the pad in hand's family - the readout names its buttons
 import { hdGlyphName } from '../ui/padGlyphsHD.js';   // NAV-F: the helm's readout; AUDIT NAV1: its Brace under a finger
 import { glassPadWords } from './glassPad.js';   // AUDIT CAPTAIN'S SEA S3's helper, moved out (HOST-SPLIT: AUDIT WORLD-REWARDS's merge of main)
@@ -788,6 +788,7 @@ import { mountEventHud } from '../ui/eventHud.js';
 import { takeServerLoot } from '../systems/loot/serverLoot.js';   // a server pile's rows into the pack, off the claim's receipt
 import { laySheetFacts } from '../net/goSheet.js';   // the hello's pools onto my own bars at the join
 import { landedPools } from '../net/goLanded.js';   // a landing's pools onto my own bars, ahead of the row's percent   // ONLINE1: the session; WORLD1: the room's memory; AUDIT 637 D7: the move hold, one law both ends
+import { noteHurtCause } from '../systems/hurtCause.js';
 import { createServerFoes } from './serverFoes.js';   // the Go lane's foes are the server's, drawn from its stream
 import { createGoQuestWire } from '../net/goQuestWire.js';   // the Go lane's quest waves: asked of the server once a wave, its bodies bound to the quest's behaviours
 import { goSheetOf } from '../net/goPace.js';   // the sheet the server moves me by
@@ -1190,6 +1191,8 @@ import { makeTownProbes } from './world/townProbes.js';   // WORLD-CARVE: townPr
 import { makeTvTown } from './world/tvTown.js';   // WORLD-CARVE: tvTown
 import { makeProfMint } from './world/profMint.js';   // WORLD-CARVE: profMint
 import { makeCharacterPage } from './world/characterPage.js';   // WORLD-CARVE: characterPage
+import { createRestartCountdown } from '../net/restartNotice.js';   // MAINT-WARN: the restart notice's countdown, derived from the server's red line
+import { mountRestartBanner } from '../ui/restartBanner.js';   // MAINT-WARN: its banner and the realm-is-down card
 import { releaseGateHooks } from './world/releaseGate.js';   // update required + the login queue over the presence session
 import { duelHeldWhy, challengeRowHidden, wildPvpOpen, battlesOpen } from './world/pvpHold.js';   // the PvP hold's one-line guards at each surface's door
 import { profListUp, playerFloating } from './world/padHooks.js';   // CTRL-B: the pad's float and node answers
@@ -4540,7 +4543,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // reads it lazily through the getter below.
   let talkEngineRef = null;
   const townTalk = createTownTalk(core.townTalkHooks());
-  const { profMint, profMintCraft } = makeProfMint({ carryHands, carryOpts, profBook, saveSoon, townTalk });   // WORLD-CARVE: profMint
+  const { profMint, profMintCraft, profMintCraftSettled } = makeProfMint({ carryHands, carryOpts, profBook, saveSoon, townTalk });   // WORLD-CARVE: profMint
   townTalk.ensureLoaded();
   /** THE GAME PAUSE for this host - ONE composition, asked of the
    *  stacks and never re-derived.
@@ -4922,7 +4925,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // pixel outdoors (TrackLooseObject), aged by the world clock.
   const droppedTorches = createDroppedTorches({
     renderer, audio, getTexture, uploadRecordFrame, collider: () => collider,
-    foes: () => [...cityGuards.guards.filter((g) => !g.defender), ...exteriorFoes.foes.filter((f) => !sparedByPlayer(f))], foeSinks: (f) => foeSinks(f), makeEnemiesHostile: () => _makeEnemiesHostile(),   // DISC19-F (AUDIT DISC19): a thrown torch passes the town's defenders by, as the player's spells and shafts do
+    foes: () => [...cityGuards.guards.filter((g) => !g.defender), ...exteriorFoes.foes.filter((f) => !sparedFromHarm(f))], foeSinks: (f) => foeSinks(f), makeEnemiesHostile: () => _makeEnemiesHostile(),   // DISC19-F (AUDIT DISC19): a thrown torch passes the town's defenders by, as the player's spells and shafts do
     entity: playerEntity, camera: () => ({ pos: player.eyeAt(), feet: player.pos, yaw: cam.yaw, pitch: cam.pitch,
       forward: [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)], right: [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)], up: [0, 1, 0] }),
     inside: () => false, waterLevel: () => null, pixelKeyAt: () => `${playerTravelPixel().x},${playerTravelPixel().y}`, say: (l) => townTalk.say(l),
@@ -6464,7 +6467,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     playerEntity,
     feet: () => player.pos, yaw: () => cam.yaw,
     livePersons: () => _livePersons.filter((seat) => !cityGuards.playerSparesPerson(seat.person)),   // RAID-GUARDS-NPC: the trample passes a raid's walkers by (guards and townspeople)
-    foes: () => exteriorFoes.foes.filter((f) => !sparedByPlayer(f)), guards: () => cityGuards.guards.filter((g) => !cityGuards.playerSpares(g)),   // RAID-GUARDS: the charge passes a spared defender by - SHIPMATES: and the player's own crew
+    foes: () => exteriorFoes.foes.filter((f) => !sparedFromHarm(f)), guards: () => cityGuards.guards.filter((g) => !cityGuards.playerSpares(g)),   // RAID-GUARDS: the charge passes a spared defender by - SHIPMATES: and the player's own crew
     isGuardRecord: (f) => f._encounter === undefined && cityGuards.guards.includes(f),
     splashBlood: (pos, fwd) => hitEffects.showBloodSplash(0, pos, fwd, LETHAL_HIT),
     playClip: (clip, volume) => audio.playOneShot(clip, volume),
@@ -6480,8 +6483,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   });
   function rrRidingContacts() { rrRiding.contacts(); }
   function _spawnGuards(immediate) {
+    if (modes?.spawnCityGuardsInside?.(immediate)) return;   // indoors the building's own watch answers on every lane: the partition parks an indoor row and refuses its crime word
     if (goLane()) { online?.sendCrime?.(playerEntity.crimeCommitted | 0); return; }   // on the Go lane the watch is the server's: the crime word goes to the partition, which stands the watch beside my row; a watchman stood here would be a body no other player shares, striking the health the server owns
-    if (modes?.spawnCityGuardsInside?.(immediate)) return;
     const feet = walkMode && playerSpawned ? player.pos : cam.pos;
     const fwd = [Math.sin(cam.yaw), 0, Math.cos(cam.yaw)];
     cityGuards.spawnCityGuards(!!immediate, { playerFeet: [...feet], playerFwd: fwd, pool: _guardPool() }).catch((e) => console.error('[guards]', e));
@@ -6690,7 +6693,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
         active: () => walkMode && modeNow() === 'exterior' && !townTalk.overlayActive && !modes?.deathUp?.() && !modes?.transitioning && !travelView?.active,   // AUDIT 32 H10: never from under the travel view (its ray is the hidden head's - AUDIT OW5 V2's law for E)
         activeDungeon: () => walkMode && modeNow() === 'dungeon' && !modes?.dungeonCtx?.uiOverlayActive && !modes?.deathUp?.() && !modes?.transitioning,   // PROF2: a dungeon's veins
         activeInterior: () => walkMode && modeNow() === 'interior' && !modes?.overlayHeld && !townTalk.overlayActive && !modes?.deathUp?.() && !modes?.transitioning,   // INDOOR-SKIN: a building's bodies (its own pool's)
-        onSettle: () => { profBook.settle(profMint, profMintCraft).catch(() => {}); }, pointer: (want) => { const relock = () => { if (!cursorActive() && !gamePaused() && !pointerSurfaces.size && !(modes?.modalWindowUp?.() ?? false) && !overlayOpen() && !travelView?.active) requestLook(canvas); }; if (want === 'look') { if (cursorActive()) { setCursorActive(false); relock(); } return null; } if (controllerLook()) return null; const off = holdCursor(); return () => { if (!off()) return; if (backButtonHeld) escRelock = relock; else relock(); }; },   // HERB-CURSOR (FIELD BUGS part four): the Basket's glints are clicked with the cursor, held free while it plays and the look taken back after (never under a window, a surface, an overlay, the travel view or the player's own freed mouse); a vein's, a body's or the net's act is aimed by the look - a mouse the player freed is taken back, under the same gates (AUDIT A4). AUDIT A1: an Escape that ended the act asks on its keyup (escRelock) - a lock taken inside its keydown was the browser's to end on the keyup, and ESC-LOCK read that as a second Escape; C8: a pad in hand strikes with its trigger, and no hold shows the OS pointer
+        onSettle: () => { profBook.settle(profMint, profMintCraftSettled).catch(() => {}); }, pointer: (want) => { const relock = () => { if (!cursorActive() && !gamePaused() && !pointerSurfaces.size && !(modes?.modalWindowUp?.() ?? false) && !overlayOpen() && !travelView?.active) requestLook(canvas); }; if (want === 'look') { if (cursorActive()) { setCursorActive(false); relock(); } return null; } if (controllerLook()) return null; const off = holdCursor(); return () => { if (!off()) return; if (backButtonHeld) escRelock = relock; else relock(); }; },   // HERB-CURSOR (FIELD BUGS part four): the Basket's glints are clicked with the cursor, held free while it plays and the look taken back after (never under a window, a surface, an overlay, the travel view or the player's own freed mouse); a vein's, a body's or the net's act is aimed by the look - a mouse the player freed is taken back, under the same gates (AUDIT A4). AUDIT A1: an Escape that ended the act asks on its keyup (escRelock) - a lock taken inside its keydown was the browser's to end on the keyup, and ESC-LOCK read that as a second Escape; C8: a pad in hand strikes with its trigger, and no hold shows the OS pointer
       });
       /** AUDIT PROF-541 B4: the town the alchemy station stands in, where my guild holds it - its Apothecary's steps, and
        *  the seat a brew names (null where no step stands); AUDIT PROF-541 R2-H1: every station's by one law, by profession
@@ -6726,7 +6729,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       setProfessionsPages({
         book: profBook, name: (k) => materialLabel(k), withdraw: (k, n) => profBook.withdraw(k, n, profMint),
         picture: (k, wake) => materialPicture(k, { onReady: wake }),   // MENU-ORDER: a material card's picture
-        settle: () => profBook.settle(profMint, profMintCraft),   // AUDIT 29 C4: a kept withdrawal asked again when the Stores page opens; PROF3: and a kept craft
+        settle: () => profBook.settle(profMint, profMintCraftSettled),   // AUDIT 29 C4: a kept withdrawal asked again when the Stores page opens; PROF3: and a kept craft
         // BAG1: THE STORES PAGE'S OTHER HALF - what is carried put in (the bag's first,
         // then the pack's), in a town; the bag's load, and the room the bag and the pack have left
         deposit: async (k, n, order = 'all') => {   // LOOT-LOOSE: the page's `work` puts a looted unit in as loose
@@ -8128,6 +8131,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     get tvSay() { return tvSay; },
     get tvSceneOf() { return tvSceneOf; },
     get tvSeaY() { return tvSeaY; },
+    get tvWalking() { return tvWalking; },
     get tvWater() { return tvWater; },
     get upkeep() { return upkeep; },
     get veilRefused() { return veilRefused; },
@@ -9038,6 +9042,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   let goStaffMsgs = null, _goStaffAskAt = -Infinity;   // GO-REPORTS: the staff-message poller (net/staffMessages.js) and its last ask
   const GO_STAFF_POLL_MS = 30_000;   // GO-REPORTS: how often the Go build asks for a staff message, ms
   let ownSheetLaid = true;
+  const restartWatch = createRestartCountdown({ onCheckpoint: () => askCheckpoint(performance.now()) });   // MAINT-WARN: a checkpoint at 60 s and 10 s before a posted restart
+  let restartUi = null;
   let online = null, goHud = null, serverFoes = null, remotePlayers = null, peerBodies = null, nameLayer = null, nameSight = null, _onlineLast = null, _onlineLastOn = null, _onlineKey = null, _onlineKeySince = 0, _onlineMovingUntil = 0, _onlineLookAt = -Infinity;
   const goLane = () => online?.lane === 'go';   // asked at each use, never kept: the session is made on the frame the player first stands, after every spawner is wired
   let goQuest = null;   // the Go lane's quest waves (net/goQuestWire.js), made and torn down with serverFoes
@@ -10340,6 +10346,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     if (!online.url) return;   // AUDIT CHAT A9/B1: a relay the law refused is no relay for the chat either - not the public default by the back door
     chatLog = new ChatLog();
     chatLinks = new Map();
+    restartUi = mountRestartBanner({ countdown: restartWatch, isOpen: () => online?.status === 'open' });   // MAINT-WARN: one strip and one card on the page, whichever mode is up
+    if (params.has('restartsim')) globalThis.__restartSim = (text, down) => { restartWatch.hear({ text }); if (down === true) restartUi.showDown({ position: 3, etaS: 20, message: 'maintenance' }); else if (down === false) restartUi.hideDown(); restartUi.tick(false); };   // MAINT-WARN: dev page only (?restartsim): say a restart line or the down card without a server
     redChat = (line) => { if (!chatLog) return false; chatLog.pushAll({ text: line.text, at: line.at, red: true }); return true; };   // CROWN2: the seats' red lines
     chatLog.push(chatLog.active, { text: CHAT_GREETING_TEXT, system: true }, { quiet: true });   // CHAT-HELP: every join, the player's alone, no badge
     // MOD1: A MUTE IS SAID ONCE. An order reaches every room this client
@@ -10383,6 +10391,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       link.onGuildGone = guildGone;   // GUILD1c: a room took my guild off - the hub's word on a removal most of all
       if (tab.room) link.join(channelLinkRoom(tab.room));   // CHAT-CHAN: the Region tab's room waits for the region and the relay (chatRegionFrame); SCALE5c: the hub link its own shard
       chatLinks.set(tab.id, link);
+      { const redToChat = link.onRed; link.onRed = (line) => { redToChat(line); if (restartWatch.hear(line)) restartUi?.tick(false); }; }   // MAINT-WARN: a restart word (the server's own red frame only, never a chat line) also drives the banner
       if (tab.room === SOCIAL_ROOM) {
         relayCfgLink = link;   // SCALE5b: a relay setting goes down the hub's link, and its answer comes back to the tab that asked
         link.onRelayCfg = (m) => chatLog.push(relayCfgTab ?? tab.id, { text: m.error ? `Relay: ${m.error}.` : `Relay: ${m.k} is now ${m.v === '' ? 'unset' : m.v}.`, system: true });
@@ -10436,7 +10445,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     // which is a Set - so N sockets reconnecting to a new relay produce
     // ONE notice, not one each.
     online.onRelay = onRelayVersion;
-    releaseGateHooks(online, townTalk);
+    releaseGateHooks(online, townTalk, restartUi);
     online.onGuildGone = guildGone;   // GUILD1c
     noteFirstUse('online');   // TUT1: the first time this device plays online
     chatPanel = createChatPanel({
@@ -13940,7 +13949,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   // AUDIT LEGACY A1/B3: the death decided AT THE DOOR - every host's one damage door hears it before any screen rises
   // (characters/playerEntity.js setDeathListener), so an F11 or a closed tab under the screen undoes no permadeath
   setDeathListener('projectLegacy', () => legacyHost?.onDeath());
-  const ironmanFall = createIronmanDeathListener({ now: () => Date.now(), minutes: () => Math.floor(playerTicker.classicMinutes), say: (line) => townTalk.say(line) });
+  const ironmanFall = createIronmanDeathListener({ now: () => Date.now(), minutes: () => Math.floor(playerTicker.classicMinutes), say: (line) => townTalk.say(line), tombstone: () => (realmSession ? realmSession.die('fell') : false) });   // online an IronMan's fall is the realm's tombstone (its join then answers 'dead')
   setDeathListener('ironman', (entity) => ironmanFall(entity));
   setFamilyProvider({
     on: () => legacyOn(),
@@ -17141,6 +17150,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
         // death screen above all); holdFrame() above now clears the report
         // on EVERY held frame, whatever held it.
         if (!_seasonHeld) applyFallLanding(playerEntity, player.landedFallDistance, {
+          say: (l) => townTalk.say(l),   // the fall names itself
           sound: immersiveFootsteps.fallSoundSink((id, vol) => audio.playOneShot(id, vol)),   // AUDIT 58: the caller's FootstepVolumeScale rides through; IF1: the mod's own landing when it owns the stride
           inOutdoorWater: isOutdoorWaterTile(playerGroundTile()),
         });
@@ -17202,7 +17212,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           if (!_overlayHeld) _dwBreathTimer += dt;
           while (_dwBreathTimer >= CLASSIC_UPDATE_INTERVAL) {
             _dwBreathTimer -= CLASSIC_UPDATE_INTERVAL;
-            if (breathStep(playerEntity, dwPlayer.submerged, _dwBreathState) === 'drowned') hurtPlayer(playerEntity, playerEntity.health, { bypassShield: true });   // SetHealth(0): drowned
+            if (breathStep(playerEntity, dwPlayer.submerged, _dwBreathState) === 'drowned') { noteHurtCause('drown', playerEntity.health, { say: (l) => townTalk.say(l) }); hurtPlayer(playerEntity, playerEntity.health, { bypassShield: true }); }   // SetHealth(0): drowned
           }
           // UnderwaterPresentationEffects: the listener's low-pass while the presentation is under the sea
           // (UpdateAudioFilter - the swimmer's own IsPresentationUnderwater), and the swim's splash every 2.5 m a
@@ -17365,7 +17375,7 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
           // TI1: a tap on a live foe is the LOCK (player/lockOn.js),
           // toggled, and the activation ends there - the ladder has no
           // arm for a living enemy but the quest one above, which ran.
-          const _lockFoe = _tapDir ? pickFoe(cam.pos, useFwd, [...exteriorFoes.foes, ...cityGuards.guards].filter((f) => f.companion == null), collider, LOCK_PICK_DISTANCE) : null;   // COMPANION-KIT: a tap on my companion opens his pack, never a lock-on
+          const _lockFoe = _tapDir ? pickFoe(cam.pos, useFwd, [...exteriorFoes.foes, ...cityGuards.guards].filter((f) => f.companion == null && !isProtectedAlly(f)), collider, LOCK_PICK_DISTANCE) : null;   // COMPANION-KIT: a tap on my companion opens his pack, never a lock-on
           // AUDIT 63 F33: ActivateMobileEnemy (PlayerActivate.cs
           // :800-841) - the LIVING-foe arm the ladder never had.
           // AUDIT 63 F33 (review round): the NEAR call is decided
@@ -19380,8 +19390,9 @@ const _pixelOrder = [];   // NEAR-FIRST: the frame's pixel walk, nearest first -
             tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);
             surfacePlayer();
           } else
+          // on the Go lane a struck guard is the partition's watch (onAssault), never a local body
           cityGuards.resolveCivilianHit(weaponRig.playerWeapon, cam.pos, lookFwd, player.pos, livingStruckPool(_guardPool()),
-            { onMurder: () => _crimeResponse(), onHitSound: guardHitSound, swing }).then((r) => {
+            { onMurder: () => _crimeResponse(), onAssault: goLane() ? () => _crimeResponse() : null, onHitSound: guardHitSound, swing }).then((r) => {
             if (r?.carriedHit) tallySwingSkills(playerEntity, weaponRig.playerWeapon.weapon, weaponRig.playerWeapon.blowWeight);
             if (r?.crime) surfacePlayer();
             else if (!r?.spared && livingStrikeRoad(cam.pos, lookFwd)) surfacePlayer();   // LW7: a traveller on the road, struck down

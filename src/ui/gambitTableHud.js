@@ -34,7 +34,6 @@ import { ILIAC_CARD_ASPECT } from '../render/iliacCardFaces.js';
 import { paintFace, SUIT_CROWNS, RANK_KING } from '../render/cardFaces.js';
 import { cardCanvasCopy } from './card/cardBinderPage.js';
 import { cardPanelChromeCss, dressCardPanel, foldWords } from './card/cardPanelKit.js';
-import { PIXELIFY_FIVE_FACE } from './pixelifyFive.js';
 import { noteFirstUse } from '../systems/tutorials.js';
 import { DPAD_CODES } from './plus/plusPad.js';
 import {
@@ -372,7 +371,7 @@ const cardW = (/** @type {number} */ h) => Math.round(h * ILIAC_CARD_ASPECT);
  *  strip's presses; More opens the rest as the sheet. A landscape phone's sheet and column are bounded by the chrome's
  *  own height (one home for the bound, CARDS-PLUS). */
 export const GAMBIT_TABLE_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 ${cardPanelChromeCss('.dfgambit')}
 .dfgambit{left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100vw - 32px))}
 @media (min-width:1100px){.dfgambit{left:auto;right:16px;transform:none;width:560px}}

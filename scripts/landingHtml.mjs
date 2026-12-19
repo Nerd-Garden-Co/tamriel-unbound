@@ -16,7 +16,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { ENHANCED_TOKENS } from '../src/ui/enhanced/enhancedStyle.js';
-import { PIXELIFY_FIVE_FACE } from '../src/ui/pixelifyFive.js';   // TERMS1: the documents take the five from its home
 import { SUPPORT_MARKS_CSS } from '../src/ui/supportAsks.js';   // SUPPORT1: the asks' marks, the game door's own pixels
 import { SITE_KIT_CSS } from '../src/ui/enhanced/enhancedFrame.js';   // PLUS-SITE: the game's stone and brass, cut without a picture
 
@@ -93,66 +92,6 @@ export function countSrcLines(read = (p) => readFileSync(p, 'utf8')) {
 /** The figures as the page shows them: grouped digits, no decimals. */
 export const figure = (n) => new Intl.NumberFormat('en-US').format(n);
 
-/* ── THE NIGHT, IN CSS (U63, 2026-08-27) ──────────────────────────
-   The menu's home face stands on `ui/pixelGround.js`: a vertical
-   gradient quantized through a six-step RAMP by 4x4 Bayer thresholds,
-   two drifting fog blobs, and stars scattered on a seeded LCG so every
-   load sees the same sky. The landing page cannot run it - it is a
-   DOCUMENT, with no script and no canvas, and that is a pin - so the
-   same sky is built here out of CSS and injected: the ramp as a
-   hard-stopped gradient, the blobs as two radial gradients at the same
-   relative homes, the dither as a 2px checker, and the stars as a
-   box-shadow list from THE SAME SEED AND THE SAME LCG. The constants
-   are pinned against pixelGround's own text, so the site's sky cannot
-   drift from the menu's. What it does not have is the drift and the
-   twinkle: those need a clock, and a clock needs a script. */
-export const GROUND_RAMP = ['#07080d', '#0b0d14', '#10141d', '#161c27', '#1e2632', '#28313f'];
-export const GROUND_SEED = 0xda66e4;
-
-/** pixelGround's own generator, at the page's scale: the upper 55% of
- *  the sky, density by area, a bright quarter. Returns CSS box-shadow
- *  parts, deterministic for a given size. */
-export function groundStars(w = 1920, h = 1080, scale = 4) {
-  const W = Math.ceil(w / scale), H = Math.ceil(h / scale);
-  let seed = GROUND_SEED;
-  const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 0x100000000;
-  const n = Math.round((W * H) / 1440);
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const x = (rnd() * W) | 0, y = (rnd() * H * 0.55) | 0;
-    const bright = rnd() < 0.25;
-    rnd();                                  // the phase draw, kept so the stream matches pixelGround's
-    const b = bright ? 200 : 120;
-    out.push(`${x * scale}px ${y * scale}px 0 0 rgb(${b},${b},${b - 10})`);
-  }
-  return out;
-}
-
-/** The whole ground as one <style> block: ramp, fog, dither, stars. */
-export function groundCss(w, h) {
-  const stops = GROUND_RAMP.map((c, i) => {
-    const a = Math.round((i / GROUND_RAMP.length) * 100), b = Math.round(((i + 1) / GROUND_RAMP.length) * 100);
-    return `${c} ${a}% ${b}%`;
-  }).join(', ');
-  return `.night {
-  background:
-    radial-gradient(46% 34% at 78% 35%, rgba(40,49,63,0.55) 0%, transparent 100%),
-    radial-gradient(58% 42% at 30% 72%, rgba(40,49,63,0.75) 0%, transparent 100%),
-    linear-gradient(180deg, ${stops});
-}
-.night::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0 2px, transparent 2px 4px),
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.028) 0 2px, transparent 2px 4px);
-}
-.night::after {
-  content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 4px;
-  pointer-events: none; border-radius: 0;
-  box-shadow: ${groundStars(w, h).join(', ')};
-}`;
-}
-
 /** What the page needs to be a landing page: a <style> holding the
  *  skin's tokens, the skin's font link, and the build stamp filled in.
  *  Returns Vite's { html, tags } shape. The stamp is a data attribute
@@ -189,10 +128,6 @@ export function transformLanding(html, {
     html: stamped,
     tags: [
       { tag: 'style', attrs: { id: 'enhanced-tokens' }, children: tokens, injectTo: 'head-prepend' },
-      // A viewport, not a page: `.night` is fixed, so the field covers
-      // one screen. 1920x1080 gives the same 90 stars pixelGround draws
-      // at that size - the same law at the same density.
-      { tag: 'style', attrs: { id: 'pixel-ground' }, children: groundCss(1920, 1080), injectTo: 'head' },
       // SUPPORT1: the corner asks' marks - the same rules the game's door draws its two icons with, so the page
       // cannot ask under a drawing the menu does not have (the page's own style holds only the plaques around them)
       { tag: 'style', attrs: { id: 'support-marks' }, children: SUPPORT_MARKS_CSS, injectTo: 'head' },
@@ -222,9 +157,7 @@ function skinTags(tokens, fonts) {
    The Terms of Service and the Privacy Policy, which the Create account
    form links to and a new account must tick. Documents as the landing
    page is one - no script, no file of their own - so they take the same
-   skin from here: its tokens, its fonts request and its icon, and the
-   digit five from its home in the game (src/ui/pixelifyFive.js) rather
-   than a second copy of the landing page's inline one.
+   skin from here: its tokens, its fonts request and its icon.
 
    THEIR RULES LIVE HERE, ONCE, because there are two pages and one look.
    They are the landing page's own idioms read with nothing around them -
@@ -239,9 +172,8 @@ export const DOCUMENT_CSS = `* { box-sizing: border-box; }
 body {
   margin: 0; min-height: 100dvh;
   color: #d8cfae; background: #0a0c11;
-  font-family: 'Pixelify Five', 'Pixelify Sans', monospace; font-size: 16px; line-height: 1.6;
-  -webkit-font-smoothing: none;
-  font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
+  font-family: var(--data); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 a { color: #d8cfae; text-decoration: none; border-bottom: 2px solid #7d7460; overflow-wrap: anywhere; }
 a:hover, a:focus-visible { outline: none; color: rgb(243,239,44); border-color: var(--brass); text-shadow: 2px 2px 0 rgb(93,77,12); }
@@ -263,14 +195,14 @@ a:hover, a:focus-visible { outline: none; color: rgb(243,239,44); border-color: 
 .doc strong { font-weight: 500; }
 `;
 
-/** A document's head: the skin's tokens, the five, the documents' rules,
+/** A document's head: the skin's tokens, the documents' rules,
  *  then what every page takes. The page itself is not rewritten. */
 export function transformDocument(html, { tokens = ENHANCED_TOKENS, fonts = LANDING_FONTS_URL } = {}) {
   return {
     html,
     tags: [
       { tag: 'style', attrs: { id: 'enhanced-tokens' }, children: tokens, injectTo: 'head-prepend' },
-      { tag: 'style', attrs: { id: 'document-style' }, children: `${PIXELIFY_FIVE_FACE}\n${DOCUMENT_CSS}`, injectTo: 'head' },
+      { tag: 'style', attrs: { id: 'document-style' }, children: DOCUMENT_CSS, injectTo: 'head' },
       ...skinTags(tokens, fonts),
     ],
   };

@@ -79,7 +79,7 @@ export const RANGES = Object.freeze([
 
 // ── NOISE ──────────────────────────────────────────────────────────
 
-/** The one LCG, same constants as pixelGround's. Returned as a closure
+/** The one LCG, same constants as the retired pixel sky's. Returned as a closure
  *  so a caller can never accidentally share a cursor between fields. */
 export function lcg(seed) {
   let s = seed >>> 0;

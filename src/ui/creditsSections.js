@@ -7,7 +7,7 @@ export const CREDITS_SECTION_ORDER = Object.freeze(['team', 'notices', 'mods', '
 
 // The built-on rows are kept in one table for the record; the page files each under the section that owes it.
 const TEAM_WORKS = Object.freeze(['raum-book', 'decor-index', 'event-grounds', 'housing']);
-const FONT_AND_SOUND_WORKS = Object.freeze(['silkscreen-five', 'vorbis-fsb-setups']);
+const FONT_AND_SOUND_WORKS = Object.freeze(['vorbis-fsb-setups']);
 export function builtOnSection(row) {
   const v = row.vendor ?? [];
   if (!v.length || v.includes('dfu-quests')) return 'notices';
@@ -20,16 +20,12 @@ const holderOf = (notice) => /^Copyright \([cC]\) [\d-]+ (.+)$/m.exec(notice ?? 
 
 // The holders and links are the OFL files' own words (credits_page.test.js reads each file for them).
 const FONTS = Object.freeze([
-  Object.freeze({ title: 'Jacquard 12', project: 'Soft Type', designer: 'Sarah Cadigan-Fried', path: 'public/fonts/jacquard12/', link: 'https://github.com/scfried/soft-type-jacquard', role: 'wordmark' }),
-  Object.freeze({ title: 'Pixelify Sans', project: 'Pixelify Sans', designer: 'Stefie Justprince', path: 'public/fonts/pixelifysans/', link: 'https://github.com/eifetx/Pixelify-Sans', role: 'pixel' }),
   Object.freeze({ title: 'Cormorant', project: 'Cormorant', designer: 'Christian Thalmann', path: 'public/fonts/cormorant/', role: 'display' }),
   Object.freeze({ title: 'Barlow Semi Condensed', project: 'Barlow', designer: 'Jeremy Tribby', path: 'public/fonts/barlowsemicondensed/', link: 'https://github.com/jpt/barlow', role: 'data' }),
   Object.freeze({ title: 'Grenze Gotisch', project: 'Grenze Gotisch', designer: 'Omnibus-Type', path: 'public/fonts/grenzegotisch/', link: 'https://github.com/Omnibus-Type/Grenze-Gotisch', role: 'gothic' }),
   Object.freeze({ title: 'OpenDyslexic', holder: 'Abbie Gonzalez', path: 'public/fonts/opendyslexic/', link: 'https://abbiecod.es', role: 'dyslexic' }),
 ]);
 const fontRole = (role) => ({
-  wordmark: t('credits.font.wordmark', 'The pixel blackletter of the wordmark, in the menu and the launcher.'),
-  pixel: t('credits.font.pixel', 'The pixel face of the menu and the enhanced interface, beside the wordmark.'),
   display: t('credits.font.display', 'The serif of the menu\'s titles and the enhanced interface\'s book text.'),
   data: t('credits.font.data', 'The condensed sans of the menu\'s small print.'),
   gothic: t('credits.font.gothic', 'The gothic face the menu keeps beside its wordmark.'),

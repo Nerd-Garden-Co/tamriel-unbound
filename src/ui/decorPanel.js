@@ -41,7 +41,7 @@
 // Not a DFU member: Daggerfall Unity has no decorator. Ledger A.
 // ═══════════════════════════════════════════════════════════════════
 
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from './pixelifyFive.js';
+import { FONT_DATA_CSS } from './serifFonts.js';
 import { isTextEntryTarget } from './input.js';
 import { registerOverlay } from './enhanced/enhancedOverlays.js';   // PX28b: Tab puts it away, as it puts away every enhanced window
 import { DECOR_KINDS, DECOR_SIZES, decorSize, filterDecor } from '../systems/decor/decorCatalogue.js';
@@ -68,17 +68,17 @@ export const stationsOffered = (trader = true) => DECOR_STATIONS.filter((k) => (
 
 export const DECOR_STYLE_ID = 'dagger-decor-style';
 export const DECOR_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 ${DFICON_CSS}
 .dfdecor-open { position: fixed; right: calc(12px + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%);
   z-index: 6; display: none; pointer-events: auto; min-height: 32px; padding: 6px 12px; border-radius: 3px;
   border: 1px solid var(--iron, #2b323b); background: rgba(14, 16, 19, .9); color: var(--bone, #e9e4d9);
-  ${PIXEL_FONT_CSS} font-size: 14px; cursor: pointer; }
+  ${FONT_DATA_CSS} font-size: 14px; cursor: pointer; }
 .dfdecor-open[data-up="1"] { display: block; }
 .dfdecor-open:hover { border-color: #b8943f; color: #f2c46b; }
 .dfdecor-open.touch { min-height: 44px; padding: 10px 14px; }
 .dfdecor { position: fixed; inset: 0; z-index: 13; display: none; align-items: center; justify-content: center;
-  pointer-events: none; ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  pointer-events: none; ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfdecor[data-state="open"] { display: flex; }
 .dfdecor-card { pointer-events: auto; width: min(960px, calc(100vw - 24px)); height: min(720px, calc(100vh - 24px));
   display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; padding: 12px 14px;   /* MENU-ORDER: a column - a hidden row takes no place */
@@ -175,7 +175,7 @@ body .dfdecor-tabs .dfdecor-chip[aria-pressed="true"] { color: #f2c46b; box-shad
 .dfdecor-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   z-index: 8; display: none; flex-direction: column; gap: 6px; padding: 8px 12px; width: max-content; max-width: min(1120px, calc(100vw - 24px));
   box-sizing: border-box; background: rgba(14, 16, 19, .92); border: 1px solid #b8943f; border-radius: 6px;
-  pointer-events: none; ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  pointer-events: none; ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfdecor-bar[data-up="1"] { display: flex; }
 .dfdecor-bar-what { font-size: 15px; }
 /* MENU-ORDER: the keys a legend - a key's name, then what presses it - never one run-on line */

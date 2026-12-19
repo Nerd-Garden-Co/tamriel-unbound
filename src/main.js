@@ -104,10 +104,9 @@ async function boot() {
   // ── THE FRONT DOOR ─────────────────────────────────────────────
   // Under the classic skin the rail folds its three game doors into BEGIN, which runs the classic start with the data gate in front.
   // The title and splash read ARENA2, so they run after the folder pick rather than before this door.
-  // ?begin skips the door into the classic sequence, for the probes that pin classic geometry from the title on.
+  // The ?begin / ?skin=classic URL door into the classic start menu is gone (owner, 2026-12-18: only the enhanced front door); the menu's own BEGIN still runs the classic start.
   let choice;
-  if (params.has('begin')) choice = 'begin';
-  else {
+  {
     // The menu decides these keys, so it must not read a stale set off a URL a previous session published.
     // Otherwise the Mods pane would show the online lock, and uiSkin the online skin, to a player who has not chosen yet.
     // The keys are cleared off both copies here; every door below sets or deletes each one.

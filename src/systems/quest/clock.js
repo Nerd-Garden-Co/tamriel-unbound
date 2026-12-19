@@ -371,6 +371,9 @@ export const ONLINE_DEADLINES = Object.freeze({
   N0B20Y02: Object.freeze(['S.12']),   // GUARD-WINDOW (FIELD BUGS): "I must guard %g2 for 3 hours" - the attack comes inside it
 });
 
+/** The random-event cycle clocks keep their full played time online (the short wait made RLQinit fire every ~2 real minutes). */
+export const CYCLE_CLOCKS = Object.freeze({ RLQinit: Object.freeze(['timer']), locationalinit: Object.freeze(['timer']) });
+
 /** REST8: whether the quest's DELAYS take the short wait - online (the shared clock standing), the quest's own word.
  *  TIMEFREE's `questTimeFree`, named for what it gates now: a deadline online is time, played. */
 export const questWaitsShort = (quest) => !!quest?.hooks?.sharedClock?.();
@@ -480,7 +483,7 @@ export class Clock extends QuestResource {
    *  (tick, liveRemainingSeconds), its day count "a few" (expandMacro), no "Time remains" for it (questBridge's walk).
    *  A deadline answers false, online and off, and is QCLOCK-WORLD's: played time, DFU's end. (Online asked first, so
    *  an offline or headless quest never reads its script.) */
-  get waitsShort() { return questWaitsShort(this.parentQuest) && !this.isDeadline; }
+  get waitsShort() { return questWaitsShort(this.parentQuest) && !this.isDeadline && !CYCLE_CLOCKS[this.parentQuest?.questName]?.includes(this.symbol?.name); }
 
   /** Q2 - Clock.cs Tick: whole world-seconds since the last sample
    *  come off the remainder; at zero the SAME-NAMED task starts and

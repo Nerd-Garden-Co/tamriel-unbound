@@ -73,7 +73,7 @@ import { bitmapToColor32 } from '../formats/color32Order.js';   // the same inde
 import { isTouchDevice } from './touch/touch.js';
 import { PARTY_GREEN_CSS, lastOnlineText } from '../net/social.js';   // one home for the green - "should turn green"
 import { PARTY_MAX, copyLabel } from '../net/wire.js';   // PARTY8: the seat count in the title
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS, PIXEL_TEXT_SHADOW } from './pixelifyFive.js';   // FONT1: the enhanced skin's own face, unsmoothed, with Silkscreen's five
+import { FONT_DATA_CSS, FONT_TEXT_SHADOW } from './serifFonts.js';
 import { partyFxKey, partyFxAbbrev, partyHealOf } from '../net/partyBuffs.js';   // PARTY-BUFFS: a member's own effects, and the heal they gained
 import { portraitRenderer } from '../render/portraitRenderer.js';   // PORTRAIT3D: the renderer a Morrowind head is taken with (a leaf)
 import { spellIconUrl } from './enhanced/enhancedArt.js';   // PARTY-BUFFS: the spell's own icon, cut from ICON00I0 as the enhanced spellbook cuts it
@@ -101,7 +101,7 @@ export const FACE_BOX_H = 34;
  *  stack now, unsmoothed, with the HUD's hard shadow under the one line that has no plate behind it. The five's
  *  @font-face rides this sheet too (FIX-D): it is injected on its own, like the other three online sheets. */
 export const PARTY_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 /* AUDIT SOC C6: 92, NOT 40. The FPS read-out is the other thing in this corner (ui/fpsCounter.js: top 8, z 9) and
    it is FOUR LINES tall with the renderer's counts on - measured at 76px in Chromium, bottom edge 84 - so a HUD at
    40 put its first card's portrait straight through the middle of it. 92 clears the read-out with eight pixels to
@@ -113,7 +113,7 @@ ${PIXELIFY_FIVE_FACE}
   /* AUDIT GUIDE U17: stepped under the card, a full party is cut at the window's foot - never pushed off it */
   max-height: calc(100dvh - 100px - var(--dfquest-h, 0px) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow: hidden;
   display: flex; flex-direction: column; gap: 3px;
-  ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9);
+  ${FONT_DATA_CSS} color: var(--bone, #e9e4d9);
   -webkit-user-select: none; user-select: none; }
 /* below the touch layer's own top-right row of buttons (ui/touch/touch.js: top 16, 44 tall) */
 .dfparty.touch { top: calc(76px + var(--dfquest-h, 0px) + env(safe-area-inset-top, 0px)); }

@@ -31,7 +31,7 @@
 // brass clasps; every word is the pixel face with the HUD's hard outline.
 
 import { FRAME_TONES, frameCss, scopeRules } from '../enhanced/enhancedFrame.js';
-import { PIXEL_FONT_CSS, PIXELIFY_FIVE_FACE } from '../pixelifyFive.js';
+import { FONT_DATA_CSS } from '../serifFonts.js';
 import { stepGhost, chunkFrame } from '../barLoss.js';   // AUDIT NAV1 (the presentation): her hull bar's loss, the foe bar's law
 import { injectEnhancedFonts } from '../enhanced/enhancedStyle.js';   // AUDIT NAV1 (the presentation): the kit's face on the classic skin too
 import { READY_FLASH_S } from '../../systems/naval/navalGunnery.js';   // AUDIT NAV1 (the presentation): a battery's flash, the host's word
@@ -299,8 +299,8 @@ const CLASP = 'linear-gradient(180deg, #f3cf86 0 2px, transparent 2px), linear-g
 const T = FRAME_TONES;
 
 export const NAVAL_HUD_CSS = `
-${PIXELIFY_FIVE_FACE}
-.dfnaval-hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; ${PIXEL_FONT_CSS} color: #d8cfae; --nc-top: ${NAVAL_CARD_TOP}; }
+
+.dfnaval-hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; ${FONT_DATA_CSS} color: #d8cfae; --nc-top: ${NAVAL_CARD_TOP}; }
 body:has(.hud-foe.on) .dfnaval-hud { --nc-top: ${NAVAL_CARD_TOP_FOE}; }
 body:has(.hud-foe.on.blade) .dfnaval-hud { --nc-top: ${NAVAL_CARD_TOP_BLADE}; }
 .dfnaval-hud.touch .dfnaval-plate { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(var(--nc-foot, ${NAVAL_PLATE_TOUCH_BOTTOM}px) + env(safe-area-inset-bottom, 0px)); }
@@ -449,7 +449,7 @@ body:has(.hud-foe.on.blade) .dfnaval-hud { --nc-top: ${NAVAL_CARD_TOP_BLADE}; }
 .dfnaval-tally { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #efe8d6; text-shadow: ${OUTLINED}; text-wrap: balance; }
 .dfnaval-tally .dfnaval-tally-hits { color: ${T.brassHi}; }
 .dfnaval-hud.short .dfnaval-tally-rest { display: none; }
-.dfnaval-tags { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; ${PIXEL_FONT_CSS} }   /* AUDIT CAPTAIN'S SEA S17: under the glass (4), with the world's other labels */
+.dfnaval-tags { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; ${FONT_DATA_CSS} }   /* AUDIT CAPTAIN'S SEA S17: under the glass (4), with the world's other labels */
 .dfnaval-tag { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap;
   transform-origin: 0 0; will-change: transform, opacity; }
 .dfnaval-tag-name { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #efe8d6; text-shadow: ${OUTLINED}; }
@@ -684,7 +684,7 @@ export function injectNavalKit(doc = globalThis.document) {
 function injectSheets(doc) {
   addSheet(doc, NAVAL_HUD_STYLE_ID, NAVAL_HUD_CSS);
   injectNavalKit(doc);
-  // AUDIT NAV1 (the presentation): the kit's face (Pixelify Sans) is the enhanced HUD's to load, and on the classic skin
+  // AUDIT NAV1 (the presentation): the kit's face (the retired pixel face) is the enhanced HUD's to load, and on the classic skin
   // none did - the readout fell to monospace; the Broker's window and the travel view's readout load it as this does
   if (doc.head) injectEnhancedFonts(doc);
 }

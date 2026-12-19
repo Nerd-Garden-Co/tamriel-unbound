@@ -113,6 +113,7 @@ const ENTITY_FIELDS = [
   // pool that did not survive the save would be re-rolled by a save
   // and a load, which is the same exploit through a slower door.
   'readyToLevelUp', 'pendingLevel', 'pendingBonusPool', 'chargenDone',
+  'oghmaLevelUp',   // the Infinium's pending 30-point pool (no Level++): without it a relog turned the book into an ordinary level
   // LEGACY-CHOICE: Project Legacy's answer, the same kind of fact - asked ONCE, at chargen, and the character's own: a
   // model, or no lineage (systems/legacy/family.js NO_LINEAGE), which keeps them out of the system for good. A save
   // written before it carries none, and reads as a character who was never asked.

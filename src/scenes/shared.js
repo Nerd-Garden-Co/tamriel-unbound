@@ -66,6 +66,7 @@ import { FALL_DAMAGE_THRESHOLD, FALL_HP_PER_METRE, CAPSULE_HEIGHT } from '../pla
 import { FOOTSTEP_VOLUME } from '../systems/footsteps.js';   // PlayerFootsteps.FootstepVolumeScale (:30), which its one-shots carry too
 import { flashPlayerDamage } from '../ui/damageFlash.js';   // (wave 39): ShowPlayerDamage
 import { SOUND } from '../systems/soundClips.js';
+import { noteHurtCause } from '../systems/hurtCause.js';
 import { surfacePlayer, hurtPlayer, duelSpare, staffFly, levitateWarded, freeFlight } from '../characters/playerEntity.js';   // DUEL1: the duel's floor, for its damage over time   // AUDIT-SEATS G5: a siege's ward on Levitate   // AUDIT-SEATS G4: a spectator's flight
 import { readSpellsStd, spellsByIndexMap } from '../formats/spellsStd.js';   // G4: the two magic registries, one home
 import { readMagicDef } from '../formats/magicDef.js';
@@ -1217,7 +1218,7 @@ export function playerFallDamage(entity, distance) {
  *  host routes damage through hurtPlayer (which mints the death
  *  screen) while the exterior hosts assign health directly - that
  *  difference is preserved, not unified. */
-export function applyFallLanding(entity, distance, { hurt = null, sound = null, inOutdoorWater = false } = {}) {
+export function applyFallLanding(entity, distance, { hurt = null, sound = null, inOutdoorWater = false, say = null } = {}) {
   // FD1 - CheckFallingDamage's FIRST statement after clearing `falling`
   // (AcrobatMotor.cs:212-214): "don't take damage if landing in outdoor
   // water", `if (StreamingWorld.PlayerTileMapIndex == 0) return;`.
@@ -1238,8 +1239,11 @@ export function applyFallLanding(entity, distance, { hurt = null, sound = null, 
     // (hosts lane, F6): the no-`hurt` arm went through the ONE
     // damage door now, so a fatal fall outdoors or in a building raises the
     // death screen instead of leaving you walking around at 0 HP.
+    const before = entity.health;
     if (hurt) hurt(dmg);
     else hurtPlayer(entity, dmg);
+    const took = (before ?? 0) - (entity.health ?? 0);
+    if (took > 0) noteHurtCause('fall', took, { say });   // a fall names itself: the bar moved with no foe
     // (wave 39): PlayerHealth.ApplyPlayerFallDamage calls
     // RemoveHealth (:57), which is ShowPlayerDamage.Flash's only
     // trigger. A fall flashes the screen; a poison does not.

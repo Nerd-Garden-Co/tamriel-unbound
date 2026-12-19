@@ -2,7 +2,7 @@
 // Every word came off another player's keyboard, so it is written with textContent and cleaned by the wire's page law first.
 // A press inside the card is the card's, never a swing, so the host frees the pointer while it stands.
 import { isTextEntryTarget } from './input.js';
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from './pixelifyFive.js';
+import { FONT_DATA_CSS } from './serifFonts.js';
 
 export const PAGE_STYLE_ID = 'dagger-page-style';
 
@@ -34,9 +34,9 @@ export function pageView({ name = null, page = null, kept = false, canKeep = tru
  *  page itself is the lighter leaf inside the card, and it scrolls within it, so the buttons stand at the card's foot
  *  whatever the page's length. */
 export const PAGE_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 .dfpage { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: none;
-  width: min(520px, calc(100vw - 28px)); pointer-events: none; ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  width: min(520px, calc(100vw - 28px)); pointer-events: none; ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfpage[data-state="open"] { display: block; }
 .dfpage-card { pointer-events: auto; background: rgba(14, 16, 19, .94); border: 1px solid var(--iron, #2b323b); border-radius: 6px;
   backdrop-filter: blur(4px); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;

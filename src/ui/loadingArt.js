@@ -2,7 +2,7 @@
 // validate on images we've already made and are on site and update the background with them for the
 // loading screen"): THE NIGHT-SKY FALLBACK'S ART.
 //
-// loadingScreen.js's ground used to be drawPixelGround (pixelGround.js) - the animated pixel-art sky the
+// loadingScreen.js's ground used to be the retired pixel sky (the retired pixel sky) - the animated pixel-art sky the
 // owner rejected everywhere else in the redesign (TUO-FLOAT: "I don't want the start pixel background").
 // This is its replacement: eleven gothic establishing shots - three made to match the branding art
 // (src/assets/branding/tamriel-unbound-online.png - cool grey-blue stone, warm amber torchlight, no

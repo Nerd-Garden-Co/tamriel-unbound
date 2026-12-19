@@ -15,11 +15,11 @@
 // (ui/enhanced/enhancedSaddle.js saddleShown), the temperature in the corner (ui/enhanced/enhancedHud.js), the Stable's look a selector
 // (ui/holdingsPages.js lookPicker).
 //
-// THE TYPE SCALE. Pixelify Sans greys out under 12px (FONT3 measured it), and the windows set their reading text at 10
+// THE TYPE SCALE. the retired pixel face greys out under 12px (FONT3 measured it), and the windows set their reading text at 10
 // and 11 while their presses stood at 17 in capitals - the loudest thing on a page was a choice of coat colour. One
 // scale, small to large: a label 12, a line 14, a name 16, a head 18 - presses in the line's size, so the words a
 // player reads outweigh the buttons beside them.
-import { PIXEL_STACK } from './pixelifyFive.js';
+import { FONT_DATA_STACK } from './serifFonts.js';
 import { WINDOW_FRAME } from './enhanced/enhancedFrame.js';   // UI-CALM II: the walk's panels wear a window's frame
 
 export const UI_CALM_STYLE_ID = 'dagger-ui-calm';
@@ -109,7 +109,7 @@ ${P} .hud .hud-temp[data-level="ok"] { opacity: 0.85; }
 // ── THE WINDOWS: THE QUIET INK AND THE TYPE FLOOR ───────────────────────────────────────────────────────────────────
 const WINDOWS_CSS = `
 /* UI-CALM: THE QUIET INK one step lighter - every dim word the windows say (--dim, ENHANCED_TOKENS) stood at #9a9486 on the
-   slate; Pixelify at 11 and 12 greys out besides (FONT3), so the two together read as fog. */
+   slate; pixel at 11 and 12 greys out besides (FONT3), so the two together read as fog. */
 ${P} { --dim: #b9b2a1; }
 /* the pause window's six tabs on one row where the window is wide - they wrapped System onto a row of its own; tighter,
    so English's six fit, and a language whose six do not WRAPS (AUDIT UICALM-FIRM1 L4 M6: held to one row, Spanish,
@@ -342,4 +342,4 @@ export function injectUiCalmStyle(doc = globalThis.document) {
 }
 
 /** The stack a calm rule that sets its own face names (the kit's, so a sheet injected alone still has it). */
-export const CALM_STACK = PIXEL_STACK;
+export const CALM_STACK = FONT_DATA_STACK;

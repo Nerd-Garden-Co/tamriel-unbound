@@ -6,13 +6,13 @@
 // own beside the village's dot and the city's ring, where colour alone would not tell the three apart.
 // Measured grounds: PROVINCE_GROUND and PROVINCE_STAIN, off public/art/held-map.png's sheet clear of the thumbs.
 import { INK_RGB, PEN, rgba, lookOf, nibOf } from './inkMap.js';
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 
 export const PROVINCE_GROUND = Object.freeze([208, 171, 120]);
 export const PROVINCE_STAIN = Object.freeze([194, 158, 106]);
 
 export const CLEAR_INK = Object.freeze({
-  regionFace: PIXEL_STACK, regionWeight: 500, regionSize: Object.freeze({ far: 15, mid: 18 }),
+  regionFace: FONT_DATA_STACK, regionWeight: 500, regionSize: Object.freeze({ far: 15, mid: 18 }),
   regionInk: PEN.name, regionHalo: 1.9, placeRegions: true,
   soft: rgba(INK_RGB, 0.74), coastPen: 1.6,
   roadPen: Object.freeze({ far: 1.2, mid: 1.8, near: 1.8 }), roadCase: 2.4,

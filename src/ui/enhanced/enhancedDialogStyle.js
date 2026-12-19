@@ -1,14 +1,14 @@
 // DLG1: the decision box's own layout (ui/enhanced/enhancedDialog.js). A leaf
 // module: ui/enhanced/enhancedStyle.js appends it to the sheet.
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 
 /** The dialog's own layout; its frame, buttons and bands are the kit's
  *  (ui/enhanced/enhancedFrame.js lists .dlg-win, .dlg-btn and .dlg-acts). */
 export const DIALOG_CSS = `
 /* ── DLG1: THE DECISION BOX (ui/enhanced/enhancedDialog.js) ───────────────── */
 .dlg-shell { position: fixed; inset: 0; z-index: 38; display: flex; align-items: center; justify-content: center;
-  padding: 24px; background: rgba(5,6,8,0.5); font-family: ${PIXEL_STACK};
-  -webkit-font-smoothing: none; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
+  padding: 24px; background: rgba(5,6,8,0.5); font-family: ${FONT_DATA_STACK};
+  -webkit-font-smoothing: antialiased; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: #d8cfae; }
 .dlg-shell .dlg-win.px-win { width: auto; height: auto; min-width: min(340px, 92vw); max-width: min(560px, 92vw);
   max-height: 80dvh; }

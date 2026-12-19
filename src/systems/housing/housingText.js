@@ -3,6 +3,9 @@
 // literal for the extractor.
 import { t } from '../textManager.js';
 
+// A refusal word shown in the fallback line, cut to its letters, digits and hyphens and at most 40 - readable, not secret.
+const refusalCode = (why) => String(why ?? '').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 40);
+
 export const HOUSING_TEXT = Object.freeze({
   collected: (gold) => t('housing.collect.paid', '{gold} gold that was owed to you is back in your purse.', { gold }),
   collectRefusal: (why) => {
@@ -60,7 +63,15 @@ export const HOUSING_TEXT = Object.freeze({
     'inn-off': t('housing.refuse.innOff', 'The innkeeper is letting no beds just now.'), 'inn-bed': t('housing.refuse.innBed', 'That bed is not one the innkeeper lets.'), 'inn-bed-let': t('housing.refuse.innBedLet', 'That bed is let.'),
     'inn-town': t('housing.refuse.innTown', 'You hold a bed in this town already.'), 'inn-seed': t('housing.refuse.innSeed', 'The innkeeper does not know this room as you describe it.'), 'inn-layout': t('housing.refuse.innLayout', 'This town has been laid out anew; that bed is not the one you leased.'),
     'inn-starter': t('housing.refuse.innStarter', 'Your starter weeks were taken by another of your characters; take the bed at its price.'),
+    // the inn night and bed-lease refusals the house answers: each a plain reason, never the generic clerk line
+    'inn-night': t('housing.refuse.innNight', 'The innkeeper holds no room of yours here tonight.'), 'seq': t('housing.refuse.seq', 'The realm\'s record of you moved while the clerk was writing; try again in a moment.'),
+    'house-rid': t('housing.refuse.rid', 'The clerk lost the number of your request; ask again.'), 'lease-rid': t('housing.refuse.rid', 'The clerk lost the number of your request; ask again.'),
+    'house-holder': t('housing.refuse.holder', 'The clerk does not know that character.'), 'lease-holder': t('housing.refuse.holder', 'The clerk does not know that character.'),
+    'not-found': t('housing.refuse.notFound', 'The clerk finds no such record.'), 'house-town': t('housing.refuse.town', 'The clerk has no such town on the roll.'),
+    'house-short': t('housing.refuse.houseShort', 'The house runs short of gold for that.'), 'house-guild': t('housing.refuse.houseGuild', 'That is the guild\'s to do.'),
+    'lease-offer': t('housing.refuse.leaseOffer', 'The clerk has no such offer standing.'), 'guild-treasury-short': t('housing.refuse.treasuryShort', 'The guild\'s treasury runs short.'),
+    'realm-gold': t('housing.refuse.realmGold', 'Not enough gold on the record.'), 'housing-off': t('housing.refuse.housingOff', 'Housing is closed on this realm.'),
     'plot-full': t('housing.refuse.plotFull', 'You hold as many plots as the stead allows.'), 'plot-short': t('housing.refuse.plotShort', 'Not enough gold on the record for the bond.'),
     withheld: t('held.withheld', 'This is not open on this realm yet.'),
-  })[why] ?? t('housing.refuse.other', 'The town clerk will not have it.'),
+  })[why] ?? t('housing.refuse.other', 'The town clerk will not have it ({code}).', { code: refusalCode(why) }),
 });

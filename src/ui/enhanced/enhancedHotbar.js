@@ -26,7 +26,7 @@
 // replaced. Under a window (the HUD hidden) the keys are the window's,
 // and in a text field they are the field's.
 import { injectEnhancedStyle, injectEnhancedFonts } from './enhancedStyle.js';
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { getPref } from '../../systems/uiPrefs.js';
 import { isTextEntryTarget, bindings, eventActions, mouseCode } from '../input.js';
 import { HOTBAR_SLOT_ACTIONS } from '../../systems/inputActions.js';   // KB1: the ten slots are ten registry actions
@@ -939,7 +939,7 @@ export function detachHotbarDock() {
 // ── THE LOOK ──────────────────────────────────────────────────────
 // The enhanced skin's own language, spent in one place. Square sockets
 // on the slate ground with the brass 2px frame every window wears, the
-// Pixelify face for the key and the count, and a diamond gem for the
+// pixel face for the key and the count, and a diamond gem for the
 // thing in hand - the pause window's corner gem, not a new mark. The
 // one loud moment is the STRIKE: the socket sinks two pixels, a brass
 // flash fills it and a diamond ring bursts outward - the key's answer,
@@ -1005,7 +1005,7 @@ const CROSSBAR_CSS = `
 export const HOTBAR_CSS = `
 .hud-hotdock { display: contents; }
 .hb { --hb-cell: 50px; --hb-gap: 5px; display: none; position: relative; flex-direction: column; align-items: center;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
   color: var(--bone, #e9e4d9); pointer-events: none; }
 .hb.on { display: flex; }
 /* HB1b (Discord: "make only the blocks 1-0 visible, not the whole frame"):
@@ -1109,7 +1109,7 @@ export const HOTBAR_CSS = `
 
 /* THE CARRIED SPELL OR SLOT. */
 .hb-ghost { position: fixed; z-index: 16; pointer-events: none; transform: translate(-50%, -60%);
-  display: grid; justify-items: center; gap: 4px; font-family: ${PIXEL_STACK};
+  display: grid; justify-items: center; gap: 4px; font-family: ${FONT_DATA_STACK};
   filter: drop-shadow(0 6px 10px rgba(0,0,0,0.55)); }
 .hb-ghosttile { width: 46px; height: 46px; display: grid; place-items: center; border: 2px solid var(--brass, #c08a3e);
   background: rgba(23,27,33,0.94); }

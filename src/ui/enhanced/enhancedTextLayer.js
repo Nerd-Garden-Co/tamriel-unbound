@@ -3,13 +3,13 @@
 //
 // A DOM line stays painted until it is told (AUDIT 64 F37's law), so the window that draws through here hides its
 // layer when it goes - `hideEnhancedTextLayer(id)` in its dispose.
-import { PIXEL_FONT_CSS, PIXELIFY_FIVE_FACE } from '../pixelifyFive.js';
+import { FONT_DATA_CSS } from '../serifFonts.js';
 import { injectEnhancedFonts } from './enhancedStyle.js';
 
 const STYLE_ID = 'dagger-enhanced-textlayer-style';
 /** The layer's own sheet: carries the five's face, because a host may mount this on a document without the skin's. */
-export const TEXT_LAYER_CSS = `${PIXELIFY_FIVE_FACE}
-.etl-layer { position: fixed; inset: 0; pointer-events: none; z-index: 6; ${PIXEL_FONT_CSS} }
+export const TEXT_LAYER_CSS = `
+.etl-layer { position: fixed; inset: 0; pointer-events: none; z-index: 6; ${FONT_DATA_CSS} }
 .etl-line { position: absolute; left: 0; top: 0; white-space: pre; line-height: 1; }`;
 
 /** The bitmap line's cell is the font's fixed height times its scale; the pixel face is set a tenth under it, so a

@@ -689,18 +689,26 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
   for (const e of session?.worldEntities ?? []) take({ entity: e });
 
   const cast = (sp, eye, dir, token, o) => (active() ? casts.cast(sp, eye, dir, token, o) : false);
+  const SHEET_READ_REFUSALS = new Set(/** @type {number[]} */ ([ActionReason.NO_POTION, ActionReason.NO_ITEM, ActionReason.NO_GOLD, ActionReason.NO_STANDING]));
   refuseLocalHealsWhen(active, say);
   // a finished rest: the server raises my health and magicka and says the result on the receipt - the one heal it serves, and
   // the only road for a rest indoors, where my row is a parked ghost with no percent to follow
   // THE RECEIPT LAYS THE POOLS the moment it arrives (playerHeal.js applyHealReceipt): the server's whole-point health,
   // its magicka, the fatigue it hands my own pool, the gold it took mirrored off my purse, and its numbers said
-  const lay = (rc) => applyHealReceipt(playerEntity, rc, { spendGold: (n) => deductGold(playerEntity, n), say, maxFatigueOf: maxFatigue });
+  // a served heal that raised my pools is saved at once: the router reads a stored sheet under its live pool as a loss and the next stand (the door out of a room) lowers the pool to that stale save
+  const lay = (rc, { save = true } = {}) => {
+    const h = playerEntity?.health ?? 0, m = playerEntity?.magicka ?? 0;
+    const ok = applyHealReceipt(playerEntity, rc, { spendGold: (n) => deductGold(playerEntity, n), say, maxFatigueOf: maxFatigue });
+    if (ok && save && ((playerEntity?.health ?? 0) > h || (playerEntity?.magicka ?? 0) > m)) askCheckpoint(now());
+    return ok;
+  };
   // a refused heal says why (the receipt's reason, or the general line for one with no words) - the one sayer, so the door that
   // asked says nothing of the receipt it gets back - and is counted with the swings' refusals for the host's readout
   const refusedHeal = (rc, what) => {
     if (destroyed || rc?.status !== 'REJECTED') return;
     stats.refused[rc.reason | 0] = (stats.refused[rc.reason | 0] ?? 0) + 1;
     stats.refusals.push({ reason: rc.reason | 0, what, at: Math.round(now()) });
+    if (SHEET_READ_REFUSALS.has(rc.reason | 0)) askCheckpoint(now());   // the server judged by a stored sheet older than my pack, purse or books (a bottle just bought or brewed): the save that carries them goes now, so the next ask finds them
     say(healRefusalWord(rc.reason) ?? localHealRefusal());
   };
   // the receipt comes back to the asker (a refused batch of hours is queued again there). A batch of hours the server refuses
@@ -725,6 +733,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
       const rc = await session.sendPotion({ itemId: typeof bottle?.uid === 'string' ? bottle.uid : '', recipeKey: bottle?.potionRecipeKey ?? 0 });
       if (destroyed || rc?.status !== 'APPLIED') { refusedHeal(rc, 'potion'); return false; }
       lay(rc);
+      askCheckpoint(now());   // the spent bottle is saved at once, even when no pool rose (Stamina, a full bar): a stale save would hand it back
       return true;
     } catch { return false; }
   });
@@ -743,7 +752,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
       // the receipt names the source the server served (0 for a rest or a potion): one that is not the source asked is
       // another ask's answer or a server that served something else, and lays nothing here
       if (rc.healSource > 0 && rc.healSource !== source) { stats.healMismatch = (stats.healMismatch ?? 0) + 1; console.warn('[go] a heal receipt names another source', { asked: source, served: rc.healSource }); return false; }
-      if (source !== HEAL.SPEND) lay(rc);   // a spend's answer is the pool after the price, already paid here
+      if (source !== HEAL.SPEND) lay(rc, { save: source !== HEAL.WORN && source !== HEAL.POWER });   // a spend's answer is the pool after the price, already paid here; a per-tick source rides the periodic save
       return rc;
     } catch { return false; }
   });

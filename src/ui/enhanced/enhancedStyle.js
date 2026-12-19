@@ -32,7 +32,7 @@
    this block into that page at build; the rest of the skin stays a
    string the game pays for only when a screen is mounted. */
 import { DFICON_CSS } from '../menu/menuGlyphs.js';   // MENU-ORDER (AUDIT U8): the menus' pictures, laid with this sheet
-import { PIXELIFY_FIVE_FACE, PIXEL_STACK, PIXEL_FONT_CSS } from '../pixelifyFive.js';   // FIX-D: Silkscreen's five ahead of Pixelify Sans
+import { FONT_DATA_CSS, FONT_DATA_STACK } from '../serifFonts.js';
 import { badgeCss } from '../playerBadge.js';   // ACC3c: one rule per title and per glyph, walked out of the vocabulary - the card writes a class and the skin carries the colour
 import { STONE_WORD, PLUS_CSS, PLUS_STYLE_ID, applyPlusTheme } from './enhancedPlusStyle.js';   // PLUS1: the Enhanced Plus sheet, laid over this one
 import { installPlusCursor } from '../plus/plusCursor.js';   // PLUS7: the gauntlet cursor
@@ -87,8 +87,7 @@ export const ENHANCED_TOKENS = `:root {
 
 /* ── THE FACES ──────────────────────────────────────────────
    Cormorant and Barlow Semi Condensed are the skin's display and data
-   faces, Grenze Gotisch the brand face, Jacquard 12 and Pixelify Sans the
-   pixel pair the menu is set in. All five ship under public/fonts/ and one
+   faces, Grenze Gotisch the brand face. All three ship under public/fonts/ and one
    sheet there declares them, so nothing here asks a third party for a
    face. --brand is declared in the tokens above so the menu can take the
    wordmark in one line if that is ever wanted. */
@@ -110,8 +109,6 @@ export const isRedesign = () => true;   // REDESIGN-LOCK : owner confirmed redes
    are not. Ledger A row "THE HUD LINE AS A TOAST". */
 
 export const ENHANCED_CSS = `
-/* ── FIX-D: the digit five is Silkscreen's - see ui/pixelifyFive.js */
-${PIXELIFY_FIVE_FACE}
 /* ── TOKENS ── see ENHANCED_TOKENS above */
 ${ENHANCED_TOKENS}
 /* ── MENU-ORDER: the menus' pictures (ui/menu/menuGlyphs.js), on every page this sheet is laid on - AUDIT MENU-ORDER U8: they
@@ -119,24 +116,15 @@ ${ENHANCED_TOKENS}
    that: its tabs wore no picture */
 ${DFICON_CSS}
 
-/* ── FONT3: THE GAME SPEAKS ONE FACE (Nerd-Garden-Co: "we need to ensure everything recieves our enhanced font").
-   The page's own face was --data, Barlow Semi Condensed - the LAUNCHER's - and --display, Cormorant, the menu's
-   face before PX1 made the menu pixel. PX1 and FONT1 set the pixel stack on each surface's root, so every surface
-   whose root they did not reach, and every rule under a root that named --data or --display again (the Features
-   and Overhauls panes, the About credits, the chargen skills and questions, the picked item's tier lines, the
-   death screen's words), still drew in one of the two. Root by root is the leak's own shape, so the leak is closed
-   where it starts: the body wears the whole trio and the reading pair (ui/pixelifyFive.js PIXEL_FONT_CSS), and the
-   two menu-era tokens name the pixel stack on every page this sheet is laid on. ENHANCED_TOKENS keeps its values
-   for the one page that reads them without this sheet - the site's landing page (scripts/landingHtml.mjs). --brand
-   was Grenze Gotisch, which no request has ever loaded; the skin's pixel wordmark face stands in for it. */
-:root { --data: ${PIXEL_STACK}; --display: ${PIXEL_STACK}; --brand: 'Jacquard 12', ${PIXEL_STACK}; }
+/* ── ONE FACE: the pixel layer is gone (owner, 2026-12-18); every page wears the skin's own tokens - Barlow for --data, Cormorant
+   for --display, Grenze Gotisch for --brand - declared in ENHANCED_TOKENS above and loaded by public/fonts/fonts.css. */
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--ink);
   color: var(--bone);
-  ${PIXEL_FONT_CSS}
+  ${FONT_DATA_CSS}
   font-size: 15px;
   overflow: hidden;
 }
@@ -948,7 +936,7 @@ body.draglock .wornrow, body.draglock .wornmap { touch-action: none; }
      would have come out in the page's modern sans beside a pixel-skinned
      grid. The carried tile is deliberately BIGGER than the one in the
      list (it is lifted), but it is the same face. */
-  font-family: ${PIXEL_STACK};
+  font-family: ${FONT_DATA_STACK};
 }
 /* The border has to beat the has-icon rule, which clears it - same
    specificity, later in the file, so the first cut's brass frame was
@@ -1303,7 +1291,7 @@ ${badgeCss()}
 .card .acctcode code {
   /* FONT3: THE ONE WORD NOT IN THE PIXEL FACE, on purpose. The code's alphabet is Crockford's (server-account
      password.js CODE_ALPHABET) and keeps B and 8, G and 6, S and 5, O and 0 apart as different symbols - pairs
-     Pixelify Sans draws alike at this size. A code mistyped from paper is an account lost, so the plaque names the
+     the retired pixel face draws alike at this size. A code mistyped from paper is an account lost, so the plaque names the
      launcher face outright rather than the --data token (which is the pixel stack in this sheet now). */
   font-family: 'Barlow Semi Condensed', system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: clamp(17px, 4.6vw, 23px); font-weight: 600;
   letter-spacing: 0.22em; color: var(--brass);
@@ -1867,16 +1855,16 @@ ${badgeCss()}
 
 /* ── PX1: THE PIXEL HOME (Nerd-Garden-Co) ──────────────────
    The boot menu's front face in Daggerfall's own idiom, adopted from
-   menu-pixel.html: no boxes - the list floats over the dithered night
-   (src/ui/pixelGround.js), the wordmark is pixel blackletter, and the
+   the retired pixel menu page: no boxes - the list floats over the dithered night
+   (the retired pixel sky), the wordmark is pixel blackletter, and the
    focused row wears THE CLASSIC SHADOWED-LABEL PAIR - yellow
    243,239,44 over its 93,77,12 shadow at +1,+1 (scaled x2 for the
    larger type), the idiom every native window draws. States SNAP:
    pixels do not tween, so there are no transitions in this block. */
 .px-home { position: fixed; inset: 0; overflow: hidden; background: #0a0c11;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;   /* the fi ligature - see .shell */
-  font-family: ${PIXEL_STACK}; color: #d8cfae;
-  -webkit-font-smoothing: none; }
+  font-family: ${FONT_DATA_STACK}; color: #d8cfae;
+  -webkit-font-smoothing: antialiased; }
 /* PX2: the pause face - a scrim, not the night; the paused frame is
    the ground. */
 .px-home.px-over { background: rgba(10,12,17,0.55); }   /* PX4: the game reads through */
@@ -2119,7 +2107,7 @@ ${badgeCss()}
    colours the classic grid paints (red inside the shown set, blue
    across the two — systems/controlsConfig.js's INTERNAL_DUPE_COLOR
    and CROSS_DUPE_COLOR), and the armed state. NO FACE IS DECLARED
-   HERE: the .shell and .px-win rules already put Pixelify over
+   HERE: the .shell and .px-win rules already put pixel over
    everything inside them, and a second declaration would be the drift
    FIX-D closed. */
 .ctl-key { min-width: 154px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -2270,14 +2258,12 @@ ${badgeCss()}
     border-bottom: 2px solid rgba(125,116,96,0.45); padding: 0 0 6px; }
   .px-qdetail { padding: 10px 2px 4px; }
 }
-.px-ground { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%;
-  image-rendering: pixelated; animation: px-drift 160s linear infinite alternate; }
-@keyframes px-drift { from { transform: translate(0,0) } to { transform: translate(4%,2%) } }
+.px-ground { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; }   /* the pixel sky is gone: an empty slot (the redesign's fog fills it) */
 .px-vignette { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(95% 95% at 50% 45%, transparent 60%, rgba(0,0,0,0.5) 100%); }
 .px-stage { position: relative; height: 100%; display: flex; flex-direction: column;
   align-items: center; justify-content: center; padding: 24px; }
-.px-wordmark { font-family: 'Jacquard 12', var(--brand); font-weight: 400; margin: 0;
+.px-wordmark { font-family: var(--brand); font-weight: 400; margin: 0;
   font-size: 96px; line-height: 1; text-align: center;
   text-shadow: 4px 4px 0 rgba(0,0,0,0.7); }
 /* INTRO2: one supplied wordmark, at its natural aspect ratio. BR4: it
@@ -2285,7 +2271,7 @@ ${badgeCss()}
    erase its black outlines and the ONLINE lettering. */
 .brand-home { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
 .brand-home:focus-visible { outline: 2px solid var(--brass); outline-offset: 6px; }
-.px-wordmark small { display: block; font-family: ${PIXEL_STACK};
+.px-wordmark small { display: block; font-family: ${FONT_DATA_STACK};
   font-size: 16px; letter-spacing: 0.5em; text-indent: 0.5em;
   text-transform: uppercase; color: #9c937d; margin-top: 8px;
   text-shadow: 2px 2px 0 rgba(0,0,0,0.7); }
@@ -2421,7 +2407,7 @@ ${badgeCss()}
   font-size: 12px; letter-spacing: 0.04em; color: #9d957f;
 }
 /* SUPPORT1: ON THE FRONT DOOR THE CAPTION IS BOUNDED IN PIXELS. Its two lines' 14ch and 22ch are the font's - up to
-   158px in Pixelify Sans - and a reach that is the font's cannot be the band's (THE CORNERS' BAND, below). 140px keeps
+   158px in the retired pixel face - and a reach that is the font's cannot be the band's (THE CORNERS' BAND, below). 140px keeps
    "No character yet" whole (123px) and holds the mark's reach to 234px, so the band ended at 1007 under BR4's 540px
    mark and a 1024x768 door still fit without a scroll (BR5's 321px mark ends it at 788); a character's longer line
    ends in its ellipsis three letters sooner. */
@@ -2825,15 +2811,15 @@ html.plus-pad-prompts-visible .px-over > .px-stage:not(.px-acctstage):not(.px-ti
    so it wins the ties, and it moves NO geometry - the 44px targets
    AUDIT F1's tap probe measures, the phone sheet, the second-tap
    gesture and the dot all keep their sizes and their laws. */
-.shell { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
-  /* U63 (found on the site, which wears the same face): Pixelify Sans
+.shell { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
+  /* U63 (found on the site, which wears the same face): the retired pixel face
      ships an fi LIGATURE whose glyph reads as a capital A - "files"
      renders "Ales", "first" renders "Arst", "Difficulty" renders
      "DifAculty". Every enhanced screen is set in this face, so the
      ligatures go off at the root of both faces. */
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; }
 .shell button { transition: none; border-radius: 0; }
-.shell .brand h1 { font-family: 'Jacquard 12', var(--brand); font-weight: 400;
+.shell .brand h1 { font-family: var(--brand); font-weight: 400;
   letter-spacing: 0.02em; text-shadow: 2px 2px 0 rgba(0,0,0,0.7); }
 .shell .railbtn { letter-spacing: 0.12em; text-transform: uppercase;
   text-shadow: 2px 2px 0 rgba(0,0,0,0.7); }
@@ -2926,8 +2912,8 @@ html.plus-pad-prompts-visible .px-over > .px-stage:not(.px-acctstage):not(.px-ti
    family; the conversation on the left, the topics on the right, the
    player-says line and ASK along the foot. On a phone the two columns
    stack and the panel takes the width. */
-.talk-shell { position: absolute; inset: 0; font-family: ${PIXEL_STACK}; color: #d8cfae;
-  -webkit-font-smoothing: none; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; }
+.talk-shell { position: absolute; inset: 0; font-family: ${FONT_DATA_STACK}; color: #d8cfae;
+  -webkit-font-smoothing: antialiased; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; }
 .talk-shell .talk-panel { position: absolute; left: 50%; bottom: max(16px, 3dvh); transform: translateX(-50%);
   width: min(1080px, 96vw); height: min(440px, 52dvh); background: rgba(10,12,17,0.84); }
 .talk-head { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px;
@@ -3012,13 +2998,13 @@ html.plus-pad-prompts-visible .px-over > .px-stage:not(.px-acctstage):not(.px-ti
    Nerd-Garden-Co's reference is ESO's Clean UI - a compass across the top, the
    target named beneath it, three vitals along the bottom and the
    effects under those - read back in this arc's own language: square
-   2px frames, the Pixelify face, brass and bone, the classic shadowed
+   2px frames, the pixel face, brass and bone, the classic shadowed
    pair for what is live, and states that SNAP.
 
    IT IS A READOUT. pointer-events none everywhere, because nothing
    here is pressed; the game is underneath and stays reachable. */
 .hud { position: fixed; inset: 0; z-index: 4; pointer-events: none;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: #d8cfae; text-shadow: 2px 2px 0 rgba(0,0,0,0.85);
   /* PX30c: ONE variable the whole HUD reads, so a scale change moves
@@ -3702,7 +3688,7 @@ ${paceControlsCss('tview')}
 .hudmid { position: fixed; left: 50%; top: var(--hudmid-top, 73%); transform: translateX(-50%) scale(var(--hud-scale, 1));
   transform-origin: top center; z-index: 4; pointer-events: none; text-align: center;
   width: max-content; max-width: calc(min(680px, 86vw) / var(--hud-scale, 1)); font-size: 15px; letter-spacing: 0.04em;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: rgb(243,239,44); text-shadow: 2px 2px 0 rgb(93,77,12); }
 /* AUDIT FONT3 F4: THE PRISON'S LINE is the prison screen's, not the HUD's - it rides the native panel (its size is the
@@ -3720,7 +3706,7 @@ ${paceControlsCss('tview')}
 .hudstatus { position: fixed; left: calc(8px + var(--ui-pillar, 0px) + env(safe-area-inset-left, 0px));   /* RETRO-UI */
   top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 4; pointer-events: none;
   max-width: min(420px, 60vw); font-size: 13px; letter-spacing: 0.04em;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: #e0b070; text-shadow: 2px 2px 0 rgba(0,0,0,0.85); }
 
@@ -4426,7 +4412,7 @@ ${paceControlsCss('tview')}
    the chosen arm in the gold pair with its flanking diamonds. */
 .px-dial { position: fixed; inset: 0; z-index: 14; background: rgba(10,12,17,0.4);
   display: grid; place-items: center; grid-template-rows: 1fr auto;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; color: #d8cfae;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; color: #d8cfae;
   opacity: 0; backdrop-filter: blur(0px) saturate(100%);
   -webkit-backdrop-filter: blur(0px) saturate(100%);
   transition: opacity 0.22s steps(5, end), backdrop-filter 0.22s steps(5, end),
@@ -4515,7 +4501,7 @@ ${paceControlsCss('tview')}
    four-fifths), gold. */
 .pack-shell { position: absolute; inset: 0; z-index: 1; background: rgba(10,12,17,0.45);
   display: grid; place-items: center;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; color: #d8cfae;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; color: #d8cfae;
   opacity: 0; backdrop-filter: blur(0px) saturate(100%); -webkit-backdrop-filter: blur(0px) saturate(100%);
   transition: opacity 0.22s steps(5, end), backdrop-filter 0.22s steps(5, end),
     -webkit-backdrop-filter 0.22s steps(5, end); }
@@ -4535,11 +4521,11 @@ ${paceControlsCss('tview')}
 .hitnum { position: absolute; left: 50%; top: 42%;
   transform: translate(calc(-50% + var(--dx, 0px)), 0);
   /* HN1b (Nerd-Garden-Co, from a three-face comparison: "the middle") - the numbers
-     are set in the enhanced skin's own face, Pixelify Sans, unsmoothed
+     are set in the enhanced skin's own face, the retired pixel face, unsmoothed
      like every other pixel glyph on the HUD. Cormorant was the serif
-     odd one out; Jacquard 12 crits were unmistakable and unreadable in
+     odd one out; the retired blackletter crits were unmistakable and unreadable in
      the half second a number lives. */
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-size: calc(26px * var(--hud-scale, 1)); font-weight: 600;
   letter-spacing: 0.04em; color: #e6dcb8; text-shadow: 2px 2px 0 rgba(0,0,0,0.9), 0 0 6px rgba(0,0,0,0.6);
   animation: hitnum-rise var(--rise, 950ms) cubic-bezier(0.2, 0.7, 0.3, 1) forwards; will-change: transform, opacity; }
@@ -5278,7 +5264,7 @@ ${paceControlsCss('tview')}
   transform: translateX(-50%);
   z-index: 6; display: none; min-width: 190px; max-width: ${PLAQUE_MAX_W}px; --wp-pad-x: 14px; padding: 10px var(--wp-pad-x);
   background: rgba(10,12,17,0.9); border: 2px solid #7d7460; pointer-events: none;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; color: #d8cfae;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; color: #d8cfae;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   text-shadow: 2px 2px 0 rgba(0,0,0,0.85); }
 .wplaque.on { display: block; }
@@ -5529,12 +5515,12 @@ ${tierMarkCss({ wash: (k) => TIER_MARKS[k], washAlpha: 0.2, edge: '#0b0805', sel
 
 /* ── PX18: THE WORLD MAP WEARS THE PIXELS ── the held map's chrome
    (the sprite IS the picture; the label, the search, the card and the
-   foot float over it) joins the family: Pixelify chrome, 2px frames,
+   foot float over it) joins the family: pixel chrome, 2px frames,
    the gold pair on the hand, glass panels at the established scrims,
    the travel card in the pack's plaque language. The ink on the sheet
    and every travel law underneath are untouched. */
-#enhanced-travelmap, .hmroot { font-family: ${PIXEL_STACK};
-  -webkit-font-smoothing: none; color: #d8cfae; }
+#enhanced-travelmap, .hmroot { font-family: ${FONT_DATA_STACK};
+  -webkit-font-smoothing: antialiased; color: #d8cfae; }
 .hmroot button { transition: none; border-radius: 0; }
 .hmtop { background: linear-gradient(rgba(10,12,17,0.55), rgba(10,12,17,0)); }
 .hmlabel { font-family: inherit; letter-spacing: 0.18em; text-indent: 0.18em;
@@ -5908,7 +5894,7 @@ ${tierMarkCss({ wash: (k) => TIER_MARKS[k], washAlpha: 0.2, edge: '#0b0805', sel
   position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%);
   z-index: 4; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   text-shadow: 2px 2px 0 rgba(0,0,0,0.85);
   max-width: min(560px, 92vw);
@@ -5997,7 +5983,7 @@ button.lv-note.lv-clickable:hover, button.lv-note.lv-clickable:focus-visible {
   z-index: 31; pointer-events: none;
   display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
   max-width: min(520px, 70vw); max-height: 90vh; overflow: hidden;
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: #d8cfae; text-shadow: 2px 2px 0 rgba(0,0,0,0.85);
 }
@@ -6095,7 +6081,7 @@ button.lv-note.lv-clickable:hover, button.lv-note.lv-clickable:focus-visible {
   /* AUDIT GUIDE U9: the toast's own plate (0.82) - at 0.6 the dim rows fell under 4.5:1 over a bright sky or snow */
   background: linear-gradient(90deg, rgba(10,12,17,0) 0%, rgba(10,12,17,0.82) 32%);
   border-right: 3px solid rgba(192,138,62,0.75);
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: #d8cfae; text-shadow: 2px 2px 0 rgba(0,0,0,0.85);
   /* AUDIT GUIDE U8: where the compass ends at the HUD's own scale (ui/quest/questTracker.js copies --hud-scale here) - the
@@ -6168,7 +6154,7 @@ body:has(.travelpanel-junction.show) .qtrack { visibility: hidden; }
   box-sizing: border-box; min-width: min(340px, 88vw); max-width: min(520px, 88vw);
   padding: 14px 20px 10px 18px;
   background: rgba(10,12,17,0.92); border: 2px solid rgba(125,116,96,0.6); border-left: 4px solid var(--brass);
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   color: #d8cfae; text-shadow: 2px 2px 0 rgba(0,0,0,0.85);
 }
@@ -6207,7 +6193,7 @@ body:has(.travelpanel-junction.show) .qtrack { visibility: hidden; }
 }
 
 /* ── LV1: THE ASCENSION ── the level-up window, on the sky the enhanced
-   skin already stands on (ui/pixelGround.js). Nerd-Garden-Co's brief: Skyrim's
+   skin already stands on (the retired pixel sky). Nerd-Garden-Co's brief: Skyrim's
    level-up screen "in our own constellation vision".
 
    THE LAYOUT IS A COLUMN AND NOT A WINDOW. Every other enhanced screen

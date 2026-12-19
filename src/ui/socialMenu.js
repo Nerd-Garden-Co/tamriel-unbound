@@ -27,7 +27,7 @@
 //
 // Not a DFU member: Daggerfall Unity has no other players, no friends and no parties. Ledger A row (ONLINE).
 import { isTextEntryTarget } from './input.js';
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from './pixelifyFive.js';   // FONT1: the enhanced skin's own face, unsmoothed, with Silkscreen's five
+import { FONT_DATA_CSS } from './serifFonts.js';
 import { noteFirstUse } from '../systems/tutorials.js';
 import { t } from '../systems/textManager.js';   // TUT1: the first touch of a system pops its tutorial page
 
@@ -47,10 +47,10 @@ export const SOCIAL_MENU_STYLE_ID = 'dagger-peermenu-style';
  *  One surface, one prefix - and test/ui/soc5_interact.test.js parses both CSS strings and pins the intersection empty.
  *  The style id moved with it, because two ids that differ only in spelling are the next thing to collide. */
 export const SOCIAL_MENU_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 .dfpeer { position: fixed; left: 50%; top: 52%; transform: translate(-50%, 0); z-index: 6; display: none;
   min-width: 208px; max-width: min(320px, calc(100vw - 28px)); pointer-events: none;
-  ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfpeer[data-state="open"] { display: block; }
 /* the CARD takes the pointer, not the root - ui/chatPanel.js's own split, so a gap around the box is still the world's */
 .dfpeer-card { pointer-events: auto; background: rgba(14, 16, 19, .9); border: 1px solid var(--iron, #2b323b); border-radius: 6px;

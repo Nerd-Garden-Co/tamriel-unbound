@@ -5,6 +5,8 @@ import { allyCastable } from '../systems/allyCast.js';
 import { pickTouchTarget, missileHitsFoe, sphereOverlapsCapsule, sweepFoes, EXPLOSION_RADIUS, MISSILE_SPEED, MISSILE_LIFESPAN_S, MISSILE_COLLIDER_RADIUS } from '../systems/spellcast.js';
 import { enemyControllerHeight } from '../characters/enemy/enemyAnchor.js';
 import { CAST_REASON } from '../net/goGateway.js';
+import { ActionReason } from '../net/goGatewaySchema.js';
+import { silencedText } from '../systems/mysticism.js';
 import { t, localizedText } from '../systems/textManager.js';
 import { feelOf, RECEIPT_REASON } from './serverFoesFeel.js';
 import { classicEnchantmentType, ENCHANTMENT_TYPES } from '../systems/enchantments.js';
@@ -17,6 +19,7 @@ const SERVER_STATS = new Set(['strength', 'agility', 'luck', 'speed', 'willpower
 export const servesOutcome = (a) => SERVER_KINDS.has(a?.kind) || (a?.kind === 'fortifyAttribute' && SERVER_STATS.has(a.stat));
 export const FLAG_KEPT_CUT = 0x80;
 const SENT_MAX = 64;
+const KNOWN_REASONS = new Set([...Object.values(ActionReason), CAST_REASON.SILENCED]);
 const FLIGHT_M = MISSILE_SPEED * MISSILE_LIFESPAN_S;
 
 // the server's book is the save's, projected in this order
@@ -208,10 +211,12 @@ export function createServerCasts({ session, playerEntity = null, foes, say = ()
   }
   function wordFor(c, status, reason, r) {
     if (status !== 'REJECTED') return null;
+    if (reason === CAST_REASON.SILENCED) return silencedText();   // a foe's Silence held on me: DFU's own line, the one the local gate says
     if (c.mate && reason !== CAST_REASON.NO_MAGICKA) return null;   // the gift already landed on the mate's screen
     if (reason === CAST_REASON.NO_MAGICKA) return localizedText('youDontHaveTheSpellPoints', "You don't have the spell points.");
     if (reason === CAST_REASON.NO_SPELL && c.item) return t('net.go.foe.noItem', 'The realm does not know that item yet.');   // every item's refusal is NO_SPELL: most often a piece my last checkpoint did not carry
     if (reason === CAST_REASON.NO_SPELL) return c.range === 0 ? null : t('net.go.foe.noSpell', 'The realm does not know that spell yet.');   // a self-cast's is silent: the book reaches the server with the next checkpoint
+    if (reason > 0 && !KNOWN_REASONS.has(reason)) return t('net.go.foe.castRefused', 'The realm refused that cast.');   // a word this client has no line for: one generic line, never silence
     if (c.range === 0 || c.gift || reason === RECEIPT_REASON.WITHHELD) return null;
     return feelOf(r).word;
   }

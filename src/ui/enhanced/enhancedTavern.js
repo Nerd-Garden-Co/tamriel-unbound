@@ -33,7 +33,7 @@ import { SOUND } from '../../systems/soundClips.js';
 import { macroRows } from '../guildServiceWindows.js';
 import { totalGoldAmount, deductGold } from '../../systems/court.js';
 import { dayOfYearFromMinutes } from '../../systems/gameDate.js';
-import { OWN_TIME_ROOM, OWN_TIME_ROOM_NOTE, INN_LEASE_CODE, innLeaseRow, innBedRows, innFullLines, innOfferLines, innYoursLines, innTakeLines, innWaitText, innLetBeds, nightDoorOf, nightOutcome, seatNightHere } from '../tavernWindow.js';   // LIVED1: the offer's own-time row, one home for its words; the leased beds' rows and words, one home for both skins
+import { OWN_TIME_ROOM, OWN_TIME_ROOM_NOTE, INN_LEASE_CODE, innLeaseRow, innNoBedLine, innBedRows, innFullLines, innOfferLines, innYoursLines, innTakeLines, innWaitText, innLetBeds, nightDoorOf, nightOutcome, seatNightHere } from '../tavernWindow.js';   // LIVED1: the offer's own-time row, one home for its words; the leased beds' rows and words, one home for both skins
 import { HOUSING_TEXT } from '../../systems/housing/housingText.js';
 import { t } from '../../systems/textManager.js';
 import {
@@ -364,11 +364,15 @@ function mainButtons() {
     b.onclick = () => { close(); r.action(); };
     house.push(b);
   }
-  const lease = innLeaseRow(deps.inn?.());
+  const door = deps.inn?.();
+  const lease = innLeaseRow(door);
   if (lease) {
     const b = el('button', 'act tavern-act tavern-house tavern-inn', String(lease.label).replace(/^[A-Z0-9]+ - /, ''));
     b.onclick = openBeds;
     house.push(b);
+  } else {
+    const noBed = innNoBedLine(door?.board?.() ?? null);
+    if (noBed) house.push(el('p', 'px-note', noBed));
   }
   wrap.append(room, talkBtn, food, pack, exit);
   food.after(...house);   // TUO-GUILDS: the house's rows beside the food, ahead of the packs

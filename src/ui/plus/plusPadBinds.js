@@ -27,7 +27,7 @@ import {
 } from './plusPad.js';
 import { hdGlyphSvg, hdGlyphName } from '../padGlyphsHD.js';
 import { padFamily } from '../padGlyphs.js';
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 
 /** The rebindable rows. `sec` is the secondary-dict action, `ui` the joystick-UI action; a row with both keeps them
  *  on one button (B: the pack in the world, Back in a window). `keep` rows cannot be left unbound. */
@@ -138,7 +138,7 @@ export function plusPadLegend(store, { crossbar = crossbarInForce() } = {}) {
 const HOST_ID = 'enhanced-padbinds';   // `enhanced-` - the poller counts it as a window (gamepadInput.js domWindowUp)
 const CSS = `
 .pbind { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center; padding: 12px;
-  background: rgba(0,0,0,0.45); font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; color: #e6dec6; }
+  background: rgba(0,0,0,0.45); font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; color: #e6dec6; }
 .pbind > .card { width: min(640px, 96vw); max-height: 92vh; overflow: auto; margin: 0; padding: 14px 16px 12px;
   border: 2px solid #7d7460; background: #15181e; display: flex; flex-direction: column; gap: 10px; }
 .pbind h2 { margin: 0; text-align: center; font-size: 18px; font-weight: normal; color: #efe8d6; letter-spacing: 0.06em; }

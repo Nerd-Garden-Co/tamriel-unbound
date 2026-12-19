@@ -42,7 +42,7 @@ import { localizedStrings } from './textManager.js';   // L10N3d: DFU's Internal
 import { hoodCapable, hoodUp } from './survival/temperature.js';   // HOOD-SAID: the one hood law, for toggleHood
 import { sandPotionRefusal } from './arena/arenaKit.js';   // AUDIT ARENA-LADDER: no potion on the sand
 import { potionBundle } from './potions.js';
-import { isHealHealth, isHealFatigue, isHealSpellPoints, isRegenerate, isRegenerateSpellPoints } from './effects.js';
+import { restoresMe, serverServesAllPotions, withoutRestoring } from './potionGate.js';
 import { localHealsRefused, localHealRefusal, serverPotionStands, askServerPotion } from './playerHeal.js';
 
 /** THE ARMS WHOSE DESTINATION WINDOW THE PORT HAS NOT BUILT, named so a use
@@ -81,8 +81,8 @@ export { isLightSource, isPotion } from './item/itemKinds.js';
 export const isPotionRecipe = (it) => it?.group === 'MiscItems' && it.templateIndex === TEMPLATES.Potion_recipe;
 // online the server raises my health, magicka and fatigue only for a heal it serves: a bottle that restores any of them is
 // asked of the server (askServerPotion) and spent only when it answers served; with no server to ask it stays in the pack
-const restoresMe = (e) => isHealHealth(e) || isHealFatigue(e) || isHealSpellPoints(e) || isRegenerate(e) || isRegenerateSpellPoints(e);
-const potionRestoresOnline = (item) => localHealsRefused() && !!potionBundle(item.potionRecipeKey ?? 0)?.effects.some(restoresMe);
+// SERVE_ALL: a server that says it serves every recipe is asked about every potion (it lays the buffs, cures and concealment as held rows)
+const potionRestoresOnline = (item) => { if (!localHealsRefused()) return false; const b = potionBundle(item.potionRecipeKey ?? 0); return !!b && (serverServesAllPotions() || b.effects.some(restoresMe)); };
 /** IsParchment (:360-363). */
 export const isParchment = (it) => it?.group === 'UselessItems2' && it.templateIndex === TEMPLATES.Parchment;
 /** IsClothing (:368-371). */
@@ -352,7 +352,7 @@ export function useItem(item, collection, {
 
   // AUDIT ARENA-LADDER: the sand's kit law - no potion in a bout of one's own, and the bottle is kept (systems/arena/arenaKit.js)
   else if (isPotion(item) && sandPotionRefusal()) out = { kind: 'refused', refused: true, text: sandPotionRefusal() };
-  else if (isPotion(item) && potionRestoresOnline(item)) out = serverPotion(item, collection, onDrank);
+  else if (isPotion(item) && potionRestoresOnline(item)) out = serverPotion(item, collection, onDrank, drinkPotion);
 
   else if (isPotion(item)) {
     // DrinkPotion + RemoveOne. AUDIT 22 F5: RemoveOne takes THIS
@@ -477,16 +477,24 @@ const _drinking = new Set();   // the bottles whose drink the server has not ans
 
 /** A restorative bottle drunk online: ask the server, and take one bottle out of THIS record only when it says served.
  *  With no server to ask, the bottle stays and the line is said. The answer comes later: `onDrank(served, text)`. */
-function serverPotion(item, collection, onDrank) {
+function serverPotion(item, collection, onDrank, drinkPotion) {
   if (!serverPotionStands()) return { kind: 'refused', refused: true, text: localHealRefusal() };
   if (_drinking.has(item)) return { kind: 'drinking', text: USE_PENDING.potion };
   _drinking.add(item);
   askServerPotion(item).then((served) => {
     _drinking.delete(item);
     if (served && collection) removeOneRecord(collection, item);
+    if (served) drinkTheRest(item, drinkPotion);   // the server laid the heal (and, on SERVE_ALL, its rows); the client's own copy of the rest (HUD, local law) is laid here, never the heal twice
     onDrank?.(!!served, served ? USE_PENDING.potion : null);   // a refusal's line is the host's, said as the receipt came
   }, () => { _drinking.delete(item); onDrank?.(false, localHealRefusal()); });
   return { kind: 'drinking', text: null };
+}
+
+/** The non-restoring effects of a served bottle (a buff, Purification's cure disease and invisibility), drunk here through the one cast engine on
+ *  a filtered copy of the bundle: the heal the server laid is not laid twice, and a cure tells the server as the potion's cure. */
+function drinkTheRest(item, drinkPotion) {
+  if (!drinkPotion || !potionBundle(item.potionRecipeKey ?? 0)?.effects.some((e) => !restoresMe(e))) return;
+  withoutRestoring(() => drinkPotion(item.potionRecipeKey ?? 0, Number.isInteger(item.potent) ? item.potent : 0));
 }
 
 /** ItemCollection.RemoveOne over the port's list: decrement THIS

@@ -17,11 +17,23 @@
 // watchman the owner names): every door passes them by, and their own blasts and shafts pass by the player and each
 // other (hostMagic.js). A summoned daedra or a quest's companion keeps DFU's own friendly fire.
 
+import { getBool } from '../systems/settings/settings.js';   // FRIENDLY-FIRE GUARD: the one opt-in, MeleeAttackFriendlyProtection
+
 /** Whether `t` (a pool's foe) is a shipmate: an ally of the player's, alive, on a ship's deck. */
 export const isShipmate = (t) => !!t && (t.deckBoat != null || t.shipmate === true) && !t.dead && t.entity?.team === 'PlayerAlly';
 
-/** Whether the player's own harm passes `t` by: a town's defender, or a shipmate. */
+/** FRIENDLY-FIRE GUARD: a live PlayerAlly (an event's Knight, a quest's ally, a summon) the player's harm never reaches - not even
+ *  alone in reach - unless the player turned MeleeAttackFriendlyProtection off (the one existing opt-in). */
+export const isProtectedAlly = (t, protection = getBool('MeleeAttacks', 'MeleeAttackFriendlyProtection')) => !!t && protection && !t.dead && t.entity?.team === 'PlayerAlly';
+
+/** Whether the swing, shaft, spell or lock-on passes `t` by: a shipmate always, any other ally while the protection stands. */
+export const spareAllyFromPlayer = (t) => isShipmate(t) || isProtectedAlly(t);
+
+/** Whether the player's own harm passes `t` by: a town's defender or a shipmate (a pickpocket's mark test reads this alone). */
 export const sparedByPlayer = (t) => !!t && (t.defender === true || isShipmate(t));
+
+/** FRIENDLY-FIRE GUARD: whether the player's blow, shaft, spell, torch or charge passes `t` by - sparedByPlayer, or any protected ally. */
+export const sparedFromHarm = (t) => sparedByPlayer(t) || isProtectedAlly(t);
 
 /** ARENA-TEAMS (FIELD BUGS Discord: "The multiple npc arena fights will target each other despite being
  *  on the same team"): two fighters of ONE bout on ONE side (characters/enemy/enemyTargets.js boutGate's `entity.bout`) - the

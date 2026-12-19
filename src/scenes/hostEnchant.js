@@ -32,7 +32,7 @@ import { seasonAt, SEASONS, lunarPhasesFromMinutes, LUNAR_PHASES } from '../syst
 import { placeFoeFreely } from '../systems/quest/sceneMount.js';   // B1: CreateFoe's raycast ring
 import { placeFoeEnv, entityOccupancy, heldSpots, holdSpotWhile } from './quest/questFoeHost.js';   // the held spots' one home
 import { ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
-import { sparedByPlayer } from '../combat/friendlyFire.js';   // AUDIT NAV2 F55: who the drain passes by
+import { sparedFromHarm } from '../combat/friendlyFire.js';   // AUDIT NAV2 F55: who the drain passes by
 
 /** The law REFUSES a spot DFU would have rejected - no floor under it,
  *  something already there, too close to the wall the ray found - and
@@ -224,7 +224,7 @@ export function createEnchantCtx({
           // Whether the player's own harm passes this body by (a town's defender, a shipmate): the vampiric drain
           // skips it and the scans count it as ever. The drain's word rides to the host's sink, since it is no attack
           // of the player's.
-          spared: sparedByPlayer(f),
+          spared: sparedFromHarm(f),
           hurt: (n, o) => foeSinks(f).hurt?.(n, o),
         }));
     },

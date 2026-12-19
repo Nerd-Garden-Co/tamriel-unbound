@@ -36,7 +36,7 @@
 // and the cart off DFU's General Store.
 //
 // Pure: no DOM, no renderer, no clock. Not a DFU member. Ledger A (SHIPYARDS).
-import { HULL_NAMES, HULL_PRICES } from './comeSailAway/comeSailAwayHulls.js';
+import { HULL_NAMES, HULL_PRICES, hullAskValue } from './comeSailAway/comeSailAwayHulls.js';
 import { isModHeld } from './modSettings.js';
 import { t } from './textManager.js';
 import { mintDeed, mintParts, BOAT_PARTS_TEMPLATE, BOAT_DEED_TEMPLATE } from './comeSailAway/comeSailAwayItems.js';
@@ -44,6 +44,7 @@ import { YARD_QUALITY, YARD_PRICE_INDEX } from './merchantYards.js';
 import { calculateCost } from './shopStock.js';
 import { getTradePrice } from './tradeModes.js';
 import { rulesetRows } from './rulesetRows.js';
+import { isOnlinePage } from './online/onlineLane.js';
 import { upgradeCost, UPGRADE_LINES, UPGRADE_TIERS } from './fleet.js';
 import { hullBuild, batteriesOf } from './naval/navalShips.js';
 import { playerCrewCount } from './naval/crewLife.js';
@@ -110,11 +111,14 @@ export function shipWorth(rec, hullShare = 1) {
   return Math.max(1, Math.round((value + refitGold(rec) * REFIT_RESALE) * k));
 }
 
+/** The figure the counter prices hull `hull` from - online her tier (comeSailAwayHulls.js HULL_ONLINE_PRICES), offline her table; her deed's value and buyback stay HULL_PRICES. Pure. */
+export const hullAskBase = (hull, online = isOnlinePage()) => hullAskValue(hull, online) ?? 0;
+
 /** What the shipyard asks for a ship worth `value` - the counter's buying law at its quality and index, `skills` the
  *  buyer's live Mercantile and Personality. Pure. */
-export function shipBuyPrice(value, skills, tunables = rulesetRows()) {
+export function shipBuyPrice(value, skills, tunables = rulesetRows(), online = isOnlinePage()) {
   const pieces = 1;   // a ship is one piece (FB0929's floor: a gold a piece)
-  return getTradePrice('Buy', calculateCost(Math.max(0, value), SHIPYARD_QUALITY, SHIPYARD_PRICE_INDEX), SHIPYARD_QUALITY, skills, pieces, false, { tunables });
+  return getTradePrice('Buy', calculateCost(Math.max(0, value), SHIPYARD_QUALITY, SHIPYARD_PRICE_INDEX), SHIPYARD_QUALITY, skills, pieces, false, { tunables, online });
 }
 /** What the shipyard pays for a ship of `worth` (shipWorth's) - the counter's selling law (online, the ruleset's share of the least ask
  *  at most). Pure. */

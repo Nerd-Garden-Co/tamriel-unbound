@@ -565,7 +565,7 @@ function splitSelectors(prelude) {
   out.push(prelude.slice(at).trim());
   return out.filter(Boolean);
 }
-const PIXEL_FACE = /'Pixelify Five',\s*'Pixelify Sans'|'Pixelify Sans'|"Pixelify Sans"|var\(--(display|data|brand)\)|'Cormorant'|'Barlow Semi Condensed'|'Grenze Gotisch'/;
+const SKIN_FACE = /var\(--(display|data|brand)\)|'Cormorant'|'Barlow Semi Condensed'|'Grenze Gotisch'/;
 const important = (v) => (/!important\s*$/.test(v) ? ' !important' : '');
 const bare = (v) => v.replace(/\s*!important\s*$/, '');
 
@@ -576,10 +576,10 @@ export function sayRule(block, { state = false } = {}) {
   let yellowEdge = null;
   for (const { prop, value } of decls(block)) {
     const imp = important(value), v = bare(value);
-    if ((prop === 'font-family' || prop === 'font') && PIXEL_FACE.test(v)) {
+    if ((prop === 'font-family' || prop === 'font') && SKIN_FACE.test(v)) {
       // `font` shorthand: its size (and line height, weight, style) stand, its family list is the pack's face
-      face.push(`${prop}: ${prop === 'font' ? `${v.slice(0, v.search(PIXEL_FACE)).trimEnd()} ${GRIMOIRE_STACK}`.trim() : GRIMOIRE_STACK}${imp}`);
-      if (prop === 'font-family') face.push('-webkit-font-smoothing: none', 'font-synthesis: none', 'font-variant-ligatures: normal');
+      face.push(`${prop}: ${prop === 'font' ? `${v.slice(0, v.search(SKIN_FACE)).trimEnd()} ${GRIMOIRE_STACK}`.trim() : GRIMOIRE_STACK}${imp}`);
+      if (prop === 'font-family') face.push('-webkit-font-smoothing: antialiased', 'font-synthesis: none', 'font-variant-ligatures: normal');
     } else if (prop === 'text-transform' && /uppercase/.test(v)) face.push(`text-transform: none${imp}`);
     else if (prop === 'font-size') {
       const m = /^([\d.]+)px$/.exec(v);
@@ -655,7 +655,7 @@ export function inkCss(css) {
 // ── THE FACE ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 export const faceCss = (url = grimoireFontUrl()) => `
 @font-face { font-family: '${GRIMOIRE_FAMILY}'; src: url("${url}") format('truetype'); font-display: swap; }
-${G} { --display: ${GRIMOIRE_STACK}; --data: ${GRIMOIRE_STACK}; --brand: ${GRIMOIRE_STACK}; -webkit-font-smoothing: none; font-synthesis: none; }
+${G} { --display: ${GRIMOIRE_STACK}; --data: ${GRIMOIRE_STACK}; --brand: ${GRIMOIRE_STACK}; -webkit-font-smoothing: antialiased; font-synthesis: none; }
 ${G} body, ${G} .hud, ${G} #enhanced-menu, ${G} .shell, ${G} .px-win { font-family: ${GRIMOIRE_STACK}; }`;
 
 // ── THE KIT ──────────────────────────────────────────────────────────────────────────────────────────────────────────

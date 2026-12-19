@@ -39,7 +39,7 @@
 import { closeOnOutsideTap } from '../enhanced/enhancedOverlays.js';
 import { overlayAction } from '../input.js';
 import { injectEnhancedStyle, injectEnhancedFonts } from '../enhanced/enhancedStyle.js';
-import { PIXEL_FONT_CSS } from '../pixelifyFive.js';
+import { FONT_DATA_CSS } from '../serifFonts.js';
 import { FRAME_TONES } from '../enhanced/enhancedFrame.js';
 import { injectNavalKit } from './navalHud.js';
 
@@ -50,7 +50,7 @@ const T = FRAME_TONES;
 
 export const NAVAL_PLUNDER_CSS = `
 .dfnaval-shell { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center; padding: 16px;
-  background: rgba(4,5,7,0.42); ${PIXEL_FONT_CSS} color: #d8cfae; }
+  background: rgba(4,5,7,0.42); ${FONT_DATA_CSS} color: #d8cfae; }
 .dfnaval-win { width: min(660px, 96vw); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; border: 2px solid ${T.stoneLit};
   background: ${T.ground}; }
 .dfnaval-winhead { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-bottom: 2px solid rgba(5,6,8,0.6); }

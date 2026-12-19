@@ -4,7 +4,7 @@
 // named target bar under it, three vitals along the bottom, and the
 // effects beneath them (UI3: a widget of their own now, ui/hud/hudStatus.js). This is that reading in the pixel language
 // this arc has built - the same Bayer-dithered ground, the same
-// Pixelify face, the same brass and bone and the classic shadowed
+// pixel face, the same brass and bone and the classic shadowed
 // pair, the same square 2px frames, and states that SNAP.
 //
 // IT IS A READOUT, NOT A WINDOW. Nothing here takes a click, nothing

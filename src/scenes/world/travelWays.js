@@ -59,7 +59,7 @@ import { needsDangerNow } from './hero.js';
 import { setJourneyProbe } from '../../net/travelHint.js';
 
 export function makeTravelWays(cx) {
-  setJourneyProbe(() => !!cx.travelOptions?.isTravelActive);   // every walked journey is Travel Options' (the map's, the Overworld's, the party's): the Go lane waits for its end
+  setJourneyProbe(() => !!cx.travelOptions?.isTravelActive || (cx.tvWalking ?? 0) > 0);   // every walked journey is Travel Options' (the map's, the Overworld's, the party's), and so is the keys' travel under the Overworld (x60 / x100 strides the server's pace law cannot judge): the Go lane waits for its end
   const { TEST_GODMODE, _townOfMapId, built, cam, chapterSheet, hallBook, homeLayoutsOnline, itHere, locationIndex, mapDict, maps, motherlodeBook, params, player, playerTravelOrigin, playerTravelPixel, profBook, refreshTravelOptionsSettings, regionHubs, seatBook, seatHere, state, teleportTo, terrainGen, townTalk, travelOriginMapId, travellerBook, tvSeaY, walkMode, weaponRig } = cx;
 
   /**

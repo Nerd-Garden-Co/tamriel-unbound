@@ -165,7 +165,7 @@ import { PARTY_GREEN_CSS } from '../net/social.js';   // CHAT-CHAN: the Party ta
 import { SHORTCODE_LIST, findCommandOf } from '../net/chatCommands.js';   // EMOTE1: the picker offers the shortcodes' own emoji, in their order, so a pick and a :code: say the same thing
 import { getPref, setPref } from '../systems/uiPrefs.js';   // CHAT-R2: the hidden state outlives the session
 import { CHANNEL_COLOURS, NAME_COLOURS, PING_COLOURS, RP_COLOURS, channelRules, pipRules } from './chatColours.js';   // CHAT-COLOURS, NAME-INK, PING1
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS, PIXEL_TEXT_SHADOW } from './pixelifyFive.js';   // FONT1: the enhanced skin's own face, unsmoothed, with Silkscreen's five
+import { FONT_DATA_CSS, FONT_TEXT_SHADOW } from './serifFonts.js';
 import { t } from '../systems/textManager.js';   // CHAT-TRADE: the channel picker's words in the player's language
 import { noteFirstUse } from '../systems/tutorials.js';   // TUT1: the first touch of a system pops its tutorial page
 import { capturePointer, releasePointer } from './pointerCapture.js';
@@ -209,25 +209,25 @@ export const CHAT_STYLE_ID = 'dagger-chat-style';
  *  FONT1 (Nerd-Garden-Co: "Especially the new online interfaces font use our enhanced font"): THE FACE IS THE
  *  SKIN'S, NOT THE LAUNCHER'S. This sheet set `--data` (Barlow Semi Condensed) - which is the MENU's face, the one
  *  the boot screens and the settings pages are set in - so the chat stood over an enhanced world in a font nothing
- *  else in that world uses. In-game the enhanced skin is the pixel stack (ui/pixelifyFive.js PIXEL_STACK, the same
+ *  else in that world uses. In-game the enhanced skin is the pixel stack (ui/serifFonts.js FONT_DATA_STACK, the same
  *  face ui/enhanced/enhancedHud.js and every floating window wear), unsmoothed, and text laid over the world takes the HUD's
  *  hard shadow pair rather than a blur: a blurred drop shadow under a pixel glyph reads as a rendering fault.
  *  The @font-face for the FIVE rides this sheet too (FIX-D), because this sheet is injected on its own and a
- *  document that never mounted the skin's stylesheet would otherwise draw Pixelify's 5 - the glyph that reads as 8.
+ *  document that never mounted the skin's stylesheet would otherwise draw pixel's 5 - the glyph that reads as 8.
  *
- *  AND THE SIZES CAME DOWN A STEP where the line is long. Pixelify Sans measures about 1.29x the width of Barlow
+ *  AND THE SIZES CAME DOWN A STEP where the line is long. the retired pixel face measures about 1.29x the width of Barlow
  *  Semi Condensed at one size (measured in Chromium, tools/font1Probe.mjs), so every size here is really a size and
  *  a quarter: the chat line is 13px where it was 14, the tag/time/hint/status 10-11 where they were 11-12, the
  *  roster row 12 where it was 13. Nothing a THUMB presses moved - AUDIT SOC C8's 44px targets and the button type
  *  (14px / 6px 10px, pinned) are untouched, because a pixel face is not a reason to shrink a target. */
 export const CHAT_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 .dfchat { position: fixed; left: calc(14px + env(safe-area-inset-left, 0px)); top: calc(44px + env(safe-area-inset-top, 0px));
   width: min(var(--dfchat-w, 440px), calc(100vw - 28px)); z-index: 5; pointer-events: none;
-  ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfchat.touch { top: calc(72px + env(safe-area-inset-top, 0px)); }
 .dfchat-peek { display: flex; flex-direction: column; gap: 3px; }
-.dfchat-line { flex: none; font-size: calc(13px * var(--dfchat-scale, 1)); line-height: 1.35; overflow-wrap: anywhere; overflow: hidden; text-shadow: ${PIXEL_TEXT_SHADOW}; }
+.dfchat-line { flex: none; font-size: calc(13px * var(--dfchat-scale, 1)); line-height: 1.35; overflow-wrap: anywhere; overflow: hidden; text-shadow: ${FONT_TEXT_SHADOW}; }
 .dfchat-name { color: ${NAME_COLOURS.other.light}; font-weight: 600; }   /* NAME-INK: a name is never the words' colour */
 .dfchat-tag { color: var(--dim, #9a9486); font-size: calc(11px * var(--dfchat-scale, 1)); margin: 0 6px 0 2px; }
 .dfchat-line.mine .dfchat-name { color: ${NAME_COLOURS.mine.light}; }
@@ -290,8 +290,8 @@ ${Object.entries(CHANNEL_COLOURS).map(([ch, c]) => `.dfchat[data-colours="on"] .
 .dfchat-line.dm .dfchat-text { color: ${cssRgba(TITLE_RGBA.dungeonmaster)}; font-style: normal; font-weight: 600;
   letter-spacing: .01em; }
 .dfchat-time { color: var(--dim, #9a9486); font-size: calc(11px * var(--dfchat-scale, 1)); margin-right: 6px; }
-.dfchat-hint { margin-top: 4px; font-size: calc(11px * var(--dfchat-scale, 1)); color: var(--dim, #9a9486); opacity: .75; text-shadow: ${PIXEL_TEXT_SHADOW}; }
-.dfchat-status { margin-top: 4px; font-size: calc(11px * var(--dfchat-scale, 1)); color: #e0b070; text-shadow: ${PIXEL_TEXT_SHADOW}; }
+.dfchat-hint { margin-top: 4px; font-size: calc(11px * var(--dfchat-scale, 1)); color: var(--dim, #9a9486); opacity: .75; text-shadow: ${FONT_TEXT_SHADOW}; }
+.dfchat-status { margin-top: 4px; font-size: calc(11px * var(--dfchat-scale, 1)); color: #e0b070; text-shadow: ${FONT_TEXT_SHADOW}; }
 .dfchat-status:empty { display: none; }
 .dfchat-open { display: none; pointer-events: auto; margin-top: 4px; align-items: center; gap: 6px; }
 .dfchat.touch .dfchat-open { display: inline-flex; }

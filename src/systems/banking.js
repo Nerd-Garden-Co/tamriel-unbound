@@ -100,6 +100,8 @@ export const TRANSACTION_TYPE = Object.freeze({
 export const SHIP_TYPES = Object.freeze({ None: -1, Small: 0, Large: 1 });
 /** shipPrices (:95) and the model ids that stand them in the world. */
 export const SHIP_PRICES = Object.freeze([100000, 200000]);
+/** SHIP-TIER: online the bank asks its own tier, median-to-p75 housing and the top of it; the buyback stays on SHIP_PRICES. */
+export const SHIP_ONLINE_PRICES = Object.freeze([800000, 1500000]);
 export const SHIP_MODEL_IDS = Object.freeze([910, 909]);
 /** shipCameraDist (:101) - H4: the purchase preview's camera z per
  *  ship type, beside the model ids it pairs with. */
@@ -129,7 +131,7 @@ export const LOAN_REMINDER_MONTHS = Object.freeze([6, 3, 1]);
 export const shipPrice = (ship) => (ship >= 0 ? SHIP_PRICES[ship] : 0);
 /** A ship as the bank ASKS for it: online the ruleset's price row lays on the flat table, while the sale back
  *  (shipSellPrice) reads the table unbumped, so buying a ship to sell it back never pays. */
-export const shipAskPrice = (ship, tunables = rulesetRows()) => bumpedPrice(shipPrice(ship), tunables, PRICE_BUMP_KEY);
+export const shipAskPrice = (ship, tunables = rulesetRows(), online = isOnlinePage()) => bumpedPrice(online && ship >= 0 ? SHIP_ONLINE_PRICES[ship] : shipPrice(ship), tunables, PRICE_BUMP_KEY);
 /** GetShipSellPrice (:120) - a C# (int) cast, so it TRUNCATES. */
 export const shipSellPrice = (ship) => Math.trunc(shipPrice(ship) * DEED_SELL_MULT);
 
@@ -358,7 +360,7 @@ export function resetShip(player) { player.ownedShip = SHIP_TYPES.None; delete p
  */
 export function purchaseShip(accounts, regionIndex, shipType, player, purse, hooks = {}) {
   if (shipType === SHIP_TYPES.None) return { kind: 'none', result: TRANSACTION_RESULT.NONE };
-  const amount = shipAskPrice(shipType);
+  const amount = shipAskPrice(shipType, undefined, hooks.online ?? isOnlinePage());
   const bank = accounts[goldRegion(accounts, regionIndex, hooks.online ?? isOnlinePage())];   // EMPIRE-ACCOUNT: online, the Empire's account pays
   const accountGold = bank.accountGold;
   // F105: same law - PurchaseShip gates on GetGoldAmount (:474).

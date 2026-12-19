@@ -9,18 +9,21 @@
 import { isIronman } from './deathModes.js';
 import { entomb } from './save/gravestone.js';
 
-/** @param {{ now?: () => number, minutes?: () => number, killer?: () => (string|undefined), say?: (line: string) => void, storage?: any }} [deps]
+/** `tombstone` tells the realm the character fell (online: realmSession.die) - idempotent, so every hearing asks it again.
+ *  @param {{ now?: () => number, minutes?: () => number, killer?: () => (string|undefined), say?: (line: string) => void, storage?: any, tombstone?: () => unknown }} [deps]
  *  @returns {(entity: any) => { fell: boolean }} */
-export function createIronmanDeathListener({ now = () => Date.now(), minutes = () => 0, killer = () => undefined, say = () => {}, storage = undefined } = {}) {
+export function createIronmanDeathListener({ now = () => Date.now(), minutes = () => 0, killer = () => undefined, say = () => {}, storage = undefined, tombstone = () => {} } = {}) {
+  const tell = () => { try { Promise.resolve(tombstone()).catch(() => {}); } catch { /* offline, or no realm: the local stone stands */ } };
   /** the character ids already answered for - a death heard twice is one death */
   const heard = new Set();
   return (entity) => {
     if (!entity || !isIronman(entity)) return { fell: false };
     const id = typeof entity.characterId === 'string' ? entity.characterId : '';
     if (!id) return { fell: false };   // a character with no id cannot be gravestoned; the host mints one at its first save, so this is a headless probe
-    if (heard.has(id)) return { fell: true };
+    if (heard.has(id)) { tell(); return { fell: true }; }   // the DEATH-KEPT re-ask retries a realm that did not hear the first
     heard.add(id);
     const stood = entomb(entity, { now: now(), minutes: minutes(), by: killer(), ...(storage ? { storage } : {}) });
+    if (stood) tell();   // online the realm's tombstone is the authority: a stone on this device alone let the Online door join it again
     if (stood) say('Your journey is over. This character cannot be played again.');
     return { fell: stood };
   };

@@ -209,6 +209,7 @@ import { enemyHeavyPainVoice, aimedBlowInfo, playerBlowFrame } from './hostComba
 import { RIDING_VOLUME_SCALE } from '../systems/riding.js';
 import { setLastLocationKeyTo } from '../systems/worldDataVariants.js';   // AUDIT-RR F32   // NGC-K3: this host had NO transport surface at all - see the note at the build
 import { preloadTransportArt } from '../ui/transportWindow.js';   // NGC-K3: MOVE00I0 + MOVE01I0, the picker's art
+import { isProtectedAlly } from '../combat/friendlyFire.js';   // FRIENDLY-FIRE GUARD: no lock-on to a protected ally
 import { createLockOn, LOCK_PICK_DISTANCE } from '../player/lockOn.js';   // TI1: touch lock-on
 import { rayDirFromScreen, projectToScreen, ndcFromScreen } from '../player/tapRay.js';   // TI1: the finger's ray and the dot
 import { trackHudPointer } from '../ui/hud/hudActiveSpells.js';   // U46: the spell-icon rows' pointer
@@ -5145,6 +5146,7 @@ export async function bootExterior(canvas, renderer, params, status) {
       // host's twin of world.js's probe, read off the same locationTilemap and the same 6.4-unit stride the ground
       // draw uses, so the two hosts cannot answer differently for the same ground.
       applyFallLanding(playerEntity, player.landedFallDistance, {
+        say: (l) => townTalk.say(l),   // the fall names itself
         sound: immersiveFootsteps.fallSoundSink((id, vol) => audio.playOneShot(id, vol)),   // AUDIT 58: the caller's FootstepVolumeScale rides through; IF1: the mod's own landing when it owns the stride
         inOutdoorWater: isOutdoorWaterTile(playerGroundTileRaw()),
       });
@@ -5274,7 +5276,7 @@ export async function bootExterior(canvas, renderer, params, status) {
         }
         // A tap on a live foe is the lock (player/lockOn.js), toggled, and the activation ends there: the ladder has
         // no arm for a living enemy but the quest one above, which ran.
-        const _lockFoe = _tapDir ? pickFoe(cam.pos, useFwd, exteriorFoePool(), collider, LOCK_PICK_DISTANCE) : null;
+        const _lockFoe = _tapDir ? pickFoe(cam.pos, useFwd, exteriorFoePool().filter((f) => !isProtectedAlly(f)), collider, LOCK_PICK_DISTANCE) : null;
         // AUDIT 63 F33: ActivateMobileEnemy (PlayerActivate.cs:800-841),
         // this host's copy of the arm - the four-hosts rule, and the
         // pickpocket of a class enemy is the same law in every one of

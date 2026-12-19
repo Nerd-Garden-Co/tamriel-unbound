@@ -7,6 +7,7 @@ import { foeName } from './serverFoesState.js';
 import { t } from '../systems/textManager.js';
 import { DISEASE_NAMES } from '../systems/diseases.js';
 import { poisonName } from '../systems/penwick/herbalism.js';
+import { recentHurtCause, hurtCauseLine } from '../systems/hurtCause.js';
 
 /** A landing explains a fall this close to it (the row and the landing ride the same tick; the order on the wire is the daemon's). */
 export const HURT_RECENT_MS = 1500;
@@ -17,6 +18,8 @@ export const HIT_SAY_MS = 3000;
 /** A fall this soon after my row was stood again (a travel, a door, a respawn, a restore) is the stand's own word
  *  on my pools, not a hurt: the row is born at the book's percent and the sheet's word follows it. */
 export const HURT_RESTAND_MS = 1500;
+/** A server drop with no landing and no hunter is laid to a client-side cause (a fall, the cold, the water) this recent: the save that carries it reaches the router later. */
+export const HURT_CAUSE_MS = 60000;
 /** The round's rows as the daemon kept them (the kinds whose rounds took health), each named in the player's words:
  *  a disease or a poison by the ones my own sheet carries (the disease and poison tables), a damaging spell as one,
  *  anything else as an effect - never the engine's kind word. */
@@ -93,6 +96,15 @@ export function createHurtWatch({ session, foes, say = (_line) => {}, now = () =
       F.hurtSaidAt = at;
       say(F.drawn ? t('hurt.hurts', '{who} hurts you', { who: foeName(F.entity) })
         : t('hurt.hurts.unseen', '{who} hurts you from where you cannot see it ({m} m)', { who: foeName(F.entity), m: distOf(F) ?? '?' }));
+      return;
+    }
+    const cause = recentHurtCause(HURT_CAUSE_MS, at);
+    if (cause) {   // the echo of a hurt this client dealt and named: say its cause, never "unseen"
+      explained = 'cause';
+      stats.hiddenHurts--;
+      if (at - unseenSaidAt < HIT_SAY_MS) return;
+      unseenSaidAt = at;
+      say(hurtCauseLine(cause.kind, cause.amount));
       return;
     }
     explained = 'unknown';

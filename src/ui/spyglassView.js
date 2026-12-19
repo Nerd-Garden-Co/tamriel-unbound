@@ -9,7 +9,7 @@
 // crosshair and the look the glass holds along stand), every length a share of that box's shorter side (`--g-m`, its
 // hundredth); over the world's labels (the tags, the names and the wild marks stand at z-index 3), under the HUD.
 
-import { PIXEL_FONT_CSS } from './pixelifyFive.js';
+import { FONT_DATA_CSS } from './serifFonts.js';
 import { injectEnhancedFonts } from './enhanced/enhancedStyle.js';
 
 export const SPYGLASS_STYLE_ID = 'dfglass-style';
@@ -20,7 +20,7 @@ export const GLASS_TONES = Object.freeze({ hostile: '#e8705e', pirate: '#d9a05a'
 
 const CSS = `
 .dfglass { position: fixed; left: var(--g-x, 0px); top: var(--g-y, 0px); width: var(--g-w, 100vw); height: var(--g-h, 100vh); --g-m: 1vmin;
-  pointer-events: none; z-index: 4; ${PIXEL_FONT_CSS} color: #e6dcb8; --g-scale: 1; }
+  pointer-events: none; z-index: 4; ${FONT_DATA_CSS} color: #e6dcb8; --g-scale: 1; }
 .dfglass-tube { position: absolute; inset: 0;
   background: radial-gradient(circle closest-side at 50% 50%, rgba(5,6,8,0) 0, rgba(5,6,8,0) ${Math.round(GLASS_FIELD * 100) - 4}%, rgba(5,6,8,0.86) ${Math.round(GLASS_FIELD * 100)}%, #050608 ${Math.round(GLASS_FIELD * 100) + 3}%); }
 .dfglass-ring { position: absolute; left: 50%; top: 50%; width: calc(${GLASS_FIELD * 100} * var(--g-m)); height: calc(${GLASS_FIELD * 100} * var(--g-m)); transform: translate(-50%, -50%);

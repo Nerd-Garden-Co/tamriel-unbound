@@ -28,7 +28,7 @@
 
 import { setRevenantPresenter, revenantAnswer } from '../../systems/revenant/revenantVoice.js';   // REV-1: a challenge's rows press the answerer
 import { injectEnhancedStyle, injectEnhancedFonts } from '../enhanced/enhancedStyle.js';
-import { PIXEL_STACK, PIXEL_TEXT_SHADOW } from '../pixelifyFive.js';
+import { FONT_DATA_STACK, FONT_TEXT_SHADOW } from '../serifFonts.js';
 import { requestFittedIcon, fittedImg } from '../textureCanvas.js';
 import { armDrawWatchdog, disarmDraw } from '../drawWatchdog.js';
 import { sweepHudLayout } from '../hud/hudLayout.js';   // HUD-MOVE: a new stack stands where the player put the last
@@ -56,8 +56,8 @@ export const REVENANT_CARD_CSS = `
   position: fixed; left: calc(12px + var(--ui-pillar, 0px) + env(safe-area-inset-left, 0px)); top: calc(17vh + env(safe-area-inset-top, 0px));   /* RETRO-UI */
   z-index: 31; pointer-events: none; display: flex; flex-direction: column; gap: 10px;
   width: min(380px, calc(100vw - 24px));
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
-  color: #d8cfae; text-shadow: ${PIXEL_TEXT_SHADOW};
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
+  color: #d8cfae; text-shadow: ${FONT_TEXT_SHADOW};
 }
 .rvncard-stack.rvncard-hidden { visibility: hidden; }
 body .rvncard {

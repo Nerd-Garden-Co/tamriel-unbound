@@ -11,7 +11,7 @@
 // because every other screen is a thing a player OPENS. This one is a
 // thing that HAPPENS: the game has stopped to tell you something. So
 // it is the whole screen, on the enhanced skin's own dithered night
-// (ui/pixelGround.js - procedural, no game data, the same sky the
+// (the retired pixel sky - procedural, no game data, the same sky the
 // front door and the wizard stand on), which is also what the
 // reference does.
 //
@@ -43,7 +43,6 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { injectEnhancedStyle, injectEnhancedFonts } from './enhancedStyle.js';
-import { drawPixelGround } from '../pixelGround.js';
 import { registerOverlay } from './enhancedOverlays.js';   // PX28: Tab, which this screen refuses while a point is unspent
 import { overlayAction } from '../input.js';
 import { t } from '../../systems/textManager.js';
@@ -135,7 +134,6 @@ export function mountEnhancedLevelUp(hostEl, d = {}) {
    *  not outlive the state it describes. */
   let refused = false;
   let ribbonAt = 0;
-  let groundTimer = null;
   let unregister = () => {};
   let dead = false;
 
@@ -145,19 +143,9 @@ export function mountEnhancedLevelUp(hostEl, d = {}) {
   root.setAttribute('aria-label', 'Level up');
 
   // ── THE SKY ──────────────────────────────────────────────────
-  // PX1b's cadence and PX1b's opt-out: 8fps, the rate pixel art
-  // animates at, and nothing at all under prefers-reduced-motion.
+  // The pixel sky is gone: the canvas stays as an empty slot the screen's ink fills.
   const ground = document.createElement('canvas');
   ground.className = 'px-ground';
-  const vw = () => globalThis.innerWidth ?? 1280;
-  const vh = () => globalThis.innerHeight ?? 720;
-  drawPixelGround(ground, vw(), vh(), 0);
-  const still = typeof globalThis.matchMedia === 'function'
-    && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) {
-    const t0 = Date.now();
-    groundTimer = setInterval(() => drawPixelGround(ground, vw(), vh(), (Date.now() - t0) / 1000), 125);
-  }
   root.append(ground, el('div', 'px-vignette'));
 
   // ── THE CROWN ────────────────────────────────────────────────
@@ -564,13 +552,6 @@ export function mountEnhancedLevelUp(hostEl, d = {}) {
     e.stopPropagation();
   }
 
-  /** A RESIZE REDRAWS THE SKY. The interval reads the viewport every
-   *  tick, so a moving sky follows a resize on its own - but under
-   *  prefers-reduced-motion there IS no interval, and the canvas kept
-   *  the old viewport's backing store stretched over the new one
-   *  (LV1's audit). One listener, owned by the teardown below. */
-  const onResize = () => { if (!dead) drawPixelGround(ground, vw(), vh(), 0); };
-  if (still) globalThis.addEventListener?.('resize', onResize);
   globalThis.addEventListener?.('keydown', onKey, true);
   unregister = registerOverlay(closeArm);
   paint();
@@ -584,10 +565,7 @@ export function mountEnhancedLevelUp(hostEl, d = {}) {
     model: () => levelUpModel(entity, screen, refused),
     destroy() {
       dead = true;
-      if (groundTimer) clearInterval(groundTimer);
-      groundTimer = null;
       globalThis.removeEventListener?.('keydown', onKey, true);
-      if (still) globalThis.removeEventListener?.('resize', onResize);
       unregister();
       root.remove();
     },

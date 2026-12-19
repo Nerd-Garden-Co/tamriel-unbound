@@ -83,7 +83,7 @@
 //   field that raises the keyboard instead of window.prompt.
 
 import { createGestureRecognizer, TAP_PX, TAP_MS } from './touchGestures.js';
-import { PIXEL_FONT_CSS } from '../pixelifyFive.js';   // FONT1: the enhanced skin's face for the layer's text
+import { FONT_DATA_CSS } from '../serifFonts.js';
 import { overlayOpen } from '../enhanced/enhancedOverlays.js';
 import { bindings } from '../input.js';                       // AUDIT 62 F8: the live registry
 import { getBinding, getCombo, DEFAULT_SHARES } from '../../systems/inputActions.js';   // GetBinding (:641-671), GetCombo (:1195-1207)
@@ -174,14 +174,14 @@ export function attachTouch(canvas, hooks = {}) {
   const ui = document.createElement('div');
   ui.id = 'touch-ui';
   // FONT1 (Nerd-Garden-Co: "Any enhanced UI or text must be our enhanced version"): under the enhanced skin the layer's
-  // buttons, entry field and nav are in the pixel face (ui/pixelifyFive.js PIXEL_FONT_CSS - one home); the classic skin
+  // buttons, entry field and nav are in the pixel face (ui/serifFonts.js FONT_DATA_CSS - one home); the classic skin
   // keeps the system face it always drew. The skin cannot change without a reload, so the boot-time hook is exact.
-  const face = hooks.enhanced ? `${PIXEL_FONT_CSS}font-weight:500;font-size:15px;` : 'font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif';
+  const face = hooks.enhanced ? `${FONT_DATA_CSS}font-weight:500;font-size:15px;` : 'font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif';
   // AUDIT FONT F6: the naming field sets its OWN font shorthand (it is
   // an <input>, which inherits nothing from the layer), so the one
   // place on this layer a player TYPES in was the one place FONT1's
   // face never reached. Same size, this skin's letters.
-  const entryFace = hooks.enhanced ? `${PIXEL_FONT_CSS}font-weight:600;font-size:18px;` : 'font:600 18px system-ui,-apple-system,sans-serif';
+  const entryFace = hooks.enhanced ? `${FONT_DATA_CSS}font-weight:600;font-size:18px;` : 'font:600 18px system-ui,-apple-system,sans-serif';
   ui.style.cssText = `position:fixed;inset:0;pointer-events:none;z-index:5;${face};-webkit-user-select:none;user-select:none;-webkit-touch-callout:none`;
   document.body.appendChild(ui);
 

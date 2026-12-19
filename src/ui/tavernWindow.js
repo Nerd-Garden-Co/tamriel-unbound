@@ -146,6 +146,15 @@ export function innLeaseRow(door) {
   if (!inn?.on || !inn.beds?.length) return null;
   return { code: INN_LEASE_CODE, label: t('housing.inn.row', 'L - Lease a bed'), inn: true };
 }
+// Why the counter shows no lease row: the board open but the tavern too small to let one, or the board shut. A board
+// the counter has not read yet, and a guest or offline counter (no board at all), says nothing here - there is no
+// truthful line to show, and the counter is the one place that must never invent one.
+export function innNoBedLine(inn, beds = inn?.beds ?? []) {
+  if (!inn) return null;
+  if (!inn.on) return t('housing.inn.closed', 'The innkeeper is letting no beds just now.');
+  if (!beds?.length) return t('housing.inn.tooSmall', 'This inn is too small to lease a bed; its last bed is kept for travelers by the night.');
+  return null;
+}
 export function innBedRows(inn) {
   return (inn?.beds ?? []).map((b) => {
     const n = b.room + 1;
@@ -202,7 +211,7 @@ export function nightOutcome(r) {
   if (w === 'inn-night-price') return { kind: 'price' };
   if (w === 'lease-short' || w === 'realm-gold') return { kind: 'gold' };
   if (w === 'inn-night-days') return { kind: 'tooMany' };
-  if (w === 'inn-night-full') return { kind: 'say', text: t('housing.inn.full', 'Every bed here is let.') };
+  if (w === 'inn-night-full') return { kind: 'say', text: t('housing.inn.nightFull', 'Every bed here is taken tonight - let to other guests or held back by the house. Try another inn.') };
   if (w === 'offline' || w === 'server') return { kind: 'say', text: t('housing.inn.offline', 'The innkeeper cannot reach the town clerk just now.') };
   return { kind: 'say', text: HOUSING_TEXT.refusal(w) };
 }
@@ -260,8 +269,11 @@ export class TavernWindow {
   _houseRows() {
     let rows = [];
     try { rows = this.hooks.house?.() ?? []; } catch { rows = []; }
-    const inn = innLeaseRow(this.hooks.inn?.());
-    return inn ? [...rows, { ...inn, stays: true, action: () => this._inn() }] : rows;
+    const door = this.hooks.inn?.();
+    const inn = innLeaseRow(door);
+    if (inn) return [...rows, { ...inn, stays: true, action: () => this._inn() }];
+    const noBed = innNoBedLine(door?.board?.() ?? null);
+    return noBed ? [...rows, { label: noBed }] : rows;
   }
 
   // the board stays in this window's own chain, so every ending lands back on the panel as the room's chain does

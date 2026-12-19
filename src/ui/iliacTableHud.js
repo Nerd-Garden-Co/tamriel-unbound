@@ -28,7 +28,6 @@ import { ILIAC_HAND_MAX, ILIAC_HOLDINGS, ILIAC_MAGICKA_MAX, ILIAC_ROOM, ILIAC_TU
 import { ILIAC_CARD_ASPECT } from '../render/iliacCardFaces.js';
 import { cardCanvasCopy } from './card/cardBinderPage.js';   // CARDS-PLUS: the binder's own painting of a face, at its CSS size
 import { cardPanelChromeCss, dressCardPanel, foldWords } from './card/cardPanelKit.js';   // CARDS-PLUS: the kit and the face, both panels' one home
-import { PIXELIFY_FIVE_FACE } from './pixelifyFive.js';   // FIX-D: the face's five, carried by every sheet that sets it
 import { t, localizedText } from '../systems/textManager.js';   // CARDS-PLUS (L10N4): the words this panel's look added, in the player's language
 import { playGambitWord } from './gambitTableWords.js';   // KG3: the third game's press, in the player's language
 
@@ -312,7 +311,7 @@ const LANE_W = cardW(ILIAC_LANE_CARD_H), HAND_W = cardW(ILIAC_HAND_CARD_H), PLAC
  *  wide as its plate allows - two by two on a phone - and the tray wraps. An edge is a width and a style, never a
  *  colour (the kit paints it - AUDIT CARDS-PLUS C3). */
 export const ILIAC_TABLE_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 ${cardPanelChromeCss('.dfiliac')}
 .dfiliac{left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100vw - 32px))}
 @media (min-width:1100px){.dfiliac{left:auto;right:16px;transform:none;width:540px}}

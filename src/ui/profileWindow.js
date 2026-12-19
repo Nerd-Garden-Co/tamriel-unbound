@@ -22,7 +22,7 @@
 // Not a DFU member: Daggerfall Unity has no other players. Ledger A (ONLINE).
 import { isTextEntryTarget } from './input.js';
 import { titleBadge, glyphBadges, glyphSvgNode, paintTitle } from './playerBadge.js';
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from './pixelifyFive.js';
+import { FONT_DATA_CSS } from './serifFonts.js';
 import { EQUIP_SLOTS } from '../characters/paperdoll/paperdoll.js';
 import { itemLongName } from '../systems/item/itemInfo.js';
 import { raceDisplayName } from '../systems/talk/talkSession.js';
@@ -201,9 +201,9 @@ export function profileView({ name = null, peer = null, look = null, card = null
  *  not; the skin's own pixel face (FONT1). Its prefix is `dfprofile`, a surface of its own (AUDIT SOC C1's lesson: two
  *  surfaces that share a class name fight over it). */
 export const PROFILE_CSS = `
-${PIXELIFY_FIVE_FACE}
+
 .dfprofile { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 7; display: none;
-  width: min(560px, calc(100vw - 28px)); pointer-events: none; ${PIXEL_FONT_CSS} color: var(--bone, #e9e4d9); }
+  width: min(560px, calc(100vw - 28px)); pointer-events: none; ${FONT_DATA_CSS} color: var(--bone, #e9e4d9); }
 .dfprofile[data-state="open"] { display: block; }
 .dfprofile-card { pointer-events: auto; background: rgba(14, 16, 19, .94); border: 1px solid var(--iron, #2b323b); border-radius: 6px;
   backdrop-filter: blur(4px); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box;

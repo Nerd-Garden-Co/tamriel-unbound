@@ -45,7 +45,7 @@ import { actionsForCode } from '../systems/inputActions.js';
 import { injectEnhancedStyle, injectEnhancedFonts } from './enhanced/enhancedStyle.js';
 import { injectNavalKit } from './naval/navalHud.js';
 import { injectNavalWindowStyle } from './naval/navalPlunderWindow.js';
-import { PIXEL_STACK } from './pixelifyFive.js';
+import { FONT_DATA_STACK } from './serifFonts.js';
 import { TRAVEL_VIEW_BUTTON } from '../scenes/travelView.js';   // ETHER-OW: the Overworld door's words, the held map's own
 import { t } from '../systems/textManager.js';   // L10N4 (at the merge of main): the chart's words in the player's language, read when they are drawn
 import { isleByKey, BANDS, VEIL_X, LEAGUE_PX, KIND_WORDS, ETHER_BOX, compassPoint, veilhaven, ETHER_SEA_NAME } from '../world/ethericSea.js';
@@ -63,7 +63,7 @@ export const PAN_STEP = 80;
 export const KIND_COLOURS = Object.freeze({ port: '#f0c06a', ruin: '#e0664c', wild: '#6cc48a', rock: '#a9afba' });
 /** ETHER-CHART2: the faces the chart letters in - the enhanced skin's pixel stack at FONT3's reading weight (FONT1:
  *  every enhanced surface in the enhanced face) - and the reading pair's half pixel of tracking. */
-export const CHART_FONT = Object.freeze({ name: `500 12px ${PIXEL_STACK}`, small: `500 11px ${PIXEL_STACK}` });
+export const CHART_FONT = Object.freeze({ name: `500 12px ${FONT_DATA_STACK}`, small: `500 11px ${FONT_DATA_STACK}` });
 export const CHART_TRACKING = '0.5px';
 /** AUDIT CAPTAIN'S SEA X14: a name's box on the chart, as the model reckons it - no two names lettered over each other,
  *  ports first. ETHER-CHART2: the window measures each name in its face; where no canvas does (node), a letter is

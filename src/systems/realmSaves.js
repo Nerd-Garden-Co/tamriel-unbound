@@ -55,6 +55,7 @@ import { gzipText, gunzipText, saveTextOf, canGzip, canGunzip } from '../net/rea
 import { houseLine } from '../net/houseLaw.js';   // LEGACY7: the house on the roster's tile
 import { keepStranded, forgetStranded } from './online/strandedStore.js';   // a copy the record moved past is kept aside, never dropped
 import { stampWorldPass } from './online/onlineLane.js';
+import { isFallen } from './save/gravestone.js';   // IRONMAN: a fallen character's join is refused and its tombstone re-told
 
 
 /**
@@ -123,8 +124,10 @@ export const realmList = async (/** @type {any} */ io) => {
 };
 /** A character born online: `{ ok, data: { id, lease, seq, gzip } }` - `gzip` the service's word that it opens a packed save.
  *  LEGACY7: `born` - `{ lineage, person }`, born as that living member of the account's own line (Project Legacy). */
-export const realmCreate = (/** @type {any} */ io, /** @type {string} */ name, /** @type {any} */ summary = null, /** @type {{ lineage: string, person: number } | null} */ born = null) =>
-  realmAsk(io, '/v1/realm/create', { method: 'POST', json: born ? { name, summary, lineage: born.lineage, person: born.person } : { name, summary } });
+export const realmCreate = (/** @type {any} */ io, /** @type {string} */ name, /** @type {any} */ summary = null, /** @type {{ lineage: string, person: number } | null} */ born = null, /** @type {unknown} */ deathMode = null) =>
+  realmAsk(io, '/v1/realm/create', { method: 'POST', json: { name, summary, ...(born ? { lineage: born.lineage, person: born.person } : {}), ...ironmanWord(deathMode) } });   // IRONMAN: the exact word 'ironman' rides, anything else sends nothing (the realm answers Classic)
+/** The one place the realm's death-mode word is made: only 'ironman' is sent. @param {unknown} deathMode */
+const ironmanWord = (deathMode) => (deathMode === 'ironman' ? { death_mode: 'ironman' } : {});
 /** LEGACY7: the account's Project Legacy lines - `{ ok, lineages: [{ id, surname, model, rev, record }] }`. */
 export const realmLineages = async (/** @type {any} */ io) => {
   const r = await realmAsk(io, '/v1/realm/lineages', { method: 'POST', json: {} });
@@ -158,7 +161,7 @@ export const realmUnions = async (/** @type {any} */ io) => {
   return r.ok ? { ok: true, unions: Array.isArray(r.data?.unions) ? r.data.unions : [] } : r;
 };
 /** An offline character brought in through customs, once: `{ ok, data: { id, lease, seq, gzip } }`. */
-export const realmCustoms = (/** @type {any} */ io, /** @type {string} */ origin, /** @type {string} */ name, /** @type {any} */ summary = null) => realmAsk(io, '/v1/realm/customs', { method: 'POST', json: { origin, name, summary } });
+export const realmCustoms = (/** @type {any} */ io, /** @type {string} */ origin, /** @type {string} */ name, /** @type {any} */ summary = null, /** @type {unknown} */ deathMode = null) => realmAsk(io, '/v1/realm/customs', { method: 'POST', json: { origin, name, summary, ...ironmanWord(deathMode) } });
 /** A join: a new lease - `{ ok, data: { id, lease, seq, bytes, gzip } }`. */
 export const realmJoin = (/** @type {any} */ io, /** @type {string} */ id) => realmAsk(io, '/v1/realm/join', { method: 'POST', json: { id } });
 /** A leave: the lease given up. `keepalive` for the page's going. */
@@ -865,6 +868,11 @@ async function joinRealmBoot(/** @type {{ io: any, id: string }} */ { io, id }) 
     return { ok: false, error: joined.error };
   }
   const { lease, seq, bytes, origin = null } = joined.data ?? {};
+  if (isFallen(id, io.storage ?? undefined)) {   // IRONMAN: this device saw it fall - the realm is told now (a lost tombstone healed) and nothing loads
+    await realmDie(io, id, lease, 'fell');
+    dropUnsent(io.storage, id);
+    return { ok: false, error: 'dead' };
+  }
   if (!(bytes > 0)) return { ok: false, error: 'no-data' };
   claimUnsent(io.storage, id, lease);   // AUDIT RESCUE-SAVE A4: this join is the device's last - an older tab writes nothing
   // RESCUE-SAVE: the device's copy follows the sequence the record still stands at - nothing landed after it - so it is

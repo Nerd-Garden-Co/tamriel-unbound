@@ -144,7 +144,7 @@ import { createExteriorFoes } from './exteriorFoes.js'; import { INTERIOR_CLEAR 
 import { createCityGuards } from './cityGuards.js';   // ROAD-B: SpawnCityGuards' INDOOR arm needs a watch pool in the building
 import { createDroppedLoot, droppedLootHooks, containerDropPos } from './droppedLoot.js';
 import { createDroppedTorches } from './droppedTorches.js';   // HT1: the interior's dropped torches   // ID1: the interior's own ground pile; G5: its DaggerfallLoot identity
-import { sparedByPlayer } from '../combat/friendlyFire.js';   // AUDIT CC-B6: the thrown torch's pass
+import { sparedFromHarm, isProtectedAlly } from '../combat/friendlyFire.js';   // AUDIT CC-B6: the thrown torch's pass
 import { createHitEffects } from './hitEffects.js';   // HE1: EnemyBlood.ShowBloodSplash, the fourth host
 import { hitSoundFor, ENEMY_HIT_VOLUME, PLAYER_HIT_VOLUME } from '../systems/soundClips.js';   // IF: the blow that lands on the player indoors   // AUDIT 58: DFU's two hit volumes
 import { entityIsParalyzed } from '../systems/effects.js';   // AUDIT 39r: the S19 gate is host-agnostic in DFU - the interior arm owes it too
@@ -1725,7 +1725,7 @@ export function createWorldModes(host) {
   // HT1: the interior's dropped-torch pool - the room's, destroyed on the way in and the way out, cached with the scene
   const interiorTorches = createDroppedTorches({
     renderer, audio, getTexture, uploadRecordFrame, collider: () => player.collider ?? null,
-    foes: () => interiorFoePool().filter((f) => !sparedByPlayer(f)), foeSinks: (f) => insideFoeSinks(f), makeEnemiesHostile: () => makeEnemiesHostile(interiorEnemyDatabase()),   // AUDIT CC-B6: a thrown torch passes a companion by
+    foes: () => interiorFoePool().filter((f) => !sparedFromHarm(f)), foeSinks: (f) => insideFoeSinks(f), makeEnemiesHostile: () => makeEnemiesHostile(interiorEnemyDatabase()),   // AUDIT CC-B6: a thrown torch passes a companion by
     entity: playerEntity, camera: () => ({ pos: player.eyeAt(), feet: player.pos, yaw: cam.yaw, pitch: cam.pitch,
       forward: [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)], right: [Math.cos(cam.yaw), 0, -Math.sin(cam.yaw)], up: [0, 1, 0] }),
     inside: () => true, waterLevel: () => null, say: (l) => say(l),
@@ -8981,7 +8981,7 @@ export function createWorldModes(host) {
     // consuming the activation exactly as the standalone host's
     // `return null` does. The pool and collider are the CONTEXT's.
     if (host.activateDir?.() && interiorCtx) {
-      const f = pickFoe(eye, dir, interiorFoePool().filter((f) => f.companion == null), interiorCtx.collider, LOCK_PICK_DISTANCE);   // AUDIT WK-P2: A TAP ON MY COMPANION OPENS HIS PACK, NEVER A LOCK-ON - the street's law (COMPANION-KIT, world.js), which only the street kept: a finger's tap on him indoors locked onto him, ate the press (no pack on a phone) and turned the camera to him. The four hosts: the street's arm and these two (a building's, the world's dungeon's) pass him by; exterior.js and the standalone dungeon.js stand no companion, and dungeonContext.js has no tap arm of its own
+      const f = pickFoe(eye, dir, interiorFoePool().filter((f) => f.companion == null && !isProtectedAlly(f)), interiorCtx.collider, LOCK_PICK_DISTANCE);   // AUDIT WK-P2: A TAP ON MY COMPANION OPENS HIS PACK, NEVER A LOCK-ON - the street's law (COMPANION-KIT, world.js), which only the street kept: a finger's tap on him indoors locked onto him, ate the press (no pack on a phone) and turned the camera to him. The four hosts: the street's arm and these two (a building's, the world's dungeon's) pass him by; exterior.js and the standalone dungeon.js stand no companion, and dungeonContext.js has no tap arm of its own
       if (f) { host.lockToggle?.(f); return true; }
       // TS1 (Nerd-Garden-Co: "walking into the exit door puts you
       // outside without interaction"): touch.js's stick-half tap (TI1b)
@@ -10269,7 +10269,7 @@ export function createWorldModes(host) {
     // so it is the one the feature was most missing from; the arm is
     // scenes/dungeon.js:"const dir = _tapDir".."Math.sin(cam.pitch),"'s, line for line, over this context's pool.
     if (host.activateDir?.() && dungeonCtx) {
-      const f = pickFoe(eye, dir, dungeonCtx.foes.filter((f) => f.companion == null), dungeonCtx.collider, LOCK_PICK_DISTANCE);   // AUDIT WK-P2: the street's law underground too (tryExit's note) - dungeon.js's own arm, which stands no companion, keeps its whole pool
+      const f = pickFoe(eye, dir, dungeonCtx.foes.filter((f) => f.companion == null && !isProtectedAlly(f)), dungeonCtx.collider, LOCK_PICK_DISTANCE);   // AUDIT WK-P2: the street's law underground too (tryExit's note) - dungeon.js's own arm, which stands no companion, keeps its whole pool
       if (f) { host.lockToggle?.(f); return true; }
       if (host.activateLockOnly?.()) return false;   // TS1: the stick-half tap opens nothing (tryExit's note)
     }
@@ -10823,7 +10823,7 @@ export function createWorldModes(host) {
       // IsBadInteriorModel's own comment is about "trapping player
       // upstairs". AcrobatMotor.CheckFallingDamage has exactly one
       // exemption and it is the outdoor water tile, never an interior.
-      if (!overlayHeld) applyFallLanding(playerEntity, player.landedFallDistance, { sound: immersiveFootsteps.fallSoundSink((id, vol) => audio.playOneShot(id, vol)) });   // IF1: the mod's own landing when it owns the stride
+      if (!overlayHeld) applyFallLanding(playerEntity, player.landedFallDistance, { say: (l) => say(l), sound: immersiveFootsteps.fallSoundSink((id, vol) => audio.playOneShot(id, vol)) });   // IF1: the mod's own landing when it owns the stride
       // AUDIT 18: and the interior owed the same world clock the exterior
       // and dungeon hosts run - inside a building, effects, diseases,
       // poisons, fatigue and skill advancement had all stopped.

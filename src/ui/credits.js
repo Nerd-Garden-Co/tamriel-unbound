@@ -51,15 +51,6 @@ const CREDITS_HAND = Object.freeze({
       link: 'https://github.com/Interkarma/daggerfall-unity',
     }),
     Object.freeze({
-      title: 'Silkscreen',
-      version: '1.001',
-      get author() { return t('credits.author.projectAuthors', 'The {project} Project Authors', { project: 'Silkscreen' }); },
-      get what() { return t('credits.silkscreen.what', 'One glyph: the digit five of the enhanced skin\'s numbers. Pixelify Sans draws its 5 with a cut corner that reads as an 8, so the five is Silkscreen\'s, subset to that code point and carried inline (FIX-D).'); },
-      get terms() { return t('credits.silkscreen.terms', 'SIL Open Font License 1.1 (the OFL travels with the glyph in vendor/silkscreen-five/).'); },
-      vendor: Object.freeze(['silkscreen-five']),
-      link: 'https://github.com/googlefonts/silkscreen',
-    }),
-    Object.freeze({
       title: 'Project Raum',
       author: 'Nerd-Garden-Co',
       get what() { return t('credits.raum.what', 'The book a Daggerfall book is read in under the enhanced skin (EB1): project-raum\'s physical journal - the leather cover that flips open, the two-page spreads, the leaves that turn as a cloth fold about the spine, the fore-edge stack and the slide up from below the screen - and its torn, stained paper. The words on its pages are Daggerfall\'s, in Daggerfall\'s own faces.'); },

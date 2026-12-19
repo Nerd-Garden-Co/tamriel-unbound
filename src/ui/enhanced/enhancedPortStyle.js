@@ -2,12 +2,12 @@
 // (ui/enhanced/enhancedPort.js, ui/enhanced/enhancedPicker.js). A leaf module: the sheet
 // appends it, and the stone-and-brass kit (ui/enhanced/enhancedFrame.js) dresses
 // its frames, buttons, tiles and wells by role like every other screen.
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 
 export const PORT_CSS = `
 /* ── PORT5: THE PORTED WINDOWS ─────────────────────────────────────── */
-.port-host { position: fixed; inset: 0; z-index: 13; font-family: ${PIXEL_STACK};
-  -webkit-font-smoothing: none; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; color: #d8cfae; }
+.port-host { position: fixed; inset: 0; z-index: 13; font-family: ${FONT_DATA_STACK};
+  -webkit-font-smoothing: antialiased; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; color: #d8cfae; }
 .port-shell { display: flex; align-items: center; justify-content: center; padding: 24px; }
 .port-win.px-win { width: min(640px, 94vw); height: auto; max-height: min(92dvh, 780px); display: flex; flex-direction: column; }
 .port-win.size-narrow { width: min(420px, 94vw); }

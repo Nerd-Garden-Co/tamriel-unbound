@@ -14,7 +14,7 @@
 //
 // THE DRESS NOW, the naval readout's (ui/naval/navalHud.js - a panel over the world, outside the window stack):
 //   - each panel's own sheet writes GEOMETRY and WORDS: its layout, its edges' widths, the face's trio
-//     (ui/pixelifyFive.js PIXEL_FONT_CSS) on its root, its words' colours. `cardPanelChromeCss` is the chrome both wear
+//     (ui/serifFonts.js FONT_DATA_CSS) on its root, its words' colours. `cardPanelChromeCss` is the chrome both wear
 //     - the window's box, the header band, the line and its tones, the presses' row, the log - and every class in either
 //     panel is a word of its own (test/ui/cardsplus.test.js sweeps them against the enhanced sheets' bare components);
 //   - the kit PAINTS every surface by its role (FRAME_ROLES' `body .dfcards` and `body .dfiliac` entries - a leading
@@ -30,7 +30,7 @@
 import { frameCss, scopeRules, FRAME_TONES } from '../enhanced/enhancedFrame.js';
 import { injectEnhancedFonts } from '../enhanced/enhancedStyle.js';
 import { STONE_DIM, STONE_WORD, STONE_RED } from '../enhanced/enhancedPlusStyle.js';   // AUDIT MERGE-PLUS D3: the words lifted on Stone's light ground
-import { PIXEL_FONT_CSS } from '../pixelifyFive.js';
+import { FONT_DATA_CSS } from '../serifFonts.js';
 
 import { t } from '../../systems/textManager.js';
 
@@ -66,7 +66,7 @@ const CHROME_ROOT = '.card-panel-root';
  */
 const CHROME_CSS = `
 .card-panel-root, .card-panel-root * { box-sizing: border-box; }
-.card-panel-root { position: fixed; z-index: 13; margin: 0; padding: 0 12px 10px; border-width: 2px; border-style: solid; ${PIXEL_FONT_CSS} font-size: 14px; line-height: 1.35;
+.card-panel-root { position: fixed; z-index: 13; margin: 0; padding: 0 12px 10px; border-width: 2px; border-style: solid; ${FONT_DATA_CSS} font-size: 14px; line-height: 1.35;
   color: #e9e4d9; --cp-dim: #b9ab93; --cp-word: #d8cfae; --cp-red: #ff9a8a;
   max-height: calc(100vh - 36px); overflow: auto; overscroll-behavior: contain; }
 .card-panel-root .tablehead { display: flex; align-items: center; gap: 8px; margin: 0 -12px 8px; padding: 7px 12px 6px; border-bottom-width: 2px; border-bottom-style: solid;

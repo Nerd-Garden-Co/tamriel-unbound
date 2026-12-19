@@ -3,7 +3,7 @@
 // image library - a PNG is a zlib stream of filtered rows and a CRC,
 // and Node has both. The mark is the landing page's night: the
 // enhanced skin's ink ground, its brass, a pixel star field seeded
-// the way pixelGround seeds its own, and a bone-white 'D' in blocks.
+// the way the retired pixel sky seeds its own, and a bone-white 'D' in blocks.
 // Re-run: node scripts/makeIcons.mjs
 import { deflateSync } from 'node:zlib';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -56,7 +56,7 @@ const D = [
   '111111111100',
   '111111110000',
 ];
-// a small deterministic star field (an LCG, the same shape pixelGround uses)
+// a small deterministic star field (an LCG, the same shape the retired pixel sky uses)
 let seed = 0x5eed;
 const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
 const stars = [];

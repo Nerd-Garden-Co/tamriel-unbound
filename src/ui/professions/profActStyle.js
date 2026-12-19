@@ -1,7 +1,7 @@
 // @ts-check
 // The act on the crosshair, dressed in the kit's tones: thin marks and one hint line, no plate and no frame, so it never covers the screen.
 // Appended after the meter's rules it supersedes, and laid by the profession HUD itself, so the classic skins wear it too.
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { FRAME_TONES as T } from '../enhanced/enhancedFrame.js';
 
 const S = 'var(--hud-scale, 1)';
@@ -13,7 +13,7 @@ const HURT = '#e0875a';
 export const PROF_ACT_CSS = `/* ── PROF-RETICLE: the act on the crosshair ── */
 ${R} { position: fixed; left: var(--rx, 50%); top: var(--ry, 50%); transform: translate(-50%, -50%); z-index: 12;
   width: calc(150px * ${S}); height: calc(140px * ${S}); padding: 0; margin: 0; background: none; border: 0; box-shadow: none;
-  pointer-events: none; font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none;
+  pointer-events: none; font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0; font-size: calc(11px * ${S}); color: #efe0b8; text-align: center;
   text-shadow: 1px 1px 0 ${T.outline}, -1px 1px 0 ${T.outline}, 1px -1px 0 ${T.outline}, -1px -1px 0 ${T.outline}; }
 ${R}[hidden] { display: none; }

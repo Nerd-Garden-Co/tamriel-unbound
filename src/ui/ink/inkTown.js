@@ -258,7 +258,49 @@ export function townReader(field, pick = isBuilt) {
  */
 export function townChains(field, { segments = null, link = null, pick = isBuilt } = {}) {
   if (!segments || !link || !field) return [];
-  return link(segments(townReader(field, pick), field.w, field.h));
+  const inside = townReader(field, pick);
+  return closeRings(link([...segments(inside, field.w, field.h), ...edgeSegments(inside, field.w, field.h)]));
+}
+
+/** The field's own edge, where a picked pixel stands on it: the town paints rings (closePath + fill), and a shore left open at the edge was closed by a chord from its last point to its first. */
+function edgeSegments(inside, w, h) {
+  const segs = [];
+  for (let y = 0; y < h; y++) {
+    if (inside(0, y)) segs.push([0, y, 0, y + 1]);
+    if (inside(w - 1, y)) segs.push([w, y, w, y + 1]);
+  }
+  for (let x = 0; x < w; x++) {
+    if (inside(x, 0)) segs.push([x, 0, x + 1, 0]);
+    if (inside(x, h - 1)) segs.push([x, h, x + 1, h]);
+  }
+  return segs;
+}
+
+/** linkSegments ends a chain at every junction (a corner where two footprints touch), so one footprint can come back as arcs
+ *  whose ends are far apart - and closePath chorded each across the plan. Every vertex has an even degree now, so walking
+ *  arcs end to start always closes: join them back into the rings they are. */
+function closeRings(chains) {
+  const key = (p) => `${p.x},${p.y}`;
+  const isClosed = (c) => c.length > 2 && key(c[0]) === key(c[c.length - 1]);
+  const open = chains.filter((c) => !isClosed(c));
+  const out = chains.filter(isClosed);
+  const at = new Map();   // vertex -> open arcs with an end there
+  for (const c of open) for (const p of [c[0], c[c.length - 1]]) { const k = key(p); if (at.has(k)) at.get(k).push(c); else at.set(k, [c]); }
+  const used = new Set();
+  for (const first of open) {
+    if (used.has(first)) continue;
+    used.add(first);
+    let ring = first.slice();
+    while (key(ring[0]) !== key(ring[ring.length - 1])) {
+      const tip = key(ring[ring.length - 1]);
+      const next = (at.get(tip) ?? []).find((c) => !used.has(c));
+      if (!next) break;   // no arc to carry on with: left open as found
+      used.add(next);
+      ring = ring.concat((key(next[0]) === tip ? next : next.slice().reverse()).slice(1));
+    }
+    out.push(ring);
+  }
+  return out;
 }
 
 /**

@@ -57,7 +57,7 @@ import { MOBILE_TEAMS } from '../../characters/enemy/enemyTargets.js';   // MT-i
 import { dfuEffectKeyOf } from '../spell/spellEffects.js';   // QG1: CastEffectDo's key vocabulary, one home
 import { setLocationVariant, setNewLocationVariant, setBlockVariant, setBuildingVariant, makeLocationKey, NO_VARIANT } from '../worldDataVariants.js';   // RR3: WorldUpdate's registry
 import { ONLINE_GUARD_WINDOWS, guardWindowStep } from './onlineGuard.js';   // GUARD-ONLINE: a guarded quest's window online is its arrival's
-import { localizedText } from '../textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
+import { localizedText, t } from '../textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import { raisedSince } from './questStamps.js';   // TIME3: a wave's interval charges a raise whole
 import { waveIsAwaited, questWaitsShort, ONLINE_DELAY_SECONDS } from './clock.js';   // WAVE-WAIT: a wave the quest waits on comes on the short wait online
 import { stringHash } from '../../formats/netRuntime.js';   // VERMIN-SHARED: a shared copy's pick, seeded (a leaf)
@@ -473,6 +473,7 @@ export class ClickedNpc extends ActionTemplate {
         // AUDIT 68 S29-gold-hook-dup: ClickedNpc.cs:91-94 reads and spends PlayerEntity.GoldPieces, as ClickedFoe does
         if ((this.parentQuest.hooks?.getGoldPieces?.() ?? 0) >= this.goldAmount) {
           this.parentQuest.hooks?.deductGoldPieces?.(this.goldAmount);
+          this.parentQuest.hooks?.addHUDText?.(t('quest.payGold', 'You pay {amount} gold.', { amount: this.goldAmount }));   // a click's gold is said as PayMoney's is
         } else {
           this.parentQuest.startTask(this.taskSymbol);
           return false;
@@ -570,6 +571,7 @@ export class ClickedFoe extends ActionTemplate {
       if (this.goldAmount > 0 && this.taskSymbol && this.taskSymbol.name) {
         if ((this.parentQuest.hooks?.getGoldPieces?.() ?? 0) >= this.goldAmount) {
           this.parentQuest.hooks?.deductGoldPieces?.(this.goldAmount);
+          this.parentQuest.hooks?.addHUDText?.(t('quest.payGold', 'You pay {amount} gold.', { amount: this.goldAmount }));   // a click's gold is said as PayMoney's is
         } else {
           // the otherwise-task, and the trigger does NOT fire (:96-100)
           this.parentQuest.startTask(this.taskSymbol);
@@ -3222,6 +3224,7 @@ export class PayMoney extends ActionTemplate {
   }
   update(_caller) {
     const hooks = this.parentQuest.hooks;
+    if (this.amount > 0 && /^RLQ/.test(this.parentQuest.questName ?? '') && this.parentQuest._randomEventCharged) { this.setComplete(); return; }   // a random event charges once per start
     if (this.amount > 0) {
       // The `money` arm gates on PlayerEntity.GetGoldAmount() - coins
       // PLUS letters of credit - which is what deductGold then spends.
@@ -3230,7 +3233,8 @@ export class PayMoney extends ActionTemplate {
       if (held >= this.amount) {
         if (this.goldOnly) hooks?.deductGoldPieces?.(this.amount);
         else hooks?.deductGold?.(this.amount);
-        hooks?.addHUDText?.(`You pay ${this.amount} gold.`);   // a quest's fee is never taken silently (a random event's lost purse was)
+        this.parentQuest._randomEventCharged = true;
+        hooks?.addHUDText?.(t('quest.payGold', 'You pay {amount} gold.', { amount: this.amount }));   // a quest's fee is never taken silently (a random event's lost purse was)
         this.parentQuest.startTask(this.paidTaskSymbol);
       } else {
         this.parentQuest.startTask(this.notTaskSymbol);

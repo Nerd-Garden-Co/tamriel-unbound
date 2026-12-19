@@ -40,7 +40,7 @@
 import { ARENA_TEXT } from '../../systems/arena/arenaText.js';
 import { boutTimeLeft, fighterShare, YIELD_SHARE } from '../../systems/arena/arenaBout.js';
 import { moodBand, darlingOf, villainOf } from '../../systems/arena/arenaCrowd.js';
-import { PIXELIFY_FIVE_FACE, PIXEL_FONT_CSS } from '../pixelifyFive.js';
+import { FONT_DATA_CSS } from '../serifFonts.js';
 
 /** Where it stands: under the compass strip, centred (the gate bar's place - never both: the court has no arena).
  *  AUDIT PRE-MERGE 1003 U3: the compass's foot at the HUD's scale (.hud-top at 18px, the strip 26px and its 2px rule,
@@ -99,9 +99,9 @@ export function arenaHudModel(bout, crowd, now, { you = null, stamina = null, ba
 /** The bar's own sheet: the layout and a plain dress, in the pixel face - what the classic skin draws, and what the
  *  Plus sheet dresses over. No colour the Plus sheet must outweigh is written inline anywhere. */
 export const ARENA_HUD_STYLE_ID = 'dagger-arena-hud-style';
-export const ARENA_HUD_CSS = `${PIXELIFY_FIVE_FACE}
+export const ARENA_HUD_CSS = `
 .arena-hud { position: fixed; left: 50%; top: ${ARENA_HUD_TOP}; transform: translateX(-50%);
-  width: ${ARENA_HUD_WIDTH}px; max-width: 94vw; pointer-events: none; z-index: 30; ${PIXEL_FONT_CSS}
+  width: ${ARENA_HUD_WIDTH}px; max-width: 94vw; pointer-events: none; z-index: 30; ${FONT_DATA_CSS}
   font-size: 13px; letter-spacing: 0.04em; color: #efe8d6; text-shadow: 1px 1px 0 #050608, 2px 2px 0 rgba(0,0,0,0.7);
   font-variant-numeric: tabular-nums; }
 /* AUDIT PRE-MERGE 1003 U3: THE TARGET FRAME stands under the compass while a struck foe's bar shows (ui/enhanced/enhancedHud.js

@@ -1,12 +1,12 @@
 // @ts-check
 // The stations' acts, dressed in the world plaque's frame: the same bars and rules, with no picture and no new markup.
 // Appended after the rules it supersedes, like the reticle sheet.
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { FRAME_TONES as T } from '../enhanced/enhancedFrame.js';
 
 export const PROF_STATION_CSS = `/* ── PROF-STATIONS: the stations' acts, dressed ── */
 .prof-craft { background: rgba(10,12,17,0.9); border: 2px solid #7d7460; box-shadow: 0 0 0 1px ${T.outline}, inset 0 0 0 1px rgba(0,0,0,0.55);
-  font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; color: #d8cfae; text-shadow: 1px 1px 0 ${T.outline}; }
+  font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; color: #d8cfae; text-shadow: 1px 1px 0 ${T.outline}; }
 .prof-craft > b { color: #efe0b8; }
 .prof-heatword { color: #d8cfae; }
 .prof-heatbar { height: 14px; border: 0; margin: 4px 0;

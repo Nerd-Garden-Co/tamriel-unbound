@@ -45,7 +45,7 @@ import { t } from '../systems/textManager.js';   // the hello's held_features (f
 import { goPaces, goPace, gaitOfPose } from './goPace.js';   // the server's speed law: the pace an input's forward is a share of
 import { PEER_WORDS, decodePeerWords, requestIdHex, decodeEnvelope } from './goGatewayDecode.js';   // the reading half of this wire
 import { createGoTravel, LEVEL_ORIGIN, GO_HELD_RESYNC_M } from './goTravel.js';   // the travel word: a relocation re-stands my row, never a re-dial
-import { riseInFlight, riseSawLife } from './travelHint.js';   // a rise in flight: the server's old 0 is no new death
+import { riseInFlight, riseSawLife, journeyRunning } from './travelHint.js';   // a rise in flight: the server's old 0 is no new death
 import { createGoRoomWords } from './goRoomWords.js';   // the pose words ride the place room's pose frame: no partition row carries them
 export { PEER_WORDS, decodePeerWords, requestIdHex, decodeEnvelope };
 import { GoKeepalive, keepEvery, GO_IDLE_INPUT_MS } from './goKeepalive.js';   // the still input; its clock is a worker's, which a hidden page does not hold back
@@ -190,7 +190,7 @@ export const ACTION_NOT_ENABLED = 1001;
 export const QUEST_WORD_MAX = Object.freeze({ name: 64, symbol: 32, scene: 96 });
 export const QUEST_REASON = Object.freeze({ QUEST_UNKNOWN: ActionReason.QUEST_UNKNOWN, QUEST_CAPPED: ActionReason.QUEST_CAPPED, NOT_HERE: ActionReason.NOT_HERE, PARTNER_STANDS: ActionReason.PARTNER_STANDS });
 export const QUEST_DONE_WHY = Object.freeze({ ENDED: 1, HIDDEN: 2, DEATH_TRIGGER: 3 });
-export const CAST_REASON = Object.freeze({ NO_SPELL: ActionReason.NO_SPELL, NO_MAGICKA: ActionReason.NO_MAGICKA, PARALYZED: ActionReason.PARALYZED });
+export const CAST_REASON = Object.freeze({ NO_SPELL: ActionReason.NO_SPELL, NO_MAGICKA: ActionReason.NO_MAGICKA, PARALYZED: ActionReason.PARALYZED, SILENCED: ActionReason.SILENCED ?? 36 });   // SILENCED: a foe's Silence held on me; 36 is lane U1's agreed value until the schema names it
 export const CAST_TARGET_MAX = 36;   // the partition's bound on a named target (partipc CastTargetMax): a longer one never leaves
 export const CAST_ITEM_MAX = 36;   // the router's bound on an item's uid (persist ItemCastUIDMax): it refuses a longer one before any frame
 const ZERO_ID = new Uint8Array(16);
@@ -786,7 +786,7 @@ export class GoSession extends OnlineSession {
     if (!mine) return;
     const dx = m.x - mine.x, dy = m.y - mine.y, dz = m.z - mine.z, gapM = Math.hypot(dx, dz);
     // a held row never walks to my feet: inside the travel bound (or with no travel word, or in a scene) the body is stood back on it
-    const restandIt = !!m.held && gapM > GO_RECONCILE_M && (gapM <= GO_HELD_RESYNC_M || this.travelEnabled === false || this.sceneFrame);
+    const restandIt = !!m.held && gapM > GO_RECONCILE_M && !journeyRunning() && (gapM <= GO_HELD_RESYNC_M || this.travelEnabled === false || this.sceneFrame);
     const held = !!this.resyncHold || restandIt;
     if (!held && !(gapM > GO_RECONCILE_M)) { this.correction = null; return; }
     const k = held ? 1 : GO_RECONCILE_SHARE, a = this._frameAnchor(), um = this._units();

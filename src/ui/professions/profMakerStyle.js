@@ -5,7 +5,7 @@
 // (enhancedFrame.js FRAME_TONES), appended to PROF_CSS (ui/enhanced/enhancedPlusStyle.js) after PROF_STATION_CSS, as the
 // stations' sheet is; the professions' pages open on either skin through the enhanced pause (ui/pauseDoor.js), so one
 // sheet serves both.
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { FRAME_TONES as T } from '../enhanced/enhancedFrame.js';
 import { LADDER_ORDER, ladderTier } from '../../net/craft/ladder.js';
 
@@ -13,7 +13,7 @@ const GRADE_INK = ['#9a9387', '#d8cfae', '#a9d8a0', '#e8c46a', '#f0e6ff'];
 const rungRules = LADDER_ORDER.map((id) => `.maker-result.rung-${id} { border-color: ${ladderTier(id)?.colour ?? '#7d7460'}; } .maker-result.rung-${id} .maker-resultline { color: ${ladderTier(id)?.colour ?? '#efe0b8'}; }`).join('\n');
 
 export const PROF_MAKER_CSS = `/* ── CRAFT-C6: the maker window ── */
-.maker-window { display: flex; flex-direction: column; gap: 6px; padding: 6px; font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; }
+.maker-window { display: flex; flex-direction: column; gap: 6px; padding: 6px; font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; }
 .maker-window .maker-head { color: #efe0b8; margin-top: 4px; letter-spacing: 0.5px; }
 .maker-toggle { margin: 2px 4px; }
 .maker-patterns, .maker-stations, .maker-finishes { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -34,7 +34,7 @@ export const PROF_MAKER_CSS = `/* ── CRAFT-C6: the maker window ── */
 ${GRADE_INK.map((ink, g) => `.maker-cand.grade-${g} { color: ${ink}; }`).join('\n')}
 .maker-stationline, .maker-assembly, .maker-odds, .maker-depth { margin: 2px 0; }
 .maker-feerow { display: flex; gap: 4px; align-items: center; }
-.maker-fee { width: 6em; font-family: ${PIXEL_STACK}; background: rgba(5,6,8,0.6); color: #efe0b8; border: 1px solid ${T.stoneMid}; }
+.maker-fee { width: 6em; font-family: ${FONT_DATA_STACK}; background: rgba(5,6,8,0.6); color: #efe0b8; border: 1px solid ${T.stoneMid}; }
 .maker-build.shut { opacity: 0.5; }
 .maker-stats { list-style: none; margin: 2px 0; padding: 0 0 0 4px; columns: 2; column-gap: 12px; }
 .maker-stat.up { color: #a9d8a0; }

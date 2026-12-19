@@ -44,6 +44,7 @@ import { feltTemperature, temperatureWord, wardrobeCtx, sunlit } from './tempera
 import { drinkFrom, findDrink, waterskinName, DRINK_RELIEF, TEMPLATE, isFood, foodStage, FOOD_STAGE, rotFoodDay, rotWeight, ROT_DAY_MINUTES } from './food.js';
 import { STAT_KEYS_ORDER, maxFatigue, liveStat, FATIGUE_MULTIPLIER } from '../statMods.js';
 import { HARD_RULES } from './difficulty.js';
+import { noteHurtCause } from '../hurtCause.js';
 /** SURV4: speed and agility down by this while stiff (survival/rest.js's STIFF_PENALTY, restated here so rest.js may import this module). */
 const STIFF_PENALTY = 5;
 import { MINUTES_PER_DAY, dateFromClassicMinutes } from '../gameDate.js';
@@ -589,8 +590,8 @@ export function survivalMinute(entity, now, env = {}, deps = {}) {
     // dehydration is the stamina above and nothing more.
     if (rules.health && s.thirst >= NEED.THIRST_HARM && !sleeping && !resting && now % HARM_EVERY_MINUTES === 0) {
       const bite = Math.max(1, Math.trunc((s.thirst - NEED.THIRST_HARM + 10) / 10));
-      if (!replay && !landing) sinks.hurt?.(bite);
-      else if ((entity.health ?? 0) > HEALTH_FLOOR) sinks.hurt?.(Math.min(bite, (entity.health ?? 0) - HEALTH_FLOOR));
+      if (!replay && !landing) { sinks.hurt?.(bite); noteHurtCause('thirst', bite, { say }); }
+      else if ((entity.health ?? 0) > HEALTH_FLOOR) { const n = Math.min(bite, (entity.health ?? 0) - HEALTH_FLOOR); sinks.hurt?.(n); noteHurtCause('thirst', n, { say }); }
     }
   }
 
@@ -621,7 +622,7 @@ export function survivalMinute(entity, now, env = {}, deps = {}) {
   const abs = temp.abs;
   if (abs > NEED.EXPOSURE_AT) s.exposure = Math.min(s.exposure + 1, 600); else s.exposure = Math.max(0, s.exposure - 2);
   const harmTick = now % HARM_EVERY_MINUTES === 0;
-  const hurtFloored = (n) => { if ((entity.health ?? 0) > HEALTH_FLOOR) sinks.hurt?.(n); };
+  const hurtFloored = (n, kind) => { if ((entity.health ?? 0) > HEALTH_FLOOR) { sinks.hurt?.(n); noteHurtCause(kind, n, { say }); } };
   // AUDIT SURV-TIERS (the second pass): and in a tier whose `fireWarms` says so (Casual), a lit fire answers the cold
   // outright - the fire's fifteen degrees alone left a camper in a snowstorm Deadly cold beside it, charged, and the
   // cold's loan never repaid. The felt reading stays the world's; the body is warm.
@@ -636,8 +637,9 @@ export function survivalMinute(entity, now, env = {}, deps = {}) {
     // trip's heat as waking minutes: dead on arrival, in Hard, since SURV1.
     if (rules.health && abs > NEED.DAMAGE_AT && !sleeping && harmTick) {
       const bite = Math.max(1, Math.trunc((abs - 40) / 10));
-      if (!replay && !landing) sinks.hurt?.(bite);
-      else if ((entity.health ?? 0) > HEALTH_FLOOR) sinks.hurt?.(Math.min(bite, (entity.health ?? 0) - HEALTH_FLOOR));
+      const kind = temp.felt < 0 ? 'cold' : 'heat';   // the felt temperature's sign names the harm
+      if (!replay && !landing) { sinks.hurt?.(bite); noteHurtCause(kind, bite, { say }); }
+      else if ((entity.health ?? 0) > HEALTH_FLOOR) { const n = Math.min(bite, (entity.health ?? 0) - HEALTH_FLOOR); sinks.hurt?.(n); noteHurtCause(kind, n, { say }); }
     }
   }
   // AUDIT SURV A/E: the strip's own words (temperature.js temperatureWord), one note a word said once - an escalation
@@ -654,10 +656,10 @@ export function survivalMinute(entity, now, env = {}, deps = {}) {
   if (!env.insideBuilding && !vampire && !ctx.beastForm && !sleeping && !resting) {
     const chest = worn?.[17] ?? null, chestArmor = worn?.[18] ?? null, legs = worn?.[24] ?? null, legsArmor = worn?.[23] ?? null, feet = worn?.[26] ?? null;
     const bareTop = !chest && !chestArmor && !temp.cloak, bareLegs = !legs && !legsArmor && !temp.cloak;
-    if ((bareTop || bareLegs) && temp.natTemp < -10) { naked = true; if (harmTick && rules.health) hurtFloored(1); note(s, 'naked', now, say, SURVIVAL_TEXT.nakedCold, { once: true }); }
+    if ((bareTop || bareLegs) && temp.natTemp < -10) { naked = true; if (harmTick && rules.health) hurtFloored(1, 'nakedCold'); note(s, 'naked', now, say, SURVIVAL_TEXT.nakedCold, { once: true }); }
     if ((bareTop || bareLegs) && env.inSunlight && temp.natTemp > 10 && env.weather !== 'overcast' && ctx.raceId !== 8 && ctx.raceId !== 4) {
       sun = true;
-      if (harmTick && rules.health) hurtFloored(1);
+      if (harmTick && rules.health) hurtFloored(1, 'sun');
       note(s, 'sun', now, say, SURVIVAL_TEXT.sunburn, { once: true });
     }
     // AUDIT C&C D5: the mod's FeetDmg - the NATURAL temperature (resisted, before the clothes: a robe and a cloak shoe

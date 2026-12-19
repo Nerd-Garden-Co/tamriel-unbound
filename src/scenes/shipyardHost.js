@@ -35,7 +35,7 @@
 // Not a DFU member. Ledger A (SHIPYARDS).
 import { fleetShip, titleDeed, forgetShip, shipLabel, fleetCrossed } from '../systems/fleet.js';
 import {
-  SHIPYARD_HULLS, shipSpec, shipyardItem, shipBuyPrice, shipSalePrice, shipWorth, saleRefusal, SHIPYARD_TEXT, BOAT_DEED_TEMPLATE, BOAT_PARTS_TEMPLATE,
+  SHIPYARD_HULLS, shipSpec, shipyardItem, shipBuyPrice, hullAskBase, shipSalePrice, shipWorth, saleRefusal, SHIPYARD_TEXT, BOAT_DEED_TEMPLATE, BOAT_PARTS_TEMPLATE,
 } from '../systems/shipyards.js';
 import { recruitsOf, enlistPlan, recruitFee, hireCharge, recruitDay, CREW_HALL_TEXT } from '../systems/crewHall.js';
 import { DOCK_REFUSED } from '../systems/naval/quays.js';
@@ -118,7 +118,7 @@ export function createShipyardHost(deps) {
       return {
         ...base,
         ships: SHIPYARD_HULLS.map((hull) => {
-          const spec = shipSpec(hull), price = shipBuyPrice(spec.price, sk);
+          const spec = shipSpec(hull), price = shipBuyPrice(hullAskBase(hull), sk);
           return { ...spec, asked: price, docks: !DOCK_REFUSED.includes(hull), why: !csa() ? SHIPYARD_TEXT.noSail : purse < price ? SHIPYARD_TEXT.short(price) : null };
         }),
       };
@@ -184,7 +184,7 @@ export function createShipyardHost(deps) {
       const hull = Number(a);
       if (!SHIPYARD_HULLS.includes(hull)) return said(false, 'The shipmaster builds no such ship.');
       if (!csa()) return said(false, SHIPYARD_TEXT.noSail);
-      const price = shipBuyPrice(shipSpec(hull).price, skills());
+      const price = shipBuyPrice(hullAskBase(hull), skills());
       if (gold() < price) return said(false, SHIPYARD_TEXT.short(price));
       const it = shipyardItem(hull, deps.mintUid());
       // AUDIT SHIPYARDS L1-4: her parts go into the pack by the counter's own carry gate - asked before a coin moves

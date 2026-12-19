@@ -26,7 +26,7 @@
 // player put it the moment it is built (the leaf, ui/hud/hudPlacer.js), and stood as a preview while the HUD is unlocked and
 // nobody is at a helm (buildHelmPreview). The sea's target card stands under the bar wherever it is moved
 // (ui/naval/navalHud.js drawNavalHud's `under`).
-import { PIXEL_STACK } from '../pixelifyFive.js';
+import { FONT_DATA_STACK } from '../serifFonts.js';
 import { injectEnhancedStyle } from './enhancedStyle.js';
 import { placeHudPieces } from '../hud/hudPlacer.js';   // HUD-HELM: a new panel stands where HUD-MOVE put it from its first frame
 import { isTouchDevice } from '../touch/touchDevice.js';   // HUD-HELM: the preview stands at a finger's place where the hosts' touch layer does (ui/touch/touch.js attachTouch)
@@ -147,7 +147,7 @@ export function helmButtons(h) {
 /** The layout and the letters; the Plus kit paints the bar, the buttons and the socket (enhancedFrame.js FRAME_ROLES). */
 export const HELM_CSS = `
 /* CSA-L: THE HELM PANEL (ui/enhanced/enhancedHelm.js) - under the compass, above the HUD and below every window */
-.helmpanel { position: fixed; inset: 0; z-index: 5; pointer-events: none; font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+.helmpanel { position: fixed; inset: 0; z-index: 5; pointer-events: none; font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; color: #d8cfae; --hp-top: calc(18px + 28px * var(--hud-scale, 1) + 20px); }
 body:has(.hud-foe.on) .helmpanel { --hp-top: calc(18px + 28px * var(--hud-scale, 1) + 20px + 46px * var(--hud-scale, 1)); }
 /* AUDIT NAV1 (the presentation): as wide as its buttons (max-content) - a box placed at left: 50% shrinks to the room

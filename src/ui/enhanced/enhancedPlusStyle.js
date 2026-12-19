@@ -3,7 +3,7 @@
 // The kit goes last, so its rules win where they overlap.
 import { FRAME_CSS, LAYOUT_CSS, PLUS_THEMES, DEFAULT_PLUS_THEME, FRAME_TONES } from './enhancedFrame.js';
 import { getPref, setPref } from '../../systems/uiPrefs.js';
-import { PIXEL_STACK, PIXEL_FONT_CSS, PIXEL_FACE_CSS } from '../pixelifyFive.js';   // PLUS7; PLUS-DRESS: the whole trio for the sheets that forgot it
+import { FONT_DATA_CSS, FONT_DATA_FACE_CSS, FONT_DATA_STACK } from '../serifFonts.js';
 import { DIALOG_CSS } from './enhancedDialogStyle.js';
 import { PORT_CSS } from './enhancedPortStyle.js';
 import { LV2_CSS } from '../levelUp/levelUpStyle.js';
@@ -388,7 +388,7 @@ body .dfchat-form .dfchat-close { min-width: 32px; padding: 4px 8px; }
 
 /* PLUS7: THE INVENTORY'S HOVER CARD AND RIGHT-CLICK MENU (ui/enhanced/enhancedInventory.js). They float on <body>, outside
    the pack's own sheet scope, so they carry their own face; the kit's panel role colours them per theme. */
-.inv-tip, .inv-menu { position: fixed; z-index: 39; font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none;
+.inv-tip, .inv-menu { position: fixed; z-index: 39; font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased;
   font-variant-ligatures: none; color: #d8cfae; }
 .inv-tip { pointer-events: none; width: min(290px, 80vw); max-height: calc(100vh - 16px); overflow: hidden; }
 /* AUDIT SET U13: a hover card taller than the screen sheds what a glance can spare (ui/enhanced/enhancedInventory.js fitTip) -
@@ -420,7 +420,7 @@ body .dfchat-form .dfchat-close { min-width: 32px; padding: 4px 8px; }
   background: linear-gradient(90deg, rgba(243,207,134,0.14), transparent 80%); box-shadow: inset 3px 0 0 ${FRAME_TONES.brass}; }
 /* PLUS10: THE INFO BOX - the classic Info popup's own text (TEXT.RSC), in the kit's stone over the pack. */
 .inv-info { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(0,0,0,0.35); font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; }
+  padding: 16px; background: rgba(0,0,0,0.35); font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; }
 .inv-info > .card { width: min(380px, 92vw); max-height: 86vh; overflow: hidden; margin: 0; padding: 16px 18px 14px;
   border: 2px solid; display: flex; flex-direction: column; gap: 10px; }
 /* CARD-FIT U9: the words scroll, Close stands under them */
@@ -538,7 +538,7 @@ body.draglock .pack-shell .wornsock { touch-action: none; }
  *  well); these rules only place, size and letter. */
 export const TRAVEL_CSS = `
 /* ── PLUS8: THE JOURNEY BAR ── */
-.travelpanel { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none;
+.travelpanel { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0; color: #d8cfae;
   /* the compass's foot: .hud-top at 18px, the strip 26px and its 2px rule, all times the HUD scale */
   --tp-top: calc(18px + 28px * var(--hud-scale, 1) + 20px); }
@@ -549,10 +549,10 @@ body:has(.hud-foe.on.blade) .travelpanel { --tp-top: calc(18px + 28px * var(--hu
    readout between Down and Up in the journey's gold numerals */
 .hmroot .hmtools { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); z-index: 2;
   display: flex; align-items: stretch; max-width: calc(100vw - 32px); box-sizing: border-box; border: 2px solid; border-radius: 0;
-  pointer-events: auto; ${PIXEL_FONT_CSS} }
+  pointer-events: auto; ${FONT_DATA_CSS} }
 /* PLUS-MAP (Nerd-Garden-Co: "the fonts dont look like this ... make sure its enhanced plus"): the bar speaks the Plus pixel face
    outright - the map's root is lettered in the body face, and the bar inherited it */
-.hmroot .hmtools button, .hmroot .hmtools .hmfloor, .hmroot .hmtools .dlg-key { ${PIXEL_FACE_CSS} }   /* AUDIT FONT3 F2: the face alone - the trio's reading pair (0.5px) outranked .hmtool's own 0.12em here, at (0,2,1) over (0,2,0); the weight and spacing inherit */
+.hmroot .hmtools button, .hmroot .hmtools .hmfloor, .hmroot .hmtools .dlg-key { ${FONT_DATA_FACE_CSS} }   /* AUDIT FONT3 F2: the face alone - the trio's reading pair (0.5px) outranked .hmtool's own 0.12em here, at (0,2,1) over (0,2,0); the weight and spacing inherit */
 .hmroot .hmtoolgroup { display: flex; align-items: center; gap: 6px; padding: 7px 12px; }
 .hmroot .hmtoolgroup + .hmtoolgroup { border-left: 2px solid rgba(5,6,8,0.55); box-shadow: inset 1px 0 0 rgba(163,152,128,0.18); }
 .hmroot .hmtool { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -638,7 +638,7 @@ body:has(.hud-foe.on.blade) .travelpanel { --tp-top: calc(18px + 28px * var(--hu
 @media (prefers-reduced-motion: reduce) { .travelpanel-msg { transition: none; } }
 /* ── OW-BLOCK: THE OVERWORLD'S BLOCK ── bottom right, one carved stone, one pixel face; its sections parted by the kit's
    engraved line (a dark cut with the light catching under it) - the kit paints the frame (FRAME_ROLES) */
-.tview-bar { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none;
+.tview-bar { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0; color: #d8cfae; border: 2px solid; border-radius: 0; width: 292px; }
 .tview-bar > * + * { border-top: 2px solid rgba(5,6,8,0.55); box-shadow: inset 0 1px 0 rgba(163,152,128,0.18); }
 .tview-head { padding: 9px 14px 8px; gap: 12px; }
@@ -665,7 +665,7 @@ body:has(.hud-foe.on.blade) .travelpanel { --tp-top: calc(18px + 28px * var(--hu
   outline: none; color: rgb(243,239,44); text-shadow: 1px 1px 0 rgb(93,77,12); }
 .tview-filters { padding: 9px 12px 11px; gap: 5px; }
 /* FILTERS-LEFT: the filters' own block, bottom left - the right's block's stone and face */
-.tview-side { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none;
+.tview-side { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0; color: #d8cfae; border: 2px solid; border-radius: 0; width: 292px; }
 .tview-side-head { font-family: inherit; font-size: 11px; padding: 8px 14px; color: #a89f88; text-shadow: 1px 1px 0 #050608; }
 .tview-side-head:hover, .tview-side-head:focus-visible { outline: none; color: rgb(243,239,44); text-shadow: 1px 1px 0 rgb(93,77,12); }
@@ -675,7 +675,7 @@ body:has(.hud-foe.on.blade) .travelpanel { --tp-top: calc(18px + 28px * var(--hu
 .tview-mode.tview-wp-go, .tview-mode.tview-wp-x { min-width: 0; min-height: 26px; height: 26px; padding: 0 9px; border: 2px solid; font-size: 11px; }
 .tview-mode.tview-wp-x { width: 26px; padding: 0; font-size: 14px; text-indent: 0; }
 .tview-wp-pick:disabled { color: #6c6552; text-shadow: none; }
-#wp-menu { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none; border-radius: 0; }
+#wp-menu { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none; border-radius: 0; }
 #wp-menu { color: #d8cfae; border: 2px solid; padding: 12px 14px 14px; }
 #wp-menu .wpm-title { font-size: 15px; letter-spacing: 0.04em; color: #efe8d6; text-shadow: 1px 1px 0 #050608, 2px 2px 0 rgba(0,0,0,0.5); }
 #wp-menu .wpm-sub, #wp-menu .wpm-label { font-size: 11px; letter-spacing: 0.18em; color: #a89f88; text-shadow: 1px 1px 0 #050608; }
@@ -698,7 +698,7 @@ body:has(.hud-foe.on.blade) .travelpanel { --tp-top: calc(18px + 28px * var(--hu
 /* PACE-DIALS: THE SPEED DIALS, the kit's own - two stone presses round a sunk socket with the rate in the journey's gold
    numerals (the old spinner's dress, PLUS8's .travelpanel-accel), the dial's word in the block's lettering. The kit paints
    the stone (FRAME_ROLES: the presses are buttons, the socket a well); these place, size and letter. */
-.tview-pace, .travelpanel-pace, .pbox-pace { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none;
+.tview-pace, .travelpanel-pace, .pbox-pace { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none;
   font-feature-settings: 'liga' 0, 'clig' 0; }
 .tview-pace-word, .travelpanel-pace-word, .pbox-pace-word { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #d8cfae;
   text-shadow: 1px 1px 0 #050608; }
@@ -717,7 +717,7 @@ body:has(.hud-foe.on.blade) .travelpanel { --tp-top: calc(18px + 28px * var(--hu
 .tview-fdot { width: 8px; height: 8px; border-radius: 0; box-shadow: 0 0 0 1px #050608, 1px 1px 0 1px rgba(0,0,0,0.5); }
 .tview-fnum { font-size: 11px; color: #a89f88; text-shadow: 1px 1px 0 #050608; }
 .tview-foot { padding: 9px 14px 11px; }
-.tview-confirm { font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
+.tview-confirm { font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0;
   border: 2px solid; border-radius: 0; padding: 16px 22px; gap: 14px; }
 .tview-confirm-ask { font-size: 16px; letter-spacing: 0.04em; color: #efe8d6; text-shadow: 1px 1px 0 #050608, 2px 2px 0 rgba(0,0,0,0.5); }
 .tview-confirm-row { font-size: 12px; letter-spacing: 0.04em; color: #a89f88; text-shadow: 1px 1px 0 #050608; }
@@ -932,7 +932,7 @@ export const BROKER_CSS = `/* ── SET7: THE SIGIL BROKER'S WINDOW (ui/brokerW
    day's six offers in a list, the one pressed shown whole beside it (under it on a phone). The kit dresses the window,
    the card, the rows, the header and the presses (ui/enhanced/enhancedFrame.js FRAME_ROLES); this is the layout. ── */
 .broker-shell { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(0,0,0,0.42); font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; }
+  padding: 16px; background: rgba(0,0,0,0.42); font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; }
 .broker-win { width: min(980px, 96vw); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
   border: 2px solid; background: rgba(14,12,11,0.96); }
 .broker-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; border-bottom: 2px solid rgba(5,6,8,0.6); }
@@ -1059,7 +1059,7 @@ export const REFORGE_CSS = `/* ── LOOT9/LOOT10: THE REFORGE'S WINDOW (ui/ref
  *  the layout and the notice's own ink. */
 export const BOUNTY_CSS = `/* ── BOUNTY1: THE BOUNTY BOARD ── */
 .bounty-shell { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(0,0,0,0.46); font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; }
+  padding: 16px; background: rgba(0,0,0,0.46); font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; }
 .bounty-win { width: min(960px, 96vw); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
   border: 2px solid; background: rgba(14,12,11,0.96); }
 .bounty-win.bounty-noticewin { width: min(560px, 94vw); }
@@ -1130,7 +1130,7 @@ export const BOUNTY_CSS = `/* ── BOUNTY1: THE BOUNTY BOARD ── */
  *  ran off its edge), each with its count. */
 export const NOTICE_CSS = `/* ── NOTICE1: THE NOTICE BOARD ── */
 .notice-shell { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(0,0,0,0.46); font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; }
+  padding: 16px; background: rgba(0,0,0,0.46); font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; }
 .notice-win { width: min(1040px, 96vw); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
   border: 2px solid; background: rgba(14,12,11,0.96); }
 .notice-head { flex: none; display: flex; align-items: flex-start; gap: 10px 14px; padding: 12px 16px 8px; }
@@ -1288,7 +1288,7 @@ export const NOTICE_CSS = `/* ── NOTICE1: THE NOTICE BOARD ── */
  *  (ui/enhanced/enhancedFrame.js); this is the layout and the arena's own ink. The classic skin lays it with the kit cut to it. */
 export const ARENA_WINDOW_CSS = `/* ── ARENA3: THE ARENA WINDOW ── */
 .aw-shell { position: fixed; inset: 0; z-index: 39; display: flex; align-items: center; justify-content: center;
-  padding: 16px; background: rgba(0,0,0,0.5); font-family: ${PIXEL_STACK}; -webkit-font-smoothing: none; color: #efe8d6; }
+  padding: 16px; background: rgba(0,0,0,0.5); font-family: ${FONT_DATA_STACK}; -webkit-font-smoothing: antialiased; color: #efe8d6; }
 .aw-win { --red: #c23a2b; --red-hi: #f2a597; --red-lo: #6e1a12; --blue: #3768b8; --blue-hi: #a9c8f2; --blue-lo: #172f5c;
   --brass: #c08a3e; --brass-hi: #f3cf86; --bone: #efe8d6; --mute: #b9ab93;
   position: relative; width: min(1040px, 96vw); height: min(760px, 92vh); display: flex; flex-direction: column; overflow: hidden;
@@ -1711,7 +1711,7 @@ export const PROF_CSS = `/* ── PROF1: THE PROFESSIONS ── */
 @media (pointer: coarse) { .prof-row, .prof-mat, .prof-spec, .prof-family { min-height: 40px; } }
 /* in the world */
 .prof-prompt { position: fixed; left: 50%; bottom: calc(96px * var(--hud-scale, 1)); transform: translateX(-50%); z-index: 12; pointer-events: none;
-  padding: 4px 12px; font-family: ${PIXEL_STACK}; font-size: calc(14px * var(--hud-scale, 1)); color: #efe0b8;
+  padding: 4px 12px; font-family: ${FONT_DATA_STACK}; font-size: calc(14px * var(--hud-scale, 1)); color: #efe0b8;
   width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; white-space: normal; text-align: center;
   background: rgba(10,8,6,0.72); border: 1px solid rgba(192,138,62,0.5); text-shadow: 1px 1px 0 #050608; }
 /* AUDIT 32 P9: a body's prompt ran off both edges of a phone (490-742px, nowrap) - it wraps inside the screen now, and the
@@ -1721,7 +1721,7 @@ export const PROF_CSS = `/* ── PROF1: THE PROFESSIONS ── */
 .prof-prompt kbd { font: inherit; color: #f3cf86; }
 .prof-prompt .dim { color: #b9ab93; }
 .prof-meter { position: fixed; left: 50%; top: 50%; z-index: 12; pointer-events: none; transform: translate(-50%, 28px);
-  width: calc(160px * var(--hud-scale, 1) * var(--prof-meter-scale, 1)); font-family: ${PIXEL_STACK};
+  width: calc(160px * var(--hud-scale, 1) * var(--prof-meter-scale, 1)); font-family: ${FONT_DATA_STACK};
   font-size: calc(11px * var(--hud-scale, 1)); color: #efe0b8; text-align: center; text-shadow: 1px 1px 0 #050608; }
 .prof-meter[hidden] { display: none; }
 @media (pointer: coarse) { .prof-meter { --prof-meter-scale: 1.3; } }
@@ -1764,15 +1764,15 @@ export const PROF_CSS = `/* ── PROF1: THE PROFESSIONS ── */
 .prof-haulweight { position: absolute; top: -3px; bottom: -3px; width: 4px; margin-left: -2px; background: #efe0b8; }
 .prof-meter.fish-tug .prof-hint { color: #f5dfa8; font-weight: bold; }
 .prof-toasts { position: fixed; right: 12px; top: 34%; z-index: 12; display: flex; flex-direction: column; gap: 4px; align-items: flex-end;
-  pointer-events: none; font-family: ${PIXEL_STACK}; font-size: calc(12px * var(--hud-scale, 1)); }
+  pointer-events: none; font-family: ${FONT_DATA_STACK}; font-size: calc(12px * var(--hud-scale, 1)); }
 .prof-toast { padding: 3px 10px; color: #efe0b8; background: rgba(10,8,6,0.78); border-left: 2px solid var(--brass, #c08a3e);
   text-shadow: 1px 1px 0 #050608; transition: opacity 0.4s; }
 .prof-toast.fade { opacity: 0; }
-.prof-chip { align-self: center; margin-top: 4px; padding: 1px 10px; font-family: ${PIXEL_STACK}; font-size: calc(11px * var(--hud-scale, 1));
+.prof-chip { align-self: center; margin-top: 4px; padding: 1px 10px; font-family: ${FONT_DATA_STACK}; font-size: calc(11px * var(--hud-scale, 1));
   color: #efe0b8; background: rgba(10,8,6,0.72); border: 1px solid rgba(192,138,62,0.4); text-shadow: 1px 1px 0 #050608; pointer-events: none; }
 .prof-chip:empty { display: none; }
 .prof-banner { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 13; pointer-events: none; padding: 8px 24px;
-  font-family: ${PIXEL_STACK}; font-size: calc(18px * var(--hud-scale, 1)); letter-spacing: 0.12em; text-transform: uppercase; color: #f3cf86;
+  font-family: ${FONT_DATA_STACK}; font-size: calc(18px * var(--hud-scale, 1)); letter-spacing: 0.12em; text-transform: uppercase; color: #f3cf86;
   background: rgba(10,8,6,0.82); border: 2px solid var(--brass, #c08a3e); text-shadow: 2px 2px 0 #050608; }
 .prof-banner:empty { display: none; }
 /* PROF5 (FOUND): PROF4's plane was drawn undressed - an SVG polyline with no rule fills black and strokes nothing */
@@ -2172,7 +2172,7 @@ body .dfduel-btn { padding: 3px 11px; }
 body .dfdecor-btn { padding: 3px 13px; }
 body .dfdecor-open { padding: 5px 11px; }
 /* the duel strip: the skin's pixel face (it was the page's own), and the challenge's blood down its left edge */
-body .dfduel-toast { ${PIXEL_FONT_CSS} border-left-color: #b83a2e;
+body .dfduel-toast { ${FONT_DATA_CSS} border-left-color: #b83a2e;
   box-shadow: 0 0 0 1px #050608, inset 3px 0 0 #b83a2e, inset 0 0 0 1px rgba(5,6,8,0.75), 3px 3px 0 1px rgba(0,0,0,0.4); }
 /* the Social panel: the tab's count a red seal, the presence dot a square gem, a letter's row marked like a list's */
 body .dfsocial-badge { background: #b83a2e; color: #fff6ee; box-shadow: 0 0 0 1px #050608, inset 0 1px 0 rgba(255,255,255,0.28);
@@ -2211,7 +2211,7 @@ body .dfparty-vital.magicka .dfparty-fill { background: linear-gradient(180deg, 
 /* THE GATE (WB2, WB4): the boss's bar is a vital - the stone bevel, the fire banded from a lit top with a lit edge,
    the phase marks cut in, brass clasps, the ward a brass cage around it - and the words are the HUD's: the pixel
    face, outlined. The fire's own colours stay his. */
-body .wb-boss-bar { ${PIXEL_FONT_CSS} letter-spacing: 0.06em; color: #efe8d6; text-shadow: 1px 1px 0 #050608, 2px 2px 0 rgba(0,0,0,0.7); }
+body .wb-boss-bar { ${FONT_DATA_CSS} letter-spacing: 0.06em; color: #efe8d6; text-shadow: 1px 1px 0 #050608, 2px 2px 0 rgba(0,0,0,0.7); }
 body .wb-boss-name { font-size: 14px; letter-spacing: 0.14em; text-shadow: ${OUTLINED}; }
 /* WB13c: his epithet under his name; the trailing segment the foe bar's own */
 body .wb-boss-sub { font-size: 11px; letter-spacing: 0.08em; color: #d8cfae; text-shadow: ${OUTLINED}; }
@@ -2245,10 +2245,10 @@ body .wb-boss-tag { background: rgba(5,6,8,0.6); border-color: #3a352a; box-shad
 body .wb-boss-wrath { color: #ff9a7a; border-color: #8a2820; }
 body .wb-boss-wrath.near { color: #fff6e4; }
 @media (max-width: 640px) { body .wb-boss-chip-head, body .wb-boss-chip-name { font-size: 11px; letter-spacing: 0; } }   /* FONT3's floor: a phone narrows the chip by its tracking, not under 11px */
-body .wb-gate-banner { ${PIXEL_FONT_CSS} font-size: 14px; letter-spacing: 0.14em; text-shadow: ${OUTLINED}; }
+body .wb-gate-banner { ${FONT_DATA_CSS} font-size: 14px; letter-spacing: 0.14em; text-shadow: ${OUTLINED}; }
 body .wb-gate-banner.sd-brass { text-shadow: ${OUTLINED}; }   /* AUDIT SD III (T3): an Abyss Dungeon's door outlined as the gate's, in its own brass - its glow is the classic skin's */
 /* WB13e: the fight's beats in the HUD's face, outlined - the name large, the rule a brass line */
-body .wb-title-card { ${PIXEL_FONT_CSS} color: #efe8d6; text-shadow: ${OUTLINED}; }
+body .wb-title-card { ${FONT_DATA_CSS} color: #efe8d6; text-shadow: ${OUTLINED}; }
 body .wb-title-kicker { font-size: 12px; letter-spacing: 0.3em; color: ${FRAME_TONES.brassHi}; }
 body .wb-title-main { font-size: 34px; letter-spacing: 0.12em; color: #fff6e4; text-shadow: ${OUTLINED}, 0 0 14px rgba(255,90,30,0.45); }
 body .wb-title-rule { height: 2px; background: linear-gradient(90deg, transparent, ${FRAME_TONES.brass}, transparent); box-shadow: 0 1px 0 #050608; }
@@ -2256,7 +2256,7 @@ body .wb-title-sub { font-size: 14px; letter-spacing: 0.06em; color: #d8cfae; }
 @media (max-width: 640px), (max-height: 480px) { body .wb-title-main { font-size: 24px; } body .wb-title-sub { font-size: 12px; } }
 /* AUDIT SD III (T4): the Hour's card the same way - the HUD's face, outlined - in its own brass and light (it stood in the
    serif on the Plus skin, the one readout of the fight's that did) */
-body .sd-title-card { ${PIXEL_FONT_CSS} color: #efe8d6; text-shadow: ${OUTLINED}; }
+body .sd-title-card { ${FONT_DATA_CSS} color: #efe8d6; text-shadow: ${OUTLINED}; }
 body .sd-title-kicker { font-size: 12px; letter-spacing: 0.3em; color: ${FRAME_TONES.brassHi}; }
 body .sd-title-main { font-size: 34px; letter-spacing: 0.12em; color: #fff1cf; text-shadow: ${OUTLINED}, 0 0 14px rgba(232,192,96,0.45); }
 body .sd-title-rule { height: 2px; background: linear-gradient(90deg, transparent, ${FRAME_TONES.brass}, transparent); box-shadow: 0 1px 0 #050608; }
@@ -2265,11 +2265,11 @@ body .sd-title-sub { font-size: 14px; letter-spacing: 0.06em; color: #d8cfae; }
 /* FONT3 + WB13c (both the same surface found from two sides; the dress is WB13c's, the weight FONT3's
    reading 500): the ground's warning in the HUD's face, outlined on a dark band (it stood in the serif among pixel words, orange
    on the orange rim); the way out's arrow in a hard black edge */
-body .wb-ground-warn { ${PIXEL_FONT_CSS} font-size: 16px; letter-spacing: 0.1em; text-shadow: ${OUTLINED};
+body .wb-ground-warn { ${FONT_DATA_CSS} font-size: 16px; letter-spacing: 0.1em; text-shadow: ${OUTLINED};
   background: rgba(5,6,8,0.55); padding: 2px 8px; box-shadow: 0 0 0 1px rgba(5,6,8,0.8); }
 body .wb-ground-arrow svg { filter: drop-shadow(1px 0 0 #050608) drop-shadow(-1px 0 0 #050608) drop-shadow(0 1px 0 #050608) drop-shadow(0 -1px 0 #050608); }
 /* WB9a: the marks' card - a stone panel in the brass frame, the pixel face outlined; each aspect keeps its own colour */
-body .wb-marks-card { ${PIXEL_FONT_CSS} letter-spacing: 0.05em; color: #efe8d6; text-shadow: ${OUTLINED};
+body .wb-marks-card { ${FONT_DATA_CSS} letter-spacing: 0.05em; color: #efe8d6; text-shadow: ${OUTLINED};
   background: linear-gradient(180deg, rgba(0,0,0,0.5) 0 2px, transparent 2px), rgba(20,14,10,0.92);
   border: 2px solid; border-color: ${FRAME_TONES.brassHi} ${FRAME_TONES.brassLo} #5c3f1a ${FRAME_TONES.brass};
   box-shadow: 0 0 0 1px #050608, 3px 3px 0 1px rgba(0,0,0,0.45); }
@@ -2280,7 +2280,7 @@ body .wb-marks-text { font-size: 11px; color: #d8cfae; opacity: 1; }
 body .wb-marks-tip { font-size: 11px; font-style: normal; color: #b9ab86; opacity: 1; }
 /* GATE-UX: the damage chart - the marks' card's stone panel and brass frame, the pixel face outlined, the bars the
    fire's one hue banded from a lit top; my row a brass ring and its words */
-body .wb-dmg-chart { ${PIXEL_FONT_CSS} letter-spacing: 0.04em; color: #efe8d6; text-shadow: ${OUTLINED};
+body .wb-dmg-chart { ${FONT_DATA_CSS} letter-spacing: 0.04em; color: #efe8d6; text-shadow: ${OUTLINED};
   background: linear-gradient(180deg, rgba(0,0,0,0.5) 0 2px, transparent 2px), rgba(20,14,10,0.92);
   border: 2px solid; border-color: ${FRAME_TONES.brassHi} ${FRAME_TONES.brassLo} #5c3f1a ${FRAME_TONES.brass};
   box-shadow: 0 0 0 1px #050608, 3px 3px 0 1px rgba(0,0,0,0.45); }
@@ -2300,7 +2300,7 @@ body .wb-dmg-more { font-size: 11px; font-style: normal; color: #b9ab86; opacity
    with its fill banded from a lit top (health the vitals' red, stamina their green, the crowd's mood brass), the
    crowd's middle a brass tick, the darling's mark brass and the villain's blood, my own name brass, a banner's mark
    down the plate's inner edge (ARENA3's teams paint it; today mine brass, theirs blood). */
-body .arena-hud { ${PIXEL_FONT_CSS} font-weight: 400; color: #efe8d6; text-shadow: ${OUTLINED}; }
+body .arena-hud { ${FONT_DATA_CSS} font-weight: 400; color: #efe8d6; text-shadow: ${OUTLINED}; }
 body .arena-plate { padding: 7px 12px 8px; }
 body .arena-track { border: 2px solid; border-color: #9a9079 #3a352a #25221b #6e6755; background: rgba(5,6,8,0.78);
   box-shadow: 0 0 0 1px #050608; }
