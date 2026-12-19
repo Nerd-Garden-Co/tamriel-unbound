@@ -108,9 +108,6 @@ async function boot() {
   let choice;
   if (params.has('begin')) choice = 'begin';
   else {
-    // Chunks start downloading now, behind the cinematic and menu, so Play finds them in the cache.
-    // Not awaited: nothing here needs the host yet, and a rejected warm-up must not surface as an unhandled error.
-    import('./scenes/world.js').catch(() => {});
     // The menu decides these keys, so it must not read a stale set off a URL a previous session published.
     // Otherwise the Mods pane would show the online lock, and uiSkin the online skin, to a player who has not chosen yet.
     // The keys are cleared off both copies here; every door below sets or deletes each one.
@@ -119,8 +116,11 @@ async function boot() {
     params.delete('fly');
     params.delete('shot');
     publishBootParams(params);
-    const { runEnhancedMenu } = await import('./ui/enhanced/enhancedMenu.js');
     const { runCinematicFrontDoor } = await import('./ui/intro/introScreen.js');
+    const menuModule = import('./ui/enhanced/enhancedMenu.js');
+    // The film's own button is the first paint, so its small module is awaited ALONE: the menu's ten-megabyte graph downloads beside it
+    // and is awaited only when the film reveals it, and the world host's warm-up (Play finds its chunks in the cache) waits for the menu's.
+    menuModule.then(() => import('./scenes/world.js')).catch(() => {});   // not awaited: a rejected warm-up must not surface as an unhandled error
     // The intro, the menu and its windows answer a controller (d-pad moves, A presses, B backs out) until a game is chosen.
     // Then the scene's own pad layer takes over.
     // The stick drives the game's own cursor here, because the door's loop is a leaf the desktop launcher serves alone.
@@ -138,7 +138,7 @@ async function boot() {
     const freeze = import.meta.env.DEV && params.has('introat') ? Number(params.get('introat')) : null;
     choice = await runCinematicFrontDoor(() => {
       status('main menu');
-      return runEnhancedMenu();
+      return menuModule.then(({ runEnhancedMenu }) => runEnhancedMenu());
     }, {
       // The player's own Skip start video keeps the menu's music, as the film's own Skip intro button does.
       skip: params.has('nointro') || !!getPref('skipStartVideo'),
