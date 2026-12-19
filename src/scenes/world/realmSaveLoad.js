@@ -30,6 +30,7 @@ import { REPOSITION } from '../../systems/ship.js';
 import { loadSpellIndex } from '../../systems/chargenSession.js';
 import { rememberTransportOf } from './rememberTransportHost.js';
 import { worldCoordToMapPixel } from '../../world/streamingWorld.js';
+import { hintTravel } from '../../net/travelHint.js';
 import { CAMP_TEXT, packSavedFires } from '../../systems/survival/camp.js';
 import { bankCabinCandidates, readBankCabinLink } from '../../systems/boatCabinOwnership.js';
 import { cabinSceneName, savedCabinBoat } from '../../systems/sailingCabin.js';
@@ -394,6 +395,7 @@ export function makeRealmSaveLoad(cx) {
         const w = extras.world;
         cx._wodInside = !!extras.interior;   // WOD6: an inside save lands inside
         // a load has no departure to go back to: an arrival that failed twice is set down on open ground by the save's place
+        hintTravel('LOAD', w.pixel);   // a load names its travel kind: the realm judges the re-stand as a load, never a bare resync
         const arrived = await arriveOrStand(() => cx._teleportToPixel(w.pixel.x, w.pixel.y, null, { modEvent: 'load' }), { x: w.nativeX, z: w.nativeZ });   // SaveLoadManager.OnLoad
         if (!arrived) cx.townTalk.say(journeyStoodText());
         // TERRAIN-SCALE1: every height below stood on ground drawn at the
