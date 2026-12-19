@@ -9,6 +9,27 @@ entry here before it is tagged, and a feature is named only once it ships.
 
 ## [Unreleased]
 
+## [0.8.10] - 2026-12-19
+
+Tamriel Unbound 0.8.10 is the open beta build.
+
+### Added
+- Guards now react to crimes inside shops, taverns and houses. A theft, a break-in or an assault brings the town watch
+  to the building's door. *(server)*
+- Potions are now served by the realm, and their held effects come with them: Free Action, Levitation, resists, Shield,
+  spell resistance, spell absorption and Fortify Strength. *(server)*
+- A character made IronMan, or brought in as IronMan, is now registered with the realm as IronMan, not
+  Classic. *(server)*
+
+### Changed
+- On the realm, a cast that a foe's Silence refuses now says "You are silenced.", and a refusal the client does not know
+  says "The realm refused that cast." instead of nothing. *(server)*
+- An inn refusal now says why: the counter names the reason, a tavern too small or the board shut. *(server)*
+- A quest fee now says what you paid, "You pay N gold", instead of vanishing silently. *(server)*
+- Wagon, caravan and ship prices are reworked. *(server)*
+- Pixel fonts are removed from the client and the site.
+- Peer drawing uses less CPU.
+
 ## [0.8.0] - not yet tagged
 
 Tamriel Unbound 0.8.0 is the first build for testers outside the team. It brings Daggerfall's Iliac Bay to your browser
