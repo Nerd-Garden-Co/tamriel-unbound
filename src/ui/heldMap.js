@@ -3130,7 +3130,17 @@ export class HeldMapWindow {
       st.trip.walkedMinutes = Math.trunc(mins / mult);
     }
     st.notice = null;
+    st.blocked = this._unexploredText(st);   // FOG OF WAR: the refusal stands in the panel, before the map closes
     this._renderCard();
+  }
+
+  /** FOG OF WAR (the owner's rule: no journey, walked or fast, lands where the character has not been): the refusal's words
+   *  for the picked place, or null when it may be gone to - a driver's or captain's trip is carried and never gated. */
+  _unexploredText(st) {
+    if (!this._selected || st?.it) return null;
+    const pixel = this._pickOf(this._selected).pixel;
+    const gate = this.deps.exploredGate?.(pixel);   // the host's own door (world's fog gate); a host without one gates nothing here
+    return !gate || gate.ok ? null : gate.text;
   }
 
   _toggleOpt(key) {
@@ -3176,6 +3186,7 @@ export class HeldMapWindow {
   _begin() {
     const st = this._panelState;
     if (!st?.trip) return;
+    if (st.blocked) { this._renderCard(); return; }   // FOG OF WAR: no set-out into the unseen - the panel says why and the map stays
     if (!st.confirm && ((this.deps.diseaseCount?.() ?? 0) > 0 || (this.deps.poisonCount?.() ?? 0) > 0)) {
       st.confirm = true;
       this._renderCard();
@@ -4074,7 +4085,7 @@ export class HeldMapWindow {
     // turned closes the card, and a refusal still in its state must not
     // stand on the panel over a card that is gone (re-audit B6).
     const cardUp = !!this._selected && this._phase === 'map';
-    const cardNotice = cardUp ? ((this._panel === 'travel' && this._panelState?.notice) || (feeRefused ? t('heldMap.refuse.gold', 'You do not have enough gold.') : null) || this._itRefusal || null) : null;   // IT1: the mod's refusal of the place
+    const cardNotice = cardUp ? ((this._panel === 'travel' && (this._panelState?.notice || this._panelState?.blocked)) || (feeRefused ? t('heldMap.refuse.gold', 'You do not have enough gold.') : null) || this._itRefusal || null) : null;   // IT1: the mod's refusal of the place
     // (The `!onPanel` arms of this window - the info block drawn into
     // .hmbox, the card's own hmnotice/hmprompt lines - are its
     // classic-skin fork and unreachable in the shipping game:
@@ -4223,9 +4234,10 @@ export class HeldMapWindow {
       if (_fk && this._to?.settings?.roadsIntegration) {
         card.append(el('p', 'hmmeta', `On the road, press ${_fk} to follow it.`));
       }
-      if (st.notice && !onPanel) card.append(el('p', 'hmnotice', st.notice));
+      if ((st.notice || st.blocked) && !onPanel) card.append(el('p', 'hmnotice', st.notice || st.blocked));
       const row = el('div', 'hmacts');
       const go = el('button', 'act', 'Begin journey');
+      if (st.blocked) { go.disabled = true; go.title = st.blocked; }   // FOG OF WAR: BEGIN JOURNEY is off for an unseen place, with the reason
       go.onclick = () => this._begin();
       const cancel = el('button', 'act hmghost', 'Cancel');
       cancel.onclick = () => this._closePanel();

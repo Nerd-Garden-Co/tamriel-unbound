@@ -49,7 +49,7 @@ import { BUILDING_TYPES as TALK_BUILDING_TYPES } from '../../world/buildingNames
 import { diseaseCount } from '../../systems/diseases.js';
 import { poisonCount } from '../../systems/poisons.js';
 import { discoveredBuildings } from '../../systems/discovery.js';
-import { exploredGeneration, isSeen, seenMask } from '../../systems/explored.js';
+import { exploredGeneration, exploredJourney, isSeen, seenMask } from '../../systems/explored.js';
 import { pressed } from '../../ui/input.js';
 import { getLocalizedFactionName } from '../../systems/textManager.js';
 import { eventLocalTime } from './time.js';
@@ -385,6 +385,7 @@ export function makeTravelWays(cx) {
       travellerHidden: (t) => cx.wildHidesPlayer({ kin: t.kin, pixel: t }),   // WILD1: in or near the open zone only my party and my guild are seen (the map asks of each row)
       wildMask: () => cx.wildMapMask(),   // WILD1: the open zone's fog and red line (ui/wild/wildMapInk.js)
       explored: () => ({ mask: seenMask(), gen: exploredGeneration(), seen: isSeen }),   // FOG OF WAR: the seen pixels, for the fog (ui/map/fogOfWar.js)
+      exploredGate: (px) => (TEST_GODMODE && staffPowers().god ? { ok: true } : exploredJourney(px)),   // FOG OF WAR: the gate's answer without its HUD line, for the panel's own refusal
       exploredRegion: (r) => cx.regionProgress(r),   // FOG OF WAR: a region's explored share, on its line
       wildDungeons: () => cx.wildActiveNow(),
       wildGiants: () => cx.wildGiantMarks(),
