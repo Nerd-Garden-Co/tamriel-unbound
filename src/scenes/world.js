@@ -4154,6 +4154,7 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
     get duelEnemyNear() { return duelEnemyNear; },
     get dungeonAuthority() { return dungeonAuthority; },
     get dungeonServerScene() { return dungeonServerScene; },
+    get dungeonServerFoes() { return dungeonServerFoes; },
     get dungeonTierSay() { return dungeonTierSay; },
     get dwDecor() { return dwDecor; },
     get dwEnemies() { return dwEnemies; },
@@ -9412,6 +9413,8 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
   const dungeonAuthority = (now = performance.now()) => goLane() || !(online?.room && isWorldRoom(online.room) && online.status === 'open' && online.host && !online.isHost() && now - _foesInAt < FOES_STALE_MS);   // the Go lane has no host seat and no puppets: a dungeon's foes are the server's (serverScene) or this client's own
   /** The scene the server stands my row in is the one I am in: its foes, its blows and its piles are the server's, as the open world's are. */
   const serverScene = () => goLane() && modes?.mode === 'dungeon' && !!online?.sceneKey && online.sceneKey === online.room;
+  /** The server's enemies while I am in a dungeon it runs, else null. */
+  const dungeonServerFoes = () => (serverScene() && serverFoes?.active() ? serverFoes : null);
   /** Whether the dungeon about to be built will be asked of the server: the Go lane, a room key the server stands as a scene (goGateway standableScene), no instance. */
   const dungeonServerScene = (ident) => goLane() && !ident?.instance && standableScene(roomKeyFor({ host: 'world', mode: 'dungeon', mapId: ident?.mapId ?? null, size: ident?.size ?? null }));
   let onlineToScene = (p) => [p.x, p.y, p.z];
@@ -10030,7 +10033,12 @@ export async function bootWorld(canvas, renderer, params, status) { handHeroGend
       ...(goUrl ? { ticketSource: accountTicketSource({ ...goTicketInputs(appStorage(), params), mode: globalThis.daggerShell?.gatewayTicket?.(goUrl) ?? 'cookie' }) } : {}),   // SELFHOST: the Go session's ticket, from the Go account service
     });
     if (goUrl) goHud = mountGoWorldHud(online, { say: (l) => townTalk.say(l), taken: (rc) => takeServerLoot(playerEntity, rc, { say: (l) => townTalk.say(l), checkpoint: () => askCheckpoint(performance.now()), took: showPickups, getQuest: (uid) => questBridge?.machine.getQuest(uid) ?? null }) });   // SELFHOST: the Go world's one Interact line, its receipts said as the town says them; a claim's rows go into the pack and the save follows
-    if (goUrl) { serverFoes?.destroy(); serverFoes = createServerFoes({ session: online, renderer, getTexture, uploadRecordFrame, getGpuMesh, collider, audio, hitEffects, playerEntity, toScene: (p) => onlineToScene(p), groundAt: (x, z) => heightAt(x, z), say: (l) => townTalk.say(l), rscText: (id) => townTalk.lines(id).map((r) => r.text ?? r).join(' '), drainFatigue: (n) => drainExteriorFatigue(n), exterior: () => modes?.mode === 'exterior' || serverScene() }); goHud?.attach(serverFoes);   // the Go lane's foes: the server's, struck through its receipts
+    if (goUrl) { serverFoes?.destroy(); serverFoes = createServerFoes({ session: online, renderer, getTexture, uploadRecordFrame, getGpuMesh, audio, playerEntity, toScene: (p) => onlineToScene(p),
+      // A dungeon has no terrain, so NaN keeps the height the server reports.
+      collider: () => (modes?.mode === 'dungeon' ? modes.dungeonCtx?.collider : null) ?? collider,
+      groundAt: (x, z) => (modes?.mode === 'dungeon' ? NaN : heightAt(x, z)),
+      hitEffects: { showBloodSplash: (...a) => (modes?.liveHitEffects?.() ?? hitEffects).showBloodSplash(...a), showImpactFlash: (...a) => (modes?.liveHitEffects?.() ?? hitEffects).showImpactFlash(...a) },
+      say: (l) => townTalk.say(l), rscText: (id) => townTalk.lines(id).map((r) => r.text ?? r).join(' '), drainFatigue: (n) => drainExteriorFatigue(n), exterior: () => modes?.mode === 'exterior' || serverScene() }); goHud?.attach(serverFoes);   // the Go lane's foes: the server's, struck through its receipts
       online.onFoeDied = (e) => serverFoes?.foeDied(e);   // the server's word on a kill: the corpse and the credit, whichever of it and my receipt arrives first
       online.onRestored = () => { ownSheetLaid = false; serverFoes?.restored(); serverFoes?.restood(); };   // the partition stood again: the host's play-outs start over, and the row's first percent is the stand's
       // the hello's sheet: my bars stand from the pools the server holds of me at the join, so the first own row (born at 100 before the sheet is laid) is not read by a guess
