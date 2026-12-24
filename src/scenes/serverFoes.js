@@ -60,6 +60,11 @@ export const SERVER_PROJECTILE = 5;
 
 /** How far a struck foe's hit sound carries - the range every pool rings the player's blow at. */
 const HIT_HEARD_M = 16;
+/** A walking enemy reported within this distance above the terrain is placed on the terrain. */
+const GROUND_SLACK_M = 0.25;
+/** How far above and below the reported height to look for a deck, bridge, or wall walk. */
+const DECK_UP_M = 1, DECK_DOWN_M = 2;
+const DOWN = Object.freeze([0, -1, 0]);
 const NO_EDGES = () => ({ striking: false, hurting: false, casting: false, ranged: false });
 const dist3 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 /** The only weapon_type words the gateway buckets as a loose (ActionRanged); any other is judged as a swing. */
@@ -132,8 +137,15 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     const um = session?._units?.() ?? UNITS_PER_M;   // inside a dungeon the server's metres are the scene's own: no anchor, no scale
     const q = toScene({ x: a.x + p.x * um, y: a.y + p.y, z: a.z + p.z * um });
     if (!q) return null;
-    if (!flyer && groundAt) { const g = groundAt(q[0], q[2]); if (Number.isFinite(g)) q[1] = g; }
+    if (!flyer && groundAt) { const g = groundAt(q[0], q[2]); if (Number.isFinite(g)) q[1] = standingY(q, g); }
     return q;
+  }
+  /** The height of the mesh near a walking enemy's reported height, or of the terrain when there is no mesh. */
+  function standingY(q, ground) {
+    if (!(q[1] > ground + GROUND_SLACK_M)) return ground;
+    const top = q[1] + DECK_UP_M;
+    const d = colliderNow()?.raycast?.([q[0], top, q[2]], DOWN, Math.min(DECK_UP_M + DECK_DOWN_M, top - ground));
+    return Number.isFinite(d) ? top - d : ground;
   }
   const isFlyer = (F) => { const b = F.basics?.behaviour; return b === 'Flying' || b === 'Aquatic'; };
   const floorFor = (p) => { const me = session?.serverPose; return cushionFloorMs(me && p ? dist3(me, p) : Infinity, tun()); };
