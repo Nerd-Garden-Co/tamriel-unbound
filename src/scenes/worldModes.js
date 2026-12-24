@@ -9726,6 +9726,12 @@ export function createWorldModes(host) {
           standingLook,   // MWNPC8b: the dungeon's people read for their bodies as the building's are (dungeonContext.js drawPeople)
           placeRecord: () => (place?.instance ? { ins: instanceWord(place.instance) } : {}),   // INSTANCES (the audit): the save's word for the instance this build is (a load re-enters it)
           serverScene: () => host.dungeonServerScene?.({ mapId: dfLocation?.mapTableData?.mapId ?? null, size: builtDungeonSize(dfLocation), instance: place?.instance ?? null }) === true,   // the Go lane asks the server to stand this dungeon: its layout foes are the server's rows, none of this client's
+          // Checked on every call, because `serverScene` above describes the dungeon only as it was built.
+          serverStands: () => host.serverStands?.() === true,
+          serverSwing: (weapon, eye, dir, inView, o) => !!host.serverSwing?.(weapon, eye, dir, inView, o),
+          serverShoot: (weapon, eye, dir, o) => !!host.serverShoot?.(weapon, eye, dir, o),
+          serverCast: (sp, eye, dir, cast, o) => host.serverCast?.(sp, eye, dir, cast, o) ?? false,
+          serverSpend: (cost) => host.serverSpend?.(cost) ?? false,
           automapFromLoad: fromLoad,   // MAP-KEEP: a load enters the saved record on the LOAD arm - its colour tier kept, nothing stamped or pruned
           placePlayer: placeLoadedPlayer,   // DIAL-LOAD: the host's load law, for every load the context runs - not routeKey's alone
           onStartLoad: () => host.cameraRecoilReset?.(),   // AUDIT DISC28: OnStartLoad's reel reset, the world's own camera (its load resets it too)
@@ -11011,6 +11017,8 @@ export function createWorldModes(host) {
       // WB9b: and each walkway's stones rising as it is laid - the fight's crossings on the relay's clock (host.gateFloor)
       if (isGateArena(dungeonLoc)) { const _floor = host.gateFloor?.() ?? null; for (const d of dungeonCtx.dynamicDraws) if (d.slab) slabMatrix(d.slab, _floor?.xa ?? NO_XA, _floor?.now ?? 0, d.object.matrix); }
       if (isSdRealm(dungeonLoc) && !_dgHolds()) dungeonCtx.sdPose?.(dt, player.pos);   // AUDIT SD II (L2 F10): the Hour's hall and arena posed BEFORE the frame's draws, as the Steps are before the motor - posed in drawFoes, after the world pass, its hands and bodies were drawn a frame late (the Remnant behind its own telegraph); no window up, as drawFoes was
+      // Runs before the flats and arrows are drawn, and before the early return for an open window.
+      host.serverFoesFrame?.(_dgHolds() ? 0 : dt, cam.pos, player.pos);
       // AUDIT 26 F183: castle blocks and the one special area take
       // 0.58 where a plain dungeon takes 0.12 (PlayerAmbientLight.cs
       // :82-90) - Castle Daggerfall, Wayrest and Sentinel's non-hostile

@@ -3647,6 +3647,10 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     foes: () => foes,
     foeSinks,
     absorbCtx: () => ({ inside: true, day: false }),
+    // In a dungeon the server runs, my casts go to its enemies as they do outdoors.
+    serverStands: () => opts.serverStands?.() === true,
+    serverCast: opts.serverCast ? (sp, eye, dir, cast, o) => opts.serverCast(sp, eye, dir, cast, o) : null,
+    serverSpend: opts.serverSpend ? (cost) => opts.serverSpend(cost) : null,
   });
   /** V3: the Wabbajack's transform over this host's own pool. The
    *  old foe leaves through questPoolOps.removeFoe (which is
@@ -4579,6 +4583,14 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     if (target?.crystalC != null) return spellOnCrystal(record, target.crystalC);
     return spellOnBoss(record);
   }
+  /** True when no wall or shut door is between the eye and `c`, so a swing at a door cannot hit an enemy behind it. */
+  function sightClear(eye, c) {
+    const d = [c[0] - eye[0], c[1] - eye[1], c[2] - eye[2]], dist = Math.hypot(d[0], d[1], d[2]), l = dist || 1;
+    const wall = collider.raycast(eye, [d[0] / l, d[1] / l, d[2] / l], dist);
+    return !Number.isFinite(wall) || wall >= dist - 1e-3;
+  }
+  /** Draws the arrow for a shot the server resolves. The arrow deals no damage here. */
+  const serverShaft = { fire: (from, dir, { lifespan }) => fireArrow(from, dir, null, true, null, null, null, { visual: true, lifespan }) };
   function resolvePlayerHit(eye, inViewFn, playerFeet, lookDir) {
     // PVPDUNGEON (the owner: "players should be able to attack each other in dungeons too in the pvp zone"): a fair player of
     // the zone in reach, in view and in sight takes the swing before any foe does - INT9: the relay referees it (net/wild/wildRef.js)
@@ -4823,7 +4835,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         m.dir = [d[0] / l, d[1] / l, d[2] / l];
       }
       m.age += dt;
-      if (m.age > MISSILE_LIFESPAN_S) { retireMissile(m); continue; }
+      if (m.age > (m.lifespan ?? MISSILE_LIFESPAN_S)) { retireMissile(m); continue; }
       const step = MISSILE_SPEED * (m.speedScale ?? 1) * dt;   // TELL6d: an aimed shot flies x1.3 as fast (BLOW.aimed.speed)
       const { unit: _unit, reach } = missileReach(m.dir, step);   // ROAD-H tail: DaggerfallMissile.cs:333/:337-339's reach along the normalised direction
       // TACT1: cover stops a bolt, and an area spell bursts on it; AUDIT TACT B5: by touch, the bodies before it tested first
@@ -4864,7 +4876,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         if (m.draw && m.draw.object) m.draw.object.matrix = arrowMatrix(m);
         // SPELLFX1: A PEER'S SHAFT, DRAWN - it stops on me or a foe and applies nothing (their game dealt it)
         if (m.visual) {
-          if ((playerFeet && missileHitsCapsule(m.pos, playerFeet, playerHeight, PLAYER_BODY_RADIUS)) || foes.some((f) => !f.dead && missileHitsFoe(m.pos, f))) retireMissile(m);
+          if ((playerFeet && !m.fromPlayer && missileHitsCapsule(m.pos, playerFeet, playerHeight, PLAYER_BODY_RADIUS)) || foes.some((f) => !f.dead && missileHitsFoe(m.pos, f))) retireMissile(m);
           continue;
         }
         if (m.fromPlayer) {
@@ -7660,6 +7672,9 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           // one round per loose, verbatim (the ammo guard normally
           // pre-sheathes at zero). WHICH round is the weapon's answer:
           // a bow spends an Arrow, a Dwemer Pellet.
+          // The ammo and the skill tally for a shot at a server enemy wait for the server's answer.
+          const onLoosed = () => tallySwingSkills(playerEntity, playerWeapon.weapon);
+          if (opts.serverShoot?.(playerWeapon, eye, lookDir, { arrows: serverShaft, onLoosed })) { drainFatigue(SWING_FATIGUE_COST); continue; }
           const shot = { summoned: false };   // STUCK-ARROWS: DFU's isArrowSummoned, carried by the shaft
           if (!spendAmmoFor(playerEntity.items, playerWeapon.weapon, shot)) continue;
           fireArrow(eye, lookDir, playerWeapon.weapon, true, null, null, null, shot.summoned ? { summoned: true } : null); weaponRig.noteShot?.(playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // ROAD-H H1c: fireArrow applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
@@ -7669,6 +7684,12 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
           // so Archery AND CriticalStrike count a use per loose.
           drainFatigue(SWING_FATIGUE_COST);
           tallySwingSkills(playerEntity, playerWeapon.weapon, playerWeapon.blowWeight);
+          continue;
+        }
+        if (opts.serverSwing?.(playerWeapon, eye, [-aimed[2], -aimed[6], -aimed[10]], (c) => inView(c) && sightClear(eye, c), { onConnect: () => tallySwingSkills(playerEntity, playerWeapon.weapon, playerWeapon.blowWeight) })) {
+          drainFatigue(SWING_FATIGUE_COST);
+          audio.playOneShot(swingSoundFor(playerWeapon.weapon), 1.1);
+          surfacePlayer();
           continue;
         }
         const hitEnemy = resolvePlayerHit(eye, inView, playerFeet, [-aimed[2], -aimed[6], -aimed[10]]);

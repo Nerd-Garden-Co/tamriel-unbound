@@ -221,6 +221,8 @@ export function createPlayerMagic({
   // the door a priced cast's cost leaves through when the cast itself never reached the server (indoors, a local
   // body): the server's pool is spent to match this one (serverFoes.spend)
   serverSpend = null,
+  // True where the server controls my character and resolves my casts. The default is outdoors only.
+  serverStands = () => !absorbCtx()?.inside,
 }) {
   const mwFx = mwMagicFx ?? createMwMagicFx({ renderer });
   // `cast` is one cast's token, minted at the release (`newCast`) and carried by every landing of it (a missile's,
@@ -231,13 +233,13 @@ export function createPlayerMagic({
   const tookOf = (r, before) => { const d = Number.isFinite(r?.damage) ? r.damage : 0; return Number.isFinite(before) ? Math.max(0, Math.min(d, before)) : d; };
   /** AUDIT SCHOOLS: a release's token - `{ cost }`, the magicka the ready charged (0 for a free one). */
   const newCast = (cost) => ({ cost: Number.isFinite(cost) && cost > 0 ? cost : 0 });
-  // online outdoors only, and never a trap's free ready: its payload is no spell the server's book or my save holds. An
-  // item's is, by the item it names, so its cast carries that item to the server
+  // Casts go to the server only where it controls my character. A free cast from a trap is never sent, because the
+  // server has no record of that spell. A cast from an item names the item, so it is sent.
   // whether this release's cast reached the server: a release that did not sends its price alone (serverSpend)
   let serverTook = false;
   const serverCastDoor = serverCast;
   if (serverCastDoor) serverCast = (sp, eye, dir, cast, o) => { const r = serverCastDoor(sp, eye, dir, cast, o); if (r && !o?.probe) serverTook = true; return r; };
-  const askServer = (sp, harmOnly = false) => !!serverCast && (!readiedFree || !!readiedItem) && !absorbCtx()?.inside && (!harmOnly || !allyCastable(sp));
+  const askServer = (sp, harmOnly = false) => !!serverCast && (!readiedFree || !!readiedItem) && serverStands() && (!harmOnly || !allyCastable(sp));
   const byItem = (o) => (readiedFree && readiedItem ? { ...o, item: readiedItem } : o);
   // a gift the relay gave a party mate lands on their server row too; a stranger's stays the relay's alone
   const giftToServer = (sp, eye, dir, cast, mark) => { if (mark?.mate && askServer(sp)) serverCast(sp, eye, dir, cast, { mate: mark.id }); };
@@ -1543,11 +1545,10 @@ export function createPlayerMagic({
     return r;
   }
 
-  // online outdoors my health is the server's row, so a spell an item lands on me goes to the server as readying it with
-  // the item does (the same intent, the same receipt) and the heal it gave here waits for the server's; that heal is given
-  // back only where a readied cast's own heal stands, a cast the server never answered. `land` lays the spell here.
+  // Where the server controls my health, a spell an item casts on me is also sent to the server. The heal applied here
+  // is taken back at once, and is returned only if the server never resolves the cast.
   function itemSelfServed(sp, item, land) {
-    const mark = item && serverCast && !absorbCtx()?.inside ? selfMark() : null;
+    const mark = item && serverCast && serverStands() ? selfMark() : null;
     const r = land();
     if (!mark) return r;
     const owed = Math.max(0, (playerEntity.health ?? 0) - (mark.health ?? 0));

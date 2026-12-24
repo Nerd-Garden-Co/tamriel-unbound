@@ -60,6 +60,13 @@ export const SERVER_PROJECTILE = 5;
 
 /** How far a struck foe's hit sound carries - the range every pool rings the player's blow at. */
 const HIT_HEARD_M = 16;
+/** A walking enemy reported within this distance above the terrain is placed on the terrain. */
+const GROUND_SLACK_M = 0.25;
+/** How far above and below the reported height to look for a deck, bridge, or wall walk. */
+const DECK_UP_M = 1, DECK_DOWN_M = 2;
+const DOWN = Object.freeze([0, -1, 0]);
+/** The first and longest waits before a failed picture is loaded again. The wait doubles after each failure. */
+export const PICTURE_RETRY_MS = 1000, PICTURE_RETRY_MAX_MS = 30000;
 const NO_EDGES = () => ({ striking: false, hurting: false, casting: false, ranged: false });
 const dist3 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 /** The only weapon_type words the gateway buckets as a loose (ActionRanged); any other is judged as a swing. */
@@ -132,8 +139,15 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     const um = session?._units?.() ?? UNITS_PER_M;   // inside a dungeon the server's metres are the scene's own: no anchor, no scale
     const q = toScene({ x: a.x + p.x * um, y: a.y + p.y, z: a.z + p.z * um });
     if (!q) return null;
-    if (!flyer && groundAt) { const g = groundAt(q[0], q[2]); if (Number.isFinite(g)) q[1] = g; }
+    if (!flyer && groundAt) { const g = groundAt(q[0], q[2]); if (Number.isFinite(g)) q[1] = standingY(q, g); }
     return q;
+  }
+  /** The height of the mesh near a walking enemy's reported height, or of the terrain when there is no mesh. */
+  function standingY(q, ground) {
+    if (!(q[1] > ground + GROUND_SLACK_M)) return ground;
+    const top = q[1] + DECK_UP_M;
+    const d = colliderNow()?.raycast?.([q[0], top, q[2]], DOWN, Math.min(DECK_UP_M + DECK_DOWN_M, top - ground));
+    return Number.isFinite(d) ? top - d : ground;
   }
   const isFlyer = (F) => { const b = F.basics?.behaviour; return b === 'Flying' || b === 'Aquatic'; };
   const floorFor = (p) => { const me = session?.serverPose; return cushionFloorMs(me && p ? dist3(me, p) : Infinity, tun()); };
@@ -168,22 +182,32 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     const basics = ENEMY_BASICS[e.foeType] ?? null;
     const F = { id: e.id, row: e, words: null, entity: {}, basics, playout: createPlayout(), latched: NO_EDGES(), windupFrom: 0,
       mobile: null, tex: null, archive: 0, idleH: 0, batch: null, sounds: null, feet: null, yaw: 0, drawn: false, dead: false,
-      corpse: null, gone: false, stopUntil: 0, credited: false };
+      corpse: null, gone: false, stopUntil: 0, credited: false, gender: null, loading: false, retryAt: 0, tries: 0 };
     if (!basics) { stats.unknownTypes++; return F; }
     // the pool record's gender rides the row (foe_gender); a human whose row says none stands in the male sheet, never a local roll
     const gender = genderOf(e, basics);
+    F.gender = gender;
     F.archive = gender === 'female' && basics.femaleTexture ? basics.femaleTexture : basics.maleTexture;
+    loadPicture(F);
+    return F;
+  }
+
+  const retryWait = (tries) => Math.min(PICTURE_RETRY_MAX_MS, PICTURE_RETRY_MS * 2 ** Math.min(tries, 10));
+  /** After a failure `frame` calls this again, because an enemy with no picture can still attack. */
+  function loadPicture(F) {
+    F.loading = true;
+    const failed = () => { F.loading = false; F.retryAt = now() + retryWait(F.tries++); stats.unloaded++; };
     Promise.resolve(getTexture(F.archive)).then((tex) => {
       if (F.gone || destroyed) return;
-      if (!tex) { stats.unloaded++; return; }
-      F.tex = tex;
+      if (!tex) { failed(); return; }
+      const type = F.row.foeType;
       F.idleH = idleSpriteHeight(tex);
-      F.mobile = new MobileUnit(e.foeType, basics, (rec) => tex.getFrameCount(rec), rolls, gender);
-      F.sounds = new EnemySoundSource(e.foeType, rolls);
+      F.mobile = new MobileUnit(type, F.basics, (rec) => tex.getFrameCount(rec), rolls, F.gender);
+      F.sounds = new EnemySoundSource(type, rolls);
+      if (!F.dead) F.batch = renderer.createBillboardBatch(F.archive, 0, { w: 1, h: 1 }, [[0, 0, 0]]);
+      F.tex = tex; F.loading = false;
       if (F.dead) mintCorpse(F);
-      else F.batch = renderer.createBillboardBatch(F.archive, 0, { w: 1, h: 1 }, [[0, 0, 0]]);
-    }).catch(() => { stats.unloaded++; });
-    return F;
+    }).catch(failed);
   }
 
   function foeRow(e) {
@@ -210,7 +234,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
   }
 
   function mintCorpse(F) {
-    if (F.corpse || F.minting || F.corpseRefused) return;
+    if (F.corpse || F.minting || F.corpseRefused || now() < F.retryAt) return;
     const at = sceneOf(F.row, isFlyer(F));
     if (!at) return;
     F.minting = true;
@@ -223,7 +247,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
         if (F.gone || destroyed) { renderer.destroyBillboardBatch(c.batch); return; }
         c.from = at; F.corpse = c; corpses.push(c);
         playBodyFall(audio, c.pos);
-      }).catch(() => { F.minting = false; F.corpseRefused = true; stats.unloaded++; });
+      }).catch(() => { F.minting = false; F.retryAt = now() + retryWait(F.tries++); stats.unloaded++; });
   }
 
   /** A corpse lies where the server's row says; the scene's origin moving (a recentre) moves the row's scene point, and
@@ -329,6 +353,7 @@ export function createServerFoes({ session, renderer, getTexture, uploadRecordFr
     bloodNDirt.frame(eye, { gameSeconds: 0 });
     for (const F of foes.values()) {
       F.drawn = false;
+      if (F.basics && !F.tex && !F.loading && t >= F.retryAt) loadPicture(F);
       if (F.dead) { placeCorpse(F); continue; }
       if (!F.mobile || !F.batch) continue;
       const s = drawnAt(F.playout, t);

@@ -127,8 +127,15 @@ export function makeCoreModesField(cx) {
     // now draws, which the enemy sprite gives way to, would be nothing at all indoors and underground
     // (and DISC23-B's walkers: a peer standing as their chosen set gives the class sprite way just the same, so the
     // merge of the two hands their batches here too)
-    extraBillboards: () => [...(cx.remotePlayers?.batches() ?? []), ...(cx.peerRiders?.batches() ?? []), ...(cx.peerWalkers?.batches() ?? []), ...(gateCourt?.batches() ?? []), ...(sdSpoilsPool?.batches() ?? []), ...(csaOn() && !cx.modes?.sailingCabin ? csa.batches() : []), ...((cx.modes?.mode ?? 'exterior') === 'dungeon' ? arenaBouts.batches() : [])],   // WB4: and the Burning Court's boss; CSA-C: a boat's crew and lanterns where it stands indoors (CABIN-HULL: never in a ship's cabin - the fleet's are the street's)
-    drawModeMeshes: () => { if (csaOn() && !cx.modes?.sailingCabin) { csa.draw(renderer); csaDrawParticlesOpaque(); } },   // CSA-C: a boat placed on a dungeon's water (UpdateBoatVisibility's inside arm keeps it active there); CSA-F: its wake's and splashes' quads and its flag; CABIN-HULL: never in a ship's cabin - the fleet kept afloat there is the street's, and her hull drawn round the room cut its floor into planks and holes
+    extraBillboards: () => [...(cx.remotePlayers?.batches() ?? []), ...(cx.peerRiders?.batches() ?? []), ...(cx.peerWalkers?.batches() ?? []), ...(gateCourt?.batches() ?? []), ...(sdSpoilsPool?.batches() ?? []), ...(csaOn() && !cx.modes?.sailingCabin ? csa.batches() : []), ...((cx.modes?.mode ?? 'exterior') === 'dungeon' ? arenaBouts.batches() : []), ...(cx.dungeonServerFoes()?.batches() ?? [])],   // WB4: and the Burning Court's boss; CSA-C: a boat's crew and lanterns where it stands indoors (CABIN-HULL: never in a ship's cabin - the fleet's are the street's)
+    // In a dungeon the server runs, its enemies update once per frame and get my swings, shots, and casts first.
+    serverFoesFrame: (dt, eye, feet) => { cx.dungeonServerFoes()?.frame(dt, eye, feet); },
+    serverStands: () => !!cx.dungeonServerFoes(),
+    serverSwing: (weapon, eye, dir, inView, o) => cx.dungeonServerFoes()?.swing(weapon, eye, dir, inView, o) ?? false,
+    serverShoot: (weapon, eye, dir, o) => cx.dungeonServerFoes()?.shoot(weapon, eye, dir, o) ?? false,
+    serverCast: (sp, eye, dir, cast, o) => cx.dungeonServerFoes()?.cast(sp, eye, dir, cast, o) ?? false,
+    serverSpend: (cost) => cx.dungeonServerFoes()?.spend(cost) ?? false,
+    drawModeMeshes: () => { cx.dungeonServerFoes()?.drawMeshes(renderer); if (csaOn() && !cx.modes?.sailingCabin) { csa.draw(renderer); csaDrawParticlesOpaque(); } },   // CSA-C: a boat placed on a dungeon's water (UpdateBoatVisibility's inside arm keeps it active there); CSA-F: its wake's and splashes' quads and its flag; CABIN-HULL: never in a ship's cabin - the fleet kept afloat there is the street's, and her hull drawn round the room cut its floor into planks and holes
     csaDrawParticlesBlended: () => { if (csaOn() && !cx.modes?.sailingCabin) csaDrawParticlesBlended(); },   // CSA-F: ...and its drops, after the mode's last world draw (CABIN-HULL: none below deck)
     modeLights: () => (csaOn() && !cx.modes?.sailingCabin ? csa.lights(cam.pos) : []),   // CSA-C: ...and its lit lanterns (CABIN-HULL: none lights her cabin from outside)
     csaActivationPick: (eye, dir) => csaActivationPick(eye, dir),   // CSA-D: ...and the one ray on it, in the building's or the dungeon's ladder
